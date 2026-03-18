@@ -1,0 +1,534 @@
+"""
+LiteLLM Embedding Service
+Generates embeddings using LiteLLM Proxy via HTTP requests (no SDK dependency)
+"""
+
+import os
+import logging
+import warnings
+import requests
+from typing import List, Optional
+
+logger = logging.getLogger(__name__)
+
+
+class LiteLLMEmbeddingService:
+    """Service for generating embeddings via LiteLLM Proxy"""
+    
+    def __init__(
+        self,
+        proxy_url: Optional[str] = None,
+        api_key: Optional[str] = None,
+        model: Optional[str] = None,
+        team_id: Optional[str] = None,
+        embedding_batch_size: Optional[int] = None,
+        embedding_max_text_chars: Optional[int] = None,
+        embedding_request_connect_timeout: Optional[int] = None,
+        embedding_request_read_timeout: Optional[int] = None,
+        embedding_request_timeout_retries: Optional[int] = None,
+        llm_request_timeout: Optional[int] = None,
+    ):
+        """
+        Initialize LiteLLM Embedding Service
+        
+        Args:
+            proxy_url: LiteLLM proxy URL (preferred via argument or LITELLM_PROXY_URL env var)
+            api_key: API key for proxy (optional)
+            model: Embedding model to use (preferred via argument or LITELLM_EMBEDDING_MODEL env var)
+            team_id: Tenant-specific team ID for LiteLLM isolation (optional)
+            embedding_batch_size: Max texts per embedding request (tenant-level)
+            embedding_max_text_chars: Max chars per text before truncation (tenant-level)
+            embedding_request_connect_timeout: Embedding connect timeout in seconds (tenant-level).
+                Recommended range: 10-30s depending on network latency and proxy placement.
+            embedding_request_read_timeout: Embedding read timeout in seconds (tenant-level).
+                Recommended range: 60-180s depending on batch size/model latency.
+            embedding_request_timeout_retries: Embedding timeout retries (tenant-level)
+            llm_request_timeout: LLM completion timeout in seconds (tenant-level)
+        """
+        self.proxy_url = proxy_url or os.getenv("LITELLM_PROXY_URL")
+        if not self.proxy_url:
+            warnings.warn(
+                "LiteLLMEmbeddingService initialized without proxy_url; this is deprecated and will "
+                "be required in a future release. Set proxy_url or LITELLM_PROXY_URL.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+
+        self.api_key = api_key or os.getenv("LITELLM_API_KEY")
+        self.model = model or os.getenv("LITELLM_EMBEDDING_MODEL")
+        if not self.model:
+            warnings.warn(
+                "LiteLLMEmbeddingService initialized without model; this is deprecated and will "
+                "be required for embedding calls in a future release. "
+                "Set model or LITELLM_EMBEDDING_MODEL. generate_embeddings() will raise "
+                "before making any HTTP request if model is missing.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+
+        self.team_id = team_id
+        self.embedding_batch_size = self._resolve_int_setting(
+            embedding_batch_size,
+            setting_name="embedding_batch_size",
+            default_value=128,
+            min_value=1,
+        )
+        self.embedding_max_text_chars = self._resolve_int_setting(
+            embedding_max_text_chars,
+            setting_name="embedding_max_text_chars",
+            default_value=20000,
+            min_value=1,
+        )
+        self.embedding_request_connect_timeout = self._resolve_int_setting(
+            embedding_request_connect_timeout,
+            setting_name="embedding_request_connect_timeout",
+            default_value=10,
+            min_value=1,
+        )
+        self.embedding_request_read_timeout = self._resolve_int_setting(
+            embedding_request_read_timeout,
+            setting_name="embedding_request_read_timeout",
+            default_value=120,
+            min_value=1,
+        )
+        self.embedding_request_timeout_retries = self._resolve_int_setting(
+            embedding_request_timeout_retries,
+            setting_name="embedding_request_timeout_retries",
+            default_value=2,
+            min_value=0,
+        )
+        self.llm_request_timeout = self._resolve_int_setting(
+            llm_request_timeout,
+            setting_name="llm_request_timeout",
+            default_value=60,
+            min_value=1,
+        )
+        
+        # Ensure proxy URL doesn't have trailing slash
+        if self.proxy_url:
+            self.proxy_url = self.proxy_url.rstrip('/')
+        
+        logger.debug(f"LiteLLMEmbeddingService init - api_key provided: {bool(api_key)}, fallback used: {api_key is None}, final api_key exists: {bool(self.api_key)}")
+        
+        log_msg = f"Initialized LiteLLM Embedding Service with proxy: {self.proxy_url}, model: {self.model}"
+        if team_id:
+            log_msg += f", team_id: {team_id}, using team-specific credentials"
+        else:
+            log_msg += ", NO team_id specified"
+        logger.info(log_msg)
+
+    def _resolve_int_setting(
+        self,
+        value: Optional[int],
+        setting_name: str,
+        default_value: int,
+        min_value: int = 1,
+    ) -> int:
+        if value is None:
+            return default_value
+
+        try:
+            parsed = int(value)
+        except ValueError:
+            raise ValueError(f"{setting_name} must be an integer, got {value}")
+
+        if parsed < min_value:
+            raise ValueError(
+                f"{setting_name} must be >= {min_value}, got {value}"
+            )
+
+        return parsed
+
+    def _ensure_embedding_runtime_config(self) -> None:
+        if not self.proxy_url:
+            raise ValueError(
+                "LITELLM proxy URL is required for embedding requests. "
+                "Set proxy_url or LITELLM_PROXY_URL."
+            )
+        if not self.model:
+            raise ValueError(
+                "Embedding model is required for embedding requests. "
+                "Set model or LITELLM_EMBEDDING_MODEL. "
+                "This check runs before any embedding HTTP request is sent."
+            )
+
+    def _ensure_llm_runtime_config(self) -> None:
+        if not self.proxy_url:
+            raise ValueError(
+                "LITELLM proxy URL is required for LLM requests. "
+                "Set proxy_url or LITELLM_PROXY_URL."
+            )
+    
+    def generate_embeddings(self, texts: List[str]) -> List[List[float]]:
+        """
+        Generate embeddings for a list of texts using LiteLLM Proxy
+        
+        Args:
+            texts: List of text strings to embed
+            
+        Returns:
+            List of embedding vectors
+        """
+        if not texts:
+            logger.warning("Empty text list provided for embedding generation")
+            return []
+
+        self._ensure_embedding_runtime_config()
+
+        normalized_texts = [
+            (text.strip()[:self.embedding_max_text_chars] if isinstance(text, str) and text.strip() else "empty")
+            for text in texts
+        ]
+        
+        try:
+            # Prepare request headers (OpenAI-compatible LiteLLM API)
+            headers = {
+                "Content-Type": "application/json",
+                "accept": "application/json"
+            }
+            if self.api_key:
+                headers["Authorization"] = f"Bearer {self.api_key}"
+                headers["x-litellm-api-key"] = self.api_key
+
+            # Add team_id header for tenant isolation
+            if self.team_id:
+                headers["team-id"] = self.team_id
+
+            # Prefer OpenAI-compatible endpoint and fallback to legacy engines endpoint when unsupported
+            url = f"{self.proxy_url}/v1/embeddings"
+            legacy_url = f"{self.proxy_url}/engines/{self.model}/embeddings"
+            batch_size = self.embedding_batch_size
+            all_embeddings: List[List[float]] = []
+            total_batches = (len(normalized_texts) + batch_size - 1) // batch_size
+
+            logger.info(
+                f"Generating embeddings for {len(texts)} texts using batch_size={batch_size}, total_batches={total_batches}"
+            )
+
+            for start_index in range(0, len(normalized_texts), batch_size):
+                batch_texts = normalized_texts[start_index:start_index + batch_size]
+                batch_number = start_index // batch_size + 1
+                logger.info(
+                    f"Embedding batch {batch_number}/{total_batches}: sending {len(batch_texts)} texts "
+                    f"(max_chars={max((len(text) for text in batch_texts), default=0)})"
+                )
+
+                pending_text_groups: List[List[str]] = [batch_texts]
+                batch_embeddings: List[List[float]] = []
+                max_timeout_attempts_for_batch = (
+                    (self.embedding_request_timeout_retries + 1) * len(batch_texts)
+                )
+                timeout_attempts_used_for_batch = 0
+
+                while pending_text_groups:
+                    current_group = pending_text_groups.pop(0)
+                    payload = {
+                        "model": self.model,
+                        "input": current_group
+                    }
+
+                    result = {}
+                    last_exception = None
+                    last_response_text = ""
+
+                    for timeout_attempt in range(1, self.embedding_request_timeout_retries + 2):
+                        try:
+                            response = requests.post(
+                                url,
+                                json=payload,
+                                headers=headers,
+                                timeout=(
+                                    self.embedding_request_connect_timeout,
+                                    self.embedding_request_read_timeout
+                                )
+                            )
+                            response.raise_for_status()
+                            result = response.json()
+                            if timeout_attempt > 1:
+                                logger.info(
+                                    f"Embedding batch {batch_number}/{total_batches}: succeeded after timeout retry "
+                                    f"attempt {timeout_attempt} for subgroup size={len(current_group)}"
+                                )
+                            break
+                        except requests.exceptions.ReadTimeout as timeout_error:
+                            last_exception = timeout_error
+                            last_response_text = ""
+                            timeout_attempts_used_for_batch += 1
+                            has_more_timeout_retries = (
+                                timeout_attempt < (self.embedding_request_timeout_retries + 1)
+                                and timeout_attempts_used_for_batch < max_timeout_attempts_for_batch
+                            )
+                            if has_more_timeout_retries:
+                                logger.warning(
+                                    f"Embedding batch {batch_number}/{total_batches}: read timeout "
+                                    f"for subgroup size={len(current_group)} (attempt {timeout_attempt}), retrying"
+                                )
+                                continue
+
+                            if timeout_attempts_used_for_batch >= max_timeout_attempts_for_batch:
+                                logger.error(
+                                    f"Embedding batch {batch_number}/{total_batches}: timeout retry budget exhausted "
+                                    f"({timeout_attempts_used_for_batch}/{max_timeout_attempts_for_batch})"
+                                )
+                            break
+                        except requests.exceptions.RequestException as request_error:
+                            status_code = getattr(getattr(request_error, "response", None), "status_code", None)
+                            supports_legacy_fallback = status_code in {404, 405, 501}
+                            if supports_legacy_fallback:
+                                logger.warning(
+                                    f"Embedding batch {batch_number}/{total_batches}: /v1/embeddings unsupported "
+                                    f"(status={status_code}), trying legacy endpoint /engines/{{model}}/embeddings"
+                                )
+                                try:
+                                    legacy_response = requests.post(
+                                        legacy_url,
+                                        json={"input": current_group},
+                                        headers=headers,
+                                        timeout=(
+                                            self.embedding_request_connect_timeout,
+                                            self.embedding_request_read_timeout,
+                                        ),
+                                    )
+                                    legacy_response.raise_for_status()
+                                    result = legacy_response.json()
+                                    break
+                                except requests.exceptions.RequestException as legacy_request_error:
+                                    if isinstance(legacy_request_error, requests.exceptions.ReadTimeout):
+                                        last_exception = legacy_request_error
+                                        last_response_text = ""
+                                        timeout_attempts_used_for_batch += 1
+                                        has_more_timeout_retries = (
+                                            timeout_attempt < (self.embedding_request_timeout_retries + 1)
+                                            and timeout_attempts_used_for_batch < max_timeout_attempts_for_batch
+                                        )
+                                        if has_more_timeout_retries:
+                                            logger.warning(
+                                                f"Embedding batch {batch_number}/{total_batches}: read timeout from legacy endpoint "
+                                                f"for subgroup size={len(current_group)} (attempt {timeout_attempt}), retrying"
+                                            )
+                                            continue
+
+                                        if timeout_attempts_used_for_batch >= max_timeout_attempts_for_batch:
+                                            logger.error(
+                                                f"Embedding batch {batch_number}/{total_batches}: timeout retry budget exhausted "
+                                                f"({timeout_attempts_used_for_batch}/{max_timeout_attempts_for_batch})"
+                                            )
+                                        break
+
+                                    last_exception = legacy_request_error
+                                    last_response_text = (
+                                        getattr(
+                                            getattr(legacy_request_error, "response", None),
+                                            "text",
+                                            "",
+                                        )
+                                        or ""
+                                    )
+                                    break
+
+                            last_exception = request_error
+                            last_response_text = getattr(getattr(request_error, "response", None), "text", "") or ""
+                            break
+
+                    if result:
+                        # Extract embeddings from response in index order
+                        batch_data = result.get("data", [])
+                        if not isinstance(batch_data, list):
+                            raise ValueError("Unexpected embeddings response format: 'data' must be a list")
+
+                        indices: List[int] = []
+                        for item in batch_data:
+                            if "index" not in item:
+                                raise ValueError(
+                                    "Unexpected embeddings response format: missing 'index' field"
+                                )
+
+                            index_value = item["index"]
+                            if not isinstance(index_value, int):
+                                raise ValueError(
+                                    "Unexpected embeddings response format: 'index' must be an integer"
+                                )
+                            if index_value < 0:
+                                raise ValueError(
+                                    "Unexpected embeddings response format: 'index' must be >= 0"
+                                )
+
+                            indices.append(index_value)
+
+                        if len(set(indices)) != len(indices):
+                            raise ValueError(
+                                "Unexpected embeddings response format: duplicate 'index' values in 'data'"
+                            )
+
+                        if indices and max(indices) >= len(current_group):
+                            raise ValueError(
+                                "Unexpected embeddings response format: 'index' out of bounds"
+                            )
+
+                        sorted_batch_data = sorted(batch_data, key=lambda item: item["index"])
+                        current_embeddings: List[List[float]] = []
+                        for item in sorted_batch_data:
+                            if "embedding" not in item:
+                                raise ValueError(
+                                    "Unexpected embeddings response format: missing 'embedding' field"
+                                )
+
+                            embedding = item["embedding"]
+                            if embedding is None:
+                                raise ValueError(
+                                    "Unexpected embeddings response format: 'embedding' cannot be None"
+                                )
+
+                            current_embeddings.append(embedding)
+
+                        if len(current_embeddings) != len(current_group):
+                            raise ValueError(
+                                f"Embedding response size mismatch: expected {len(current_group)} embeddings, "
+                                f"got {len(current_embeddings)}"
+                            )
+
+                        batch_embeddings.extend(current_embeddings)
+                        continue
+
+                    if (
+                        last_exception
+                        and (
+                            "Invalid parameter combination" in last_response_text
+                            or (
+                                isinstance(last_exception, requests.exceptions.ReadTimeout)
+                                and timeout_attempts_used_for_batch < max_timeout_attempts_for_batch
+                            )
+                        )
+                        and len(current_group) > 1
+                    ):
+                        split_index = len(current_group) // 2
+                        left_group = current_group[:split_index]
+                        right_group = current_group[split_index:]
+                        split_reason = (
+                            f"invalid parameter combination: {last_response_text}"
+                            if "Invalid parameter combination" in last_response_text
+                            else f"read timeout: {str(last_exception)}"
+                        )
+                        logger.warning(
+                            f"Embedding batch {batch_number}/{total_batches}: fallback split triggered due to {split_reason}. "
+                            f"Subgroup size={len(current_group)}"
+                        )
+                        logger.warning(
+                            f"Embedding batch {batch_number}/{total_batches}: splitting subgroup size={len(current_group)} "
+                            f"into sizes {len(left_group)} and {len(right_group)}"
+                        )
+                        pending_text_groups = [left_group, right_group] + pending_text_groups
+                        continue
+
+                    if last_exception:
+                        raise last_exception
+
+                    raise ValueError("Embedding request failed without response or exception")
+
+                all_embeddings.extend(batch_embeddings)
+
+            logger.info(f"Successfully generated {len(all_embeddings)} embeddings")
+            return all_embeddings
+            
+        except requests.exceptions.RequestException as e:
+            status_code = getattr(getattr(e, "response", None), "status_code", None)
+            response_text = getattr(getattr(e, "response", None), "text", None)
+            logger.error(
+                f"Error calling LiteLLM proxy for embeddings model={self.model}: {str(e)}; "
+                f"status_code={status_code}; response={response_text}"
+            )
+            raise
+        except Exception as e:
+            logger.error(f"Error generating embeddings: {str(e)}")
+            raise
+    
+    def generate_embedding(self, text: str) -> List[float]:
+        """
+        Generate embedding for a single text
+        
+        Args:
+            text: Text string to embed
+            
+        Returns:
+            Embedding vector
+        """
+        embeddings = self.generate_embeddings([text])
+        return embeddings[0] if embeddings else []
+
+
+    def generate_llm_response(
+        self,
+        prompt: str,
+        model: str,
+        temperature: float = 0.7,
+        max_tokens: int = 1024
+    ) -> str:
+        """
+        Generate text response using LLM via LiteLLM Proxy
+
+        Args:
+            prompt: The prompt/message to send to the LLM
+            model: The model to use
+            temperature: Temperature for generation (0.0-1.0)
+            max_tokens: Maximum tokens in response
+
+        Returns:
+            LLM-generated response text
+        """
+        try:
+            self._ensure_llm_runtime_config()
+
+            # Prepare request headers
+            headers = {
+                "Content-Type": "application/json",
+                "accept": "application/json"
+            }
+            if self.api_key:
+                headers["x-litellm-api-key"] = self.api_key
+
+            # Add team_id header for tenant isolation if available
+            if self.team_id:
+                headers["team-id"] = self.team_id
+
+            payload = {
+                "model": model,
+                "messages": [
+                    {"role": "user", "content": prompt}
+                ],
+                "temperature": temperature,
+                "max_tokens": max_tokens
+            }
+
+            # Make request to LiteLLM completion endpoint
+            url = f"{self.proxy_url}/chat/completions"
+            logger.debug(f"Sending LLM request to {url} with model {model}")
+            logger.debug(f"Request headers: team-id={headers.get('team-id')}, has_api_key={bool(headers.get('x-litellm-api-key'))}")
+
+            response = requests.post(
+                url,
+                json=payload,
+                headers=headers,
+                timeout=self.llm_request_timeout
+            )
+
+            response.raise_for_status()
+
+            # Parse response
+            result = response.json()
+
+            # Extract response text
+            if "choices" in result and len(result["choices"]) > 0:
+                llm_response = result["choices"][0].get("message", {}).get("content", "")
+                logger.info(f"Successfully generated LLM response (length: {len(llm_response)} chars)")
+                return llm_response
+            else:
+                logger.warning(f"Unexpected LLM response format: {result}")
+                return ""
+
+        except requests.exceptions.RequestException as e:
+            logger.error(f"Error calling LiteLLM proxy for completion: {str(e)}")
+            raise
+        except Exception as e:
+            logger.error(f"Error generating LLM response: {str(e)}")
+            raise
+ 

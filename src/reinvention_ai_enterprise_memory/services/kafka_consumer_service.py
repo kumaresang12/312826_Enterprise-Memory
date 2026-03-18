@@ -1,0 +1,520 @@
+"""
+Production-Grade Kafka Consumer Service - Document Ingestion Processor
+Consumes ingestion events from Kafka and processes documents asynchronously with:
+- Concurrent processing of multiple documents
+- Graceful error handling and DLQ support
+- Status tracking in PostgreSQL and Redis
+- Embedding generation and storage in Milvus
+- Full retry logic with exponential backoff
+
+Run as: python -m src.reinvention_ai_enterprise_memory.services.kafka_consumer_service
+"""
+
+import asyncio
+import json
+import logging
+import os
+import signal
+import sys
+from datetime import datetime
+from typing import Any
+
+from kafka import KafkaConsumer
+from kafka.errors import KafkaError
+
+# Add project root to Python path
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../")))
+
+logger = logging.getLogger(__name__)
+
+
+class KafkaConsumerService:
+    """
+    Production Kafka consumer service for processing document ingestion events
+
+    Features:
+    - Consumes from configurable topic and consumer group
+    - Manual offset commit for reliability (at-least-once delivery)
+    - Concurrent processing of events with asyncio
+    - Dead Letter Queue (DLQ) for failed events
+    - Graceful shutdown with SIGINT/SIGTERM handling
+    - Health monitoring and metrics
+    """
+
+    def __init__(self):
+        # Consumer configuration
+        self.consumer_id = os.getenv("CONSUMER_ID", f"consumer-{os.getpid()}")
+        self.brokers = os.getenv("KAFKA_BROKERS", "localhost:9092").split(",")
+        self.topic = os.getenv("KAFKA_TOPIC_INGESTION", "document.ingestion.events")
+        self.dlq_topic = os.getenv("KAFKA_TOPIC_DLQ", "document.ingestion.dlq")
+        self.consumer_group = os.getenv("KAFKA_CONSUMER_GROUP", "enterprise-memory-ingestion-group")
+        self.max_poll_records = int(os.getenv("KAFKA_MAX_POLL_RECORDS", "5"))
+        self.session_timeout_ms = int(os.getenv("KAFKA_SESSION_TIMEOUT_MS", "30000"))
+        self.max_poll_interval_ms = int(os.getenv("KAFKA_MAX_POLL_INTERVAL_MS", "600000"))
+
+        # Processing configuration
+        self.max_retries = 3
+        self.retry_delay_base = 2  # seconds (exponential backoff)
+        self.running = True
+
+        # Kafka consumer instance
+        self.consumer: KafkaConsumer | None = None
+
+        # Dependencies (will be initialized)
+        self.minio_adapter = None
+        self.repository = None
+        self.orchestrator = None
+        self.kafka_producer = None
+
+        logger.info(f"Initializing Kafka Consumer Service: {self.consumer_id}")
+
+    async def initialize(self):
+        """Initialize all required dependencies and connections"""
+        try:
+            logger.info(f"Initializing dependencies for {self.consumer_id}...")
+
+            # Import dependencies (lazy loading)
+            from src.reinvention_ai_enterprise_memory.core.adapters import (
+                get_kafka_producer,
+                get_minio_adapter,
+            )
+            from src.reinvention_ai_enterprise_memory.core.orchestrators.ingestion_orchestrator import (
+                get_ingestion_orchestrator,
+            )
+            from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import (
+                IngestionRepository,
+            )
+
+            # Initialize repository
+            self.repository = IngestionRepository()
+            logger.info("Repository initialized")
+
+            # Initialize orchestrator
+            self.orchestrator = get_ingestion_orchestrator()
+            logger.info("Orchestrator initialized")
+
+            # Initialize MinIO adapter
+            self.minio_adapter = get_minio_adapter()
+            logger.info("MinIO adapter initialized")
+
+            # Initialize Kafka producer (for DLQ)
+            self.kafka_producer = get_kafka_producer()
+            logger.info("Kafka producer initialized")
+
+            # Initialize Kafka consumer
+            self.consumer = KafkaConsumer(
+                self.topic,
+                bootstrap_servers=self.brokers,
+                group_id=self.consumer_group,
+                auto_offset_reset=os.getenv("KAFKA_AUTO_OFFSET_RESET", "earliest"),
+                enable_auto_commit=False,  # Manual commit for reliability
+                max_poll_records=self.max_poll_records,
+                value_deserializer=lambda m: json.loads(m.decode("utf-8")),
+                session_timeout_ms=self.session_timeout_ms,
+                max_poll_interval_ms=self.max_poll_interval_ms,
+                consumer_timeout_ms=1000,  # 1 second poll timeout for graceful shutdown
+            )
+
+            logger.info("Kafka consumer initialized:")
+            logger.info(f"   Brokers: {self.brokers}")
+            logger.info(f"   Topic: {self.topic}")
+            logger.info(f"   Consumer Group: {self.consumer_group}")
+            logger.info(f"   Max Poll Records: {self.max_poll_records}")
+
+        except Exception as e:
+            logger.error(f"Failed to initialize consumer service: {e}", exc_info=True)
+            raise
+
+    async def process_event(self, event: dict[str, Any]) -> bool:
+        """
+        Process a single ingestion event
+
+        Steps:
+        1. Extract event metadata
+        2. Download document from MinIO
+        3. Parse and chunk document
+        4. Generate embeddings via LiteLLM
+        5. Store embeddings in Milvus
+        6. Store metadata in PostgreSQL
+        7. Update status in Redis cache
+
+        Args:
+            event: Ingestion event data from Kafka
+
+        Returns:
+            bool: True if processed successfully, False otherwise
+        """
+        ingestion_id = event.get("ingestion_id")
+        document_id = event.get("document_id")  # Individual file identifier
+        tenant_id = event.get("tenant_id")
+        classification_context = event.get("classification_context")
+        language = event.get("language")
+        minio_path = event.get("minio_path")
+        filename = event.get("filename")
+        source_id = event.get("source_id")  # Project ID for collection routing
+
+        # Tenant credentials from event (CRITICAL)
+        litellm_proxy_url = event.get("litellm_proxy_url")
+        litellm_team_id = event.get("litellm_team_id")
+        litellm_team_key = event.get("litellm_team_key")
+        embedding_model = event.get("embedding_model", "cohere.embed-multilingual-v3")
+        chunking_strategy = event.get("chunking_strategy", "paragraph")
+
+        start_time = datetime.utcnow()
+
+        try:
+            logger.info(
+                f"⚙️ [{self.consumer_id}] Processing: ingestion_id={ingestion_id}, "
+                f"document_id={document_id}, file={filename}, tenant={tenant_id}, "
+                f"source_id={source_id or 'None (normal flow)'}"
+            )
+            logger.info(
+                f"🔍 [DEBUG] Event IDs - Batch ingestion_id: {ingestion_id}, Document ID: {document_id}"
+            )
+
+            # Validate tenant credentials
+            if not all([litellm_proxy_url, litellm_team_id, litellm_team_key]):
+                raise ValueError(
+                    f"Missing tenant credentials: proxy={bool(litellm_proxy_url)}, "
+                    f"team_id={bool(litellm_team_id)}, key={bool(litellm_team_key)}"
+                )
+
+            # Step 1: Update status to PROCESSING
+            await self.repository.update_ingestion_status_simple(
+                ingestion_id=ingestion_id,
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                status="PROCESSING",
+            )
+            logger.info("   Status updated: PROCESSING")
+
+            # Step 2: Download document from MinIO (non-blocking)
+            logger.info(f"   Downloading from MinIO: {minio_path}")
+            bucket = os.getenv("MINIO_BUCKET_DOCUMENTS", "enterprise-memory-documents")
+            file_stream = await asyncio.to_thread(
+                self.minio_adapter.download_document, bucket, minio_path
+            )
+
+            if not file_stream:
+                raise Exception(f"Failed to download document from MinIO: {minio_path}")
+
+            file_content = await asyncio.to_thread(file_stream.read)
+            logger.info(f"   Downloaded: {len(file_content)} bytes")
+
+            # Step 3: Parse and chunk document using ETL processor (non-blocking)
+            logger.info(f"Processing document with strategy: {chunking_strategy}")
+
+            from src.reinvention_ai_enterprise_memory.core.processors import ETLProcessor
+
+            etl_processor = ETLProcessor()
+            chunks = await asyncio.to_thread(
+                etl_processor.process_document,
+                file_content=file_content,
+                filename=filename,
+                chunking_strategy=chunking_strategy,
+            )
+
+            if not chunks:
+                logger.warning(f"   No chunks extracted from {filename}")
+                await self.repository.update_ingestion_status_simple(
+                    ingestion_id=ingestion_id,
+                    tenant_id=tenant_id,
+                    classification_context=classification_context,
+                    language=language,
+                    status="COMPLETED",
+                    chunks_count=0,
+                    vectors_count=0,
+                )
+                return True
+
+            logger.info(f"   Created {len(chunks)} chunks")
+
+            # Step 4: Generate embeddings using tenant credentials (CRITICAL FIX)
+            logger.info(f"   Generating embeddings with model: {embedding_model}")
+            logger.info(f"   Using team credentials - team_id: {litellm_team_id}")
+
+            from src.reinvention_ai_enterprise_memory.core.processors import LiteLLMEmbeddingService
+
+            embedding_service = LiteLLMEmbeddingService(
+                proxy_url=litellm_proxy_url,
+                api_key=litellm_team_key,  # Team-specific key (mandatory)
+                model=embedding_model,
+                team_id=litellm_team_id,  # Team isolation
+            )
+
+            chunk_texts = [chunk["chunk_text"] for chunk in chunks]
+            embeddings = await asyncio.to_thread(
+                embedding_service.generate_embeddings, texts=chunk_texts
+            )
+
+            if not embeddings or len(embeddings) != len(chunks):
+                raise Exception(
+                    f"Embedding generation failed: expected {len(chunks)} but got {len(embeddings)}"
+                )
+
+            logger.info(f"   Generated {len(embeddings)} embeddings")
+
+            # Step 5: Attach embeddings to chunks and add metadata
+            for chunk, embedding in zip(chunks, embeddings, strict=True):
+                chunk["chunk_embedding"] = embedding
+                chunk["topic_id"] = 0
+                chunk["topic_name"] = "General"
+
+            # Step 6: Store embeddings in Milvus (CRITICAL FIX - actually store!)
+            logger.info(f"   Storing {len(chunks)} chunks with embeddings in Milvus...")
+
+            from src.reinvention_ai_enterprise_memory.core.vectorstores import VectorStoreFactory
+
+            vector_store = VectorStoreFactory.create_adapter("milvus")
+
+            # Generate ingested_chunks_id using document_id if available (for batch uploads)
+            # or ingestion_id (for single file uploads)
+            chunk_identifier = document_id if document_id else ingestion_id
+            ingested_chunks_id = f"{chunk_identifier}_chunks"
+            version = 0  # Batch ingestions are v0
+
+            logger.info(
+                f"   [DEBUG] Before store_embeddings - document_id={document_id}, ingestion_id={ingestion_id}"
+            )
+
+            store_success = vector_store.store_embeddings(
+                ingested_chunks_id=ingested_chunks_id,
+                chunks=chunks,
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                file_name=filename,
+                version=version,
+                document_id=document_id,  # Individual document ID
+                ingestion_id=ingestion_id,  # Batch/upload level ingestion ID
+                source_id=source_id,  # Pass source_id for collection routing (project flow)
+            )
+
+            if not store_success:
+                raise Exception("Failed to store embeddings in Milvus")
+
+            logger.info(f"   Successfully stored {len(chunks)} chunks in Milvus")
+
+            # Step 7: Update status to COMPLETED
+            # Use document_id if available (batch), otherwise ingestion_id (single file)
+            status_id = document_id if document_id else ingestion_id
+
+            await self.repository.update_ingestion_status_simple(
+                ingestion_id=status_id,
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                status="COMPLETED",
+                chunks_count=len(chunks),
+                vectors_count=len(embeddings),
+            )
+
+            processing_time = (datetime.utcnow() - start_time).total_seconds()
+            logger.info(
+                f"   [{self.consumer_id}] Completed: {ingestion_id} "
+                f"({processing_time:.2f}s, {len(chunks)} chunks, {len(embeddings)} vectors STORED IN MILVUS)"
+            )
+            return True
+
+        except Exception as e:
+            logger.error(
+                f"[{self.consumer_id}] Error processing {ingestion_id}: {e}", exc_info=True
+            )
+
+            # Update status to FAILED
+            try:
+                await self.repository.update_ingestion_status_simple(
+                    ingestion_id=ingestion_id,
+                    tenant_id=tenant_id,
+                    classification_context=classification_context,
+                    language=language,
+                    status="FAILED",
+                    error_message=str(e),
+                )
+            except Exception as status_error:
+                logger.error(f"Failed to update failure status: {status_error}")
+
+            return False
+
+    async def process_with_retry(self, event: dict[str, Any]) -> bool:
+        """
+        Process event with retry logic and DLQ routing
+
+        Args:
+            event: Event data (must contain retry_count field)
+
+        Returns:
+            bool: True if successful, False if failed after retries
+        """
+        ingestion_id = event.get("ingestion_id")
+        retry_count = event.get("retry_count", 0)
+
+        # Process event
+        success = await self.process_event(event)
+
+        if success:
+            return True
+
+        # Failed - check if should retry
+        if retry_count < self.max_retries:
+            # Increment retry count for next attempt
+            event["retry_count"] = retry_count + 1
+
+            # Apply exponential backoff before retrying to avoid hot-looping
+            backoff_delay = min(2 ** retry_count, 60)
+            logger.warning(
+                f"[{self.consumer_id}] Will retry {ingestion_id} "
+                f"(attempt {retry_count + 1}/{self.max_retries}) "
+                f"after {backoff_delay} seconds"
+            )
+            await asyncio.sleep(backoff_delay)
+
+            # Republish event with updated retry count to Kafka
+            try:
+                self.kafka_producer._producer.send(
+                    self.kafka_producer.topic,
+                    key=event.get("tenant_id"),
+                    value=event
+                )
+                logger.info(
+                    f"[{self.consumer_id}] Republished {ingestion_id} with retry_count={event['retry_count']}"
+                )
+            except Exception as republish_error:
+                logger.error(f"Failed to republish event for retry: {republish_error}")
+
+            # Event will be reprocessed from Kafka with updated retry_count
+            return False
+        # Max retries exceeded - move to DLQ
+        logger.error(
+            f"[{self.consumer_id}] Max retries exceeded for {ingestion_id}. Moving to DLQ."
+        )
+
+        # Include final retry count in DLQ event
+        event["retry_count"] = retry_count
+        event["final_retry_count"] = retry_count
+
+        # Publish to DLQ
+        try:
+            self.kafka_producer.publish_to_dlq(
+                event=event,
+                error_message=f"Failed after {retry_count} retries (max: {self.max_retries})"
+            )
+        except Exception as dlq_error:
+            logger.error(f"   CRITICAL: Failed to publish to DLQ: {dlq_error}")
+
+        return False
+
+    async def run(self):
+        """Main consumer loop"""
+        try:
+            # Initialize dependencies
+            await self.initialize()
+
+            # Setup signal handlers for graceful shutdown
+            signal.signal(signal.SIGINT, self._handle_shutdown)
+            signal.signal(signal.SIGTERM, self._handle_shutdown)
+
+            logger.info(f"[{self.consumer_id}] Started. Waiting for events...")
+
+            while self.running:
+                try:
+                    # Poll for messages
+                    message_batch = self.consumer.poll(
+                        timeout_ms=1000, max_records=self.max_poll_records
+                    )
+
+                    if not message_batch:
+                        await asyncio.sleep(0.1)  # Prevent busy waiting
+                        continue
+
+                    # Process messages concurrently
+                    tasks = []
+                    for topic_partition, messages in message_batch.items():
+                        logger.info(
+                            f"📨 [{self.consumer_id}] Received {len(messages)} messages from "
+                            f"partition {topic_partition.partition}"
+                        )
+
+                        for message in messages:
+                            event = message.value
+                            task = asyncio.create_task(self.process_with_retry(event))
+                            tasks.append((task, event.get("ingestion_id")))
+
+                    # Wait for all tasks to complete
+                    if tasks:
+                        results = await asyncio.gather(
+                            *[t[0] for t in tasks], return_exceptions=True
+                        )
+
+                        # Log results
+                        successful = sum(1 for r in results if r is True)
+                        failed = len(results) - successful
+                        logger.info(
+                            f"[{self.consumer_id}] Batch processed: "
+                            f"{successful} successful, {failed} failed"
+                        )
+
+                        # Commit offsets only when all messages in the batch succeeded
+                        # This prevents permanent message loss - if any message fails, it will be re-polled after restart
+                        if failed == 0 and successful > 0:
+                            self.consumer.commit()
+                            logger.info(f"[{self.consumer_id}] Offsets committed for all {successful} messages")
+                        elif failed > 0:
+                            logger.warning(
+                                f"[{self.consumer_id}] Not committing offsets - {failed} messages failed. "
+                                f"Failed messages will be re-polled after consumer restart."
+                            )
+
+                except KafkaError as e:
+                    logger.error(f"Kafka error: {e}")
+                    await asyncio.sleep(5)  # Wait before retrying
+                except Exception as e:
+                    logger.error(f"Unexpected error in consumer loop: {e}", exc_info=True)
+                    await asyncio.sleep(5)
+
+        except KeyboardInterrupt:
+            logger.info(f"[{self.consumer_id}] Received interrupt signal")
+        finally:
+            await self.shutdown()
+
+    def _handle_shutdown(self, signum, frame):
+        """Handle shutdown signals"""
+        logger.info(f"[{self.consumer_id}] Received signal {signum}, shutting down...")
+        self.running = False
+
+    async def shutdown(self):
+        """Graceful shutdown"""
+        logger.info(f"[{self.consumer_id}] Shutting down...")
+
+        if self.consumer:
+            try:
+                self.consumer.close()
+                logger.info("   Kafka consumer closed")
+            except Exception as e:
+                logger.error(f"   Error closing consumer: {e}")
+
+        if self.repository:
+            try:
+                self.repository.close()
+                logger.info("Repository closed")
+            except Exception as e:
+                logger.error(f"Error closing repository: {e}")
+
+        logger.info(f"[{self.consumer_id}] Shutdown complete")
+
+
+async def main():
+    """Main entry point"""
+    # Configure logging
+    logging.basicConfig(
+        level=os.getenv("LOG_LEVEL", "INFO"),
+        format="%(asctime)s - %(name)s - %(levelname)s - [%(filename)s:%(lineno)d] - %(message)s",
+    )
+
+    service = KafkaConsumerService()
+    await service.run()
+
+
+if __name__ == "__main__":
+    asyncio.run(main())

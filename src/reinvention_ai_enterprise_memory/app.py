@@ -1,0 +1,1177 @@
+"""
+Enterprise Memory ETL System - Main FastAPI Application
+Production-grade ETL system with multi-tenancy support
+"""
+
+import logging
+import os
+import uuid
+from typing import Optional
+from datetime import datetime
+from fastapi import (
+    BackgroundTasks,
+    Depends,
+    FastAPI,
+    File,
+    Form,
+    Header,
+    HTTPException,
+    UploadFile,
+)
+from fastapi.middleware.cors import CORSMiddleware
+from src.reinvention_ai_enterprise_memory.core.adapters.milvus_adapter import get_milvus_adapter
+from src.reinvention_ai_enterprise_memory.core.processors import (
+    LiteLLMEmbeddingService,
+)
+from src.reinvention_ai_enterprise_memory.core.vectorstores.milvus_bm25_search import (
+    MilvusBM25SearchAdapter,
+)
+from src.reinvention_ai_enterprise_memory.models.ingestion import (
+    IngestionResponse,
+)
+from src.reinvention_ai_enterprise_memory.models.project import (
+    PROJECT_INIT_RESPONSES,
+    ProjectInitRequest,
+    ProjectInitResponse,
+)
+from src.reinvention_ai_enterprise_memory.models.retrieval import (
+    RetrievalRequest,
+    RetrievalResponse,
+)
+from src.reinvention_ai_enterprise_memory.services.batch_ingestion_service import (
+    BatchIngestionService,
+)
+from src.reinvention_ai_enterprise_memory.services.ingestion_service import IngestionService
+from src.reinvention_ai_enterprise_memory.services.llm_answer_service import LLMAnswerService
+from src.reinvention_ai_enterprise_memory.services.llm_rerank_service import LLMRerankService
+from src.reinvention_ai_enterprise_memory.services.project_service import ProjectService
+from src.reinvention_ai_enterprise_memory.services.redis_cache_service import get_redis_cache_service
+from src.reinvention_ai_enterprise_memory.models.retrieval import ChunkResult
+from src.reinvention_ai_enterprise_memory.utils.retrieval_utils import (
+    build_chunk_result,
+    normalize_multiple_of_five,
+    resolve_collection_name,
+    safe_int_env,
+)
+from src.reinvention_ai_enterprise_memory.utils.validation_dependencies import (
+    create_validation_context,
+    validate_ingestion_headers,
+    validate_retrieval_headers,
+)
+from src.reinvention_ai_enterprise_memory.utils.validator import InputValidator
+from src.reinvention_ai_enterprise_memory.utils.query_normalizer import QueryNormalizer
+from src.reinvention_ai_enterprise_memory.utils.cache_metrics import (
+    get_cache_metrics_tracker,
+    CacheTimer,
+)
+from src.reinvention_ai_enterprise_memory.core.auth import TokenClaims, get_token_claims
+
+# Configure logging
+logging.basicConfig(
+    level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+)
+logger = logging.getLogger(__name__)
+
+# Initialize FastAPI app
+app = FastAPI(
+    title="Enterprise Memory ETL System",
+    description="Production-grade ETL system for document ingestion with dynamic multi-tenancy support",
+    version="2.0.0",
+    root_path=os.getenv("ROOT_PATH", ""),
+)
+
+# Add CORS middleware to allow frontend requests
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],  # Allow all origins (can be restricted to specific domains in production)
+    allow_credentials=True,
+    allow_methods=["*"],  # Allow all HTTP methods
+    allow_headers=["*"],  # Allow all headers
+)
+
+
+# Startup event
+@app.on_event("startup")
+async def startup_event():
+    """Initialize resources on startup"""
+    logger.info("Starting Enterprise Memory ETL System...")
+    logger.info("Connecting to RDS PostgreSQL...")
+
+    # Create tables if they don't exist
+    try:
+        from src.reinvention_ai_enterprise_memory.config.database import Base, engine
+
+        Base.metadata.create_all(bind=engine)
+        logger.info("✓ Database tables initialized successfully")
+    except Exception as e:
+        logger.error(f"Failed to initialize database tables: {e}")
+        raise
+
+    # Validate critical environment variables early
+    minio_bucket_documents = os.getenv("MINIO_BUCKET_DOCUMENTS")
+    if not minio_bucket_documents:
+        logger.error(
+            "MINIO_BUCKET_DOCUMENTS environment variable is not set; MinIO uploads will fail"
+        )
+        raise RuntimeError(
+            "MINIO_BUCKET_DOCUMENTS environment variable is required for file storage operations"
+        )
+
+
+@app.get("/")
+async def root():
+    """Health check endpoint"""
+    return {
+        "service": "Enterprise Memory ETL System",
+        "status": "healthy",
+        "version": "2.0.0",
+        "architecture": "Dynamic Table Naming per Tenant/Context/Language",
+        "database": "AWS RDS PostgreSQL (Manual Table Management)",
+    }
+
+
+@app.post("/v1/ingestions", response_model=IngestionResponse)
+async def create_ingestion(
+    background_tasks: BackgroundTasks,
+    files: list[UploadFile] = File(
+        ..., description="Document file(s) to ingest - single or multiple"
+    ),
+    headers: dict = Depends(validate_ingestion_headers),
+    authorization: TokenClaims = Depends(get_token_claims),
+    ingestion_id: str | None = Form(
+        None,
+        description="Ingestion ID for versioning - omit for new document (v0), provide for amendment (v+1)",
+    ),
+    source_id: str | None = Form(None, description="Source/use case identifier (optional)"),
+    batch_mode: bool | None = Form(False, description="Whether this is a batch ingestion"),
+):
+    """
+    Unified document ingestion endpoint with Kafka-based asynchronous processing
+
+    **Processing Mode:**
+    - **All files (single or multiple)**: Asynchronous Kafka-based processing
+      - Upload documents to MinIO
+      - Publish events to Kafka (3 partitions, distributed by tenant_id)
+      - Return batch_id immediately with PENDING status
+      - Background consumers (3 instances) process documents concurrently:
+        * Download from MinIO
+        * Parse and chunk document
+        * Generate embeddings (LiteLLM with team isolation)
+        * Store in Milvus vector database
+        * Update status to COMPLETED in PostgreSQL
+
+    **Benefits:**
+    - Non-blocking API response (<1 second)
+    - Parallel processing via 3 Kafka consumers
+    - Horizontal scalability (add more partitions/consumers)
+    - Fault tolerance (at-least-once delivery with Redis idempotency)
+    - Consistent processing path for all uploads
+
+    **Versioning (Future Enhancement):**
+    - Currently: Each file gets unique document_id
+    - Future: Support version tracking via ingestion_id
+
+    Args:
+        files: Document file(s) to ingest (multipart/form-data)
+        tenant_id: Tenant identifier (header, e.g., EMtenant1)
+        classification_context: Classification context (header, e.g., SOP)
+        language: Language code (header, e.g., EN)
+        ingestion_id: Reserved for future versioning support (form field)
+        source_id: Optional source/use case identifier (form field)
+        batch_mode: Deprecated - all uploads use batch mode (optional)
+
+    Returns:
+        IngestionResponse: Response with batch_id and document statuses
+            - status: PENDING (processing happens asynchronously)
+            - documents[]: List of uploaded files with initial metadata
+            - Total count of successful/failed uploads to MinIO
+    """
+    try:
+        tenant_id = headers["tenant_id"]
+        classification_context = headers["classification_context"]
+        language = headers["language"]
+        trace_id = headers.get("trace_id") or str(uuid.uuid4())
+        product_caller = headers.get("product_caller")
+        transaction_id = headers.get("transaction_id")
+
+        if ingestion_id:
+            ingestion_id = InputValidator.validate_ingestion_id(ingestion_id)
+
+        if source_id:
+            source_id = InputValidator.validate_source_id(source_id)
+
+        validation_context = create_validation_context(headers, "ingestion")
+        logger.info(
+            f"Ingestion request - operation: {validation_context['operation']}, "
+            f"tenant: {validation_context['tenant_id']}, "
+            f"context: {validation_context['classification_context']}, "
+            f"language: {validation_context['language']}, "
+            f"trace_id: {validation_context.get('trace_id', 'N/A')}, "
+            f"product_caller: {product_caller or 'N/A'}, "
+            f"transaction_id: {transaction_id or 'N/A'}"
+        )
+
+        if not files or len(files) == 0:
+            raise HTTPException(status_code=400, detail="At least one file is required")
+
+        for file in files:
+            if not file.filename:
+                raise HTTPException(status_code=400, detail="Each file must have a filename")
+
+            validated_filename = InputValidator.validate_filename(file.filename)
+
+            file_extension = InputValidator.validate_file_extension(validated_filename)
+
+            file.file.seek(0, 2)
+            file_size = file.file.tell()
+            file.file.seek(0)
+
+            InputValidator.validate_file_size(file_size)
+
+        safe_tenant_id = InputValidator.sanitize_for_logging(tenant_id)
+        safe_filenames = [
+            InputValidator.sanitize_for_logging(f.filename) for f in files if f.filename
+        ]
+
+        logger.info(
+            f"Validated ingestion request - tenant: {safe_tenant_id}, "
+            f"context: {classification_context}, language: {language}, "
+            f"files: {len(files)}, trace_id: {trace_id}"
+        )
+
+        # All files routed to async Kafka-based batch processing
+        logger.info(
+            f"Routing to ASYNC batch processing (Kafka) - file_count: {len(files)}, "
+            f"tenant: {safe_tenant_id}, trace_id: {trace_id}"
+        )
+
+        # Validate tenant configuration and get credentials
+
+        litellm_proxy_url = os.getenv("LITELLM_PROXY_URL")
+        embedding_model = "cohere.embed-multilingual-v3"
+        chunking_strategy = "paragraph"
+        team_id = None
+        team_key = None
+
+        logger.info(f"Using LiteLLM proxy: {litellm_proxy_url}, model: {embedding_model}")
+
+        from src.reinvention_ai_enterprise_memory.repositories.tenant_config_repository import (
+            TenantConfigRepository,
+        )
+
+        tenant_repo = TenantConfigRepository()
+
+        try:
+            tenant_config = tenant_repo.get_tenant_config(tenant_id, classification_context)
+
+            if not tenant_config:
+                logger.error(f"Tenant config not found for {tenant_id}/{classification_context}")
+                raise HTTPException(
+                    status_code=404,
+                    detail=f"Tenant configuration not found for {tenant_id}/{classification_context}. Please configure tenant settings in database before ingestion.",
+                )
+
+            if not hasattr(tenant_config, "litellm_team_id") or not tenant_config.litellm_team_id:
+                logger.error(f"Tenant {tenant_id} missing litellm_team_id")
+                raise HTTPException(
+                    status_code=400,
+                    detail="Tenant configuration incomplete: missing litellm_team_id. Please configure tenant properly.",
+                )
+
+            if not hasattr(tenant_config, "litellm_team_key") or not tenant_config.litellm_team_key:
+                logger.error(f"Tenant {tenant_id} missing litellm_team_key")
+                raise HTTPException(
+                    status_code=400,
+                    detail="Tenant configuration incomplete: missing litellm_team_key. Please configure tenant properly.",
+                )
+
+            # Use tenant credentials
+            team_id = tenant_config.litellm_team_id
+            team_key = tenant_config.litellm_team_key
+            should_generate_presigned_url = getattr(tenant_config, "generate_presigned_url", False)
+            presigned_url_expiry_minutes = getattr(
+                tenant_config, "presigned_url_expiry_minutes", 1440
+            )
+
+            logger.info(f"Using tenant credentials - tenant: {tenant_id}, team_id: {team_id}")
+
+        except HTTPException:
+            raise
+        except Exception as e:
+            logger.error(f"Error retrieving tenant config: {e!s}")
+            raise HTTPException(
+                status_code=500, detail=f"Failed to retrieve tenant configuration: {e!s}"
+            )
+        finally:
+            tenant_repo.close()
+
+        # Initialize batch ingestion service
+        batch_service = BatchIngestionService()
+
+        try:
+            # Process batch (uploads to MinIO + publishes to Kafka)
+            batch_response = await batch_service.ingest_batch(
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                files=files,
+                trace_id=trace_id,
+                source_id=source_id,
+                litellm_proxy_url=litellm_proxy_url,
+                litellm_team_id=team_id,
+                litellm_team_key=team_key,
+                embedding_model=embedding_model,
+                chunking_strategy=chunking_strategy,
+                should_generate_presigned_url=should_generate_presigned_url,
+                presigned_url_expiry_minutes=presigned_url_expiry_minutes,
+            )
+
+            logger.info(
+                f"Batch ingestion initiated - ingestion_id: {batch_response.ingestion_id}, "
+                f"total: {batch_response.total_documents}, "
+                f"success: {batch_response.successful_uploads}, "
+                f"failed: {batch_response.failed_uploads}"
+            )
+
+            return batch_response
+
+        except HTTPException as he:
+            logger.error(f"HTTP error in batch ingestion: {he!s}")
+            raise he
+        except Exception as e:
+            logger.error(f"Error in batch ingestion: {e!s}", exc_info=True)
+            raise HTTPException(status_code=500, detail=f"Internal server error: {e!s}")
+        finally:
+            batch_service.close()
+        raise he
+    except Exception as e:
+        logger.error(f"Error in create_ingestion: {e!s}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Internal server error: {e!s}")
+@app.get("/v1/ingestions/{ingestion_id}", response_model=IngestionResponse)
+async def get_ingestion_status(
+    ingestion_id: str,
+    headers: dict = Depends(validate_ingestion_headers),
+    authorization: TokenClaims = Depends(get_token_claims),
+    version: int | None = None,
+):
+    """
+    Get the status of an ingestion request from dynamic table
+
+    Args:
+        ingestion_id: The ingestion ID to query
+        headers: Validated tenant headers (tenant-id, classification-context, language)
+        version: Specific version (optional, defaults to latest)
+
+    Returns:
+        IngestionResponse with current status (latest version or specific version)
+    """
+    try:
+        # Extract and validate headers
+        tenant_id = headers["tenant_id"]
+        classification_context = headers["classification_context"]
+        language = headers["language"]
+        trace_id = headers.get("trace_id") or str(uuid.uuid4())
+        product_caller = headers.get("product_caller")
+        transaction_id = headers.get("transaction_id")
+
+        # Validate path and query parameters
+        ingestion_id = InputValidator.validate_ingestion_id(ingestion_id)
+        if version is not None:
+            version = InputValidator.validate_version(version, allow_negative=True)
+
+        table_name = f"{tenant_id}_{classification_context}_{language}_Ingestions"
+
+        logger.info(
+            f"Getting ingestion status from {table_name} - "
+            f"ingestion_id: {ingestion_id}, "
+            f"version: {version if version else 'latest'}, "
+            f"trace_id: {trace_id}, "
+            f"product_caller: {product_caller or 'N/A'}, "
+            f"transaction_id: {transaction_id or 'N/A'}"
+        )
+
+        # Initialize ingestion service
+        ingestion_service = IngestionService()
+
+        try:
+            # Get ingestion status (latest or specific version)
+            ingestion_record = await ingestion_service.get_ingestion_status(
+                ingestion_id=ingestion_id,
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                version=version,
+            )
+
+            if not ingestion_record:
+                raise HTTPException(
+                    status_code=404,
+                    detail=f"Ingestion {ingestion_id} (version {version if version else 'latest'}) not found for tenant {tenant_id}",
+                )
+
+            return ingestion_record
+
+        finally:
+            ingestion_service.close()
+
+    except HTTPException as he:
+        logger.error(f"HTTP error in get_ingestion_status: {he!s}")
+        raise he
+    except Exception as e:
+        logger.error(f"Error in get_ingestion_status: {e!s}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Internal server error: {e!s}")
+
+
+@app.post(
+    "/v1/retrieval",
+    response_model=RetrievalResponse,
+    response_model_exclude_none=True,
+)
+async def retrieve_documents(
+    request: RetrievalRequest,
+    headers: dict = Depends(validate_retrieval_headers),
+    authorization: TokenClaims = Depends(get_token_claims),
+):
+    """
+    Unified retrieve endpoint supporting multiple retrieval methods
+
+    Retrieves similar chunks based on the tenant's configured retrieval method.
+    Supports hybrid (vector + BM25), BM25 (keyword), and semantic (vector-only) search.
+
+    The retrieval method is determined by:
+    1. Checking the tenant's retrieval_method setting in tenant_config (hybrid, bm25, semantic)
+    2. Defaults to hybrid if not configured
+
+    The version field is optional. If omitted, the latest version will be returned. If a specific version is required, provide the version number (0, 1, 2, ...)
+
+    Args:
+        request: RetrievalRequest with:
+            - search_query (required): Natural language or keyword search query
+            - ingestion_id (optional): Filter to specific document version
+            - next_token (optional): Page number for pagination (default=1)
+            - chunk_limit (optional): Results per page (default=10, max=100)
+            - filter_criteria (optional): Similarity threshold and source_id filter
+        tenant_id: Tenant identifier (header)
+        classification_context: Classification context (header)
+        language: Language code (header)
+
+    Returns:
+        RetrievalResponse with matching chunks based on configured retrieval method
+
+    Note:
+        LLM summary is always generated and included in retrieval response.
+        The LLM model is configured per tenant in tenant_config.model_name field.
+    """
+    try:
+        # Extract and validate headers
+        tenant_id = headers["tenant_id"]
+        classification_context = headers["classification_context"]
+        language = headers["language"]
+        trace_id = headers.get("trace_id") or str(uuid.uuid4())
+
+        # Validate request parameters
+        search_query = InputValidator.validate_search_query(request.search_query)
+
+        normalized_query = QueryNormalizer.normalize_query(search_query)
+        logger.info(
+            f"Query normalization - Original: '{search_query[:50]}...' -> "
+            f"Normalized: '{normalized_query[:50]}...' (length: {len(search_query)} -> {len(normalized_query)})"
+        )
+
+        if request.ingestion_id:
+            ingestion_id = InputValidator.validate_ingestion_id(request.ingestion_id)
+        else:
+            ingestion_id = None
+
+        if request.document_id:
+            document_id = InputValidator.validate_ingestion_id(
+                request.document_id
+            )  # Same validation as ingestion_id
+        else:
+            document_id = None
+
+        if request.version is not None:
+            version = InputValidator.validate_version(request.version, allow_negative=True)
+        else:
+            version = None
+
+        if request.source_id:
+            source_id = InputValidator.validate_source_id(request.source_id)
+        else:
+            source_id = None
+
+        # Validate top_k/chunk_limit if provided
+        chunk_limit = InputValidator.validate_top_k(
+            request.chunk_limit if hasattr(request, "chunk_limit") else None
+        )
+
+        # Extract source_id (project_id value) for project-scoped retrieval
+        source_id = request.source_id or None
+
+        # Auto-detect source_id from database when ingestion_id is provided
+        # This ensures retrieval searches in the same collection where documents were ingested
+        # Database source_id takes precedence over request source_id for consistency
+        if ingestion_id:
+            from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import (
+                IngestionRepository,
+            )
+
+            ingestion_repo = IngestionRepository()
+            try:
+                # Query database to get source_id from ingestion records
+                docs = ingestion_repo.get_documents_by_ingestion_id(
+                    ingestion_id=ingestion_id,
+                    tenant_id=tenant_id,
+                    classification_context=classification_context,
+                    language=language,
+                )
+                if docs and len(docs) > 0:
+                    # Get source_id from first document (all docs in batch share same source_id)
+                    db_source_id = docs[0].get("source_id")
+                    if db_source_id:
+                        if source_id and source_id != db_source_id:
+                            logger.warning(
+                                f"Request source_id='{source_id}' differs from DB source_id='{db_source_id}'. "
+                                f"Using DB value for consistency."
+                            )
+                        source_id = db_source_id
+                        logger.info(
+                            f"source_id='{source_id}' from ingestion_id='{ingestion_id}'"
+                        )
+                    else:
+                        # Documents were ingested without source_id, use default tenant collection
+                        if source_id:
+                            logger.warning(
+                                f"Request has source_id='{source_id}' but ingestion '{ingestion_id}' was stored without source_id. "
+                                f"Using default tenant collection for consistency."
+                            )
+                        source_id = None
+                        logger.info(
+                            f"Ingestion '{ingestion_id}' has no source_id, using default tenant collection"
+                        )
+                else:
+                    logger.warning(f"No documents found for ingestion_id='{ingestion_id}'")
+            except Exception as e:
+                logger.warning(f"Failed to auto-detect source_id from ingestion: {e}")
+            finally:
+                ingestion_repo.close()
+
+        # Create validated request object for downstream use (immutable pattern)
+        validated_request = RetrievalRequest(
+            search_query=search_query,
+            ingestion_id=ingestion_id,
+            document_id=document_id,
+            version=version,
+            chunk_limit=chunk_limit,
+            source_id=source_id,
+            filter_criteria=request.filter_criteria,
+            next_token=request.next_token,
+        )
+
+        # Create validation context for logging
+        validation_context = create_validation_context(headers, "retrieval")
+        safe_query = InputValidator.sanitize_for_logging(search_query)
+
+        logger.info(
+            f"Retrieval request - operation: {validation_context['operation']}, "
+            f"tenant: {validation_context['tenant_id']}, "
+            f"context: {validation_context['classification_context']}, "
+            f"language: {validation_context['language']}, "
+            f"query: {safe_query[:50]}..., "
+            f"trace_id: {validation_context.get('trace_id', 'N/A')}"
+        )
+        # Load tenant config to determine retrieval method and LLM settings
+        from src.reinvention_ai_enterprise_memory.repositories.tenant_config_repository import (
+            TenantConfigRepository,
+        )
+
+        tenant_repo = TenantConfigRepository()
+
+        try:
+            tenant_config = tenant_repo.get_tenant_config(tenant_id, classification_context)
+            if not tenant_config:
+                logger.error(f"Tenant config not found for {tenant_id}/{classification_context}")
+                raise HTTPException(
+                    status_code=404,
+                    detail=f"Tenant configuration not found for {tenant_id}/{classification_context}. Please configure tenant settings in database.",
+                )
+            retrieval_method = (tenant_config.retrieval_method).lower()
+            if retrieval_method not in {"semantic", "hybrid"}:
+                logger.error("Invalid retrieval_method in tenant config: %s", retrieval_method)
+                raise HTTPException(
+                    status_code=400,
+                    detail="retrieval method must be one of: semantic, hybrid",
+                )
+
+            llm_model = tenant_config.model_name
+            rerank_chunks_enabled = getattr(tenant_config, "rerank_chunks", False)
+
+            logger.info(
+                f"Using tenant config from database - retrieval_method: {retrieval_method}, "
+                f"model_name: {llm_model}, rerank_chunks: {rerank_chunks_enabled}"
+            )
+
+        except HTTPException:
+            raise
+        except Exception as e:
+            logger.error(f"Error retrieving tenant config: {e!s}")
+            raise HTTPException(
+                status_code=500, detail=f"Failed to retrieve tenant configuration: {e!s}"
+            )
+        finally:
+            tenant_repo.close()
+
+        default_top_k_from_env = safe_int_env("RETRIEVAL_DEFAULT_TOP_K", 10)
+        default_top_k = normalize_multiple_of_five(default_top_k_from_env)
+        multiplication_factor = max(
+            1.0,
+            float(getattr(tenant_config, "retrieval_multiplication_factor", 1.0) or 1.0),
+        )
+
+        effective_top_k = request.chunk_limit if request.chunk_limit is not None else default_top_k
+        candidate_k = max(effective_top_k, int(round(effective_top_k * multiplication_factor)))
+
+        if request.next_token and request.next_token > 1:
+            candidate_k = max(candidate_k, effective_top_k * request.next_token)
+
+        similarity_threshold = (
+            request.filter_criteria.similarity_percentage / 100.0
+            if request.filter_criteria
+            else 0.0
+        )
+
+        logger.info(
+            f"Retrieval request - "
+            f"query: '{search_query}', "
+            f"ingestion_id: {ingestion_id}, "
+            f"version: {version if version is not None else 'default (latest)'}, "
+            f"tenant: {tenant_id}, "
+            f"context: {classification_context}, "
+            f"language: {language}"
+        )
+
+        # Default to hybrid or semantic (both use vector search endpoint)
+        logger.info("Routing to vector search (hybrid/semantic) retrieval")
+
+        # Get LiteLLM configuration from environment
+        litellm_proxy_url = os.getenv("LITELLM_PROXY_URL")
+        litellm_api_key = os.getenv("LITELLM_API_KEY")
+
+        team_id = None
+        team_key = None
+
+        if tenant_config:
+            team_id = getattr(tenant_config, "litellm_team_id", None)
+            team_key = getattr(tenant_config, "litellm_team_key", None)
+            if team_id and team_key:
+                litellm_api_key = team_key
+                logger.info(f"Retrieved team credentials for retrieval - team_id: {team_id}")
+        embedding_service = LiteLLMEmbeddingService(
+            proxy_url=litellm_proxy_url,
+            api_key=litellm_api_key,
+            model=getattr(tenant_config, "embedding_model_id", "cohere.embed-multilingual-v3"),
+            team_id=team_id,
+            embedding_batch_size=tenant_config.embedding_batch_size,
+            embedding_max_text_chars=tenant_config.embedding_max_text_chars,
+            embedding_request_connect_timeout=tenant_config.embedding_request_connect_timeout,
+            embedding_request_read_timeout=tenant_config.embedding_request_read_timeout,
+            embedding_request_timeout_retries=tenant_config.embedding_request_timeout_retries,
+            llm_request_timeout=tenant_config.litellm_llm_request_timeout,
+        )
+
+        logger.info("Generating query embedding using team credentials...")
+        query_embedding = embedding_service.generate_embedding(normalized_query)
+
+        # Resolve collection name using unified routing logic
+        collection_name = resolve_collection_name(
+            tenant_id=tenant_id,
+            classification_context=classification_context,
+            language=language,
+            source_id=source_id,
+        )
+
+        specified_version = (
+            None if (request.version is None or request.version == -1) else request.version
+        )
+
+        logger.info(
+            "Retrieval execution - method=%s, effective_top_k=%s, candidate_k=%s, multiplier=%.2f, threshold=%.3f",
+            retrieval_method,
+            effective_top_k,
+            candidate_k,
+            multiplication_factor,
+            similarity_threshold,
+        )
+
+        
+        cache_service = get_redis_cache_service()
+        metrics_tracker = get_cache_metrics_tracker()
+        
+        cache_key = QueryNormalizer.generate_cache_key(
+            tenant_id=tenant_id,
+            classification_context=classification_context,
+            language=language,
+            query=normalized_query,  # Use normalized query for cache key
+            retrieval_method=retrieval_method,
+            top_k=effective_top_k,
+            ingestion_id=request.ingestion_id,
+            version=specified_version,
+            source_id=request.source_id,
+            rerank_enabled=rerank_chunks_enabled,
+        )
+        
+        logger.info(f"Cache key generated: {cache_key[:100]}...")
+        
+        cached_results = None
+        with CacheTimer() as cache_lookup_timer:
+            cached_results = cache_service.get(cache_key)
+        
+        if cached_results is not None:
+            logger.info(f"Cache hit for query: {request.search_query[:50]}...")
+            
+            cached_chunks = [ChunkResult(**chunk_data) for chunk_data in cached_results]
+            
+            current_page = request.next_token if request.next_token else 1
+            page_start_idx = (current_page - 1) * effective_top_k
+            page_end_idx = page_start_idx + effective_top_k
+            
+            total_results = len(cached_chunks)
+            
+            # If the cached results do not contain enough entries for the requested page,
+            # treat this as a cache miss so that a fresh retrieval can populate more results.
+            if total_results <= page_start_idx:
+                logger.info(
+                    f"Cached results insufficient for requested page "
+                    f"(total_results={total_results}, page_start_idx={page_start_idx}). "
+                    f"Treating as cache miss to fetch more candidates (candidate_k={candidate_k})."
+                )
+                # Fall through to cache miss logic below (don't record cache hit)
+            else:
+                # Cache has sufficient results for the requested page
+                metrics_tracker.record_cache_hit(cache_lookup_timer.elapsed_ms, tenant_id=tenant_id)
+                
+                paginated_chunks = cached_chunks[page_start_idx:page_end_idx]
+                total_pages = (
+                    (total_results + effective_top_k - 1) // effective_top_k
+                    if effective_top_k > 0
+                    else 1
+                )
+                
+                answer_service = LLMAnswerService()
+                llm_answer = answer_service.generate_answer(
+                    llm_service=embedding_service,
+                    llm_model_name=llm_model,
+                    query=search_query,
+                    chunks=paginated_chunks,
+                    total_results=total_results,
+                )
+                
+                logger.info(f"Returning {len(paginated_chunks)} cached chunks for page {current_page}")
+                
+                return RetrievalResponse(
+                    search_query=request.search_query,
+                    chunks=paginated_chunks,
+                    total_results=total_results,
+                    current_page=current_page,
+                    chunks_per_page=effective_top_k,
+                    total_pages=total_pages,
+                    llm_response=llm_answer,
+                    metadata={
+                        "ingestion_id": request.ingestion_id,
+                        "tenant_id": tenant_id,
+                        "classification_context": classification_context,
+                        "language": language,
+                        "collection_name": collection_name,
+                        "retrieval_method": retrieval_method,
+                        "default_top_k": default_top_k,
+                        "effective_top_k": effective_top_k,
+                        "candidate_k": candidate_k,
+                        "multiplication_factor": multiplication_factor,
+                        "llm_reranked": rerank_chunks_enabled,
+                        "cache_hit": True,
+                        "cache_lookup_latency_ms": round(cache_lookup_timer.elapsed_ms, 2),
+                        **({
+                            "source_id": request.source_id,
+                            "project_id": request.source_id
+                        } if request.source_id else {}),
+                    },
+                )
+        
+        logger.info(f"Cache miss - performing Milvus retrieval for query: {request.search_query[:50]}...")
+        
+        # Time the retrieval operation
+        with CacheTimer() as retrieval_timer:
+            if retrieval_method == "hybrid":
+                bm25_adapter = MilvusBM25SearchAdapter()
+                candidates_scored = bm25_adapter.hybrid_search(
+                    collection_name=collection_name,
+                    query=normalized_query,  
+                    query_embedding=query_embedding,  
+                    top_k=candidate_k,
+                    threshold=similarity_threshold,
+                    ingestion_id=request.ingestion_id,
+                    specified_version=specified_version,
+                )
+                score_key = "score"
+            elif retrieval_method == "semantic":
+                milvus = get_milvus_adapter()
+                semantic_candidates = milvus.search_similar_semantic(
+                    collection_name=collection_name,
+                    query_embedding=query_embedding,
+                    tenant_id=tenant_id,
+                    top_k=candidate_k,
+                    specified_version=specified_version,
+                    ingestion_id=request.ingestion_id,
+                )
+                candidates_scored = [
+                    row
+                    for row in semantic_candidates
+                    if float(row.get("score", 0.0) or 0.0) >= similarity_threshold
+                ]
+                score_key = "score"
+            else:
+                raise HTTPException(
+                    status_code=400,
+                    detail="retrieval method must be one of: semantic, hybrid",
+                )
+
+            initial_chunk_results = [build_chunk_result(row, score_key=score_key) for row in candidates_scored]
+        
+        # Record cache miss with latencies
+        metrics_tracker.record_cache_miss(
+            cache_lookup_latency_ms=cache_lookup_timer.elapsed_ms,
+            retrieval_latency_ms=retrieval_timer.elapsed_ms,
+            tenant_id=tenant_id,
+        )
+
+        current_page = request.next_token if request.next_token else 1
+        page_start_idx = (current_page - 1) * effective_top_k
+        page_end_idx = page_start_idx + effective_top_k
+
+        candidate_pool = initial_chunk_results[:candidate_k]
+
+        rerank_service = LLMRerankService()
+        if rerank_chunks_enabled:
+            logger.info(
+                "Before reranking - candidate pool: %s",
+                [chunk.chunk_id for chunk in candidate_pool],
+            )
+            reranked_candidates = rerank_service.rerank_chunks(
+                llm_service=embedding_service,
+                llm_model_name=llm_model,
+                query=search_query,  # Use original query for reranking (better semantic understanding)
+                chunks=candidate_pool,
+                top_k=len(candidate_pool),
+            )
+            # Store reranked results for caching
+            results_to_cache = reranked_candidates
+            final_chunks = reranked_candidates[page_start_idx:page_end_idx]
+            logger.info(
+                "After reranking - page candidates: %s", [chunk.chunk_id for chunk in final_chunks]
+            )
+        else:
+            # Store non-reranked results for caching
+            results_to_cache = initial_chunk_results
+            final_chunks = initial_chunk_results[page_start_idx:page_end_idx]
+
+        if source_id:
+            for chunk in final_chunks:
+                if not chunk.source_id:
+                    chunk.source_id = source_id
+
+        total_results = len(initial_chunk_results)
+        answer_service = LLMAnswerService()
+        llm_answer = answer_service.generate_answer(
+            llm_service=embedding_service,
+            llm_model_name=llm_model,
+            query=search_query,  # Use original query for LLM answer generation (better context)
+            chunks=final_chunks,
+            total_results=total_results,
+        )
+
+        total_pages = (total_results + effective_top_k - 1) // effective_top_k if effective_top_k > 0 else 1
+        
+        # Cache the results (post-reranking if enabled) for consistent retrieval behavior
+        try:
+            cache_data = [chunk.model_dump() for chunk in results_to_cache]
+            cache_success = cache_service.set(cache_key, cache_data)
+            if cache_success:
+                metrics_tracker.record_cache_set(tenant_id=tenant_id)
+                logger.info(f"Cached {len(cache_data)} results (reranked={rerank_chunks_enabled}) for future requests")
+            else:
+                logger.warning("Failed to cache retrieval results")
+        except Exception as cache_error:
+            logger.error(f"Error caching results: {cache_error}", exc_info=True)
+            metrics_tracker.record_cache_error(tenant_id=tenant_id)
+
+        return RetrievalResponse(
+            search_query=search_query,
+            chunks=final_chunks,
+            total_results=total_results,
+            current_page=current_page,
+            chunks_per_page=effective_top_k,
+            total_pages=total_pages,
+            llm_response=llm_answer,
+            metadata={
+                "ingestion_id": ingestion_id,
+                "tenant_id": tenant_id,
+                "classification_context": classification_context,
+                "language": language,
+                "collection_name": collection_name,
+                "retrieval_method": retrieval_method,
+                "default_top_k": default_top_k,
+                "effective_top_k": effective_top_k,
+                "candidate_k": candidate_k,
+                "multiplication_factor": multiplication_factor,
+                "llm_reranked": rerank_chunks_enabled,
+                "cache_hit": False,
+                "cache_lookup_latency_ms": round(cache_lookup_timer.elapsed_ms, 2),
+                "retrieval_latency_ms": round(retrieval_timer.elapsed_ms, 2),
+                **({"source_id": source_id, "project_id": source_id} if source_id else {}),
+            },
+        )
+
+    except Exception as e:
+        logger.error(f"Error in retrieve_documents: {e!s}", exc_info=True)
+        raise HTTPException(status_code=500, detail=str(e))
+
+
+# ============================================================
+# Project Endpoints
+# ============================================================
+
+
+@app.post(
+    "/v1/projects/init",
+    response_model=ProjectInitResponse,
+    responses=PROJECT_INIT_RESPONSES,
+    status_code=201,
+)
+async def initialize_project(
+    request: ProjectInitRequest,
+    authorization: TokenClaims = Depends(get_token_claims),
+    tenant_id: str = Header(..., alias="tenant-id", description="Tenant ID (e.g., EMtenant1)"),
+    classification_context: str = Header(
+        ..., alias="classification-context", description="Classification context (e.g., SOP, RFP)"
+    ),
+    language: str = Header(..., description="Language code (e.g., EN)"),
+    trace_id: str | None = Header(
+        None, alias="trace-id", description="Trace ID for request tracking"
+    ),
+    x_product_caller: str | None = Header(
+        None, alias="x-productCaller", description="Product caller identifier (optional)"
+    ),
+    x_transaction_id: str | None = Header(
+        None, alias="x-transactionId", description="Transaction ID (optional)"
+    ),
+):
+    """
+    Initialize a new project with a dedicated Milvus vector collection.
+
+    This endpoint provisions an isolated enterprise memory space for a project and enforces
+    referential integrity. The (tenant-id, classification-context) pair must exist
+    in tenant_configs before a project can be created.
+
+    Processing flow:
+    1. Validates that (tenant-id, classification-context) exists in tenant_configs
+    2. Checks for duplicate projects (same name + tenant + context + language)
+    3. Generates a unique project_id and Milvus collection name
+    4. Creates a dedicated Milvus collection for the project
+    5. Persists project metadata to PostgreSQL
+    6. If the DB insert fails after Milvus creation, the orphaned collection is automatically rolled back (dropped)
+
+    Classification context and language are taken from headers.
+
+    Error responses:
+    - 400: Missing required fields or invalid input
+    - 404: Tenant configuration not found. Register the tenant in tenant_configs first.
+    - 409: Duplicate project with identical name, tenant, context, and language already exists.
+    - 422: (tenant_id, classification_context) violates the foreign key constraint on the projects table.
+    - 500: Milvus collection creation failed or unexpected database error.
+    """
+    try:
+        # Validate header parameters
+        tenant_id = InputValidator.validate_tenant_id(tenant_id)
+        classification_context = InputValidator.validate_classification_context(
+            classification_context
+        )
+        language = InputValidator.validate_language(language)
+
+        # Validate optional headers
+        trace_id = InputValidator.validate_trace_id(trace_id) if trace_id else None
+        x_product_caller = InputValidator.validate_product_caller(x_product_caller)
+        x_transaction_id = (
+            InputValidator.validate_optional_identifier(x_transaction_id, "x-transactionId")
+            if x_transaction_id
+            else None
+        )
+        project_service = ProjectService()
+        try:
+            response = await project_service.initialize_project(
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                request=request,
+                trace_id=trace_id,
+            )
+            return response
+        finally:
+            project_service.close()
+
+    except ValueError as ve:
+        error_msg = str(ve)
+        # Distinguish FK / tenant-not-found errors (422) from duplicate project errors (409)
+        if "does not exist in tenant_configs" in error_msg:
+            logger.error(f"FK violation in project init: {error_msg}")
+            raise HTTPException(status_code=422, detail=error_msg)
+        logger.error(f"Duplicate project error in project init: {error_msg}")
+        raise HTTPException(status_code=409, detail=error_msg)
+    except RuntimeError as re:
+        logger.error(f"Runtime error in project init: {re!s}")
+        raise HTTPException(status_code=500, detail=str(re))
+    except HTTPException:
+        raise
+    except Exception as e:
+        logger.error(f"Error in initialize_project: {e!s}", exc_info=True)
+        raise HTTPException(status_code=500, detail=f"Internal server error: {e!s}")
+
+
+# Redis Endpoints (for testing and monitoring purposes)
+
+@app.get("/metrics/cache")
+async def cache_metrics(
+    authorization: TokenClaims = Depends(get_token_claims),
+    tenant_id: Optional[str] = Header(None, alias="tenant-id", description="Optional tenant ID for tenant-specific metrics"),
+    trace_id: str | None = Header(
+        None, alias="trace-id", description="Trace ID for request tracking"
+    ),
+    x_product_caller: str | None = Header(
+        None, alias="x-productCaller", description="Product caller identifier (optional)"
+    ),
+    x_transaction_id: str | None = Header(
+        None, alias="x-transactionId", description="Transaction ID (optional)"
+    ),
+):
+    """
+    Cache metrics endpoint
+    
+    Returns performance metrics for the cache including:
+    - Cache hit rate
+    - Cache miss rate
+    - Average latencies
+    - Operation counts
+    
+    If tenant_id header is provided, returns tenant-specific metrics.
+    Otherwise, returns global metrics for all tenants.
+    
+    These metrics are useful for monitoring cache effectiveness and
+    tuning cache configuration.
+    """
+    try:
+        # Validate optional headers
+        if tenant_id:
+            tenant_id = InputValidator.validate_tenant_id(tenant_id)
+        
+        trace_id = InputValidator.validate_trace_id(trace_id) if trace_id else None
+        x_product_caller = InputValidator.validate_product_caller(x_product_caller)
+        x_transaction_id = (
+            InputValidator.validate_optional_identifier(x_transaction_id, "x-transactionId")
+            if x_transaction_id
+            else None
+        )
+        
+        metrics_tracker = get_cache_metrics_tracker()
+        
+        if tenant_id:
+            # Get tenant-specific metrics
+            metrics = metrics_tracker.get_tenant_metrics(tenant_id)
+            scope = f"tenant: {tenant_id}"
+        else:
+            # Get global metrics
+            metrics = metrics_tracker.get_metrics()
+            scope = "global (all tenants)"
+        
+        return {
+            "service": "Redis Cache Metrics",
+            "timestamp": datetime.utcnow().isoformat(),
+            "scope": scope,
+            "metrics": metrics,
+        }
+    except HTTPException:
+        # Preserve HTTPException status codes (e.g., validation 4xx) by re-raising them
+        raise
+    except Exception as e:
+        logger.error(f"Error retrieving cache metrics: {e}", exc_info=True)
+        raise HTTPException(
+            status_code=500,
+            detail=f"Failed to retrieve cache metrics: {str(e)}"
+        )
+    
+
+@app.post("/metrics/cache/reset")
+async def reset_cache_metrics(
+    authorization: TokenClaims = Depends(get_token_claims),
+    tenant_id: Optional[str] = Header(None, alias="tenant-id", description="Optional tenant ID to reset tenant-specific metrics"),
+    trace_id: str | None = Header(
+        None, alias="trace-id", description="Trace ID for request tracking"
+    ),
+    x_product_caller: str | None = Header(
+        None, alias="x-productCaller", description="Product caller identifier (optional)"
+    ),
+    x_transaction_id: str | None = Header(
+        None, alias="x-transactionId", description="Transaction ID (optional)"
+    ),
+):
+    """
+    Reset cache metrics
+    
+    If tenant_id header is provided, resets only that tenant's metrics.
+    Otherwise, resets all global metrics.
+    
+    Useful for testing or starting fresh measurement periods.
+    """
+    try:
+        # Validate optional headers
+        if tenant_id:
+            tenant_id = InputValidator.validate_tenant_id(tenant_id)
+        
+        trace_id = InputValidator.validate_trace_id(trace_id) if trace_id else None
+        x_product_caller = InputValidator.validate_product_caller(x_product_caller)
+        x_transaction_id = (
+            InputValidator.validate_optional_identifier(x_transaction_id, "x-transactionId")
+            if x_transaction_id
+            else None
+        )
+        
+        metrics_tracker = get_cache_metrics_tracker()
+        
+        if tenant_id:
+            metrics_tracker.reset_tenant_metrics(tenant_id)
+            scope = f"tenant: {tenant_id}"
+        else:
+            metrics_tracker.reset_metrics()
+            scope = "global (all tenants)"
+        
+        return {
+            "service": "Redis Cache Metrics",
+            "timestamp": datetime.utcnow().isoformat(),
+            "status": "reset_successful",
+            "scope": scope,
+            "message": f"Cache metrics have been reset for {scope}",
+        }
+    except HTTPException:
+        # Preserve HTTPException status codes (e.g., validation 4xx) by re-raising them
+        raise
+    except Exception as e:
+        logger.error(f"Error resetting cache metrics: {e}", exc_info=True)
+        raise HTTPException(
+            status_code=500,
+            detail=f"Failed to reset cache metrics: {str(e)}"
+        )
+
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host="0.0.0.0", port=8000)

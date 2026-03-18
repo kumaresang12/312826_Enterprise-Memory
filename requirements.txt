@@ -1,0 +1,68 @@
+# Enterprise Memory ETL System - Requirements
+# Optimized for Docker - removed heavy ML dependencies
+
+# FastAPI Framework
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.6
+
+# Database & ORM
+sqlalchemy>=2.0.25
+psycopg2-binary>=2.9.10
+pgvector>=0.2.4
+alembic>=1.13.1
+
+# Caching
+redis>=5.0.0
+
+# Message Queue & Event Streaming
+kafka-python>=2.0.2
+aiokafka>=0.9.0
+
+# Object Storage
+minio>=7.2.0
+
+# Vector Database
+pymilvus[model]
+
+# Document Processing
+PyMuPDF>=1.24.0
+openpyxl
+python-pptx>=0.6.23
+beautifulsoup4>=4.12.0
+pdf2image>=1.17.0
+pytesseract>=0.3.10
+
+# NLP & ML
+numpy>=2.0.0  # Python 3.13 has pre-built wheels for numpy 2.x
+nltk==3.9.2
+# bertopic>=0.16.0
+scikit-learn>=1.5.0
+scipy>=1.14.0
+
+tiktoken>=0.8.0
+
+# Data Validation & Serialization
+pydantic>=2.10.0
+
+Pillow>=10.0.0
+
+# HTTP Client
+httpx>=0.26.0
+requests>=2.31.0
+
+# JWT / Auth
+PyJWT[crypto]>=2.8.0
+
+# Logging & Observability
+python-json-logger>=2.0.7
+structlog>=24.4.0
+
+# Utilities
+python-dotenv>=1.0.0
+
+# Async Support
+aioredis>=2.0.1
+# Testing (optional)
+pytest>=7.4.4
+pytest-asyncio>=0.23.3
