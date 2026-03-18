@@ -1,0 +1,232 @@
+"""
+Repository for project database operations
+Handles CRUD operations for the projects table
+"""
+
+from sqlalchemy.orm import Session
+from sqlalchemy import text
+from sqlalchemy.exc import IntegrityError
+from typing import Optional, List, Dict, Any
+from datetime import datetime
+import logging
+
+from src.reinvention_ai_enterprise_memory.config.database import SessionLocal, ProjectsTable
+
+logger = logging.getLogger(__name__)
+
+
+class ProjectRepository:
+    """Repository for project operations"""
+
+    def __init__(self):
+        self.db: Session = SessionLocal()
+
+    def create_project(
+        self,
+        project_id: str,
+        project_name: str,
+        tenant_id: str,
+        classification_context: str,
+        language: str,
+        milvus_collection_name: str,
+        embedding_dimension: int = 1024,
+        description: Optional[str] = None
+    ) -> bool:
+        """
+        Create a new project record in the database.
+
+        Args:
+            project_id: Unique project identifier
+            project_name: Name of the project
+            tenant_id: Tenant identifier
+            classification_context: Classification context
+            language: Language code
+            milvus_collection_name: Name of the dedicated Milvus collection
+            embedding_dimension: Embedding vector dimension (default 1024)
+            description: Optional project description
+
+        Returns:
+            True if successful, False otherwise
+        """
+        try:
+            now = datetime.utcnow()
+
+            project = ProjectsTable(
+                project_id=project_id,
+                project_name=project_name,
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                milvus_collection_name=milvus_collection_name,
+                embedding_dimension=embedding_dimension,
+                status="ACTIVE",
+                description=description,
+                created_at=now,
+                updated_at=now
+            )
+
+            self.db.add(project)
+            self.db.commit()
+            logger.info(f"Project created in database: {project_id} -> {milvus_collection_name}")
+            return True
+
+        # Catch FK violations from the tenant_configs foreign key constraint separately
+        # so callers receive a clear error instead of a silent False
+        except IntegrityError as e:
+            self.db.rollback()
+            error_msg = str(e.orig) if e.orig else str(e)
+            # Surface foreign key violations with an actionable message
+            if "fk_projects_tenant" in error_msg or "foreign key" in error_msg.lower():
+                logger.error(
+                    f"FK violation creating project '{project_id}': "
+                    f"(tenant_id='{tenant_id}', classification_context='{classification_context}') "
+                    f"does not exist in tenant_configs."
+                )
+                raise ValueError(
+                    f"Cannot create project: tenant_id '{tenant_id}' with "
+                    f"classification_context '{classification_context}' does not exist "
+                    f"in tenant_configs. Register the tenant configuration first."
+                ) from e
+            # Surface unique-constraint violations (race-condition duplicate) with a
+            # clear message so the service layer can roll back Milvus and return 409.
+            if "uq_projects_active_name_tenant_context_language" in error_msg or (
+                "unique" in error_msg.lower() and "project" in error_msg.lower()
+            ):
+                logger.warning(
+                    f"Unique constraint violation creating project '{project_name}' for "
+                    f"tenant '{tenant_id}' — concurrent duplicate detected."
+                )
+                raise ValueError(
+                    f"A project with name '{project_name}' already exists for "
+                    f"tenant '{tenant_id}', context '{classification_context}', "
+                    f"language '{language}'"
+                ) from e
+            logger.error(f"Integrity error creating project: {error_msg}", exc_info=True)
+            raise
+
+        except Exception as e:
+            logger.error(f"Error creating project: {str(e)}", exc_info=True)
+            try:
+                self.db.rollback()
+            except Exception as rollback_error:
+                logger.error(f"Failed to rollback transaction: {str(rollback_error)}", exc_info=True)
+            return False
+
+    def get_project_by_id(self, project_id: str) -> Optional[ProjectsTable]:
+        """
+        Get a project by its project_id.
+
+        Args:
+            project_id: Project identifier
+
+        Returns:
+            ProjectsTable ORM object or None if not found
+        """
+        try:
+            project = self.db.query(ProjectsTable).filter(
+                ProjectsTable.project_id == project_id
+            ).first()
+
+            return project
+
+        except Exception as e:
+            logger.error(f"Error getting project {project_id}: {str(e)}", exc_info=True)
+            return None
+
+    def get_projects_by_tenant(
+        self,
+        tenant_id: str,
+        status: Optional[str] = None
+    ) -> List[ProjectsTable]:
+        """
+        Get all projects for a tenant, optionally filtered by status.
+
+        Args:
+            tenant_id: Tenant identifier
+            status: Optional status filter (e.g., 'ACTIVE')
+
+        Returns:
+            List of ProjectsTable ORM objects
+        """
+        try:
+            query = self.db.query(ProjectsTable).filter(
+                ProjectsTable.tenant_id == tenant_id
+            )
+
+            if status:
+                query = query.filter(ProjectsTable.status == status)
+
+            query = query.order_by(ProjectsTable.created_at.desc())
+            return query.all()
+
+        except Exception as e:
+            logger.error(f"Error listing projects for tenant {tenant_id}: {str(e)}", exc_info=True)
+            return []
+
+    def check_duplicate_project(
+        self,
+        project_name: str,
+        tenant_id: str,
+        classification_context: str,
+        language: str
+    ) -> bool:
+        """
+        Check if a project with the same name, tenant, context, and language already exists.
+
+        Args:
+            project_name: Project name
+            tenant_id: Tenant identifier
+            classification_context: Classification context
+            language: Language code
+
+        Returns:
+            True if duplicate exists, False otherwise
+        """
+        try:
+            existing = self.db.query(ProjectsTable).filter(
+                ProjectsTable.project_name == project_name,
+                ProjectsTable.tenant_id == tenant_id,
+                ProjectsTable.classification_context == classification_context,
+                ProjectsTable.language == language,
+                ProjectsTable.status == "ACTIVE"
+            ).first()
+
+            return existing is not None
+
+        except Exception as e:
+            logger.error(f"Error checking duplicate project: {str(e)}", exc_info=True)
+            raise
+
+    def get_collection_name_by_project_id(self, project_id: str) -> Optional[str]:
+        """
+        Resolve project_id to its Milvus collection name.
+        Only returns collection names for ACTIVE projects.
+
+        Args:
+            project_id: Project identifier
+
+        Returns:
+            Milvus collection name or None if not found / inactive
+        """
+        try:
+            project = self.db.query(ProjectsTable).filter(
+                ProjectsTable.project_id == project_id,
+                ProjectsTable.status == "ACTIVE"
+            ).first()
+
+            if not project:
+                logger.warning(f"No active project found for project_id: {project_id}")
+                return None
+
+            return project.milvus_collection_name
+
+        except Exception as e:
+            logger.error(f"Error resolving collection name for project {project_id}: {str(e)}", exc_info=True)
+            return None
+
+    def close(self):
+        """Close the database session"""
+        try:
+            self.db.close()
+        except Exception as e:
+            logger.error(f"Error closing database session: {str(e)}")

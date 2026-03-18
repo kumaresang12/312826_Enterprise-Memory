@@ -1,0 +1,468 @@
+version: '3.9'
+
+services:
+  # ============================================================================
+  # PostgreSQL Database for LiteLLM
+  # ============================================================================
+  litellm-postgres:
+    image: postgres:15
+    restart: unless-stopped
+    container_name: litellm-db
+    env_file:
+      - .env
+    volumes:
+      - postgres_litellm_data:/var/lib/postgresql/data
+    ports:
+      - '5433:5432'
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres -d litellm -p 5432']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    networks:
+      - em_network
+
+  # ============================================================================
+  # LiteLLM Proxy Server
+  # ============================================================================
+  litellm:
+    image: docker.litellm.ai/berriai/litellm:main-stable
+    restart: unless-stopped
+    container_name: litellm-proxy
+    depends_on:
+      litellm-postgres:
+        condition: service_healthy
+
+    volumes:
+      - ./dev_setup/litellm.yaml:/app/config.yaml:ro
+
+    env_file:
+      - .env
+
+    environment:
+      # LiteLLM Configuration
+      DATABASE_URL: postgresql://postgres:postgres@litellm-postgres:5432/litellm
+      LITELLM_MASTER_KEY: litellm-master-key-2026
+      LITELLM_SALT_KEY: enterprise-memory-salt-key-2026
+      UI_USERNAME: litellm-admin
+      UI_PASSWORD: admin-litellm
+      STORE_MODEL_IN_DB: True
+      LITELLM_LOG: INFO
+    ports:
+      - '4000:4000'
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'python3 -c "import urllib.request; urllib.request.urlopen(''http://localhost:4000/'')" || exit 1'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    networks:
+      - em_network
+
+  # ============================================================================
+  # Redis - Short-term cache and queuing
+  # ============================================================================
+  redis:
+    image: redis:7-alpine
+    container_name: em_redis
+    ports:
+      - '6379:6379'
+    env_file:
+      - .env
+    volumes:
+      - redis_data:/data
+    networks:
+      - em_network
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================================
+  # Kafka - Event streaming for document ingestion (KRaft mode - no Zookeeper)
+  # ============================================================================
+  kafka:
+    image: confluentinc/cp-kafka:7.9.0
+    container_name: em_kafka
+    hostname: kafka
+    restart: unless-stopped
+    environment:
+      # KRaft mode configuration
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@kafka:9094
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      # Listeners configuration
+      KAFKA_LISTENERS: PLAINTEXT://kafka:9092,CONTROLLER://kafka:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,CONTROLLER:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      # Cluster configuration
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: 'true'
+      # Storage configuration
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_LOG_RETENTION_HOURS: 168
+      KAFKA_LOG_SEGMENT_BYTES: 1073741824
+      KAFKA_MESSAGE_MAX_BYTES: 104857600
+      KAFKA_REPLICA_FETCH_MAX_BYTES: 104857600
+      KAFKA_NUM_PARTITIONS: 3
+      # KRaft metadata configuration
+      CLUSTER_ID: MkU3OEVBNTcwNTJENDM2Qk
+    ports:
+      - '9092:9092'
+      - '9093:9093'
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    networks:
+      - em_network
+    healthcheck:
+      test: ['CMD-SHELL', 'kafka-broker-api-versions --bootstrap-server kafka:9092 || exit 1']
+      interval: 10s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+
+  # ============================================================================
+  # Kafka - Event streaming for document injection
+  # ============================================================================
+  # Kafka and Zookeeper services removed (not required for now)
+
+  # ============================================================================
+  # Milvus Vector Database - Semantic search with BM25 support
+  # ============================================================================
+
+  # etcd - Distributed configuration for Milvus
+  etcd:
+    container_name: milvus-etcd
+    image: quay.io/coreos/etcd:v3.5.25
+    restart: unless-stopped
+    environment:
+      - ETCD_AUTO_COMPACTION_MODE=revision
+      - ETCD_AUTO_COMPACTION_RETENTION=1000
+      - ETCD_QUOTA_BACKEND_BYTES=4294967296
+      - ETCD_SNAPSHOT_COUNT=50000
+    volumes:
+      - etcd_data:/etcd
+    command: etcd -advertise-client-urls=http://etcd:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+    healthcheck:
+      test: ['CMD', 'etcdctl', 'endpoint', 'health']
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    networks:
+      - em_network
+
+  # MinIO for Milvus (separate from document storage MinIO)
+  milvus-minio:
+    container_name: milvus-minio
+    image: minio/minio:RELEASE.2024-12-18T13-15-44Z
+    restart: unless-stopped
+    environment:
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+    ports:
+      - '9002:9000'
+      - '9003:9001'
+    volumes:
+      - milvus_minio_data:/minio_data
+    command: minio server /minio_data --console-address ":9001"
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:9000/minio/health/live']
+      interval: 30s
+      timeout: 20s
+      retries: 3
+    networks:
+      - em_network
+
+  # Milvus Standalone - Vector database for embeddings
+  milvus:
+    container_name: milvus-standalone
+    image: milvusdb/milvus:v2.6.9
+    restart: unless-stopped
+    command: ['milvus', 'run', 'standalone']
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: milvus-minio:9000
+      MQ_TYPE: woodpecker
+      COMMON_SECURITY_ENABLED: 'true'
+      COMMON_SECURITY_API_KEY: milvus-enterprise-memory-token-2026
+    volumes:
+      - milvus_data:/var/lib/milvus
+    ports:
+      - '19530:19530'
+      - '9091:9091'
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:9091/healthz']
+      interval: 30s
+      start_period: 90s
+      timeout: 20s
+      retries: 3
+    depends_on:
+      etcd:
+        condition: service_healthy
+      milvus-minio:
+        condition: service_healthy
+    networks:
+      - em_network
+
+  # ============================================================================
+  # MinIO - Document storage
+  # ============================================================================
+  minio:
+    image: minio/minio:latest
+    container_name: em_minio
+    env_file:
+      - .env
+    ports:
+      - '9000:9000'
+      - '9001:9001'
+    volumes:
+      - minio_data:/minio_data
+    networks:
+      - em_network
+    command: server /minio_data --console-address ":9001"
+    healthcheck:
+      test: ['CMD', 'curl', '-f', 'http://localhost:9000/minio/health/live']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================================
+  # PostgreSQL - Raw data and metadata storage
+  # ============================================================================
+  postgres:
+    image: postgres:16-alpine
+    container_name: em_postgres
+    env_file:
+      - .env
+    ports:
+      - '5432:5432'
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - em_network
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U postgres']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ============================================================================
+  # FastAPI Application
+  # ============================================================================
+  app:
+    build: .
+    container_name: em_app
+    depends_on:
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      litellm:
+        condition: service_healthy
+      milvus:
+        condition: service_healthy
+      kafka:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      # Milvus Configuration for BM25 and vector search
+      MILVUS_URL: http://milvus:19530
+      MILVUS_TOKEN: milvus-enterprise-memory-token-2026
+      MILVUS_DB: default
+      # Kafka Configuration
+      KAFKA_ENABLED: 'true'
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_TOPIC_INGESTION: document.ingestion.events
+      KAFKA_TOPIC_DLQ: document.ingestion.dlq
+
+    ports:
+      - '8000:8000'
+    volumes:
+      - ./src:/app/src
+      - ./.env:/app/.env
+    command:
+      [
+        'uvicorn',
+        'src.reinvention_ai_enterprise_memory.app:app',
+        '--host',
+        '0.0.0.0',
+        '--port',
+        '8000',
+        '--reload',
+      ]
+    networks:
+      - em_network
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+
+  # ============================================================================
+  # Kafka Consumer Services - Background document processing (3 instances)
+  # ============================================================================
+  kafka-consumer-1:
+    build: .
+    container_name: em_kafka_consumer_1
+    restart: unless-stopped
+    depends_on:
+      kafka:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      litellm:
+        condition: service_healthy
+      milvus:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      # Milvus Configuration
+      MILVUS_URL: http://milvus:19530
+      MILVUS_TOKEN: milvus-enterprise-memory-token-2026
+      MILVUS_DB: default
+      # Kafka Configuration
+      KAFKA_ENABLED: 'true'
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_CONSUMER_GROUP: enterprise-memory-ingestion-group
+      KAFKA_TOPIC_INGESTION: document.ingestion.events
+      KAFKA_TOPIC_DLQ: document.ingestion.dlq
+      # Consumer Identification
+      CONSUMER_ID: consumer-1
+    command:
+      - python
+      - -m
+      - src.reinvention_ai_enterprise_memory.services.kafka_consumer_service
+    volumes:
+      - ./src:/app/src
+      - ./.env:/app/.env
+    networks:
+      - em_network
+    healthcheck:
+      test: ['CMD-SHELL', 'ps aux | grep kafka_consumer_service | grep -v grep || exit 1']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+  kafka-consumer-2:
+    build: .
+    container_name: em_kafka_consumer_2
+    restart: unless-stopped
+    depends_on:
+      kafka:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      litellm:
+        condition: service_healthy
+      milvus:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      MILVUS_URL: http://milvus:19530
+      MILVUS_TOKEN: milvus-enterprise-memory-token-2026
+      MILVUS_DB: default
+      KAFKA_ENABLED: 'true'
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_CONSUMER_GROUP: enterprise-memory-ingestion-group
+      KAFKA_TOPIC_INGESTION: document.ingestion.events
+      KAFKA_TOPIC_DLQ: document.ingestion.dlq
+      CONSUMER_ID: consumer-2
+    command:
+      - python
+      - -m
+      - src.reinvention_ai_enterprise_memory.services.kafka_consumer_service
+    volumes:
+      - ./src:/app/src
+      - ./.env:/app/.env
+    networks:
+      - em_network
+    healthcheck:
+      test: ['CMD-SHELL', 'ps aux | grep kafka_consumer_service | grep -v grep || exit 1']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+  kafka-consumer-3:
+    build: .
+    container_name: em_kafka_consumer_3
+    restart: unless-stopped
+    depends_on:
+      kafka:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      minio:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      litellm:
+        condition: service_healthy
+      milvus:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      MILVUS_URL: http://milvus:19530
+      MILVUS_TOKEN: milvus-enterprise-memory-token-2026
+      MILVUS_DB: default
+      KAFKA_ENABLED: 'true'
+      KAFKA_BROKERS: kafka:9092
+      KAFKA_CONSUMER_GROUP: enterprise-memory-ingestion-group
+      KAFKA_TOPIC_INGESTION: document.ingestion.events
+      KAFKA_TOPIC_DLQ: document.ingestion.dlq
+      CONSUMER_ID: consumer-3
+    command:
+      - python
+      - -m
+      - src.reinvention_ai_enterprise_memory.services.kafka_consumer_service
+    volumes:
+      - ./src:/app/src
+      - ./.env:/app/.env
+    networks:
+      - em_network
+    healthcheck:
+      test: ['CMD-SHELL', 'ps aux | grep kafka_consumer_service | grep -v grep || exit 1']
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+  # ============================================================================
+  # Kafka Consumer Service - Background document processing
+  # ============================================================================
+  # kafka-consumer service removed (depends on Kafka)
+
+networks:
+  em_network:
+    driver: bridge
+
+volumes:
+  postgres_litellm_data:
+  redis_data:
+  kafka_data:
+  minio_data:
+  postgres_data:
+  etcd_data:
+  milvus_minio_data:
+  milvus_data:

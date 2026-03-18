@@ -1,0 +1,28 @@
+This is a sample text document for testing the Enterprise Memory ETL System.
+It contains multiple lines of text to simulate a real document.
+
+Standard Operating Procedure (SOP) Document
+-------------------------------------------
+
+Purpose:
+This document outlines the standard operating procedures for document ingestion
+and processing within the Enterprise Memory system.
+
+Process Overview:
+1. Document Upload - Users can upload documents in various formats
+2. Validation - System validates file format and size
+3. Processing - Document is chunked and embedded
+4. Storage - Chunks are stored in the vector database
+5. Retrieval - Documents can be retrieved and queried
+
+Quality Standards:
+- All documents must be properly formatted
+- File sizes should be within acceptable limits
+- Metadata must be complete and accurate
+
+Security Considerations:
+- All uploads require proper authentication
+- Tenant isolation must be maintained
+- Data encryption in transit and at rest
+
+This is a sample file for testing purposes.

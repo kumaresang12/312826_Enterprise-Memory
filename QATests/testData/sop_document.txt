@@ -1,0 +1,61 @@
+Standard Operating Procedure Document
+
+Title: Enterprise Memory System Operations
+Version: 1.0
+Effective Date: February 17, 2026
+
+1. PURPOSE AND SCOPE
+This Standard Operating Procedure (SOP) establishes guidelines for the operation,
+maintenance, and management of the Enterprise Memory ETL System.
+
+2. RESPONSIBILITIES
+2.1 System Administrators
+- Monitor system health and performance
+- Manage user access and permissions
+- Ensure data backup and recovery procedures
+- Handle system upgrades and maintenance
+
+2.2 End Users
+- Follow proper document upload procedures
+- Maintain data quality standards
+- Report issues promptly
+- Comply with security policies
+
+3. PROCEDURES
+3.1 Document Upload
+- Prepare documents in supported formats (TXT, DOC, PDF, XLSX)
+- Verify document quality and completeness
+- Access the ingestion API endpoint
+- Upload documents with proper metadata
+- Verify successful ingestion
+
+3.2 Document Retrieval
+- Use appropriate query parameters
+- Specify tenant and classification context
+- Review retrieved results
+- Validate accuracy of results
+
+3.3 Document Amendment
+- Identify the ingestion ID to amend
+- Prepare updated document
+- Submit amendment request
+- Verify version increment
+
+4. QUALITY ASSURANCE
+- All uploads must pass validation
+- Performance metrics must be monitored
+- Regular audits of stored data
+- Compliance with security standards
+
+5. TROUBLESHOOTING
+Common issues and resolutions:
+- File too large: Reduce file size or contact administrator
+- Invalid format: Convert to supported format
+- Authentication failure: Verify credentials and permissions
+- Timeout errors: Check network connectivity and system status
+
+6. DOCUMENT CONTROL
+This SOP should be reviewed quarterly and updated as needed.
+All changes must be approved by the system administrator.
+
+For questions or concerns, contact the Enterprise Memory support team.

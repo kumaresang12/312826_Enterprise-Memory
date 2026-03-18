@@ -1,0 +1,35 @@
+general_settings:
+  store_model_in_db: true
+
+database:
+  url: ${DATABASE_URL}
+
+proxy:
+  port: 4000
+
+litellm_settings:
+  drop_params: true
+
+# ==============================================================================
+# Amazon Bedrock (Wildcard Configuration)
+# ==============================================================================
+model_list:
+  # ---------------------------------------------------------------------------
+  # 🔹 Claude models (ALL Claude versions via Bedrock)
+  # ---------------------------------------------------------------------------
+  - model_name: bedrock-claude
+    litellm_params:
+      model: bedrock/anthropic.*
+      aws_region_name: ${AWS_REGION}
+      aws_access_key_id: ${AWS_ACCESS_KEY_ID}
+      aws_secret_access_key: ${AWS_SECRET_ACCESS_KEY}
+
+  # ---------------------------------------------------------------------------
+  # 🔹 Amazon Titan embeddings (ALL versions)
+  # ---------------------------------------------------------------------------
+  - model_name: bedrock-titan-embeddings
+    litellm_params:
+      model: bedrock/amazon.titan-embed-*
+      aws_region_name: ${AWS_REGION}
+      aws_access_key_id: ${AWS_ACCESS_KEY_ID}
+      aws_secret_access_key: ${AWS_SECRET_ACCESS_KEY}

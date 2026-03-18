@@ -1,0 +1,123 @@
+version: "3.9"
+
+services:
+  # Etcd - Dependency for Milvus (Windows needs external etcd for stability)
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.5
+    container_name: milvus-etcd
+    environment:
+      - ETCD_AUTO_COMPACTION_MODE=revision
+      - ETCD_AUTO_COMPACTION_RETENTION=1000
+      - ETCD_QUOTA_BACKEND_BYTES=4294967296
+      - ETCD_SNAPSHOT_COUNT=50000
+    ports:
+      - "2379:2379"
+      - "2380:2380"
+    volumes:
+      - etcd_data:/etcd
+    command: etcd -advertise-client-urls=http://127.0.0.1:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+    healthcheck:
+      test: ["CMD", "etcdctl", "--endpoints=127.0.0.1:2379", "endpoint", "health"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    networks:
+      - mem006-network
+    platform: linux/amd64
+
+  # Milvus Vector Database - Using external etcd for Windows stability
+  milvus:
+    image: milvusdb/milvus:v2.3.5
+    container_name: milvus-standalone
+    command: milvus run standalone
+    depends_on:
+      etcd:
+        condition: service_healthy
+    ports:
+      - "19530:19530"
+      - "9091:9091"
+    environment:
+      COMMON_STORAGETYPE: local
+      # Point to external etcd instead of embedded
+      ETCD_ENDPOINTS: etcd:2379
+      # Stability settings for Windows/WSL2
+      GOMAXPROCS: "2"
+      GOGC: "80"     
+      GOMEMLIMIT: "1GiB"  
+      # Milvus-specific tuning
+      COMMON_RETENTIONLOGLEVEL: "info"
+      QUERYNODE_QUERYCOORD_ADDR: "milvus:33322"
+    volumes:
+      - milvus_data:/var/lib/milvus
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 90s  # Even longer for etcd init
+    networks:
+      - mem006-network
+    platform: linux/amd64
+    deploy:
+      resources:
+        limits:
+          cpus: "1"
+          memory: 1500M
+        reservations:
+          cpus: "0.5"
+          memory: 1G
+
+  # Memory ACL Application
+  mem006-spike:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mem006-spike
+    depends_on:
+      milvus:
+        condition: service_healthy
+    volumes:
+      # Mount current directory → access all outputs and deployment configs
+      - .:/app
+    environment:
+      - PYTHONUNBUFFERED=1          # Get logs immediately
+      - PYTHONDONTWRITEBYTECODE=1   # No .pyc files clutter
+      - MILVUS_HOST=milvus          # Milvus service hostname
+      - MILVUS_PORT=19530           # Milvus service port
+    tty: true                       # Better for interactive debugging
+    
+    # Resource limits for testing
+    deploy:
+      resources:
+        limits:
+          cpus: '2'
+          memory: 2G
+        reservations:
+          cpus: '1'
+          memory: 1G
+    
+    networks:
+      - mem006-network
+    
+    # Outputs generated in /app:
+    # - 7 PNG charts (01_overhead_analysis.png through 07_performance_dashboard.png)
+    # - audit.log (JSON audit trail)
+    # - htmlcov/ (test coverage report)
+    # - .coverage (coverage data file)
+    # - deployment tracking logs
+    
+    # Health check for container orchestration
+    healthcheck:
+      test: ["CMD", "python", "-c", "import pymilvus, numpy, matplotlib; print('OK')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+
+networks:
+  mem006-network:
+    driver: bridge
+
+volumes:
+  etcd_data:
+  milvus_data:

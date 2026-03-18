@@ -1,0 +1,711 @@
+openapi: 3.0.3
+info:
+  title: Enterprise Memory ETL System API
+  description: |
+    Production-grade ETL system for document ingestion and retrieval with dynamic multi-tenancy support.
+
+    ## Features
+    - **Multi-Tenancy**: Dynamic table naming per tenant/context/language
+    - **Version Control**: Support for document amendments with version tracking
+    - **Vector Search**: Semantic similarity search using pgvector
+    - **Batch Processing**: Single or batch file ingestion
+    - **Source Tracking**: Optional source/use case identifier tracking
+    - **Authentication**: Authorization header provisioned for future JWT/OAuth
+    - **Distributed Tracing**: Support for transaction tracking headers
+
+    ## Dynamic Table Naming
+    - Ingestion tables: `{tenant_id}_{classification_context}_{language}_Ingestions`
+    - Chunks tables: `{tenant_id}_{classification_context}_{language}_Ingestions_Chunks`
+    - Example: `EMtenant1_SOP_EN_Ingestions`
+
+    ## Authentication
+    The `authorization` header is currently provisioned but accepts any value for future JWT/OAuth implementation.
+  version: 2.0.0
+  contact:
+    name: Enterprise Memory Team
+    email: support@enterprisememory.com
+  license:
+    name: Proprietary
+
+servers:
+  - url: http://localhost:8000
+    description: Local development server
+  - url: https://api.enterprisememory.com
+    description: Production server
+
+tags:
+  - name: Health
+    description: Health check and service information
+  - name: Ingestion
+    description: Document ingestion operations
+  - name: Retrieval
+    description: Document retrieval and similarity search
+
+paths:
+  /:
+    get:
+      tags:
+        - Health
+      summary: Health check
+      description: Returns service health status and configuration information
+      operationId: healthCheck
+      responses:
+        '200':
+          description: Service is healthy
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  service:
+                    type: string
+                    example: Enterprise Memory ETL System
+                  status:
+                    type: string
+                    example: healthy
+                  version:
+                    type: string
+                    example: 2.0.0
+                  architecture:
+                    type: string
+                    example: Dynamic Table Naming per Tenant/Context/Language
+                  database:
+                    type: string
+                    example: AWS RDS PostgreSQL (Manual Table Management)
+
+  /v1/ingestions:
+    post:
+      tags:
+        - Ingestion
+      summary: Create document ingestion
+      description: |
+        Ingest single or multiple documents with multi-tenancy support.
+
+        ## Modes
+        - **Single File**: Upload one file, returns one ingestion_id
+        - **Batch Mode**: Upload multiple files, returns list of ingestion_ids
+
+        ## Versioning
+        To create a new version of an existing document, provide the `ingestion_id` in the form data.
+
+        ## Source Tracking
+        Optionally provide `source_id` to track source/use case for the document.
+      operationId: createIngestion
+      parameters:
+        - $ref: '#/components/parameters/Authorization'
+        - $ref: '#/components/parameters/TenantId'
+        - $ref: '#/components/parameters/ClassificationContext'
+        - $ref: '#/components/parameters/Language'
+        - $ref: '#/components/parameters/TraceId'
+        - $ref: '#/components/parameters/XProductCaller'
+        - $ref: '#/components/parameters/XTransactionId'
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              required:
+                - files
+              properties:
+                files:
+                  type: array
+                  items:
+                    type: string
+                    format: binary
+                  description: Document file(s) to ingest (single or multiple)
+                ingestion_id:
+                  type: string
+                  description: Ingestion ID for versioning (creates new version of existing document)
+                  example: '123e4567-e89b-12d3-a456-426614174000'
+                source_id:
+                  type: string
+                  description: Source/use case identifier (optional)
+                  example: 'use-case-001'
+                batch_mode:
+                  type: boolean
+                  description: Whether this is a batch ingestion
+                  default: false
+            encoding:
+              files:
+                contentType: application/pdf, application/vnd.openxmlformats-officedocument.wordprocessingml.document, text/plain
+      responses:
+        '200':
+          description: Ingestion request created successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngestionResponse'
+              examples:
+                singleFile:
+                  summary: Single file ingestion
+                  value:
+                    ingestion_id: '123e4567-e89b-12d3-a456-426614174000'
+                    status: 'PENDING'
+                    message: 'Ingestion request created successfully'
+                    trace_id: '987fcdeb-51a2-43f1-b321-654321098765'
+                    created_at: '2026-01-19T10:30:00Z'
+                    filename: 'document.pdf'
+                    file_size: 2048576
+                batchFiles:
+                  summary: Batch file ingestion
+                  value:
+                    ingestion_id: '987fcdeb-51a2-43f1-b321-654321098765'
+                    status: 'PENDING'
+                    message: 'Batch ingestion created successfully with 3 file(s)'
+                    trace_id: '987fcdeb-51a2-43f1-b321-654321098765'
+                    created_at: '2026-01-19T10:30:00Z'
+                    batch_info:
+                      total_files: 3
+                      ingestions:
+                        - ingestion_id: '111e4567-e89b-12d3-a456-426614174001'
+                          filename: 'doc1.pdf'
+                          file_size: 1024000
+                          version: 1
+                          ingested_chunks_id: 'chunk-111'
+                          status: 'PENDING'
+                          table: 'EMtenant1_SOP_EN_Ingestions'
+                        - ingestion_id: '222e4567-e89b-12d3-a456-426614174002'
+                          filename: 'doc2.docx'
+                          file_size: 2048000
+                          version: 1
+                          ingested_chunks_id: 'chunk-222'
+                          status: 'PENDING'
+                          table: 'EMtenant1_SOP_EN_Ingestions'
+        '400':
+          description: Bad request - invalid parameters or missing files
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /v1/ingestions/{ingestion_id}:
+    get:
+      tags:
+        - Ingestion
+      summary: Get ingestion status
+      description: |
+        Retrieve the current status of an ingestion request.
+
+        ## Version Control
+        - Without `version` parameter: Returns latest version (is_latest=true)
+        - With `version` parameter: Returns specific version
+      operationId: getIngestionStatus
+      parameters:
+        - name: ingestion_id
+          in: path
+          required: true
+          description: The ingestion ID to query
+          schema:
+            type: string
+            example: '123e4567-e89b-12d3-a456-426614174000'
+        - name: version
+          in: query
+          required: false
+          description: Specific version number (optional, defaults to latest)
+          schema:
+            type: integer
+            minimum: 1
+            example: 2
+        - $ref: '#/components/parameters/Authorization'
+        - $ref: '#/components/parameters/TenantId'
+        - $ref: '#/components/parameters/ClassificationContext'
+        - $ref: '#/components/parameters/Language'
+        - $ref: '#/components/parameters/XProductCaller'
+        - $ref: '#/components/parameters/XTransactionId'
+      responses:
+        '200':
+          description: Ingestion status retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngestionResponse'
+              examples:
+                pending:
+                  summary: Pending ingestion
+                  value:
+                    ingestion_id: '123e4567-e89b-12d3-a456-426614174000'
+                    status: 'PENDING'
+                    message: 'Ingestion queued for processing'
+                    trace_id: '987fcdeb-51a2-43f1-b321-654321098765'
+                    created_at: '2026-01-19T10:30:00Z'
+                    filename: 'document.pdf'
+                    file_size: 2048576
+                completed:
+                  summary: Completed ingestion
+                  value:
+                    ingestion_id: '123e4567-e89b-12d3-a456-426614174000'
+                    status: 'COMPLETED'
+                    message: 'Ingestion completed successfully'
+                    trace_id: '987fcdeb-51a2-43f1-b321-654321098765'
+                    created_at: '2026-01-19T10:30:00Z'
+                    updated_at: '2026-01-19T10:32:15Z'
+                    completed_at: '2026-01-19T10:32:15Z'
+                    filename: 'document.pdf'
+                    file_size: 2048576
+                    total_chunks: 42
+                    total_topics: 5
+                failed:
+                  summary: Failed ingestion
+                  value:
+                    ingestion_id: '123e4567-e89b-12d3-a456-426614174000'
+                    status: 'FAILED'
+                    message: 'Ingestion failed'
+                    error_message: 'Failed to parse document: Invalid PDF format'
+                    trace_id: '987fcdeb-51a2-43f1-b321-654321098765'
+                    created_at: '2026-01-19T10:30:00Z'
+                    updated_at: '2026-01-19T10:31:45Z'
+        '404':
+          description: Ingestion not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /v1/retrieval:
+    post:
+      tags:
+        - Retrieval
+      summary: Retrieve similar documents
+      description: |
+        Perform vector similarity search using cosine similarity with pgvector.
+
+        ## Similarity Search
+        - Uses semantic embeddings to find similar chunks
+        - Configurable similarity threshold (0-100%)
+        - Optional source_id filtering
+        - Paginated results
+
+        ## Scoring
+        - Cosine similarity scores typically range from 0.0 to 1.0
+        - Converted to percentage (0-100%)
+        - 50-60% similarity is typical for good matches
+        - 70%+ similarity is very high (exact or near-exact match)
+      operationId: retrieveDocuments
+      parameters:
+        - $ref: '#/components/parameters/Authorization'
+        - $ref: '#/components/parameters/TenantId'
+        - $ref: '#/components/parameters/ClassificationContext'
+        - $ref: '#/components/parameters/Language'
+        - $ref: '#/components/parameters/XProductCaller'
+        - $ref: '#/components/parameters/XTransactionId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RetrievalRequest'
+            examples:
+              basic:
+                summary: Basic search query
+                value:
+                  search_query: 'What is the return policy?'
+                  next_token: 1
+                  chunk_limit: 5
+                  filter_criteria:
+                    similarity_percentage: 20.0
+              withSourceFilter:
+                summary: Search with source filter
+                value:
+                  search_query: 'What is the return policy?'
+                  next_token: 1
+                  chunk_limit: 10
+                  filter_criteria:
+                    similarity_percentage: 15.0
+                    source_id: 'use-case-001'
+              pagination:
+                summary: Paginated search (page 2)
+                value:
+                  search_query: 'What is the return policy?'
+                  next_token: 2
+                  chunk_limit: 5
+                  filter_criteria:
+                    similarity_percentage: 20.0
+      responses:
+        '200':
+          description: Similar chunks retrieved successfully
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetrievalResponse'
+              example:
+                search_query: 'What is the return policy?'
+                total_results: 12
+                current_page: 1
+                chunks_per_page: 5
+                total_pages: 3
+                chunks:
+                  - chunk_id: 'chunk-001'
+                    chunk_text: 'Our return policy allows customers to return items within 30 days of purchase with a valid receipt...'
+                    file_name: 'return_policy.pdf'
+                    source_id: 'use-case-001'
+                    page_number: 1
+                    topic_id: 1
+                    topic_name: 'Returns and Refunds'
+                    cosine_similarity: 0.5678
+                    similarity_percentage: 56.78
+                    version: 2
+                    ingestion_id: '123e4567-e89b-12d3-a456-426614174000'
+                  - chunk_id: 'chunk-002'
+                    chunk_text: 'To initiate a return, please contact customer service with your order number...'
+                    file_name: 'return_policy.pdf'
+                    source_id: 'use-case-001'
+                    page_number: 2
+                    topic_id: 1
+                    topic_name: 'Returns and Refunds'
+                    cosine_similarity: 0.5234
+                    similarity_percentage: 52.34
+                    version: 2
+                    ingestion_id: '123e4567-e89b-12d3-a456-426614174000'
+                metadata:
+                  execution_time_ms: 245
+                  embedding_model: 'cohere.embed-english-v3'
+        '400':
+          description: Bad request - invalid parameters
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+components:
+  parameters:
+    Authorization:
+      name: authorization
+      in: header
+      required: false
+      description: Authorization token (optional, future provisioned for JWT/OAuth)
+      schema:
+        type: string
+      example: 'Bearer test-token-123'
+
+    TenantId:
+      name: tenant-id
+      in: header
+      required: true
+      description: Tenant identifier (e.g., EMtenant1)
+      schema:
+        type: string
+      example: 'EMtenant1'
+
+    ClassificationContext:
+      name: classification-context
+      in: header
+      required: true
+      description: Classification context (e.g., SOP, FAQ, POLICY)
+      schema:
+        type: string
+      example: 'SOP'
+
+    Language:
+      name: language
+      in: header
+      required: true
+      description: Language code (e.g., EN, ES, FR)
+      schema:
+        type: string
+      example: 'EN'
+
+    TraceId:
+      name: trace-id
+      in: header
+      required: false
+      description: Trace ID for request tracking (auto-generated if not provided)
+      schema:
+        type: string
+      example: '987fcdeb-51a2-43f1-b321-654321098765'
+
+    XProductCaller:
+      name: x-productCaller
+      in: header
+      required: false
+      description: Product caller identifier (optional, for distributed system tracking)
+      schema:
+        type: string
+      example: 'api-gateway'
+
+    XTransactionId:
+      name: x-transactionId
+      in: header
+      required: false
+      description: Transaction ID (optional, for distributed transaction tracking)
+      schema:
+        type: string
+      example: 'txn-abc123-def456'
+
+  schemas:
+    IngestionStatus:
+      type: string
+      enum:
+        - PENDING
+        - PROCESSING
+        - COMPLETED
+        - FAILED
+      description: Current status of the ingestion process
+
+    IngestionResponse:
+      type: object
+      required:
+        - ingestion_id
+        - status
+        - created_at
+      properties:
+        ingestion_id:
+          type: string
+          description: Unique ingestion identifier (or batch ID for batch mode)
+          example: '123e4567-e89b-12d3-a456-426614174000'
+        status:
+          $ref: '#/components/schemas/IngestionStatus'
+        message:
+          type: string
+          description: Status message
+          example: 'Ingestion request created successfully'
+        trace_id:
+          type: string
+          description: Trace ID for request tracking
+          example: '987fcdeb-51a2-43f1-b321-654321098765'
+        created_at:
+          type: string
+          format: date-time
+          description: Creation timestamp (ISO 8601)
+          example: '2026-01-19T10:30:00Z'
+        updated_at:
+          type: string
+          format: date-time
+          description: Last update timestamp (ISO 8601)
+          example: '2026-01-19T10:32:15Z'
+        completed_at:
+          type: string
+          format: date-time
+          description: Completion timestamp (ISO 8601)
+          example: '2026-01-19T10:32:15Z'
+        error_message:
+          type: string
+          description: Error message if status is FAILED
+          example: 'Failed to parse document: Invalid PDF format'
+        filename:
+          type: string
+          description: Filename for single file ingestion
+          example: 'document.pdf'
+        file_size:
+          type: integer
+          description: File size in bytes for single file ingestion
+          example: 2048576
+        total_chunks:
+          type: integer
+          description: Total number of chunks processed
+          example: 42
+        total_topics:
+          type: integer
+          description: Total number of topics identified
+          example: 5
+        batch_info:
+          type: object
+          description: Batch ingestion information (only for batch mode)
+          properties:
+            total_files:
+              type: integer
+              example: 3
+            ingestions:
+              type: array
+              items:
+                type: object
+                properties:
+                  ingestion_id:
+                    type: string
+                  filename:
+                    type: string
+                  file_size:
+                    type: integer
+                  version:
+                    type: integer
+                  ingested_chunks_id:
+                    type: string
+                  status:
+                    type: string
+                  table:
+                    type: string
+        metadata:
+          type: object
+          description: Additional metadata
+          additionalProperties: true
+
+    FilterCriteria:
+      type: object
+      properties:
+        similarity_percentage:
+          type: number
+          format: float
+          minimum: 0.0
+          maximum: 100.0
+          default: 15.0
+          description: Minimum similarity percentage threshold (0-100%)
+          example: 20.0
+        source_id:
+          type: string
+          description: Filter by source/use case identifier (optional)
+          example: 'use-case-001'
+
+    RetrievalRequest:
+      type: object
+      required:
+        - search_query
+      properties:
+        search_query:
+          type: string
+          description: User's search query for semantic similarity search
+          example: 'What is the return policy?'
+        next_token:
+          type: integer
+          minimum: 1
+          default: 1
+          description: Page number for pagination
+          example: 1
+        chunk_limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+          default: 5
+          description: Number of chunks per page
+          example: 5
+        filter_criteria:
+          $ref: '#/components/schemas/FilterCriteria'
+
+    ChunkResult:
+      type: object
+      required:
+        - chunk_id
+        - chunk_text
+        - file_name
+        - cosine_similarity
+        - similarity_percentage
+        - version
+        - ingestion_id
+      properties:
+        chunk_id:
+          type: string
+          description: Unique chunk identifier
+          example: 'chunk-001'
+        chunk_text:
+          type: string
+          description: The actual text content of the chunk
+          example: 'Our return policy allows customers to return items within 30 days...'
+        file_name:
+          type: string
+          description: Name of the source file
+          example: 'return_policy.pdf'
+        source_id:
+          type: string
+          description: Source/use case identifier (if available)
+          example: 'use-case-001'
+        page_number:
+          type: integer
+          description: Page number in the original document
+          example: 1
+        topic_id:
+          type: integer
+          description: Topic identifier from topic modeling
+          example: 1
+        topic_name:
+          type: string
+          description: Human-readable topic name
+          example: 'Returns and Refunds'
+        cosine_similarity:
+          type: number
+          format: float
+          description: Cosine similarity score (0.0 to 1.0)
+          example: 0.5678
+        similarity_percentage:
+          type: number
+          format: float
+          description: Similarity score as percentage (0-100%)
+          example: 56.78
+        version:
+          type: integer
+          description: Document version number
+          example: 2
+        ingestion_id:
+          type: string
+          description: Associated ingestion ID
+          example: '123e4567-e89b-12d3-a456-426614174000'
+
+    RetrievalResponse:
+      type: object
+      required:
+        - search_query
+        - total_results
+        - current_page
+        - chunks_per_page
+        - total_pages
+        - chunks
+      properties:
+        search_query:
+          type: string
+          description: The original search query
+          example: 'What is the return policy?'
+        total_results:
+          type: integer
+          description: Total number of matching chunks across all pages
+          example: 12
+        current_page:
+          type: integer
+          description: Current page number
+          example: 1
+        chunks_per_page:
+          type: integer
+          description: Number of chunks per page
+          example: 5
+        total_pages:
+          type: integer
+          description: Total number of pages available
+          example: 3
+        chunks:
+          type: array
+          description: Array of matching chunk results
+          items:
+            $ref: '#/components/schemas/ChunkResult'
+        metadata:
+          type: object
+          description: Additional metadata (e.g., execution time)
+          additionalProperties: true
+          example:
+            execution_time_ms: 245
+            embedding_model: 'cohere.embed-english-v3'
+
+    ErrorResponse:
+      type: object
+      required:
+        - detail
+      properties:
+        detail:
+          type: string
+          description: Error message describing what went wrong
+          example: 'Ingestion not found for tenant EMtenant1'
+
+  securitySchemes:
+    BearerAuth:
+      type: http
+      scheme: bearer
+      description: |
+        Authorization header is currently provisioned but accepts any value.
+        Future implementation will require valid JWT/OAuth tokens.
+
+security:
+  - BearerAuth: []

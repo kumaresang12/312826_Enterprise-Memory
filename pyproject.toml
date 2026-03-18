@@ -1,0 +1,68 @@
+# ═══════════════════════════════════════════════════════════════════════════
+# @reinvention-ai/enterprise-memory
+# AI-powered enterprise knowledge and memory management
+# ═══════════════════════════════════════════════════════════════════════════
+
+[project]
+name = "reinvention-ai-enterprise-memory"
+version = "0.1.0"
+description = "AI-powered enterprise knowledge and memory management system"
+readme = "README.md"
+license = { text = "UNLICENSED" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Reinvention.AI Team", email = "team@reinvention.ai" }
+]
+keywords = ["ai", "memory", "knowledge", "vector-store", "embeddings", "enterprise"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: Other/Proprietary License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Typing :: Typed",
+]
+
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.10.0",
+    "numpy>=2.0.0",
+    "structlog>=24.4.0",
+    "tiktoken>=0.8.0",
+    "pymilvus>=2.4.0",
+    "sentence-transformers>=3.3.0",
+    # Keycloak JWT validation and token exchange
+    "PyJWT[crypto]>=2.8.0",
+    "requests>=2.32.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "pytest-cov>=6.0.0",
+]
+chromadb = ["chromadb>=0.5.0"]
+qdrant = ["qdrant-client>=1.12.0"]
+pinecone = ["pinecone-client>=5.0.0"]
+weaviate = ["weaviate-client>=4.9.0"]
+
+[project.urls]
+Homepage = "https://reinvention.ai/products/enterprise-memory"
+Repository = "https://github.com/reinvention-ai/reinvention.ai.workspace"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/reinvention_ai_enterprise_memory"]
+
+[tool.pytest.ini_options]
+# pytest-asyncio: treat every async test function as asyncio-mode automatically
+# so individual tests don't need @pytest.mark.asyncio decorators.
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
