@@ -113,7 +113,7 @@ implementation
          ▼                                ▼
 ┌─────────────────────┐    ┌──────────────────────────────┐
 │ LiteLLM Proxy       │    │ AWS RDS PostgreSQL           │
-│ (Port 4000)         │    │ - agais database             │
+│ (Port 4000)         │    │ - <your-db-name> database    │
 │ - Bedrock Cohere    │    │ - pgvector extension         │
 │ - embed-english-v3  │    │ - Dynamic multi-tenant tables│
 └─────────────────────┘    └──────────────────────────────┘
@@ -457,14 +457,14 @@ POST /v1/retrieval
 
 ```properties
 # AWS RDS PostgreSQL Configuration
-DATABASE_URL=postgresql://agaisadmin:agaisadmin@agais-public.cnnb9ezcpexh.us-east-1.rds.amazonaws.com:5432/agais
+DATABASE_URL=postgresql://<DB_USER>:<DB_PASSWORD>@<RDS_HOST>:<RDS_PORT>/<DB_NAME>
 
 # RDS Connection Details
-RDS_HOST=agais-public.cnnb9ezcpexh.us-east-1.rds.amazonaws.com
+RDS_HOST=<your-rds-endpoint>.rds.amazonaws.com
 RDS_PORT=5432
-RDS_USER=agaisadmin
-RDS_PASSWORD=agaisadmin
-RDS_DATABASE=agais
+RDS_USER=<your-db-username>
+RDS_PASSWORD=<your-db-password>
+RDS_DATABASE=<your-db-name>
 
 # Vector Store Configuration
 VECTOR_STORE_TYPE=aws_managed_postgres
@@ -699,7 +699,7 @@ uvicorn src.reinvention_ai_enterprise_memory.app:app --host 0.0.0.0 --port 8000 
 - Check `.env` file has correct RDS credentials
 - Verify RDS security group allows your IP
 - Test connection:
-  `psql -h agais-public.cnnb9ezcpexh.us-east-1.rds.amazonaws.com -U agaisadmin -d agais`
+  `psql -h <your-rds-endpoint>.rds.amazonaws.com -U <your-db-username> -d <your-db-name>`
 
 #### 4. LiteLLM Connection Error
 
@@ -902,7 +902,7 @@ Enterprisememory/
 - Fixed corrupted docstring in app.py
 - Fixed Bruno collection environment variables (BASE_URL uppercase)
 - Fixed pgvector operator error with proper type casting
-- Fixed database connection to 'agais' database
+- Fixed database connection to target database
 - Fixed missing authorization header causing 401 errors
 
 ---
