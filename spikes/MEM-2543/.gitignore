@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+output/plans/
+output/eval_raw_results_*.json
+output/eval_report_*.md
