@@ -1,0 +1,15 @@
+Standard Approach: eCommerce Implementation
+
+Summary: This Standard Approach focuses on eCommerce system integration, providing a structured methodology from requirements identification to solution delivery. It emphasizes designing scalable architectures, aligning solutions with business objectives, and integrating best practices to ensure successful eCommerce implementations.
+
+What this engagement involves: The engagement involves capturing and validating client requirements to ensure alignment with business goals. Teams design the necessary software, hardware, and networking architecture, configure packaged software, and establish technology environments. Functional and technology testing are conducted to validate system performance and quality. The approach also includes capturing client expectations and exploring innovative business models to enhance eCommerce capabilities.
+
+Domain: This approach targets eCommerce teams and digital commerce functions across various industries, focusing on businesses looking to enhance their online sales platforms.
+
+Technology: Specific technologies include eCommerce platforms, packaged software solutions, and tools for architecture design and testing environments. It does not focus on generic cloud platforms unless part of a replatforming effort.
+
+Engagement type: This is a strategic transformation and system integration engagement for eCommerce platforms, involving replatforming, market expansion, and automation of manual processes.
+
+Use when: Use this approach when a client needs to automate their existing commerce operations, expand into new markets, or replatform due to legacy system limitations. It is ideal for clients seeking to improve customer experience, implement omnichannel strategies, and achieve scalability.
+
+Do not use when: Do not use this approach for non-eCommerce related migrations or transformations. For example, if the client needs to migrate a data warehouse to the cloud, use the "Data Platform Migration Rehosting" SA. If the focus is on implementing Salesforce, the "Salesforce Value Transformation Delivery" SA is more appropriate.

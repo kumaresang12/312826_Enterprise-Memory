@@ -1,0 +1,15 @@
+Standard Approach: Data Platform Migration Rehosting
+
+Summary: This approach focuses on migrating data platforms from on-premises to cloud environments without altering the underlying technology, code, or architecture, often referred to as "lift-and-shift." It is distinguished by maintaining the existing data platform's schema and ETL processes while transitioning the infrastructure to the cloud.
+
+What this engagement involves: The engagement begins with a comprehensive assessment of the current data platform, including data inventory and ETL code analysis. Teams then design a migration plan that ensures data integrity and minimal disruption during the transition. A proof-of-concept is executed to validate the migration strategy, followed by the establishment of necessary technology environments and tools. The final phase involves building, testing, and deploying the migrated components to the cloud, ensuring the platform operates as expected in the new environment.
+
+Domain: This SA is industry-agnostic and targets IT departments responsible for infrastructure and data management.
+
+Technology: Focuses on cloud platforms like Azure and AWS for hosting, while maintaining existing technologies such as traditional databases and ETL tools.
+
+Engagement type: Lift-and-shift migration.
+
+Use when: Choose this approach when the goal is to move an existing data platform to the cloud to leverage benefits like scalability and cost efficiency, without changing the underlying technology stack. It's ideal when the current platform's performance is satisfactory, but the infrastructure needs modernization for better disaster recovery and global accessibility.
+
+Do not use when: Do not use this approach if the client requires technology upgrades or enhancements to the data platform itself, such as adopting new database technologies or advanced analytics capabilities. In such cases, consider "Data Platform Migration Replatforming," which involves changing the underlying technology. Similarly, if the client aims to modernize their data platform for advanced analytics or AI, "Data Platform Modernization" would be more appropriate, as it focuses on enhancing the platform's capabilities beyond infrastructure changes.

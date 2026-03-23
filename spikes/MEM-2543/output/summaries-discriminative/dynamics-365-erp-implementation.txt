@@ -1,0 +1,15 @@
+Standard Approach: Dynamics 365 ERP Implementation (Pre-Release)
+
+Summary: This Standard Approach is specifically designed for implementing Dynamics 365 ERP systems, focusing on a structured, stage-gated delivery process. It uniquely supports both traditional and agile methodologies, ensuring a predictable and configurable implementation tailored to client-specific business processes and governance needs.
+
+What this engagement involves: Teams will conduct thorough assessments to identify information gaps and capture client expectations, ensuring alignment with business objectives. They will define detailed requirements and create an architecture blueprint to ensure the solution aligns with the client's technology scope. The engagement includes developing an integrated roadmap and value case, estimating costs and benefits, and planning for managed services transition. Quality management and client success are prioritized throughout the process, ensuring consistent delivery and client satisfaction.
+
+Domain: This approach is industry-agnostic, targeting business functions that require enterprise resource planning solutions, such as finance, operations, and supply chain management.
+
+Technology: Specifically involves Microsoft Dynamics 365 ERP, focusing on its deployment, configuration, and integration capabilities.
+
+Engagement type: Greenfield implementation, migration from legacy ERP systems, consolidation of multiple ERPs, and redesign of existing D365 ERP systems.
+
+Use when: Choose this approach when establishing a new ERP system using D365, transitioning from a different ERP to D365, consolidating multiple ERPs into a unified solution, or redesigning an existing D365 ERP system. It is ideal for clients seeking to standardize and simplify their application architecture.
+
+Do not use when: Do not use this approach for non-ERP related transformations or when the focus is on custom software development, which is better handled by the Custom Software Development Agile SA. For cloud migrations unrelated to ERP, consider the Application Migration & Modernization for Rehosting or Replatforming SAs.

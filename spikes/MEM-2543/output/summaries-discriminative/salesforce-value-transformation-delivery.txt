@@ -1,0 +1,15 @@
+Standard Approach: Salesforce Value Transformation Delivery
+
+Summary: This Standard Approach is specifically tailored for designing and implementing Salesforce solutions, focusing on delivering iterative value through agile frameworks. It is uniquely suited for both greenfield and brownfield engagements, providing comprehensive guidance on Salesforce application architecture and customization.
+
+What this engagement involves: Teams will conduct a thorough assessment of the current CRM landscape to identify business objectives and map high-level processes. They will design and execute proof-of-concept experiments to explore Salesforce's multi-tenant capabilities, ensuring configurations align with best practices. The engagement includes planning and executing agile-aligned testing strategies to maintain continuous quality and collaboration. Teams will also design user experiences and application architectures tailored to Salesforce's platform, ensuring solutions meet both functional and user-centric requirements. Additionally, the engagement involves establishing technology environments and tools necessary for Salesforce deployment.
+
+Domain: This approach is industry-agnostic and targets business functions related to customer relationship management (CRM) and sales operations.
+
+Technology: Salesforce platform, including its multi-tenant and configurable capabilities, is the primary technology focus of this approach.
+
+Engagement type: Greenfield implementation, brownfield migration, and Salesforce cloud extension.
+
+Use when: Opt for this approach when migrating from a different CRM to Salesforce to standardize processes, establishing a new CRM system using Salesforce, or extending existing Salesforce implementations to cover additional business processes or regions. It is ideal for clients seeking to enhance business agility and accelerate time to market with Salesforce solutions.
+
+Do not use when: Do not use this approach for non-Salesforce CRM migrations or implementations. For general application migration and modernization, consider "Application Migration & Modernization for Rehosting" or "Application Migration & Modernization for Replatforming," which focus on broader technology landscapes beyond Salesforce.
