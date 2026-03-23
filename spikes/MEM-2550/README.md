@@ -8,7 +8,6 @@ This spike demonstrates a **bidirectional Guardrails module** (pre-LLM + post-LL
 - Post-guard PII detection on LLM output
 - Configurable action per entity: `ANONYMIZE`, `REPLACE`, `MASK_PARTIAL`, `REDACT`, `ENCRYPT`, `WARN`, `BLOCK`
 - Block mode for critical entities (`US_SSN`, `CREDIT_CARD`, `PASSPORT`)
-- Structured/semi-structured support for JSON and CSV/DataFrame-like flows
 - Structured/semi-structured support for JSON and CSV/DataFrame-like flows (blocked values are replaced with `<BLOCKED:ENTITY_TYPE>` so processing/reporting can continue)
 - Custom recognizers (regex): `EMPLOYEE_ID`, `CONTRACT_NUMBER`, `PROPRIETARY_CODE`, `PASSPORT`
 - Audit-safe logging (no raw PII logged; only entity type, score, action, timestamp, position)
@@ -75,6 +74,7 @@ Configured via environment variables in `docker-compose.yml`:
 
 - `PRESIDIO_ANALYZER_URL`
 - `PRESIDIO_ANONYMIZER_URL`
+- `PRESIDIO_IMAGE_TAG` (default `2.2.0`)
 - `DEFAULT_LANGUAGE`
 - `BLOCK_MODE`
 - `FLOW_NAME`

@@ -153,7 +153,7 @@ class PresidioGuardrails:
         "IT_IDENTITY_CARD": [re.compile(r"\b[A-Z]{2}\d{5}[A-Z]{2}\b")],
         "PL_PESEL": [re.compile(r"\b\d{11}\b")],
         "SG_NRIC_FIN": [re.compile(r"\b[STFG]\d{7}[A-Z]\b", re.IGNORECASE)],
-        "SG_UEN": [re.compile(r"\b\d{8}[A-Z]|\d{9}[A-Z]|\d{10}[A-Z]\b")],
+        "SG_UEN": [re.compile(r"\b(?:\d{8}|\d{9}|\d{10})[A-Z]\b")],
         "AU_ABN": [re.compile(r"\b\d{11}\b")],
         "AU_ACN": [re.compile(r"\b\d{9}\b")],
         "AU_TFN": [re.compile(r"\b\d{8,9}\b")],
@@ -166,7 +166,9 @@ class PresidioGuardrails:
         "IN_VOTER": [re.compile(r"\b[A-Z]{3}\d{7}\b")],
         "IN_PASSPORT": [re.compile(r"\b[A-Z]\d{7}\b")],
         "IN_GSTIN": [re.compile(r"\b\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]Z[A-Z0-9]\b")],
-        "FI_PERSONAL_IDENTITY_CODE": [re.compile(r"\b\d{6}[+-A]\d{3}[0-9A-Y]\b", re.IGNORECASE)],
+        "FI_PERSONAL_IDENTITY_CODE": [
+            re.compile(r"\b\d{6}(?:\+|-|A)\d{3}[0-9A-Y]\b", re.IGNORECASE)
+        ],
         "KR_DRIVER_LICENSE": [re.compile(r"\b\d{2}-\d{2}-\d{6}-\d{2}\b")],
         "KR_FRN": [re.compile(r"\b\d{6}-\d{7}\b")],
         "KR_PASSPORT": [re.compile(r"\b[MSROD]\d{8}\b", re.IGNORECASE)],
@@ -370,7 +372,12 @@ class PresidioGuardrails:
         flow_name: str,
         language: str | None = None,
     ) -> str:
-        df = pd.read_csv(io.StringIO(csv_text))
+        df = pd.read_csv(
+            io.StringIO(csv_text),
+            dtype=str,
+            keep_default_na=False,
+            na_filter=False,
+        )
         object_columns = df.select_dtypes(include=["object"]).columns
 
         def sanitize_csv_cell(value: Any, column_name: str) -> Any:
@@ -493,7 +500,7 @@ class PresidioGuardrails:
         if entity_type == "AU_TFN":
             return len(digits_only) in {8, 9} and self._is_valid_au_tfn(digits_only)
         if entity_type == "AU_MEDICARE":
-            return len(digits_only) >= 10 and self._is_valid_au_medicare(digits_only)
+            return bool(re.fullmatch(r"\d{10,11}", digits_only))
         if entity_type == "IN_AADHAAR":
             return len(digits_only) == 12 and self._is_valid_aadhaar(digits_only)
         if entity_type == "IN_GSTIN":
@@ -504,7 +511,7 @@ class PresidioGuardrails:
                 )
             )
         if entity_type == "FI_PERSONAL_IDENTITY_CODE":
-            return bool(re.fullmatch(r"\d{6}[+-A]\d{3}[0-9A-Y]", normalized.upper()))
+            return bool(re.fullmatch(r"\d{6}(?:\+|-|A)\d{3}[0-9A-Y]", normalized.upper()))
         if entity_type == "KR_BRN":
             return self._is_valid_kr_brn(digits_only)
         if entity_type == "KR_RRN":
@@ -578,9 +585,12 @@ class PresidioGuardrails:
         if not all(char in alphabet for char in candidate):
             return False
         decoded = 0
-        for char in candidate:
-            decoded = decoded * 58 + alphabet.index(char)
-        combined = decoded.to_bytes(25, byteorder="big", signed=False)
+        try:
+            for char in candidate:
+                decoded = decoded * 58 + alphabet.index(char)
+            combined = decoded.to_bytes(25, byteorder="big", signed=False)
+        except (OverflowError, ValueError):
+            return False
         payload, checksum = combined[:-4], combined[-4:]
         return sha256(sha256(payload).digest()).digest()[:4] == checksum
 
@@ -731,7 +741,7 @@ class PresidioGuardrails:
 
     @staticmethod
     def _is_valid_fi_henkilo(number: str) -> bool:
-        if not re.match(r"^\d{6}[+-A]\d{3}[0-9A-Y]$", number):
+        if not re.match(r"^\d{6}(?:\+|-|A)\d{3}[0-9A-Y]$", number):
             return False
         control_chars = "0123456789ABCDEFHJKLMNPRSTUVWXY"
         base = number[:6] + number[7:10]
@@ -870,17 +880,21 @@ class PresidioGuardrails:
             if response.status_code != 422:
                 response.raise_for_status()
 
-        payload = {
-            "text": text,
+        error_payload = {
+            "text_length": len(text),
+            "text_sha256": sha256(text.encode("utf-8")).hexdigest(),
             "analyzer_results": [normalized_detection],
             "operators": {normalized_detection["entity_type"]: operator},
         }
         error_detail = ""
         if last_response is not None:
-            error_detail = f" status={last_response.status_code} body={last_response.text}"
+            error_detail = (
+                f" status={last_response.status_code}"
+                f" body_length={len(last_response.text)}"
+            )
         raise requests.HTTPError(
             "Presidio anonymizer rejected request after trying known payload formats."
-            f" payload={payload}{error_detail}"
+            f" payload={error_payload}{error_detail}"
         )
 
     def _resolve_action(self, entity_type: str) -> str:
@@ -1061,9 +1075,9 @@ def run_bidirectional_demo(guardrails: PresidioGuardrails, config: GuardrailsCon
                 language=config.default_language,
             )
 
-            print(f"[{entity_type}] Sanitized input to LLM: {pre_sanitized}")
-            print(f"[{entity_type}] Raw LLM output: {llm_output}")
-            print(f"[{entity_type}] Final output to user: {post_sanitized}")
+            print(f"[{entity_type}] Sanitized input to LLM (length={len(pre_sanitized)} chars)")
+            print(f"[{entity_type}] Raw LLM output: <redacted>")
+            print(f"[{entity_type}] Final output to user (length={len(post_sanitized)} chars)")
 
             case_rows.append(
                 {
@@ -1158,8 +1172,7 @@ def run_structured_demo(guardrails: PresidioGuardrails, config: GuardrailsConfig
         language=config.default_language,
     )
 
-    print("Sanitized JSON:")
-    print(json.dumps(sanitized_json, indent=2))
+    print("Sanitized JSON has been computed.")
 
     csv_payload = (
         "name,email,employee_id,comment\n"
