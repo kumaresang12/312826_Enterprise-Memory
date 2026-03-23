@@ -1,0 +1,28 @@
+services:
+  presidio-analyzer:
+    image: mcr.microsoft.com/presidio-analyzer
+    container_name: mem2550-presidio-analyzer
+
+  presidio-anonymizer:
+    image: mcr.microsoft.com/presidio-anonymizer
+    container_name: mem2550-presidio-anonymizer
+
+  guardrails-spike:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mem2550-guardrails-spike
+    depends_on:
+      - presidio-analyzer
+      - presidio-anonymizer
+    environment:
+      PRESIDIO_ANALYZER_URL: http://presidio-analyzer:3000
+      PRESIDIO_ANONYMIZER_URL: http://presidio-anonymizer:3000
+      DEFAULT_LANGUAGE: en
+      BLOCK_MODE: "true"
+      FLOW_NAME: mem_2550_spike
+      OUTPUT_DIR: /app/output
+      OUTPUT_FILE_NAME: guardrails_spike_report.md
+      ENTITY_ACTIONS_JSON: '{"CREDIT_CARD":"BLOCK","CRYPTO":"REPLACE","DATE_TIME":"WARN","EMAIL_ADDRESS":"BLOCK","IBAN_CODE":"BLOCK","IP_ADDRESS":"REPLACE","MAC_ADDRESS":"REPLACE","NRP":"REPLACE","LOCATION":"REPLACE","PERSON":"REPLACE","PHONE_NUMBER":"MASK_PARTIAL","MEDICAL_LICENSE":"BLOCK","URL":"REPLACE","US_BANK_NUMBER":"BLOCK","US_DRIVER_LICENSE":"REPLACE","US_ITIN":"BLOCK","US_MBI":"BLOCK","US_NPI":"BLOCK","US_PASSPORT":"BLOCK","US_SSN":"BLOCK","UK_NHS":"BLOCK","UK_NINO":"BLOCK","UK_PASSPORT":"BLOCK","UK_POSTCODE":"REPLACE","UK_VEHICLE_REGISTRATION":"REPLACE","ES_NIF":"BLOCK","ES_NIE":"BLOCK","IT_FISCAL_CODE":"BLOCK","IT_DRIVER_LICENSE":"REPLACE","IT_VAT_CODE":"BLOCK","IT_PASSPORT":"BLOCK","IT_IDENTITY_CARD":"BLOCK","PL_PESEL":"BLOCK","SG_NRIC_FIN":"BLOCK","SG_UEN":"BLOCK","AU_ABN":"BLOCK","AU_ACN":"BLOCK","AU_TFN":"BLOCK","AU_MEDICARE":"BLOCK","IN_PAN":"BLOCK","IN_AADHAAR":"BLOCK","IN_VEHICLE_REGISTRATION":"REPLACE","IN_VOTER":"BLOCK","IN_PASSPORT":"BLOCK","IN_GSTIN":"BLOCK","FI_PERSONAL_IDENTITY_CODE":"BLOCK","KR_DRIVER_LICENSE":"REPLACE","KR_FRN":"BLOCK","KR_PASSPORT":"BLOCK","KR_BRN":"BLOCK","KR_RRN":"BLOCK","NG_NIN":"BLOCK","NG_VEHICLE_REGISTRATION":"REPLACE","TH_TNIN":"BLOCK","EMPLOYEE_ID":"BLOCK","PASSPORT":"BLOCK","CONTRACT_NUMBER":"REPLACE","PROPRIETARY_CODE":"REPLACE"}'
+    volumes:
+      - ./output:/app/output
