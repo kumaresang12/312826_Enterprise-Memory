@@ -43,6 +43,7 @@ class InputValidator:
         "procedure",
         "guidelines",
         "report",
+        "method1"
     ]
 
     # SQL injection patterns to block
@@ -112,10 +113,10 @@ class InputValidator:
                 status_code=400, detail="classification-context must be between 2 and 50 characters"
             )
 
-        if not re.match(r"^[A-Za-z]+$", classification_context):
+        if not re.match(r"^[A-Za-z0-9]+$", classification_context):
             raise HTTPException(
                 status_code=400,
-                detail="classification-context can only contain alphabetic characters",
+                detail="classification-context can only contain alphanumeric characters",
             )
 
         if classification_context not in InputValidator.VALID_CLASSIFICATION_CONTEXTS:
