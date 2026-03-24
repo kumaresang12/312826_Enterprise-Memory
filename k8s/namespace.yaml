@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: enterprise-memory
+  labels:
+    app.kubernetes.io/part-of: reinvention-ai
+    product: enterprise-memory
