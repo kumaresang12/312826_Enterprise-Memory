@@ -63,6 +63,8 @@ class DocumentInfo(BaseModel):
     filename: str = Field(..., description="Uploaded filename")
     file_size: int = Field(..., description="File size in bytes")
     status: IngestionStatus = Field(..., description="Current document processing status")
+    version: int = Field(0, description="Document version number (0 for new, incremented for amendments)")
+    is_latest: bool = Field(True, description="Whether this is the latest version of the document")
     source_id: str | None = Field(
         None, description="Source/Project ID (e.g., PR_141644_03) for project-based routing"
     )
