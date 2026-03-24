@@ -310,6 +310,35 @@ class KafkaConsumerService:
                 vectors_count=len(embeddings),
             )
 
+            # Step 8: Invalidate cache if this was an amendment (document_id present)
+            if document_id:
+                try:
+                    from src.reinvention_ai_enterprise_memory.services.redis_cache_service import (
+                        get_redis_cache_service,
+                    )
+                    
+                    cache_service = get_redis_cache_service()
+                    
+                    # Pattern matches any cache key containing this document_id
+                    # Format: em:cache:{tenant_id}:{classification_context}:{language}:*:doc:{document_id}:*
+                    invalidation_pattern = f"em:cache:{tenant_id}:{classification_context}:{language}:*:doc:{document_id}:*"
+                    
+                    deleted_count = cache_service.delete_by_pattern(invalidation_pattern)
+                    
+                    if deleted_count > 0:
+                        logger.info(
+                            f"Cache invalidated for amended document: {document_id} "
+                            f"({deleted_count} cache entries cleared)"
+                        )
+                    else:
+                        logger.debug(f"No cache entries found for document: {document_id}")
+                        
+                except Exception as cache_error:
+                    # Cache invalidation failure should not fail the ingestion
+                    logger.warning(
+                        f"Cache invalidation failed for document {document_id} (non-critical): {cache_error}"
+                    )
+
             processing_time = (datetime.utcnow() - start_time).total_seconds()
             logger.info(
                 f"   [{self.consumer_id}] Completed: {ingestion_id} "

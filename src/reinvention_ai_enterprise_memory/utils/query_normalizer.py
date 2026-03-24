@@ -92,6 +92,7 @@ class QueryNormalizer:
         retrieval_method: str,
         top_k: int,
         ingestion_id: Optional[str] = None,
+        document_id: Optional[str] = None,
         version: Optional[int] = None,
         source_id: Optional[str] = None,
         rerank_enabled: Optional[bool] = None,
@@ -100,7 +101,7 @@ class QueryNormalizer:
         Generate a tenant-aware, collision-safe cache key for retrieval results.
         
         Cache key structure:
-        em:cache:{tenant_id}:{classification_context}:{language}:{retrieval_method}:{top_k}:{query_hash}[:ingestion_id][:version][:source_id][:rerank]
+        em:cache:{tenant_id}:{classification_context}:{language}:{retrieval_method}:{top_k}:{query_hash}[:ingestion_id][:document_id][:version][:source_id][:rerank]
         
         Args:
             tenant_id: Tenant identifier
@@ -110,6 +111,7 @@ class QueryNormalizer:
             retrieval_method: Retrieval method ('semantic' or 'hybrid')
             top_k: Number of results to retrieve
             ingestion_id: Optional specific ingestion ID filter
+            document_id: Optional specific document ID filter (for amendment-aware caching)
             version: Optional specific version filter
             source_id: Optional source/project ID filter
             rerank_enabled: Optional reranking configuration (True/False/None)
@@ -146,6 +148,10 @@ class QueryNormalizer:
         
         if ingestion_id:
             key_parts.append(f"ing:{ingestion_id}")
+        
+        # Add document_id if provided (amendment-aware caching)
+        if document_id:
+            key_parts.append(f"doc:{document_id}")
         
         if version is not None:
             key_parts.append(f"ver:{version}")
