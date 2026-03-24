@@ -459,9 +459,10 @@ class IngestionRepository:
             query = text(f"""
                 SELECT ingestion_id, document_id, upload_batch_id, source_id, file_name, file_size, 
                        status, total_chunks, error_message, minio_path, kafka_published, 
+                       version, is_latest,
                        created_timestamp, updated_timestamp, completed_timestamp
                 FROM "{table_name}"
-                WHERE upload_batch_id = :ingestion_id
+                WHERE ingestion_id = :ingestion_id AND is_latest = TRUE
                 ORDER BY created_timestamp DESC
             """)
             result = self.db.execute(query, {"ingestion_id": ingestion_id}).fetchall()
@@ -1041,6 +1042,252 @@ class IngestionRepository:
 
         except Exception as e:
             logger.error(f"❌ Error updating kafka_published: {e}", exc_info=True)
+            self.db.rollback()
+            return False
+
+    async def get_document_by_id(
+        self,
+        document_id: str,
+        tenant_id: str,
+        classification_context: str,
+        language: str,
+    ) -> dict[str, Any] | None:
+        """
+        Get latest version of a document by document_id
+
+        Args:
+            document_id: Document identifier
+            tenant_id: Tenant identifier
+            classification_context: Classification context
+            language: Language code
+
+        Returns:
+            Document record as dictionary or None if not found
+        """
+        try:
+            table_name = get_table_name(tenant_id, classification_context, language, "Ingestions")
+
+            # Query for latest version of this document
+            query = text(f"""
+                SELECT * FROM "{table_name}"
+                WHERE document_id = :document_id AND is_latest = TRUE
+                LIMIT 1
+            """)
+
+            result = self.db.execute(query, {"document_id": document_id}).fetchone()
+
+            if result:
+                return dict(result._mapping)
+            return None
+
+        except Exception as e:
+            logger.error(f"Error getting document by ID: {e}", exc_info=True)
+            return None
+
+    async def mark_document_versions_non_latest(
+        self,
+        document_id: str,
+        tenant_id: str,
+        classification_context: str,
+        language: str,
+    ) -> bool:
+        """
+        Mark all versions of a document as is_latest=FALSE
+        Used when creating a new version (amendment)
+
+        Args:
+            document_id: Document identifier
+            tenant_id: Tenant identifier
+            classification_context: Classification context
+            language: Language code
+
+        Returns:
+            True if successful
+        """
+        try:
+            table_name = get_table_name(tenant_id, classification_context, language, "Ingestions")
+
+            # Ensure table exists
+            if not self.create_table_if_not_exists(table_name):
+                logger.error(f"Failed to create or verify table {table_name}")
+                return False
+
+            # Mark all versions of this document as non-latest
+            query = text(f"""
+                UPDATE "{table_name}"
+                SET is_latest = FALSE, updated_timestamp = :updated_timestamp
+                WHERE document_id = :document_id
+            """)
+
+            self.db.execute(
+                query,
+                {
+                    "document_id": document_id,
+                    "updated_timestamp": datetime.utcnow(),
+                },
+            )
+            self.db.commit()
+
+            logger.info(f"Marked all versions of document {document_id} as non-latest")
+            return True
+
+        except Exception as e:
+            logger.error(f"Error marking document versions as non-latest: {e}", exc_info=True)
+            self.db.rollback()
+            return False
+
+    async def create_document_version_record(
+        self,
+        ingestion_id: str,
+        document_id: str,
+        tenant_id: str,
+        filename: str,
+        file_size: int,
+        classification_context: str,
+        language: str,
+        minio_path: str,
+        version: int,
+        is_latest: bool,
+        source_id: str | None = None,
+        status: str = "PENDING",
+    ) -> bool:
+        """
+        Create a new document version record
+
+        Args:
+            ingestion_id: Batch-level upload identifier
+            document_id: Individual document identifier
+            tenant_id: Tenant identifier
+            filename: File name
+            file_size: File size in bytes
+            classification_context: Classification context
+            language: Language code
+            minio_path: Path in MinIO storage
+            version: Version number
+            is_latest: Whether this is the latest version
+            source_id: Optional project/source identifier
+            status: Document status
+
+        Returns:
+            True if successful
+        """
+        try:
+            table_name = get_table_name(tenant_id, classification_context, language, "Ingestions")
+
+            # Create table if not exists
+            self.create_table_if_not_exists(table_name)
+
+            # Insert new version record
+            insert_query = text(f"""
+                INSERT INTO "{table_name}" (
+                    ingestion_id, document_id, file_name, version, is_latest, status, file_size,
+                    minio_path, kafka_published, source_id, created_timestamp, updated_timestamp
+                ) VALUES (
+                    :ingestion_id, :document_id, :file_name, :version, :is_latest, :status, :file_size,
+                    :minio_path, :kafka_published, :source_id, :created_timestamp, :updated_timestamp
+                )
+            """)
+
+            self.db.execute(
+                insert_query,
+                {
+                    "ingestion_id": ingestion_id,
+                    "document_id": document_id,
+                    "file_name": filename,
+                    "version": version,
+                    "is_latest": is_latest,
+                    "status": status,
+                    "file_size": file_size,
+                    "minio_path": minio_path,
+                    "kafka_published": False,
+                    "source_id": source_id,
+                    "created_timestamp": datetime.utcnow(),
+                    "updated_timestamp": datetime.utcnow(),
+                },
+            )
+
+            self.db.commit()
+            logger.info(
+                f"Created document version record: document_id={document_id}, "
+                f"version={version}, is_latest={is_latest} in {table_name}"
+            )
+            return True
+
+        except Exception as e:
+            logger.error(f"Error creating document version record: {e}", exc_info=True)
+            self.db.rollback()
+            return False
+
+    async def update_document_version_status(
+        self,
+        document_id: str,
+        version: int,
+        tenant_id: str,
+        classification_context: str,
+        language: str,
+        status: str,
+        total_chunks: int | None = None,
+        error_message: str | None = None,
+        completed_timestamp: datetime | None = None,
+    ) -> bool:
+        """
+        Update document version status after processing
+
+        Args:
+            document_id: Document identifier
+            version: Version number
+            tenant_id: Tenant identifier
+            classification_context: Classification context
+            language: Language code
+            status: New status
+            total_chunks: Number of chunks created
+            error_message: Error message if failed
+            completed_timestamp: Completion timestamp
+
+        Returns:
+            True if successful
+        """
+        try:
+            table_name = get_table_name(tenant_id, classification_context, language, "Ingestions")
+
+            # Build update query dynamically based on provided fields
+            update_fields = ["status = :status", "updated_timestamp = :updated_timestamp"]
+            params = {
+                "document_id": document_id,
+                "version": version,
+                "status": status,
+                "updated_timestamp": datetime.utcnow(),
+            }
+
+            if total_chunks is not None:
+                update_fields.append("total_chunks = :total_chunks")
+                params["total_chunks"] = total_chunks
+
+            if error_message is not None:
+                update_fields.append("error_message = :error_message")
+                params["error_message"] = error_message
+
+            if completed_timestamp is not None:
+                update_fields.append("completed_timestamp = :completed_timestamp")
+                params["completed_timestamp"] = completed_timestamp
+
+            query = text(f"""
+                UPDATE "{table_name}"
+                SET {', '.join(update_fields)}
+                WHERE document_id = :document_id AND version = :version
+            """)
+
+            self.db.execute(query, params)
+            self.db.commit()
+
+            logger.info(
+                f"Updated document version status: document_id={document_id}, "
+                f"version={version}, status={status}"
+            )
+            return True
+
+        except Exception as e:
+            logger.error(f"Error updating document version status: {e}", exc_info=True)
             self.db.rollback()
             return False
 
