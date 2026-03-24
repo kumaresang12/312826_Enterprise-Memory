@@ -2,8 +2,9 @@ name: Enterprise Memory Build and Deploy
 
 on:
   # Uncomment this section when you are ready for a full automated build+deploy
-  #push:
-  #  branches:
+  push:
+    branches:
+      - feat/RIAI-1234-EM-pipelines
   #     - main
   #     - dev
   #   paths:
@@ -69,7 +70,7 @@ jobs:
     with:
       # Working directory where the application source code is located
       # Prefixed automatically to dockerfile, docker-context, and k8s-manifests-path
-      working-directory: packages/enterprise-memory
+      working-directory: "."
 
       # ─────────────────────────────────────────────────────────────────────────
       # ENVIRONMENT CONFIGURATION
