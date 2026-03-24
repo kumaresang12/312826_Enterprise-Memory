@@ -3,5 +3,6 @@ kind: Namespace
 metadata:
   name: enterprise-memory
   labels:
-    app.kubernetes.io/part-of: reinvention-ai
-    product: enterprise-memory
+    app.kubernetes.io/name: enterprise-memory
+    app.kubernetes.io/part-of: enterprise-memory
+    app.kubernetes.io/managed-by: kustomize
