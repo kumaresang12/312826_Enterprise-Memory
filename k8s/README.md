@@ -26,16 +26,9 @@ instances for those dependencies.
 
 ## Reference-Only Local Manifests
 
-The following folders are kept for reference/rollback and are not currently
-applied by `kustomization.yaml`:
-
-- `litellm/`
-- `litellm-postgres/`
-- `redis/`
-- `minio/`
-- `etcd/`
-- `milvus-minio/`
-- `milvus/`
-
+Local manifests for dependencies (for example, for services such as LiteLLM,
+Redis, MinIO, Milvus, or related components) may be kept in this repository
+for reference or rollback purposes. These manifests are not currently applied
+by `kustomization.yaml` unless they are explicitly added under `resources:`.
 If you want to deploy any of these local stacks again, explicitly add their
 manifest files back into `kustomization.yaml`.

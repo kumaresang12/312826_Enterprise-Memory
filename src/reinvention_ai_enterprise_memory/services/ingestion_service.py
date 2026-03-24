@@ -67,11 +67,9 @@ class IngestionService:
             # Determine if this is an amendment or new ingestion
             if existing_ingestion_id:
                 ingestion_id = existing_ingestion_id
-                is_amendment = True
                 logger.info(f"Creating amendment for ingestion_id: {ingestion_id}")
             else:
                 ingestion_id = str(uuid.uuid4())
-                is_amendment = False
                 logger.info(f"Creating new ingestion_id: {ingestion_id}")
 
             # Create ingestion record in dynamic table
@@ -83,7 +81,7 @@ class IngestionService:
                 trace_id=trace_id,
                 source_id=source_id,
                 file_name=filename,
-                is_amendment=is_amendment,
+                is_amendment=(existing_ingestion_id is not None),
             )
 
             if not success:
@@ -108,7 +106,6 @@ class IngestionService:
                 metadata={
                     "version": version,
                     "is_latest": True,
-                    "is_amendment": is_amendment,
                     "ingested_chunks_id": ingested_chunks_id,
                     "trace_id": trace_id,
                 },
@@ -285,16 +282,20 @@ class IngestionService:
 
                 documents = []
                 for row in rows:
+                    version = row.get("version", 0)
+                    
                     documents.append(
                         DocumentInfo(
                             document_id=row["document_id"],
                             filename=row["file_name"],
                             file_size=row.get("file_size", 0),
                             status=row.get("status", "UNKNOWN"),
+                            version=version,
+                            is_latest=row.get("is_latest", True),
                             source_id=row.get("source_id"),
                             collection_name=collection_name,
-                            minio_path=row.get("minio_path"),  # Retrieved from DB
-                            kafka_published=row.get("kafka_published", False),  # Retrieved from DB
+                            minio_path=row.get("minio_path"), 
+                            kafka_published=row.get("kafka_published", False),  
                             chunks_count=row.get("total_chunks"),
                             error_message=row.get("error_message"),
                         )
@@ -388,6 +389,8 @@ class IngestionService:
                 filename=record["file_name"],
                 file_size=record.get("file_size", 0),
                 status=record["status"],
+                version=record.get("version", 0),
+                is_latest=record.get("is_latest", True),
                 source_id=source_id,
                 collection_name=collection_name,
                 minio_path=None,
