@@ -1,0 +1,15 @@
+Standard Approach: Product Lifecycle Management (PLM) Transformation (Alpha Release)
+
+Summary: This approach uniquely focuses on transforming Product Lifecycle Management (PLM) systems through a structured, stage-gated delivery model that emphasizes iterative and incremental business value. It is designed to manage complex PLM transformations by tailoring solutions to client-specific needs and ensuring end-to-end integration and adoption.
+
+What this engagement involves: The engagement begins with a comprehensive assessment of existing PLM processes and the identification of business objectives. Teams then define detailed business requirements and design the architecture to align with PLM capabilities. The process includes configuring and testing PLM software to ensure it meets the defined requirements. Throughout the engagement, the team maintains technology environments and captures client expectations to ensure alignment and successful deployment. The final stages involve activating the solution and ensuring it meets business needs, with a focus on consistent deployment and adoption.
+
+Domain: This approach is industry-agnostic but specifically targets teams involved in product development, engineering, and manufacturing processes where PLM systems are critical.
+
+Technology: This approach is compatible with PLM solutions from vendors such as Dassault Systèmes, Siemens, and PTC, and involves configuring these systems to meet specific business needs.
+
+Engagement type: Strategic transformation of PLM systems with an emphasis on iterative value delivery and tailored solutions.
+
+Use when: Opt for this approach when needing to transform existing PLM systems to improve operational efficiency and support long-term growth. It is ideal for clients facing high complexity and risk, requiring a structured, stage-gated process to manage these challenges.
+
+Do not use when: Do not use this approach for generic software development or cloud migrations. For custom software development, consider the "Custom Software Development Agile" SA, which focuses on agile methodologies for software creation. For cloud migrations, the "Data Platform Migration Rehosting" SA is more suitable, as it specifically addresses moving data platforms to the cloud.

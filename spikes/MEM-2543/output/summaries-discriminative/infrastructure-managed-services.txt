@@ -1,0 +1,15 @@
+Standard Approach: Infrastructure Managed Services
+
+Summary: Infrastructure Managed Services (IMS) focuses on transforming IT infrastructure to deliver business value through scalable, secure, and integrated solutions. It uniquely addresses the need for infrastructure readiness to support Gen AI, DevSecOps, and cloud-native capabilities, ensuring seamless operations across public, private, and hybrid environments.
+
+What this engagement involves: Teams will assess the current infrastructure landscape, identify gaps, and develop a roadmap for modernization. This involves transitioning services to cloud or hybrid environments, implementing automation to enhance operational efficiency, and establishing integrated security measures. The engagement includes managing incidents and problems, executing knowledge transfer, and ensuring compliance with industry standards. The focus is on creating a resilient, agile infrastructure that supports business growth and innovation.
+
+Domain: This SA is industry-agnostic and targets IT infrastructure teams responsible for maintaining and evolving enterprise-level infrastructure.
+
+Technology: Key technologies include Gen AI, DevSecOps, cloud-native platforms, infrastructure-as-code, and integrated enterprise networks. It specifically involves public and private cloud environments, legacy data centers, and edge computing.
+
+Engagement type: Ongoing managed services and strategic transformation of IT infrastructure.
+
+Use when: Choose this SA when your organization needs to modernize its IT infrastructure to support new technologies like Gen AI, requires scalable and flexible solutions, or lacks in-house expertise for comprehensive infrastructure management. It's ideal for clients aiming to reduce costs, enhance IT maturity, or ensure compliance in highly regulated industries.
+
+Do not use when: Do not use this SA for application-specific managed services; instead, use "Application Managed Services," which focuses on application lifecycle management and modernization. For operations-focused engagements, consider "Operations Managed Services," which targets process efficiencies and customer satisfaction across operational layers. If a unified approach across applications, infrastructure, and operations is needed, "Unified Approach for Managed Services" is more suitable, as it integrates these elements under a single operating model.

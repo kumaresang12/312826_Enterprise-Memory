@@ -1,0 +1,15 @@
+Standard Approach: SAP Core
+
+Summary: This approach is specifically designed for delivering comprehensive SAP transformations, focusing on creating a clean, future-proof digital core that aligns with SAP’s product roadmap and best practices. It emphasizes standardization, simplification, and accelerated timelines through structured phases and automation tools.
+
+What this engagement involves: The engagement involves a structured, stage-gated process that begins with discovering and envisioning the client's needs, followed by designing and implementing the SAP architecture and business processes. The team will configure packaged SAP software, build and test components, and establish technology environments. The process includes rigorous testing phases, such as functional, security, and acceptance testing, to ensure quality and readiness for deployment. Finally, the engagement concludes with planning and executing a technical go-live and hypercare support to ensure a smooth transition.
+
+Domain: Industry-agnostic; targets businesses seeking to redesign or establish their core ERP systems using SAP.
+
+Technology: SAP S/4HANA, SAP Business Technology Platform (SAP BTP), myConcerto, myWizard, GenWizard, Cloud Suite tools.
+
+Engagement type: Greenfield implementation, comprehensive transformation, reengineering of business processes.
+
+Use when: Use this approach when a client is transitioning from legacy systems to SAP S/4HANA, consolidating multiple ERPs into a unified SAP solution, or establishing a new SAP ERP system. It is ideal for clients aiming to standardize and simplify their application architecture and business processes.
+
+Do not use when: Do not use this approach for non-SAP ERP migrations or when the focus is on rehosting or replatforming existing SAP systems without a comprehensive transformation. For rehosting, consider the "Application Migration & Modernization for Rehosting" SA, which focuses on migrating applications to a new infrastructure without significant changes to the application architecture. For ongoing managed services, consider the "Application Managed Services" SA, which provides continuous support and management rather than transformation.

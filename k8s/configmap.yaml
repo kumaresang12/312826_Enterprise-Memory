@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: enterprise-memory-config
+  namespace: enterprise-memory
+  labels:
+    app.kubernetes.io/part-of: enterprise-memory
+data:
+  # Application
+  APP_HOST: '0.0.0.0'
+  APP_PORT: '8000'
+  LOG_LEVEL: 'INFO'
+  VECTOR_STORE_TYPE: 'postgres'
+
+  # PostgreSQL (app) - external AWS PostgreSQL/RDS
+  POSTGRES_HOST: '${POSTGRES_HOST}'
+  POSTGRES_PORT: '${POSTGRES_PORT}'
+  POSTGRES_DB: '${POSTGRES_DB}'
+
+  # LiteLLM
+  LITELLM_LOG: 'INFO'
+  STORE_MODEL_IN_DB: 'True'
+  LITELLM_PROXY_URL: ${LITELLM_PROXY_URL}
+
+  # MinIO (document storage)
+  #MINIO_ENDPOINT: ${MINIO_ENDPOINT}
+  MINIO_ENDPOINT: minio.minio.svc.cluster.local:9000
+  MINIO_USE_SSL: 'false'
+  MINIO_BUCKET_DOCUMENTS: 'enterprise-memory-documents'
+  MINIO_BUCKET_EMBEDDINGS: 'enterprise-memory-embeddings'
+
+  # Milvus
+  #MILVUS_URL: ${MILVUS_URL}
+  MILVUS_URL: tcp://${MILVUS_ENDPOINT}
+  MILVUS_DB: 'default'
+
+  # Kafka
+  KAFKA_ENABLED: 'true'
+  KAFKA_BROKERS: 'kafka-cluster-kafka-brokers.kafka.svc.cluster.local:9092'
+  KAFKA_TOPIC_INGESTION: 'document.ingestion.events'
+  KAFKA_TOPIC_DLQ: 'document.ingestion.dlq'
+  KAFKA_CONSUMER_GROUP: 'enterprise-memory-ingestion-group'
+  KAFKA_POLL_TIMEOUT_MS: '1000'
+  KAFKA_SESSION_TIMEOUT_MS: '45000'
+  KAFKA_HEARTBEAT_INTERVAL_MS: '3000'
+  KAFKA_MAX_POLL_RECORDS: '10'
+  KAFKA_AUTO_OFFSET_RESET: 'earliest'
+  KAFKA_COMPRESSION_TYPE: 'gzip'
+  KAFKA_BATCH_SIZE: '32768'
+  KAFKA_LINGER_MS: '10'
+  KAFKA_MAX_REQUEST_SIZE: '104857600'
+  KAFKA_ACKS: '1'
+  KAFKA_RETRIES: '3'
+
+  # Redis
+  REDIS_HOST: ${REDIS_HOST}
+  REDIS_PORT: '6379'
+  REDIS_DB: '0'
+  REDIS_SSL: 'false'
+
+  # #Keycloak
+  KEYCLOAK_URL: '${KEYCLOAK_URL}'
+  KEYCLOAK_REALM: '${KEYCLOAK_REALM}'
+  KEYCLOAK_CLIENT_ID: '${KEYCLOAK_CLIENT_ID}'
+  KEYCLOAK_VERIFY_SSL: 'true'
+  ROOT_PATH: '/riai/enterprise-memory'
+  
+  # Comma-separated list of service client IDs that EM is allowed to exchange tokens for.
+  #TOKEN_EXCHANGE_AUDIENCES=hub-backend-core
+  #DECISION_API_URL=

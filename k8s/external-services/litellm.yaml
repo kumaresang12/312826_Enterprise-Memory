@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: litellm
+  namespace: enterprise-memory
+  labels:
+    app.kubernetes.io/part-of: enterprise-memory
+spec:
+  type: ExternalName
+  externalName: litellm.litellm.svc.cluster.local

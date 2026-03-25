@@ -1,0 +1,15 @@
+Standard Approach: Data Platform Migration Replatforming
+
+Summary: This approach focuses on migrating data platforms with underlying technology changes, such as moving from on-premises to cloud-based databases or transitioning between cloud platforms with a shift in ETL and BI technologies. It is distinct from other approaches by emphasizing the transformation of technology layers, not just infrastructure.
+
+What this engagement involves: Teams will conduct a comprehensive assessment of the current data platform, including data inventory and ETL code insights. They will define a new architecture blueprint that maps existing systems to new cloud services while preserving business logic. The engagement includes designing and executing proof-of-concept experiments to validate migration strategies, planning detailed data migration steps, and establishing the necessary technology environments and tools for successful replatforming.
+
+Domain: This approach is industry-agnostic and targets IT departments and data management teams responsible for enterprise data infrastructure.
+
+Technology: This engagement involves cloud-based databases, ETL tools, and business intelligence platforms. Specific technologies may include Smart Data Mover, Smart Data Validator, and other Accenture data tools.
+
+Engagement type: Replatforming, involving technology transformation and cloud migration.
+
+Use when: Choose this approach when the current data platform is limited by outdated technology, lacks modern analytics capabilities, or incurs high operational costs. It is ideal for clients needing to migrate to a cloud-based environment to leverage advanced processing capabilities, enhanced security, and compliance features.
+
+Do not use when: Do not use this approach if the migration involves retaining the same technology stack without code or architecture changes; instead, use "Data Platform Migration Rehosting," which focuses on infrastructure changes only. If the goal is to modernize the data platform for advanced analytics and AI without a primary focus on migration, consider "Data Platform Modernization," which emphasizes evolving the platform with new use cases and process integration.

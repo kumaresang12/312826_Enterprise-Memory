@@ -1,0 +1,139 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: enterprise-memory-app
+  namespace: enterprise-memory
+  labels:
+    app: enterprise-memory-app
+    app.kubernetes.io/part-of: enterprise-memory
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: enterprise-memory-app
+  template:
+    metadata:
+      labels:
+        app: enterprise-memory-app
+    spec:
+      containers:
+        - name: app
+          image: reinvention-ai/enterprise-memory:latest # Replace with your registry image
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          command:
+            - uvicorn
+            - src.reinvention_ai_enterprise_memory.app:app
+            - --host
+            - '0.0.0.0'
+            - --port
+            - '8000'
+          envFrom:
+            - configMapRef:
+                name: enterprise-memory-config
+            - secretRef:
+                name: enterprise-memory-secrets
+          # env:
+          #   - name: DATABASE_URL
+          #     valueFrom:
+          #       configMapKeyRef:
+          #         name: enterprise-memory-config
+          #         key: DATABASE_URL
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8000
+            initialDelaySeconds: 30
+            periodSeconds: 15
+            timeoutSeconds: 5
+            failureThreshold: 5
+          resources:
+            requests:
+              cpu: 250m
+              memory: 512Mi
+            limits:
+              cpu: '1'
+              memory: 2Gi
+
+        # ====================================================================
+        # Sidecar: Kafka Consumer 1 - Background document processing
+        # ====================================================================
+        - name: kafka-consumer-1
+          image: reinvention-ai/enterprise-memory:latest # Replace with your registry image
+          imagePullPolicy: IfNotPresent
+          command:
+            - python
+            - -m
+            - src.reinvention_ai_enterprise_memory.services.kafka_consumer_service
+          envFrom:
+            - configMapRef:
+                name: enterprise-memory-config
+            - secretRef:
+                name: enterprise-memory-secrets
+          env:
+            - name: CONSUMER_ID
+              value: consumer-1
+          # livenessProbe:
+          #   exec:
+          #     command:
+          #       - /bin/sh
+          #       - -c
+          #       - ps aux | grep kafka_consumer_service | grep -v grep
+          #   initialDelaySeconds: 90
+          #   periodSeconds: 30
+          #   timeoutSeconds: 10
+          #   failureThreshold: 3
+          # resources:
+          #   requests:
+          #     cpu: 100m
+          #     memory: 256Mi
+          #   limits:
+          #     cpu: 500m
+          #     memory: 1Gi
+
+        # ====================================================================
+        # Sidecar: Kafka Consumer 2 - Background document processing
+        # ====================================================================
+        # - name: kafka-consumer-2
+        #   image: reinvention-ai/enterprise-memory:latest # Replace with your registry image
+        #   imagePullPolicy: IfNotPresent
+        #   command:
+        #     - python
+        #     - -m
+        #     - src.reinvention_ai_enterprise_memory.services.kafka_consumer_service
+        #   envFrom:
+        #     - configMapRef:
+        #         name: enterprise-memory-config
+        #     - secretRef:
+        #         name: enterprise-memory-secrets
+        #   env:
+        #     - name: CONSUMER_ID
+        #       value: consumer-2
+        #   livenessProbe:
+        #     exec:
+        #       command:
+        #         - /bin/sh
+        #         - -c
+        #         - ps aux | grep kafka_consumer_service | grep -v grep
+        #     initialDelaySeconds: 90
+        #     periodSeconds: 30
+        #     timeoutSeconds: 10
+        #     failureThreshold: 3
+        #   resources:
+        #     requests:
+        #       cpu: 100m
+        #       memory: 256Mi
+        #     limits:
+        #       cpu: 500m
+        #       memory: 1Gi
+        
+

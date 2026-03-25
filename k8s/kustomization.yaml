@@ -1,0 +1,37 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: enterprise-memory
+
+resources:
+  # Base resources
+  - namespace.yaml
+  - configmap.yaml
+  - secrets.yaml
+  - ingress.yaml
+
+  # LiteLLM and LiteLLM PostgreSQL are managed externally in EKS
+  - external-services/litellm.yaml
+  - external-services/litellm-postgresql.yaml
+
+  # Redis (shared infra service in reinvention-infra namespace)
+  - external-services/redis.yaml
+
+  # Milvus (shared infra service in reinvention-infra namespace)
+  - external-services/milvus.yaml
+
+  # MinIO (shared infra service in reinvention-infra namespace)
+  - external-services/minio.yaml
+
+  # PostgreSQL (App) is managed externally (AWS PostgreSQL/RDS)
+
+  # Kafka Topics (Strimzi)
+  - kafka-topic/kafka-topics.yml
+
+  # FastAPI Application
+  - app/deployment.yaml
+  - app/service.yaml
+
+commonLabels:
+  app.kubernetes.io/managed-by: kustomize
+  app.kubernetes.io/part-of: enterprise-memory

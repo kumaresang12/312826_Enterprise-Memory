@@ -1,0 +1,15 @@
+Standard Approach: Unified Approach for Managed Services
+
+Summary: This approach uniquely integrates Application, Infrastructure, Operations, and Security Managed Services into a single, cohesive delivery model. It is designed to eliminate siloed service towers, ensuring cross-functional teams work in unison towards shared business outcomes and governance.
+
+What this engagement involves: Teams conduct comprehensive assessments to validate transition solutions and manage risks, ensuring a smooth transition to unified managed services. They define and execute knowledge transfer processes, aligning technical and functional expertise across teams. The engagement involves creating and governing a unified service delivery model, optimizing processes, tools, and documentation to enhance productivity and reduce disruptions. Automation and AI-driven operations are implemented to align with business KPIs, improving efficiency and security.
+
+Domain: This approach is industry-agnostic and targets organizations seeking to align their technology and operations closely with business outcomes, particularly those undergoing digital transformation or modernization.
+
+Technology: The approach leverages full-stack Site Reliability Engineering (SRE) for cross-tower automation, integrates DevSecOps practices, and utilizes unified monitoring and dashboards for end-to-end visibility. It enhances security through consistent governance and unified security policies.
+
+Engagement type: Strategic transformation and ongoing managed services.
+
+Use when: Choose this approach when an organization requires end-to-end ownership across technology and operations, especially if they face challenges with fragmented service ownership or need to scale rapidly. It is ideal for clients modernizing platforms, adopting cloud solutions, or integrating multiple systems during mergers or acquisitions.
+
+Do not use when: Do not use this approach for engagements focused solely on Application Managed Services; instead, use the "Application Managed Services" SA, which specifically addresses application-centric needs. For infrastructure-specific transformations, consider the "Infrastructure Managed Services" SA, which focuses on evolving IT infrastructure. If the focus is solely on operational processes, "Operations Managed Services" is more suitable, as it targets optimizing operational efficiencies.

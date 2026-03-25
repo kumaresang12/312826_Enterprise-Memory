@@ -1,0 +1,15 @@
+Standard Approach: Custom Software Development Agile
+
+Summary: This approach is distinguished by its focus on delivering custom software solutions through an agile Software Development Life Cycle (SDLC), allowing for iterative development and adaptation to evolving client needs. It is specifically designed for scenarios where the scope cannot be fixed upfront and requires flexibility to accommodate changes throughout the project lifecycle.
+
+What this engagement involves: Teams will begin by assessing the current architecture and applications to identify gaps and opportunities. They will then engage in iterative design, building, and testing cycles, ensuring that the solution evolves in alignment with client priorities. Technology and user experience experiments are conducted to validate feasibility and user satisfaction. Governance and financial management are adapted to support agile delivery, with continuous feedback loops and stakeholder engagement to refine the product backlog and roadmap.
+
+Domain: This approach is industry-agnostic and targets organizations seeking to develop proprietary software solutions that require frequent updates and adaptations, often involving product owners and IT departments.
+
+Technology: This approach does not focus on specific technologies but emphasizes the use of agile methodologies, iterative development tools, and integration with existing systems through APIs or event hooks.
+
+Engagement type: Iterative custom software development with a focus on flexibility and adaptation to changing requirements.
+
+Use when: Opt for this approach when the client needs a custom software solution with evolving requirements and desires ownership of the intellectual property. It is ideal when the scope is not fully defined at the outset, and the client values the ability to make changes during the development process.
+
+Do not use when: Do not use this approach if the project requires a fixed-scope delivery model; instead, consider the "Custom Software Development" SA, which is suited for sequential delivery. If the engagement involves migrating existing applications to a cloud platform, consider "Application Migration & Modernization for Rehosting" or "Replatforming" SAs, which focus on cloud-specific transformations.
