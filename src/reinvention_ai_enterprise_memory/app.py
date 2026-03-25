@@ -45,6 +45,8 @@ from src.reinvention_ai_enterprise_memory.services.batch_ingestion_service impor
 from src.reinvention_ai_enterprise_memory.services.ingestion_service import IngestionService
 from src.reinvention_ai_enterprise_memory.services.llm_answer_service import LLMAnswerService
 from src.reinvention_ai_enterprise_memory.services.llm_rerank_service import LLMRerankService
+from src.reinvention_ai_enterprise_memory.services.method_one_selection_service import MethodOneSASelectionService
+from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_plan
 from src.reinvention_ai_enterprise_memory.services.project_service import ProjectService
 from src.reinvention_ai_enterprise_memory.services.redis_cache_service import get_redis_cache_service
 from src.reinvention_ai_enterprise_memory.models.retrieval import ChunkResult
@@ -685,6 +687,7 @@ async def retrieve_documents(
             source_id=source_id,
             filter_criteria=request.filter_criteria,
             next_token=request.next_token,
+            method_one_retrieval=request.method_one_retrieval,
         )
 
         # Create validation context for logging
@@ -840,6 +843,10 @@ async def retrieve_documents(
             rerank_enabled=rerank_chunks_enabled,
         )
         
+        # Differentiate cache when method_one_retrieval is active
+        if validated_request.method_one_retrieval:
+            cache_key = cache_key + ":m1"
+        
         logger.info(f"Cache key generated: {cache_key[:100]}...")
         
         cached_results = None
@@ -888,6 +895,22 @@ async def retrieve_documents(
                 
                 logger.info(f"Returning {len(paginated_chunks)} cached chunks for page {current_page}")
                 
+                # Method One two-phase SA selection (Phase 2) — always runs live, not cached
+                selected_sa = None
+                sa_plan = []
+                if validated_request.method_one_retrieval:
+                    logger.info("Method One retrieval (cache hit) — running Phase 2 SA selection")
+                    method_one_service = MethodOneSASelectionService()
+                    selected_sa = method_one_service.select_sa(
+                        query=search_query,
+                        chunks=paginated_chunks,
+                        llm_service=embedding_service,
+                        llm_model=llm_model,
+                    )
+                    if selected_sa:
+                        sa_plan = get_sa_plan(selected_sa)
+                        logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
+                
                 return RetrievalResponse(
                     search_query=request.search_query,
                     chunks=paginated_chunks,
@@ -896,6 +919,8 @@ async def retrieve_documents(
                     chunks_per_page=effective_top_k,
                     total_pages=total_pages,
                     llm_response=llm_answer,
+                    selected_sa=selected_sa,
+                    sa_plan=sa_plan,
                     metadata={
                         "ingestion_id": request.ingestion_id,
                         "tenant_id": tenant_id,
@@ -910,6 +935,7 @@ async def retrieve_documents(
                         "llm_reranked": rerank_chunks_enabled,
                         "cache_hit": True,
                         "cache_lookup_latency_ms": round(cache_lookup_timer.elapsed_ms, 2),
+                        "method_one_retrieval": validated_request.method_one_retrieval,
                         **({
                             "source_id": request.source_id,
                             "project_id": request.source_id
@@ -1009,6 +1035,22 @@ async def retrieve_documents(
             total_results=total_results,
         )
 
+        # Method One two-phase SA selection (Phase 2)
+        selected_sa = None
+        sa_plan = []
+        if validated_request.method_one_retrieval:
+            logger.info("Method One retrieval — running Phase 2 SA selection")
+            method_one_service = MethodOneSASelectionService()
+            selected_sa = method_one_service.select_sa(
+                query=search_query,
+                chunks=candidate_pool,
+                llm_service=embedding_service,
+                llm_model=llm_model,
+            )
+            if selected_sa:
+                sa_plan = get_sa_plan(selected_sa)
+                logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
+
         total_pages = (total_results + effective_top_k - 1) // effective_top_k if effective_top_k > 0 else 1
         
         # Cache the results (post-reranking if enabled) for consistent retrieval behavior
@@ -1032,6 +1074,8 @@ async def retrieve_documents(
             chunks_per_page=effective_top_k,
             total_pages=total_pages,
             llm_response=llm_answer,
+            selected_sa=selected_sa,
+            sa_plan=sa_plan,
             metadata={
                 "ingestion_id": ingestion_id,
                 "tenant_id": tenant_id,
@@ -1047,6 +1091,7 @@ async def retrieve_documents(
                 "cache_hit": False,
                 "cache_lookup_latency_ms": round(cache_lookup_timer.elapsed_ms, 2),
                 "retrieval_latency_ms": round(retrieval_timer.elapsed_ms, 2),
+                "method_one_retrieval": validated_request.method_one_retrieval,
                 **({"source_id": source_id, "project_id": source_id} if source_id else {}),
             },
         )
