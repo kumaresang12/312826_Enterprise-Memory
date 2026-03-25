@@ -1,0 +1,15 @@
+Standard Approach: Cost & Productivity Reinvention
+
+Summary: This approach uniquely focuses on reimagining the entire enterprise value chain to achieve sustainable cost optimization and productivity enhancements, integrating human-centric design with advanced technology and sustainability principles. It aims to deliver 360° value by balancing financial, human capital, and environmental considerations.
+
+What this engagement involves: Teams will conduct comprehensive assessments to identify areas for complexity reduction, organizational simplification, and process optimization. They will evaluate data and AI maturity, assess sustainability performance, and explore innovative business models and technologies. The engagement includes defining transformation ambitions, performance outcomes, and future capabilities, culminating in detailed business and technology blueprints to guide the transformation.
+
+Domain: This approach is industry-agnostic, targeting enterprise-wide functions such as operations, finance, and sustainability teams seeking to transform their cost structures and productivity.
+
+Technology: Specific technologies include Generative AI, applied intelligence tools, and sustainability-focused solutions. It leverages Accenture's proprietary tools and frameworks to drive transformation.
+
+Engagement type: Strategic transformation focused on sustainable cost and productivity reinvention across the enterprise.
+
+Use when: Choose this approach when an organization seeks to fundamentally transform its operations for long-term cost efficiency and productivity, especially when aiming to integrate sustainability into its core processes. It's ideal for clients looking to move beyond traditional benchmarks and adopt innovative, future-ready business models.
+
+Do not use when: Do not use this approach for specific technology migrations like "Data Platform Migration Rehosting" or "Application Migration & Modernization for Replatforming," which focus on technical rehosting or replatforming tasks. These alternatives handle specific migration activities, whereas this approach addresses broader enterprise transformation.
