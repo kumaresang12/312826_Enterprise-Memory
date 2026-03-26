@@ -182,7 +182,7 @@ jobs:
         LITELLM_DB_URL=/riai/litellm/host
         LITELLM_PROXY_URL=/riai/litellm/external_url
         REDIS_PASSWORD=/riai/redis/password
-        MINIO_ENDPOINT=riai/minio/api_subdomain
+        MINIO_ENDPOINT=/riai/minio/endpoint
         MILVUS_ENDPOINT=/riai/milvus/endpoint
         REDIS_HOST=/riai/redis/host
         REDIS_PORT=/riai/redis/port
