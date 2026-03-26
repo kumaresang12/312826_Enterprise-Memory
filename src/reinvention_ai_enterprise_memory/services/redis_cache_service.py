@@ -220,6 +220,10 @@ class RedisCacheService:
                 logger.info(f"Cache DELETE for key: {cache_key[:50]}...")
                 return True
             return False
+        except redis.ConnectionError as e:
+            logger.warning(f"Redis connection error during DELETE: {e}. Continuing without cache deletion.")
+            self.is_available = False
+            return False
         except Exception as e:
             logger.error(f"Error deleting cache key: {e}", exc_info=True)
             return False
@@ -269,6 +273,10 @@ class RedisCacheService:
             
             return deleted_count
             
+        except redis.ConnectionError as e:
+            logger.warning(f"Redis connection error during DELETE_BY_PATTERN: {e}. Continuing without cache invalidation.")
+            self.is_available = False
+            return 0
         except Exception as e:
             logger.error(f"Error deleting by pattern '{pattern}': {e}", exc_info=True)
             return 0
