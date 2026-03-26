@@ -323,8 +323,12 @@ class KafkaConsumerService:
                     # Invalidate all cache entries for this ingestion_id (batch-level invalidation)
                     # When one document in a batch is amended, we invalidate all caches for that batch
                     # because cached results may contain chunks from multiple documents
-                    # Format: em:cache:{tenant_id}:{classification_context}:{language}:*:ing:{ingestion_id}:*
-                    invalidation_pattern = f"em:cache:{tenant_id}:{classification_context}:{language}:*:ing:{ingestion_id}:*"
+                    # Pattern must skip: retrieval_method (*), top_k (*), query_hash (*)
+                    # to correctly match position 8-9 where ing:{ingestion_id} is located
+                    # Cache key structure:
+                    # em:cache:{tenant}:{classification}:{language}:{retrieval_method}:{top_k}:{query_hash}:ing:{ingestion_id}:*
+                    # Position:  0     1      2          3              4                 5         6       7      8    9           10+
+                    invalidation_pattern = f"em:cache:{tenant_id}:{classification_context}:{language}:*:*:*:ing:{ingestion_id}:*"
                     
                     deleted_count = cache_service.delete_by_pattern(invalidation_pattern)
                     
