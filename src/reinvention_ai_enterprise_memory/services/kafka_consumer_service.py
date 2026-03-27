@@ -310,6 +310,42 @@ class KafkaConsumerService:
                 vectors_count=len(embeddings),
             )
 
+            # Step 8: Invalidate cache if this was an amendment (document_id present)
+            # Strategy: Invalidate entire batch cache when any document in the batch is amended
+            if document_id:  # Amendment detected
+                try:
+                    from src.reinvention_ai_enterprise_memory.services.redis_cache_service import (
+                        get_redis_cache_service,
+                    )
+                    
+                    cache_service = get_redis_cache_service()
+                    
+                    # Invalidate all cache entries for this ingestion_id (batch-level invalidation)
+                    # When one document in a batch is amended, we invalidate all caches for that batch
+                    # because cached results may contain chunks from multiple documents
+                    # Pattern must skip: retrieval_method (*), top_k (*), query_hash (*)
+                    # to correctly match position 8-9 where ing:{ingestion_id} is located
+                    # Cache key structure:
+                    # em:cache:{tenant}:{classification}:{language}:{retrieval_method}:{top_k}:{query_hash}:ing:{ingestion_id}:*
+                    # Position:  0     1      2          3              4                 5         6       7      8    9           10+
+                    invalidation_pattern = f"em:cache:{tenant_id}:{classification_context}:{language}:*:*:*:ing:{ingestion_id}:*"
+                    
+                    deleted_count = cache_service.delete_by_pattern(invalidation_pattern)
+                    
+                    if deleted_count > 0:
+                        logger.info(
+                            f"Cache invalidated for ingestion batch: {ingestion_id} "
+                            f"(amended document: {document_id}, {deleted_count} cache entries cleared)"
+                        )
+                    else:
+                        logger.debug(f"No cache entries found for ingestion_id: {ingestion_id}")
+                        
+                except Exception as cache_error:
+                    # Cache invalidation failure should not fail the ingestion
+                    logger.warning(
+                        f"Cache invalidation failed for ingestion {ingestion_id} (non-critical): {cache_error}"
+                    )
+
             processing_time = (datetime.utcnow() - start_time).total_seconds()
             logger.info(
                 f"   [{self.consumer_id}] Completed: {ingestion_id} "

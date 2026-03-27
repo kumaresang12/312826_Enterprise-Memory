@@ -201,6 +201,86 @@ class RedisCacheService:
             logger.error(f"Error storing to cache: {e}", exc_info=True)
             return False
     
+    def delete(self, cache_key: str) -> bool:
+        """
+        Delete a specific cache entry.
+        
+        Args:
+            cache_key: The cache key to delete
+            
+        Returns:
+            True if successfully deleted, False otherwise
+        """
+        if not self.enabled or not self.is_available or not self.redis_client:
+            return False
+        
+        try:
+            result = self.redis_client.delete(cache_key)
+            if result > 0:
+                logger.info(f"Cache DELETE for key: {cache_key[:50]}...")
+                return True
+            return False
+        except redis.ConnectionError as e:
+            logger.warning(f"Redis connection error during DELETE: {e}. Continuing without cache deletion.")
+            self.is_available = False
+            return False
+        except Exception as e:
+            logger.error(f"Error deleting cache key: {e}", exc_info=True)
+            return False
+    
+    def delete_by_pattern(self, pattern: str) -> int:
+        """
+        Delete all cache entries matching a pattern.
+        
+        Uses Redis SCAN to efficiently iterate through keys without blocking.
+        This is crucial for cache invalidation during document amendments.
+        
+        Args:
+            pattern: Redis pattern (e.g., "em:cache:*:doc:abc-123:*")
+            
+        Returns:
+            Number of keys deleted
+        """
+        if not self.enabled or not self.is_available or not self.redis_client:
+            return 0
+        
+        try:
+            deleted_count = 0
+            cursor = 0
+            
+            # Use SCAN for safe iteration (non-blocking)
+            while True:
+                cursor, keys = self.redis_client.scan(
+                    cursor=cursor,
+                    match=pattern,
+                    count=100  # Process 100 keys at a time
+                )
+                
+                if keys:
+                    # Delete keys in pipeline for efficiency
+                    pipeline = self.redis_client.pipeline()
+                    for key in keys:
+                        pipeline.delete(key)
+                    results = pipeline.execute()
+                    deleted_count += sum(results)
+                
+                # SCAN returns 0 when iteration is complete
+                if cursor == 0:
+                    break
+            
+            if deleted_count > 0:
+                logger.info(f"Cache INVALIDATION: Deleted {deleted_count} keys matching pattern: {pattern[:80]}...")
+            
+            return deleted_count
+            
+        except redis.ConnectionError as e:
+            logger.warning(f"Redis connection error during DELETE_BY_PATTERN: {e}. Continuing without cache invalidation.")
+            self.is_available = False
+            return 0
+        except Exception as e:
+            logger.error(f"Error deleting by pattern '{pattern}': {e}", exc_info=True)
+            return 0
+    
     def health_check(self) -> Dict[str, Any]:
         """
         Check Redis health status.

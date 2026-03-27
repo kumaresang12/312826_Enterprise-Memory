@@ -109,7 +109,7 @@ class QueryNormalizer:
             query: User query string (will be normalized and hashed)
             retrieval_method: Retrieval method ('semantic' or 'hybrid')
             top_k: Number of results to retrieve
-            ingestion_id: Optional specific ingestion ID filter
+            ingestion_id: Optional batch-level ingestion ID filter (used for cache invalidation)
             version: Optional specific version filter
             source_id: Optional source/project ID filter
             rerank_enabled: Optional reranking configuration (True/False/None)
