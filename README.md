@@ -555,6 +555,21 @@ python -m src.reinvention_ai_enterprise_memory.app
 curl http://localhost:8000/
 ```
 
+8. **Run Database Migrations (Alembic)**
+
+```bash
+# Uses DATABASE_URL from .env
+alembic upgrade head
+
+# Verify database revision
+alembic current
+
+# Optional: fail-fast verification (CI/CD friendly)
+python scripts/check_migration_state.py
+```
+
+> Note: Stable schema objects are managed via Alembic. Dynamic per-tenant ingestion tables continue to be created at runtime by the ingestion repository.
+
 ---
 
 ## Usage Examples

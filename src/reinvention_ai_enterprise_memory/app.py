@@ -99,16 +99,7 @@ async def startup_event():
     """Initialize resources on startup"""
     logger.info("Starting Enterprise Memory ETL System...")
     logger.info("Connecting to RDS PostgreSQL...")
-
-    # Create tables if they don't exist
-    try:
-        from src.reinvention_ai_enterprise_memory.config.database import Base, engine
-
-        Base.metadata.create_all(bind=engine)
-        logger.info("✓ Database tables initialized successfully")
-    except Exception as e:
-        logger.error(f"Failed to initialize database tables: {e}")
-        raise
+    logger.info("Database schema management is handled by Alembic migrations")
 
     # Validate critical environment variables early
     minio_bucket_documents = os.getenv("MINIO_BUCKET_DOCUMENTS")

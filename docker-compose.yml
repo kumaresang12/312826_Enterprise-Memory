@@ -256,6 +256,30 @@ services:
       retries: 5
 
   # ============================================================================
+  # Database Migrations (Alembic)
+  # ============================================================================
+  migrate:
+    build: .
+    container_name: em_migrate
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    volumes:
+      - ./alembic.ini:/app/alembic.ini:ro
+      - ./migrations:/app/migrations:ro
+    command:
+      [
+        'sh',
+        '-c',
+        'alembic upgrade head',
+      ]
+    restart: 'no'
+    networks:
+      - em_network
+
+  # ============================================================================
   # FastAPI Application
   # ============================================================================
   app:
@@ -268,6 +292,8 @@ services:
         condition: service_healthy
       postgres:
         condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
       litellm:
         condition: service_healthy
       milvus:
@@ -377,3 +403,4 @@ volumes:
   etcd_data:
   milvus_minio_data:
   milvus_data:
+ 
