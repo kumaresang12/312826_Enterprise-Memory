@@ -1,0 +1,66 @@
+{
+  "slug": "generative-ai-greater-china",
+  "name": "Generative AI (Greater China)",
+  "uid": "bf7dd4f2-f73b-4cf4-82b8-29e1eb08e76f",
+  "description": "",
+  "narrative": {
+    "business_context": "人工智能是当今重新发明的头号驱动力。虽然这项技术对重新发明企业的各个方面具有巨大的潜力，但在这个变革性旅程中导航却面临着重大挑战，主要围绕着其使用、所需的技术和熟练的人才、限制、风险、方法论等问题，这些问题在传统人工智能领域更加明显。公司需要通过强大而安全的数字核心提升其技术，以适应人工智能时代。这包括现代化的数据基础设施和灵活的人工智能架构，支持使用多个基础模型，并为组织未来的模型变更提供保障。为了与 Gen AI 一起重新创造，公司需要从孤立的用例转向跨越整个组织价值链的整体方法。这意味着不仅将 Gen AI 视为多年的变革议程，而且视为持续的重新创造。这也意味着公司需要更多能够与 Gen AI 协作的人才，而不是更少。然而，现在还没有可以雇佣的 AI-ready 工作人员。公司将需要准备员工、重塑他们的工作队伍，并为 Gen AI 时代重新发明工作。这需要在人员方面的投资超过技术方面的投资。\nGenerative AI (Greater China) 在 Gen AI 的进步推动下，技术是引起业务变革的头号原因：- 76% 的高管认为 Gen AI 更像是一个机遇，而不是威胁，对收入增长的影响比成本削减更大- 只有 27% 的高管声称他们的组织已准备好扩大规模应用 Gen AI。- 95% 的高管相信 Gen AI 将促使他们的组织现代化其技术架构。（埃森哲） Gen AI 已成为 C 级高管的首要任务：- 到 2026 年，超过 80% 的企业将使用 Gen AI 的 API 或模型，并/或在生产环境中部署了支持 Gen AI 的应用程序- 到 2025 年，Gen AI 将嵌入到 80% 的会话式人工智能产品中，而 2023 年这一数字仅为 20%。- 到 2027 年，90% 的服务提供商将使用 Gen AI 进行软件开发服务。（Gartner） 做出正确的生态系统决策 如何选择并投资于正确的基础模型和合作伙伴呢？ 平衡价值和风险 如何在建立信任的同时保护企业免受潜在的 Gen AI 风险的影响，并创造价值呢？ 优先考虑投资 如何通过价值导向的方法跨价值链优先考虑投资，并以系统化的方式进行构建呢？ 准备好数据和技术 为了使我的数据和技术配备好为 Gen AI 打造新的企业架构，我应该做些什么呢？ Gen AI 将从根本上改变一切，从科学、商业、医疗保健到社会本身，引发一波新的人类创造力和生产力。 实验到转型 aaaaaaaaaaa 基础模型服务 aaaaaaaaaaaa 即插即用 aaaaaaaaaaa 培养人才 如何培养员工的技能，使其准备好应用 Gen AI？ LLMs（大语言模型）和基础模型是支撑 Gen AI 进步一个重大的转折点。它们不仅破解了语言复杂性的密码，使机器能够学习上下文、推断意图，并具备独立创造能力，而且还可以迅速地针对各种不同的任务进行精细调整。",
+    "solution_overview": "人工智能的拐点终于到了。ChatGPT已经成为人工智能历史上的iPhone时刻，并通过激发前所未有的个人创造力而吸引了全世界的关注。大型语言模型(LLM)和基础模型是支持ChatGPT等体验的底层技术，为公司提供了巨大的潜力，可以为企业数字核心提供动力，从而在广泛的业务应用程序和体验中推动指数级价值\nAn Executive’s Guide to Gen AI Gen AI Academy Go to Market Comms - Gen Al Industry Narrative/Stage 0 Capital Markets - Gen Al Industry Narrative IT - Gen Al for Enterprise Infrastructure Retail - Gen Al Industry Narrative/Stage 0 Generative AI - CAL Short Pitch Deck Secure Gen AI Stage 0 deck Security Testing for Gen AI sales guide CPG - Gen Al Industry Narrative 203 Rethinking responsibility with Gen AI-Session 1 203 Rethinking responsibility with Gen AI-Session 2 302: Gen AI in public service​-Session 1 304: Reinventing the consumer sectors in the era of Gen AI-Session 2 302: Gen AI in public service​-Session 2 Security Testing for Gen AI stage 0 deck Insurance - Gen Al Stage 0 Accenture Gen AI consistent messages for WEF-Davos 24 204 Work, workforce, workers 101 Fundamentals of Gen AI Song Generative AI | Stage 0 Decks + Materials Energy - Gen Al Industry Narrative/Stage 0 Capital Markets - Gen Al Stage 0 Banking - Gen Al Industry Narrative/Stage 0 SC&O - Gen Al Function Narrative Insurance - Gen Al Industry Narrative SC&O - Gen Al Starter Solutions IX - Gen Al GTM deck for Market introduction Generative AI Stage 0 deck 301: How Gen AI will impact banks’ P&L-Session 2 301: How Gen AI will impact banks’ P&L-Session 1 CPG - Gen Al Stage 0 Generative AI COE Stage 0 and Proposal Template Cyber Strategy on Gen AI Utilities - Gen Al Stage 0 High Tech - Gen Al Industry Narrative/Stage 0 Accenture Operations Gen AI Stage 0 deck IT - Gen Al Stage 0 Gen AI as a service model T&O - Gen Al Function Narrative/Stage 0 Song Gen AI - Sales Enablement Kit 205 Cybersecurity and Gen AI-Session 1 Media - Gen Al Industry Narrative/Stage 0 202 Gen AI foundation models 206 Marketing, Sales and Services powered by Gen AI-Session 2 生成式AI时代下的数据战略 Accenture Pioneers Custom Llama LLM Models with NVIDIA AI Foundry Automotive - Gen Al Stage 0 Customer Experience Enhancement - Gen AI Stage 0 The new data essentials Accenture Gen AI Sales Sheet - Client ready brochure 数据就绪：生成式AI发挥作用的关键前提 埃森哲推出生成式人工智能专属服务 Platform Company Gen AI - Sales Effectiveness With LLM Utilities - Gen Al Industry Narrative Automotive - Gen Al Industry Narrative Marketing - Gen AI Stage 0 306: Life sciences: Supercharging science with Gen AI​-Session 2 205 Cybersecurity and Gen AI-Session 2 201: Gen AI for enterprise reinvention-Session 2 Generative AI GTM Collection Responsible AI Stage 0 Deck Gen AI Academy for Clients– Solution overview deck 304: Reinventing the consumer sectors in the era of Gen AI-Session 1 305: Reinventing Energy in the age of Gen AI​-Session 1 Life Science - Gen Al Industry Narrative/Stage 0 IT - Enterprise Architecture Strategy Copilot Playbook.",
+    "unique_value_proposition": "",
+    "implementation_capabilities": ""
+  },
+  "journey_title": "Greater China Generative AI Asset-led Journey",
+  "deep_link": "https://reinventionconsole.accenture.com/new/briefcase/bf7dd4f2-f73b-4cf4-82b8-29e1eb08e76f/preview-briefcase?mode=reader",
+  "assets": {
+    "foundation_assets": [
+      {
+        "name": "Generative AI Readiness Assessment",
+        "sub_category": "Assessments",
+        "description": "Generative AI Assessment  is a diagnostic for measuring Client's Generative AI Readiness",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      }
+    ],
+    "enterprise_assets": [],
+    "solution_specific_assets": [
+      {
+        "name": "AABG LaunchPad",
+        "sub_category": "Products",
+        "description": "LaunchPad is an incubator for AABG to develop and enhance​ assets and accelerators in a manner that is driven by client feedback and​ direction.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "AI Product Expert",
+        "sub_category": "Strategy & Consulting at Large",
+        "description": "Product info knowledge assistance chatbot.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": true
+      },
+      {
+        "name": "Skills.AI For Talent & Skilling",
+        "sub_category": "Talent & Organization",
+        "description": "An AI and Generative AI powered suite of solutions that leverages a proprietary skills ontology, labor market & industry benchmarking, skill gap assessments and more to develop talent strategy and upskilling recommendations for organizations.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": true
+      }
+    ],
+    "delivery_platforms": []
+  },
+  "asset_summary": {
+    "total_assets": 4,
+    "by_category": {
+      "Foundation Assets": 1,
+      "Solution Specific Assets": 3
+    }
+  },
+  "kx_documents": []
+}

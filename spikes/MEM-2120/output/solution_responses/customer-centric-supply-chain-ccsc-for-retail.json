@@ -1,0 +1,232 @@
+{
+  "slug": "customer-centric-supply-chain-ccsc-for-retail",
+  "name": "Customer-centric Supply Chain (CCSC) for Retail",
+  "uid": "2f867f87-a9d0-40bc-8e7c-70bcfc018a99",
+  "description": "Explore a suite of powerful assets and platforms designed to accelerate digital transformation across supply chain, retail, and enterprise operations. From intelligent diagnostics and AI-driven planning to sourcing optimization and tech blueprints, these tools help you unlock efficiency, boost performance, and stay ahead in a fast-changing business landscape.",
+  "narrative": {
+    "business_context": "Retail supply chains have been thrust into the spotlight. High-performing retailers benefited during the pandemic from prior strategic investments, while laggards narrowly survived. Post-pandemic, retailers face pressure to deliver pandemic-level speed and flexibility while maintaining pre-pandemic service levels. This shift requires transforming from cost-focused models to dynamic systems, prioritizing customer satisfaction and operational flexibility. Retailers must not only adapt but also anticipate and shape these changes. This involves continuously transforming their supply chains to be future-ready and meet evolving customer demands amid increasing disruptions. A culture of end-to-end (E2E) linkage and continuous change across the organization, built on a strong digital core and cloud-based architecture, is essential. The supply chain challenge should highlight the need for modernized network strategies and advanced fulfillment options. Adopting intelligent planning systems that integrate AI and machine learning improves forecasting accuracy and responsiveness. Retailers should focus on improving short-term visibility and decision-making capabilities, crucial for managing sudden market shifts and customer preferences. Building a future-ready supply chain involves more than just technological upgrades. It requires a cultural shift within the organization toward continuous improvement and E2E linkage across all functions, supported by a strong digital core and cloud-based architecture, enabling retailers to remain competitive and responsive. To provide customers with the superior experience they expect, retailers must reinvent their supply chains to deliver across the four axes of customer expectations: what they want, when they want it and where they want to receive it, all with sustainability in mind. The new customer-centric retail supply chain will be fast, agile and resilient. Core capabilities must be completely reinvented. Retailers must find ways to pre-position inventory closer to customers, use automation, leverage micro-fulfillment centers, and dark/gray stores to improve network and product flow and make intelligent decisions autonomously. By focusing on these strategic areas, retailers can meet current challenges and position themselves to lead in a post-pandemic world where customer-centricity, resilience and agility define market leaders. This comprehensive approach ensures the supply chain is a central pillar of the retail business strategy, driving growth and customer loyalty.",
+    "solution_overview": "Customers are shifting their expectations more rapidly and completely than we’ve seen at any other time in history. According to Accenture’s own research, 72% of consumers say external factors such as inflation, climate change, and social movements are impacting their lives more than in the past. This shift has directly impacted how customers search for, buy, receive, use, and return both products and services with expectations around personalized experiences and tailored products and services. It has also strengthened the C-suite’s focus on sustainable cost-conscious growth and building resiliency and responsibility to serve tomorrow’s generations — and today’s supply chain networks play a pivotal role in achieving these desired outcomes. The combination of more frequent shifts in customer behavior and an uncertain macroeconomic and geopolitical environment will require that retail CEOs change how they think about the future enterprise. Retailers must respond by reinventing supply chain operational performance requirements and strategies to stay relevant today, but in so doing, they must also create a supply chain that is agile, resilient, transparent and adaptable to stay relevant in the future.​ Creating a 'future-ready' retail supply chain that can achieve sustainable, customer-centric growth while remaining cost effective requires an end-to-end reinvention built on a strong digital core with efficient last-mile delivery leveraging capabilities such as micro-fulfillment centers, dark/grey stores, inventory pre-positioning, and intelligent order routing. Evolving the supply chain from a lean & efficient back-office function with a 'stack it high and let it fly' strategy into a strategic core competency that provides tailored products and services with personalized experiences will enable a competitive advantage that can delight both customers and shareholders. To accomplish this, retailers have to create new and inventive ways of approaching traditional supply chain capabilities. They must be asking...and answering...questions such as how can we segment our customers and understand their individual preferences? how can we create a smarter/intelligent forecasting process? how can we build a dynamic inventory allocation model that allows us to route product at the last minute to position inventory closer to the customers? how can we build data capabilities with predictive analytics that provide for faster and smarter decision making? Accenture is ready to support you through your supply chain reinvention. We bring unparalleled experience, strategic ecosystem relationships and proprietary assets to help you reimagine, build, and operate a customer-centric supply chain that orchestrates change, simplifies people’s lives, and positively impacts your business, customers, society, and the planet.",
+    "unique_value_proposition": "At Accenture, our Unique Selling Proposition (USP) in the retail sector is defined by our commitment to creating customer-centric supply chains that embody agility, responsiveness, optimization, and efficiency. This approach is essential for retailers who aim to offer personalized experiences that not only attract but also retain customers, thereby fostering sustainable growth. Our strategy is built on extensive cross-functional and industry-specific expertise, supported by a broad ecosystem and innovative proprietary assets that accelerate effective transformations. We distinguish ourselves in the market by leveraging deep retail knowledge and a wide-ranging ecosystem to deliver cutting-edge digital solutions. We integrate tools such as ai.RETAIL, Resilience Stress Test, and SynOps into our services to streamline operations and enhance decision-making processes, ensuring that transformations are not only effective but also timely. A significant aspect of our narrative is our dedication to sustainability. We assist clients in adopting practices that promote decarbonization and support the circular economy. Strategic acquisitions keep us at the forefront of technology and consulting services, continuously ready to address new challenges. Our unique approach is encapsulated in the formula: ASSETS + PARTNERS + EXPERTS. This combination has allowed us to reinvent numerous retail supply chains over the past year, operating with speed and confidence. Our unmatched portfolio of assets and deep strategic relationships with over ten platform solution providers, including industry giants like Google Cloud and Microsoft, enables us to co-create proprietary, large-scale solutions tailored to address the pressing challenges faced by our clients. Over 1,000 retail industry and supply chain experts around the world play crucial roles. These experts are well-versed in the specific challenges, complexities, and nuances of the retail sector, which allows us to quickly diagnose issues and design solutions at an unprecedented pace. Our confidence in our ability to deliver transformative results swiftly and efficiently is so strong that we engage in value-based agreements with partners, promising a future where retail supply chains are not only resilient but also well-prepared for future challenges and opportunities. This strategic positioning ensures that our retail clients do not merely survive but thrive in a dynamic market environment.\nCross-Functional & Retail Expertise With the supply chain rapidly evolving, keeping pace with the latest methodologies, technologies, and capabilities has become difficult. Clients are looking to consulting services companies to advise and partner with them to continually evolve. Accenture helps companies rethink supply chain network design from the ground-up with a focus on customers.",
+    "implementation_capabilities": "This tile highlights six modular, solution-ready components that bring a customer-first supply chain to life in Retail. Each capability from Segmented Customers & Service Strategy to Omni-Channel Commerce & Fulfillment is designed with retail-specific flexibility, connects to key assets and maps directly to our differentiators.\nProduct Development Operating Model Product Development Operating Model Control Tower & Analytics The Control Tower enables the operational orchestration across the E2E value chain to manage near-term disruptions through end-to-end visibility & autonomous decision-making, such that the customer impact is minimized, and enterprise value is increased. Sourcing & Vendor Optimization PURPOSE: Enables collaborative relationships with vendors focused on supporting cost-effective and sustainable product flow paths that leverage the retailer’s and vendor’s network and capabilities while holding suppliers accountable OUTCOMES ENABLED: optimized COGS, optimized OPEX, surety of supply, improved product availability, strategic vendor partnerships, ESG protection. Sub-Industry Perspectives Gives a view of how CCSC is transforming sub industries under Retail Segmented Customers & Service Strategy Segmented Customers and Service Strategy enables the data and insight-led categorization of customers and products into groups which then receive tailored service strategies. Integrated Planning Integrated Planning enables enterprise-wide planning and customer behavior prediction through demand sensing and ML-based forecasting, resulting in optimized E2E inventory allocation and resource planning. Foundational Capabilities Core capabilities that strengthen supply chain operations, enabling scalability, efficiency, and seamless integration across functions. Omni-Channel Fulfillment Omni-Channel Fulfillment is one of nine CCSC capabilities, which enables a fast, flexible, Omni-Channel sales, delivery and customer service experience through enhanced capabilities to meet customer order promise dates at the lowest possible cost. It is designed around intelligent order management to keep customer promises. It enables organizations to maintain end-to-end visibility of inventory across all nodes in near-real time basis as well as source and deliver that inventory. Solution Enablers Enables each customer-centric sub-offering, acting as the foundation of the new operating model and driven by digital and human ingenuity SC Risk & Resiliency Enables retailers to rapidly anticipate and minimize the impact of disruptions across the supply chain associated with supply, demand, fulfillment, logistics, and macro level risks. OUTCOMES ENABLED: improved SC resilience. Talent and Change Management Nothing changes unless people do. Our research, and our experience, demonstrates that talent strategy and people impact are central to reinvention, not an afterthought. The absence of a talent strategy results in some of the biggest barriers to reinvention."
+  },
+  "journey_title": "Customer-centric Supply Chain for Retail",
+  "deep_link": "https://reinventionconsole.accenture.com/new/briefcase/2f867f87-a9d0-40bc-8e7c-70bcfc018a99/preview-briefcase?mode=reader",
+  "assets": {
+    "foundation_assets": [
+      {
+        "name": "Supply Chain Fulfillment Diagnostic (SCFD)",
+        "sub_category": "Assessments",
+        "description": "The supply chain fulfilment diagnostic helps assess clients to help them achieve superior performance at the right cost to unlock funds to fuel growth, provide exceptional experience for end customers & create transparent, traceable, sustainable ops.",
+        "challenge": "limited understanding of gaps in current capabilities vs. desired state\n\nUnclear perspective on which capabilities to invest in / focus on",
+        "outcome": "Survey results are displayed in an interactive dashboard useful to inform the client journey",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/1_pavbqxyj",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/e92d054f-076f-4960-bd9c-28cc5bde6ea4"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Digital Maturity Assessment",
+        "sub_category": "Assessments",
+        "description": "An online survey (questionnaire) designed to assess the current maturity of the client’s supply chain digital strategy and investments",
+        "challenge": "Seeking a benchmark for which supply chain digital capabilities other companies are investing \nUnclear what their supply chain digital investment strategy is / should be",
+        "outcome": "Survey results are displayed in an interactive dashboard useful to inform the client journey",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_xwvp8nzt",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/8ea445a9-a96a-4c5e-8e62-29dea95c2744"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Supply Chain & Operations (SC&O) Benchmarks Console",
+        "sub_category": "Data & Benchmarks",
+        "description": "Enables SC&O professionals to evaluate a client's performance with industry peers in supply chain functions such as Planning, Sourcing and Procurement, Manufacturing, Fulfillment, and Service Management, and assisting in pinpointing struggling areas",
+        "challenge": "Performance Evaluation: Difficulty in evaluating client performance against industry peers.\nSales and Project Conversations: Lack of powerful benchmarks to drive client discussions.\nTime-Consuming Analysis: Manual research and analysis processes are time-consuming.",
+        "outcome": "Improved Benchmarking: Powerful benchmarks to drive sales and project conversations.\nOn-demand Research: Pre-packaged research and analysis addressing specific client needs.",
+        "links": {
+          "SC&O Benchmarks Console": "https://cdi.accenture.com/datamarketplace/products/insight-details"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Supply Chain & Operations AUDM",
+        "sub_category": "Data Models (AUDM)",
+        "description": "Supply chain & optimization model cover different aspects of supply chain. These include supply chain and optimization, vendor, ratings, preferences, products, pricing, purchase order, shipments, invoicing, payments",
+        "challenge": "Analytics and Recommendations: Difficulty in generating actionable insights from data.\nForecasting and Planning: Inaccurate or insufficient forecasting and planning capabilities.\nVendor Management: Lack of clear and holistic information about vendors, ratings, and preferences.",
+        "outcome": "High-Quality Relationships: Provides clear and holistic information, enhancing vendor relationships.\nNext-Best-Action Recommendations: Generates actionable insights and recommendations from analytics.",
+        "links": {
+          "Demo URL": "https://cdi.accenture.com/datamarketplace/products/datamodel-details"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Retail AUDM",
+        "sub_category": "Data Models (AUDM)",
+        "description": "Retail is one of the evolving models offered by AUDM that covers different aspects of retail business covering parties involved in the transaction, purchases, sales orders, returns, delivery, payments etc.",
+        "challenge": "Analyze process details for efficiency\nForecast to match supply and demand\nOptimize product display\n\nStay flexible with new business models.",
+        "outcome": "Better forecasting and planning\nHigh quality relationships\nMore efficient operations\n\nReduced maintenance costs",
+        "links": {
+          "Asset URL": "https://cdi.accenture.com/datamarketplace/products/datamodel-details/qYy7KIsBi_qNeookv5BR",
+          "Demo Url": "https://reinventionconsole.accenture.com/adoptionindex/CapturePlugIn?redirectSiteURL=https:%2F%2Foneasset-dev.accenture.com%2Fadoptionindex%2FAssetIndex&EncriptedData=st0EWNKZBqr6aWgJOSoBaDean2YGrxX2YnmBs6VNANqXk%2F61qwhYAKqIEmh4Hra6JHoOFvH9OMYGN%2FBcihV%2F4sRYPlusebGH8jrxPluserF499%2Fqd%2FPloFlpw%2Fm0ejd218lzfbgD&disableLearn=false&disableSales=false&disableDelivery=true&IsCallBack=false&SubAssetId=249accf2-6f21-3b35-68cf-9bc1da9797fd&PlatformId=193ef2ed-1791-4db1-3a74-91854f7a50c3"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Enterprise Technology Blueprint for Retail",
+        "sub_category": "Enterprise Technology Blueprints (ETB)",
+        "description": "Enterprise Technology Blueprint for Retail gives the industry context, latest challenges and technology trends, with architecture framework and principles with ecosystem partner overlay for the industry.",
+        "challenge": "Ecosystem Partners: Limited understanding of ecosystem partners.\nIndustry Context: Lack of industry-specific context and trends.\nTechnology Trends: Difficulty keeping up with the latest technology trends.",
+        "outcome": "Enhanced Knowledge: Builds client team knowledge and skills in technology.\nImproved Delivery: Enhances delivery quality and certainty with standard frameworks.",
+        "links": {
+          "Retail Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/9ab879b0-6d03-447c-8e01-da150deb8b6f"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "BPM Assets for Retail (RIPM)",
+        "sub_category": "Business Process Models (BPM)",
+        "description": "BPM assets includes the LOM,a one-page view of key business functions;Process Hierarchy, a breakdown of capabilities, E2E, a holistic view of processes; Process Flows, detailing execution; and PIM,identifying high-impact processes for strategic goals",
+        "challenge": "Comprehensive Understanding: Difficulty in understanding and analyzing organizational processes.\nProcess Optimization: Struggling to optimize processes for efficiency and cost reduction.",
+        "outcome": "Ensures processes align with company standards, enabling in-depth analysis and improving operational\nProvides a holistic view of interconnected processes, optimizing daily activities and reducing costs",
+        "links": {
+          "Retail Enterprise Transformation on SAP": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/c9ff4a97-ed80-44d0-8928-ce86c2314b3f/preview-briefcase?mode=reader"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Value Tree and KPIs for Retail",
+        "sub_category": "Value Cases (Value Trees, KPIs, EVI)",
+        "description": "The value trees house hierarchical structures of company goals or objectives / high level performance factors and their link to the operating model. 'Value Tree' is used to depict the value drivers / value levers linked to a capability or a Process. It represents operating factors by industries that have the greatest impact on strategy execution and value creation.",
+        "challenge": "Business Case Development: Value trees identify value drivers aligned with strategic objectives.\nValue Tracking: Value trees track value and KPI performance against benchmarks and targets.",
+        "outcome": "Value trees identify client challenges and target value drivers based on underperforming KPIs.\nValue trees identify financial and non-financial factors that enhance client value in an industry\nValue trees show how Accenture's capabilities impact value drivers and support client objectives.",
+        "links": {
+          "Integrated Retail Value Tree (Datahub)": "https://reinventionconsole.accenture.com/assetdatahub/explorer",
+          "Retail - Value Trees (Collection)": "https://collections.accenture.com/collections/69f898b4-8470-4894-aeb8-c2752ce36cef"
+        },
+        "is_genai": false
+      }
+    ],
+    "enterprise_assets": [],
+    "solution_specific_assets": [
+      {
+        "name": "ai.RETAIL Optimized sourcing and visibility",
+        "sub_category": "Products",
+        "description": "ai.RETAIL's Optimized Sourcing solution provides recommendations of product to be sourced from different country, vendors and factories.",
+        "challenge": "Limited sourcing optimization and analytics",
+        "outcome": "Sourcing analytics which include sourcing factory capacity visibility\nSupplier metrics such as supplier capacity visibility and supplier performance\nSupplier view consolidation, sourcing plan optimization, risk identification and scenario simulation\nWhat-if scenarios of alternate sourcing and shipment modes to minimize cost and lead time",
+        "links": {
+          "Demo Url": "https://mediaexchange.accenture.com/channel/ai.RETAIL/141476391",
+          "Stage O Deck": "https://in.accenture.com/retail/retail-analytics/"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "ai.RETAIL Supply Network Analytics and Profitability (SNAP)",
+        "sub_category": "Products",
+        "description": "ai.RETAIL's Supply chain control Tower provides E2E visibility for inventory/supplier performance, anticipates issues, provides proactive alerts, run simulations for dynamic inventory rebalancing to ensure product availability across the network.",
+        "challenge": "Wants dynamic inventory allocations recommendations to mitigate risks\nWants insights into Inventory, Planning, Sourcing and Procurement, Inbound & Outbound logistics\nWants insights into Transportation, carrier and supplier performance\nWants insights into Warehouse capacity utilization and alerts",
+        "outcome": "Enables objective decision making to carry appropriate inventory in network. \nReduces Out-of-Stock situations\nReduction in Inventory and inventory carrying cost. \nSimulates outcomes to reduce cost to serve and increase lead time and agility",
+        "links": {
+          "Demo Url": "https://mediaexchange.accenture.com/channel/ai.RETAIL/141476391",
+          "Stage O Deck": "https://kxdocuments.accenture.com/contribution/ee5a2509-d3a9-47e2-9361-b95540c4541a"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Process Mining & Hierarchy (Celonis & Signavio)",
+        "sub_category": "Supply Chain & Operations",
+        "description": "Automated process discovery & monitoring, ERP transformation, Process Improvement, Automation opportunity identification",
+        "challenge": "Unable to proactively analyze their E2E supply chain processes in real-time due to time constraints",
+        "outcome": "Captures as-is values for process related KPIs for comparisons against benchmarks\n\nHelps compare against best in class process\n\nIdentifies variations in the actual execution of the process and bottlenecks",
+        "links": {
+          "Celonis Playbook": "https://celonisplaybook.accenture.com/Pages/cal.aspx#/"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Intelligent Org Accelerator",
+        "sub_category": "Talent & Organization",
+        "description": "Organization analytics to support Operating Model, Org design, and M&A transformations",
+        "challenge": "Wants to redesign the op model and organization from a data-driven perspective",
+        "outcome": "Calculates savings potential using multiple scenarios and optimization levers\n\nGenerates advanced, real-time charts that enhance insights & enable meaningful conversations\n\nGenerates insights which can be used to identify opportunities\n\nMaps employees to processes using machine learning",
+        "links": {
+          "Demo Url": "https://mediaexchange.accenture.com/media/t/1_rh4mn7iy",
+          "Stage O Deck": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Transformation GPS",
+        "sub_category": "Talent & Organization",
+        "description": "Large-scale audience survey and analytics tool for transformation programs.",
+        "challenge": "Helps to effectively plan, manage and guide their transformation programs\nIdentify trouble spots and proactive deployment of corrective actions\nLeveraging data and advanced analytics by recommending the highest-probability action sequence\nOngoing measurement of outcomes and benefits of any transformation program",
+        "outcome": "Ability to benchmark against a wide range of other transformation processes\nAbility to navigate change successfully by using data driven insights\nProvides fast, actionable feedback so that management knows where and when to act\nRapidly pinpoints areas of risk in both performance and capability",
+        "links": {
+          "Demo Url": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+          "Stage O Deck": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Skills.AI For Talent & Skilling",
+        "sub_category": "Talent & Organization",
+        "description": "An AI-powered analytics tool that helps an organization understand what skills they have, what skills they need, their skill gaps, and how to best address these skill gaps (build, borrow, buy).",
+        "challenge": "Not knowing the skills they need to compete with its peers.\nNot understanding the skills of their workforce.\nUncertainty on how to prepare their workforce for the future.",
+        "outcome": "Create a strategic, skills-based plan to build, buy, borrow, and retain talent.\nDetermine how to close skill gaps with a mixture of upskilling pathways and hiring new talent.\nIdentify the skills a client has, the talent/skills they need, and identify any gaps.",
+        "links": {
+          "Demo Url": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+          "Stage O Deck": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+        },
+        "is_genai": true
+      }
+    ],
+    "delivery_platforms": [
+      {
+        "name": "GenWizard - Application & Infrastructure Mgmt",
+        "sub_category": "GenWizard",
+        "description": "GenWizard efficiently manages applications and infrastructure with low costs, reduced technical debt, and a high degree of automation, all while prioritizing business value drivers through improved resolution and response.",
+        "challenge": "Frequent Service Disruptions: Recurring incidents causing frequent disruptions.\n\nHigh Volume of Repetitive Tickets: Overwhelmed by repetitive tickets, increasing costs.",
+        "outcome": "Faster Management: 70% faster incident resolution and 80% reduction in investigation time.\n\nImproved Satisfaction: 60-65% faster ticket resolution, boosting satisfaction by 25%.",
+        "links": {
+          "GenWizard Stage 0": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43"
+        },
+        "is_genai": false
+      }
+    ]
+  },
+  "asset_summary": {
+    "total_assets": 15,
+    "by_category": {
+      "Foundation Assets": 8,
+      "Solution Specific Assets": 6,
+      "Delivery Platforms": 1
+    }
+  },
+  "kx_documents": [
+    {
+      "title": "CCSC for Retail - Control Tower ​L2 ​Stage 0",
+      "url": "https://kxdocuments.accenture.com/contribution/ea2f42d9-ce09-42a0-8e02-629767a526b3",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "CCSC for Retail - ​Integrated Planning ​L2 Stage ​0",
+      "url": "https://kxdocuments.accenture.com/contribution/ef4cf707-0c9e-488d-a814-cc72b1370be9",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "CCSC for Retail - SC Strategy & Network Design L2 Stage 0",
+      "url": "https://kxdocuments.accenture.com/contribution/be2f5bfc-d541-4ede-8383-28fb9f39aa19",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "CCSC ​for Retail Omni-Channel Fulfillment L2 Stage ​0",
+      "url": "https://kxdocuments.accenture.com/contribution/fa0bcd8a-38e3-4de0-b3ab-ae804e91a698",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "CCSC for Retail - Segmentation L2 Stage 0",
+      "url": "https://kxdocuments.accenture.com/contribution/472f2a9f-1b2f-4d4b-a0ae-8378c688919b",
+      "source": "STSolutionNarrative"
+    }
+  ]
+}

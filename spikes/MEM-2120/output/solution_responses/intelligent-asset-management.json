@@ -1,0 +1,158 @@
+{
+  "slug": "intelligent-asset-management",
+  "name": "Intelligent Asset Management",
+  "uid": "fc57becf-3a87-46d7-b608-c63e80d38e48",
+  "description": "The foundation of Intelligent Asset Management's asset strategy is to maintain a holistic view of deployable assets and accelerators. By leveraging advanced analytics, this strategy enhances operational efficiency and asset performance, facilitates proactive decision-making, integrates key stakeholders, unlocks ecosystem value, and simplifies access to manufacturing assets. The ultimate goal is to maximize asset value, minimize downtime and drive improved business outcomes.",
+  "narrative": {
+    "business_context": "It is surprising how often an organization’s assets can become liabilities without the right asset management program. A lack of transparency into the total cost of asset ownership and in identifying risks and opportunities can make it challenging for companies to just survive, let alone thrive. Asset management is challenging because of factors like supply chain and production demand disruptions, aging assets, and the high cost of repairs. Additionally, leaders are facing constant pressure to manage their capital expenses and to address regulatory compliance. Asset owners need an effective digital asset management solution that connects the dots across the asset lifecycle. That's why we leverage Robotics, Artificial Intelligence (AI), and Machine Learning to provide customer insights into how assets are performing, to create more value, operate more efficiently, meet environmental goals, and mitigate labor shortages.\nIntelligent Asset Management Optimize Operational Efficiency How might we address the daily review of previous issues leading to missed production targets while operating the mine at 100%+ capacity of the asset base, particularly focusing on mitigating unplanned downtime to improve our numbers?(Chief Production Officer – Manufacturing Major) Asset Management Strategy & Operating Model Our Asset Management Strategy & OP Model ensures alignment of business objectives with asset management business functions. Transforming asset management practices by assessing risks and recommending mitigating system processes and technologies to monitor, detect and control emerging threats. and Preventing failures. Our focus is on boosting Overall Equipment Effectiveness (OEE), cutting costs, and enhancing safety via AM Strategy and OP model. Asset Management Systems Our Asset Management (AM) System combines Enterprise Asset Management (EAM) and Asset Performance Management (APM) solutions to systematically manage and optimize physical assets. We focus on enhancing asset availability and reliability while reducing costs and improving efficiency. Our EAM and APM offerings leverage real-time asset performance data to enhance operational efficiency, increase asset reliability, and lower operational risks.",
+    "solution_overview": "Organizations today grapple with ensuring the durability, performance, and sustainability of their industrial assets amidst challenges stemming from aging, improper maintenance, climate factors, and regulatory demands. Accenture offers tailored industrial asset management solutions, from strategy to implementation, from organizational design to processes, people and technology. Accenture is leveraging AI and data to autonomously monitor, manage, and optimize assets in real-time. Our solutions help clients execute programs at scale and at speed and our expertise, paired with cutting-edge technologies like computer vision, IIoT, advanced analytics, digital twin technology, AI capabilities. We have delivered remarkable success stories of adopting new technologies for net zero transition with solid business cases behind, which includes , enabling clients to significantly reduce expenses, enhance productivity, prolong asset longevity, and improve asset reliability and utilization.We partner with you to navigate your asset management journey, all while achieving incremental benefits through increased profitability, CAPEX & OPEX reduction, increased capital efficiency, and operational risk reduction. The course of this journey strengthens asset management's foundational capabilities, helps you get out of break-fix mode, accelerates the transition from reactive to prescriptive asset management, and maximizes your return on assets. Meanwhile, such an approach could also strengthen the resilience of your current business operations when facing the risks of irregular climate events, geo-political instability, and the evolving policy and regulatory landscape. TALENT & CHANGE: Nothing changes if people don't.",
+    "unique_value_proposition": "Accenture has the reach and scale to solve our clients' toughest challenges by providing unmatched services to support their digital manufacturing transformation from strategy to technology and from initial pilot to at-scale deployment, in collaboration with our wide network of experts, partnerships with the most innovative technology providers, and with sustainability embedded in our solutions.\nImproved Asset Lifecycle Management Creating a detailed implementation plan for periodic maintenance of assets. Best of People / Process / Technology We have 1400+ IAM skilled and dedicated resources across the globe with significant industry and consulting experience. We have exponentially increased our capabilities organically by delivering unique and innovative solutions in partnership with client and inorganically by acquiring world class consulting firms like Myrtle consulting, T.A.Cook, and Advoco. Our IAM professional services come with deep experience and specialized skills across Maintenance & Reliability, EAM, APM, Master Data Management, Asset Integrity, Safety and Instrumentation, Industry Analytics, Predictive Asset Management, Corrosion & Inspection, and Inventory Management. Combined with our DATA & AI and AR/VR we can solve some of the most challenging asset related problems across the build, operate, maintain, and dispose lifecycle. We have dedicated and inbuilt processes to access clients asset management maturity and define a roadmap to achieve the highest level of maturity within the given timeframe and resources. Accenture’s internally developed processes such Accenture Delivery Methods can help clients speed up their implementation process without risk. Accenture’s focus on new technology areas gives it an edge to solve some of the most critical problems. We have registered 4 patents and hundreds of prebuilt solutions that can be deployed toward the most complex technological solutions. End-to-End Asset Transformation We have a proven track records for asset transformation in all industry verticals. We solve some of our clients toughest challenges by providing unmatched and robust applied intelligence capabilities to support their asset management transformation from strategy to operations, in collaboration with our wide network of asset management experts and in partnership with top EAM, APM, Data, and Cloud technology solution providers. We support end-to-end transformation; from Strategy (Vision, Roadmap, Business Case) via implementation, to managed services supported with a strong ecosystem of home-grown digital assets, accelerators, and platforms. We bring the best team, insights, and technology together to each part of the transformation journey. Accenture Industry X - Analyst Slides Sustainability Differentiator At Accenture, we believe technology is key to achieving sustainability goals. We offer a comprehensive approach that includes leveraging asset data to react and adapt to upcoming sustainability challenges.",
+    "implementation_capabilities": "Our solution component section consists of four key elements that enhance asset management: 'Asset Management Strategy & Operating Model' assesses risks and recommends processes and technologies to mitigate threats; 'Asset Management Systems' combine EAM and APM solutions for systematic asset optimization; and 'Smart Connected Asset Management' utilizes operational asset twins and advanced analytics to provide deep intelligence for intelligent asset management.\nAsset Management Strategy & Operating Model Our Asset Management Strategy & OP Model ensures alignment of business objectives with asset management business functions. Transforming asset management practices by assessing risks and recommending mitigating system processes and technologies to monitor, detect and control emerging threats. and Preventing failures. Our focus is on boosting Overall Equipment Effectiveness (OEE), cutting costs, and enhancing safety via AM Strategy and OP model. Asset Management Systems Our Asset Management (AM) System combines Enterprise Asset Management (EAM) and Asset Performance Management (APM) solutions to systematically manage and optimize physical assets. We focus on enhancing asset availability and reliability while reducing costs and improving efficiency. Our EAM and APM offerings leverage real-time asset performance data to enhance operational efficiency, increase asset reliability, and lower operational risks. Smart Connected Asset Management The Smart Connected Asset Management solution offers deep intelligence using operational asset twins and advanced analytics. It employs AI, ML, Edge & Cloud computing, Data Science, and industry expertise to address chronic business issues. This solution combines predictive analytics with an asset-focused operations twin, integrating data from IT, OT, and ET systems to provide a contextualized view for effective maintenance operations. Accenture Operational Twin AOT provides customizable components for data integration and advanced analytics. It supports rapid solution development in manufacturing areas like operations, maintenance, quality, and sustainability. AOT combines software architecture for event-driven Operations Twin solutions, including virtual process representations and leveraging digital models for decision-making and operational optimization. IAM Analysis The analysis structures the basis to identify process maturity improvements and enablers within IAM. These constitute the roadmap to achieve improvement in terms of asset productivity, better inventory management, improved maintenance planning, scheduling & execution, increased asset life and performance, increased labor efficiency, reduced opex, yield better technology opportunities. Operational Technology - Cyber-Physical Security Operational Technology Security safeguards industrial systems, ensuring their safety, reliability, and compliance."
+  },
+  "journey_title": "Intelligent Asset Management Asset-led Journey",
+  "deep_link": "https://reinventionconsole.accenture.com/new/briefcase/fc57becf-3a87-46d7-b608-c63e80d38e48/preview-briefcase?mode=reader",
+  "assets": {
+    "foundation_assets": [
+      {
+        "name": "Remote Reliability Assessment (RRA)",
+        "sub_category": "Assessments",
+        "description": "The Remote Reliability Assessment (RRA) is a cloud-based evaluation within the IndustryX suite. It assesses core maintenance and reliability capabilities in manufacturing and service functions. The assessment aids in identifying, quantifying improvements, and outlining an implementation plan.",
+        "challenge": "Clients face difficulties in comprehensively evaluating maintenance and reliability capabilities.\nIdentifying gaps, quantifying improvements, and understanding their value can be complex. \nTraditional methods may not provide a thorough view.",
+        "outcome": "Assisting clients in identifying areas of improvement and quantifying their potential impact.\nDefining a clear value-driven agenda for improvements.\nProviding a detailed blueprint for implementing necessary changes based on the assessment's findings",
+        "links": {
+          "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1Jnd1l6aUJkNVZ4Q005SVpoNU1hYlNtL2wxQ1UzTHVaeGJYRktKMUE9PQ==",
+          "Stage 0 URL": "https://kxdocuments.accenture.com/Contribution/d3999e02-92b5-4c1c-a51d-dc18d5210393"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Sustainability Maturity Assessment - Water Management Tool",
+        "sub_category": "Assessments",
+        "description": "Sustainability Water Maturity Assessment is a cloud-based evaluation of the core water management capabilities at an enterprise level to understand client’s current vs. desired sustainability capabilities",
+        "challenge": "Assessing the current state of water management processes across the enterprise.\nIdentifying gaps between current and desired sustainability capabilities.\nPinpointing specific issues in water management that hinder sustainability goals.",
+        "outcome": "Clear identification of current issues and areas needing improvement.\nDefined preliminary roadmap for sustainability and water management transformation.\nEnhanced ability to make data-driven decisions for sustainability improvements.",
+        "links": {
+          "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabEFmczVmYU9KM3R6N0hDbkEvbUM0ZmwzYmFHQUE9PQ=="
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Autonomous Manufacturing Maturity Assessment",
+        "sub_category": "Assessments",
+        "description": "A comprehensive and questionnaire for realization of Autonomous Operation for manufacturing where real time data captured across the manufacturing process is used to drive autonomy in production control/supervision and real time decision making",
+        "challenge": "Aligning IT and OT systems for seamless data integration and process control.\nCollecting and analyzing real-time data to support autonomous decision-making.\nEnsuring the readiness of existing systems and processes for autonomous operations.\nIdentifying gaps in the current manufacturing process that hinder automation.",
+        "outcome": "Enhanced understanding of the manufacturing process's readiness for automation.\nIdentification of key areas requiring improvement for successful implementation of autonomous mfg.\nImproved real-time decision-making through effective data capture and analysis.\nIncreased operational efficiency, safety,quality through autonomous production control & supervision",
+        "links": {
+          "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa05yc2ZhVmRhaFF1UXhKeGFQQU8vNERIL050RXNjVHlGK2s="
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Manufacturing Performance Assessment (MPA)",
+        "sub_category": "Assessments",
+        "description": "Online survey questionnaire designed to highlight performance level in key manufacturing related capabilities.",
+        "challenge": "Client wanted to transform their manufacturing process",
+        "outcome": "Assess current operational and digital performance\nCaptures a comprehensive view of a manufacturer’s operations\nProvides clients with future improvements and guidance on their digital and operational journey",
+        "links": {
+          "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa29DdzVmYXQ0TUFGbThiSmozemxtZGxkZ1BlMFE9PQ==",
+          "Stage 0 URL": "https://kxdocuments.accenture.com/Contribution/0b069ed7-48cf-4452-be71-8f5038115703"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Digital Maturity Assessment",
+        "sub_category": "Assessments",
+        "description": "Digital Maturity Assessment is an evaluation tool that helps benchmark capability maturity, prioritize investments and provide inputs on expcted returns on digital transformation strategy & engagements.",
+        "challenge": "Understanding client's digital capability maturity\nUnderstanding client's investments and returns from digital in cross-industry & industry landscape",
+        "outcome": "Client capability benchmarking against global survey panel and leaders\nCurrent client capability maturity for 40 digital capabilities and enablers\nInvestment and Returns from digital and Organizational foundation\nQuick capability maturity benchmark study as conversation starter with clients",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_xwvp8nzt",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/8ea445a9-a96a-4c5e-8e62-29dea95c2744"
+        },
+        "is_genai": false
+      }
+    ],
+    "enterprise_assets": [],
+    "solution_specific_assets": [
+      {
+        "name": "Accenture Industrial Intelligence Suite (AIIS)",
+        "sub_category": "Data/AI",
+        "description": "Accenture Industrial Intelligence Suite is a comprehensive platform designed to enhance industrial operations through advanced analytics, intelligent asset management, and digital transformation.",
+        "challenge": "Ad-hoc and reactive maintenance increases asset failures and aging.\n\nExcessive customizations and poor integration limit critical asset functionalities.\n\nSiloed systems and poor data quality hinder enterprise-wide APM insights.\n\nUnplanned downtime leads to higher costs and reduced yield.",
+        "outcome": "Achieved 2%-3% increase in desired product yield.\nFTQ(First Time Quality) improved by 5%-7%, boosting production volume by 0.75%-2%.\nMTBF improved by 15%-30% with 0.5%-1% reduction in production deferment.\nReduced carbon intensity by 5%-9% and excess inventory by 5%-8%.",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0kk14gjz",
+          "Stage 0 URL": "https://kxdocuments.accenture.com/contribution/423b3ee9-6709-4a4e-935f-9b48f5edf692"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Accenture Operations Twin (AOT)",
+        "sub_category": "Industry X",
+        "description": "AOT provides a software architecture and accelerators for the delivery of event-driven digital twin solutions to manufacturing clients.",
+        "challenge": "Organizational silos resulting in highly fragmented information\nSub-optimal asset and plant performance",
+        "outcome": "Integrated IT/OT and Engineering data across heterogeneous systems/silos\nOptimized operation in near real-time \nReduced time to market by up to 20-40%\nReduction in foundational development time by up to 50-60%",
+        "links": {
+          "Demo URL": "https://aot.accenturedigitalplant.com/login",
+          "Industry X - Operations Twin Collections": "https://collections.accenture.com/collections/78ccca1e-52e5-eb11-b12b-0a0b3d281f9d"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "SAP Maximo Hexagon EAM Accelerators for Manufacturing",
+        "sub_category": "Industry X",
+        "description": "SAP EAM offers real-time visibility to the entire EAM lifecycle. It has a whole range of asset management software systems. EAM tools are used for managing the lifecycle of physical assets to maximize their use; manage maintenance work and optimize resource utilization; improve quality and efficiency; and safeguard health, safety and environment.\nConsistent service-level support for applications leveraging automation (deployment & infrastructure) and DevOps as well as ongoing cloud infra management for optimal cloud cost, performance, and security considerations.",
+        "challenge": "Identification of gaps between current maintenance management and desired strategy\nLack of real-time decision support system to enable operations teams to make informed decision",
+        "outcome": "Enables use of prediction, simulation, analysis to evaluate asset behavior, plan budget & forecast\nIncreased visibility and decision-making capabilities\nMobile accessibility and remote monitoring\nQuick deployment and scalability",
+        "links": {
+          "SAP EAM": "https://reinventionconsole.accenture.com/console/explore/asset-details/MmFlODViZDUtNGNlYy00MjQwLWEyNGMtZDQzMzJjN2UyZmJh/MTY5YzUwNzUtNmI0MS00YmE3LTg4ZGMtMDZmYTJmYjc3NWZj/ZDQxOThlOTEtNmI3NC00NWFiLTk3MTMtMjVmZTJiNDgzM2Iw/c29sdXRpb250YWJsZXQ"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Asset Data Analysis Processing Tool (ADAPT) for Manufacturing",
+        "sub_category": "Industry X",
+        "description": "ADAPT providing opportunity of Productivity Improvement for Asset Maintenance and reliability engineers through efficient Master data management and Data governance by automating Asset Corrosion Management and Plant Maintenance Master Data processes.",
+        "challenge": "Data silos hinder asset performance and optimization opportunities.\n\n\nLack of standardized processes complicates managing large data volumes effectively.\nManual data processing causes delays and errors, reducing productivity and accuracy.\n\nPoor data quality and governance lead to inaccurate insights and inefficiencies.",
+        "outcome": "Achieved up to 60% cost savings through better data management and error reduction.\nData quality improved by up to 80%, ensuring accurate and reliable decision-making.\nSaved thousands of man-hours by automating data processing and analysis.\nUp to 50% boost in productivity by automating tasks and reducing manual effort.",
+        "links": {
+          "Stage 0 URL": "https://kxdocuments.accenture.com/contribution/b874bcba-3927-4c1e-9ac9-28bd9db1becc"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Intelligent Org Accelerator",
+        "sub_category": "Talent & Organization",
+        "description": "Intelligent Org Accelerator (IOA) is an organization analytics platform to support operating model and org design work across enterprise, functions, GBS, Cost and Productivity reinvention, Zero Based Organization and M&A use cases.",
+        "challenge": "Best-in-class opportunity potential across op model levers like demand, spans & automation.\nCreate new org structure and process scenarios/models and determine value case.\nStrategic workforce planning and job description creation.\nUnderstand current org structure and areas of opportunity.",
+        "outcome": "Clear understanding and visualization of current state org structure and opportunities\nCo-creation of org structure models and business case\nJob descriptions using best-in-class external data; workforce optimization\nOpportunities for op model optimization",
+        "links": {
+          "Demo Video": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Skills.AI For Talent & Skilling",
+        "sub_category": "Talent & Organization",
+        "description": "An AI-powered analytics tool that helps an organization understand what skills they have, what skills they need, their skill gaps, and how to best address these skill gaps (build, borrow, buy).",
+        "challenge": "How do we address these gaps (build, borrow, buy)?\nWhat are the skill gaps?\nWhat skills do we have?\nWhat skills do we need?",
+        "outcome": "360º view of talent using AI\nDe-risked, data informed talent decisions based on science + human expertise Links\nReduced costs by upskilling in-house as AI identifies skills adjacencies and role proximities\nSpeed to value using quick win actions to address talent gaps",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+          "Stage 0 URL": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+        },
+        "is_genai": true
+      }
+    ],
+    "delivery_platforms": []
+  },
+  "asset_summary": {
+    "total_assets": 11,
+    "by_category": {
+      "Foundation Assets": 5,
+      "Solution Specific Assets": 6
+    }
+  },
+  "kx_documents": []
+}
