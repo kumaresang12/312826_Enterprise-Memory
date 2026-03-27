@@ -44,10 +44,7 @@ class RetrievalRequest(BaseModel):
         default=None,
         description="Optional document_id to filter by a specific file within an upload",
     )
-    version: int | None = Field(
-        default=None,
-        description="Optional document version to retrieve: -1 for latest, or specific version number (0, 1, 2...)",
-    )
+
     chunk_limit: int = Field(default=10, ge=1, le=100, description="Number of chunks per page")
     source_id: str | None = Field(
         default=None,
@@ -94,7 +91,6 @@ class ChunkResult(BaseModel):
     topic_name: str | None = None
     cosine_similarity: float
     similarity_percentage: float
-    version: int
     ingestion_id: str
 
     @model_serializer(mode="wrap")

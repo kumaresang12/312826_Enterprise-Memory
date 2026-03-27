@@ -14,7 +14,6 @@ class IngestionStatus(str, Enum):
     """Ingestion status enumeration"""
 
     PENDING = "PENDING"
-    PROCESSING = "PROCESSING"
     COMPLETED = "COMPLETED"
     FAILED = "FAILED"
 
@@ -110,7 +109,7 @@ def calculate_batch_status(documents: list["DocumentInfo"]) -> str:
     Calculate overall batch status based on individual document statuses.
 
     Logic:
-    - If ANY document is PENDING or PROCESSING → batch status = PENDING
+    - If ANY document is PENDING → batch status = PENDING
     - Else if ANY document is FAILED → batch status = FAILED
     - Else if ALL documents are COMPLETED → batch status = COMPLETED
 
@@ -125,14 +124,11 @@ def calculate_batch_status(documents: list["DocumentInfo"]) -> str:
 
     statuses = [doc.status for doc in documents]
 
-    # Check for any pending or processing documents
-    if any(
-        status in [IngestionStatus.PENDING.value, IngestionStatus.PROCESSING.value]
-        for status in statuses
-    ):
+    # Check for any pending documents
+    if any(status == IngestionStatus.PENDING.value for status in statuses):
         return IngestionStatus.PENDING.value
 
-    # Check for any failed documents (when no pending/processing)
+    # Check for any failed documents (when no pending)
     if any(status == IngestionStatus.FAILED.value for status in statuses):
         return IngestionStatus.FAILED.value
 
@@ -146,7 +142,7 @@ class IngestionResponse(BaseModel):
     ingestion_id: str = Field(..., description="Unique ingestion/upload identifier")
     ingestion_status: str = Field(
         ...,
-        description="Overall batch status: PENDING if any document is pending/processing, FAILED if any failed (and none pending), COMPLETED if all completed",
+        description="Overall batch status: PENDING if any document is pending, FAILED if any failed (and none pending), COMPLETED if all completed",
     )
     tenant_id: str = Field(..., description="Tenant identifier")
     classification_context: str = Field(..., description="Classification context (SOP, FAQ, etc.)")
@@ -223,7 +219,6 @@ class IngestionStatusResponse(BaseModel):
     )
     total_documents: int = Field(..., description="Total documents in this ingestion")
     completed_count: int = Field(0, description="Number of completed documents")
-    processing_count: int = Field(0, description="Number of processing documents")
     failed_count: int = Field(0, description="Number of failed documents")
     pending_count: int = Field(0, description="Number of pending documents")
     documents: list[DocumentInfo] = Field(..., description="Status of each document")
@@ -251,3 +246,4 @@ class IngestionStatusResponse(BaseModel):
         if data.get("batch_info") is None:
             data.pop("batch_info", None)
         return data
+ 
