@@ -1058,15 +1058,17 @@ class IngestionRepository:
                   AND version = :version
             """)
 
-            for ingestion_id, version in ingestion_version_pairs:
-                self.db.execute(
-                    query,
-                    {
-                        "last_accessed_at": now,
-                        "ingestion_id": self._extract_base_ingestion_id(ingestion_id),
-                        "version": version,
-                    },
-                )
+            params = [
+                {
+                    "last_accessed_at": now,
+                    "ingestion_id": self._extract_base_ingestion_id(ingestion_id),
+                    "version": version,
+                }
+                for ingestion_id, version in ingestion_version_pairs
+            ]
+
+            if params:
+                self.db.execute(query, params)
                 updated_any = True
 
             if updated_any:

@@ -9,6 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from typing import Optional, List, Dict, Any
 from datetime import datetime
 import logging
+from threading import Lock
 
 from src.reinvention_ai_enterprise_memory.config.database import SessionLocal, ProjectsTable
 
@@ -18,11 +19,23 @@ logger = logging.getLogger(__name__)
 class ProjectRepository:
     """Repository for project operations"""
 
+    _schema_ready: bool = False
+    _schema_lock: Lock = Lock()
+
     def __init__(self):
         self.db: Session = SessionLocal()
-        self._ensure_project_purge_columns()
+        self._ensure_project_purge_columns_once()
 
-    def _ensure_project_purge_columns(self) -> None:
+    def _ensure_project_purge_columns_once(self) -> None:
+        if ProjectRepository._schema_ready:
+            return
+        with ProjectRepository._schema_lock:
+            if ProjectRepository._schema_ready:
+                return
+            if self._ensure_project_purge_columns():
+                ProjectRepository._schema_ready = True
+
+    def _ensure_project_purge_columns(self) -> bool:
         """Migration-safe project schema alignment for purge lifecycle fields."""
         try:
             self.db.execute(
@@ -60,9 +73,11 @@ class ProjectRepository:
                 )
             )
             self.db.commit()
+            return True
         except Exception:
             self.db.rollback()
             logger.warning("Failed ensuring projects schema for purge", exc_info=True)
+            return False
 
     def create_project(
         self,

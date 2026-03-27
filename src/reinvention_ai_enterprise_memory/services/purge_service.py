@@ -176,8 +176,14 @@ class PurgeService:
             )
             return result
 
+        if not self.config.runtime_schema_sync:
+            logger.info(
+                "Runtime schema sync disabled via PURGE_RUNTIME_SCHEMA_SYNC=false; skipping ALTER/CREATE INDEX during purge"
+            )
+
         for table_name in self._list_ingestion_tables():
-            self._ensure_rag_lifecycle_columns(table_name)
+            if self.config.runtime_schema_sync:
+                self._ensure_rag_lifecycle_columns(table_name)
             tenant_id, classification_context, language = self._split_ingestion_table_name(table_name)
             if not tenant_id:
                 continue

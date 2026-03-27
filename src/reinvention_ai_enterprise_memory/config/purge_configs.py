@@ -70,6 +70,7 @@ class PurgeSettings:
     rag_latest_ttl_days: float
     rag_non_latest_ttl_days: float
     batch_size: int
+    runtime_schema_sync: bool = True
 
     @classmethod
     def from_env(cls) -> "PurgeSettings":
@@ -94,4 +95,7 @@ class PurgeSettings:
                 default_days=90,
             ),
             batch_size=max(1, int(os.getenv("PURGE_BATCH_SIZE", "100"))),
+            # Keep enabled by default for backward compatibility.
+            # Set to false in production once migrations are applied.
+            runtime_schema_sync=env_bool("PURGE_RUNTIME_SCHEMA_SYNC", True),
         )
