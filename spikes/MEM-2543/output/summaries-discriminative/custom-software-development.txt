@@ -1,0 +1,15 @@
+Standard Approach: Custom Software Development
+
+Summary: This Standard Approach is designed for clients who require a fixed-scope, sequential delivery model for building custom software solutions, ensuring ownership of intellectual property and tailored features that cannot be met by off-the-shelf products. Unlike its Agile counterpart, this approach is suited for projects where requirements are well-defined and unlikely to change significantly during development.
+
+What this engagement involves: Teams will conduct thorough assessments of existing architectures and applications to understand current capabilities and gaps. They will design and execute technology and user experience experiments to validate feasibility and alignment with business needs. The process involves defining detailed architecture blueprints, managing fixed-scope delivery governance, and ensuring financial alignment with the project's scope. The engagement includes comprehensive planning, analysis, design, building, testing, and deployment activities, all structured to deliver a custom software solution that meets specific client requirements.
+
+Domain: This approach is industry-agnostic but is particularly relevant for organizations seeking to develop proprietary software solutions that align with unique business functions or operational needs.
+
+Technology: The approach may involve custom development tools and frameworks, integration with existing systems through APIs, and potentially leveraging specific vendor technologies for packaged software augmentation.
+
+Engagement type: Fixed-scope custom software development, focusing on greenfield implementations or augmentations of existing systems with bespoke features.
+
+Use when: Opt for this approach when your business needs a custom software solution with clearly defined requirements and a desire to own the intellectual property. It's ideal when off-the-shelf products do not meet your specific needs or when you require a tailored user experience that packaged software cannot provide.
+
+Do not use when: Avoid this approach if your project scope is expected to evolve or if requirements are not fully defined; instead, use the "Custom Software Development Agile" approach, which accommodates changing requirements and iterative development. If your focus is on migrating existing applications to the cloud, consider "Application Migration & Modernization for Rehosting" or "Replatforming" for a more suitable framework.

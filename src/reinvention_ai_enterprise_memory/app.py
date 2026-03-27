@@ -3,6 +3,7 @@ Enterprise Memory ETL System - Main FastAPI Application
 Production-grade ETL system with multi-tenancy support
 """
 
+import json
 import logging
 import os
 import uuid
@@ -44,6 +45,8 @@ from src.reinvention_ai_enterprise_memory.services.batch_ingestion_service impor
 from src.reinvention_ai_enterprise_memory.services.ingestion_service import IngestionService
 from src.reinvention_ai_enterprise_memory.services.llm_answer_service import LLMAnswerService
 from src.reinvention_ai_enterprise_memory.services.llm_rerank_service import LLMRerankService
+from src.reinvention_ai_enterprise_memory.services.method_one_selection_service import MethodOneSASelectionService
+from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_plan
 from src.reinvention_ai_enterprise_memory.services.project_service import ProjectService
 from src.reinvention_ai_enterprise_memory.services.redis_cache_service import get_redis_cache_service
 from src.reinvention_ai_enterprise_memory.models.retrieval import ChunkResult
@@ -140,7 +143,15 @@ async def create_ingestion(
     authorization: TokenClaims = Depends(get_token_claims),
     ingestion_id: str | None = Form(
         None,
-        description="Ingestion ID for versioning - omit for new document (v0), provide for amendment (v+1)",
+        description="Ingestion ID for batch tracking - auto-generated if not provided",
+    ),
+    document_id: str | None = Form(
+        None,
+        description="[LEGACY] Comma-separated document ID(s) for amendments. Use document_mapping for explicit filename-to-ID mapping.",
+    ),
+    document_list: str | None = Form(
+        None,
+        description='JSON array mapping filenames to document IDs: [{"filename": "file.pdf", "document_id": "uuid"}, ...]. Null document_id means new document.',
     ),
     source_id: str | None = Form(None, description="Source/use case identifier (optional)"),
     batch_mode: bool | None = Form(False, description="Whether this is a batch ingestion"),
@@ -167,16 +178,27 @@ async def create_ingestion(
     - Fault tolerance (at-least-once delivery with Redis idempotency)
     - Consistent processing path for all uploads
 
-    **Versioning (Future Enhancement):**
-    - Currently: Each file gets unique document_id
-    - Future: Support version tracking via ingestion_id
+    **Versioning & Amendment Flow:**
+    - **New Documents (no document_id):** Each file gets a unique document_id (version 0)
+    - **Amendments - Option 1 (Recommended): JSON Mapping**
+      - Provide document_mapping with explicit filename-to-ID mapping
+      - Example: document_mapping='[{"filename":"contract.pdf","document_id":"uuid-1"},{"filename":"new.pdf","document_id":null}]'
+      - Eliminates position-based ambiguity, safer for bulk amendments
+    - **Amendments - Option 2 (Legacy): Position-Based**
+      - Provide comma-separated document_id matching file order
+      - Example: files=[file1.pdf, file2.pdf], document_id="uuid-1,uuid-2"
+      - Files must be in exact order matching document IDs
+    - System marks old chunks as non-latest and creates new versions
+    - Retrieval automatically returns only latest version
 
     Args:
         files: Document file(s) to ingest (multipart/form-data)
         tenant_id: Tenant identifier (header, e.g., EMtenant1)
         classification_context: Classification context (header, e.g., SOP)
         language: Language code (header, e.g., EN)
-        ingestion_id: Reserved for future versioning support (form field)
+        ingestion_id: Batch-level tracking ID (auto-generated if not provided)
+        document_id: [LEGACY] Comma-separated document ID(s) for amendments (optional)
+        document_mapping: JSON array with explicit filename-to-document_id mapping (recommended)
         source_id: Optional source/use case identifier (form field)
         batch_mode: Deprecated - all uploads use batch mode (optional)
 
@@ -196,6 +218,103 @@ async def create_ingestion(
 
         if ingestion_id:
             ingestion_id = InputValidator.validate_ingestion_id(ingestion_id)
+
+        # Validate: document_id and document_mapping are mutually exclusive
+        if document_id and document_list:
+            raise HTTPException(
+                status_code=400,
+                detail="Cannot provide both 'document_id' and 'document_list'. Use document_list (recommended) or document_id (legacy)."
+            )
+
+        # Parse and validate document_id_list from either mapping or legacy parameter
+        document_id_list = []
+        
+        # OPTION 1: JSON Mapping (Recommended) - Explicit filename-to-document_id mapping
+        if document_list:
+            try:
+                mappings = json.loads(document_list)
+                # Validate it's a list
+                if not isinstance(mappings, list):
+                    raise HTTPException(
+                        status_code=400,
+                        detail="document_list must be a JSON array of objects"
+                    )
+                # Build filename-to-document_id lookup
+                mapping_dict = {}
+                for idx, mapping in enumerate(mappings):
+                    if not isinstance(mapping, dict):
+                        raise HTTPException(
+                            status_code=400,
+                            detail=f"Mapping item {idx} must be an object with 'filename' and 'document_id' fields"
+                        )
+                    filename = mapping.get("filename")
+                    doc_id = mapping.get("document_id")
+                    if not filename:
+                        raise HTTPException(
+                            status_code=400,
+                            detail=f"Mapping item {idx} missing 'filename' field"
+                        )
+                    # Validate document_id format if provided (null/None means new document)
+                    if doc_id is not None:
+                        validated_doc_id = InputValidator.validate_ingestion_id(doc_id)
+                        if not validated_doc_id:
+                            raise HTTPException(
+                                status_code=400,
+                                detail=f"Invalid document_id format in mapping: {doc_id}. Must be valid UUID."
+                            )
+                    mapping_dict[filename] = doc_id
+                # Validate all uploaded files have a mapping
+                uploaded_filenames = {f.filename for f in files}
+                mapped_filenames = set(mapping_dict.keys())
+                missing_in_mapping = uploaded_filenames - mapped_filenames
+                extra_in_mapping = mapped_filenames - uploaded_filenames
+                if missing_in_mapping:
+                    raise HTTPException(
+                        status_code=400,
+                        detail=f"Files missing from document_list: {list(missing_in_mapping)}"
+                    )
+                if extra_in_mapping:
+                    raise HTTPException(
+                        status_code=400,
+                        detail=f"document_list contains filenames not in upload: {list(extra_in_mapping)}"
+                    )
+                # Build document_id_list in the same order as files array
+                document_id_list = [mapping_dict.get(f.filename) for f in files]
+                # Count amendments vs new documents
+                amendments_count = sum(1 for doc_id in document_id_list if doc_id is not None)
+                new_docs_count = len(document_id_list) - amendments_count
+                logger.info(
+                    f"JSON Mapping mode: {len(files)} files mapped - "
+                    f"{amendments_count} amendments, {new_docs_count} new documents"
+                )
+            except json.JSONDecodeError as e:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Invalid JSON in document_list: {str(e)}"
+                )
+        
+        # OPTION 2: Legacy comma-separated document_id (Position-Based)
+        elif document_id:
+            document_id_list = [d.strip() for d in document_id.split(',') if d.strip()]
+            
+            # Validate count matches file count
+            if len(document_id_list) != len(files):
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"document_id count ({len(document_id_list)}) must match files count ({len(files)}). "
+                           f"Provided IDs: {len(document_id_list)}, Files: {len(files)}"
+                )
+            
+            # Validate each document_id format
+            for doc_id in document_id_list:
+                validated_doc_id = InputValidator.validate_ingestion_id(doc_id)
+                if not validated_doc_id:
+                    raise HTTPException(
+                        status_code=400,
+                        detail=f"Invalid document_id format: {doc_id}. Must be valid UUID."
+                    )
+            
+            logger.info(f"Legacy position-based mode: {len(document_id_list)} document ID(s) provided")
 
         if source_id:
             source_id = InputValidator.validate_source_id(source_id)
@@ -315,8 +434,10 @@ async def create_ingestion(
                 classification_context=classification_context,
                 language=language,
                 files=files,
+                ingestion_id=ingestion_id,
                 trace_id=trace_id,
                 source_id=source_id,
+                document_ids=document_id_list if document_id_list else None,
                 litellm_proxy_url=litellm_proxy_url,
                 litellm_team_id=team_id,
                 litellm_team_key=team_key,
@@ -566,6 +687,7 @@ async def retrieve_documents(
             source_id=source_id,
             filter_criteria=request.filter_criteria,
             next_token=request.next_token,
+            method_one_retrieval=request.method_one_retrieval,
         )
 
         # Create validation context for logging
@@ -720,6 +842,10 @@ async def retrieve_documents(
             rerank_enabled=rerank_chunks_enabled,
         )
         
+        # Differentiate cache when method_one_retrieval is active
+        if validated_request.method_one_retrieval:
+            cache_key = cache_key + ":m1"
+        
         logger.info(f"Cache key generated: {cache_key[:100]}...")
         
         cached_results = None
@@ -768,6 +894,22 @@ async def retrieve_documents(
                 
                 logger.info(f"Returning {len(paginated_chunks)} cached chunks for page {current_page}")
                 
+                # Method One two-phase SA selection (Phase 2) — always runs live, not cached
+                selected_sa = None
+                sa_plan = []
+                if validated_request.method_one_retrieval:
+                    logger.info("Method One retrieval (cache hit) — running Phase 2 SA selection")
+                    method_one_service = MethodOneSASelectionService()
+                    selected_sa = method_one_service.select_sa(
+                        query=search_query,
+                        chunks=paginated_chunks,
+                        llm_service=embedding_service,
+                        llm_model=llm_model,
+                    )
+                    if selected_sa:
+                        sa_plan = get_sa_plan(selected_sa)
+                        logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
+                
                 return RetrievalResponse(
                     search_query=request.search_query,
                     chunks=paginated_chunks,
@@ -776,6 +918,8 @@ async def retrieve_documents(
                     chunks_per_page=effective_top_k,
                     total_pages=total_pages,
                     llm_response=llm_answer,
+                    selected_sa=selected_sa,
+                    sa_plan=sa_plan,
                     metadata={
                         "ingestion_id": request.ingestion_id,
                         "tenant_id": tenant_id,
@@ -790,6 +934,7 @@ async def retrieve_documents(
                         "llm_reranked": rerank_chunks_enabled,
                         "cache_hit": True,
                         "cache_lookup_latency_ms": round(cache_lookup_timer.elapsed_ms, 2),
+                        "method_one_retrieval": validated_request.method_one_retrieval,
                         **({
                             "source_id": request.source_id,
                             "project_id": request.source_id
@@ -889,6 +1034,22 @@ async def retrieve_documents(
             total_results=total_results,
         )
 
+        # Method One two-phase SA selection (Phase 2)
+        selected_sa = None
+        sa_plan = []
+        if validated_request.method_one_retrieval:
+            logger.info("Method One retrieval — running Phase 2 SA selection")
+            method_one_service = MethodOneSASelectionService()
+            selected_sa = method_one_service.select_sa(
+                query=search_query,
+                chunks=candidate_pool,
+                llm_service=embedding_service,
+                llm_model=llm_model,
+            )
+            if selected_sa:
+                sa_plan = get_sa_plan(selected_sa)
+                logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
+
         total_pages = (total_results + effective_top_k - 1) // effective_top_k if effective_top_k > 0 else 1
         
         # Cache the results (post-reranking if enabled) for consistent retrieval behavior
@@ -912,6 +1073,8 @@ async def retrieve_documents(
             chunks_per_page=effective_top_k,
             total_pages=total_pages,
             llm_response=llm_answer,
+            selected_sa=selected_sa,
+            sa_plan=sa_plan,
             metadata={
                 "ingestion_id": ingestion_id,
                 "tenant_id": tenant_id,
@@ -927,6 +1090,7 @@ async def retrieve_documents(
                 "cache_hit": False,
                 "cache_lookup_latency_ms": round(cache_lookup_timer.elapsed_ms, 2),
                 "retrieval_latency_ms": round(retrieval_timer.elapsed_ms, 2),
+                "method_one_retrieval": validated_request.method_one_retrieval,
                 **({"source_id": source_id, "project_id": source_id} if source_id else {}),
             },
         )

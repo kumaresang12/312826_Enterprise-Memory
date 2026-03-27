@@ -21,6 +21,7 @@ from ..models.ingestion import (
     PresignedUrlResponse,
 )
 from ..repositories.ingestion_repository import IngestionRepository
+from .document_version_service import DocumentVersionService
 
 logger = logging.getLogger(__name__)
 
@@ -39,6 +40,7 @@ class BatchIngestionService:
         self.repository = repository or IngestionRepository()
         self.orchestrator = get_batch_ingestion_orchestrator()
         self.minio = get_minio_adapter()
+        self.version_service = DocumentVersionService(repository)
 
     async def ingest_batch(
         self,
@@ -46,8 +48,10 @@ class BatchIngestionService:
         tenant_id: str,
         classification_context: str,
         language: str,
+        ingestion_id: str = None,
         trace_id: str = None,
         source_id: str = None,
+        document_ids: list[str] = None,
         metadata: dict[str, Any] = None,
         litellm_proxy_url: str = None,
         litellm_team_id: str = None,
@@ -74,8 +78,10 @@ class BatchIngestionService:
             tenant_id: Tenant identifier
             classification_context: Classification context (SOP, FAQ, etc.)
             language: Language code (EN, ES, etc.)
+            ingestion_id: Batch-level ingestion ID for grouping (required for amendments)
             trace_id: Request trace ID for monitoring
             source_id: Source/use case identifier
+            document_ids: List of document ID(s) for amendments (must match files count, requires ingestion_id)
             litellm_proxy_url: LiteLLM proxy URL
             litellm_team_id: Tenant's LiteLLM team ID
             litellm_team_key: Tenant's LiteLLM API key
@@ -88,8 +94,15 @@ class BatchIngestionService:
         Returns:
             IngestionResponse with detailed status for all documents
         """
-        # Generate single ingestion_id for this upload operation
-        ingestion_id = str(uuid.uuid4())
+        # Validate: document_id requires ingestion_id
+        if document_ids and not ingestion_id:
+            raise ValueError(
+                "ingestion_id is required when document_id is provided for amendments. "
+                "You must specify which batch the amendments belong to."
+            )
+        
+        # Use provided ingestion_id or generate new one
+        ingestion_id = ingestion_id or str(uuid.uuid4())
         created_at = datetime.utcnow()
 
         # Get bucket from environment
@@ -110,11 +123,13 @@ class BatchIngestionService:
 
         # Process each file
         for idx, file in enumerate(files):
-            # Generate unique document_id for each file
-            document_id = str(uuid.uuid4())
+            # Get document_id for this file (if provided for amendment)
+            document_id_for_amendment = document_ids[idx] if document_ids and idx < len(document_ids) else None
 
             try:
                 logger.info(f"📄 Processing file {idx + 1}/{len(files)}: {file.filename}")
+                if document_id_for_amendment:
+                    logger.info(f"🔄 Amendment mode: document_id={document_id_for_amendment}")
 
                 # Read file content
                 file_content = await file.read()
@@ -127,8 +142,11 @@ class BatchIngestionService:
                 if file_size > 100 * 1024 * 1024:  # 100MB limit
                     raise ValueError(f"File too large: {file_size} bytes")
 
+                # Temporary document_id for MinIO path (will be replaced by version service)
+                temp_document_id = document_id_for_amendment or str(uuid.uuid4())
+
                 # Upload to MinIO with ingestion_id/document_id structure
-                minio_path = f"{tenant_id}/{classification_context}/{language}/{ingestion_id}/{document_id}/{file.filename}"
+                minio_path = f"{tenant_id}/{classification_context}/{language}/{ingestion_id}/{temp_document_id}/{file.filename}"
 
                 upload_success = await self._upload_to_minio(
                     bucket=bucket,
@@ -164,24 +182,27 @@ class BatchIngestionService:
                     except Exception as url_error:
                         logger.warning(f"⚠️ Failed to generate presigned URL: {url_error}")
 
-                # Create database record with document_id
-                await self.repository.create_ingestion_record(
-                    ingestion_id=ingestion_id,
-                    document_id=document_id,
-                    tenant_id=tenant_id,
-                    filename=file.filename,
-                    file_size=file_size,
-                    classification_context=classification_context,
-                    language=language,
-                    minio_path=minio_path,
-                    source_id=source_id,  # Pass project_id for project-based routing
-                    status=IngestionStatus.PENDING,
-                    metadata=metadata or {},
-                )
-
-                logger.info(
-                    f"✅ Created database record: ingestion_id={ingestion_id}, document_id={document_id}"
-                )
+                # Use version service to prepare document with proper versioning
+                try:
+                    document_id, version = await self.version_service.prepare_document_for_ingestion(
+                        ingestion_id=ingestion_id,
+                        document_id=document_id_for_amendment,
+                        tenant_id=tenant_id,
+                        classification_context=classification_context,
+                        language=language,
+                        filename=file.filename,
+                        file_size=file_size,
+                        minio_path=minio_path,
+                        source_id=source_id,
+                    )
+                    logger.info(
+                        f"✅ Document prepared: document_id={document_id}, version={version}"
+                    )
+                except ValueError as ve:
+                    # Document not found for amendment
+                    raise Exception(f"Amendment failed: {str(ve)}")
+                except Exception as ve_error:
+                    raise Exception(f"Failed to prepare document version: {str(ve_error)}")
 
                 # Cache individual document metadata in Redis
                 # Using document_id as the cache key for individual document tracking
@@ -204,11 +225,12 @@ class BatchIngestionService:
                 )
                 logger.debug(f"✅ Cached document metadata: {document_id}")
 
-                # Prepare Kafka event with tenant credentials
+                # Prepare Kafka event with tenant credentials and version info
                 kafka_event = {
                     "event_type": "DOCUMENT_INGESTION",
                     "ingestion_id": ingestion_id,
                     "document_id": document_id,
+                    "version": version,
                     "tenant_id": tenant_id,
                     "minio_path": minio_path,
                     "filename": file.filename,
@@ -257,6 +279,8 @@ class BatchIngestionService:
                         filename=file.filename,
                         file_size=file_size,
                         status=IngestionStatus.PENDING,
+                        version=version,
+                        is_latest=True,
                         minio_path=minio_path,
                         kafka_published=False,  # Will be updated after Kafka publish
                         presigned_url_info=presigned_url_response,
@@ -268,13 +292,18 @@ class BatchIngestionService:
                 logger.error(f"❌ Failed to process file {file.filename}: {e}", exc_info=True)
                 failed_uploads += 1
 
+                # Use temp_document_id or generate a failure ID
+                failed_doc_id = temp_document_id if 'temp_document_id' in locals() else str(uuid.uuid4())
+
                 # Add failed document record
                 documents.append(
                     DocumentInfo(
-                        document_id=document_id,
+                        document_id=failed_doc_id,
                         filename=file.filename,
                         file_size=0,
                         status=IngestionStatus.FAILED,
+                        version=0,
+                        is_latest=False,
                         minio_path="",
                         kafka_published=False,
                         error_message=str(e),

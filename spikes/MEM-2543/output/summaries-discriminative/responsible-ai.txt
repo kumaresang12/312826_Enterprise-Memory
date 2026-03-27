@@ -1,0 +1,15 @@
+Standard Approach: Responsible AI (Pre-Release)
+
+Summary: This Standard Approach focuses on embedding trust, ethics, and compliance into AI systems within enterprises, ensuring they are responsible and aligned with evolving regulations. It uniquely addresses the integration of governance, fairness, transparency, and accountability directly into AI solution design and deployment.
+
+What this engagement involves: Teams will conduct comprehensive assessments to align AI initiatives with organizational and regulatory principles, ensuring ethical standards are met. They will design and execute experiments to test AI systems for fairness, transparency, and stability. The engagement includes defining transformation ambitions and modeling business processes to incorporate governance checks and accountability. Development and testing of AI components will be performed to ensure compliance and functionality, alongside capturing client expectations to align AI solutions with business objectives.
+
+Domain: This approach is industry-agnostic but specifically targets teams involved in AI governance, compliance, and risk management functions.
+
+Technology: Focuses on AI governance tools and frameworks, ethical AI design methodologies, and compliance monitoring technologies.
+
+Engagement type: Strategic transformation with a focus on ethical AI implementation and continuous compliance.
+
+Use when: Choose this approach when your organization needs to ensure AI systems are compliant with new regulations, mitigate ethical risks, and align AI initiatives with strategic business outcomes. It is ideal for organizations facing pressure to demonstrate transparency and accountability in their AI operations.
+
+Do not use when: Do not use this approach for generic cloud migrations or software development projects without a specific focus on AI ethics and compliance. For cloud migrations, consider "Application Migration & Modernization" approaches. For software development without an AI focus, consider "Custom Software Development Agile."

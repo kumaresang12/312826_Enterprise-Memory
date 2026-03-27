@@ -63,6 +63,15 @@ class RetrievalRequest(BaseModel):
     filter_criteria: FilterCriteria | None = Field(
         default_factory=FilterCriteria, description="Filter criteria for similarity search"
     )
+    method_one_retrieval: bool = Field(
+        default=False,
+        description=(
+            "Enable Method One two-phase SA retrieval. "
+            "When true, performs LLM-based selection from top vector search candidates "
+            "to identify the best-matching Standard Approach. "
+            "The selected SA slug is returned in the response's selected_sa field."
+        ),
+    )
 
     @field_validator("next_token")
     @classmethod
@@ -113,3 +122,30 @@ class RetrievalResponse(BaseModel):
         default=None,
         description="Optional LLM-generated summary or analysis of retrieved documents",
     )
+    selected_sa: str | None = Field(
+        default=None,
+        description=(
+            "Selected Standard Approach slug from Method One two-phase retrieval. "
+            "Only present when method_one_retrieval=true in the request."
+        ),
+    )
+    sa_plan: list[dict[str, Any]] = Field(
+        default_factory=list,
+        description=(
+            "Ordered list of plan steps for the selected Standard Approach. "
+            "Each entry contains phase, stepNumber, stepName, and stepDescription. "
+            "Only populated when method_one_retrieval=true and a valid SA is selected."
+        ),
+    )
+
+    @model_serializer(mode="wrap")
+    def _serialize(self, handler):
+        """Include selected_sa and sa_plan only when method_one_retrieval is active."""
+        data = handler(self)
+        if self.metadata.get("method_one_retrieval"):
+            data["selected_sa"] = self.selected_sa
+            data["sa_plan"] = self.sa_plan
+        else:
+            data.pop("selected_sa", None)
+            data.pop("sa_plan", None)
+        return data

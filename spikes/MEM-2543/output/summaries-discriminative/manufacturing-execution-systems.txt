@@ -1,0 +1,15 @@
+Standard Approach: Manufacturing Execution Systems
+
+Summary: This Standard Approach focuses on the comprehensive transformation of Manufacturing Execution Systems (MES) across multiple plants, ensuring alignment with operational excellence and digital transformation goals. It uniquely addresses the complexities of deploying MES in diverse manufacturing environments by providing a structured methodology for blueprinting, designing, and rolling out MES solutions.
+
+What this engagement involves: The engagement begins with defining business and technology blueprints to establish future state processes and architecture tailored to MES needs. Teams conduct thorough assessments of current manufacturing processes and MES landscapes to inform software selection and requirements gathering. The engagement includes creating detailed roadmaps for transformation, assessing fit-gap for template rollouts, and defining the engagement scope and solution. The process ensures alignment with stakeholder requirements and prepares for post-go-live support to maintain system effectiveness and value realization.
+
+Domain: This SA specifically targets the manufacturing industry, focusing on plants and business units engaged in production and operational processes.
+
+Technology: This approach involves Manufacturing Execution Systems (MES) and may include integration with ERP systems and other manufacturing IT solutions.
+
+Engagement type: Strategic transformation and multi-site rollout of MES solutions.
+
+Use when: Use this SA when a client needs to transform their existing MES landscape due to obsolescence, lack of standardization, or to support digital transformation initiatives. It is also suitable for clients looking to scale MES solutions across multiple manufacturing sites or those integrating MES with ERP transformations.
+
+Do not use when: Do not use this SA for generic IT infrastructure management or application migrations. For infrastructure management, consider "Infrastructure Managed Services," which focuses on IT operations rather than manufacturing processes. For generic application migrations, "Application Migration & Modernization for Rehosting" or "Replatforming" would be more appropriate, as they handle broader IT system transitions rather than specialized MES transformations.

@@ -1,0 +1,15 @@
+Standard Approach: Data Platform Modernization
+
+Summary: This approach focuses on transforming existing data platforms to support advanced analytics, data democratization, and AI adoption, emphasizing the creation of reliable, interoperable, and scalable data solutions. Unlike migration-focused approaches, it aims to enhance the platform's capabilities rather than merely relocating existing systems.
+
+What this engagement involves: Teams will assess the current data landscape to identify modernization opportunities, design and execute proof-of-concept experiments to validate new technologies, and define both business and technology blueprints. The engagement includes capturing and validating business requirements, designing a comprehensive architecture blueprint, and establishing governance practices to ensure data quality and compliance. The focus is on aligning data capabilities with business objectives to drive measurable improvements in efficiency and innovation.
+
+Domain: This approach is industry-agnostic and targets enterprise data teams and business units seeking to leverage data as a strategic asset across the organization.
+
+Technology: The engagement may involve modern data architectures, data governance tools, advanced analytics platforms, and AI technologies. It is not tied to specific cloud platforms unless they are part of the modernization strategy.
+
+Engagement type: Strategic transformation and modernization of data platforms.
+
+Use when: Choose this approach when the organization needs to shift from a project-based to a product-based data strategy, aiming to enhance data quality, governance, and scalability. It is ideal for clients looking to build a data platform that supports new business use cases and integrates seamlessly with enterprise processes.
+
+Do not use when: Do not use this approach if the primary goal is to migrate existing data platforms to the cloud without changing the underlying technology; in such cases, consider "Data Platform Migration Rehosting" for a straightforward lift-and-shift, or "Data Platform Migration Replatforming" for technology updates during migration. These alternatives focus on relocating or upgrading existing systems rather than transforming them to meet new strategic objectives.
