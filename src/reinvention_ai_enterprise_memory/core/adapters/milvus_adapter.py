@@ -691,6 +691,36 @@ class MilvusAdapter:
         except Exception as e:
             logger.error(f"Failed to delete embeddings: {e}")
             return False
+
+    def delete_by_ingestion_and_version(
+        self,
+        collection_name: str,
+        ingestion_id: str,
+        version: int,
+    ) -> bool:
+        """Delete embeddings for one ingestion/version pair."""
+        try:
+            collection = Collection(collection_name, using=self._connection_alias)
+            collection.load()
+
+            ingestion_id_escaped = ingestion_id.replace('"', '\\"')
+            expr = (
+                f'ingestion_id == "{ingestion_id_escaped}" '
+                f'and metadata["version"] == {int(version)}'
+            )
+            collection.delete(expr)
+            collection.flush()
+
+            logger.info(
+                "Deleted embeddings for ingestion=%s version=%s in collection=%s",
+                ingestion_id,
+                version,
+                collection_name,
+            )
+            return True
+        except Exception as e:
+            logger.error(f"Failed to delete embeddings for ingestion/version: {e}")
+            return False
     
     def get_collection_stats(self, collection_name: str) -> Optional[Dict[str, Any]]:
         """Get collection statistics"""

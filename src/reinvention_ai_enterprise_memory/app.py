@@ -49,6 +49,7 @@ from src.reinvention_ai_enterprise_memory.services.method_one_selection_service 
 from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_plan
 from src.reinvention_ai_enterprise_memory.services.project_service import ProjectService
 from src.reinvention_ai_enterprise_memory.services.redis_cache_service import get_redis_cache_service
+from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import IngestionRepository
 from src.reinvention_ai_enterprise_memory.models.retrieval import ChunkResult
 from src.reinvention_ai_enterprise_memory.utils.retrieval_utils import (
     build_chunk_result,
@@ -633,10 +634,6 @@ async def retrieve_documents(
         # This ensures retrieval searches in the same collection where documents were ingested
         # Database source_id takes precedence over request source_id for consistency
         if ingestion_id:
-            from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import (
-                IngestionRepository,
-            )
-
             ingestion_repo = IngestionRepository()
             try:
                 # Query database to get source_id from ingestion records
@@ -891,6 +888,26 @@ async def retrieve_documents(
                     chunks=paginated_chunks,
                     total_results=total_results,
                 )
+
+                # Keep retrieval activity timestamps fresh for purge eligibility.
+                if paginated_chunks:
+                    repo = IngestionRepository()
+                    try:
+                        ingestion_pairs = list(
+                            {
+                                (chunk.ingestion_id, chunk.version)
+                                for chunk in paginated_chunks
+                                if chunk.ingestion_id
+                            }
+                        )
+                        repo.touch_ingestion_versions(
+                            tenant_id=tenant_id,
+                            classification_context=classification_context,
+                            language=language,
+                            ingestion_version_pairs=ingestion_pairs,
+                        )
+                    finally:
+                        repo.close()
                 
                 logger.info(f"Returning {len(paginated_chunks)} cached chunks for page {current_page}")
                 
@@ -1049,6 +1066,25 @@ async def retrieve_documents(
             if selected_sa:
                 sa_plan = get_sa_plan(selected_sa)
                 logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
+
+        if final_chunks:
+            repo = IngestionRepository()
+            try:
+                ingestion_pairs = list(
+                    {
+                        (chunk.ingestion_id, chunk.version)
+                        for chunk in final_chunks
+                        if chunk.ingestion_id
+                    }
+                )
+                repo.touch_ingestion_versions(
+                    tenant_id=tenant_id,
+                    classification_context=classification_context,
+                    language=language,
+                    ingestion_version_pairs=ingestion_pairs,
+                )
+            finally:
+                repo.close()
 
         total_pages = (total_results + effective_top_k - 1) // effective_top_k if effective_top_k > 0 else 1
         

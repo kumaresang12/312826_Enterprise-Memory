@@ -1,0 +1,38 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: enterprise-memory-purge
+spec:
+  schedule: "0 1 * * *"
+  # IST-first for current testing. Change to UTC/GMT when rollout requires it.
+  timeZone: "Asia/Kolkata"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      activeDeadlineSeconds: 3600
+      template:
+        spec:
+          restartPolicy: OnFailure
+          containers:
+            - name: purge-job
+              image: enterprise-memory:latest
+              imagePullPolicy: IfNotPresent
+              command: ["python", "-m", "src.reinvention_ai_enterprise_memory.jobs.purge_runner"]
+              env:
+                - name: PURGE_JOB_ENABLED
+                  value: "true"
+                - name: PURGE_DRY_RUN
+                  value: "true"
+                - name: PURGE_TIMEZONE
+                  value: "Asia/Kolkata"
+                - name: PROJECT_INIT_TTL_DAYS_DEFAULT
+                  value: "90"
+                - name: RAG_LATEST_TTL_DAYS_DEFAULT
+                  value: "180"
+                - name: RAG_NON_LATEST_TTL_DAYS_DEFAULT
+                  value: "90"
+                - name: PURGE_BATCH_SIZE
+                  value: "100"

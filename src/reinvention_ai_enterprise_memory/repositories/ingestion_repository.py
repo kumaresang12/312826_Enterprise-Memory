@@ -58,6 +58,9 @@ class IngestionRepository:
                     minio_path VARCHAR(1000),
                     kafka_published BOOLEAN DEFAULT FALSE,
                     upload_batch_id VARCHAR(255),
+                    last_accessed_at TIMESTAMP,
+                    is_purged BOOLEAN NOT NULL DEFAULT FALSE,
+                    purged_at TIMESTAMP,
                     created_timestamp TIMESTAMP NOT NULL,
                     updated_timestamp TIMESTAMP NOT NULL,
                     completed_timestamp TIMESTAMP,
@@ -81,6 +84,9 @@ class IngestionRepository:
                 
                 CREATE INDEX IF NOT EXISTS "idx_{safe_table_name}_status" 
                 ON "{table_name}" (status);
+
+                CREATE INDEX IF NOT EXISTS "idx_{safe_table_name}_purge_eligibility"
+                ON "{table_name}" (is_latest, is_purged, last_accessed_at);
             """)
 
             self.db.execute(create_table_query)
@@ -144,6 +150,29 @@ class IngestionRepository:
             except Exception as migration_error:
                 logger.warning(f"Migration warning for upload_batch_id: {migration_error!s}")
                 # Continue even if migration fails (column might already exist)
+
+            # Migration: Add purge lifecycle columns to existing tables if missing
+            try:
+                alter_query = text(f"""
+                    ALTER TABLE "{table_name}"
+                    ADD COLUMN IF NOT EXISTS last_accessed_at TIMESTAMP,
+                    ADD COLUMN IF NOT EXISTS is_purged BOOLEAN NOT NULL DEFAULT FALSE,
+                    ADD COLUMN IF NOT EXISTS purged_at TIMESTAMP;
+                """)
+                self.db.execute(alter_query)
+                self.db.commit()
+
+                index_query = text(f"""
+                    CREATE INDEX IF NOT EXISTS "idx_{safe_table_name}_purge_eligibility"
+                    ON "{table_name}" (is_latest, is_purged, last_accessed_at);
+                """)
+                self.db.execute(index_query)
+                self.db.commit()
+                logger.info(
+                    f"Migration: purge lifecycle columns/index added to {table_name} if not exists"
+                )
+            except Exception as migration_error:
+                logger.warning(f"Migration warning for purge lifecycle columns: {migration_error!s}")
 
             # Migration: Create index on upload_batch_id for batch queries
             try:
@@ -346,10 +375,12 @@ class IngestionRepository:
             query = text(f"""
                 INSERT INTO "{table_name}" (
                     ingestion_id, trace_id, source_id, file_name, file_size, version, is_latest,
-                    ingested_chunks_id, status, created_timestamp, updated_timestamp
+                    ingested_chunks_id, status, last_accessed_at, is_purged,
+                    created_timestamp, updated_timestamp
                 ) VALUES (
                     :ingestion_id, :trace_id, :source_id, :file_name, :file_size, :version, :is_latest,
-                    :ingested_chunks_id, :status, :created_timestamp, :updated_timestamp
+                    :ingested_chunks_id, :status, :last_accessed_at, :is_purged,
+                    :created_timestamp, :updated_timestamp
                 )
             """)
 
@@ -365,6 +396,8 @@ class IngestionRepository:
                     "is_latest": True,
                     "ingested_chunks_id": ingested_chunks_id,
                     "status": IngestionStatus.PENDING.value,
+                    "last_accessed_at": datetime.utcnow(),
+                    "is_purged": False,
                     "created_timestamp": datetime.utcnow(),
                     "updated_timestamp": datetime.utcnow(),
                 },
@@ -751,10 +784,14 @@ class IngestionRepository:
             insert_query = text(f"""
                 INSERT INTO "{table_name}" (
                     ingestion_id, document_id, file_name, version, is_latest, status, file_size,
-                    minio_path, kafka_published, upload_batch_id, source_id, created_timestamp, updated_timestamp, trace_id
+                    minio_path, kafka_published, upload_batch_id, source_id,
+                    last_accessed_at, is_purged,
+                    created_timestamp, updated_timestamp, trace_id
                 ) VALUES (
                     :ingestion_id, :document_id, :file_name, 0, TRUE, :status, :file_size,
-                    :minio_path, :kafka_published, :upload_batch_id, :source_id, :created_timestamp, :updated_timestamp, :trace_id
+                    :minio_path, :kafka_published, :upload_batch_id, :source_id,
+                    :last_accessed_at, :is_purged,
+                    :created_timestamp, :updated_timestamp, :trace_id
                 )
             """)
 
@@ -771,6 +808,8 @@ class IngestionRepository:
                     "kafka_published": False,  # Will be updated after Kafka publish
                     "upload_batch_id": ingestion_id,  # Keep for backward compatibility
                     "source_id": source_id,  # Store project_id for project-based routing (NULL for normal flow)
+                    "last_accessed_at": datetime.utcnow(),
+                    "is_purged": False,
                     "created_timestamp": datetime.utcnow(),
                     "updated_timestamp": datetime.utcnow(),
                     "trace_id": full_metadata.get("trace_id"),
@@ -994,6 +1033,50 @@ class IngestionRepository:
             self.db.rollback()
             return False
 
+    def touch_ingestion_versions(
+        self,
+        tenant_id: str,
+        classification_context: str,
+        language: str,
+        ingestion_version_pairs: list[tuple[str, int]],
+    ) -> bool:
+        """Update last_accessed_at for retrieved ingestion/version pairs."""
+        if not ingestion_version_pairs:
+            return True
+
+        try:
+            table_name = get_table_name(tenant_id, classification_context, language, "ingestions")
+            if not self.create_table_if_not_exists(table_name):
+                return False
+
+            now = datetime.utcnow()
+            updated_any = False
+            query = text(f"""
+                UPDATE "{table_name}"
+                SET last_accessed_at = :last_accessed_at
+                WHERE ingestion_id = :ingestion_id
+                  AND version = :version
+            """)
+
+            for ingestion_id, version in ingestion_version_pairs:
+                self.db.execute(
+                    query,
+                    {
+                        "last_accessed_at": now,
+                        "ingestion_id": self._extract_base_ingestion_id(ingestion_id),
+                        "version": version,
+                    },
+                )
+                updated_any = True
+
+            if updated_any:
+                self.db.commit()
+            return True
+        except Exception as e:
+            logger.error(f"Error updating last_accessed_at timestamps: {e!s}", exc_info=True)
+            self.db.rollback()
+            return False
+
     def update_kafka_published(
         self,
         document_id: str,
@@ -1181,10 +1264,12 @@ class IngestionRepository:
             insert_query = text(f"""
                 INSERT INTO "{table_name}" (
                     ingestion_id, document_id, file_name, version, is_latest, status, file_size,
-                    minio_path, kafka_published, source_id, created_timestamp, updated_timestamp
+                    minio_path, kafka_published, source_id, last_accessed_at,
+                    created_timestamp, updated_timestamp
                 ) VALUES (
                     :ingestion_id, :document_id, :file_name, :version, :is_latest, :status, :file_size,
-                    :minio_path, :kafka_published, :source_id, :created_timestamp, :updated_timestamp
+                    :minio_path, :kafka_published, :source_id, :last_accessed_at,
+                    :created_timestamp, :updated_timestamp
                 )
             """)
 
@@ -1201,6 +1286,7 @@ class IngestionRepository:
                     "minio_path": minio_path,
                     "kafka_published": False,
                     "source_id": source_id,
+                    "last_accessed_at": datetime.utcnow(),
                     "created_timestamp": datetime.utcnow(),
                     "updated_timestamp": datetime.utcnow(),
                 },
