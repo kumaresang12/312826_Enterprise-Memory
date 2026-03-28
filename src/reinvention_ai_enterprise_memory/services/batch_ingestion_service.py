@@ -105,6 +105,16 @@ class BatchIngestionService:
         ingestion_id = ingestion_id or str(uuid.uuid4())
         created_at = datetime.utcnow()
 
+        # Prepare ingestion_id-driven version series in Postgres.
+        # This ensures that all documents created in this ingestion_id share the
+        # same version and that older snapshots are marked non-latest.
+        batch_version = await self.version_service.prepare_batch_for_ingestion(
+            ingestion_id=ingestion_id,
+            tenant_id=tenant_id,
+            classification_context=classification_context,
+            language=language,
+        )
+
         # Get bucket from environment
         import os
 
@@ -194,6 +204,7 @@ class BatchIngestionService:
                         file_size=file_size,
                         minio_path=minio_path,
                         source_id=source_id,
+                        batch_version=batch_version,
                     )
                     logger.info(
                         f"✅ Document prepared: document_id={document_id}, version={version}"
@@ -302,7 +313,7 @@ class BatchIngestionService:
                         filename=file.filename,
                         file_size=0,
                         status=IngestionStatus.FAILED,
-                        version=0,
+                        version=batch_version,
                         is_latest=False,
                         minio_path="",
                         kafka_published=False,

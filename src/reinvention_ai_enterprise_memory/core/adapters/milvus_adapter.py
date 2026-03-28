@@ -12,8 +12,6 @@ from pymilvus import (
 )
 import os
 from datetime import datetime
-import psycopg2
-from psycopg2 import sql
 
 # Regex to detect project collection naming convention:
 #   {tenant}_{ctx}_{lang}_PR_XXXXXX_XX
@@ -28,7 +26,6 @@ def _is_project_collection(collection_name: str) -> bool:
     return bool(_PROJECT_COLLECTION_SUFFIX_RE.search(collection_name))
 import numpy as np
 from scipy.sparse import csr_matrix
-from src.reinvention_ai_enterprise_memory.config.database import get_table_name
 
 logger = logging.getLogger(__name__)
 
@@ -63,23 +60,6 @@ class MilvusAdapter:
             )
             
             logger.info(f"Milvus connection established: {url}")
-            
-            # Initialize PostgreSQL connection for querying ingestions table
-            # This is needed to determine which version is marked as is_latest
-            try:
-                self.pg_connection = psycopg2.connect(
-                    host=os.getenv('POSTGRES_HOST'),
-                    port=int(os.getenv('POSTGRES_PORT')),
-                    database=os.getenv('POSTGRES_DB'),
-                    user=os.getenv('POSTGRES_USER'),
-                    password=os.getenv('POSTGRES_PASSWORD')
-                )
-                self.pg_cursor = self.pg_connection.cursor()
-                logger.info("PostgreSQL connection initialized for ingestions table queries")
-            except Exception as pg_error:
-                logger.error(f"Failed to initialize PostgreSQL connection: {pg_error}")
-                self.pg_connection = None
-                self.pg_cursor = None
             
         except Exception as e:
             logger.error(f"Failed to connect to Milvus: {e}")
@@ -201,6 +181,17 @@ class MilvusAdapter:
                     name="ingestion_id",
                     dtype=DataType.VARCHAR,
                     max_length=256,
+                    index=True
+                ),
+                FieldSchema(
+                    name="document_id",
+                    dtype=DataType.VARCHAR,
+                    max_length=256,
+                    index=True
+                ),
+                FieldSchema(
+                    name="version",
+                    dtype=DataType.INT64,
                     index=True
                 ),
                 FieldSchema(
@@ -390,14 +381,37 @@ class MilvusAdapter:
             is_project_collection = _is_project_collection(collection_name)
 
             for record in embeddings_data:
+                metadata = record.get("metadata", {}) or {}
+
+                # Backward/forward compatibility:
+                # - New collections: `document_id` and `version` are top-level columns.
+                # - Old collections: only `metadata` existed for these values.
+                # We detect the target schema at runtime and write accordingly.
                 row = {
                     "ingestion_id": record.get("ingestion_id"),
                     "tenant_id": record.get("tenant_id"),
                     "chunk_id": int(record.get("chunk_id", 0)),
                     "text": record.get("text", ""),
-                    "metadata": record.get("metadata", {}),
+                    "metadata": metadata,
                     "created_at": current_time
                 }
+
+                if "version" in schema_field_names:
+                    row["version"] = record.get("version", 0)
+                else:
+                    # Older schema fallback: keep version inside metadata.
+                    row["metadata"] = dict(row["metadata"])
+                    if record.get("version") is not None:
+                        row["metadata"]["version"] = record.get("version")
+
+                if "document_id" not in schema_field_names:
+                    # Older schema fallback: keep document_id inside metadata.
+                    row["metadata"] = dict(row["metadata"])
+                    if record.get("document_id") is not None:
+                        row["metadata"]["document_id"] = record.get("document_id")
+                else:
+                    # New schema: write document_id as a top-level column.
+                    row["document_id"] = record.get("document_id")
 
                 if is_project_collection and record.get("project_id"):
                     row["project_id"] = record.get("project_id")
@@ -529,6 +543,10 @@ class MilvusAdapter:
 
             collection.load()
 
+            schema_field_names = {field.name for field in collection.schema.fields}
+            has_version_field = "version" in schema_field_names
+            has_document_id_field = "document_id" in schema_field_names
+
 
             # Build expression/filter for ingestion and version
             expr_parts = []
@@ -542,7 +560,10 @@ class MilvusAdapter:
                 )
                 expr_parts.append(f'ingestion_id like "{ingestion_id_escaped}"')
             if specified_version is not None:
-                expr_parts.append(f'metadata["version"] == {specified_version}')
+                if has_version_field:
+                    expr_parts.append(f'version == {int(specified_version)}')
+                else:
+                    expr_parts.append(f'metadata["version"] == {int(specified_version)}')
 
             expr = " and ".join(expr_parts) if expr_parts else None
             logger.info(f"Search with filter expression: {expr if expr else 'NONE'}")
@@ -554,7 +575,19 @@ class MilvusAdapter:
             
             # project_id field only exists on project-scoped collections
             is_project_collection = _is_project_collection(collection_name)
-            output_fields = ["id", "ingestion_id", "tenant_id", "chunk_id", "text", "metadata", "created_at"]
+            output_fields = [
+                "id",
+                "ingestion_id",
+                "tenant_id",
+                "chunk_id",
+                "text",
+                "metadata",
+                "created_at",
+            ]
+            if has_document_id_field:
+                output_fields.append("document_id")
+            if has_version_field:
+                output_fields.append("version")
             if is_project_collection:
                 output_fields.append("project_id")
 
@@ -587,21 +620,36 @@ class MilvusAdapter:
                     else:
                         metadata = metadata_raw or {}
                     
-                    result_version = metadata.get('version', 0) if metadata else 0
+                    result_version = (
+                        entity.get("version", 0)
+                        if has_version_field
+                        else (metadata.get("version", 0) if metadata else 0)
+                    )
                     ingestion_id = entity.get('ingestion_id')
+                    base_ingestion_id = (
+                        self._extract_base_ingestion_id(ingestion_id)
+                        if ingestion_id
+                        else None
+                    )
                     score = hit.distance
+                    document_id = (
+                        entity.get("document_id")
+                        if has_document_id_field
+                        else (metadata.get("document_id") if metadata else None)
+                    )
                     
                     # Track latest version when not filtering by specific version
-                    if specified_version is None and ingestion_id:
-                        if ingestion_id not in latest_per_ingestion:
-                            latest_per_ingestion[ingestion_id] = result_version
-                        elif result_version > latest_per_ingestion[ingestion_id]:
-                            latest_per_ingestion[ingestion_id] = result_version
+                    if specified_version is None and base_ingestion_id:
+                        if base_ingestion_id not in latest_per_ingestion:
+                            latest_per_ingestion[base_ingestion_id] = result_version
+                        elif result_version > latest_per_ingestion[base_ingestion_id]:
+                            latest_per_ingestion[base_ingestion_id] = result_version
                     
                     similar_docs.append({
                         "id": hit.id,
                         "score": score,
                         "ingestion_id": ingestion_id,
+                        "document_id": document_id,
                         "tenant_id": entity.get('tenant_id'),
                         "chunk_id": entity.get('chunk_id'),
                         "text": entity.get('text'),
@@ -610,44 +658,24 @@ class MilvusAdapter:
                         "project_id": entity.get('project_id') if is_project_collection else None,
                     })
             
-            # Filter to latest versions if no specific version requested
-            # For project collections, skip DB lookup — they don't use the is_latest tracking table
-            if specified_version is None and latest_per_ingestion and not is_project_collection:
-                # Extract base ingestion IDs from results
-                base_ids_in_results = set()
-                for doc in similar_docs:
-                    full_id = doc['ingestion_id']
-                    base_id = self._extract_base_ingestion_id(full_id)
-                    base_ids_in_results.add(base_id)
-                
-                # Query database to get which versions are marked as is_latest
-                latest_versions_from_db = self._get_latest_versions_from_db(
-                    tenant_id=tenant_id,
-                    classification_context=classification_context,
-                    language=language,
-                    base_ingestion_ids=list(base_ids_in_results)
-                )
-                
-                # Filter to keep only chunks from versions marked as is_latest in DB
-                filtered_docs = []
-                for doc in similar_docs:
-                    full_id = doc['ingestion_id']
-                    base_id = self._extract_base_ingestion_id(full_id)
-                    doc_version = doc['version']
-                    
-                    # Get the latest version from database
-                    db_latest_version = latest_versions_from_db.get(base_id)
-                    
-                    # Only keep if this chunk's version matches the is_latest version from DB
-                    if db_latest_version is not None and doc_version == db_latest_version:
-                        filtered_docs.append(doc)
-                
-                # Sort by score and limit
-                filtered_docs.sort(key=lambda x: x.get('score', 0), reverse=True)
+            # Filter to latest versions if no specific version requested.
+            # We no longer rely on Postgres `is_latest`; we use the Milvus `version` field instead.
+            if specified_version is None and latest_per_ingestion:
+                filtered_docs = [
+                    doc
+                    for doc in similar_docs
+                    if doc.get("version", 0)
+                    == latest_per_ingestion.get(
+                        self._extract_base_ingestion_id(doc.get("ingestion_id"))
+                    )
+                ]
+                filtered_docs.sort(key=lambda x: x.get("score", 0), reverse=True)
                 similar_docs = filtered_docs[:top_k]
-                logger.info(f"Filtered to latest versions: {len(similar_docs)} documents from {len(base_ids_in_results)} unique (using DB is_latest flag)")
+                logger.info(
+                    f"Filtered to latest versions: {len(similar_docs)} documents "
+                    f"from {len(latest_per_ingestion)} unique ingestions (Milvus version-based)"
+                )
             else:
-                # Project collections (and cases with no versioning): sort and trim to top_k
                 similar_docs.sort(key=lambda x: x.get('score', 0), reverse=True)
                 similar_docs = similar_docs[:top_k]
 
@@ -745,55 +773,6 @@ class MilvusAdapter:
         # No version suffix, return as-is
         return full_ingestion_id
     
-    def _get_latest_versions_from_db(
-        self,
-        tenant_id: str,
-        classification_context: str,
-        language: str,
-        base_ingestion_ids: List[str]
-    ) -> Dict[str, int]:
-        """
-        Query PostgreSQL ingestions table to get which version is marked as is_latest for each ingestion_id.
-        
-        Args:
-            tenant_id: Tenant identifier
-            classification_context: Classification context  
-            language: Language code
-            base_ingestion_ids: List of base ingestion IDs (UUIDs without version suffix)
-            
-        Returns:
-            Dict mapping base_ingestion_id -> latest version number
-        """
-        if not self.pg_cursor or not base_ingestion_ids:
-            return {}
-        
-        try:
-            # Build table name using the proper function
-            table_name = get_table_name(tenant_id, classification_context, language, "ingestions")
-            
-            # Query for is_latest=TRUE records
-            query = sql.SQL(
-                "SELECT ingestion_id, version FROM {} WHERE ingestion_id = ANY(%s) AND is_latest = TRUE"
-            ).format(sql.Identifier(table_name))
-            
-            self.pg_cursor.execute(query, (base_ingestion_ids,))
-            results = self.pg_cursor.fetchall()
-            
-            # Build mapping
-            latest_versions = {row[0]: row[1] for row in results}
-            
-            logger.info(
-                f"Queried ingestions table {table_name}: found latest versions for "
-                f"{len(latest_versions)} out of {len(base_ingestion_ids)} ingestions"
-            )
-            
-            return latest_versions
-            
-        except Exception as e:
-            logger.error(f"Error querying ingestions table: {e}", exc_info=True)
-            return {}
-
-
 def get_milvus_adapter() -> MilvusAdapter:
     """Factory function to get Milvus adapter singleton"""
     return MilvusAdapter()
