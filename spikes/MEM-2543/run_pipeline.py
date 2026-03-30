@@ -113,7 +113,6 @@ def main():
     log.info("STEP 1: Parsing method JSONs")
     log.info("=" * 60)
     method_content = parse_method_content(METHOD_JSON_DIR)
-    method_descriptions = {nid: m.what_is_it for nid, m in method_content.items() if m.what_is_it}
 
     # --- Step 2: Parse SA JSONs ---
     log.info("=" * 60)
@@ -153,7 +152,7 @@ def main():
     log.info("=" * 60)
     log.info("STEP 4: Assembling journey plans")
     log.info("=" * 60)
-    plan_files = assemble_all_plans(sas, method_descriptions, PLANS_DIR)
+    plan_files = assemble_all_plans(sas, method_content, PLANS_DIR)
 
     # --- Step 5: Ingest into EM ---
     if args.skip_ingest:
