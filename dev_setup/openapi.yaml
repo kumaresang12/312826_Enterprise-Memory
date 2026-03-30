@@ -455,7 +455,7 @@ components:
       type: string
       enum:
         - PENDING
-        - PROCESSING
+        # - PROCESSING
         - COMPLETED
         - FAILED
       description: Current status of the ingestion process

@@ -593,12 +593,13 @@ async def retrieve_documents(
     1. Checking the tenant's retrieval_method setting in tenant_config (hybrid, bm25, semantic)
     2. Defaults to hybrid if not configured
 
-    The version field is optional. If omitted, the latest version will be returned. If a specific version is required, provide the version number (0, 1, 2, ...)
+    When an ingestion_id is provided, the system automatically retrieves the latest version
+    from PostgreSQL (using is_latest flag) to ensure only current document versions are returned.
 
     Args:
         request: RetrievalRequest with:
             - search_query (required): Natural language or keyword search query
-            - ingestion_id (optional): Filter to specific document version
+            - ingestion_id (optional): Filter to specific document (latest version fetched automatically)
             - next_token (optional): Page number for pagination (default=1)
             - chunk_limit (optional): Results per page (default=10, max=100)
             - filter_criteria (optional): Similarity threshold and source_id filter
@@ -640,11 +641,6 @@ async def retrieve_documents(
             )  # Same validation as ingestion_id
         else:
             document_id = None
-
-        if request.version is not None:
-            version = InputValidator.validate_version(request.version, allow_negative=True)
-        else:
-            version = None
 
         if request.source_id:
             source_id = InputValidator.validate_source_id(request.source_id)
@@ -708,7 +704,6 @@ async def retrieve_documents(
             search_query=search_query,
             ingestion_id=ingestion_id,
             document_id=document_id,
-            version=version,
             chunk_limit=chunk_limit,
             source_id=source_id,
             filter_criteria=request.filter_criteria,
@@ -792,7 +787,6 @@ async def retrieve_documents(
             f"Retrieval request - "
             f"query: '{search_query}', "
             f"ingestion_id: {ingestion_id}, "
-            f"version: {version if version is not None else 'default (latest)'}, "
             f"tenant: {tenant_id}, "
             f"context: {classification_context}, "
             f"language: {language}"
@@ -838,9 +832,51 @@ async def retrieve_documents(
             source_id=source_id,
         )
 
-        specified_version = (
-            None if (request.version is None or request.version == -1) else request.version
-        )
+        # Initialize specified_version as None - will be determined from PostgreSQL if ingestion_id provided
+        specified_version = None
+
+        # When ingestion_id is provided, fetch latest version from PostgreSQL
+        # This ensures PostgreSQL is the source of truth for document versioning
+        if ingestion_id:
+            from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import (
+                IngestionRepository,
+            )
+
+            ingestion_repo = IngestionRepository()
+            try:
+                # Query database to get documents for this ingestion_id
+                docs = ingestion_repo.get_documents_by_ingestion_id(
+                    ingestion_id=ingestion_id,
+                    tenant_id=tenant_id,
+                    classification_context=classification_context,
+                    language=language,
+                )
+                if docs and len(docs) > 0:
+                    # Find documents marked as latest (is_latest=True)
+                    latest_docs = [doc for doc in docs if doc.get("is_latest") is True]
+                    if latest_docs:
+                        # Get version number from the latest document
+                        latest_version = latest_docs[0].get("version")
+                        if latest_version is not None:
+                            specified_version = latest_version
+                            logger.info(
+                                f"Fetched latest version {latest_version} from PostgreSQL "
+                                f"for ingestion_id='{ingestion_id}' - will retrieve only latest version from Milvus"
+                            )
+                        else:
+                            logger.warning(
+                                f"Latest document found but version is None for ingestion_id='{ingestion_id}'"
+                            )
+                    else:
+                        logger.warning(
+                            f"No documents with is_latest=True found for ingestion_id='{ingestion_id}'"
+                        )
+                else:
+                    logger.warning(f"No documents found for ingestion_id='{ingestion_id}'")
+            except Exception as e:
+                logger.warning(f"Failed to fetch latest version from PostgreSQL for ingestion_id '{ingestion_id}': {e}")
+            finally:
+                ingestion_repo.close()
 
         logger.info(
             "Retrieval execution - method=%s, effective_top_k=%s, candidate_k=%s, multiplier=%.2f, threshold=%.3f",

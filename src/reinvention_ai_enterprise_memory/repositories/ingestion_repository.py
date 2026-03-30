@@ -272,6 +272,72 @@ class IngestionRepository:
             logger.error(f"Error getting latest version: {e!s}", exc_info=True)
             return 0
 
+    def ingestion_series_exists(
+        self, ingestion_id: str, tenant_id: str, classification_context: str, language: str
+    ) -> bool:
+        """
+        Return True if any record exists for the base ingestion_id.
+
+        This is used to decide whether a new ingestion_id series starts at version 0
+        or should increment the latest version by +1.
+        """
+        try:
+            base_ingestion_id = self._extract_base_ingestion_id(ingestion_id)
+            table_name = get_table_name(tenant_id, classification_context, language, "ingestions")
+
+            # Ensure table exists before querying
+            if not self.create_table_if_not_exists(table_name):
+                logger.warning(f"Failed to create or verify table {table_name}")
+                return False
+
+            query = text(f"""
+                SELECT 1
+                FROM "{table_name}"
+                WHERE ingestion_id = :ingestion_id
+                LIMIT 1
+            """)
+            result = self.db.execute(
+                query, {"ingestion_id": base_ingestion_id}
+            ).fetchone()
+            return result is not None
+        except Exception as e:
+            logger.error(
+                f"Error checking ingestion series existence: {e!s}",
+                exc_info=True,
+            )
+            return False
+
+    def document_exists(
+        self, document_id: str, tenant_id: str, classification_context: str, language: str
+    ) -> bool:
+        """
+        Return True if a document_id exists in the ingestions table (any version).
+        """
+        try:
+            table_name = get_table_name(tenant_id, classification_context, language, "Ingestions")
+
+            # Ensure table exists before querying
+            if not self.create_table_if_not_exists(table_name):
+                logger.warning(f"Failed to create or verify table {table_name}")
+                return False
+
+            query = text(f"""
+                SELECT 1
+                FROM "{table_name}"
+                WHERE document_id = :document_id
+                LIMIT 1
+            """)
+            result = self.db.execute(
+                query, {"document_id": document_id}
+            ).fetchone()
+            return result is not None
+        except Exception as e:
+            logger.error(
+                f"Error checking document existence: {e!s}",
+                exc_info=True,
+            )
+            return False
+
     def mark_previous_versions_old(
         self, ingestion_id: str, tenant_id: str, classification_context: str, language: str
     ) -> bool:
@@ -939,7 +1005,7 @@ class IngestionRepository:
             completed_count = sum(1 for doc in all_documents if doc["status"] == "COMPLETED")
             failed_count = sum(1 for doc in all_documents if doc["status"] == "FAILED")
             pending_count = sum(1 for doc in all_documents if doc["status"] == "PENDING")
-            processing_count = sum(1 for doc in all_documents if doc["status"] == "PROCESSING")
+            # processing_count = sum(1 for doc in all_documents if doc["status"] == "PROCESSING")
 
             # Determine overall status
             if failed_count == total_documents:
@@ -947,7 +1013,7 @@ class IngestionRepository:
             elif completed_count == total_documents:
                 overall_status = "COMPLETED"
             else:
-                overall_status = "PROCESSING"
+                overall_status = "PENDING"
 
             return {
                 "batch_id": batch_id,
@@ -957,7 +1023,7 @@ class IngestionRepository:
                 "status": overall_status,
                 "total_documents": total_documents,
                 "completed_count": completed_count,
-                "processing_count": processing_count,
+                # "processing_count": processing_count,
                 "failed_count": failed_count,
                 "pending_count": pending_count,
                 "documents": all_documents,
@@ -971,6 +1037,7 @@ class IngestionRepository:
     async def update_ingestion_status_simple(
         self,
         ingestion_id: str,
+        document_id: str,
         tenant_id: str,
         classification_context: str,
         language: str,
@@ -983,7 +1050,8 @@ class IngestionRepository:
         Update ingestion status (simplified for Kafka consumer)
 
         Args:
-            ingestion_id: Document identifier (note: despite the parameter name, this is document_id for per-document updates)
+            ingestion_id: Batch/upload ingestion identifier (series id)
+            document_id: Individual document identifier (the row-level key in this table)
             tenant_id: Tenant identifier
             classification_context: Classification context
             language: Language code
@@ -1008,7 +1076,8 @@ class IngestionRepository:
                         WHEN :status IN ('COMPLETED', 'FAILED') THEN :completed_timestamp
                         ELSE completed_timestamp
                     END
-                WHERE document_id = :ingestion_id
+                WHERE ingestion_id = :ingestion_id
+                  AND document_id = :document_id
                   AND is_latest = TRUE
             """)
 
@@ -1016,6 +1085,7 @@ class IngestionRepository:
                 update_query,
                 {
                     "ingestion_id": ingestion_id,
+                    "document_id": document_id,
                     "status": status,
                     "error_message": error_message,
                     "chunks_count": chunks_count,

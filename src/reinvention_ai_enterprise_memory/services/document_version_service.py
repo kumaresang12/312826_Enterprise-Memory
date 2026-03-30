@@ -24,6 +24,66 @@ class DocumentVersionService:
     def __init__(self, repository: IngestionRepository = None):
         self.repository = repository or IngestionRepository()
 
+    async def prepare_batch_for_ingestion(
+        self,
+        ingestion_id: str,
+        tenant_id: str,
+        classification_context: str,
+        language: str,
+    ) -> int:
+        """
+        Prepare a batch ingestion "version series" for an ingestion_id.
+
+        Semantics:
+        - If ingestion_id already exists in DB, increment latest version by +1
+          and mark all previous rows for that ingestion_id as non-latest.
+        - If it's the first time we see this ingestion_id, start at version=0.
+        """
+        try:
+            exists = self.repository.ingestion_series_exists(
+                ingestion_id=ingestion_id,
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+            )
+
+            latest_version = self.repository.get_latest_version(
+                ingestion_id=ingestion_id,
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+            )
+
+            if not exists:
+                logger.info(
+                    f"Starting new ingestion series: ingestion_id={ingestion_id} -> version=0"
+                )
+                return 0
+
+            new_version = latest_version + 1
+            marked_old = self.repository.mark_previous_versions_old(
+                ingestion_id=ingestion_id,
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+            )
+
+            if not marked_old:
+                logger.warning(
+                    f"Failed to mark previous versions non-latest for ingestion_id={ingestion_id}"
+                )
+
+            logger.info(
+                f"Prepared ingestion series: ingestion_id={ingestion_id}, latest={latest_version} -> new_version={new_version}"
+            )
+            return new_version
+        except Exception as e:
+            logger.error(
+                f"Error preparing batch ingestion for ingestion_id={ingestion_id}: {e!s}",
+                exc_info=True,
+            )
+            raise
+
     async def prepare_document_for_ingestion(
         self,
         ingestion_id: str,
@@ -35,9 +95,10 @@ class DocumentVersionService:
         file_size: int,
         minio_path: str,
         source_id: str | None = None,
+        batch_version: int | None = None,
     ) -> tuple[str, int, bool]:
         """
-        Prepare document record for ingestion with proper versioning
+        Prepare a document record for ingestion.
         
         Args:
             ingestion_id: Batch-level upload identifier
@@ -49,6 +110,9 @@ class DocumentVersionService:
             file_size: File size in bytes
             minio_path: MinIO storage path
             source_id: Optional project/source identifier
+            batch_version: When provided, all documents in the batch use the same
+                ingestion_id version. This is required for ingestion_id-driven
+                latest/version semantics.
             
         Returns:
             Tuple of (document_id, version)
@@ -59,21 +123,93 @@ class DocumentVersionService:
             ValueError: If document_id provided but not found
         """
         try:
-            # SCENARIO A: document_id provided → Version update (Amendment)
+            if batch_version is not None:
+                # ingestion_id-driven semantics: all docs in this ingestion share the same version.
+                if document_id:
+                    exists = self.repository.document_exists(
+                        document_id=document_id,
+                        tenant_id=tenant_id,
+                        classification_context=classification_context,
+                        language=language,
+                    )
+                    if not exists:
+                        error_msg = (
+                            f"Document {document_id} not found for tenant {tenant_id}. "
+                            f"Cannot create amendment for non-existent document."
+                        )
+                        logger.error(error_msg)
+                        raise ValueError(error_msg)
+
+                    success = await self.repository.create_document_version_record(
+                        ingestion_id=ingestion_id,
+                        document_id=document_id,
+                        tenant_id=tenant_id,
+                        filename=filename,
+                        file_size=file_size,
+                        classification_context=classification_context,
+                        language=language,
+                        minio_path=minio_path,
+                        version=batch_version,
+                        is_latest=True,
+                        source_id=source_id,
+                        status="PENDING",
+                    )
+                    if not success:
+                        raise Exception(
+                            f"Failed to create version record for document_id={document_id}"
+                        )
+                    logger.info(
+                        f"✅ Document prepared (ingestion-driven): document_id={document_id}, "
+                        f"version={batch_version}, is_latest=True"
+                    )
+                    return document_id, batch_version
+
+                # No document_id provided => create a new document_id, but still use batch_version.
+                new_document_id = str(uuid.uuid4())
+                logger.info(
+                    f"Creating new document (ingestion-driven): document_id={new_document_id}, "
+                    f"ingestion_id={ingestion_id}, version={batch_version}"
+                )
+
+                success = await self.repository.create_document_version_record(
+                    ingestion_id=ingestion_id,
+                    document_id=new_document_id,
+                    tenant_id=tenant_id,
+                    filename=filename,
+                    file_size=file_size,
+                    classification_context=classification_context,
+                    language=language,
+                    minio_path=minio_path,
+                    version=batch_version,
+                    is_latest=True,
+                    source_id=source_id,
+                    status="PENDING",
+                )
+
+                if not success:
+                    raise Exception(
+                        f"Failed to create record for new document {new_document_id}"
+                    )
+
+                logger.info(
+                    f"✅ New document prepared (ingestion-driven): document_id={new_document_id}, "
+                    f"version={batch_version}, is_latest=True"
+                )
+                return new_document_id, batch_version
+
+            # Backward-compatible behavior (document-driven amendments).
             if document_id:
                 logger.info(
-                    f"Processing amendment for document_id={document_id}, "
-                    f"ingestion_id={ingestion_id}"
+                    f"Processing amendment for document_id={document_id}, ingestion_id={ingestion_id}"
                 )
-                
-                # 1. Check if document_id exists in database
+
                 existing_doc = await self.repository.get_document_by_id(
                     document_id=document_id,
                     tenant_id=tenant_id,
                     classification_context=classification_context,
                     language=language,
                 )
-                
+
                 if not existing_doc:
                     error_msg = (
                         f"Document {document_id} not found for tenant {tenant_id}. "
@@ -81,30 +217,22 @@ class DocumentVersionService:
                     )
                     logger.error(error_msg)
                     raise ValueError(error_msg)
-                
-                # 2. Get latest version number
+
                 latest_version = existing_doc.get("version", 0)
                 new_version = latest_version + 1
-                
-                logger.info(
-                    f"Document {document_id} found with version {latest_version}. "
-                    f"Creating new version {new_version}"
-                )
-                
-                # 3. Mark previous versions as non-latest in database
+
                 marked_old = await self.repository.mark_document_versions_non_latest(
                     document_id=document_id,
                     tenant_id=tenant_id,
                     classification_context=classification_context,
                     language=language,
                 )
-                
+
                 if not marked_old:
                     logger.warning(
                         f"Failed to mark previous versions as non-latest for {document_id}"
                     )
-                
-                # 4. Create new version record
+
                 success = await self.repository.create_document_version_record(
                     ingestion_id=ingestion_id,
                     document_id=document_id,
@@ -119,52 +247,47 @@ class DocumentVersionService:
                     source_id=source_id,
                     status="PENDING",
                 )
-                
+
                 if not success:
                     raise Exception(f"Failed to create version record for {document_id}")
-                
+
                 logger.info(
                     f"✅ Amendment prepared: document_id={document_id}, "
                     f"version={new_version}, is_latest=True"
                 )
-                
+
                 return document_id, new_version
-            
-            # SCENARIO B: No document_id → New document
-            else:
-                # 1. Generate new document_id
-                new_document_id = str(uuid.uuid4())
-                
-                logger.info(
-                    f"Creating new document: document_id={new_document_id}, "
-                    f"ingestion_id={ingestion_id}"
+
+            new_document_id = str(uuid.uuid4())
+            logger.info(
+                f"Creating new document: document_id={new_document_id}, ingestion_id={ingestion_id}"
+            )
+
+            success = await self.repository.create_document_version_record(
+                ingestion_id=ingestion_id,
+                document_id=new_document_id,
+                tenant_id=tenant_id,
+                filename=filename,
+                file_size=file_size,
+                classification_context=classification_context,
+                language=language,
+                minio_path=minio_path,
+                version=0,
+                is_latest=True,
+                source_id=source_id,
+                status="PENDING",
+            )
+
+            if not success:
+                raise Exception(
+                    f"Failed to create record for new document {new_document_id}"
                 )
-                
-                # 2. Create version 0 record
-                success = await self.repository.create_document_version_record(
-                    ingestion_id=ingestion_id,
-                    document_id=new_document_id,
-                    tenant_id=tenant_id,
-                    filename=filename,
-                    file_size=file_size,
-                    classification_context=classification_context,
-                    language=language,
-                    minio_path=minio_path,
-                    version=0,
-                    is_latest=True,
-                    source_id=source_id,
-                    status="PENDING",
-                )
-                
-                if not success:
-                    raise Exception(f"Failed to create record for new document {new_document_id}")
-                
-                logger.info(
-                    f"✅ New document prepared: document_id={new_document_id}, "
-                    f"version=0, is_latest=True"
-                )
-                
-                return new_document_id, 0
+
+            logger.info(
+                f"✅ New document prepared: document_id={new_document_id}, version=0, is_latest=True"
+            )
+
+            return new_document_id, 0
                 
         except ValueError:
             # Re-raise validation errors
