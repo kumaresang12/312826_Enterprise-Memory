@@ -1108,7 +1108,7 @@ class IngestionRepository:
         tenant_id: str,
         classification_context: str,
         language: str,
-        ingestion_version_pairs: list[tuple[str, int]],
+        ingestion_version_pairs: list[tuple[str, int | None]],
     ) -> bool:
         """Update last_accessed_at for retrieved ingestion/version pairs."""
         if not ingestion_version_pairs:
@@ -1121,24 +1121,45 @@ class IngestionRepository:
 
             now = datetime.utcnow()
             updated_any = False
-            query = text(f"""
+            query_with_version = text(f"""
                 UPDATE "{table_name}"
                 SET last_accessed_at = :last_accessed_at
                 WHERE ingestion_id = :ingestion_id
                   AND version = :version
             """)
 
-            params = [
+            query_latest_only = text(f"""
+                UPDATE "{table_name}"
+                SET last_accessed_at = :last_accessed_at
+                WHERE ingestion_id = :ingestion_id
+                  AND is_latest = TRUE
+            """)
+
+            params_with_version = [
                 {
                     "last_accessed_at": now,
                     "ingestion_id": self._extract_base_ingestion_id(ingestion_id),
                     "version": version,
                 }
                 for ingestion_id, version in ingestion_version_pairs
+                if version is not None
             ]
 
-            if params:
-                self.db.execute(query, params)
+            params_latest_only = [
+                {
+                    "last_accessed_at": now,
+                    "ingestion_id": self._extract_base_ingestion_id(ingestion_id),
+                }
+                for ingestion_id, version in ingestion_version_pairs
+                if version is None
+            ]
+
+            if params_with_version:
+                self.db.execute(query_with_version, params_with_version)
+                updated_any = True
+
+            if params_latest_only:
+                self.db.execute(query_latest_only, params_latest_only)
                 updated_any = True
 
             if updated_any:

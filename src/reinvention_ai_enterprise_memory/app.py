@@ -138,7 +138,7 @@ def _touch_ingestion_versions_task(
     tenant_id: str,
     classification_context: str,
     language: str,
-    ingestion_version_pairs: list[tuple[str, int]],
+    ingestion_version_pairs: list[tuple[str, int | None]],
 ) -> None:
     """Background task: update last_accessed_at for retrieved ingestion/version pairs."""
     if not ingestion_version_pairs:
@@ -838,10 +838,6 @@ async def retrieve_documents(
         # When ingestion_id is provided, fetch latest version from PostgreSQL
         # This ensures PostgreSQL is the source of truth for document versioning
         if ingestion_id:
-            from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import (
-                IngestionRepository,
-            )
-
             ingestion_repo = IngestionRepository()
             try:
                 # Query database to get documents for this ingestion_id
@@ -958,7 +954,10 @@ async def retrieve_documents(
                 if paginated_chunks:
                     ingestion_pairs = list(
                         {
-                            (chunk.ingestion_id, chunk.version)
+                            (
+                                chunk.ingestion_id,
+                                getattr(chunk, "version", specified_version),
+                            )
                             for chunk in paginated_chunks
                             if chunk.ingestion_id
                         }
@@ -1133,7 +1132,10 @@ async def retrieve_documents(
         if final_chunks:
             ingestion_pairs = list(
                 {
-                    (chunk.ingestion_id, chunk.version)
+                    (
+                        chunk.ingestion_id,
+                        getattr(chunk, "version", specified_version),
+                    )
                     for chunk in final_chunks
                     if chunk.ingestion_id
                 }

@@ -731,11 +731,22 @@ class MilvusAdapter:
             collection = Collection(collection_name, using=self._connection_alias)
             collection.load()
 
+            schema_field_names = {field.name for field in collection.schema.fields}
+            has_version_field = "version" in schema_field_names
+
             ingestion_id_escaped = ingestion_id.replace('"', '\\"')
-            expr = (
-                f'ingestion_id == "{ingestion_id_escaped}" '
-                f'and metadata["version"] == {int(version)}'
-            )
+
+            if has_version_field:
+                expr = (
+                    f'ingestion_id == "{ingestion_id_escaped}" '
+                    f'and version == {int(version)}'
+                )
+            else:
+                expr = (
+                    f'ingestion_id == "{ingestion_id_escaped}" '
+                    f'and metadata["version"] == {int(version)}'
+                )
+
             collection.delete(expr)
             collection.flush()
 
