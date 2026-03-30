@@ -1,0 +1,361 @@
+{
+  "approach": "baseline",
+  "timestamp": "2026-03-27T09:12:51.834922+00:00",
+  "single_match": {
+    "metrics": {
+      "n": 25,
+      "recall_1": 15,
+      "recall_3": 19,
+      "recall_5": 20,
+      "mrr": 0.7023809523809524
+    },
+    "per_query": [
+      {
+        "query": "We need to transform our SAP ERP systems for our energy and oil & gas business",
+        "sa_slug": "sap-core",
+        "expected": "energy-enterprise-transformation-on-sap-technologies",
+        "rank": 1,
+        "top1": "energy-enterprise-transformation-on-sap-technologies",
+        "top1_sim": 88.79220875924028
+      },
+      {
+        "query": "We're implementing SAP S/4HANA for our utilities and power distribution company",
+        "sa_slug": "sap-core",
+        "expected": "utilities-enterprise-transformation-on-sap-technologies",
+        "rank": 2,
+        "top1": "energy-enterprise-transformation-on-sap-technologies",
+        "top1_sim": 76.05757089759015
+      },
+      {
+        "query": "We need SAP transformation for our mining and natural resources operations",
+        "sa_slug": "sap-core",
+        "expected": "mining-enterprise-transformation-on-sap-technologies",
+        "rank": 1,
+        "top1": "mining-enterprise-transformation-on-sap-technologies",
+        "top1_sim": 83.14454323132128
+      },
+      {
+        "query": "Our retail business needs to implement SAP S/4HANA for merchandising and supply ",
+        "sa_slug": "sap-core",
+        "expected": "retail-enterprise-transformation-on-sap-technologies",
+        "rank": 7,
+        "top1": "chemicals-enterprise-transformation-on-sap-technologies",
+        "top1_sim": 72.57976535599937
+      },
+      {
+        "query": "We need SAP ERP implementation for our chemicals manufacturing operations",
+        "sa_slug": "sap-core",
+        "expected": "chemicals-enterprise-transformation-on-sap-technologies",
+        "rank": 1,
+        "top1": "chemicals-enterprise-transformation-on-sap-technologies",
+        "top1_sim": 91.43069600571863
+      },
+      {
+        "query": "We need to reduce costs and improve operational productivity across our procurem",
+        "sa_slug": "cost-productivity-reinvention",
+        "expected": "cost-productivity-reinvention",
+        "rank": 2,
+        "top1": "health-insurance-transformation",
+        "top1_sim": 79.8684116282091
+      },
+      {
+        "query": "Our retail business needs a cost transformation program to improve margins and r",
+        "sa_slug": "cost-productivity-reinvention",
+        "expected": "cost-productivity-reinvention-for-retail",
+        "rank": null,
+        "top1": "communications-network-transformation",
+        "top1_sim": 83.74240416021664
+      },
+      {
+        "query": "We need autonomous fulfillment capabilities for our warehouse and transportation",
+        "sa_slug": "journey-reinvented-operations",
+        "expected": "autonomous-fulfillment",
+        "rank": 1,
+        "top1": "autonomous-fulfillment",
+        "top1_sim": 100.0
+      },
+      {
+        "query": "We want to optimize our indirect procurement spend management with digital tools",
+        "sa_slug": "cost-productivity-reinvention",
+        "expected": "indirect-spend-management",
+        "rank": 1,
+        "top1": "indirect-spend-management",
+        "top1_sim": 85.27341318235466
+      },
+      {
+        "query": "We need a data-led transformation program for our financial services business",
+        "sa_slug": "data-platform-modernization",
+        "expected": "data-led-transformation",
+        "rank": null,
+        "top1": "communications-network-transformation",
+        "top1_sim": 84.55451221926818
+      },
+      {
+        "query": "We want to implement generative AI for software engineering and development acce",
+        "sa_slug": "generative-ai-agent-delivery",
+        "expected": "generative-ai-for-software-engineering",
+        "rank": null,
+        "top1": "industrial-ai",
+        "top1_sim": 69.44053600358578
+      },
+      {
+        "query": "We need to accelerate our clinical trials and improve patient recruitment for dr",
+        "sa_slug": "art-reinvention",
+        "expected": "accelerate-clinical-solution",
+        "rank": 2,
+        "top1": "digital-lab-transformation",
+        "top1_sim": 89.00010549925481
+      },
+      {
+        "query": "We want to transform our banking operations with intelligent automation and AI",
+        "sa_slug": "journey-reinvented-operations",
+        "expected": "reimagine-banking-operations",
+        "rank": 2,
+        "top1": "commercial-corporate-banking-transformation",
+        "top1_sim": 71.21021101015873
+      },
+      {
+        "query": "We need to transform our insurance underwriting with AI and automation",
+        "sa_slug": "journey-reinvented-operations",
+        "expected": "ai-led-insurance-transformation-for-underwriting",
+        "rank": 1,
+        "top1": "ai-led-insurance-transformation-for-underwriting",
+        "top1_sim": 82.35255949263087
+      },
+      {
+        "query": "We need a comprehensive talent transformation program to reskill our workforce",
+        "sa_slug": "art-reinvention",
+        "expected": "talent-transformation",
+        "rank": 4,
+        "top1": "talent-transformation-for-technology",
+        "top1_sim": 63.600402813444155
+      },
+      {
+        "query": "We're implementing Oracle Fusion Cloud ERP for our enterprise",
+        "sa_slug": "oracle-fusion-transformation",
+        "expected": "enterprise-transformation-on-oracle",
+        "rank": 1,
+        "top1": "enterprise-transformation-on-oracle",
+        "top1_sim": 100.0
+      },
+      {
+        "query": "We need to strengthen our cybersecurity posture and implement threat detection",
+        "sa_slug": "continuous-threat-exposure-management-ctem",
+        "expected": "cybersecurity",
+        "rank": 1,
+        "top1": "cybersecurity",
+        "top1_sim": 91.74945507140092
+      },
+      {
+        "query": "We want to modernize our legacy applications and move them to the cloud",
+        "sa_slug": "application-migration-modernization-replatforming",
+        "expected": "application-transformation",
+        "rank": 1,
+        "top1": "application-transformation",
+        "top1_sim": 100.0
+      },
+      {
+        "query": "We need to transform our HR processes and implement a new HR platform",
+        "sa_slug": "art-reinvention",
+        "expected": "hr-transformation",
+        "rank": 1,
+        "top1": "hr-transformation",
+        "top1_sim": 90.01011970194548
+      },
+      {
+        "query": "We need to modernize our payments infrastructure for real-time processing",
+        "sa_slug": "journey-reinvented-operations",
+        "expected": "payments-transformation",
+        "rank": 6,
+        "top1": "connect-and-optimize-operations-for-energy",
+        "top1_sim": 67.56453824680551
+      },
+      {
+        "query": "We want to develop a comprehensive sustainability strategy with measurable targe",
+        "sa_slug": "transformation-strategy-integrated-roadmap",
+        "expected": "sustainability-strategy",
+        "rank": 1,
+        "top1": "sustainability-strategy",
+        "top1_sim": 100.0
+      },
+      {
+        "query": "We need to implement responsible AI governance and ethical AI frameworks",
+        "sa_slug": "responsible-ai",
+        "expected": "responsible-ai",
+        "rank": 1,
+        "top1": "responsible-ai",
+        "top1_sim": 94.57240859711898
+      },
+      {
+        "query": "Our life sciences company needs SAP S/4HANA for pharmaceutical manufacturing and",
+        "sa_slug": "sap-core",
+        "expected": "life-sciences-enterprise-transformation-on-sap-technologies",
+        "rank": 1,
+        "top1": "life-sciences-enterprise-transformation-on-sap-technologies",
+        "top1_sim": 88.4546696414512
+      },
+      {
+        "query": "We want to grow our digital commerce and e-commerce capabilities for our consume",
+        "sa_slug": "ecommerce-implementation",
+        "expected": "grow-digital-commerce-for-consumer-goods-retail-and-travel",
+        "rank": 1,
+        "top1": "grow-digital-commerce-for-consumer-goods-retail-and-travel",
+        "top1_sim": 97.00288855352807
+      },
+      {
+        "query": "We want to create personalized customer experiences using Salesforce CRM and mar",
+        "sa_slug": "salesforce-value-transformation-delivery",
+        "expected": "personalized-experiences-on-salesforce",
+        "rank": 1,
+        "top1": "personalized-experiences-on-salesforce",
+        "top1_sim": 90.74239813492864
+      }
+    ]
+  },
+  "ambiguous": {
+    "n": 7,
+    "coverage_5": 0.5,
+    "any_hit_rate": 0.7142857142857143,
+    "per_query": [
+      {
+        "query": "We need SAP transformation for our industrial business",
+        "sa_slug": "sap-core",
+        "expected": [
+          "industrial-enterprise-transformation-on-sap-technologies",
+          "enterprise-transformation-on-sap-technologies"
+        ],
+        "hits_in_top5": [
+          "enterprise-transformation-on-sap-technologies",
+          "industrial-enterprise-transformation-on-sap-technologies"
+        ],
+        "coverage": 1.0,
+        "llm_selected": null
+      },
+      {
+        "query": "We want to transform our supply chain with digital capabilities",
+        "sa_slug": "journey-reinvented-operations",
+        "expected": [
+          "autonomous-supply-chain",
+          "autonomous-fulfillment",
+          "direct-materials-supply-chain"
+        ],
+        "hits_in_top5": [
+          "direct-materials-supply-chain",
+          "autonomous-fulfillment"
+        ],
+        "coverage": 0.6666666666666666,
+        "llm_selected": null
+      },
+      {
+        "query": "We need a data and AI transformation for our business",
+        "sa_slug": "data-platform-modernization",
+        "expected": [
+          "data-led-transformation",
+          "advanced-ai"
+        ],
+        "hits_in_top5": [],
+        "coverage": 0.0,
+        "llm_selected": null
+      },
+      {
+        "query": "We need to transform our marketing and customer experience",
+        "sa_slug": "art-reinvention",
+        "expected": [
+          "marketing-content-activation",
+          "personalized-experiences-on-salesforce"
+        ],
+        "hits_in_top5": [],
+        "coverage": 0.0,
+        "llm_selected": null
+      },
+      {
+        "query": "We want to improve our finance operations with intelligent automation",
+        "sa_slug": "journey-reinvented-operations",
+        "expected": [
+          "intelligent-finance-operations",
+          "cost-productivity-reinvention"
+        ],
+        "hits_in_top5": [
+          "intelligent-finance-operations"
+        ],
+        "coverage": 0.5,
+        "llm_selected": null
+      },
+      {
+        "query": "We need to implement sustainability reporting and analytics across our operation",
+        "sa_slug": "transformation-strategy-integrated-roadmap",
+        "expected": [
+          "sustainability-measurement-analytics-performance",
+          "sustainability-strategy",
+          "sustainable-value-chain"
+        ],
+        "hits_in_top5": [
+          "sustainability-strategy"
+        ],
+        "coverage": 0.3333333333333333,
+        "llm_selected": null
+      },
+      {
+        "query": "We want to transform our talent management and workforce skills for the digital ",
+        "sa_slug": "art-reinvention",
+        "expected": [
+          "talent-transformation",
+          "talent-transformation-for-technology"
+        ],
+        "hits_in_top5": [
+          "talent-transformation",
+          "talent-transformation-for-technology"
+        ],
+        "coverage": 1.0,
+        "llm_selected": null
+      }
+    ]
+  },
+  "no_match": {
+    "n": 5,
+    "max_sims": [
+      60.0,
+      88.84457897156503,
+      78.80859375473108,
+      60.0,
+      81.2323141614379
+    ],
+    "per_query": [
+      {
+        "query": "We need to plan a corporate team-building retreat in the mountains",
+        "sa_slug": "art-reinvention",
+        "top1": "advanced-ai",
+        "top1_sim": 60.0,
+        "llm_rejected": null
+      },
+      {
+        "query": "We want to redesign our company logo and visual brand identity",
+        "sa_slug": "transformation-strategy-integrated-roadmap",
+        "top1": "sustainability-strategy",
+        "top1_sim": 88.84457897156503,
+        "llm_rejected": null
+      },
+      {
+        "query": "We need legal advice on international patent filing procedures",
+        "sa_slug": "responsible-ai",
+        "top1": "responsible-ai",
+        "top1_sim": 78.80859375473108,
+        "llm_rejected": null
+      },
+      {
+        "query": "We want to produce a documentary film about our company history",
+        "sa_slug": "generative-ai-agent-delivery",
+        "top1": "generative-ai-greater-china",
+        "top1_sim": 60.0,
+        "llm_rejected": null
+      },
+      {
+        "query": "We need catering services for our annual shareholder meeting",
+        "sa_slug": "cost-productivity-reinvention",
+        "top1": "cost-productivity-reinvention",
+        "top1_sim": 81.2323141614379,
+        "llm_rejected": null
+      }
+    ]
+  }
+}

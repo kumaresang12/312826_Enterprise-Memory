@@ -1,0 +1,153 @@
+{
+  "slug": "industrial-ai",
+  "name": "Industrial AI",
+  "uid": "a87a1beb-8779-49e4-b369-b02feb27aad4",
+  "description": "",
+  "narrative": {
+    "business_context": "The industrial trilemma highlights three interconnected challenges reshaping the sector: massive infrastructure investment needs, deepening workforce expertise gaps, and accelerating technological disruption. By 2050, $94 trillion is expected to be invested globally, but 30% of the workforce will retire in the next 5-10 years, making talent scarce. At the same time, delayed adoption of AI and automation can reduce efficiency by 30 to 50% compared to digital leaders, amplifying competitive risks in an environment of continual change and disruption. Industrial, Resources & Product companies these days face unpredictable markets. The industrial sector faces a multi-layered set of challenges: aging workforce, slow tech adoption, risk averse mindsets, operational inefficiencies, capital project overruns, fragmented service provider ecosystems, and a persistent gap between industry leaders and laggards. This leads to tricky manufacturing and supply chain issues, constant changes in how things are made to meet demand, and frequent adjustments to business strategies Addressing these requires a multi-disciplinary, systems-thinking approach and a fundamental reset of the industrial operating paradigm. Being resilient is key. To ensure supply chain, manufacturing, and commercial resiliency, companies need to process information quickly, connect internal data with market changes, handle competition, and make fast decisions. Data, analytics, and advanced processing tools are crucial for supporting leaders in making quick decisions and align operations to market dynamics. Robust sense and respond mechanisms need to be put in place as part of the overall industrial operating system to avoid siloed decision making, reactive operations, fragmented execution, workflow latency, strategic misalignment and value leaking.AI brings systems, data, and people together with intelligence. Adoption, Strategy and Scaling of AI are integral to solving the complex Industrial Challenges. Without widespread adoption of AI, operations remains fragmented; without a clear strategy, efforts lack direction and without scaling, impact is limited.",
+    "solution_overview": "The promise of AI for asset-intensive industries and manufacturers Asset-intensive industries and manufacturing industries are facing an increasingly complex reality. The environment is changing much faster: clients expect not just efficiency, but flexibility, speed, sustainability, and better service. Talent is scarce, and the pressure to deliver more with less is real. Traditional approaches focused on incremental gains are no longer enough.At the same time, AI has reached a level of maturity that makes it a practical tool for real scaled operations, not just isolated pilots. This creates a major opportunity: companies can now use AI to move beyond firefighting and manual work, and instead build systems that anticipate, adapt, and act, freeing people to focus on high-impact activities. But delivering on this promise of AI isn’t easy.What is holding companies back?90% of executives in an Accenture research study confirmed that AI will strongly contribute to their future operational performance, with efficiency gains and accelerated innovation.And many organizations have proven AI’s potential, at least in pilots like AI-driven planning or maintenance, video analytics for quality control, and closed-loop process automation.But scaling these successes is very hard. The main roadblocks and challenges are: • Heterogenous, fragmented data, legacy systems and siloed organizations which don’t “talk” to each other.• The rapid pace of technological changes makes it tougher for engineers and managers to keep up.• As a result, the time it takes to see value from AI is often too long, and ROI expectations aren’t met.CEOs need to ensure that their teams build and operate plants in a safe and efficient manner, maximize shareholder value with minimal CAPEX and OPEX losses, and meet UN SDG / Net Zero commitments in a timely manner. This involves mitigating the fragmentation of core industrial functions operating in silos that blocks agility and reduces profit potential.The future is autonomousIn today’s reality, operations are mostly reactive. Teams respond to problems as they arise, often relying on experience and manual intervention. But with growing complexity and fewer experts, this model can’t keep up. With autonomous operations, one can use AI to sense, suggest, decide, and act in real time. This means people can focus on exceptions and improvements, not just keeping the lights on.Solving for the industrial trilemma, which highlights the interconnected challenges of massive infrastructure investment needs, deepening workforce expertise gaps, and accelerating technological disruption, requires reinvention with AI at the core . This involves creating an intelligent, unifying fabric for operations, rather than relying on isolated \"use cases\" or point solutions. Accenture’s Industrial AI is designed to accelerate the transformation journey. It seamlessly combines Classical AI and Gen AI to provide intelligence and real-time insights.",
+    "unique_value_proposition": "Industrial operations are embracing artificial intelligence and advanced AI technologies, moving beyond isolated pilots to embed AI at the core of their value chains. Industrial AI is driving a transformation in manufacturing, evolving it from traditional automation to intelligent, adaptive systems. This fusion of human ingenuity and AI is not only reshaping manufacturing but also unlocking new levels of human potential\nIndustrial AI is Accenture’s bold, new, market-leading approach that gives us a sustainable competitive advantage stemming from the depth of our solutions, E2E execution capabilities, and our vast experience & expertise in the fields of data and AI, mining, chemicals, energy, utilities. ​ Globally, companies are making multibillion-dollar bets to respond to challenges and tap into AI to effectively scale operations. To succeed, they must adopt a power model that will maximize the value delivered by industrial facilities. By leveraging Accenture’s skill and expertise in AI along with innovation, our goal is to truly reinvent how industries operate with AI across multiple streams such as bringing in innovation, sourcing the right modules, introducing efficient planning through AI-driven forecasting, enhancing supply chain operations by reducing disruptions, and more, keeping a ‘Customer First’ approach.​ A single touch point owning the End-to-end value chain to deliver value at scale. Manufacturing Operations.ai Manufacturing Operations.AI leverages data-driven analytics and AI to optimize manufacturing operations, process flows, and throughput. It helps increase throughput and yield of plants with the least amount of energy and carbon intensity. It looks into various processes within the manufacturing life cycle from feedstock quality to packaging of finished products and identifies opportunities to reduce process disruptions and deviations which impact the overall yield and throughput of the plant. Implementation and Ecosystem Network and Partnership​ Through Data-led Digital Transformation we have helped clients implement & scale AI solutions both on cloud and on-prem across their businesses to uncover new paths to value in a shorter time-span. Accenture also offers a flexible delivery structure leveraging Accenture Delivery, Blended and 3rd Party Delivery. We offer service enablement with various information and AI model life cycle management tools. We have mature partnerships with leading companies, over several deliveries, to maximise value from tech with hyperscalers such as Microsoft, Google, Amazon, Nvidia, IT/OT specialists such as Aveva, Cognite, Honeywell, and AI Platforms such as Databricks, Dataiku etc. Differentiated Asset and Solutions Our solutions are ready-made AI offerings focused on specific industries. We have over 250 composable accelerators and assets that cover the industrial value chain, ranging from industry-agnostic to specific sub-segments, e.g., Petroleum Refining, Power Utilities.",
+    "implementation_capabilities": "Resiliency is the ability to prepare for and respond to disruptions, whether from market forces, equipment failures, or emissions. Industrial.AI enables proactive responses using data and digital models.Solutions like Reliability.ai, ManufacturingOperations.AI, and HSSR.AI help predict issues, optimize processes, and enhance safety, driving future-ready operations.\nTransform application portfolios by rearchitecting, refactoring, or reimagining them, accelerate cloud adoption, and deliver enhanced value through modern, scalable, and efficient solutions. Transformation of the clients’ capability to leverage the insights from data delivered through combination of visualizations, self-service data discovery and/ or output from AI/ML and data science Helping companies to take sustainable actions in digital technologies, including their underlying infrastructure, software, data and AI to radically reduce their negative environmental impact - includes solving complex client requirements like application carbon estimation and identifying energy reduction opportunities across the software stack. Transform your enterprise with purpose-built cloud solutions. Our comprehensive approach aligns business strategy with technology execution—optimizing costs, enhancing agility, deploying modern cloud and AI architectures, and implementing sovereign security frameworks—creating measurable competitive advantage at every stage of your cloud evolution Delivering Actionable Insights to power the data driven transformation of our clients from a combination of AI/ ML Data Science Visualization. Modes of delivery include “as a service” and building and running analytics COEs within the client organization Accelerate innovation by deploying a unified cloud data platform that democratizes information access, enables enterprise-scale analytics, and integrates powerful AI/ML capabilities—transforming raw data into actionable insights that drive measurable business outcomes Re-imagining and re-designing entire value chains to enable net zero and circular products, services and processes, leveraging technology across the value chain to manage supply chain emissions and operationalizing the transformative shift to new business models. We help our clients to embed sustainability within each step of the value chain. Supporting our clients in their decarbonization effort by providing thought leadership and hard assets to become NET ZERO across the full value chain - with focus on electrification, eMobility, green finance, carbon intelligence and specific Industrial decarbonization pathways. Curated \"Sustainability by Design\" elements that have been incorporated into the solution approach and materials, as well as making the connections to any relevant Sustainability Services Growth Theme solutions and capabilities."
+  },
+  "journey_title": "Industrial AI Asset-led Journey",
+  "deep_link": "https://reinventionconsole.accenture.com/new/briefcase/a87a1beb-8779-49e4-b369-b02feb27aad4/preview-briefcase?mode=reader",
+  "assets": {
+    "foundation_assets": [],
+    "enterprise_assets": [],
+    "solution_specific_assets": [
+      {
+        "name": "AI Refinery",
+        "sub_category": "Data/AI",
+        "description": "AI Refinery is a framework that enables clients to convert raw AI technologies and tools into scaled, enterprise AI systems to enable faster path to AI benefits and outcomes. It has four key elements to help enterprises adapt and customize prebuilt foundation models and deploy them to reflect their unique business needs - Agents, Knowledge, Models and Governance.",
+        "challenge": "Challenges in refining the underlying LLMs with their unique data and processes to drive reinvention\nDurability with AI costs being a moving target\nInability to scale Gen AI systems to realize value",
+        "outcome": "Catalogue of reimagined functions and industry processes that clients can customize to their needs\nModular solution that can be customized and implemented, for 5X to 100X the speed to value, at scale",
+        "links": {
+          "AI Refinery Stage 0": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Accenture Industrial Intelligence Suite (AIIS)",
+        "sub_category": "Data/AI",
+        "description": "The Accenture Industrial Intelligence Suite (AIIS) is a comprehensive platform that facilitates end-to-end digital transformation for asset-intensive companies. It integrates and contextualizes data from various sources, including equipment, processes, and new age data streams like vision, to improve operational awareness, uptime, reliability, production assurance, supply chain planning, and sustainability.",
+        "challenge": "Inconsistent data quality due to siloed operations with disparate systems \nIncreased unplanned downtime due to ad hoc maintenance of assets and",
+        "outcome": "Improving reliability of equipment: Improvement in MTBF\nImproving reliability of equipment: Reduction of production deferment\nIncreasing yield & throughput of industrial plants: Reduction of wastage\nReducing energy and carbon intensity in plants",
+        "links": {
+          "Demo Url": "https://mediaexchange.accenture.com/media/t/1_up1xdms4",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/423b3ee9-6709-4a4e-935f-9b48f5edf692"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Industry X Gen AI Agents for Manufacturing",
+        "sub_category": "Industry X",
+        "description": "This asset emphasizes the evolution of manufacturing through scalable multi-agent systems, highlighting their role in optimizing workflows, enhancing efficiency, and driving innovation. The goal is to transform traditional workflows and deliver measurable productive value.",
+        "challenge": "Complex step generation and sequencing, lacking expert approaches, cause machine downtime\nLack of personalization and user-focused content\n\nShortage of skilled workers and limited expert knowledge, leading to extended shift handovers with",
+        "outcome": "Consistent quality\n\nLower failure rate\n\nShorter cycle time",
+        "links": {
+          "Demo Url": "https://mediaexchange.accenture.com/media/t/1_6xw9o7a4",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/5fb379a8-1943-4c14-ac6d-a8f3625a5053"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Capital Projects Control Tower & Connected Construction",
+        "sub_category": "Industry X",
+        "description": "A platform that helps organizations plan, manage, execute and optimize cost, schedule, scope and risks of capital projects by utilizing Industry standard project controls and decision support insights.",
+        "challenge": "Complexity: Requirement of effective strategies to maintain project timelines\nCost & Scheduling Changes: Ensuring risks are identified by applying AI\nPeople & Processes: Cross-team visualization of progress & impact chains to ensure right priorities\nQuality and risk: Need to meet goals on time, budget, scope, quality, and ESG Standards",
+        "outcome": "Asset Downtime reduction\n Increase productivity\nSafety Incident reduction\nWIP inventory reduction",
+        "links": {
+          "Demo Url": "https://www.youtube.com/watch?v=unvfmeNgZK8&t=33s",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/9aa2cd9c-bdae-49db-bf15-d5277f64a13e"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "AVEVA Engineering accelerators for Capital Projects",
+        "sub_category": "Industry X",
+        "description": "AVEVA Unified Engineering is a platform-based software suite that assists in integrated Engineering, Procurement, Construction, Commissioning and Digital data handover from Design phase to Operation and Maintenance phases of Asset lifecycle.",
+        "challenge": "Limited Access to Critical Information\nSiloed Data and Lack of Integration",
+        "outcome": "Expedited ROI\n\nFlexibility & Scalability\n\nImproved Quality and Reliability\n\nIncreased Engineering Efficiency",
+        "links": {
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/c31fb194-ef59-42c0-b077-632ffae7e8b0"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Generative Design & Planning (GD&P) and Engineering Data Digitization (EDD) for Capital Projects",
+        "sub_category": "Industry X",
+        "description": "GD&P - Collection of TLs to Innovate & Automate engineering process & solutions to build out a generative engineering environment.\nEDD - AI-based automated process of digitizing engineering documents & integrating them to create a knowledge graph.",
+        "challenge": "Construction work planning does not deeply evaluate constructability early enough\n\nOperability and maintainability inputs come too late resulting in late design changes\n\nProcess and data siloes between engineering disciplines\n\nTraditional project scheduling is limited to investigating potential execution planning alternatives",
+        "outcome": "Optimize decisions & resources\n\nPredict material availability\nReduce risks and construction delays\n\nReduce timeline & costs",
+        "links": {
+          "Demo Url": "https://mediaexchange.accenture.com/media/t/1_iaoftbel",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/c6e1994b-15cb-40a3-974e-6769fbeaa6f2"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Manufacturing Execution System (MES) Accelerators",
+        "sub_category": "Industry X",
+        "description": "Our MES/MOM Accelerators consist of designs, templates, tools, code and frameworks to accelerate the implementation of MES/MOM implementation projects. This includes MES implementations covering Aveva, SAP, Apriso and Werum.",
+        "challenge": "Improving MES/MOM implementation efficiency, cost reduction, and multi-vendor compatibility",
+        "outcome": "Reduce design time\nReduction of development and testing\nReduction of MES project duration\nReduction of requirements effort",
+        "links": {
+          "MBR Factory Demo": "https://kxdocuments.accenture.com/contribution/040c500e-aa5a-46aa-9596-43b3e522c9cb",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/ca232798-3158-4524-86f1-8a9f31b06d6f"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Next Gen Smart Workforce Solutions",
+        "sub_category": "Resources",
+        "description": "A suite of solutions to enable field technicians manage their work orders / inspections better on the field by providing them relevant contextual information at the point of action using wearables and mobile devices.",
+        "challenge": "Augmented reality based underground network analysis\n\nTouchless work execution\n\nVR based field force training",
+        "outcome": "Better training environment\n\nEnhance field force productivity",
+        "links": {
+          "Stage 0": "https://ts.accenture.com/sites/ATCIIndustry/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FATCIIndustry%2FShared%20Documents%2FGeneral%2FTechnology%20Services%20Industry%20Offerings%2FRES%2FNext%20Gen%20Smart%20Workforce%20Solutions%2FStage0%5FNext%20Gen%20SmartWorkfore%2Epdf&parent=%2Fsites%2FATCIIndustry%2FShared%20Documents%2FGeneral%2FTechnology%20Services%20Industry%20Offerings%2FRES%2FNext%20Gen%20Smart%20Workforce%20Solutions&p=true&ga=1"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "T&D Asset & Investment Planning Application",
+        "sub_category": "Resources",
+        "description": "Application to enable DSOs to extract significant value from analytics to enhance initiatives such as assets performance management, predictive maintenance, investment planning and risk management.",
+        "challenge": "Assessing risks from transforming asset management through a data & analytics approach\n\nIdentifying transformation opportunities in the operations to ensure value capture",
+        "outcome": "Evaluate condition of assets (health index and associated parameters)\n\nPrioritize the need for intervention among the asset pool",
+        "links": {
+          "Investment Planning Dashboard - DEMO": "https://mediaexchange.accenture.com/media/1_a5xwnkjm",
+          "Maintenance Planning Dashboard - DEMO": "https://mediaexchange.accenture.com/media/1_bc11vn08"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Digital Grid - Asset Health & Investment Optimisation",
+        "sub_category": "Resources",
+        "description": "Digital grid application including asset health for substation assets, consequences modelling and investment optimisation.",
+        "challenge": "Difficulty in conducting asset investigation due to fragmented data sources.\n\nLack of comprehensive insights into asset health across the network.\n\nNeed for efficient planning to prioritize investment decisions and mitigate risks effectively.",
+        "outcome": "Enhanced reliability and network performance by identifying and addressing potential failure risks\n\nImproved capital effectiveness via optimized investment planning within defined parameters\n\nReduction in outages through proactive asset health monitoring and predictive maintenance strategies\nStreamlined asset investigation processes with a single application for analyzing asset health data",
+        "links": {
+          "Demo Url": "https://mediaexchange.accenture.com/media/t/1_pv7s5ke8"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "ESGen.AI Reporting Accelerator",
+        "sub_category": "Sustainability Services",
+        "description": "ESGen.AI Reporting Accelerator is a Generative AI-powered tool designed to streamline sustainability reporting. With its powerful backend processing, it ensures compliance with various sustainability standards, including ESRS, IFRS, ASRS, and more.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": true
+      }
+    ],
+    "delivery_platforms": []
+  },
+  "asset_summary": {
+    "total_assets": 11,
+    "by_category": {
+      "Solution Specific Assets": 11
+    }
+  },
+  "kx_documents": []
+}

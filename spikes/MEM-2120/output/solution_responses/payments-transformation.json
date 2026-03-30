@@ -1,0 +1,425 @@
+{
+  "slug": "payments-transformation",
+  "name": "Payments Transformation",
+  "uid": "915cee38-f677-4418-b149-f953be4739e9",
+  "description": "The landscape of payments is experiencing a profound transformation across various sectors, not just in banking. To maintain a competitive edge, it is essential to harness the best technological accelerators and fully leverage our payment assets. Leveraging our assets & tools also significantly support in:",
+  "narrative": {
+    "business_context": "Challenges for BanksPayments remains a critical part of the direct and indirect revenue streams of financial institutions, accounting for approximately 35% of their revenue in 2024. Today, payments sector continues to be disrupted, primarily by a digital advancement and customer expectations of efficient money transfers. If financial institutions fail to innovate, they risk losing estimated $89bn of payment revenues over the next three years due to alternative payment methods.Banks typically allocate about 60% of their investment budget to mandatory spendings such as regulatory mandates. This restricts their capability to innovate. With limited capital available for discretionary spend, its essential for financial institutions need to identify where to make significant investments while minimizing risk.Challenges for Payments SpecialistsThe payments market is growing rapidly, offering significant revenue opportunities for banks and payment service providers. In 2023, the global digital payments addressable market is $126 billion with a CAGR of 9.3% from 2024 to 2028 . However, the payments ecosystem is increasingly complex and fragmented, with over more than 7000+ payments fintechs emerging globally and intensifying competition. To stay competitive, banks and payment service providers need to continually reinvent themselves, with a special focus on agile workforce who can develop digital products that enhance customer satisfaction. Incorporating AI and machine learning (ML) into their operating processes and adopting agile practices that involve timely, sustainable and effective change can help to improve employees engagement, drive reinvention and create a competitive edge. Studies also show that companies with agility are 10 times more likely to achieve their innovation goals (source: Organization Design for Agility). Additionally, macroeconomic headwinds, such as inflation, are negatively affecting consumer spending forecasts: In Q1 2024, 52% of consumers reduced their non-essential spending. This is forcing banks and payment service providers to reduce costs and improve profitability.Challenges For Merchants / Multi-Industry$20.1 billion in sales turnover is lost through abandoned purchases over a 12-month period because preferred payment methods are not accepted. About 71% of merchants believe consumers would likely make a purchase when provided with various payments methods and digital wallet options (2023). Merchants need to build an excellent payment experience that accomodates various payment options to retain customers, as they increasingly expect a streamlined payment process.\nPayments Transformation Payments Reinvention Accenture Payments focuses on exploring and developing innovative digital payment solutions to support banks in the ongoing evolution of their digital strategies. By enhancing digital payments user experience and embedded payments, Accenture helps banks stay ahead in the rapidly changing payments landscape.",
+    "solution_overview": "Message to the bank's CEO ​Payments provides a critical direct revenue stream for financial institutions. It also enables indirect revenue and increased customer lifetime value. It is an important means of customer engagement, both online and in-person - 22% of customers make more than 5 bank transfers a month. However, as the payments market evolves, financial institutions are losing share or being disintermediated by payments fintechs in specific arenas. In 2015, an average of 39% of banks' total direct revenue was contributed by payments; by 2022 it had dropped to 29%. ​For financial institutions to compete, they need a well-defined payments strategy that supports their ability to make targeted investments to protect and grow key revenue streams, and to reduce operational costs. With change as an imperative, financial institutions need to build their capability to manage change within their leaders and people. This core competency should be supported by their operating model, ecosystem and culture. ​Message to the CEO of a payment's specialist​Three out of four digital consumer payments globally are expected, by 2030, to be facilitated by platforms owned by non-financial-services players. Consumer demands and the rapid development of alternative and embedded payments are fueling the need for PSPs to offer flexible payment methods to merchants. This would reduce transaction complexity and enable new commerce experiences. However, the proliferation of new payment methods poses a challenge for PSPs. There is an increasing awareness and consumer demand for sustainable products. As per one study, 73% of consumers would sign up for a company’s loyalty program if it helped reduce the environmental impact of their purchases. To adapt to the changing market dynamics they need differentiation, agility and constant innovation that are customer-centric, employee-centric, financially inclusive and green technology-focused. To sustain profitable growth, they also need a clearly defined strategy that enables them to compete in an increasingly complex and crowded market with fully functional, interoperable and scalable offerings, while managing the macroeconomic headwinds that threaten demand and increase costs.​​Message to CEOs in multi-industries​The payments industry has undergone unprecedented transformation in recent times, given the changes in customer expectations, geopolitical shifts, the recalibration of supply chains, accelerating digitalization and significant economic, social turbulence. Organizations should examine their payments journey, not only to ensure cost efficiency but also to capture a larger share of the revenue pool by using payments as an integrated, value-added part of commerce.",
+    "unique_value_proposition": "Accenture Payments won the Global Technology Partner – Advisory award at the 2024 FinTech & RegTech Global Awards. Accenture Payments has been recognized as the leader in Everest Group’s Open Banking IT Services Peak Matrix Assessment 2024, also top leader in Everest Group's 2023 Payments IT Services report and is also a market leader in the HFS Horizons Cards & Payments Services 2023 report. Accenture is a trusted partner in payments transformation for 86% of financial services companies listed in the Fortune 500. Our global team has successfully delivered over 150 payment service strategies and more than 25 payment hub engagements. Accenture is a leader in the payments industry because we have a proven operating model, a strong payments hub architecture and a deep understanding of the payments value chain, all of which accelerates our project delivery. Our track record includes the execution of complex, large-scale payments transformation programs globally, involving multi-country and multi-scheme initiatives. Accenture continues to set the standard for excellence in payments with our comprehensive knowledge, experience and skills, plus our ability to drive innovation and tangible results for our clients worldwide. Source: https://www.centralbanking.com/awards/7962684/the-winners-of-the-2024-fintech-regtech-global-awards?cx_artPos=3&cx_testId=4&cx_testVariant=cx_1#cxrecs_s https://www.accenture.com/us-en/insights/consulting/analyst-recognitions#block-accenture-is-named-a-leader-in-everest-groups-open-banking-it-services-peak-matrix-assessment-2024 https://www.accenture.com/us-en/insights/consulting/analyst-recognitions#block-accenture-is-a-leader-in-the-everest-group-payments-it-services-peak-matrix-assessment-2023. https://www.accenture.com/us-en/insights/consulting/analyst-recognitions#:~:text=Accenture%20is%20a%20Market%20Leader,and%20Payments%20Services%202023%20report.\nAssets and solution We have a strong portfolio of IP-driven assets, accelerators, tools, methodologies and solutions to address our clients’ most complex and challenging problems. These are underpinned by data and analytics, enabled by technology, and backed by our robust, proven delivery capabilities. We have invested in building multiple assets to ensure we bring market-leading, cross-industry insights to our methodology and practices, and accelerate delivery for our clients. Among our key assets are: • Payment Intelligent Operations including SynOps: leverages different principles of payment automation and payment data analytics to optimize operations and drive efficiency across key payment back-office processes. • Payments Command Center: a real-time dashboard that provides a holistic view of a bank's payments landscape. • Accenture Payment Test Repository Suite: provides a common set of payments regulators’ requirements, across various geographies, offering a library of test scenarios and test cases that support payments.",
+    "implementation_capabilities": "Accenture’s Payments capability spans the entire payments value chain, from strategic development to seamless implementation, backed by deep industry expertise and innovative solutions. With a global team of experienced professionals across diverse regions, we craft tailored payment transformation strategies that drive innovation, optimize efficiency, and enable scalable growth for businesses worldwide\nFraud analytics Data analytics help spot fraudsters & unusual patterns that require further investigation. Fraud detection & prevention The ACN Fraud Crime Client Experience showcases our global delivery with a variety of financial institutions covering policy, process, technology, & data delivery. Acquiring sales & marketing This includes channels (eg: ISV, ISOs, aggregators, etc) used to market merchant acquiring to businesses. Payments acceptance strategy Payment acceptance has grown even more crucial to business operations with the advent of digital transactions, especially for SaaS & e-commerce organizations. APP fraud - reimbursement management (UK) PSPs are required to reimburse consumers/ enterprises who are victims to app fraud. Digital portal renovation The transformation from traditional banking portals to comprehensive digital platforms offers a single point of entry for clients, marrying intuitive interfaces with a seamless user experience. This integration facilitates a one-stop-shop experience, integrating cash and market banking functions, and providing multichannel access that empowers clients with the freedom to interact with the bank on their terms. Connected devices IoT-enabled payment systems use the Internet of Things (IoT) technology to simplify transactions with no need for human intervention. Liquidity management Liquidity Management allows a corporate entity to ensure it has the cash in hand to meet its financial obligations promptly, impacting overall levels of Working Capital. This section provides information on: 1) Liquidity Management 2) Cash Management 3) Cash Flow Forecasting 4) Treasury Management 5) Foreign Exchange Management Fraud operations Fraud remediation and operations analysis for payments. Acquiring merchant financing More businesses are looking to offer B2B BNPL as a payment method to remain competitive and keep up with changing consumer demands. ATM utility and management Accenture has capabilities & accelerators across each step for ATM modernization which focuses on ATM as a strategic , differentiated customer experience channel. Governance strategy It is essential to establish a quick governance structure to ensure over-sight for vision and direction of integration. Acquiring operations This includes setting up merchant account and onboarding, underwriting, managing disputes and fraud, statement billing, settlement and reconciliation."
+  },
+  "journey_title": "Payments Transformation Asset-led Journey",
+  "deep_link": "https://reinventionconsole.accenture.com/new/briefcase/915cee38-f677-4418-b149-f953be4739e9/preview-briefcase?mode=reader",
+  "assets": {
+    "foundation_assets": [
+      {
+        "name": "Technology Operating Model (TOM) Capability Assessment",
+        "sub_category": "Assessments",
+        "description": "A technology capability diagnostic that delivers a current state assessment, target state mapping and gap analysis which will help companies identify priority improvements to address their current weaknesses",
+        "challenge": "How does our maturity compare against the market standard and leaders? \nWhat improvements do we need to prioritize in our current Technology Operating Model?\nWhat is our current maturity across different technology capabilities?",
+        "outcome": "Diagnostic capabilities, gap analysis and target state mapping can help assess TargetCo and its TOM\nThe assessment helps in finding improvement areas, benchmark against competitors, create action plan",
+        "links": {
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/bbfb8c0d-bc14-4913-bbbe-e07395040dbf"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Tech Transformation Rapid Assessment",
+        "sub_category": "Assessments",
+        "description": "The Technology Transformation rapid assessment is a short questionnaire (~60 questions) for CxO level clients to measure their organization against the Take the Leap, Make the Lead research data comprising benchmarks from ~4300 clients. Asset can be leveraged in the due diligence phase of M&A transaction to assess TargetCo current level of maturity against the Technology Transformation benchmark and identify potential value creation opportunities",
+        "challenge": "Assess need to pursue a technology transformation journey concurrently with the M&A journey",
+        "outcome": "Current maturity vs Technology Transformation benchmark, identify value creation opportunities",
+        "links": {
+          "Demo Link": "https://mydiagnostic-portal.accenture.com/Gallery?group=31&item=68438b9e-cf09-496f-a741-ed9e06363f94",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/e3e596a4-382e-4865-816b-45a63192d0fe"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Green Software Suite - Green AI Assessment",
+        "sub_category": "Assessments",
+        "description": "Green DevOps - Green AI Assessment follows a non-intrusive questionnaire-based assessment approach that helps project teams engaged across the AI Lifecycle to quickly gauge an overall sustainability rating (between 0 and 1) of their MLOPs choices.",
+        "challenge": "Due to lack of right assets, project teams fail to evaluate the greenness of various decisions\nOur research has found that AI development decisions have an impact on energy efficiency",
+        "outcome": "Gauge the overall sustainability of a project’s key choices across different phases of AI lifecycle.\nGenerate report with an overall score as well as its breakdown across AI lifecycle stages.\nProvide best practices recommendations for specific areas with lower scores.",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_jj4tq60f",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/9648a2e2-0361-4853-aec0-27f116162006"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Enterprise Technology Blueprint for Banking",
+        "sub_category": "Enterprise Technology Blueprints (ETB)",
+        "description": "Enterprise Technology Blueprint for Banking gives the industry context, latest challenges and technology trends, with architecture framework and principles with ecosystem partner overlay for the industry.",
+        "challenge": "Focus on the customer need is an imperative, along with security and ESG concerns\nIncumbent players need focus on value chain unbundling and product componentisation\nMid-size banks being squeezed in the middle, due to lack of innovation and weaker cash position\nNeobanks need focus on leveraging data to aid growth and in parallel scaling their balance sheet",
+        "outcome": "Deeper customer Insights, superior customer Personalization; Equity linked to Sustainability\nIncreased Productivity and lower cost, reduce OPEX, de-risk the business, improve security posture\nLeverage the power of cloud, foster innovation and delivery agility, pivot towards higher ROI\nSeamless experience; Data sharing prompting product innovation, create new capabilities",
+        "links": {
+          "Blueprint": "https://kxdocuments.accenture.com/contribution/612f525e-1582-4a69-b475-6689a783423d"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "BPM Assets for Banking (HPB)",
+        "sub_category": "Business Process Models (BPM)",
+        "description": "BPM assets include LOM, a one-page view of business functions; Process Hierarchy, Capability breakdown; End-to-End flows, a holistic view of processes; Process Flows, detailing execution; & PIM, identifying high-impact processes for strategic goals",
+        "challenge": "Companies unable to warrant process decomposition due to lack of whole picture and granularity.\nPost-merger challenges as there is no drill-down view of processes.\nUnable to clearly define customer value proposition due to lack of consolidated data",
+        "outcome": "Consolidate systems and processes to support business objectives\nGain a comprehensive task level overview of business processes across the value chain\nServe as the starting point for business process design and improvement",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "Value Tree and KPIs for Banking",
+        "sub_category": "Value Cases (Value Trees, KPIs, EVI)",
+        "description": "Value trees document the relationship between the client’s strategic objectives, value drivers, value levers and key metrics through a hierarchical structure. Value trees are used to support business case development by identifying value drivers associated with a client's strategic objectives. The asset also helps in tracking overall value generated through Accenture initiatives by measuring performance of relevant KPIs against industry benchmarks / targets. Key Performance Indicators (KPIs) are types of Metrics which measure progress towards key business goals.",
+        "challenge": "Coming soon",
+        "outcome": "Help to understand how various Accenture business capabilities influence value drivers\nValue trees and KPIs support in identifying challenges for a client.",
+        "links": {
+          "Value Tree- Banking": "https://collections.accenture.com/collections/480ddaf2-2436-46c7-80e3-afbacb04f542"
+        },
+        "is_genai": false
+      }
+    ],
+    "enterprise_assets": [],
+    "solution_specific_assets": [
+      {
+        "name": "Climate.MAP",
+        "sub_category": "CFO & Enterprise Value",
+        "description": "Climate.MAP performs ESG peer benchmarking and assesses ESG disclosure readiness and climate-related risks and opportunities",
+        "challenge": "Evolving regulations pushing companies to evaluate climate nature & water risk.\nEvolving regulations pushing companies to mature their ESG disclosures & build business resilience",
+        "outcome": "Estimate financial impacts from climate related physical & transition risks & opportunities\nImprove business resiliency.\nPerforms peer benchmarking of emissions and renewable energy.",
+        "links": {
+          "Asset URL": "https://cdi.accenture.com/climate-map/#/home",
+          "Satge 0 Deck": "https://kxdocuments.accenture.com/contribution/1b220b30-f0ad-4155-abc8-229a76fe7599"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "GenAI agent assistant - Scam detection",
+        "sub_category": "CFO & Enterprise Value",
+        "description": "A GenAI solution POC to be used to intervene in the payment journey on potential scams to have a human like conversation to understand the reasons for payment and highlight risks",
+        "challenge": "Gross losses due to APP fraud in the UK were £239.3 million in H1 2023\nProtect clients & their customers from continuously growing threat & fulfil regulatory requirements\nStrengthening our clients’ fraud capabilities has never been more of a priority\nThere is strong regulatory focus on tackling APP fraud around mandatory reimbursement for victims",
+        "outcome": "Effective APP Scam detection & prevention, ultimately reduction of losses\nOperational savings as chatbot does not require human support\nTrusted relationship between customers and banks",
+        "links": {
+          "Asset URL": "https://fraud-prevention-scam-assistant.azurewebsites.net/",
+          "Registration form": "https://forms.office.com/r/vF89RD4P8U"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "SCF Credit Scoring Model",
+        "sub_category": "Financial Services",
+        "description": "First version developed to present overview of supply chain financing, credit assessment criteria and market sizing of SCF business by geographies",
+        "challenge": "Develop a robust Credit Scoring Model to assess credit worthiness of spokes\nIdeal winning strategy to be taken up by Banks aided by Accenture\nShortlisting methodology for ideal Sponsor/spokes before Credit Assessment",
+        "outcome": "Mitigate Financial Risk\nOptimize Cashflow\nPromote Efficiency\nStrengthen Trade Relationship",
+        "links": {
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/9958f425-1bfa-4a2c-b88d-73d5cac55df0"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Payments Message Content Moderation using Gen AI",
+        "sub_category": "Financial Services",
+        "description": "Generative AI enabled Content Moderation Solution processes the payment messages queued for moderation, identifies the presence of abusive keywords, understands the context of message w.r.t previous transactions, and classifies the content as harmful",
+        "challenge": "Customer Retention & Reputation Damage: Customer dissatisfaction due to offensive descriptions\nOperational Costs : Increased operational costs in managing burden of abusive cases",
+        "outcome": "Enhanced Customer Experience: Safe/valuable customer exp. by allowing customers to share feedback\nHigher Accuracy: Success rate ranges between 85-95% for simple and between 80-90% for complex cases\nReduced Regulatory Risk :Reduced regulatory risk by limiting the presence of abusive content\nReview Assistance: Enhanced efficiency of manual review process to moderator wherever needed",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_nxw27e0k",
+          "Stage 0": "https://kxdocuments.accenture.com/Contribution/bf35dd3d-b32f-4805-9b44-d7ceb94cd7f9"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "CBDC Wallet",
+        "sub_category": "Financial Services",
+        "description": "The asset is an end-to-end solution for central banks and commercial banks to research, develop, test and pilot Central Bank Digital Currency (CBDC).",
+        "challenge": "Ensure accessibility to a wide range of users, including those without reliable internet access\nRobust and secure infrastructure to handle large volumes and ensure fast, reliable payments\nScalability and performance to handle a high volume of transactions efficiently\nStrong security measures for fraud, data and privacy protection",
+        "outcome": "Comprehensive sandbox environment to showcase, simulate, develop, test and deploy CBDC\nReliable and secure Cloud Hosted solution with on-demand scalability and flexibility\nSecure mechanism for authorization of users, devices and transactions to protect data\nWallet designed for the citizen supporting both online & offline transactions in a single wallet",
+        "links": {
+          "CBDC Wallet Asset & Capabilities": "https://kxdocuments.accenture.com/contribution/a397a81b-f365-4517-a4db-4e7bdc4197f3",
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_ca0qrhpw"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Payments Command Centre",
+        "sub_category": "Financial Services",
+        "description": "Payments Command Centre is a Real Time payments dashboard that provides a holistic view on the banks payments landscape",
+        "challenge": "Absence of advanced business intelligence reporting features\nIncreased risk by maintaining number of systems & stages requiring manual tracking & view\nLack of single view on payment performance indicators for tracking & informed decisions",
+        "outcome": "Advanced Business Intelligence reporting features to avoid trouble areas\nAnalytic breakdown to help payment product managers with drill view on Revenue/Cost/Liquidity\nEnhanced visibility & tracking, performance metrics & Deeper insights into payment performance\nHolistic View of the payment's analytics & data for optimal decisions",
+        "links": {
+          "PCC Summary": "https://kxdocuments.accenture.com/contribution/29777651-b273-4289-971d-83788827dca9"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "COBI",
+        "sub_category": "Financial Services",
+        "description": "Accenture's Virtual Agent for Coporate Bank (COBi) addresses commercial banking operational challenges by enabling faster BAU activities like MIS Reporting, Environment health-checks, etc.",
+        "challenge": "How can this transaction inquiries can be automated to provide resolution without customer support?\nHow does Middle office, Back office agent can know status of payment initiated from bank (GPP) ?\nHow does prod support or RM can get to know the workflow/functionality of systems like Loaniq/GPP?",
+        "outcome": "COBI Virtual Agent would help in getting FAQs` related to LoanIQ/GPP Knowledge base \nIt helps in tracking the payment status in GPP, irrespective of payment source system(LoanIQ)\nIt helps RM,Middle& Back-office Agent to get transaction inquiries of loan initiated from LoanIQ",
+        "links": {
+          "Asset Overview": "https://mediaexchange.accenture.com/media/t/1_00t2ldxj"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Payments ISO 20022 Address conversion  using Gen AI",
+        "sub_category": "Financial Services",
+        "description": "Converts unstructured addresses (MT) to structured formats (ISO 20022) in payment messages using GEN AI",
+        "challenge": "Complexity: Current scenario involves receiving payment data in a text-heavy and complex format\nCompliance: Need for financial institutions to have all addresses structured by November 2025\nUnstructured/Bad Data: Poor quality data can have negative impact on banks’ operational efficiencies",
+        "outcome": "Data Analytics - Support better analytics using structured data.\nReduce Operational Costs : Remediate unstructured addresses at a faster pace with 90%+ accuracy.\nRegulatory Requirements - Ensure compliance to standards and prevent payment failures.",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_ylnx1kze",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/e62d97c6-1803-44d5-ae39-353dc12b16df"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Fiserv EPP Application Onboarding Asset",
+        "sub_category": "Financial Services",
+        "description": "Fiserv Enterprise Payment Platform App. onboarding asset is an asset which helps Accenture resources to gain understanding of high-level Application architecture & application overview. This enables us to ramp up the team quickly & start delivering.",
+        "challenge": "EPP application transformation journey needed support to modernize its payment hub solution\nSeeking a strategic partner in helping with product innovations, product engineering.\nSuccessfully deploy for end clients in NA,Asia &EU to meet ISO 20022 regulations compliance timeline",
+        "outcome": "Our Team implemented product across ~20Fiserv clients ,400+automated test scripts,trained 200+FTE's.\nOur Team of 100+FTE helped deliver 20+Product releases, 70+major product features,500+custom changes\nScaled client solutions leveraging Accenture’s global delivery capabilities.\nWe formed strategic partnership with Fiserv focus on accelerating product innovation,client adoption",
+        "links": {
+          "Fiserv EPP Training Overview": "https://kxdocuments.accenture.com/contribution/040b2165-9bd2-4c58-93b7-feda7b9ec19f"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Payments Integration Hub",
+        "sub_category": "Financial Services",
+        "description": "Accenture’s Payments Integration Hub brings tremendous value _x000B_-A value-added asset to accelerate build of new age Integration Architecture framework as actual interfaces as part of SI services for overall Payment Transformation initiatives.",
+        "challenge": "Business logic support external to Payment Hub capabilities\nCoexistence between legacy and new platform during transition\nLegacy gaps around availability (Realtime 24x7 vs. batch) and data richness\nSpecifics around interfacing to channels/downstream systems,message formats& related transformations",
+        "outcome": "Cost Savings – Reduced Delivery Timelines and TCO\nFlexible - Cloud Agnostic Solution\nOOTB Integration- For leading payments platform viz. Finastra, Volpay and CBS like T24 etc.\nSeamless Communications between Payment processor, CBS and various peripheral applications.",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_9bkjd07d",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/66734c53-4b00-4e23-8b71-5a889ed74fb5"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "iPROC",
+        "sub_category": "Financial Services",
+        "description": "iPROC facilitates requirements repository, product configuration design & extraction with intelligent recommendation engine enabling configuration process.",
+        "challenge": "Lack of Niche,modern skills like Automation,AI,Sustainability to product integration & configuration\nReduce the Time-to-Market duration by accelerating the product configuration",
+        "outcome": "Built-in intelligent recommendation engine to assist platform config,reducing product SME dependency\nImproved implementation timeline for platforms leveraging re-usability of regulatory/scheme config\nInformed configuration decisions with introduction of traceability across platform lifecycle\nSimulate product config screens & to facilitate platform config,reducing dependency on product env.",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_oitnhaua"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Payments Scheme Rules to Requirements using Gen AI",
+        "sub_category": "Financial Services",
+        "description": "This Asset lets payments regulatory analyst upload Payments Scheme Rulebook & Implementation Guide resulting in Gen AI capturing scheme rules across the document and converting that into Requirements, Change in Requirement , Test Scenarios/Test Cases",
+        "challenge": "Complexity: Time and cost to meet compliance is becoming more onerous over time\nCompliance: Banks must adhere to the timelines set forth for adopting a payment scheme\nRegulatory Change: Increased regulatory changes have prompted banks to upgrade as per latest schemes",
+        "outcome": "Compliance: Banks can become regulatory compliant within set forth timelines avoiding penalties.\nReady to Implement: Faster creation of requirements giving banks more time for implementation work.\nReduce Operational Costs: Automated documents analysis using Gen AI will increase the productivity",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_ku9zmyci",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/4d6dabda-b8a4-4725-87c6-16510a3e5cb1"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "PMI VAS",
+        "sub_category": "Financial Services",
+        "description": "Payment Market Infrastructure Value Added Service (PMI VAS) offering is an easy-to-use, simple-to-understand, plug-and-play solution for smoother, real-time transaction experience for the wide variety of participants from payments ecosystem.",
+        "challenge": "Lack of a common platform that provides value added services\nPMIs bringing all the stakeholders / participants",
+        "outcome": "Multi-geography payment calendar schedule including holidays\nOpen connectors for real-time credit transfer\nPayment 360 insight dashboard and interactive\nSmart configurable participant onboarding",
+        "links": {
+          "PMI Value Added Services Offerings": "https://kxdocuments.accenture.com/contribution/65ea03fe-d120-4459-958a-00e393d07c6d"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Accenture Billing & Payments Engine",
+        "sub_category": "Resources",
+        "description": "A cross-industry software purpose-built for automated recurring, one-time, metered billing, subscriptions, and payment plans, multi-source calculations, credit scoring/reporting, collections, dunning reporting and multi-payee distributions.",
+        "challenge": "Industries are looking for ways to quickly bill customers for higher-margin products and services",
+        "outcome": "80% reduction in time and effort to configure their billing system for new products and services\nIncrease in billing accuracy, & on -time payments while reducing their operational costs",
+        "links": {
+          "Asset URL": "https://in.accenture.com/accentureproductsplatforms/abpe-home/",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/7c402646-3689-492f-964a-5c133e65c65d"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Intelligent Org Accelerator",
+        "sub_category": "Talent & Organization",
+        "description": "Intelligent Org Accelerator (IOA) is an organization analytics platform to support operating model and org design work across enterprise, functions, GBS, Cost and Productivity reinvention, Zero Based Organization and M&A use cases.",
+        "challenge": "Best-in-class opportunity potential across op model levers like demand, spans & automation\nCreate new org structure and process scenarios/models and determine value case\nStrategic workforce planning and job description creation\nUnderstanding current org structure and areas of opportunity",
+        "outcome": "Clear understanding and visualization of current state org structure and opportunities\nCo-creation of org structure models and business case\nJob descriptions using best-in-class external data; workforce optimization\nOpportunities for op model optimization",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_rh4mn7iy",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Transformation GPS",
+        "sub_category": "Talent & Organization",
+        "description": "Large-scale audience survey and analytics tool for transformation programs.",
+        "challenge": "How do we know if our change is on track to achieve the benefits of the program?\nHow do we know if our people are ready to absorb the changes from the transformation program?",
+        "outcome": "Provides results to identify trouble spots, and initiate appropriate corrective actions throughout.\nStronger positions are linked to higher levels of long-term EBITDA growth for enterprise-wide change\nStronger positions are linked to higher probabilities of achieving expected benefits from program.",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Skills.AI For Talent & Skilling",
+        "sub_category": "Talent & Organization",
+        "description": "An AI-powered analytics tool that helps an organization understand what skills they have, what skills they need, their skill gaps, and how to best address these skill gaps (build, borrow, buy).",
+        "challenge": "How do we address these gaps (build, borrow, buy)?\nWhat are the skill gaps?\nWhat skills do we have?\nWhat skills do we need?",
+        "outcome": "360º view of talent using AI\nDe-risked, data informed talent decisions based on science + human expertise\nReduced costs by upskilling in-house as AI identifies skills adjacencies and role proximities\nSpeed to value using quick win actions to address talent gaps",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+          "Skills.AI Overview": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "People Value Proposition Outside-In Assessment",
+        "sub_category": "Talent & Organization",
+        "description": "People Value Proposition Outside-In Assessment is an analytics asset using text analytics on publicly available data to assess the public perception of a company's employee value proposition.",
+        "challenge": "How can our organization attract and retain talent through an appealing employee value proposition?\nHow does the public perception of our employee value proposition compare to competitors?\nWhat is the public perception of our employee value proposition to potential candidates and market?",
+        "outcome": "Provides a net sentiment score and compares it to a benchmark database",
+        "links": {
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/32743d22-42f8-4317-a9b4-f97efb1b2eab"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "GenAI Quality Engineering Accelerator",
+        "sub_category": "Tech - Software & Platform Engineering",
+        "description": "Leverage the power of Generative AI for automated test scenario, test case, test script, and test data generation from requirements, streamlining your testing process.",
+        "challenge": "Cognitive load & cognitive bias\nLonger time & effort in manual extraction\nScalability & date variability",
+        "outcome": "Accuracy in automated test script generation\nDelivering higher DoD at the end of the Sprint with High Quality.\nEffort Reduction from generation of test scenarios and test cases\nEffort reduction in automation script development for Salesforce using Genie-Q.",
+        "links": {
+          "Asset URL": "https://qe.accenture.com/gqea/home.html#!/",
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_564p9q9p"
+        },
+        "is_genai": true
+      }
+    ],
+    "delivery_platforms": [
+      {
+        "name": "GenWizard - Knowledge Management",
+        "sub_category": "GenWizard",
+        "description": "GenWizard's Knowledge Transition Management module leverages a combination of predictive and generative AI to streamline knowledge transfer and management.",
+        "challenge": "Heavy technical investment and scarce talent\nLack of adequate tech infrastructure and availability of tools continue to act as barrier for AI \nProlonged software development lifecycle\nSilos of data, critical knowledge of ecosystem and gen AI tools required",
+        "outcome": "35–50% reduction in time for manual consolidations and documentation\n35–70% efficiency gain in System Understanding Document (SUD) generation\nFaster Onboarding and Smarter Search\nSecure, Centralized Knowledge Access",
+        "links": {
+          "Demo Link": "https://mediaexchange.accenture.com/media/t/1_0o5x44p8",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Cloud Readiness and Architecture",
+        "sub_category": "GenWizard",
+        "description": "Discover and assess the application and infrastructure landscape and develop a high-level cloud architecture plan, post-merger/acquisition or post separation. Enables selecting the optimal cloud architecture and solution for the organization and executing the transition, as well as managing and optimizing all dimensions of the cloud estate",
+        "challenge": "How can organizations identify and prioritize key initiatives to enhance value from investments?\nHow cloud solutions should be implemented keeping in mind ESG for cloud adoption?\nHow to identify and validate the cloud solution optimal for the TargetCo cloud transition?",
+        "outcome": "Develops a migration roadmap for moving infrastructure, applications and data to the cloud\nDiscover and assess existing infrastructure application and data landscape based on business needs\nRecommend the best-fit cloud solution for your business, security and regulatory requirements​\nSimulates how potential solutions will function at scale, validating the right fit the first time",
+        "links": {
+          "Cloud Readiness Architecture Overview": "https://kxdocuments.accenture.com/contribution/52f38fff-7aa9-42c4-8921-03cf40fd6ce8"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Infrastructure & Application Discovery",
+        "sub_category": "GenWizard",
+        "description": "Determine the existing infrastructure landscape, application inventory and dependencies. Some of the tools under the suite are Cloudspace, Microfocus, Cloudamize and Stratozone",
+        "challenge": "How can you discover critical information about existing infrastructure landscape?\nHow can you find application inventory and dependencies during due diligence of TargetCo?\nHow can you get extensive data that is required to plan changes in the TargetCo?",
+        "outcome": "Assessment of TargetCo infrastructure and application landscape to support investment and migration.",
+        "links": {
+          "User Guide": "https://kxdocuments.accenture.com/contribution/3798b767-3a7e-446c-ae38-fd12498e97cb"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "SynOps for Finance & Accounting - Order to Cash",
+        "sub_category": "SynOps",
+        "description": "Cash Application Advisor asset under \"Synops for Finance & Accounting - Order to Cash\" is an AI solution built leveraging AI/ML and RPA to augment human effort to validate payments and to clear them at a customer/invoice level in the ERP, helping clients improve their cash auto-match rates.",
+        "challenge": "Capability to read multiple BS and RA\nStreamlines cash app & enables agent perform value-added task",
+        "outcome": "30-40% average handling time reduction\n30-40% FTE savings from reduced time to apply payments\n50-80% auto-match rates\n50%+ touchless processing",
+        "links": {
+          "Asset Link": "https://cashappadvisoraz.accenture.com/",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/94b5c71e-3491-47de-8cc2-bd3740d6543e"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "SynOps for Finance & Accounting - Record to Report",
+        "sub_category": "SynOps",
+        "description": "Reconciliation Advisor asset under \"SynOps for Finance & Accounting – Record to Report\" streamlines reconciliation processing through continuous settlement and smart matching. It reconciles two or more data sets representing ledgers, sub-ledgers, 3rd party reports & working files.",
+        "challenge": "Low productivity & accuracy challenge due to labor-intensive recon in record to report process\nManual data download from different data sources such as Bank Portals, ERPs, etc.\nNo Audit Trail for matched items and for any type of potential audit observation.",
+        "outcome": "Drives continuous reconciliations for organizations\nImproves auditability through automated and system-based matching\nImproves auto-match rate from 85 to 98%\nReduces aging items (60 days) by around 5 to 10%",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/1_bsdpkoe7",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/f084bcb0-df39-4c96-8cdf-68c1a1472043"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "SynOps for Risk and Compliance",
+        "sub_category": "SynOps",
+        "description": "Intelligent Client Lifecycle Management (ICLM)\nasset under \"SynOps for Risk and Compliance\" \nis an end-to-end platform that helps manage new and existing customer data and ensures compliance throughout the lifecycle of a customer.",
+        "challenge": "Coming soon",
+        "outcome": "10%-15% reduction in AHT \n\n30-40% improvement in operations efficiency\n\nAI-augmented cases to bring in 3%-5% productivity efficiency in the end-to-end \ncase mgt process\nIncreased high risk coverage by 10-15% in any annual test plan",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_y0yua60w",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/3e14d584-18fa-48d2-ae9b-5d9c72b2272a"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "SynOps for Banking",
+        "sub_category": "SynOps",
+        "description": "Digital Operational Analytics(DOA) asset under \"Synops for Banking\" is \n a purpose-built, multi-client cloud-hosted solution that can ingest data from different data sources and integrate it with workflow systems to capture & visualize process metrics across volume, performance and capacity.\n\nSynOps for Banking platform accelerates the journey to digital, data-driven, intelligent operations—helping financial institutions transform their banking functions from ‘back office’ to ‘business enablers’.\nFollowing payment assets belongs to banking offering: Central Cash Management, Cards Reconciliator\nLoan Payment Reconciliator, Cheques Processor, Money Transfer Request Processor",
+        "challenge": "To reduce banking costs and operating risks while increasing the productivity and improve quality.",
+        "outcome": "20-30% operating run-cost savings, 30% faster speed to mkt., 98% on time for compliance controls",
+        "links": {
+          "Client Personas": "https://operationsinteractive.apps.accenture.com/SynOpsLiveDemo/SSBankingClientPersonaV2/index.html",
+          "Compressed Transformation": "https://operationsinteractive.apps.accenture.com/SynOpsLiveDemo/Compressed_Transformation/index.html"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "SynOps for Automation",
+        "sub_category": "SynOps",
+        "description": "Intelligent Digitization and Validation System asset under \"SynOps for Automation\" is an AI and GenAI driven platform to process, understand and extract data from documents powered by Accenture’s home-grown models and open-source technology",
+        "challenge": "Highly manual work for the extraction, validation, and transformation of data from any image source",
+        "outcome": "30% productivity gained on cash application process across multiple industries\n40% efficiency gained on invoice processing by one of Europe’s major Logistics client\n75%-95% accuracy on extracted data from the source images",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_hu7pm2eh",
+          "Stage 0 Deck": "https://in.accenture.com/artificialintelligence/advisor-showcase/advisors/intelligent-digitization-and-validation-system-new/"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "SynOps for Finance & Accounting - Procure to Pay",
+        "sub_category": "SynOps",
+        "description": "Accenture Transaction Compliance & Analytics Tool (ATCAT) & Payables Optimizer assets grouped under \"Synops for Finance & Accounting - Procure to Pay\". \nATCAT is a proactive duplicate prevention tool. It identifies duplicate invoices, Vendors etc based on various rules and sequences. The Payables Optimizer (formerly Procure to Pay Analytics) solution provides data insights into business performance in the areas of working capital optimization, P&L improvement and process compliance.",
+        "challenge": "Missed payments, overpayments, duplicate payments\n\nMissing or inconsistent data leads to decision paralysis\nMultiple vendor contracts & accounting rules resulting in inconsistent interpretation of compliance\nPaper invoices with multiple invoice formats",
+        "outcome": "10-15% DPO optimization\n20-50% reduction in operating cost\n60-80% Increased touchless transactions rate\n80-90% T&E violations identified",
+        "links": {
+          "ATCAT Demo": "https://mediaexchange.accenture.com/media/t/1_frpozwd3",
+          "Payables Optimizer Demo": "https://mediaexchange.accenture.com/media/t/1_267npkov"
+        },
+        "is_genai": false
+      }
+    ]
+  },
+  "asset_summary": {
+    "total_assets": 34,
+    "by_category": {
+      "Foundation Assets": 6,
+      "Solution Specific Assets": 19,
+      "Delivery Platforms": 9
+    }
+  },
+  "kx_documents": []
+}

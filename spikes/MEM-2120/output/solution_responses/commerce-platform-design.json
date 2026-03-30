@@ -1,0 +1,121 @@
+{
+  "slug": "commerce-platform-design",
+  "name": "Commerce Platform Design",
+  "uid": "54b0d1d0-66fe-4ff4-a491-084fb8d9f6f1",
+  "description": "The core of our asset approach is increasing the efficiency and competitiveness of Accenture commerce services, integrating key players, unlocking the value of an extended ecosystem, and orchestrating the ecosystem to simplify access to commerce services. Our asset strategy:",
+  "narrative": {
+    "business_context": "Clients face challenges such as enhancing customer experience with seamless and hyper-personalized interactions, achieving faster time to value, increasing digital footprint, and maintaining control over digital platforms. They also deal with complex technology integration and scalability, cost pressures, data management, security, compliance, and driving cultural shifts for effective change management. Accenture solves key client problems by delivering seamless, hyper-personalized customer experiences, leveraging composable and MACH architectures for flexibility and scalability, and ensuring faster time to value through cloud native enablement and DevOps. They address cost reduction with digitalization and AI and ensure security and compliance with centralized identity access management and robust data practices. Ultimately, Commerce Platform Design focuses to significantly enhance efficiency and effectiveness in digital commerce by accelerating checkouts by 60% and increasing transaction completion by 15%. It aims to improve cross-channel purchasing experiences and boost online revenue.\nCommerce Platform Design SIMPLYFYING COMPLEXITY & ENSURING SECURITY Mastering digital commerce across multiple channels through an agile, secure and cost-efficient technology architecture allows organizations to move from financial top-down cost pressures to a more sustainable profitability model (e.g. up to 11% increase in ROI and up to 10% cost reduction) LONG TERM REVENUE GROWTH Meeting customer expectations through hyper-personalization, speed, and omnichannel integration enhances customer satisfaction and loyalty, leading to higher conversion rates and retention. (e.g., 10-30% increase in customer spend through improved engagement and retention across all channels.) Creative Commerce Creative Commerce involves crafting unique and compelling customer propositions that enhance the overall buying experience. It focuses on designing engaging and seamless customer journeys that optimize each touchpoint, ensuring that the customer's experience is both memorable and effective. This approach aims to differentiate the brand by offering personalized and innovative solutions that meet customer needs and expectations, ultimately driving customer satisfaction and loyalty. BOOST ENTERPRISE AGILITY Ability to deliver at scale and pace across all channels by implementing an integrated end-to-end operating model supported by the right commerce infrastructure and operations for orchestration across channels and easy integration of new channels (e.g. 100 percent higher upsells and up to 5% growth in sales) Improve Customer NPS How can we design a seamless, personalized commerce platform that optimizes engagement, trust, and support to maximize NPS and customer loyalty? Platform Engineering & Run Delivers end-to-end implementation of composable commerce platforms by building, integrating, and orchestrating microservices and APIs using cloud-native and headless technologies.",
+    "solution_overview": "Our key message to clients is to address their core digital transformation challenges by leveraging composable and MACH architectures. We focus on rapid digital footprint expansion, seamless and hyper-personalized customer experiences, and control over platforms. Our solutions ensure business and platform scalability, efficient integration of innovations, and robust security and compliance. We prioritize cost-effective and scalable solutions through modern technologies, ensuring faster time to value and improved customer NPS. Our market differentiators, including deep industry expertise, strong partner relationships, and global capabilities, ensure end-to-end, iterative value creation. We focus on helping our clients transition their platform design, embrace Circular thinking, find new and profitable value pools, and most of all help reinvent and scale sustainable modes of consumption.\nRevenue Growth Unlock growth by transforming customer engagement across channels to meet customers’ expectations for digital as their primary interaction and focus on doing more with first-party data with increased brand awareness, memorability and conversions (e.g. up to 153% uplift on CTR and up to 20% higher revenue per DTC channel). Creative Commerce Enhance retail experience with immersive design, seamless connections and platform monetization to drive revenue through: • Customer Proposition• Demand Generation• Digital Customer Experience Design• Personalization​ of Digital Experience & Offering (e.g., Merchandising, Pricing, Search)• Digital platform Design, Enablement & Run (e.g. Composable Commerce)• Digital Commerce Operations and Automation (e.g. Content, e-store management, AI)• Digital Platform Monetization (e.g. Retail Media)​• Digital Performance Analytics & Optimization Composable Platform Advisory Reinvent business models for \"Store of Tomorrow,\" merging tech, service, and innovation for exceptional physical experience through: • Business Model Reinvention for Physical PoS (e.g. cashier less check-out, new sales & marketing value chain, Hotellerie leveraging Gen AI and ChatGPT​)• Physical Store Design & Customer Experience Optimization (e.g., Store of Tomorrow, Digital enablement, autonomous stores)• ePOS Ecosystem Design, Enablement & Run (incl. Trust & Safety, Compliance, Privacy)• Store Operations Management• Retail Excellence (e.g. Sales Effectiveness aaS, Clienteling App, Retail analytics)​ Boost Profitability Use customer insights to unlock completely new revenue streams and use platforms to integrate digital and physical commerce channels, ensuring around-the-clock availability and efficiency (e.g., a 40% increase in conversions via Next Best Offer/Next Best Action). Higher Customer Lifetime Value Deliver relevant brand experiences across all channels, from discovery to purchase, using AI and data-driven creatives while continuously optimizing operations to improve performance and outcomes.",
+    "unique_value_proposition": "Accenture's Sales & Commerce solution is unique in its comprehensive approach to reinventing the sales and commerce foundation, focusing on profitable channels, effective operating models, and seamless shopping experiences. By leveraging advanced technology, data, and insights, Accenture helps clients achieve value faster and build stronger customer relationships. Trust us for our expertise in navigating the changing consumer landscape and driving profitable growth.\nPlatform Engineering & Run Delivers end-to-end implementation of composable commerce platforms by building, integrating, and orchestrating microservices and APIs using cloud-native and headless technologies. Also helps organizations transition from monolithic systems to MACH-based architectures. Ecosystem Partnerships We create lasting value and accelerate change for our clients through our ecosystem of 30+ commerce partnerships. We do this by constantly pushing the boundaries to develop innovation across the commerce value chain, made possible by our ecosystem partners. As one of the leading commerce partners, we work with SAP, Adobe, Amazon, Salesforce, Commercetools, Shopify, Salsify and more. End to End Capabilities We provide end-to-end capabilities that span across Commerce Strategy, Experience Design, Commerce Execution and Commerce Platform Enablement. Our team of creatives, designers, technologists, strategists and engineers work together across geographies to deliver at scale. - Consulting Centers of Excellence (CoE): There are four innovation centers/CoEs in Minneapolis - The Stable (B2B2C), Kuala Lumpur (Social, B2B Distribute Trade), Milan (D2C), Amsterdam (B2B) which house specialists with the end-to-end skills for implementing and executing a successful commerce engagement. - Operations Centers of Excellence: Over 5000+ resources supporting core commerce capabilities across design, technology and operations - Mumbai (Commerce Execution), Costa Rica (Commerce Execution), Bangalore (Commerce Platform Enablement), Kuala Lumpur (Commerce Execution) and Gurgaon (Commerce Strategy). Global Scale with Local Relevance We have an unmatched global reach, across workforces and geography. With 150 delivery centers world-wide, 125+ digital hubs, a number of studios, innovation centers, and centers of excellence, our team includes marketing experts, data scientists and channel strategists spanning 25 countries and 45 languages. Composable Platform Advisory Our composable platform advisory guides businesses in defining a strategic roadmap for adopting composable commerce. By assessing current digital maturity and future growth needs. Focuses on selecting the right mix of best-of-breed solutions, aligning business objectives with modular technology components, and ensuring scalability, agility, and future-readiness in the digital commerce landscape.",
+    "implementation_capabilities": "Commerce Platform Design solution components ensure business and platform scalability, efficient integration of innovations, and robust security and compliance. We prioritize cost-effective and scalable solutions through modern technologies, ensuring faster time to value and improved customer NPS.\nCreate future-ready organizational structures and operating models that amplify performance and elevate the human experience with tech, data & AI. Digital Commerce Command Centre (DC3) - Capability Assessment & Platform Recommendations Access, create and develop the talent and skills needed to do the work both now and tomorrow. Activate and engage people – building commitment and alignment, driving new insight and action to support continuous change. Creative Commerce Creative Commerce involves crafting unique and compelling customer propositions that enhance the overall buying experience. It focuses on designing engaging and seamless customer journeys that optimize each touchpoint, ensuring that the customer's experience is both memorable and effective. This approach aims to differentiate the brand by offering personalized and innovative solutions that meet customer needs and expectations, ultimately driving customer satisfaction and loyalty. Omni-channel Management Omni-channel management is the strategy of integrating and coordinating multiple sales and engagement channels to provide a seamless, consistent, and personalized customer experience across all touchpoints. It leverages modular components to ensure that interactions, whether online, in-store, or via mobile, are unified and responsive, enhancing customer satisfaction and loyalty. Product & Service Config Product & Service Config involves setting up and customizing individual components to work together seamlessly. This process ensures that each module is tailored to specific business requirements, allowing for flexible and scalable solutions. It enables businesses to easily adjust and optimize their technology stack as needs evolve, without the complexity of a monolithic system. Packaged & Bespoke Commerce Solutions Offer a balance between pre-configured, rapid deployment platforms and fully customizable solutions. Packaged platforms provide built-in capabilities with flexibility, while bespoke solutions allow for tailored, scalable, and innovative shopping experiences using microservices, APIs, and cloud-native technologies. Customer Proposition Creative Commerce empowers brands to deliver unique, immersive, and personalized shopping experiences by blending storytelling, interactive content, and seamless technology integration. Conversational Commerce Conversational Commerce solution harnesses the power of generative AI and large language models (LLMs) to revolutionize customer-to-business engagement. By integrating a conversational AI layer into commerce journeys, businesses can reduce costs and boost conversions through simplified product search and personalized support."
+  },
+  "journey_title": "Unified Commerce and Experience for Retailers & Platforms Asset-led Journey",
+  "deep_link": "https://reinventionconsole.accenture.com/new/briefcase/54b0d1d0-66fe-4ff4-a491-084fb8d9f6f1/preview-briefcase?mode=reader",
+  "assets": {
+    "foundation_assets": [
+      {
+        "name": "Digital Commerce Command Center (DC3)",
+        "sub_category": "Assessments",
+        "description": "DC3 is a one-stop platform for all our digital commerce tools and assets. DC3 brings together all the tools that companies need to activate new business models, transform digital capabilities, and accelerate digital commerce growth.",
+        "challenge": "Less source for correct technology stack recommendation\nUnaware of digital maturity and benchmarks",
+        "outcome": "In-depth commerce capability assessment.  \nQuick identification of digital commerce entry points.",
+        "links": {
+          "DC3 - Overview": "https://kxdocuments.accenture.com/contribution/b30e5286-2a6d-4ce8-a099-ffb2a8f3c18d"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Enterprise Technology Blueprint for Software and Platforms",
+        "sub_category": "Enterprise Technology Blueprints (ETB)",
+        "description": "Enterprise Technology Blueprint for Software and Platforms Industry",
+        "challenge": "Enhances delivery quality and certainty through the use of standard frameworks",
+        "outcome": "Enhances delivery quality and certainty through the use of standard frameworks\nEnhances knowledge and builds technology skills within industries and functions\n\n\nSupports client conversation and helps in demand generation & sales by providing insights",
+        "links": {
+          "Blueprint": "https://kxdocuments.accenture.com/contribution/bc82625e-2d35-49c1-9340-a587bc197b25"
+        },
+        "is_genai": false
+      }
+    ],
+    "enterprise_assets": [],
+    "solution_specific_assets": [
+      {
+        "name": "Composable Commerce on Cloud (C3)",
+        "sub_category": "Song",
+        "description": "Composable Commerce Asset is actively used at many client projects to accelerate the journey towards composability and to quickly unlock business use cases. It will significantly reduce costs, time-to-market.",
+        "challenge": "Bridge tech gaps\nRapidly adapt architecture, evolve experience, \nUnify scattered data",
+        "outcome": "Faster time-to-market \nImproved customer experience\nPlatform agnostic, vendor independent\nReduced complexity",
+        "links": {
+          "Composable Commerce - Collections": "https://collections.accenture.com/collections/aa16ceeb-5671-434c-bbeb-199404bceba7",
+          "Composable Commerce - Demo": "https://mediaexchange.accenture.com/media/t/1_rgcm1m9o"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Conversational Commerce",
+        "sub_category": "Song",
+        "description": "Conversational commerce is the new frontier of gen AI-powered customer engagement. This asset leveraging LLMs offers clients custom strategy, system integration, conversational design and application development services for accelerated solutions.",
+        "challenge": "Brands struggle to maintain relevance and help customers that don’t know exactly what to buy.\nCustomers leave the e-commerce website after a frustrated search attempt.\nIncreased cart and brand abandonment.",
+        "outcome": "Increased Conversions and retention.\nIncreased customer satisfaction and customer lifetime value.\nReduced website bounce and churn rate.",
+        "links": {
+          "Stage 0": "https://ts.accenture.com/:p:/s/NASongCommerce/EaOHh18Zn6NPo44IerKsKngBZLfvrfzzWjViJu_HW7OwMQ?e=g7dcrg"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Composable Experience Engine",
+        "sub_category": "Song",
+        "description": "The CEE is Accenture's Salesforce Data Driven Experiences (DDEx) accelerator that brings together Salesforce Commerce, Marketing, Sales, Service, and Data Clouds to unify and drive customer and user experiences to achieve sustainable growth.",
+        "challenge": "Addressing disparate data sources and disconnected touchpoints across sales, marketing, and service\nImproving customer segmentation and personalized engagement strategies\nUnlock actionable growth insights from across the entire customer lifecycle",
+        "outcome": "Higher conversion rates\nImprove CSAT/NPS\nImproved Return on Ad Spend",
+        "links": {
+          "CEE - Overview Video": "https://mediaexchange.accenture.com/media/t/1_o4v8z961"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Green Software Suite",
+        "sub_category": "Sustainability Services",
+        "description": "The drive towards becoming a Green Software Organization is a multi-year, multi-step journey .Green Software Suite is a set of tools that offer support across all the impact areas for Client's Green Software Journey.",
+        "challenge": "Identify opportunities for material reduction in UI emissions from the software systems\nQuickly gauge an overall sustainability rating for a software project across dimensions",
+        "outcome": "Direction for further deep dive through suggestions/references around potential next steps\nMaturity index of the UI’s eco-friendly factor\nProvide benchmark of carbon emissions and per page and page size\nProvides actionable recommendations for improvement & adoption",
+        "links": {
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/dbe743f5-f153-4d5f-b173-47169d89caee"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Transformation GPS",
+        "sub_category": "Talent & Organization",
+        "description": "Large-scale audience survey and analytics tool for transformation programs.",
+        "challenge": "How do we know if our change is on track to achieve the benefits of the program?\nHow do we know if our people are ready to absorb the changes from the transformation program?",
+        "outcome": "Better ability to manage change successfully ongoing\nTarget critical issues and groups requiring interventions for a transformation program.",
+        "links": {
+          "Demo": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+          "Transformation GPS - Stage 0": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Skills.AI For Talent & Skilling",
+        "sub_category": "Talent & Organization",
+        "description": "Accenture's Commerce offerings support businesses through their transformation journey, providing end-to-end solutions across Sales Strategy, Design & Enablement, Commerce Platform Design, Digital Inside Sales, Commerce Execution, and Sales & Commerce Data Monetization. These assets benefit clients by accelerating revenue growth, enhancing customer engagement, and streamlining operations through AI-powered proprietary assets.\n\nAccelerate revenue growth and enhance commercial excellence\nEnhance customer engagement and drive sales through tailored content\nStreamline operations and improve sales effectiveness using AI-powered assets\nProvide data-driven insights for transparency into commercial investments and cost bases",
+        "challenge": "Lack of insights into future talent needs\nLack of quality employee talent & skills data\nNeed for a talent strategy and roadmap\nUncertainty around relative skill level & gaps",
+        "outcome": "10X Improved Speed to Value\n17% Productivity Increase\n360º View of Talent Skills\n40+ Successful Engagements",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+        },
+        "is_genai": true
+      }
+    ],
+    "delivery_platforms": []
+  },
+  "asset_summary": {
+    "total_assets": 8,
+    "by_category": {
+      "Foundation Assets": 2,
+      "Solution Specific Assets": 6
+    }
+  },
+  "kx_documents": []
+}
