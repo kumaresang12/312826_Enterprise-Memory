@@ -1116,8 +1116,25 @@ class IngestionRepository:
 
         try:
             table_name = get_table_name(tenant_id, classification_context, language, "ingestions")
-            if not self.create_table_if_not_exists(table_name):
-                return False
+            table_exists = self.db.execute(
+                text(
+                    """
+                    SELECT EXISTS (
+                        SELECT 1
+                        FROM information_schema.tables
+                        WHERE table_schema = 'public'
+                          AND LOWER(table_name) = LOWER(:table_name)
+                    )
+                    """
+                ),
+                {"table_name": table_name},
+            ).scalar()
+            if not table_exists:
+                logger.warning(
+                    "Skipping touch_ingestion_versions because table does not exist: %s",
+                    table_name,
+                )
+                return True
 
             now = datetime.utcnow()
             updated_any = False

@@ -8,12 +8,20 @@ from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 from typing import Optional, List, Dict, Any
 from datetime import datetime
+import os
 import logging
 from threading import Lock
 
 from src.reinvention_ai_enterprise_memory.config.database import SessionLocal, ProjectsTable
 
 logger = logging.getLogger(__name__)
+
+
+def _env_bool(name: str, default: bool) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
 
 
 class ProjectRepository:
@@ -24,7 +32,14 @@ class ProjectRepository:
 
     def __init__(self):
         self.db: Session = SessionLocal()
-        self._ensure_project_purge_columns_once()
+        if _env_bool("PROJECT_RUNTIME_SCHEMA_SYNC", True):
+            self._ensure_project_purge_columns_once()
+
+        if not self._has_required_project_columns():
+            raise RuntimeError(
+                "Projects schema is missing required columns (project_status, purged_at). "
+                "Run migrations/startup schema sync, or enable PROJECT_RUNTIME_SCHEMA_SYNC=true."
+            )
 
     def _ensure_project_purge_columns_once(self) -> None:
         if ProjectRepository._schema_ready:
@@ -34,6 +49,26 @@ class ProjectRepository:
                 return
             if self._ensure_project_purge_columns():
                 ProjectRepository._schema_ready = True
+
+    def _has_required_project_columns(self) -> bool:
+        """Return True when projects table has required lifecycle columns."""
+        try:
+            rows = self.db.execute(
+                text(
+                    """
+                    SELECT column_name
+                    FROM information_schema.columns
+                    WHERE table_schema = 'public'
+                      AND table_name = 'projects'
+                      AND column_name IN ('project_status', 'purged_at')
+                    """
+                )
+            ).fetchall()
+            available = {row[0] for row in rows}
+            return {"project_status", "purged_at"}.issubset(available)
+        except Exception:
+            logger.warning("Failed validating projects schema columns", exc_info=True)
+            return False
 
     def _ensure_project_purge_columns(self) -> bool:
         """Migration-safe project schema alignment for purge lifecycle fields."""

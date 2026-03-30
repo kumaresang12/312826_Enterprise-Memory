@@ -205,8 +205,17 @@ class PurgeService:
             latest_cutoff = compute_project_cutoff_utc_naive(now_local, ttl_latest)
             non_latest_cutoff = compute_project_cutoff_utc_naive(now_local, ttl_non_latest)
 
-            latest_candidates = self._fetch_rag_candidates(table_name, True, latest_cutoff)
-            non_latest_candidates = self._fetch_rag_candidates(table_name, False, non_latest_cutoff)
+            try:
+                latest_candidates = self._fetch_rag_candidates(table_name, True, latest_cutoff)
+                non_latest_candidates = self._fetch_rag_candidates(table_name, False, non_latest_cutoff)
+            except Exception:
+                logger.exception(
+                    "Error fetching RAG purge candidates for table=%s; skipping table",
+                    table_name,
+                )
+                result["error_count"] += 1
+                continue
+
             result["latest_candidate_count"] += len(latest_candidates)
             result["non_latest_candidate_count"] += len(non_latest_candidates)
             candidates = latest_candidates + non_latest_candidates
@@ -411,7 +420,11 @@ class PurgeService:
                     ON "{table_name}" (
                         is_latest,
                         is_purged,
-                        COALESCE(last_accessed_at, updated_timestamp, created_timestamp)
+                        GREATEST(
+                            COALESCE(last_accessed_at, TIMESTAMP 'epoch'),
+                            COALESCE(updated_timestamp, TIMESTAMP 'epoch'),
+                            COALESCE(created_timestamp, TIMESTAMP 'epoch')
+                        )
                     );
                     """
                 )
@@ -429,8 +442,16 @@ class PurgeService:
             WHERE is_latest = :is_latest
               AND COALESCE(is_purged, FALSE) = FALSE
                             AND purged_at IS NULL
-              AND COALESCE(last_accessed_at, updated_timestamp, created_timestamp) <= :cutoff_utc
-            ORDER BY COALESCE(last_accessed_at, updated_timestamp, created_timestamp) ASC
+                            AND GREATEST(
+                                        COALESCE(last_accessed_at, TIMESTAMP 'epoch'),
+                                        COALESCE(updated_timestamp, TIMESTAMP 'epoch'),
+                                        COALESCE(created_timestamp, TIMESTAMP 'epoch')
+                                    ) <= :cutoff_utc
+                        ORDER BY GREATEST(
+                                                COALESCE(last_accessed_at, TIMESTAMP 'epoch'),
+                                                COALESCE(updated_timestamp, TIMESTAMP 'epoch'),
+                                                COALESCE(created_timestamp, TIMESTAMP 'epoch')
+                                         ) ASC
             LIMIT :batch_size
             """
         )

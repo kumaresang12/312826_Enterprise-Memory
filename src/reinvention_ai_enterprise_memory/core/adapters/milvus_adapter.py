@@ -5,6 +5,7 @@ Modular design for vector embeddings storage and similarity search
 
 import logging
 import re
+from threading import Lock
 from typing import List, Optional, Dict, Any
 from pymilvus import (
     Collection, FieldSchema, CollectionSchema, DataType,
@@ -43,6 +44,13 @@ class MilvusAdapter:
     
     def __init__(self):
         """Initialize Milvus connection"""
+        if not hasattr(self, "_collection_cache"):
+            self._collection_cache: dict[str, Collection] = {}
+        if not hasattr(self, "_loaded_collections"):
+            self._loaded_collections: set[str] = set()
+        if not hasattr(self, "_collection_cache_lock"):
+            self._collection_cache_lock = Lock()
+
         try:
             # Get connection parameters
             url = os.getenv('MILVUS_URL')
@@ -64,6 +72,20 @@ class MilvusAdapter:
         except Exception as e:
             logger.error(f"Failed to connect to Milvus: {e}")
             raise
+
+    def _get_collection(self, collection_name: str, load: bool = True) -> Collection:
+        """Return cached Collection handle, optionally ensuring it's loaded once."""
+        with self._collection_cache_lock:
+            collection = self._collection_cache.get(collection_name)
+            if collection is None:
+                collection = Collection(collection_name, using=self._connection_alias)
+                self._collection_cache[collection_name] = collection
+
+            if load and collection_name not in self._loaded_collections:
+                collection.load()
+                self._loaded_collections.add(collection_name)
+
+            return collection
     
     def create_collection(
         self,
@@ -346,11 +368,7 @@ class MilvusAdapter:
             Success status
         """
         try:
-            collection = Collection(
-                collection_name,
-                using=self._connection_alias
-            )
-            collection.load()
+            collection = self._get_collection(collection_name, load=True)
 
             schema_field_names = {field.name for field in collection.schema.fields}
             dense_field_name = "dense_vector" if "dense_vector" in schema_field_names else "embedding"
@@ -728,8 +746,7 @@ class MilvusAdapter:
     ) -> bool:
         """Delete embeddings for one ingestion/version pair."""
         try:
-            collection = Collection(collection_name, using=self._connection_alias)
-            collection.load()
+            collection = self._get_collection(collection_name, load=True)
 
             schema_field_names = {field.name for field in collection.schema.fields}
             has_version_field = "version" in schema_field_names
@@ -764,11 +781,7 @@ class MilvusAdapter:
     def get_collection_stats(self, collection_name: str) -> Optional[Dict[str, Any]]:
         """Get collection statistics"""
         try:
-            collection = Collection(
-                collection_name,
-                using=self._connection_alias
-            )
-            collection.load()
+            collection = self._get_collection(collection_name, load=True)
 
             num_entities = collection.num_entities
             
