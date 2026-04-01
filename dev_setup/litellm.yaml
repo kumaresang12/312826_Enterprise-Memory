@@ -33,3 +33,12 @@ model_list:
       aws_region_name: ${AWS_REGION}
       aws_access_key_id: ${AWS_ACCESS_KEY_ID}
       aws_secret_access_key: ${AWS_SECRET_ACCESS_KEY}
+
+  # ---------------------------------------------------------------------------
+  # 🔹 Ollama local embeddings — mxbai-embed-large (1024-dim)
+  #    Replaces Cohere (no Bedrock creds needed). LITELLM_EMBEDDING_MODEL=ollama-embeddings
+  # ---------------------------------------------------------------------------
+  - model_name: ollama-embeddings
+    litellm_params:
+      model: ollama/mxbai-embed-large
+      api_base: http://host.docker.internal:11434

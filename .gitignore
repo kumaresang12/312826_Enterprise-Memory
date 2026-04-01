@@ -55,6 +55,8 @@ env/
 # Environment variables
 .env
 .env.local
+.token
+spikes/local_milvus_methodone/method_one_local.db
 
 # IDE
 .vscode/
