@@ -489,3 +489,339 @@ curl -s -X POST http://localhost:8000/v1/retrieval \
 | `TenantConfigRepository` | Reads tenant settings (embedding model, LiteLLM URL, team key) from `tenant_configs` table |
 | `ETLProcessor` | parse → chunk → return list of chunk dicts; self-contained, no network calls |
 | `VectorStoreFactory` | `create_adapter(VECTOR_STORE_TYPE)` → returns the right adapter class |
+
+---
+
+## 15. Retrieval Pipeline — Full End-to-End Deep Dive
+
+> Based on a live call: `POST /v1/retrieval` with query `"What are the steps to implement SAP Core?"` · tenant `emtenant1` · context `method1` · April 1 2026
+
+### 15.1 Live Response (Annotated)
+
+```json
+{
+  "search_query": "What are the steps to implement SAP Core?",
+  "total_results": 5,           // total candidates after threshold filter
+  "current_page": 1,
+  "chunks_per_page": 5,         // your chunk_limit request param
+  "total_pages": 1,
+  "chunks": [...],              // see §15.5 for field-by-field breakdown
+  "metadata": {
+    "retrieval_method": "semantic",       // from tenant_config.retrieval_method
+    "default_top_k": 10,                  // RETRIEVAL_DEFAULT_TOP_K env var (rounded to multiple of 5)
+    "effective_top_k": 5,                 // = chunk_limit you sent
+    "candidate_k": 5,                     // max(5, round(5 * multiplication_factor=1.0))
+    "multiplication_factor": 1.0,         // tenant_config.retrieval_multiplication_factor
+    "llm_reranked": false,                // tenant_config.rerank_chunks = false
+    "cache_hit": false,                   // Redis miss on this query
+    "cache_lookup_latency_ms": 0.25,
+    "retrieval_latency_ms": 212.31        // Milvus round-trip including embedding generation
+  }
+}
+```
+
+---
+
+### 15.2 Step-by-Step Pipeline
+
+```
+POST /v1/retrieval
+│
+├── STEP 1 — AUTH
+│   └── Keycloak JWT verified: kid=XkD7, aud=canvas-backend-core, realm=riai-sec
+│       App fetches JWKS from Keycloak on first request; cached in-process.
+│       Restart app to force JWKS refresh if key is rotated.
+│
+├── STEP 2 — INPUT SANITATION
+│   ├── InputValidator.validate_search_query()   → strips XSS / SQLi patterns
+│   └── QueryNormalizer.normalize_query()        → lowercase, strip punctuation
+│       "What are the steps to implement SAP Core?"
+│       → "what are the steps to implement sap core"
+│       (normalised query used for embedding AND Redis cache key)
+│
+├── STEP 3 — TENANT CONFIG LOOKUP  (Postgres → tenant_configs table)
+│   ├── retrieval_method          = "semantic"
+│   ├── embedding_model_id        = "ollama-embeddings"
+│   ├── rerank_chunks             = false
+│   └── retrieval_multiplication_factor = 1.0
+│
+├── STEP 4 — PAGINATION MATH
+│   ├── effective_top_k = chunk_limit                         = 5
+│   ├── candidate_k     = max(5, round(5 * 1.0))             = 5
+│   └── (if next_token > 1: candidate_k = max(k, 5 * next_token))
+│       Ensures enough candidates for all pages up to the requested one.
+│
+├── STEP 5 — REDIS CACHE CHECK
+│   ├── Cache key = sha256(tenant + ctx + lang + normalised_query +
+│   │                      method + top_k + ingestion_id + version + source_id + rerank)
+│   ├── Append ":m1" suffix when method_one_retrieval=true
+│   ├── TTL = CACHE_TTL_SECONDS (default 3600 = 1 hour)
+│   └── HIT  → return cached chunks immediately (no Milvus call)
+│       MISS → continue to step 6
+│
+├── STEP 6 — QUERY EMBEDDING  (LiteLLM proxy → Ollama)
+│   ├── POST http://litellm:4000/embeddings
+│   │   model: "ollama-embeddings" → routes to ollama/mxbai-embed-large
+│   │   at http://host.docker.internal:11434
+│   ├── Input: normalised query string
+│   └── Output: float[1024]  (L2-normalised; inner-product = cosine)
+│
+├── STEP 7 — MILVUS SEARCH  (branches on retrieval_method)
+│   │
+│   ├── [SEMANTIC — current config]
+│   │   File: milvus_adapter._search_hybrid_pymilvus()
+│   │   ├── Collection:  _emtenant1_method1_en_embeddings
+│   │   ├── Index type:  FLAT  (exact exhaustive scan — 100% recall, O(n))
+│   │   ├── Vector field: dense_vector  (FLOAT_VECTOR, dim=1024)
+│   │   ├── Metric:      IP  (inner product; equals cosine for L2-normed vectors)
+│   │   ├── nprobe=10    (ignored by FLAT; would matter for IVF_* indexes)
+│   │   ├── Filter expr: None  (no ingestion_id or version filter in this call)
+│   │   └── Fetch limit: candidate_k × 10 = 50  (over-fetch for version dedup)
+│   │
+│   └── [HYBRID — when retrieval_method=hybrid]
+│       File: milvus_bm25_search.hybrid_search()
+│       ├── sparse_req: AnnSearchRequest(query_text, sparse_vector, BM25)
+│       │   BM25 sparse vectors are auto-populated at insert time via Milvus
+│       │   built-in Function(BM25, input=text, output=sparse_vector)
+│       ├── dense_req:  AnnSearchRequest(embedding, dense_vector, IP)
+│       ├── Primary fusion: RRFRanker() — Reciprocal Rank Fusion
+│       │   score_RRF = Σ 1/(k + rank_i)  where k=60 (Milvus default)
+│       └── Secondary fusion (client-side weighted):
+│           score = 0.6 × (dense_norm) + 0.4 × (sparse_norm)
+│           where norm = (raw - min) / (max - min) per result set
+│
+├── STEP 8 — VERSION DEDUP  (always applied when no ingestion_id filter)
+│   ├── For each Milvus hit: base_ingestion_id = ingestion_id.split("_v")[0]
+│   ├── Track max(version) per base_ingestion_id across all 50 fetched hits
+│   └── Discard any hit where version < max for its ingestion series
+│       → ensures you always see the LATEST re-ingestion of each source doc
+│
+├── STEP 9 — THRESHOLD FILTER
+│   └── Discard hits where score < (similarity_percentage / 100)
+│       You sent 0 → no filtering → all results kept
+│       Useful values: 0.5 (moderate), 0.7 (high confidence only)
+│
+├── STEP 10 — SORT + TRUNCATE
+│   └── Sort remaining by score DESC → take first candidate_k
+│
+├── STEP 11 — OPTIONAL LLM RERANK  (rerank_chunks=false → SKIPPED here)
+│   └── LLMRerankService.rerank_chunks()
+│       Calls the configured LLM with each chunk + query, asks for a relevance
+│       score, then re-orders candidate_k results before pagination.
+│       Enabled by setting tenant_config.rerank_chunks = true.
+│
+├── STEP 12 — PAGINATION SLICE
+│   ├── page_start = (next_token - 1) × chunk_limit  = 0
+│   └── final_chunks = sorted_results[0 : 5]
+│
+├── STEP 13 — OPTIONAL LLM ANSWER  (if tenant_config.model_name is set)
+│   └── LLMAnswerService.generate_answer()
+│       Passes query + final_chunks to LLM → synthesises llm_response field
+│       (Not present in the live response above → model_name not configured)
+│
+├── STEP 14 — OPTIONAL METHOD ONE SA SELECTION  (method_one_retrieval=false → SKIPPED)
+│   └── MethodOneSASelectionService.select_sa()
+│       Phase 2 of Method One retrieval: LLM picks the best Solution Approach
+│       from the returned chunks, then loads that SA's full plan steps.
+│       Returned as selected_sa + sa_plan fields.
+│
+├── STEP 15 — REDIS CACHE WRITE
+│   └── Stores ALL candidate_k results (not just the current page)
+│       So page 2 of the same query is a cache hit with no Milvus call.
+│
+└── STEP 16 — HTTP RESPONSE
+    └── RetrievalResponse with chunks, pagination, metadata
+```
+
+---
+
+### 15.3 The Two Search Algorithms
+
+**Semantic (current config — `retrieval_method=semantic`):**
+
+$$\text{score}(q, c) = \vec{q} \cdot \vec{c}$$
+
+Because `mxbai-embed-large` outputs L2-normalised vectors, the inner product equals cosine similarity.  
+A score of 0.75–0.78 (as seen in the live call) means the query and chunk vectors are ~75–78% aligned in 1024-dimensional space.
+
+**Hybrid (`retrieval_method=hybrid`):**
+
+Two separate ANN searches run in parallel:
+
+| Pass | Field | Metric | What it finds |
+|---|---|---|---|
+| Dense | `dense_vector` | IP (cosine) | Semantically similar chunks |
+| Sparse | `sparse_vector` | BM25 | Keyword-matching chunks |
+
+Then **Reciprocal Rank Fusion** merges their ranked lists:
+
+$$\text{score}_\text{RRF}(d) = \sum_{i \in \{\text{dense, sparse}\}} \frac{1}{k + \text{rank}_i(d)}, \quad k = 60$$
+
+Then client-side **weighted linear combination** of min-max normalised scores:
+
+$$\text{score}_\text{final} = 0.6 \cdot \hat{s}_\text{dense} + 0.4 \cdot \hat{s}_\text{sparse}$$
+
+where $\hat{s} = \frac{s - s_\min}{s_\max - s_\min}$
+
+---
+
+### 15.4 Milvus Collection Schema
+
+Collection name: `_emtenant1_method1_en_embeddings`
+
+| Field | Type | Notes |
+|---|---|---|
+| `id` | INT64 (PK, auto) | Milvus internal row ID |
+| `ingestion_id` | VARCHAR(256) | Batch UUID from Postgres; indexed |
+| `document_id` | VARCHAR(256) | Per-document UUID; indexed |
+| `version` | INT64 | Increments on re-ingestion; indexed |
+| `tenant_id` | VARCHAR(256) | `emtenant1`; indexed |
+| `chunk_id` | INT64 | 0-based position within ingestion |
+| `dense_vector` | FLOAT_VECTOR(1024) | L2-normalised mxbai-embed-large output |
+| `sparse_vector` | SPARSE_FLOAT_VECTOR | Auto-populated by Milvus BM25 function |
+| `text` | VARCHAR(65535) | Raw chunk text (enable_analyzer=true) |
+| `metadata` | JSON | `{file_name, source_id, content_source, page_number, topic_id, topic_name}` |
+| `created_at` | INT64 | Unix timestamp ms |
+
+**Indexes:**
+
+| Field | Index type | Metric | Notes |
+|---|---|---|---|
+| `dense_vector` | FLAT | IP | Exact scan; use HNSW at >100k vectors |
+| `sparse_vector` | SPARSE_INVERTED_INDEX | BM25 | Only used in hybrid mode |
+
+---
+
+### 15.5 Every Chunk Response Field Explained
+
+```json
+{
+  "chunk_id": "12",                     → Milvus chunk_id as string; position 12 within the ingestion
+  "chunk_text": "In the context of...", → Verbatim stored paragraph text
+  "file_name": "sap-core-plan.txt",     → metadata.file_name set at ingestion
+  "source_id": "sap-core-plan",         → source_id form param sent with POST /v1/ingestions
+  "topic_name": "General",              → BERTopic label assigned during chunking (§8 of guide)
+  "cosine_similarity": 0.7778,          → Raw Milvus IP distance (= cosine for normed vectors)
+  "similarity_percentage": 77.77,       → cosine_similarity × 100
+  "ingestion_id": "58ec031f-...",       → Links back to Postgres emtenant1_method1_en_Ingestions row
+}
+```
+
+`topic_id` and `page_number` are `null` for plain-text plan files (topic modelling assigned cluster 0 = "General"; .txt has no page concept).
+
+---
+
+### 15.6 Pagination Mechanics
+
+| Param | What it does |
+|---|---|
+| `next_token` | Page number (1-based). `next_token=1` → first page, `next_token=2` → second page |
+| `chunk_limit` | Results per page (default 10, max 100) |
+| `total_results` | Total candidates in the result set (across ALL pages) |
+| `total_pages` | `ceil(total_results / chunk_limit)` |
+
+On first call (`next_token=1`): Milvus is queried and **all `candidate_k` results** are cached in Redis.  
+On subsequent pages (`next_token=2,3,...`): Redis cache is hit; Milvus is NOT called again.  
+Cache TTL: 1 hour (`CACHE_TTL_SECONDS=3600`).
+
+`candidate_k` is inflated by `multiplication_factor` to pre-fetch extra candidates for future pages:
+```
+candidate_k = max(chunk_limit, round(chunk_limit × multiplication_factor))
+if next_token > 1:
+    candidate_k = max(candidate_k, chunk_limit × next_token)
+```
+
+---
+
+### 15.7 Version Filtering Logic
+
+Every re-ingestion of the same `source_id` gets `version` incremented (0, 1, 2, ...).  
+Old vectors are **NOT deleted** from Milvus — they co-exist.
+
+**Default behaviour** (`version=-1`, no `ingestion_id` filter): Latest version only.  
+Algorithm:
+1. Fetch `candidate_k × 10` results from Milvus (over-fetch)
+2. Group by `base_ingestion_id` (strip `_v0_hash` suffix)
+3. Find `max(version)` per group
+4. Keep only hits where `version == max` for their group
+
+**With `ingestion_id` filter**: Postgres is queried first to get `is_latest=True` version number, then Milvus is filtered with `version == N` server-side.
+
+---
+
+### 15.8 Similarity Score Guide
+
+Scores observed for `mxbai-embed-large` on Method One plan content:
+
+| Range | Interpretation |
+|---|---|
+| 0.85+ | Near-identical content, exact match |
+| 0.75–0.85 | Highly relevant — same topic, overlapping vocabulary |
+| 0.65–0.75 | Relevant — same domain, related steps |
+| 0.55–0.65 | Loosely related |
+| < 0.55 | Likely noise for this corpus |
+
+The live SAP Core query returned 0.754–0.778 — all in the "highly relevant" band. This is expected: the query is a general description of the exact content stored.
+
+---
+
+### 15.9 How to Call the API
+
+**Basic semantic search (page 1):**
+```bash
+curl -X POST http://localhost:8000/v1/retrieval \
+  -H "Authorization: $(cat .token)" \
+  -H "tenant-id: emtenant1" \
+  -H "classification-context: method1" \
+  -H "language: en" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "search_query": "What are the steps to implement SAP Core?",
+    "chunk_limit": 5,
+    "next_token": 1,
+    "filter_criteria": {"similarity_percentage": 0}
+  }'
+```
+
+**Page 2 of the same query** (Redis cache hit — no Milvus call):
+```bash
+# Same body, next_token=2
+-d '{"search_query": "...", "chunk_limit": 5, "next_token": 2, ...}'
+```
+
+**Filtered to a specific ingestion:**
+```bash
+-d '{
+  "search_query": "...",
+  "ingestion_id": "58ec031f-3edf-463f-9016-7c0e97d50498",
+  "chunk_limit": 10,
+  "next_token": 1
+}'
+```
+
+**With similarity threshold (only high-confidence results):**
+```bash
+"filter_criteria": {"similarity_percentage": 70}
+```
+This discards any chunk with `cosine_similarity < 0.70`.
+
+**Method One retrieval** (triggers SA selection LLM phase):
+```bash
+-d '{"search_query": "...", "method_one_retrieval": true, "chunk_limit": 10, "next_token": 1}'
+```
+
+---
+
+### 15.10 Key Source Files for Retrieval
+
+| File | Role |
+|---|---|
+| `app.py` lines 547–1140 | `/v1/retrieval` route handler — orchestrates all steps |
+| `services/retrieval_service.py` | Older service path (used by `search()` method); superseded by inline app.py logic |
+| `core/adapters/milvus_adapter.py` | `_search_hybrid_pymilvus()` → raw Milvus pymilvus Collection.search() |
+| `core/vectorstores/milvus_bm25_search.py` | `hybrid_search()` → AnnSearchRequest + RRFRanker fusion |
+| `core/vectorstores/milvus_vector_adapter.py` | `search_similar_chunks()` → orchestrates adapter + version filter |
+| `services/llm_rerank_service.py` | Optional LLM re-ranking of candidates |
+| `services/llm_answer_service.py` | Optional LLM answer synthesis from retrieved chunks |
+| `utils/query_normalizer.py` | Query normalisation + Redis cache key generation |
+| `utils/retrieval_utils.py` | `resolve_collection_name()` — standard vs project-scoped collection routing |
