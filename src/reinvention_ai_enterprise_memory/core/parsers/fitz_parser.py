@@ -68,10 +68,16 @@ class FitzDocumentParser(BaseDocumentParser):
             )
         
         try:
-            fitz = self._load_fitz()
-
             # Determine file type from extension
             file_type = self.get_file_extension(filename)
+
+            # Plain text: return raw bytes decoded directly.
+            # PyMuPDF renders .txt as a virtual page and word-wraps at ~50 chars,
+            # which destroys paragraph structure needed by downstream chunkers.
+            if file_type == 'txt':
+                return file_bytes.decode('utf-8', errors='replace')
+
+            fitz = self._load_fitz()
 
             ocr_parser = None
             if file_type in {'pdf', 'docx'}:

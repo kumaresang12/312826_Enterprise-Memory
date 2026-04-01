@@ -16,35 +16,22 @@ PLANS_DIR = "src/reinvention_ai_enterprise_memory/data/method_one_plans"
 token_file = ".token"
 with open(token_file) as f:
     TOKEN = f.read().strip()
+# .token already contains "Bearer <jwt>"; strip the prefix for the Authorization value
+# if it starts with "Bearer " to avoid double-prefixing
+if TOKEN.startswith("Bearer "):
+    AUTH_HEADER = TOKEN
+else:
+    AUTH_HEADER = f"Bearer {TOKEN}"
 
 headers = {
-    "Authorization": f"Bearer {TOKEN}",
+    "Authorization": AUTH_HEADER,
     "tenant-id": TENANT_ID,
     "classification-context": CONTEXT,
     "language": LANGUAGE,
 }
 
-ALREADY_SUBMITTED = {
-    "application-managed-services",
-    "application-migration-modernization-rehosting",
-    "application-migration-modernization-replatforming",
-    "art-reinvention",
-    "continuous-threat-exposure-management-ctem",
-    "cost-productivity-reinvention",
-    "custom-software-development-agile",
-    "custom-software-development",
-    "data-platform-migration-rehosting",
-    "data-platform-migration-replatforming",
-    "data-platform-modernization",
-    "dynamics-365-erp-implementation",
-    "ecommerce-implementation",
-    "generative-ai-agent-delivery",
-    "identity-security",
-}
-
 plan_files = sorted(
-    [f for f in os.listdir(PLANS_DIR) if f.endswith(".json")
-     and f.replace(".json", "") not in ALREADY_SUBMITTED]
+    [f for f in os.listdir(PLANS_DIR) if f.endswith(".json")]
 )
 
 print(f"Ingesting {len(plan_files)} plan files...\n")
@@ -57,14 +44,18 @@ for fname in plan_files:
     with open(path) as f:
         steps = json.load(f)
 
-    # Build readable text from structured JSON
-    lines = [f"Method One Plan: {slug}\n"]
+    # Build readable text from structured JSON.
+    # Each step is its own double-newline-separated paragraph so the
+    # paragraph_chunker treats every step as one complete, self-contained chunk.
+    paragraphs = [f"Method One Plan: {slug}"]
     for step in steps:
-        lines.append(f"Phase: {step['phase']}")
-        lines.append(f"Step {step['stepNumber']}: {step['stepName']}")
-        lines.append(step["stepDescription"])
-        lines.append("")
-    text_content = "\n".join(lines)
+        para = (
+            f"Phase: {step['phase']}\n"
+            f"Step {step['stepNumber']}: {step['stepName']}\n"
+            f"{step['stepDescription']}"
+        )
+        paragraphs.append(para)
+    text_content = "\n\n".join(paragraphs) + "\n"
 
     # Write to temp file with .txt extension so EM accepts it
     with tempfile.NamedTemporaryFile(
