@@ -84,6 +84,10 @@ app = FastAPI(
     root_path=os.getenv("ROOT_PATH", ""),
 )
 
+# Add SHIM middleware first so CORS remains outermost and can decorate
+# early 401/403 responses with CORS headers.
+app.add_middleware(AuthShimMiddleware)
+
 # Add CORS middleware to allow frontend requests
 app.add_middleware(
     CORSMiddleware,
@@ -92,7 +96,6 @@ app.add_middleware(
     allow_methods=["*"],  # Allow all HTTP methods
     allow_headers=["*"],  # Allow all headers
 )
-app.add_middleware(AuthShimMiddleware)
 
 
 # Startup event

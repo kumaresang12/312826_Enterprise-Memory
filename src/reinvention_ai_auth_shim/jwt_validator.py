@@ -21,10 +21,28 @@ _VALID_ISSUERS: tuple[str, str] = (ISSUER.rstrip("/"), ISSUER.rstrip("/") + "/")
 
 
 def refresh_settings() -> None:
-    global ISSUER, JWKS_URL, _VALID_ISSUERS
+    """Reload auth settings from environment and refresh derived values.
+
+    If issuer/JWKS endpoint changes, clear cached JWKS so the next validation
+    fetches keys for the new issuer.
+    """
+    global KEYCLOAK_URL, REALM, CLIENT_ID, ISSUER, JWKS_URL, _VALID_ISSUERS
+
+    previous_jwks_url = JWKS_URL
+    previous_issuer = ISSUER
+
+    KEYCLOAK_URL = os.getenv(
+        "KEYCLOAK_URL",
+        "https://reinventionai-sandbox.accenture.com/keycloak",
+    )
+    REALM = os.getenv("KEYCLOAK_REALM", "eng-sandbox1")
+    CLIENT_ID = os.getenv("KEYCLOAK_CLIENT_ID", "ent-mem-backend-core")
     ISSUER = f"{KEYCLOAK_URL}/realms/{REALM}"
     JWKS_URL = f"{ISSUER}/protocol/openid-connect/certs"
     _VALID_ISSUERS = (ISSUER.rstrip("/"), ISSUER.rstrip("/") + "/")
+
+    if JWKS_URL != previous_jwks_url or ISSUER != previous_issuer:
+        _get_jwks.cache_clear()
 
 
 @lru_cache(maxsize=1)

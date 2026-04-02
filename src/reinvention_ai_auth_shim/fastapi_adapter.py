@@ -54,6 +54,9 @@ class AuthShimMiddleware(BaseHTTPMiddleware):
         self.exempt_paths = set(exempt_paths or DEFAULT_EXEMPT_PATHS)
 
     async def dispatch(self, request: Request, call_next):
+        if request.method.upper() == "OPTIONS":
+            return await call_next(request)
+
         if getattr(request.app.state, "auth_shim_bypass", False):
             return await call_next(request)
 
@@ -61,14 +64,20 @@ class AuthShimMiddleware(BaseHTTPMiddleware):
             return await call_next(request)
 
         auth_header = request.headers.get("Authorization", "")
-        if not auth_header.startswith("Bearer "):
+        scheme = ""
+        token = ""
+        if auth_header:
+            parts = auth_header.split(None, 1)
+            if len(parts) == 2:
+                scheme, token = parts[0], parts[1].strip()
+
+        if not auth_header or scheme.lower() != "bearer" or not token:
             return JSONResponse(
                 status_code=status.HTTP_401_UNAUTHORIZED,
                 content={"detail": "Missing Bearer token"},
                 headers={"WWW-Authenticate": "Bearer"},
             )
 
-        token = auth_header.removeprefix("Bearer ").strip()
         try:
             request.state.token_claims = _authenticate_token(token)
         except HTTPException as exc:

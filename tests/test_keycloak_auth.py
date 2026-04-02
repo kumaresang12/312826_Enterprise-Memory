@@ -113,7 +113,7 @@ _FAKE_JWKS = {
 # ---------------------------------------------------------------------------
 
 class TestValidateToken:
-    """Unit tests for utils/keycloak.py :: validate_token()."""
+    """Unit tests for reinvention_ai_auth_shim.jwt_validator :: validate_token()."""
 
     def _run(self, token: str, jwks: dict | None = None, decoded: dict | None = None):
         """Helper: mock JWKS fetch + jwt.decode, then call validate_token."""
@@ -271,7 +271,7 @@ class TestValidateToken:
 # ---------------------------------------------------------------------------
 
 class TestExchangeToken:
-    """Unit tests for utils/keycloak.py :: exchange_token()."""
+    """Unit tests for reinvention_ai_auth_shim.token_exchange :: exchange_token()."""
 
     def test_missing_client_secret_raises(self):
         """exchange_token() raises ValueError immediately if KEYCLOAK_CLIENT_SECRET is unset."""
@@ -349,7 +349,7 @@ class TestExchangeToken:
 # ---------------------------------------------------------------------------
 
 class TestCheckDecision:
-    """Unit tests for utils/keycloak.py :: check_decision().
+    """Unit tests for reinvention_ai_auth_shim.decision_client :: check_decision().
 
     Current behaviour: open access — all authenticated users are allowed (True).
     Role-based enforcement (em_admin → Allow, em_executor/no role → Deny) is
@@ -429,16 +429,28 @@ class TestEndpointProtection:
         from src.reinvention_ai_enterprise_memory.app import app
         from src.reinvention_ai_enterprise_memory.config.database import Base
 
-        # Remove any session-level overrides that the main client fixture added
-        app.dependency_overrides.clear()
-        app.state.auth_shim_bypass = False
+        # Preserve existing state so this fixture remains order-independent.
+        _sentinel = object()
+        original_overrides = dict(app.dependency_overrides)
+        original_auth_shim_bypass = getattr(app.state, "auth_shim_bypass", _sentinel)
 
-        with _patch.object(Base.metadata, "create_all"):
-            with TestClient(app, raise_server_exceptions=False) as c:
-                yield c
+        try:
+            # Remove any session-level overrides that the main client fixture added
+            app.dependency_overrides.clear()
+            app.state.auth_shim_bypass = False
 
-        app.dependency_overrides.clear()
-        app.state.auth_shim_bypass = False
+            with _patch.object(Base.metadata, "create_all"):
+                with TestClient(app, raise_server_exceptions=False) as c:
+                    yield c
+        finally:
+            # Restore previous state for other tests.
+            app.dependency_overrides.clear()
+            app.dependency_overrides.update(original_overrides)
+            if original_auth_shim_bypass is _sentinel:
+                if hasattr(app.state, "auth_shim_bypass"):
+                    delattr(app.state, "auth_shim_bypass")
+            else:
+                app.state.auth_shim_bypass = original_auth_shim_bypass
 
     @pytest.mark.parametrize("method,path", [
         ("POST",   "/v1/ingestions"),
@@ -469,6 +481,18 @@ class TestEndpointProtection:
         assert response.status_code == 401, (
             f"Malformed token should return 401, got {response.status_code}"
         )
+
+    def test_lowercase_bearer_scheme_is_accepted(self, unauthed_client):
+        """Authorization scheme must be treated case-insensitively per RFC 6750."""
+        headers = {"Authorization": "bearer this.is.not.a.real.token"}
+        response = unauthed_client.post(
+            "/v1/retrieval",
+            headers=headers,
+            json={"search_query": "test"},
+        )
+        assert response.status_code == 401
+        # If scheme parsing failed, middleware would return "Missing Bearer token".
+        assert response.json().get("detail") != "Missing Bearer token"
 
 
 class TestMiddlewareExemptions:
