@@ -68,6 +68,7 @@ from src.reinvention_ai_enterprise_memory.utils.cache_metrics import (
     CacheTimer,
 )
 from src.reinvention_ai_enterprise_memory.core.auth import TokenClaims, get_token_claims
+from src.reinvention_ai_auth_shim.fastapi_adapter import AuthShimMiddleware
 
 # Configure logging
 logging.basicConfig(
@@ -91,6 +92,7 @@ app.add_middleware(
     allow_methods=["*"],  # Allow all HTTP methods
     allow_headers=["*"],  # Allow all headers
 )
+app.add_middleware(AuthShimMiddleware)
 
 
 # Startup event

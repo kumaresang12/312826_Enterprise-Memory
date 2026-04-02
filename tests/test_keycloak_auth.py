@@ -117,7 +117,7 @@ class TestValidateToken:
 
     def _run(self, token: str, jwks: dict | None = None, decoded: dict | None = None):
         """Helper: mock JWKS fetch + jwt.decode, then call validate_token."""
-        from src.reinvention_ai_enterprise_memory.utils.keycloak import (
+        from src.reinvention_ai_auth_shim.jwt_validator import (
             _get_jwks,
             validate_token,
         )
@@ -126,9 +126,9 @@ class TestValidateToken:
         decoded = decoded or _VALID_DECODED_PAYLOAD
 
         with patch(
-            "src.reinvention_ai_enterprise_memory.utils.keycloak.requests.get"
+            "src.reinvention_ai_auth_shim.jwt_validator.requests.get"
         ) as mock_get, patch(
-            "src.reinvention_ai_enterprise_memory.utils.keycloak.jwt.decode",
+            "src.reinvention_ai_auth_shim.jwt_validator.jwt.decode",
             return_value=decoded,
         ):
             mock_get.return_value = MagicMock(
@@ -146,26 +146,26 @@ class TestValidateToken:
 
     def test_empty_token_raises(self):
         """An empty string must raise ValueError immediately."""
-        from src.reinvention_ai_enterprise_memory.utils.keycloak import validate_token
+        from src.reinvention_ai_auth_shim.jwt_validator import validate_token
         with pytest.raises(ValueError, match="Access token is required"):
             validate_token("")
 
     def test_whitespace_only_token_raises(self):
         """A whitespace-only string must raise ValueError."""
-        from src.reinvention_ai_enterprise_memory.utils.keycloak import validate_token
+        from src.reinvention_ai_auth_shim.jwt_validator import validate_token
         with pytest.raises(ValueError, match="Access token is required"):
             validate_token("   ")
 
     def test_malformed_token_two_parts_raises(self):
         """A token with only two dot-separated parts must raise ValueError."""
-        from src.reinvention_ai_enterprise_memory.utils.keycloak import validate_token
+        from src.reinvention_ai_auth_shim.jwt_validator import validate_token
         with pytest.raises(ValueError, match="Invalid token format"):
             validate_token("header.payload")
 
     def test_wrong_audience_raises(self):
         """A token whose aud does not contain ent-mem-backend-core must be rejected."""
         wrong_aud_token = _make_fake_jwt({"aud": "some-other-service"})
-        from src.reinvention_ai_enterprise_memory.utils.keycloak import validate_token
+        from src.reinvention_ai_auth_shim.jwt_validator import validate_token
         with pytest.raises(ValueError, match="Invalid audience"):
             validate_token(wrong_aud_token)
 
@@ -177,7 +177,7 @@ class TestValidateToken:
         header = b64url(json.dumps({"alg": "RS256", "typ": "JWT", "kid": "test-kid"}))
         payload = b64url(json.dumps({"sub": "u", "iss": "https://example.com/realms/r", "exp": 9999999999}))
         token = f"{header}.{payload}.sig"
-        from src.reinvention_ai_enterprise_memory.utils.keycloak import validate_token
+        from src.reinvention_ai_auth_shim.jwt_validator import validate_token
         with pytest.raises(ValueError, match="missing audience"):
             validate_token(token)
 
@@ -190,15 +190,15 @@ class TestValidateToken:
              catches and re-raises as ValueError("Access token has expired").
         """
         from jwt import ExpiredSignatureError
-        from src.reinvention_ai_enterprise_memory.utils.keycloak import (
+        from src.reinvention_ai_auth_shim.jwt_validator import (
             _get_jwks,
             validate_token,
         )
         _get_jwks.cache_clear()
         with patch(
-            "src.reinvention_ai_enterprise_memory.utils.keycloak.requests.get"
+            "src.reinvention_ai_auth_shim.jwt_validator.requests.get"
         ) as mock_get, patch(
-            "src.reinvention_ai_enterprise_memory.utils.keycloak.jwt.decode",
+            "src.reinvention_ai_auth_shim.jwt_validator.jwt.decode",
             side_effect=[_VALID_DECODED_PAYLOAD, ExpiredSignatureError("Token is expired")],
         ):
             mock_get.return_value = MagicMock(
@@ -212,15 +212,15 @@ class TestValidateToken:
     def test_wrong_issuer_raises(self):
         """A token whose iss does not match the configured realm must be rejected."""
         wrong_iss_payload = dict(_VALID_DECODED_PAYLOAD, iss="https://evil.com/realms/fake")
-        from src.reinvention_ai_enterprise_memory.utils.keycloak import (
+        from src.reinvention_ai_auth_shim.jwt_validator import (
             _get_jwks,
             validate_token,
         )
         _get_jwks.cache_clear()
         with patch(
-            "src.reinvention_ai_enterprise_memory.utils.keycloak.requests.get"
+            "src.reinvention_ai_auth_shim.jwt_validator.requests.get"
         ) as mock_get, patch(
-            "src.reinvention_ai_enterprise_memory.utils.keycloak.jwt.decode",
+            "src.reinvention_ai_auth_shim.jwt_validator.jwt.decode",
             return_value=wrong_iss_payload,
         ):
             mock_get.return_value = MagicMock(
@@ -234,13 +234,13 @@ class TestValidateToken:
     def test_jwks_unavailable_raises(self):
         """If Keycloak JWKS endpoint is unreachable, validate_token raises ValueError."""
         import requests as req
-        from src.reinvention_ai_enterprise_memory.utils.keycloak import (
+        from src.reinvention_ai_auth_shim.jwt_validator import (
             _get_jwks,
             validate_token,
         )
         _get_jwks.cache_clear()
         with patch(
-            "src.reinvention_ai_enterprise_memory.utils.keycloak.requests.get",
+            "src.reinvention_ai_auth_shim.jwt_validator.requests.get",
             side_effect=req.exceptions.ConnectionError("unreachable"),
         ):
             with pytest.raises(ValueError, match="Authentication service unavailable"):
@@ -249,13 +249,13 @@ class TestValidateToken:
     def test_kid_not_in_jwks_raises(self):
         """If the token's kid is not found in the JWKS, validate_token raises ValueError."""
         unknown_kid_token = _make_fake_jwt(kid="unknown-kid-xyz")
-        from src.reinvention_ai_enterprise_memory.utils.keycloak import (
+        from src.reinvention_ai_auth_shim.jwt_validator import (
             _get_jwks,
             validate_token,
         )
         _get_jwks.cache_clear()
         with patch(
-            "src.reinvention_ai_enterprise_memory.utils.keycloak.requests.get"
+            "src.reinvention_ai_auth_shim.jwt_validator.requests.get"
         ) as mock_get:
             mock_get.return_value = MagicMock(
                 status_code=200,
@@ -275,73 +275,73 @@ class TestExchangeToken:
 
     def test_missing_client_secret_raises(self):
         """exchange_token() raises ValueError immediately if KEYCLOAK_CLIENT_SECRET is unset."""
-        from src.reinvention_ai_enterprise_memory.utils import keycloak as kc
-        original = kc.CLIENT_SECRET
+        from src.reinvention_ai_auth_shim import token_exchange as te
+        original = te.CLIENT_SECRET
         try:
-            kc.CLIENT_SECRET = ""
+            te.CLIENT_SECRET = ""
             with pytest.raises(ValueError, match="KEYCLOAK_CLIENT_SECRET"):
-                kc.exchange_token("some-token", "hub-backend-core")
+                te.exchange_token("some-token", "hub-backend-core")
         finally:
-            kc.CLIENT_SECRET = original
+            te.CLIENT_SECRET = original
 
     def test_successful_exchange_returns_token(self):
         """A successful exchange returns the new access_token string."""
-        from src.reinvention_ai_enterprise_memory.utils import keycloak as kc
-        original_secret = kc.CLIENT_SECRET
+        from src.reinvention_ai_auth_shim import token_exchange as te
+        original_secret = te.CLIENT_SECRET
         try:
-            kc.CLIENT_SECRET = "test-secret"
+            te.CLIENT_SECRET = "test-secret"
             with patch(
-                "src.reinvention_ai_enterprise_memory.utils.keycloak.requests.post"
+                "src.reinvention_ai_auth_shim.token_exchange.requests.post"
             ) as mock_post:
                 mock_post.return_value = MagicMock(
                     status_code=200,
                     json=lambda: {"access_token": "new-exchanged-token"},
                     raise_for_status=lambda: None,
                 )
-                result = kc.exchange_token("original-token", "hub-backend-core")
+                result = te.exchange_token("original-token", "hub-backend-core")
                 assert result == "new-exchanged-token"
 
                 # Verify the exchange request was correctly formed
                 call_data = mock_post.call_args[1]["data"]
                 assert call_data["grant_type"] == "urn:ietf:params:oauth:grant-type:token-exchange"
-                assert call_data["audience"] in kc.TOKEN_EXCHANGE_AUDIENCES
+                assert call_data["audience"] in te.TOKEN_EXCHANGE_AUDIENCES
                 assert call_data["subject_token"] == "original-token"
         finally:
-            kc.CLIENT_SECRET = original_secret
+            te.CLIENT_SECRET = original_secret
 
     def test_keycloak_http_error_propagates(self):
         """HTTP errors from Keycloak token endpoint are re-raised."""
         import requests as req
-        from src.reinvention_ai_enterprise_memory.utils import keycloak as kc
-        original_secret = kc.CLIENT_SECRET
+        from src.reinvention_ai_auth_shim import token_exchange as te
+        original_secret = te.CLIENT_SECRET
         try:
-            kc.CLIENT_SECRET = "test-secret"
+            te.CLIENT_SECRET = "test-secret"
             mock_response = MagicMock(status_code=400)
             http_err = req.exceptions.HTTPError(response=mock_response)
             with patch(
-                "src.reinvention_ai_enterprise_memory.utils.keycloak.requests.post",
+                "src.reinvention_ai_auth_shim.token_exchange.requests.post",
                 side_effect=http_err,
             ):
                 with pytest.raises(req.exceptions.HTTPError):
-                    kc.exchange_token("some-token", "hub-backend-core")
+                    te.exchange_token("some-token", "hub-backend-core")
         finally:
-            kc.CLIENT_SECRET = original_secret
+            te.CLIENT_SECRET = original_secret
 
     def test_timeout_raises_request_exception(self):
         """A timeout during exchange raises requests.RequestException."""
         import requests as req
-        from src.reinvention_ai_enterprise_memory.utils import keycloak as kc
-        original_secret = kc.CLIENT_SECRET
+        from src.reinvention_ai_auth_shim import token_exchange as te
+        original_secret = te.CLIENT_SECRET
         try:
-            kc.CLIENT_SECRET = "test-secret"
+            te.CLIENT_SECRET = "test-secret"
             with patch(
-                "src.reinvention_ai_enterprise_memory.utils.keycloak.requests.post",
+                "src.reinvention_ai_auth_shim.token_exchange.requests.post",
                 side_effect=req.exceptions.Timeout(),
             ):
                 with pytest.raises(req.RequestException, match="timeout"):
-                    kc.exchange_token("some-token", "hub-backend-core")
+                    te.exchange_token("some-token", "hub-backend-core")
         finally:
-            kc.CLIENT_SECRET = original_secret
+            te.CLIENT_SECRET = original_secret
 
 
 # ---------------------------------------------------------------------------
@@ -359,17 +359,17 @@ class TestCheckDecision:
     """
 
     def _call(self, payload: dict, decision_api_url: str = "") -> bool:
-        from src.reinvention_ai_enterprise_memory.utils import keycloak as kc
-        original = kc.DECISION_API_URL
+        from src.reinvention_ai_auth_shim import decision_client as dc
+        original = dc.DECISION_API_URL
         try:
-            kc.DECISION_API_URL = decision_api_url
-            return kc.check_decision(
+            dc.DECISION_API_URL = decision_api_url
+            return dc.check_decision(
                 token_claims=payload,
                 resource="/v1/ingestions",
                 action="POST",
             )
         finally:
-            kc.DECISION_API_URL = original
+            dc.DECISION_API_URL = original
 
     def test_em_admin_role_returns_true(self):
         """A token with em_admin role must be allowed."""
@@ -431,12 +431,14 @@ class TestEndpointProtection:
 
         # Remove any session-level overrides that the main client fixture added
         app.dependency_overrides.clear()
+        app.state.auth_shim_bypass = False
 
         with _patch.object(Base.metadata, "create_all"):
             with TestClient(app, raise_server_exceptions=False) as c:
                 yield c
 
         app.dependency_overrides.clear()
+        app.state.auth_shim_bypass = False
 
     @pytest.mark.parametrize("method,path", [
         ("POST",   "/v1/ingestions"),
@@ -444,16 +446,16 @@ class TestEndpointProtection:
         ("POST",   "/v1/retrieval"),
         ("POST",   "/v1/projects/init"),
     ])
-    def test_missing_bearer_token_returns_403(self, unauthed_client, method, path):
-        """Every protected endpoint returns 403 when Authorization header is absent.
+    def test_missing_bearer_token_returns_401(self, unauthed_client, method, path):
+        """Every protected endpoint returns 401 when Authorization header is absent.
 
-        FastAPI's HTTPBearer returns 403 (not 401) when the header is missing entirely,
-        as per the OAuth2 Bearer spec; when the header is present but invalid, it
-        raises 401 per the validate_token error path.
+        The global SHIM middleware now intercepts requests before route handling,
+        so missing Bearer headers are rejected uniformly even if a route forgets
+        to add the dependency.
         """
         response = unauthed_client.request(method, path)
-        assert response.status_code == 403, (
-            f"{method} {path} should be 403 without Authorization, got {response.status_code}"
+        assert response.status_code == 401, (
+            f"{method} {path} should be 401 without Authorization, got {response.status_code}"
         )
 
     def test_invalid_token_returns_401(self, unauthed_client):
@@ -467,3 +469,14 @@ class TestEndpointProtection:
         assert response.status_code == 401, (
             f"Malformed token should return 401, got {response.status_code}"
         )
+
+
+class TestMiddlewareExemptions:
+    def test_root_path_prefixed_openapi_is_exempt(self, monkeypatch):
+        from src.reinvention_ai_auth_shim.fastapi_adapter import _should_skip
+
+        monkeypatch.setenv("ROOT_PATH", "/riai/enterprise-memory")
+        assert _should_skip(
+            "/riai/enterprise-memory/openapi.json",
+            {"/", "/docs", "/docs/oauth2-redirect", "/openapi.json", "/redoc"},
+        ) is True
