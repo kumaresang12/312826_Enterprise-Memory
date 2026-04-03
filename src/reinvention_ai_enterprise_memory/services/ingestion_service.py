@@ -577,6 +577,7 @@ class IngestionService:
                 language=language,
                 file_name=file_name,
                 version=version,
+                ingestion_id=ingestion_id,
                 source_id=source_id,  # Pass source_id for collection routing (project flow)
             )
 
