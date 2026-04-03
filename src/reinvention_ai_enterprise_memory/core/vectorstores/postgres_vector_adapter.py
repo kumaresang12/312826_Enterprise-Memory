@@ -257,7 +257,10 @@ class PostgresVectorAdapter(VectorStoreAdapter):
         classification_context: str,
         language: str,
         file_name: str,
-        version: int = 1
+        version: int = 1,
+        ingestion_id: Optional[str] = None,
+        source_id: Optional[str] = None,
+        **kwargs,
     ) -> bool:
         """
         Store embeddings in PostgreSQL dynamic table (batch insert)

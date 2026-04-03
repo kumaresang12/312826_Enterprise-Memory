@@ -49,6 +49,7 @@ from src.reinvention_ai_enterprise_memory.services.method_one_selection_service 
 from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_plan
 from src.reinvention_ai_enterprise_memory.services.project_service import ProjectService
 from src.reinvention_ai_enterprise_memory.services.redis_cache_service import get_redis_cache_service
+from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import IngestionRepository
 from src.reinvention_ai_enterprise_memory.models.retrieval import ChunkResult
 from src.reinvention_ai_enterprise_memory.utils.retrieval_utils import (
     build_chunk_result,
@@ -131,6 +132,34 @@ async def root():
         "architecture": "Dynamic Table Naming per Tenant/Context/Language",
         "database": "AWS RDS PostgreSQL (Manual Table Management)",
     }
+
+
+def _touch_ingestion_versions_task(
+    tenant_id: str,
+    classification_context: str,
+    language: str,
+    ingestion_version_pairs: list[tuple[str, int | None]],
+) -> None:
+    """Background task: update last_accessed_at for retrieved ingestion/version pairs."""
+    if not ingestion_version_pairs:
+        return
+
+    repo = IngestionRepository()
+    try:
+        repo.touch_ingestion_versions(
+            tenant_id=tenant_id,
+            classification_context=classification_context,
+            language=language,
+            ingestion_version_pairs=ingestion_version_pairs,
+        )
+    except Exception as e:
+        logger.warning(
+            "Failed background touch for retrieval activity timestamps: %s",
+            e,
+            exc_info=True,
+        )
+    finally:
+        repo.close()
 
 
 @app.post("/v1/ingestions", response_model=IngestionResponse)
@@ -550,6 +579,7 @@ async def get_ingestion_status(
 )
 async def retrieve_documents(
     request: RetrievalRequest,
+    background_tasks: BackgroundTasks,
     headers: dict = Depends(validate_retrieval_headers),
     authorization: TokenClaims = Depends(get_token_claims),
 ):
@@ -629,10 +659,6 @@ async def retrieve_documents(
         # This ensures retrieval searches in the same collection where documents were ingested
         # Database source_id takes precedence over request source_id for consistency
         if ingestion_id:
-            from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import (
-                IngestionRepository,
-            )
-
             ingestion_repo = IngestionRepository()
             try:
                 # Query database to get source_id from ingestion records
@@ -812,10 +838,6 @@ async def retrieve_documents(
         # When ingestion_id is provided, fetch latest version from PostgreSQL
         # This ensures PostgreSQL is the source of truth for document versioning
         if ingestion_id:
-            from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import (
-                IngestionRepository,
-            )
-
             ingestion_repo = IngestionRepository()
             try:
                 # Query database to get documents for this ingestion_id
@@ -927,6 +949,27 @@ async def retrieve_documents(
                     chunks=paginated_chunks,
                     total_results=total_results,
                 )
+
+                # Keep retrieval activity timestamps fresh for purge eligibility.
+                if paginated_chunks:
+                    ingestion_pairs = list(
+                        {
+                            (
+                                chunk.ingestion_id,
+                                getattr(chunk, "version", specified_version),
+                            )
+                            for chunk in paginated_chunks
+                            if chunk.ingestion_id
+                        }
+                    )
+                    if ingestion_pairs:
+                        background_tasks.add_task(
+                            _touch_ingestion_versions_task,
+                            tenant_id,
+                            classification_context,
+                            language,
+                            ingestion_pairs,
+                        )
                 
                 logger.info(f"Returning {len(paginated_chunks)} cached chunks for page {current_page}")
                 
@@ -1085,6 +1128,26 @@ async def retrieve_documents(
             if selected_sa:
                 sa_plan = get_sa_plan(selected_sa)
                 logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
+
+        if final_chunks:
+            ingestion_pairs = list(
+                {
+                    (
+                        chunk.ingestion_id,
+                        getattr(chunk, "version", specified_version),
+                    )
+                    for chunk in final_chunks
+                    if chunk.ingestion_id
+                }
+            )
+            if ingestion_pairs:
+                background_tasks.add_task(
+                    _touch_ingestion_versions_task,
+                    tenant_id,
+                    classification_context,
+                    language,
+                    ingestion_pairs,
+                )
 
         total_pages = (total_results + effective_top_k - 1) // effective_top_k if effective_top_k > 0 else 1
         

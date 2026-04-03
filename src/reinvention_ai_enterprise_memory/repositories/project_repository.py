@@ -8,18 +8,111 @@ from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 from typing import Optional, List, Dict, Any
 from datetime import datetime
+import os
 import logging
+from threading import Lock
 
 from src.reinvention_ai_enterprise_memory.config.database import SessionLocal, ProjectsTable
 
 logger = logging.getLogger(__name__)
 
 
+def _env_bool(name: str, default: bool) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
 class ProjectRepository:
     """Repository for project operations"""
 
+    _schema_ready: bool = False
+    _schema_lock: Lock = Lock()
+
     def __init__(self):
         self.db: Session = SessionLocal()
+        if _env_bool("PROJECT_RUNTIME_SCHEMA_SYNC", True):
+            self._ensure_project_purge_columns_once()
+
+        if not self._has_required_project_columns():
+            raise RuntimeError(
+                "Projects schema is missing required columns (project_status, purged_at). "
+                "Run migrations/startup schema sync, or enable PROJECT_RUNTIME_SCHEMA_SYNC=true."
+            )
+
+    def _ensure_project_purge_columns_once(self) -> None:
+        if ProjectRepository._schema_ready:
+            return
+        with ProjectRepository._schema_lock:
+            if ProjectRepository._schema_ready:
+                return
+            if self._ensure_project_purge_columns():
+                ProjectRepository._schema_ready = True
+
+    def _has_required_project_columns(self) -> bool:
+        """Return True when projects table has required lifecycle columns."""
+        try:
+            rows = self.db.execute(
+                text(
+                    """
+                    SELECT column_name
+                    FROM information_schema.columns
+                    WHERE table_schema = 'public'
+                      AND table_name = 'projects'
+                      AND column_name IN ('project_status', 'purged_at')
+                    """
+                )
+            ).fetchall()
+            available = {row[0] for row in rows}
+            return {"project_status", "purged_at"}.issubset(available)
+        except Exception:
+            logger.warning("Failed validating projects schema columns", exc_info=True)
+            return False
+
+    def _ensure_project_purge_columns(self) -> bool:
+        """Migration-safe project schema alignment for purge lifecycle fields."""
+        try:
+            self.db.execute(
+                text(
+                    """
+                    DO $$
+                    BEGIN
+                        IF EXISTS (
+                            SELECT 1
+                            FROM information_schema.columns
+                            WHERE table_schema = 'public'
+                              AND table_name = 'projects'
+                              AND column_name = 'status'
+                        )
+                        AND NOT EXISTS (
+                            SELECT 1
+                            FROM information_schema.columns
+                            WHERE table_schema = 'public'
+                              AND table_name = 'projects'
+                              AND column_name = 'project_status'
+                        ) THEN
+                            ALTER TABLE projects RENAME COLUMN status TO project_status;
+                        END IF;
+                    END
+                    $$;
+                    """
+                )
+            )
+            self.db.execute(
+                text(
+                    """
+                    ALTER TABLE projects
+                    ADD COLUMN IF NOT EXISTS purged_at TIMESTAMP;
+                    """
+                )
+            )
+            self.db.commit()
+            return True
+        except Exception:
+            self.db.rollback()
+            logger.warning("Failed ensuring projects schema for purge", exc_info=True)
+            return False
 
     def create_project(
         self,
@@ -59,7 +152,7 @@ class ProjectRepository:
                 language=language,
                 milvus_collection_name=milvus_collection_name,
                 embedding_dimension=embedding_dimension,
-                status="ACTIVE",
+                project_status="ACTIVE",
                 description=description,
                 created_at=now,
                 updated_at=now
@@ -154,7 +247,7 @@ class ProjectRepository:
             )
 
             if status:
-                query = query.filter(ProjectsTable.status == status)
+                query = query.filter(ProjectsTable.project_status == status)
 
             query = query.order_by(ProjectsTable.created_at.desc())
             return query.all()
@@ -162,6 +255,49 @@ class ProjectRepository:
         except Exception as e:
             logger.error(f"Error listing projects for tenant {tenant_id}: {str(e)}", exc_info=True)
             return []
+
+    def get_active_projects_older_than(self, cutoff_utc: datetime, limit: int = 100) -> List[ProjectsTable]:
+        """Return ACTIVE projects older than a UTC cutoff."""
+        try:
+            query = (
+                self.db.query(ProjectsTable)
+                .filter(
+                    ProjectsTable.project_status == "ACTIVE",
+                    ProjectsTable.purged_at.is_(None),
+                    ProjectsTable.created_at <= cutoff_utc,
+                )
+                .order_by(ProjectsTable.created_at.asc())
+                .limit(limit)
+            )
+            return query.all()
+        except Exception as e:
+            logger.error(
+                f"Error loading purge candidates older than {cutoff_utc}: {str(e)}",
+                exc_info=True,
+            )
+            return []
+
+    def mark_project_purged(self, project_id: str) -> bool:
+        """Mark project_status as PURGED and capture purge timestamp."""
+        try:
+            now = datetime.utcnow()
+            updated_rows = (
+                self.db.query(ProjectsTable)
+                .filter(ProjectsTable.project_id == project_id)
+                .update(
+                    {
+                        ProjectsTable.project_status: "PURGED",
+                        ProjectsTable.purged_at: now,
+                        ProjectsTable.updated_at: now,
+                    }
+                )
+            )
+            self.db.commit()
+            return updated_rows > 0
+        except Exception as e:
+            logger.error(f"Error marking project as PURGED for {project_id}: {str(e)}", exc_info=True)
+            self.db.rollback()
+            return False
 
     def check_duplicate_project(
         self,
@@ -188,7 +324,7 @@ class ProjectRepository:
                 ProjectsTable.tenant_id == tenant_id,
                 ProjectsTable.classification_context == classification_context,
                 ProjectsTable.language == language,
-                ProjectsTable.status == "ACTIVE"
+                ProjectsTable.project_status == "ACTIVE"
             ).first()
 
             return existing is not None
@@ -211,7 +347,7 @@ class ProjectRepository:
         try:
             project = self.db.query(ProjectsTable).filter(
                 ProjectsTable.project_id == project_id,
-                ProjectsTable.status == "ACTIVE"
+                ProjectsTable.project_status == "ACTIVE"
             ).first()
 
             if not project:
