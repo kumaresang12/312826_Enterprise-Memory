@@ -68,6 +68,9 @@ from src.reinvention_ai_enterprise_memory.utils.cache_metrics import (
     CacheTimer,
 )
 from src.reinvention_ai_enterprise_memory.core.auth import TokenClaims, get_token_claims
+from src.reinvention_ai_enterprise_memory.middleware.logging_middleware import (
+    RequestResponseLoggingMiddleware,
+)
 
 # Configure logging
 logging.basicConfig(
@@ -90,6 +93,13 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],  # Allow all HTTP methods
     allow_headers=["*"],  # Allow all headers
+)
+
+# Add request/response logging middleware
+# Logs trace_id, product_caller (x-productCaller), and transaction_id (x-transactionId) for all requests
+app.add_middleware(
+    RequestResponseLoggingMiddleware,
+    skip_paths={"/"},  # Skip health check endpoint to reduce noise
 )
 
 
@@ -771,7 +781,7 @@ async def retrieve_documents(
 
         # Get LiteLLM configuration from environment
         litellm_proxy_url = os.getenv("LITELLM_PROXY_URL")
-        litellm_api_key = os.getenv("LITELLM_API_KEY")
+        # litellm_api_key = os.getenv("LITELLM_API_KEY")
 
         team_id = None
         team_key = None

@@ -49,15 +49,12 @@ class IngestionRepository:
                     file_name VARCHAR(500) NOT NULL,
                     version INTEGER NOT NULL DEFAULT 0,
                     is_latest BOOLEAN NOT NULL DEFAULT TRUE,
-                    ingested_chunks_id VARCHAR(500),
                     status VARCHAR(50) NOT NULL DEFAULT 'PENDING',
                     error_message TEXT,
                     total_chunks INTEGER,
-                    total_topics INTEGER,
                     file_size INTEGER,
                     minio_path VARCHAR(1000),
                     kafka_published BOOLEAN DEFAULT FALSE,
-                    upload_batch_id VARCHAR(255),
                     created_timestamp TIMESTAMP NOT NULL,
                     updated_timestamp TIMESTAMP NOT NULL,
                     completed_timestamp TIMESTAMP,
@@ -129,38 +126,6 @@ class IngestionRepository:
             except Exception as migration_error:
                 logger.warning(f"Migration warning for kafka_published: {migration_error!s}")
                 # Continue even if migration fails (column might already exist)
-
-            # Migration: Add upload_batch_id column to existing tables if missing
-            try:
-                alter_query = text(f"""
-                    ALTER TABLE "{table_name}" 
-                    ADD COLUMN IF NOT EXISTS upload_batch_id VARCHAR(255);
-                """)
-                self.db.execute(alter_query)
-                self.db.commit()
-                logger.info(
-                    f"Migration: upload_batch_id column added to {table_name} if not exists"
-                )
-            except Exception as migration_error:
-                logger.warning(f"Migration warning for upload_batch_id: {migration_error!s}")
-                # Continue even if migration fails (column might already exist)
-
-            # Migration: Create index on upload_batch_id for batch queries
-            try:
-                safe_table_name = (
-                    table_name.replace("-", "_").replace(".", "_").replace('"', "").lower()
-                )
-                index_query = text(f"""
-                    CREATE INDEX IF NOT EXISTS "idx_{safe_table_name}_upload_batch_id" 
-                    ON "{table_name}" (upload_batch_id);
-                """)
-                self.db.execute(index_query)
-                self.db.commit()
-                logger.info(
-                    f"Migration: Index on upload_batch_id created for {table_name} if not exists"
-                )
-            except Exception as migration_error:
-                logger.warning(f"Migration warning for upload_batch_id index: {migration_error!s}")
 
             # Migration: Add document_id column to existing tables if missing
             try:
@@ -377,7 +342,7 @@ class IngestionRepository:
             is_amendment: True if this is an amendment to existing document
 
         Returns:
-            Tuple of (success, version, ingested_chunks_id)
+            Tuple of (success, version, ingestion_id)
         """
         try:
             # Get dynamic table name
@@ -405,17 +370,14 @@ class IngestionRepository:
                 # New document (no ingestion_id provided) starts at version 0
                 version = 0
 
-            # Generate unique ingested_chunks_id
-            ingested_chunks_id = f"{base_ingestion_id}_v{version}_{uuid.uuid4().hex[:8]}"
-
             # Insert into dynamic table (new version is latest)
             query = text(f"""
                 INSERT INTO "{table_name}" (
                     ingestion_id, trace_id, source_id, file_name, file_size, version, is_latest,
-                    ingested_chunks_id, status, created_timestamp, updated_timestamp
+                    status, created_timestamp, updated_timestamp
                 ) VALUES (
                     :ingestion_id, :trace_id, :source_id, :file_name, :file_size, :version, :is_latest,
-                    :ingested_chunks_id, :status, :created_timestamp, :updated_timestamp
+                    :status, :created_timestamp, :updated_timestamp
                 )
             """)
 
@@ -429,7 +391,6 @@ class IngestionRepository:
                     "file_size": file_size,
                     "version": version,
                     "is_latest": True,
-                    "ingested_chunks_id": ingested_chunks_id,
                     "status": IngestionStatus.PENDING.value,
                     "created_timestamp": datetime.utcnow(),
                     "updated_timestamp": datetime.utcnow(),
@@ -441,7 +402,7 @@ class IngestionRepository:
                 f"Created ingestion record: {base_ingestion_id} v{version} in table {table_name}"
             )
 
-            return True, version, ingested_chunks_id
+            return True, version, base_ingestion_id
 
         except Exception as e:
             logger.error(f"Error creating ingestion: {e!s}", exc_info=True)
@@ -523,7 +484,7 @@ class IngestionRepository:
             table_name = get_table_name(tenant_id, classification_context, language, "ingestions")
 
             query = text(f"""
-                SELECT ingestion_id, document_id, upload_batch_id, source_id, file_name, file_size, 
+                SELECT ingestion_id, document_id, source_id, file_name, file_size, 
                        status, total_chunks, error_message, minio_path, kafka_published, 
                        version, is_latest,
                        created_timestamp, updated_timestamp, completed_timestamp
@@ -549,7 +510,6 @@ class IngestionRepository:
         status: str,
         error_message: str | None = None,
         total_chunks: int | None = None,
-        total_topics: int | None = None,
     ) -> bool:
         """
         Update ingestion status
@@ -563,7 +523,6 @@ class IngestionRepository:
             status: New status
             error_message: Error message if failed
             total_chunks: Total chunks processed
-            total_topics: Total topics identified
 
         Returns:
             True if successful
@@ -591,7 +550,6 @@ class IngestionRepository:
                 SET status = :status,
                     error_message = :error_message,
                     total_chunks = :total_chunks,
-                    total_topics = :total_topics,
                     updated_timestamp = :updated_timestamp,
                     completed_timestamp = :completed_timestamp
                 WHERE ingestion_id = :ingestion_id AND version = :version
@@ -603,7 +561,6 @@ class IngestionRepository:
                     "status": status,
                     "error_message": error_message,
                     "total_chunks": total_chunks,
-                    "total_topics": total_topics,
                     "updated_timestamp": datetime.utcnow(),
                     "completed_timestamp": completed_ts,
                     "ingestion_id": base_ingestion_id,
@@ -653,7 +610,7 @@ class IngestionRepository:
 
             # Debug: List all versions for this ingestion_id
             debug_query = text(f"""
-                SELECT version, status, is_latest, ingested_chunks_id FROM "{table_name}"
+                SELECT version, status, is_latest FROM "{table_name}"
                 WHERE ingestion_id = :ingestion_id
                 ORDER BY version DESC
             """)
@@ -667,7 +624,7 @@ class IngestionRepository:
                 )
                 for v in all_versions:
                     logger.info(
-                        f"  Version {v[0]}: status={v[1]}, is_latest={v[2]}, chunks_id={v[3]}"
+                        f"  Version {v[0]}: status={v[1]}, is_latest={v[2]}"
                     )
             else:
                 logger.error(
@@ -817,10 +774,10 @@ class IngestionRepository:
             insert_query = text(f"""
                 INSERT INTO "{table_name}" (
                     ingestion_id, document_id, file_name, version, is_latest, status, file_size,
-                    minio_path, kafka_published, upload_batch_id, source_id, created_timestamp, updated_timestamp, trace_id
+                    minio_path, kafka_published, source_id, created_timestamp, updated_timestamp, trace_id
                 ) VALUES (
                     :ingestion_id, :document_id, :file_name, 0, TRUE, :status, :file_size,
-                    :minio_path, :kafka_published, :upload_batch_id, :source_id, :created_timestamp, :updated_timestamp, :trace_id
+                    :minio_path, :kafka_published, :source_id, :created_timestamp, :updated_timestamp, :trace_id
                 )
             """)
 
@@ -835,7 +792,6 @@ class IngestionRepository:
                     "file_size": file_size,
                     "minio_path": minio_path,  # Store MinIO object path
                     "kafka_published": False,  # Will be updated after Kafka publish
-                    "upload_batch_id": ingestion_id,  # Keep for backward compatibility
                     "source_id": source_id,  # Store project_id for project-based routing (NULL for normal flow)
                     "created_timestamp": datetime.utcnow(),
                     "updated_timestamp": datetime.utcnow(),
@@ -907,7 +863,7 @@ class IngestionRepository:
                             created_timestamp,
                             completed_timestamp
                         FROM "{table_name}"
-                        WHERE upload_batch_id = :batch_id
+                        WHERE ingestion_id = :batch_id
                         ORDER BY created_timestamp DESC
                     """)
 
