@@ -69,6 +69,7 @@ from src.reinvention_ai_enterprise_memory.utils.cache_metrics import (
     CacheTimer,
 )
 from src.reinvention_ai_enterprise_memory.core.auth import TokenClaims, get_token_claims
+from src.reinvention_ai_auth_shim.fastapi_adapter import AuthShimMiddleware
 
 # Configure logging
 logging.basicConfig(
@@ -83,6 +84,10 @@ app = FastAPI(
     version="2.0.0",
     root_path=os.getenv("ROOT_PATH", ""),
 )
+
+# Add SHIM middleware first so CORS remains outermost and can decorate
+# early 401/403 responses with CORS headers.
+app.add_middleware(AuthShimMiddleware)
 
 # Add CORS middleware to allow frontend requests
 app.add_middleware(
