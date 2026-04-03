@@ -1,0 +1,272 @@
+{
+  "slug": "operational-technology-reinvention-for-mining",
+  "name": "Operational Technology Reinvention for Mining",
+  "uid": "0fbfdaf6-9ca4-4a05-9a13-5e076bdc19d5",
+  "description": "",
+  "narrative": {
+    "business_context": "Mining is at the crossroads of escalating global expectations and shifting operational paradigms. Legacy systems in many mines are ceding ground to more agile digital competitors, with production missing targets by an average of 2.4% annually over the past five years, translating to a US $64 billion shortfall. Simultaneously, operations remain fragmented geology, production, and maintenance teams often operate in silos, leading to up to 30% duplicated efforts and 3–5 days of decision-making delays. Further compounding the challenge are legacy OT infrastructures in remote locations, rising cyber threats especially those targeting critical OT systems and acute skills shortages. OT networks now face 72% more attacks year-over-year, and convergence with IT is stressing outdated security frameworks. Without urgent change, productivity, safety and compliance will all fall further behind. Mining companies are increasingly recognizing OT as a strategic enabler rather than a quick-fix solution. When deployed thoughtfully, OT connects assets and data, enables secure remote insights, reinforces cybersecurity, and empowers teams on site. Mining operations run within a highly busy and complex ecosystem of equipment, systems, and processes spanning from pit to port. By aligning with ISA‑95 standards, we enable structured integration of operational technology, enterprise systems, and control layers ensuring seamless data flow, reduced complexity, and more reliable decision-making.\nOperational Technology Reinvention for Mining Nearly 75% of mining companies operate with more than four separate digital platforms across departments. Poor data integration results in over $100 million in annual productivity losses for large-scale mines. Unified data ecosystems are shown to improve decision-making speed by 30–50%. Source Roughly 60% of mining firms still operate digital systems implemented before 2010. Less than a third have adopted end-to-end digital twins or AI-driven platforms. Studies suggest that automation and next-gen control systems can boost throughput and reliability by 15-20%. Source Demand for key transition minerals is surging copper demand is expected to rise 50% by 2040, while lithium demand could increase by up to 800%. Indonesia now produces over 50% of global nickel, positioning itself as a strategic supply hub. The clean energy transition could drive up to $1.7 trillion in mineral demand by 2040. Source Mining Trends AP FY26- Video FY26 Mining Industry Trends and Insights Key client questions for OT reinvention in Mining Mining: Industry Threat Landscape Briefing Talent shortage is a top concern for 71% of mining CEOs. Around half of mining engineers are aged 45 or older, increasing the risk of a retirement-driven skill gap. Compounding the issue, fewer than 20% of university graduates consider mining as a desirable career option, intensifying recruitment challenges. Source Improves cyber resilience and safeguards production continuity.",
+    "solution_overview": "In today’s volatile and resource-constrained mining environment, companies face mounting pressure to extract more value with fewer resources safely, sustainably, and profitably. The unprecedented expansion of global demand, rapid depletion of high-grade ore reserves, and the soaring need for critical minerals have intensified operational complexity across all commodities. How might we modernize aging OT systems while ensuring cybersecurity in remote, high-risk environments? How do we enable connected, insight-driven operations across fragmented sites, varying commodities, and complex supply chains? Mining companies today are grappling with legacy technologies and a vast, complex ecosystem of disparate and siloed OT systems—such as PLCs, SCADA, historian databases, and control systems from multiple vendors, deployed inconsistently across open-pit operations, underground mines, and processing facilities. These challenges hinder real-time visibility, limit process automation, and strain workforce effectiveness, especially in safety-critical areas like geotechnical control, asset reliability, and autonomous operations Accenture’s OT for Mining solution bridges these gaps by integrating operational technology across assets, control rooms, and remote operations centers. By aligning engineering, OT, and IT, we enable clients to unlock trapped value, enhance resilience, and scale digital transformation at speed. Together, we help mining companies modernize their operations, empower their workforce, and future-proof their assets regardless of commodity, geography, or scale.\nData & AI- Mining Industry Solutions Integrated Remote Operations Centre (iROC) Stage 0 Deck Briefing Pack- Bulk Commodities Briefing Pack- Precious Metals Briefing Pack- Base Metals OT Reinvention for Mining- Stage 0 Briefing Pack- Critical Mineral 05–10% uplift in recovery rates Real-time mineralogy and AI-driven controls improve ore recovery, with some systems achieving up to 15%. 40–60% reduction in OT vulnerabilities Securing SCADA, PLCs, and legacy systems reduces cyber risk and boosts operational resilience. Up to 20% increase in capital efficiency Digital integration into project workflows and centralized operations enhance cost control and execution. Critical and Rare Earth Elements (Lithium, Uranium, Cobalt, Nickel, Manganese etc.) Rare earth elements and other critical minerals such as Lithium, Cobalt, Nickel, Uranium, and Manganese are non-fuel resources that play a crucial role in the global economy. These materials are indispensable for clean energy technologies, advanced electronics, defense systems, and battery storage solutions. Due to their limited supply chains and strategic importance, any disruption in availability can pose significant risks to technological and economic stability. 05–10% reduction in waste and tailings Advanced analytics and real-time optimization reduce material losses and improve yield.",
+    "unique_value_proposition": "Accenture is a trusted transformation partner for mining companies navigating growing pressure to meet global demand while addressing productivity, safety, sustainability, and workforce challenges. Leveraging deep industry knowledge, our integrated OT/IT approach connects mine sites, processing plants, remote operation centers (IROC), and technical services like geotech, survey, and ventilation. With proven expertise in operational transformation, we help clients reduce downtime, enhance asset performance, and improve production efficiency across diverse commodities from copper to coal. Accenture brings together global mining innovation hubs, advanced analytics, and secure, scalable digital platforms to unlock end-to-end visibility and enable real-time decision-making for the mines of the future.\nSmart Asset Utilization with Predictive Capabilities & Reliability Excellence Mining operations rely heavily on large, mission-critical equipment from haul trucks to mills, crushers, and conveyors. Accenture helps clients move from reactive to predictive maintenance by integrating condition-based monitoring, reliability analytics, and digital work management tools across the asset lifecycle. Our predictive reliability framework reduces asset downtime and maintenance cost while increasing availability and performance. We enable asset intelligence by: Implementing sensors and OT integrations (e.g., vibration, temperature, wear) across mobile and fixed equipment. Using AI/ML to forecast failures, reduce MTBF, and optimize spare parts usage. Integrating work management, inspection, and planning data into a unified asset strategy. Leveraging digital worker platforms to streamline maintenance execution and skills transfer. We bring unmatched domain depth, scale, and proven delivery excellence for our clients. Our extensive experience across all segments of the Metals and Mining industry enables us to quickly understand unique operational challenges and tailor-fit solutions that accelerate transformation. With access to a global talent pool of Metals and Mining specialists and insights from hundreds of successful engagements, clients can expect faster time-to-value, reduced implementation risks, and a clear pathway to innovation, efficiency, and sustainable growth. Digitally Enabled Mining Workforce Mining faces an acute talent shortage, particularly in OT-heavy roles like control room operators, maintenance technicians, and field inspectors. Accenture’s Workforce Digital Enablement strategy uses connected worker platforms, mobile tools, AR/VR training, and intelligent scheduling to upskill, empower, and retain a more agile mining workforce. Our solution includes: Mobile-first inspection and maintenance platforms. Real-time collaboration tools linking field and control room teams. AR/VR-based immersive learning for critical OT systems and safety protocols. Workforce analytics to optimize productivity, engagement, and training ROI.",
+    "implementation_capabilities": "Sample text\nMining Operations Managed Services Outsourced or co-managed support for maintaining, optimizing, and securing OT systems across mining sites. This includes real-time monitoring, remote diagnostics, patch management, and system updates delivered through the OT tablet interface, reducing downtime and ensuring operational continuity Intelligent Asset Management A predictive and data-driven approach to managing mining assets, such as haul trucks, crushers, conveyors, and processing equipment. This enables maintenance teams to track asset performance, receive alerts on condition-based maintenance, and optimize lifecycle planning through integration with IoT sensors and maintenance systems. Operations Technology Integration The unification of various OT systems, such as SCADA, DCS, fleet management and plant control systems, into a single, accessible platform. This ensures that users can monitor and control critical equipment and processes in real time, across underground and surface operations, without switching between siloed systems. Operational Excellence A continuous improvement approach in mining focused on maximizing productivity, safety, and efficiency through standardized processes, KPIs, and decision-making. This includes integration of real-time data analytics, AI-driven insights, and process automation to help supervisors and field workers identify inefficiencies, predict outcomes, and take informed actions on-site OT Security Protecting critical mining infrastructure and control systems from cyber threats, unauthorized access, and data breaches. This includes secure user authentication, encrypted data transmission, remote access management, and compliance with cybersecurity standards to ensure safe and reliable mining operations. Operational Excellence A continuous improvement approach in mining focused on maximizing productivity, safety and efficiency through standardized processes, KPIs and decision-making. This includes integration of real-time data analytics, AI-driven insights and process automation to help supervisors and field workers identify inefficiencies, predict outcomes and take informed actions on-site Operations Technology Integration The unification of various OT systems, such as SCADA, DCS, fleet management, and plant control systems, into a single, accessible platform. This ensures that users can monitor and control critical equipment and processes in real time, across underground and surface operations, without switching between siloed systems. Operations Technology Integration The unification of various OT systems, such as SCADA, DCS, fleet management, and plant control systems, into a single, accessible platform. This ensures that users can monitor and control critical equipment and processes in real time, across underground and surface operations, without switching between siloed systems."
+  },
+  "journey_title": "OT Led transformation for Mining Asset-led Journey",
+  "deep_link": "https://reinventionconsole.accenture.com/new/briefcase/0fbfdaf6-9ca4-4a05-9a13-5e076bdc19d5/preview-briefcase?mode=reader",
+  "assets": {
+    "foundation_assets": [
+      {
+        "name": "Operations Performance Assessment (OPA)",
+        "sub_category": "Assessments",
+        "description": "Operations Performance assessment is a survey-based evaluation of Strategy, People, Process, Policy, Technology and Sustainability across functional areas in manufacturing function and supply chain.",
+        "challenge": "Challenge in meeting both client preferences & reducing costs\nCritical gaps in work management processes\nDeep silos with no consistency in operational responsibilities\nReactive culture with “break-fix” mentality",
+        "outcome": "Assess operational maturity of an organization by conducting online surveys\nDiagnose current client issues & recommends manufacturing transformation roadmap\nGenerate insights into current capabilities against desired capabilities to deliver value",
+        "links": {
+          "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa2dDdzVmYW1LdVU0UmRMN2RNb3RaVTBwdlN2eFE9PQ%3D%3D",
+          "Stage 0": "https://kxdocuments.accenture.com/Contribution/0b0"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Remote Reliability Assessment (RRA)",
+        "sub_category": "Assessments",
+        "description": "The RRA is a cloud-based evaluation of the core maintenance and reliability capabilities within the manufacturing and service functions.",
+        "challenge": "Clients face difficulties in comprehensively evaluating maintenance and reliability capabilities.\nIdentifying gaps, quantifying improvements, and understanding their value can be complex.\nTraditional methods may not provide a thorough view.",
+        "outcome": "Assisting clients in identifying areas of improvement and quantifying their potential impact.\nDefining a clear value-driven agenda for improvements.\nProviding a detailed blueprint for implementing necessary changes based on the assessment's findings",
+        "links": {
+          "Asset URL": "https://mydiagnostic-portal.accenture.com/Gallery?group=15&type=1&row=C7C98BA6-A1D9-4528-A47C-86275CE683B0&item=EC3B5A12-756A-48A8-A779-E4846B5985DA&industryitem=198f4ffa-5f9c-42ae-8f84-17b63b9fd6dc",
+          "Stage 0": "https://kxdocuments.accenture.com/Contribution/d3999e02-92b5-4c1c-a51d-dc18d5210393"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Net Zero Readiness Assessment",
+        "sub_category": "Assessments",
+        "description": "An assessment of a company's readiness to tackle Net Zero aspirations, with results used to identify gaps in current execution compared to Net Zero aspirations and to prioritize critical Net Zero areas that must be addressed to reach aspirations.",
+        "challenge": "Gaps in current execution compared to Net Zero aspirations\nInadequate assessment of company's readiness for Net Zero.\nInsufficient prioritization of Net Zero initiatives.\nLack of clarity on critical Net Zero areas to address",
+        "outcome": "Clarified roadmap for achieving Net Zero aspirations.\nEnhanced company's readiness for Net Zero initiatives.\nIdentified gaps in current execution compared to Net Zero aspirations.\nPrioritized critical Net Zero areas to address.",
+        "links": {
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/5472cc13-8a63-44a9-9c22-35e0762c64e0"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Service Performance Assessment - Plant Maintenance",
+        "sub_category": "Assessments",
+        "description": "The Service Performance Assessment is part of the IndustryX suite of assessments and evaluates maturity across 28 Level 3 capabilities with multiple questions around strategy, people, process, policy, digital enablement and sustainability.",
+        "challenge": "Challenges in creating a value agenda and implementation blueprint.\nDifficulty in identifying, qualifying, and quantifying improvements.\nInefficiencies in Service function operations\nLack of comprehensive view of Service function capabilities.",
+        "outcome": "Comprehensive view of Service function capabilities.\nCreation of implementation blueprint.\nIdentification of areas for improvement.\nQuantification of potential value agenda.",
+        "links": {
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/a72"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Ready to Adopt AI at Scale",
+        "sub_category": "Assessments",
+        "description": "This survey is not about understanding your readiness to adopt existing developments in AI today, but about understanding the readiness and adaptability you have in your system for change for the future.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "Operational Technology Assessment",
+        "sub_category": "Assessments",
+        "description": "The OT assessment is about recording all the solutions (applications, tools, physical logbooks, etc.) used to enable the plant’s operation. It should take you around 5-10 minutes to provide answers for each recorded application.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "Energy Operations Maturity Assessment",
+        "sub_category": "Assessments",
+        "description": "The Assessment aims at evaluating the digital maturity across the organization by identifying the degree of implementation of different digital technologies along with providing a framework to select right areas to implement digital initiatives.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "Automation CoE",
+        "sub_category": "Assessments",
+        "description": "The Enterprise Automation Capabilities And Tools (EnACT) Assessment helps measure client maturity in terms of organizational capabilities needed to run automation at scale and drive maximum business impact.",
+        "challenge": "Inability to scale automation\nInsufficient business impact\nLack of organizational capabilities\nLimited automation maturity",
+        "outcome": "Enhanced organizational capabilities\nImproved automation maturity assessment\nIncreased business impact\nScalable automation solutions",
+        "links": {
+          "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1luOXRyS0p1dDY5Qjg1VlpoNUU3Mkx6Wmw2aGRYcDU5cThjNGtFc2c9PQ%3D%3D",
+          "Stage 0": "https://kxdocuments.accenture.com/Contribution/be40a467-95b9-421c-8db4-d0b3790ecb29"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Waste Management Maturity Assessment",
+        "sub_category": "Assessments",
+        "description": "Waste Management Maturity Assessment is a cloud-based evaluation of the core waste management capabilities at an enterprise level to understand client’s current vs. desired waste management capabilities.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "Capability Assessment Model for Natural Resources",
+        "sub_category": "Assessments",
+        "description": "CAMs provide a qualitative assessment of practices within each process, describing the different levels of maturity of business processes, ranging from basic to advanced and from leading to emerging. Business processes are assessed across three key dimensions: People, Process, and Technology",
+        "challenge": "Low level of digital enablement\nLow process maturity\nneed for process prioritization & improvement",
+        "outcome": "As-Is vs To-Be comparison of business processes\nAssessment of current process capabilities\nAugmenting process re-engineering\nImproving efficiency and consistency of processes",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "Autonomous Robotic Systems Capability Assessment",
+        "sub_category": "Assessments",
+        "description": "The Robotic Capability Assessment is part of the IndustryX suite of assessments and is a simple diagnostic tool to evaluate the current robotics capability at a client.",
+        "challenge": "Difficulty in evaluating robotics readiness\nInconsistent assessment of robotics maturity\nLack of clear roadmap for robotics implementation\nLimited understanding of current robotics capability.",
+        "outcome": "Clear understanding of robotics capability\nIdentification of areas for improvement\nImproved robotics maturity assessment\nRoadmap for robotics implementation",
+        "links": {
+          "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabFU5NE5yVEx2d3g1dm4zMjNodXk2OTdHc3l2Q3lWaTBPdz0%3D",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/8b18fd5a-a506-4fe8-973a-74ab292a2900"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Enterprise Technology Blueprint for Natural Resources",
+        "sub_category": "Enterprise Technology Blueprints (ETB)",
+        "description": "Enterprise Technology Blueprint for Natural Resources highlights industry context, challenges, technology trends, enterprise architecture approach with architecture framework, guiding principles with ecosystem overlay for Metals and Mining.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      }
+    ],
+    "enterprise_assets": [],
+    "solution_specific_assets": [
+      {
+        "name": "Accenture Industrial Intelligence Suite (AIIS)",
+        "sub_category": "Data/AI",
+        "description": "Current released version of the Accenture Industrial Intelligence Suite platform.",
+        "challenge": "Inability to drive business growth.\nInefficient decision-making processes.\nLack of valuable insights for manufacturers.\nLimited data analysis capabilities",
+        "outcome": "Improving reliability of equipment: Improvement in MTBF\nImproving reliability of equipment: Reduction of production deferment\nIncreasing yield & throughput of industrial plants: Reduction of wastage\nReducing energy and carbon intensity in plants",
+        "links": {
+          "Asset demo": "https://mediaexchange.accenture.com/media/t/1_up1xdms4",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/423b3ee9-6709-4a4e-935f-9b48f5edf692"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Intelligent Fleet Management",
+        "sub_category": "Industry X",
+        "description": "An intelligent fleet management solution for both conventional _x000B_and electric vehicles that enables fleet owners and fleet users alike to capture and analyse vehicle data in real time to help _x000B_make smarter decisions about their business.",
+        "challenge": "Difficulty in making informed business decisions\nInability to capture and analyze vehicle data effectively\nInefficient fleet management for conventional and electric vehicles.\nLack of real-time vehicle data analysis.",
+        "outcome": "Enhanced decision-making capabilities through data analysis\nImproved fleet management for both conventional and electric vehicles\nReal-time vehicle data analysis and capture\nSmarter business decisions for fleet owners and users",
+        "links": {
+          "Asset URL": "https://mediaexchange.accenture.com/media/t/1_o09bgnj2",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/5fd11e27-5098-45a9-9d28-71155580c9bf"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Manufacturing Execution System (MES) Accelerators",
+        "sub_category": "Industry X",
+        "description": "Our MES/MOM Accelerators consist of designs, templates, tools, code and frameworks to accelerate the implementation of MES/MOM implementation projects. This includes MES implementations covering Aveva, SAP DM, Apriso, Werum, Parsec, and MBR Factory.",
+        "challenge": "Improve operational performance, compliance, & increase plant-to- enterprise interoperability",
+        "outcome": "Real-Time Visibility into the Supply Chain and Resource Utilization\nRich Datasets for Analytics and Continuous Improvement",
+        "links": {
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/ca232798-3158-4524-86f1-8a9f31b06d6f"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "mySecurity for OT: Operational Technology Incident Response (OTIR) Mobile Incident Platform (MIP)",
+        "sub_category": "Technology - Cybersecurity",
+        "description": "The OTIR MIP is a deployable collection of hardware and software used by OT incident responders to prepare for, collect, and analyze security incidents within customer environments.",
+        "challenge": "Inadequate equipment for harsh environments.\nInefficient safety protocols.\nInsufficient cybersecurity threat detection\nLimited situational awareness",
+        "outcome": "Better situational awareness with ELK and Suricata\nEnhanced durability with hardened laptops\nImproved threat detection with Malcolm OS\nIncreased safety with PPE",
+        "links": {
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/1d6eaa64-5d9c-4095-9f3d-d5507d6e37ab"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "mySecurity for Managed Detection & Response: Adaptive MxDR",
+        "sub_category": "Technology - Cybersecurity",
+        "description": "End-to-end detection and response offering that provides 24x7 security operations for enterprise infrastructure across multi-cloud, OT, and IoT, using threat hunting, generative AI, custom analytics, and pre-built industry-tailored content.",
+        "challenge": "Inadequate threat detection and response capabilities.\nInefficient incident response processes\nLack of industry-specific threat intelligence\nLimited visibility across multi-cloud, OT, and IoT environments",
+        "outcome": "Continuous threat detection and response in 85+ countries\nFaster time-to-value with Accenture's Content Factory\nProactive defense against advanced adversaries\nSeamless integration with existing technology stacks",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_117jzhv5",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/a4eebd4d-3038-414c-8017-411d248c59b0"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "mySecurity for OT: OT Cyber Fusion Center Co-Innovation Lab",
+        "sub_category": "Technology - Cybersecurity",
+        "description": "The OT Cyber Fusion Center Co-Innovation Lab is a risk-free setting to innovate, stage and test the security solutions that protect operational technology (OTk) and related assets from cyber-attacks.",
+        "challenge": "How can we perpetually enhance our cyber-physical defense strategy?\nIs it feasible to bolster defenses without interrupting business momentum?\nWhat's the roadmap to extend protection across all cyber-physical systems?\nWhere can we uncover hidden vulnerabilities in our cyber-physical systems?",
+        "outcome": "Deploy holistic security solutions, ensuring comprehensive landscape protection.\nIlluminate and address system vulnerabilities, fortifying cyber resilience.\nImplement robust defenses, preserving uninterrupted operational flow\nIterative, cutting-edge security enhancements through continuous innovation.",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_2d6ubir7",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/3d8f3fdd-2dd7-4cb9-b533-74c387051162"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "mySecurity for Cyber Strategy: Integrated Regulatory and Controls Framework",
+        "sub_category": "Technology - Cybersecurity",
+        "description": "Harmonized set of cybersecurity requirements across global cyber regulations and industry frameworks. ​",
+        "challenge": "Inconsistent risk management approaches across the organization\nInefficient compliance processes\nLack of proactive risk culture\nRedundancies in regulatory requirements and internal controls",
+        "outcome": "Consistent approach to risk management\nEnhanced organizational compliance and efficiency\nFostering a proactive risk culture\nMinimized risks and reduced redundancies.",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/1_r1zb23uq",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/2455e94c-6bd2-4686-b7d4-ea1a380ec64f"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "mySecurity Diagnostic for Cyber Resilience (CRD)",
+        "sub_category": "Technology - Cybersecurity",
+        "description": "An inside-out view of the internal attack surface, cyber risks, and control validation using real threat tradecraft and techniques, industry frameworks, and the technical landscape across on-prem, OT, and cloud.",
+        "challenge": "Inconsistent data collection across technology environments.\nInefficient methodology for data collection.\nLack of technical accelerators for data analysis\nSlow analysis for M&D due diligence and post-legal day 1 reviews",
+        "outcome": "Accelerated analysis for M&D due diligence\nEnhanced methodology for data collection and analysis\nImproved data collection across technology environments\nSupport for post-legal day 1 reviews with Version 2.0",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_s6oq8zkl",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/6fa89079-93fe-4936-b163-518e479c8014"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Transformation GPS",
+        "sub_category": "Talent & Organization",
+        "description": "Predictive and prescriptive analytics tool and platform to evaluate an organization's change readiness on transformation programs.",
+        "challenge": "Non-availability of benchmarking data to evaluate performance & scalability metrics\nUnable to identify concerns, limiting corrective action.",
+        "outcome": "Maps stakeholder dynamics via a 33Bn-point transformation model.\nMitigate hidden risks through sense-and-respond course correction\nRecommend the highest-probability action sequence\nUnleash hidden insights based on pattern recognition",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Skills.AI For Talent & Skilling",
+        "sub_category": "Talent & Organization",
+        "description": "An AI and Generative AI powered suite of solutions that leverages a proprietary skills ontology, labor market & industry benchmarking, skill gap assessments and more to develop talent strategy and upskilling recommendations for organizations.",
+        "challenge": "Difficulty in identifying skill gaps\nInaccurate talent strategy.\nInefficient workforce analysis\nLimited insights into workforce talent.",
+        "outcome": "Accelerated talent strategy development.\nComprehensive labor market analysis.\nCustom workforce insights.\nImproved talent matching and mobility",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+        },
+        "is_genai": true
+      }
+    ],
+    "delivery_platforms": []
+  },
+  "asset_summary": {
+    "total_assets": 22,
+    "by_category": {
+      "Foundation Assets": 12,
+      "Solution Specific Assets": 10
+    }
+  },
+  "kx_documents": []
+}

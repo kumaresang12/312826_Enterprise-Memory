@@ -1,0 +1,180 @@
+{
+  "slug": "digital-core-transformation-for-comms",
+  "name": "Digital Core Transformation for Comms",
+  "uid": "b105f30c-3610-46ac-aec4-eea300d904e8",
+  "description": "Accenture's Digital Core Transformation for Comms Assets and Platforms offer a comprehensive solution to tackle significant challenges faced by Communication Service Providers (CSPs), including reducing Technical and Enterprise debt that hamper productivity, financial sustainability, and innovation. The assets in the collection leverage Cloud, Data, Generative AI (GenAI), and APIs to automate and enhance processes, fostering a thriving and innovative Digital Core.",
+  "narrative": {
+    "business_context": "The telecom industry is undergoing a seismic shift, driven by rapid technological advancements and evolving customer expectations. Fierce competition and the rise of cloud and OTT services are compelling telecoms to rethink their strategies through strategic realignments, mergers, and restructurings. Communication Service Providers (CSPs) are leveraging 5G and cloud computing to create innovative value chains and deliver comprehensive B2B and B2B2X solutions, while enhancing product lifecycle management through automation. However, significant debt and declining revenues hinder their ability to drive widespread transformation. To overcome these challenges, CSPs must invest in high-growth markets and form strategic industry partnerships to share costs and expertise. Operational efficiency is crucial, with automation and advanced technologies reducing expenses and accelerating new product launches. Agile methodologies will streamline decision-making and enhance customer value delivery.To address their debt comprehensively, CSPs need to:1. Build Radical Simplification: Adopt lean, automated, and cost-effective operations by streamlining processes and automating routine tasks, fostering a culture of efficiency.2. Monetize Network Investments: Explore new revenue streams by developing a multi-tenant ecosystem that enables innovative partnerships and diverse products, extending beyond traditional connectivity to include future home solutions and connected industry verticals.\nDigital Core Transformation for Comms Measurable Outcomes: Companies that pursue Total Enterprise Reinvention are nearly 2x more likely to be highly successful in delivering on their value case than Transformers and 8x more likely than Optimizers.Source: Accenture: Total Enterprise Reinvention Report Ecosystem Partnerships: Consolidate vendor relationships, form strategic cloud partnerships, and co-create new products and services. Leverage data and partner services to enable a digital marketplace and embrace a decoupled architecture API-oriented approach to connect demand and supply effectively. IT Technology Stack: Implement a clear IT modernization strategy, including decoupling traditional connectivity value chains, adopting SaaS and microservices-based architecture, and modernizing data platforms. Implementing Modern engineering practices can accelerate product development cycles, enabling quicker response to market demands. Drive digital transformation with seamless technology integration by leveraging core differentiators in Data/AI, GenAI, Cloud, Security, and Sustainability. Outcomes and Measurements: Implement an iterative IT portfolio optimization process to reduce maintenance costs, establish transparent spend tracking for innovation across departments, and define a comprehensive framework to measure value creation across the organization. Operating Model: Transition from vendor management to an engineering focus on data, cloud, product design, and engagement.",
+    "solution_overview": "According to an Accenture Survey, Communication Service Providers (CSPs) saw technical debt - defined as the proportion of legacy IT within their total IT spend for 2023 - averaging at a significant 56%. This hefty percentage presents substantial barriers to achieving productivity, financial sustainability (due to elevated costs), and innovation.In an effort to transform their IT landscapes over the past decade or more, CSPs have pivoted towards new business models, embraced novel architectures, and assimilated acquisitions. Despite these measures, the resulting diversification of IT systems has amplified the issue of technical debt. As an unfortunate consequence, many of their initiatives have failed in delivering meaningful returns or achieving sought-after business outcomes.The path to progress lies in an all-encompassing enterprise reinvention coupled with a radical simplification. Addressing the 'Enterprise Debt', by seamlessly unifying all business functions, is of utmost importance. This process should harness the power of cutting-edge tools like data, GenAI, and APIs to lead the charge on automation and intelligent processes. It must also involve customers and partners into the value chain, thereby shaping a thriving and innovative Digital Core.\nOperating Model Release cycle time: can be reduced between 25-30% applying modern engineering practices (Frictionless, DevSecOps, SW simulation, etc.).Operational efficiency: improvement 30-40% leveraging cloud data-driven insights.Business value delivered: increased by 20-25% adopting an agile operating model. IT & Architecture Cost Reduction: 20-40% (over Core IT systems) via transforming and simplifying Business Support systems towards cloud-native, AI-driven, composable components fully embracing standardization and automation.Revenue increase: 5-10% leveraging on partner product onboarding/bundling and API monetization. Overall In the past few decades, Communication Service Providers (CSPs) have transitioned their service spectrum from fundamental connectivity provisions to considerably more complex communication offerings. Regrettably, they often overlooked crucial transformations to their IT infrastructure, culminating in an accumulation of both organizational and technical debts - a phenomenon referred to as Enterprise Debt.Enterprise Debt stems from the layered addition of disparate, often duplicated architectures over the years, coupled with unsuccessful integration efforts following mergers and acquisitions. These shortcomings compromise the agility and efficiency of CSPs. Despite numerous attempts at IT transformation, most CSPs have been unable to effectively address these persistent issues, giving rise to big, unsuccessful initiatives thwarting vital business goalsToday, however, CSPs stand before an opportunity to facilitate this transformation towards a novel digital core blueprint.",
+    "unique_value_proposition": "In the quest to reduce accumulated organizational debt, revolutionize internal operations, and expand their established communication service portfolio, CSPs must undertake a series of initiatives to modernize their Business, IT, and Operations. To aid in this endeavor, Accenture has devised an integrated framework designed to assist CSPs with their comprehensive enterprise reinvention and simplification. We have meticulously crafted a suite of solutions designed to expedite the incorporation of modern architecture. This is achieved by leveraging cloud-based solutions and composable patterns, catalyzing the transformation of their operational model into a value-led organization, and developing the capabilities necessary to effectively monetize network investments. Furthermore, our solutions facilitate sustainable co-innovation with leading-edge tech companies and ecosystem partners. As such, our holistic framework, backed by pragmatic solutions, chart a clear, strategically-aligned path for CSPs to navigate their journey towards digital transformation.\nDigital Core - Digital Decoupling “Digital Decoupling” is the first of six Tech Principles, separating digital transformation from legacy constraints. It spans technology, operations, & business, focusing on Speed-to-Value in new initiatives while protecting existing investments. Decoupling enables faster feature deployment, reduces legacy dependencies, and enhances customer experiences through microservices & APIs. Multispeed approach supports both B2B & B2C segments, driving customer experience & business model transformation. HFS Horizon Telecom Service Providers 2025 - One Pager Telco Cloud/Platform Operating Model Telco Cloud Operating Model Enablement: Accenture has crafted bespoke assets and solutions intended to catalyze Operating Model transformations within the Communications Industry. This equips Telcos to evolve from vendor management-centric to engineering-focused organizations, with a distinct emphasis on data, cloud, products, and engagement. These assets empower Telcos to innovate, concentrating on building unique IPs and facilitating ubiquitous automation across their business and technology processes. The Cloud Maturity Assessment Survey, an intuitive, web-based tool, aids CSPs in conducting an exhaustive review and evaluation of their digital product and service delivery capabilities. This tool judges their current state of maturity in terms of cloud readiness, productivity, and effectiveness, furnishing insights into potential areas of enhancement. The analysis's findings are key to formulating a well-informed, streamlined approach to cloud transformation. Telco Platform Operating Model: Accenture is equipped to assist CSPs in their transformation journey as a strategic ally, enabling them to evolve into more agile and streamlined organizations. We target areas of underdeveloped maturity and skills shortage, fostering robust, industrialized teams.",
+    "implementation_capabilities": "The solution offers a strategic, value-driven approach to support solutions for Telco clients in their transformation journey, leveraging proven methodologies, cutting-edge technologies, data and AI to enhance operational excellence and customer experience. It is structured as a modular framework that includes outcome-based operating model, digital decoupling, talent strategy for upskilling, and Core-IT BSS and OSS modernization.\nTransform application portfolios by rearchitecting, refactoring, or reimagining them, accelerate cloud adoption, and deliver enhanced value through modern, scalable, and efficient solutions. Accelerate innovation by deploying a unified cloud data platform that democratizes information access, enables enterprise-scale analytics, and integrates powerful AI/ML capabilities—transforming raw data into actionable insights that drive measurable business outcomes Transform IT landscapes by modernizing infrastructure, accelerate performance with cloud-first strategies, and deliver resilient, scalable solutions that drive operational excellence and innovation Activate and engage people – building commitment and alignment, driving new insight and action to support continuous change. Defining the strategy and corresponding road map for client to achieve a AI & Data led transformation, includes operating model, governance model, high level architecture and cloud/ software selection Drive sustainable cloud innovation by strategically developing your workforce—balancing specialized technical expertise with broad digital fluency while implementing effective change management to capitalize on cloud capabilities and create lasting competitive advantage. Accenture Security Offerings: Comprehensive and industry-tailored security solutions and services. Helping organizations create new paths to value at speed and scale to drive exponential outcomes with data and AI. Incorporates relevant elements of our Cloud First solutions to support the client value proposition, including aspects related to cloud migration, modernization, business growth & innovation. We deliver on the promise of technology and human ingenuity. Together, we reinvention talent and work to deliver new value. Curated \"Sustainability by Design\" elements that have been incorporated into the solution approach and materials, as well as making the connections to any relevant Sustainability Services Growth Theme solutions and capabilities. Transform your business by modernizing legacy systems and mainframes with AI-powered solutions that enhance agility, reduce costs, and deliver high-performance platforms—driving measurable growth while ensuring security compliance and bridging critical skills gaps."
+  },
+  "journey_title": "Cloud Tech Core Transformation for Comms Asset-led Journey",
+  "deep_link": "https://reinventionconsole.accenture.com/new/briefcase/b105f30c-3610-46ac-aec4-eea300d904e8/preview-briefcase?mode=reader",
+  "assets": {
+    "foundation_assets": [
+      {
+        "name": "Digital Core Diagnostic",
+        "sub_category": "Assessments",
+        "description": "The Digital Core Diagnostic can be used as a qualitative high-level assessment and door opener conversation around a client’s Digital Core.",
+        "challenge": "Challenges in integrating technology and data into the operating model.\nDifficulty in determining and sourcing necessary data.\nLack of clarity on essential digital platforms and technologies.\nStruggle to prioritize actions for digital transformation.",
+        "outcome": "Alignment of components with specific solutions.\nAssessment of effort and identification of quick-win opportunities.\nClear comparison and benchmarking against peers.\nPrioritized action plan for impactful pursuits.",
+        "links": {
+          "Asset Page": "https://reinventionconsole.accenture.com/explore/asset-details/MzYyODcwNDktYzc1Zi00N2U0LWE4OTktNDAzMDIwYzliODlh/YjhiYTRhNGUtYjc0MC00YjdjLTkyM2EtNDI5OWJkOGQxZGMy/c29sdXRpb250YWJsZXQ/YjEwNWYzMGMtMzYxMC00NmFjLWFlYzQtZWVhMzAwZDkwNGU4/U29sdXRpb25Db21wb25lbnRWaWV3"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "EVI - Enterprise Transformation with Oracle Technologies - Value Case | Communications & Media",
+        "sub_category": "Value Cases (Value Trees, KPIs, EVI)",
+        "description": "The Enterprise Value Identification (EVI) asset can be leveraged to expedite value identification in Discover and Envision phase with clients, demonstrating potential value range achievable through Enterprise Transformation with Oracle Technologies.",
+        "challenge": "EVI catalogs challenges and opportunities in Enterprise Transformations with Oracle Technologies",
+        "outcome": "Clients gain increased confidence in Accenture Oracle expertise, leading to more successful project\nClients receive a detailed, customized value case that aligns expectations and increases project app",
+        "links": {
+          "Asset Link": "https://reinventionconsole.accenture.com/explore/asset-details/YmQ2NzkyNzItN2E4NS00ZTk3LWE3NTQtZDlhNjRlMjVmNzkx/MDkzYTljODEtOTFjNy00NTgzLWIyZjYtNzNjYTg1YjJkM2I0/S25vd2xlZGdlIEdyYXBo"
+        },
+        "is_genai": false
+      }
+    ],
+    "enterprise_assets": [],
+    "solution_specific_assets": [
+      {
+        "name": "Digital Omni Channel Platform",
+        "sub_category": "Communications, Media and Technology",
+        "description": "Digital Omni Channel Platform is an accelerator for the Digital Transformation journey via omni channel CX, next-generation commerce, decoupled architecture and API frameworks, in order to enable a seamless experience across all touchpoints",
+        "challenge": "Lack of seamless and optimized digital experience to meets the expectations of today's customers.",
+        "outcome": "2 - 5 %: Lift Revenue, 15 - 30 %: TCO Reduction",
+        "links": {
+          "Asset Page": "https://mediaexchange.accenture.com/media/t/1_jlmj5pn4"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "API/Microservice Generator",
+        "sub_category": "Communications, Media and Technology",
+        "description": "API/MISE-GENERATOR picks the shared libraries (where NFRs are centrally implemented) and generates the full skeleton of the MiSe enabling functional development.",
+        "challenge": "Developing complex and time-consuming microservices leading to longer time-to-market",
+        "outcome": "Development lifecycle Acceleration, NFR Standardization",
+        "links": {
+          "API/Microservice Generator Demo": "https://mediaexchange.accenture.com/media/t/1_uw8ju72m"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Real Time OSS (RT-OSS)",
+        "sub_category": "Communications, Media and Technology",
+        "description": "Accenture Real Time OSS (RT-OSS) asset is designed through our multi-years experience in delivering and orchestrating fulfillment, network deployment and diagnostic solutions for large Operators and based on open technologies and standards.",
+        "challenge": "Legacy IT need to evolve to support new service and operating model on physical and digital domain",
+        "outcome": "Enable Opex/Capex reduction through automation on core access infrastructure\nOptimize the Legacy IT stack for physical access services leveraging on cloud-based solutions",
+        "links": {
+          "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_xlebi6sa"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "AI Refinery",
+        "sub_category": "Data/AI",
+        "description": "AI Refinery is an AI foundation platform that helps companies turn raw AI technology into useful business solutions.",
+        "challenge": "Difficulty keeping up with the fast-changing AI model landscape.\nLack of a unified platform to manage scalability, cost, and risk.\nOff-the-shelf AI solutions fail to meet industry-specific needs.\nSlow realization of ROI from AI pilots and experiments.",
+        "outcome": "A unified platform provides structure to scale AI while managing cost and risk.\nCompany-specific data integration delivers specialized, industry-relevant solutions.\nPrebuilt expertise and AI agents accelerate ROI and business outcomes.\n\nSeamless model switching ensures agility in a rapidly evolving AI landscape.",
+        "links": {
+          "Asset Page": "https://reinventionconsole.accenture.com/explore/asset-details/MTZhYjIxZDUtN2JlNS00NGQ3LThlMGQtNmIxZDZjY2NjZjUy/MGZjMzllMTUtYWI1Yy00OWFhLTgwN2ItMGJiMmNiNDkxNzE2/c29sdXRpb250YWJsZXQ/YjEwNWYzMGMtMzYxMC00NmFjLWFlYzQtZWVhMzAwZDkwNGU4/U29sdXRpb25Db21wb25lbnRWaWV3"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Telco Play Lab (Salesforce)",
+        "sub_category": "Technology - Enterprise Platforms",
+        "description": "Asset for Tele communication industry comprising B2B and B2C Journeys. Built over Salesforce Communications Cloud where the Asset uses the Enterprise product Catalog, Vlocity CPQ, Digital Commerce APIs and also the Order management modules.",
+        "challenge": "Challenge to transition from a connectivity provider to an integrated business solution provider",
+        "outcome": "Simplification achieved by Catalogue rationalization and faster commercial configuration\nSimplification of sales processes and technological landscape through adoption of OOTB capabilities",
+        "links": {
+          "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_m0fvyqv6"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Transformation GPS",
+        "sub_category": "Talent & Organization",
+        "description": "Accenture Transformation GPS is a patented, analytics-based system, based on years of research and experience with actual transformation programs, which helps assess target audience data and provide change recommendations, enabling active management of large-scale tech transformations.",
+        "challenge": "How do we know if our change is on track to achieve the benefits of the program?\nHow do we know if our people are ready to absorb the changes from the transformation program?",
+        "outcome": "Provides results to identify trouble spots, and initiate appropriate corrective actions throughout.\nStronger positions are linked to higher levels of long-term EBITDA growth for enterprise-wide change\nStronger positions are linked to higher probabilities of achieving expected benefits from program.",
+        "links": {
+          "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_uymsz249"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Skills.AI For Talent & Skilling",
+        "sub_category": "Talent & Organization",
+        "description": "An AI and Generative AI powered suite of solutions that leverages a proprietary skills ontology, labor market & industry benchmarking, skill gap assessments, and more to develop talent strategy and upskilling recommendations for organizations.",
+        "challenge": "Develop a talent strategy and transformation roadmap to identify and address critical skill gaps.\nIdentify future roles and skills for a human+ AI workforce, aligning with industry AI trends & goals",
+        "outcome": "10x gains in speed to value, accelerating insights delivery from months to weeks\nCost reduction of up to 30% by upskilling in-house \nLow to no touch approach, utilizing targeted insights\nProven client satisfaction with over 40 engagements and deliveries",
+        "links": {
+          "Asset Demo": "https://reinventionconsole.accenture.com/explore/asset-details/Mzk3YTU3MzktYWEwNy00OTlhLWFiM2YtZGQ2MGJhMzA4MmFl/YmM2YzBmY2QtMjViOS00ZmVmLWJhNWYtZDA0NWQzMjY1YTdk"
+        },
+        "is_genai": true
+      }
+    ],
+    "delivery_platforms": [
+      {
+        "name": "GenWizard App Modernization",
+        "sub_category": "GenWizard",
+        "description": "GenWizard App modernization assets assist in migrating legacy applications to modern environments by enhancing architecture and upgrading platform infrastructures for better scalability, performance, and flexibility.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": true
+      },
+      {
+        "name": "GenWizard - Platform Implementation",
+        "sub_category": "GenWizard",
+        "description": "Accenture's full-suite generative AI platform for Enterprise Platforms such as SAP, Oracle, Salesforce, Workday, Connected Solutions, Pega, and others. It supports ERP practitioners to fast-track implementation with high speed, quality and certainty.",
+        "challenge": "Complex system landscape and manual assessment processes.\nInconsistent and incomplete requirement specifications.\nManual and error-prone testing and data migration.\nResource-intensive and time-consuming design and configuration.",
+        "outcome": "Comprehensive and consistent requirement specifications.\nEfficient and high-quality design and configuration.\nRapid and accurate system assessment.\nSeamless and reliable testing and data migration.",
+        "links": {
+          "Asset Page": "https://reinventionconsole.accenture.com/explore/asset-details/NjdkODU3NDctYjY5YS00NGNhLTllY2EtNDljOTkzNDkzOWVm/OWVmODE0MDctNjE3YS00OTUzLTkyY2YtYzA1YzdiNGE2ZTIy/c29sdXRpb250YWJsZXQ/YjEwNWYzMGMtMzYxMC00NmFjLWFlYzQtZWVhMzAwZDkwNGU4/U29sdXRpb25Db21wb25lbnRWaWV3"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "GenWizard - Data Modernization",
+        "sub_category": "GenWizard",
+        "description": "Migrating data, BI, ETL pipelines, and code to the cloud, establishing reusable data products, and implementing master data management, governance, and lineage for transparency and value.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": true
+      },
+      {
+        "name": "BSS heatmap w. Componentization carve-out - Process Mapper",
+        "sub_category": "GenWizard",
+        "description": "Industry’s standardized process, data model and assessment tools to identify gaps and shape the solution components.",
+        "challenge": "Lack of business processes standardization",
+        "outcome": "Assessment from 4 months (manually) to 4 weeks (automated). 30-40% reduction in solution & design\nPromote standardization and enable interoperability leveraging on TM Forum frameworks",
+        "links": {
+          "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_mi4mde4e"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "GenWizard for Salesforce",
+        "sub_category": "GenWizard",
+        "description": "myWizard AiOps for Salesforce enables proactive monitoring and alerting for issues that could possibly affect case management, user management (including user login summary, user information, user audit logs and permission sets assignment)",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      }
+    ]
+  },
+  "asset_summary": {
+    "total_assets": 14,
+    "by_category": {
+      "Foundation Assets": 2,
+      "Solution Specific Assets": 7,
+      "Delivery Platforms": 5
+    }
+  },
+  "kx_documents": []
+}

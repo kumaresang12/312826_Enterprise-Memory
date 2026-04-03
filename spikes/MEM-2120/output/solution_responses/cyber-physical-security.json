@@ -1,0 +1,118 @@
+{
+  "slug": "cyber-physical-security",
+  "name": "Cyber-Physical Security",
+  "uid": "3afaeb58-a38c-45ad-ba1f-075f89dff2a3",
+  "description": "mySecurity is our suite of strategic assets that we use to adapt our client's security foundation end-to-end to stay ahead of mounting demands. mySecurity combines the best of our assets - powered by our ecosystem partners - with a simplified narrative in order to enable you to have strategic, cross-pillar, outcome-focused conversations with your clients.",
+  "narrative": {
+    "business_context": "As operational technology (OT) and wider cyber-physical systems become more connected, they are increasingly vulnerable to cyber-attacks that can disrupt the business and harm brand image and safety. However, securing these cyber-physical systems remains a challenge as it’s perceived as adding time, cost, and complexity. A shortage of experts who have the necessary skills to secure OT and IoT without causing disruption adds to the challenge. ​\nCyber-Physical Security Video: Cyber-Physical Security Elevator Pitch - Doug Wylie 50% of asset-intensive organizations will converge their cyber, physical and supply chain security teams under one chief security officer role that reports directly to the CEO, by 2025.Source: Gartner Quick Answer: Security of Cyber-Physical Systems: Who Is In Charge? By 2027, government advisories and novel, AI-based attacks will spur 65% of organizations to embrace CPS threat modeling, up from less than 25% today.Source: Gartner - Predicts 2024: CPS Security — Turbulence Ahead Through 2025, 70% of companies will deploy cyber-physical systems protection platforms as the first step in their asset-centric security journey.Source: Gartner - Innovation Insight for Cyber-Physical Systems Protection Platforms 25% of OT devices on customer networks use unsupported systems, making them more susceptible to cyberattacks due to a lack of essential updates and protection against evolving threats.Source: Microsoft Digital Defense Report 2023 Of the 78% of IoT devices with known vulnerabilities on customer industrial control networks, 46% cannot be patched. Source: Microsoft Digital Defense Report 2023 Adapt and scale security to protect the entire landscape of cyber physical systems. Get visibility into risks to cyber physical systems across the enterprise, including connected products, IoT, and operational technology. Make security an accelerator of digital transformation across products and operations. 53% of cyberleaders say they have gaps in key talent and skills.Source: IDC FutureScape: Worldwide Utilities 2023 Predictions 70% of asset-intensive organizations will have converged their security functions across both enterprise and operational environments.Source: Gartner - Market Guide for Operational Technology Security (Aug 2022) Align the business & key stakeholders on the accountabilites, investments, and capabilities needed to mitigate risk to cyber physical systems. Cyber-Physical Security Key Client Questions How might we scale up to protect the entire landscape of cyber-physical systems? How do we find enough people with the right skills? How do we enable security to keep pace as threats grow, and as our business evolves? How do we secure legacy technology? How do we scale to keep pace with new product or infrastructure development? Operational Technology (OT) Security Ensure the safety, reliability, and security of the operational and critical infrastructure that helps build and deliver your product to your clients.",
+    "solution_overview": "Secure cyber-physical systems faster and without disruption, accelerating digital transformation and operations while enabling trust, reliability and resilience.\nAccenture Security Stage 0 Cyber-Physical Security Stage 0 Selling Security Overview Cyber-Physical Security Stage 0 日本版 Operational Technology (OT) Security Stage 0 Access all sub-offering Stage 0s Accenture Security Offerings Video: Cyber-Physical Elevator Pitch Cyber-Physical Security Tablet Summary Rapidly design and deploy a frictionless cyber-physical security program that’s purpose-built for your business and industry, enabling development and operations teams with the right tools and processes Execute a design review in as little as 2 weeks, reduce time to build and test the security program from months to weeks, and reduce deployment times by up to 70%. Adapt & scale security to protect critical cyber-physical systems at every stage of the lifecycle Monitor a broad global cyber-physical asset landscape, streamlining millions of security alerts down to the ones that matter to the business and operations. Overall Protect operational reliability and integrity by securing industrial control systems, process control systems and wider cyber-physical systems at all stages of the lifecycle to quickly detecting and responding to threats.​ Align stakeholders to understand and confidently manage emerging risks to cyber-physical systems as the business transforms Increase visibility into risk by monitoring up to 90% of the connected asset landscape. Operational Technology (OT) Security Enable the safety, reliability, and security of the operational and critical infrastructure that helps build and deliver your product to your clients.",
+    "unique_value_proposition": "As the #1 trusted partner, Accenture brings together deep expertise, innovation, and a proven track record of success to help our clients secure their cyber-physical systems with confidence.\nLeverage assets to accelerate transformation, reducing time to build and test the security program from months to weeks, and reduce deployment times by up to 70%. Reduce risk of disruption by pressure testing deployments in Cyber Fusion Centers. Operational Technology (OT) Security Ensure the safety, reliability, and security of the operational and critical infrastructure that helps build and deliver your product to your clients. Capabilities: • OT Security Advisory • OT Security Transformation • OT Security Managed Services / Operation Leveraging these experts enables clients to: -Quickly align the C-Suite and key stakeholders on the risks to cyber-physical systems and the path forward to address them -Design a cyber-physical security program that's purpose built for their business and industry -Accelerate build and transformation -Implement cybersecurity without impacting the integrity and reliability of operations Visibility into risks Get visibility into risks to cyber physical systems across the enterprise, including connected products, IoT, and operational technology. External Report: Westlands Advisory Navigator Industrial Security Consulting & Managed Services 2025 Security Strategy & Competitor Intelligence Execute a design review in as little as 2 weeks, reduce time to build and test the security program from months to weeks, and reduce deployment times by up to 70%. Accelerate digital transformation Make security an accelerator of digital transformation across products and operations. Increase visibility into risk by monitoring up to 90% of the connected asset landscape Strong ecosystem partnerships Accenture's global team includes experts with certifications and deep, hands-on understanding of technology and tools from leading vendors in operational technology security ecosystem. This enables us to design, implement, and manage a cybersecurity program that truly covers the cyber-physical asset landscape end-to-end. For many of the leading vendors including Nozomi, Fortinet, Dragos, Microsoft and ServiceNow, Accenture is the largest and most trusted partner for implementation and conducts regular exchanges with developers on knowledge and feature roadmaps. Monitor a broad global cyber-physical asset landscape, streamlining millions of security alerts down to the ones that matter to the business and operations. Security Analyst Full Reports Accenture takes a value-led approach, bringing together the security expertise, capabilities, assets, and technology needed to enable the priorities of the business.",
+    "implementation_capabilities": "Protect operational reliability and integrity by securing industrial control systems, process control systems and connected products at all stages of the lifecycle.\nOperational Technology (OT) Security Ensure the safety, reliability, and security of the operational and critical infrastructure that helps build and deliver your product to your clients. Capabilities: • OT Security Advisory • OT Security Transformation • OT Security Managed Services / Operation Security Client Stories Collection (CAL-Approved) Cyber-Physical Security Stage 0 Comprehensive portfolio of security services delivered at global scale. Accenture Cyber Intelligence - Threat Reports & Client Enablement Accenture Security Offerings Security Proposals Collection Accenture Security Offerings: Comprehensive and industry-tailored security solutions and services."
+  },
+  "journey_title": "Cyber-Physical Security Asset-led Journey",
+  "deep_link": "https://reinventionconsole.accenture.com/new/briefcase/3afaeb58-a38c-45ad-ba1f-075f89dff2a3/preview-briefcase?mode=reader",
+  "assets": {
+    "foundation_assets": [],
+    "enterprise_assets": [],
+    "solution_specific_assets": [
+      {
+        "name": "mySecurity for OT: Operational Technology Incident Response (OTIR) Mobile Incident Platform (MIP)",
+        "sub_category": "Technology - Cybersecurity",
+        "description": "The OTIR MIP is a deployable collection of hardware and software used by OT incident responders to prepare for, collect, and analyze security incidents within customer environments.",
+        "challenge": "Restoring systems to normal operations after an incident requires quick, onsite, expert response.",
+        "outcome": "MIP provides high level of flexibility, irrespective of where the incident occurs\nRapid response time, secure data collection and onsite analysis capabilities\nReduced resource requirements",
+        "links": {
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/1d6eaa64-5d9c-4095-9f3d-d5507d6e37ab"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "mySecurity for Cyber Resilience: REACT (Remote Evidence Acquisition & Collection tool ) and IRPN (Incident response processing nodes)",
+        "sub_category": "Technology - Cybersecurity",
+        "description": "REACT and IRPN comprises Accenture Security's customer-facing incident response platform. It provides a unified view of incident response data via a single interface. REACT/IRPN bring the data to the analyst, not vice versa.",
+        "challenge": "Lack of an unified view of incident response data, threat hunting, and cyber resilience.",
+        "outcome": "Collection at speed and scale (10K+ nodes currently supported with plans to scale to 100k nodes)\nProvides near instant insights into active and latent threats and cyber hygiene issues\nSingle platform to collect, analyze, and present incident response data\nSupport for incident responses and compromise assessments in OT environments",
+        "links": {
+          "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_dxgj9ywy",
+          "REACT Documentation (access controlled)": "https://alm.accenture.com/wiki/login.action?os_destination=%2Fpages%2Fviewpage.action%3FpageId%3D505186137"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "mySecurity for Managed Detection & Response: Adaptive MxDR",
+        "sub_category": "Technology - Cybersecurity",
+        "description": "Accenture MxDR integrates Google's Chronicle Security operations suite with Accenture's Industry Content library for automated Adaptive Threat Detection and Response",
+        "challenge": "Data continues to move out of the trusted corporate network\nEverchanging threat landscape\nEvolving challenges with too many alerts, limited visibility, skills and resources gaps\nSOC services are one-size-fits-all, static and are difficult to integrate and automate",
+        "outcome": "By bundling, we remove the burden of buying and maintaining technology and retaining talent\nMaximize investment by avoiding costly rip & replace business models, accelerating time to value\nRapidly lower security risk through increased coverage across the entire enterprise infrastructure\nRespond to cyber threats in minutes, not hours or days",
+        "links": {
+          "Demo": "https://mediaexchange.accenture.com/media/1_v79cwyiq",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/86f985f8-12f4-4d50-ba5d-d138d07258f7"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "mySecurity for OT: OT Cyber Fusion Center Co-Innovation Lab",
+        "sub_category": "Technology - Cybersecurity",
+        "description": "The OT Cyber Fusion Center Co-Innovation Lab is a risk-free setting to innovate, stage and test the security solutions that protect operational technology (OTk) and related assets from cyber-attacks.",
+        "challenge": "Developing, enhancing, staging, and testing OT security capabilities can cause production outages",
+        "outcome": "Arrive with tools already configured and deployed and leave with a tailored, proven strategy\nCustomize IT/OT integrations free of risk in our move-in-ready secure bay access lab\nDevelop, enhance, stage and test with fully functional control systems and equipment\nTest OT/ICS defenses without purchasing the technology",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_2d6ubir7",
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/3d8f3fdd-2dd7-4cb9-b533-74c387051162"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "mySecurity for Operational Technology: OT Landing Zone",
+        "sub_category": "Technology - Cybersecurity",
+        "description": "A virtual environment for managing operational technology security from one place. It provides strong protection and local control across all sites, while allowing operations to continue even if the connection is lost.",
+        "challenge": "Cyber attacks result in prolonged outages and compromised data integrity \nSecurity skill gaps result in operational disruptions & lengthy recovery times\nStranded data: Valuable production data can’t reach AI/ML tools in the cloud \nTechnical debt: Unpatched vulnerabilities make legacy systems easy targets for attacks",
+        "outcome": "Accurate, up-to-date inventory of all assets and their status\nCentralized management of identity and multi-factor authentication\nContinuous monitoring of network traffic\nReal-time visibility of configuration compliance and patch management",
+        "links": {
+          "Stage 0": "https://kxdocuments.accenture.com/contribution/d9876fa4-750f-4257-8968-d93748f18733"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Cybersecurity Insights Portal",
+        "sub_category": "Technology - Cybersecurity",
+        "description": "Cybersecurity Insights Portal offers a centralized view of Accenture's Managed Security Services currently in use at the client.",
+        "challenge": "Complex landscape hinders value communication of security initiatives\nDifficulty in assessing security posture due to scattered information sources\nOverprovisioning and redundancy caused by multiple security offerings in various domains",
+        "outcome": "Customize views of trends and KPIs for personas, highlighting business value\nEstablish a centralized view of KPIs across the security organization\nVisualize security metrics across domains for improved understanding",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "mySecurity for OT: Renewables Cyber Range and Co-Innovation Lab",
+        "sub_category": "Technology - Cybersecurity",
+        "description": "The Renewables Cyber Range and Co-Innovation Lab and Show Center",
+        "challenge": "Advanced Cyber Threats,\nOperational Risks,\nFragmented Cybersecurity,\nLack of Safe Testing",
+        "outcome": "Comprehensive Protection,\nSafe Testing,\nEfficient Orchestration, \nContinuous Innovation",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_29il3pea",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/81b70869-0679-4ab0-952c-92a216ad1ded"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "mySecurity for OT: Consequence Driven Cyber Risk Assessment",
+        "sub_category": "Technology - Cybersecurity",
+        "description": "This consequence-driven cyber-risk assessment methodology, minimizes the subjectivity of the assessment and allows a high degree of automation making it suitable for its use on cyber-physical environments.",
+        "challenge": "Identify opportunities to strengthen capabilities.\nUnderstand effectiveness of client's current security measures.\nUnderstand operational consequences and business impacts in the client's environments.",
+        "outcome": "Recommended opportunities to reduce risk.\nRisk levels in accordance with context of systems under consideration and potential business impact.\nViable threats to the environment given effectiveness of current security controls implementation.",
+        "links": {
+          "Consequence Driven Cyber Risk Assessment": "https://kxdocuments.accenture.com/contribution/4814b34f-b86d-4c3f-b0dd-319bad92644f"
+        },
+        "is_genai": false
+      }
+    ],
+    "delivery_platforms": []
+  },
+  "asset_summary": {
+    "total_assets": 8,
+    "by_category": {
+      "Solution Specific Assets": 8
+    }
+  },
+  "kx_documents": []
+}
