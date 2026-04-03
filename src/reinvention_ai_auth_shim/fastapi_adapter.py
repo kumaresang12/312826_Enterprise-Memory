@@ -83,9 +83,10 @@ class AuthShimMiddleware(BaseHTTPMiddleware):
         except HTTPException as exc:
             return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
         except ValueError as exc:
+            logger.exception("Token validation failed in AuthShimMiddleware")
             return JSONResponse(
                 status_code=status.HTTP_401_UNAUTHORIZED,
-                content={"detail": str(exc)},
+                content={"detail": "Invalid Bearer token"},
                 headers={"WWW-Authenticate": "Bearer"},
             )
 
@@ -112,8 +113,9 @@ def get_token_claims(
     except HTTPException:
         raise
     except ValueError as exc:
+        logger.exception("Token validation failed in get_token_claims")
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail=str(exc),
+            detail="Invalid Bearer token",
             headers={"WWW-Authenticate": "Bearer"},
         ) from exc
