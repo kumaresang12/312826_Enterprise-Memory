@@ -161,7 +161,7 @@ class ProjectsTable(Base):
             "classification_context",
             "language",
             unique=True,
-            postgresql_where=text("status = 'ACTIVE'"),
+            postgresql_where=text("project_status = 'ACTIVE'"),
         ),
     )
 
@@ -173,7 +173,8 @@ class ProjectsTable(Base):
     language = Column(String, nullable=False, default="EN")
     milvus_collection_name = Column(String, unique=True, nullable=False)
     embedding_dimension = Column(Integer, nullable=False, default=1024)
-    status = Column(String, nullable=False, default="ACTIVE")
+    project_status = Column(String, nullable=False, default="ACTIVE")
+    purged_at = Column(DateTime, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 
