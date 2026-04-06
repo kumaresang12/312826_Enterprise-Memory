@@ -501,7 +501,7 @@ class PurgeService:
                 text(
                     """
                     SELECT project_init_ttl_days, rag_latest_ttl_days, rag_non_latest_ttl_days
-                    FROM tenant_configs
+                    FROM em_tenant_configs
                     WHERE tenant_id = :tenant_id
                       AND LOWER(classification_context) = LOWER(:classification_context)
                     """
@@ -532,7 +532,7 @@ class PurgeService:
                 text(
                     """
                     SELECT purge_enabled
-                    FROM tenant_configs
+                    FROM em_tenant_configs
                     WHERE tenant_id = :tenant_id
                       AND LOWER(classification_context) = LOWER(:classification_context)
                     """

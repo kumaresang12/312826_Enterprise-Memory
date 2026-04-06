@@ -1247,10 +1247,10 @@ async def initialize_project(
 
     This endpoint provisions an isolated enterprise memory space for a project and enforces
     referential integrity. The (tenant-id, classification-context) pair must exist
-    in tenant_configs before a project can be created.
+    in em_tenant_configs before a project can be created.
 
     Processing flow:
-    1. Validates that (tenant-id, classification-context) exists in tenant_configs
+    1. Validates that (tenant-id, classification-context) exists in em_tenant_configs
     2. Checks for duplicate projects (same name + tenant + context + language)
     3. Generates a unique project_id and Milvus collection name
     4. Creates a dedicated Milvus collection for the project
@@ -1261,9 +1261,9 @@ async def initialize_project(
 
     Error responses:
     - 400: Missing required fields or invalid input
-    - 404: Tenant configuration not found. Register the tenant in tenant_configs first.
+    - 404: Tenant configuration not found. Register the tenant in em_tenant_configs first.
     - 409: Duplicate project with identical name, tenant, context, and language already exists.
-    - 422: (tenant_id, classification_context) violates the foreign key constraint on the projects table.
+    - 422: (tenant_id, classification_context) violates the foreign key constraint on the em_projects table.
     - 500: Milvus collection creation failed or unexpected database error.
     """
     try:
@@ -1298,7 +1298,7 @@ async def initialize_project(
     except ValueError as ve:
         error_msg = str(ve)
         # Distinguish FK / tenant-not-found errors (422) from duplicate project errors (409)
-        if "does not exist in tenant_configs" in error_msg:
+        if "does not exist in em_tenant_configs" in error_msg:
             logger.error(f"FK violation in project init: {error_msg}")
             raise HTTPException(status_code=422, detail=error_msg)
         logger.error(f"Duplicate project error in project init: {error_msg}")
