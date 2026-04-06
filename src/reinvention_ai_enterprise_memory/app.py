@@ -167,6 +167,27 @@ def _touch_ingestion_versions_task(
         repo.close()
 
 
+def _validate_no_duplicate_document_ids(document_ids: list[str], source_field: str) -> None:
+    """Reject duplicate document_ids within the same ingestion request."""
+    normalized_ids = [doc_id.strip().lower() for doc_id in document_ids if doc_id]
+    seen: set[str] = set()
+    duplicates: set[str] = set()
+
+    for doc_id in normalized_ids:
+        if doc_id in seen:
+            duplicates.add(doc_id)
+        seen.add(doc_id)
+
+    if duplicates:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"Duplicate document_id values are not allowed in the same ingestion request "
+                f"for '{source_field}': {sorted(duplicates)}"
+            ),
+        )
+
+
 @app.post("/v1/ingestions", response_model=IngestionResponse)
 async def create_ingestion(
     background_tasks: BackgroundTasks,
@@ -283,6 +304,7 @@ async def create_ingestion(
                         )
                     filename = mapping.get("filename")
                     doc_id = mapping.get("document_id")
+                    validated_doc_id = None
                     if not filename:
                         raise HTTPException(
                             status_code=400,
@@ -296,7 +318,7 @@ async def create_ingestion(
                                 status_code=400,
                                 detail=f"Invalid document_id format in mapping: {doc_id}. Must be valid UUID."
                             )
-                    mapping_dict[filename] = doc_id
+                    mapping_dict[filename] = validated_doc_id
                 # Validate all uploaded files have a mapping
                 uploaded_filenames = {f.filename for f in files}
                 mapped_filenames = set(mapping_dict.keys())
@@ -314,6 +336,10 @@ async def create_ingestion(
                     )
                 # Build document_id_list in the same order as files array
                 document_id_list = [mapping_dict.get(f.filename) for f in files]
+                _validate_no_duplicate_document_ids(
+                    [doc_id for doc_id in document_id_list if doc_id is not None],
+                    "document_list",
+                )
                 # Count amendments vs new documents
                 amendments_count = sum(1 for doc_id in document_id_list if doc_id is not None)
                 new_docs_count = len(document_id_list) - amendments_count
@@ -347,6 +373,8 @@ async def create_ingestion(
                         status_code=400,
                         detail=f"Invalid document_id format: {doc_id}. Must be valid UUID."
                     )
+
+            _validate_no_duplicate_document_ids(document_id_list, "document_id")
             
             logger.info(f"Legacy position-based mode: {len(document_id_list)} document ID(s) provided")
 
