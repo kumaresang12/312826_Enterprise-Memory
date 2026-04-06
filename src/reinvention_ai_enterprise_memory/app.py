@@ -313,11 +313,6 @@ async def create_ingestion(
                     # Validate document_id format if provided (null/None means new document)
                     if doc_id is not None:
                         validated_doc_id = InputValidator.validate_ingestion_id(doc_id)
-                        if not validated_doc_id:
-                            raise HTTPException(
-                                status_code=400,
-                                detail=f"Invalid document_id format in mapping: {doc_id}. Must be valid UUID."
-                            )
                     mapping_dict[filename] = validated_doc_id
                 # Validate all uploaded files have a mapping
                 uploaded_filenames = {f.filename for f in files}
@@ -368,11 +363,6 @@ async def create_ingestion(
             # Validate each document_id format
             for doc_id in document_id_list:
                 validated_doc_id = InputValidator.validate_ingestion_id(doc_id)
-                if not validated_doc_id:
-                    raise HTTPException(
-                        status_code=400,
-                        detail=f"Invalid document_id format: {doc_id}. Must be valid UUID."
-                    )
 
             _validate_no_duplicate_document_ids(document_id_list, "document_id")
             
@@ -520,13 +510,14 @@ async def create_ingestion(
 
         except HTTPException as he:
             logger.error(f"HTTP error in batch ingestion: {he!s}")
-            raise he
+            raise
         except Exception as e:
             logger.error(f"Error in batch ingestion: {e!s}", exc_info=True)
             raise HTTPException(status_code=500, detail=f"Internal server error: {e!s}")
         finally:
             batch_service.close()
-        raise he
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error in create_ingestion: {e!s}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Internal server error: {e!s}")
