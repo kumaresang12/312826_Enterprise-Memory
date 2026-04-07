@@ -25,17 +25,6 @@ class RetrievalRequest(BaseModel):
     """Request model for document retrieval"""
 
     search_query: str = Field(..., description="User's search query")
-    next_token: int | None = Field(
-        default=1,
-        ge=1,
-        le=100,
-        description=(
-            "1-based page number for pagination. "
-            "Maximum value is 100 — requests beyond page 100 are rejected to prevent "
-            "runaway pagination and excessive memory usage. If your result set requires "
-            "more than 100 pages, reduce chunk_limit or narrow the search query."
-        ),
-    )
     ingestion_id: str | None = Field(
         default=None,
         description="Optional upload-level ingestion_id to filter by all documents in that upload/batch",
@@ -70,16 +59,6 @@ class RetrievalRequest(BaseModel):
         ),
     )
 
-    @field_validator("next_token")
-    @classmethod
-    def validate_next_token(cls, v: int | None) -> int | None:
-        if v is not None and v > 100:
-            raise ValueError(
-                f"next_token={v} exceeds the maximum allowed page number of 100. "
-                "Please reduce chunk_limit or refine the search query to narrow results."
-            )
-        return v
-
 
 class ChunkResult(BaseModel):
     """Individual chunk result"""
@@ -109,9 +88,6 @@ class RetrievalResponse(BaseModel):
 
     search_query: str
     total_results: int
-    current_page: int
-    chunks_per_page: int
-    total_pages: int
     chunks: list[ChunkResult]
     metadata: dict[str, Any] = {}
     llm_response: str | None = Field(

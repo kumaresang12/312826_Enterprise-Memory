@@ -542,7 +542,6 @@ class IngestionService:
             # For now, assign default topic to all chunks
             for i, chunk in enumerate(chunks):
                 chunk["topic_id"] = 0  # Use integer 0 for default topic
-                chunk["topic_name"] = "General"
 
             total_topics = len(
                 set(chunk.get("topic_id") for chunk in chunks if chunk.get("topic_id"))
@@ -569,7 +568,7 @@ class IngestionService:
 
             success = vector_store.store_embeddings(
                 ingested_chunks_id=ingested_chunks_id,
-                chunks=chunks,  # Now has chunk_id, chunk_text, chunk_embedding, topic_id, topic_name
+                chunks=chunks,  # Now has chunk_id, chunk_text, chunk_embedding, topic_id
                 tenant_id=tenant_id,
                 classification_context=classification_context,
                 language=language,
