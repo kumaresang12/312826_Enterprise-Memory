@@ -69,6 +69,15 @@ class RetrievalRequest(BaseModel):
             "The selected SA slug is returned in the response's selected_sa field."
         ),
     )
+    arc_retrieval: bool = Field(
+        default=False,
+        description=(
+            "Enable ARC solution retrieval. "
+            "When true, performs LLM-based selection from top vector search candidates "
+            "to identify the best-matching ARC solution. "
+            "The full solution JSON is returned in the response's arc_solution field."
+        ),
+    )
 
     @field_validator("next_token")
     @classmethod
@@ -133,10 +142,17 @@ class RetrievalResponse(BaseModel):
             "Only populated when method_one_retrieval=true and a valid SA is selected."
         ),
     )
+    arc_solution: dict[str, Any] | None = Field(
+        default=None,
+        description=(
+            "Full ARC solution response JSON for the selected solution. "
+            "Only present when arc_retrieval=true in the request and a valid solution is selected."
+        ),
+    )
 
     @model_serializer(mode="wrap")
     def _serialize(self, handler):
-        """Include selected_sa and sa_plan only when method_one_retrieval is active."""
+        """Include flow-specific fields only when their retrieval flag is active."""
         data = handler(self)
         if self.metadata.get("method_one_retrieval"):
             data["selected_sa"] = self.selected_sa
@@ -144,4 +160,8 @@ class RetrievalResponse(BaseModel):
         else:
             data.pop("selected_sa", None)
             data.pop("sa_plan", None)
+        if self.metadata.get("arc_retrieval"):
+            data["arc_solution"] = self.arc_solution
+        else:
+            data.pop("arc_solution", None)
         return data

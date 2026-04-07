@@ -37,14 +37,9 @@ log = logging.getLogger(__name__)
 
 # A representative subset for quick testing — includes confusable groups
 TEST_SLUGS = [
-    "sap-core",
-    "oracle-fusion-transformation",
-    "dynamics-365-erp-implementation",
-    "salesforce-value-transformation-delivery",
+    "ecommerce-implementation",
     "generative-ai-agent-delivery",
-    "data-platform-modernization",
-    "application-managed-services",
-    "custom-software-development-agile",
+    "dynamics-365-erp-implementation"
 ]
 
 SUMMARIES_DIR = os.path.join(

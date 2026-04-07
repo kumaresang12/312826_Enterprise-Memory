@@ -1,0 +1,179 @@
+{
+  "slug": "data-services",
+  "name": "Data Services",
+  "uid": "e2c444c7-03da-4800-8fcf-a1d92b122894",
+  "description": "Our assets help our Data Services clients improve user experience and operational excellence while achieving CapEx and OpEx optimization. The assets address every aspect of Data Services solution, including assessment such as generative AI readiness assessment, migration and modernization and operations.",
+  "narrative": {
+    "business_context": "Data is the foundation and fuel for AI-driven resilience and reinvention. Data holds a company’s competitive advantage—in both its strategic importance and economic value. It provides the information needed to operate with greater resilience today and power AI-driven reinvention tomorrow.However, companies are grappling with data debt—the accumulated burden of inconsistent and siloed data—that stifles innovation, erodes competitive advantage and slows time to-value. AI opens new possibilities to unlock value from data that is largely untapped by most organizations today, but AI is only as good as the data that feeds it. Fragmented, poorly governed data is often unfit for intelligent systems to act on. To realize the full promise of the moment, becoming data-ready is the first, fundamental step and often the hard part. In an AI-defined future, where data leads the business, companies must mind their data better—starting with establishing their data strategy and building a modern data foundation to activate their data and reap the value.\nData Services Worldwide Data and Analytics Services Market is forecast to reach $323 billion in 2024, with a five-year CAGR of 13.6% by 2028. Source - Gartner - Data and Analytics Services Worldwide, 2024 Data Services: Key Client Questions 48% CXOs believe their organizations lacked enough high-quality data to operationalize their generative AI initiatives75% of executives believe “good quality data” is the most valuable ingredient to enhance their generative AI capabilities Source: TL - Data Readiness in the age of Generative AI (Accenture Research - Art of Reinvention Survey 2024) Reinvention-ready organizations report 2x higher levels of data-modernization attributes than their peers61% Reinvention-ready organizations have data assets modernized for gen AI use cases62% Reinvention-ready organizations have clear data governance roles60% Reinvention-ready organizations can trace data from the source through the lifecycleSource: TL -How reinvention-ready companies are driving growth and relevance with gen AI (Survey 2024) AI for BI Accelerate the transition to a modern, scalable BI foundation, radically transforming creator and consumer experiences. By leveraging AI agents, it delivers proactive and predictive outcomes, enabling seamless dialog with data and providing personalized insights and narratives. The AI-enhanced dashboard features a new AI avatar, promoting advanced decision-making, simulating business scenarios, and offering AI-recommended visualizations to improve user experience and adoption.",
+    "solution_overview": "CEOs and C-suite executives need to understand the imperatives for data leadership:Business know-how, more than technology, is what transforms data into strategic advantageThe vast range of tech choices creates complexity—but also opportunityHaving command of their data requires a disciplined approach—and organizational willpowerRealizing value from data increases when progressing through three phases: improving productivity (by modernizing data, AI and technology functions); simplifying business functions (by streamlining them with data and AI); and data-drive, AI-powered reinvention (unlocking new opportunities by scaling cross-organizational use cases to drive differentiation and growth). To get started, companies should:Establish their data strategy: Assess what data they need, why they need it, what data they have, how to get the data they don’t have and how they will store, access, and use this data.Build a modern data foundation: Select and implement the technologies they need, partnering with the right ecosystem players. Operationalize their data governance to enforce compliance, safety, and security as well as sovereignty when required.Activate their data to reap the value: Package the data they need to see across their business into data products that are certified as the source of truth. Put those data products in the hands of humans and AI to make their data work for them—within the appropriate guardrails. Refer to for more details.\nData Migration: Japanese language Stage 0 deck 日本版 Data Services Japan Stage 0 Talent Transformation Narrative Change Management Narrative Data Platform Modernization: Japanese language Stage 0 deck 日本版 Data Strategy and Assessment Help enterprises establish a baseline of current data capabilities and benchmark against ”north star” to understand key gaps, investment priorities and strategic direction across 6 dimensions: Data Platform Architecture: Define target state architecture for a modern data platform, and technology stack recommendations to accelerate and automate on-boarding, processing and consumption of multi-modal data (unstructured, synthetic) in a secure and responsible way.Data Products centric Model: Move from data projects to data products by creating reusable and controlled data products for each domain. These products are built on business rules and ontology. They are powered by knowledge graphs that make it clear what data means and how it is understood.Data Governance & Operating Model: Clearly defined processes, roles and ownership cutting across IT, data and functional teams. Build data quality, security​ and operations practices that are self-governed. Create a shared data culture where teams focus on data products and not data projects, while training the next-generation AI and gen AI workforce.​Data Consumption & Monetization: Maximize the economic value of data using the data marketplace architecture.",
+    "unique_value_proposition": "SCROLL TO THE BOTTOM OF THE PAGE FOR SALES MATERIALS Leveraging today’s cloud, edge and AI tools, Accenture’s Data Services enable companies to create future-ready data foundation with agility, speed and cost efficiencies in managing and governing data platform and assets. This helps unlock new top line growth with data-led business ideas and models and reduce TCO through data landscape simplification and optimization on cloud.\nGenerate new revenue streams by embedding Data and AI within core business Trusted advisor and partner We harness decades of lessons learned across engagements involving Data Services combined with experience across 40+ industries to deliver value to clients. Examples include: - Higher speed, scale & accessibility (e.g., 30%-50% cost savings, 40% accelerated time to market, 75% reduction in processing time) - Enhanced reusability & engaging experiences (e.g., 90% reduction in new use case creation, 30% decrease in Total Cost of Ownership, 3x increase in user satisfaction) - Accelerated growth & innovation (e.g., 15X faster AI/ML PoC to Operations, 30-40% reduction in production AI failures, 10-35% reduction on effort & OpEx, 25-30% gain in sustained model performance) Reduction in reputational risk and reduction in data platform opex by AI adoption Proven accelerators We leverage cutting-edge, cross-platform assets with 2K+ patents and patents pending, developed over 20+ years. We are able to rapidly design, build, and deliver assets and accelerators to help clients realize the benefits of cloud migration at speed and effectively. Our comprehensive asset catalogue comprises 60+ assets, 40+ demos, 40+ toolkits and Solution & Delivery Playbooks. Create Data Foundation for AI Blueprint Develop data foundation for AI blueprint - Architecture, Data Products, Op Model, Talent & Skills, Implementation Roadmap, Costs and Business Case Increase agility in Generative AI, Improve AI model quality Decrease regulatory risks, decrease Data Platform opex Bringing the fusion of industry and tech depth, data and artificial intelligence expertise, reusable innovation and power of the cloud ecosystem to unleash the business value of data. Technology Industry Analyst Recognition Increase in value of Enterprise data, increase business agility. - Unique access and insights into the most advanced solutions. - Ability to create best of breed technology solutions leveraging breadth of the industry. Trusted Data Services Trusted Data Services (TDS) ensures data is complete, contextual, and confidential, enhancing data trust and reliability. It supports secure and governed data exchange, building stakeholder confidence and fostering a data-driven culture. TDS also enhances the organization's 'Cognitive Brain' by providing trusted, complete, and contextual data, accelerating generative AI use and improving decision-making.",
+    "implementation_capabilities": "Data complexity is a significant challenge for organizations aiming to meet their business goals. Our Data Services assist organizations in creating pathways for AI-driven growth and efficient data scaling. The Data Services offerings, including Data Strategy and Assessment, Data Migration, Data Modernization, Managed Services for Data, Trusted Data Services and AI for BI, consist of the following granular-level components.\nHow Cloud Sourcing + FinOps can help Procurement save big on cloud Job Aid - AI Navigator Data Readiness Assessment for Gen AI Trusted Data Services- Complete Data stage 1 Trusted Data Services- Confidential Data stage 1 Full Stack FinOps Agentic Solutions for Data - Stage 0 CPG - Consumer Data Monetization Model Payments Data Monetization Data Monetization in banking - POV Data monetization repository Building a data product library for telecom customer churn prediction Avanade AI-Powered Migration (AIM) Tool Pulse Data Livewire- Stage 1 MDP - Banking - Building a Data Product Library for Card Sales Data Migration Collections Designing an enterprise semantic layer EU Data Act: an overview FinOps by Design – Cloud Cost in the Engineer’s Workflow Trusted Data Services- Contextual Data stage 1 FinOps and Cloud Optimization Service Offerings Architecture Data Cost Saving Comprehensive Guide to Data Products and Governance at Accenture 3PD Tech Modernization and Automated Data Ingestion Cloud Spend Forecasting Asset Centre for data and insights - an overview Power BI Capability overview and Point of View Comprehensive Guide to Data Products and Data as a Service (DaaS) Transform application portfolios by rearchitecting, refactoring, or reimagining them, accelerate cloud adoption, and deliver enhanced value through modern, scalable, and efficient solutions. Helping companies to take sustainable actions in digital technologies, including their underlying infrastructure, software, data and AI to radically reduce their negative environmental impact - includes solving complex client requirements like application carbon estimation and identifying energy reduction opportunities across the software stack. Helping organizations create new paths to value at speed and scale to drive exponential outcomes with data and AI. Curated \"Sustainability by Design\" elements that have been incorporated into the solution approach and materials, as well as making the connections to any relevant Sustainability Services Growth Theme solutions and capabilities. Transform IT landscapes by modernizing infrastructure, accelerate performance with cloud-first strategies, and deliver resilient, scalable solutions that drive operational excellence and innovation Activate and engage people – building commitment and alignment, driving new insight and action to support continuous change."
+  },
+  "journey_title": "Data & AI Solutions for Cloud Continuum Asset Journey",
+  "deep_link": "https://reinventionconsole.accenture.com/new/briefcase/e2c444c7-03da-4800-8fcf-a1d92b122894/preview-briefcase?mode=reader",
+  "assets": {
+    "foundation_assets": [
+      {
+        "name": "Data-led Transformation Maturity Assessment for Strategy and Delivery",
+        "sub_category": "Assessments",
+        "description": "Assess your client’s current and desired capabilities at a high level across value realization, talent and ways of working intelligent data and AI platforms. The results help identify key areas of opportunity and high-level business case and roadmap.",
+        "challenge": "Current & target state for data & AI platform not clear\nNo view on data and AI maturity",
+        "outcome": "Discover insights \n\n\nHigh-level business case & roadmap\nIdentify growth & innovation opportunities",
+        "links": {
+          "Demo URL": "https://mydiagnostic-portal.accenture.com/Gallery?group=27&item=fae1c64d-da87-48f5-89b1-6681d10f47f4",
+          "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/b2e594d9-da86-4c1a-94bf-09c6cf8f410a"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Data Readiness for Gen AI Assessment",
+        "sub_category": "Assessments",
+        "description": "Initial Version for Data Gen AI diagnostic assessment",
+        "challenge": "Data quality not up to the mark for gen AI\nData readiness for gen AI\nNot able to extract value from enterprise data",
+        "outcome": "Assess the data foundation maturity for gen AI\nBuild prioritization matrix for interventions based on efforts and value\nChart the whole journey to gen AI, from vision to value\nRecommend areas of opportunity to apply Gen AI to accelerate data readiness",
+        "links": {
+          "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/ae48c44b-f35a-498b-b23a-b276a1e1f1ec"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "CDI Data Marketplace",
+        "sub_category": "Data & Benchmarks",
+        "description": "CDI Marketplace enables a seamless experience for consumers to search for data & insights, view context, provision assets, and provide feedback, functioning as a one-stop shop for data consumers.",
+        "challenge": "Inability to search required data and Insights\nLack of foresight on the essential features for the consumers\nPoor end to end serviceability",
+        "outcome": "Feedback loop between producers and consumers that increases data platform business value and speed \nFlexible back end connecting existing data landscape, scales with platform and allows for change\nMore valuable context, consumption of all asset types, automated provisioning\nTailored data consumption journey with streamlined processes",
+        "links": {
+          "Demo URL": "https://cdi.accenture.com/datamarketplace/home",
+          "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/6c5e2ec9-1d01-4db0-9e62-a6d09ca3fded"
+        },
+        "is_genai": false
+      }
+    ],
+    "enterprise_assets": [],
+    "solution_specific_assets": [
+      {
+        "name": "Bi2i_Watchtower",
+        "sub_category": "Data/AI",
+        "description": "BRIDGEi2i’s Watchtower is an intelligent surveillance system that tracks timeseries KPIs as well as individual entities across time and highlights any anomalous behavior along with potential root causes",
+        "challenge": "Data privacy and scalability challenges\nFeasibility issues in integration with third party alerting applications\nNeed for constant manual monitoring and data refresh in traditional BI systems\nTraditional BI reports lack the capability to support proactive and predictive anomalies detection",
+        "outcome": "Enabling faster issue resolution by highlighting root causes leading to anomaly\nIntelligent prioritization with insights on impact of anomaly on downstream systems/processes\nQuicker discovery of business/process anomalies",
+        "links": {
+          "Asset URL": "https://watchtowerworkbench.accenture.com/",
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_tnr42qlo"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "OrchestrAI",
+        "sub_category": "Data/AI",
+        "description": "OrchestrAI is a Resiliency as a Service offering: providing end-to-end observability and business KPI monitoring to minimize disruption.",
+        "challenge": "No end-to-end visibility\nThe journey to Data/Analytics Platform resilience \nis a complex",
+        "outcome": "Achieve uninterrupted growth\nOptimize performance and achieve operational excellence\nProactive technology risk management and failure mitigation",
+        "links": {
+          "Stage 0 deck": "https://kxdocuments.accenture.com/Contribution/d71cdaa9-116e-4e0c-9c07-d376c80b5233"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Accenture LearnVantage Platform",
+        "sub_category": "Data/AI",
+        "description": "Accenture’s AI Academy aims to build the world’s best AI services talent by investing in deep, contextual and continuous learning curriculum",
+        "challenge": "Fragmented view of learning ecosystem within organizations\nNeed to address employee motivations and hunger for new skills\nTechnology innovation outpaces how learning is developed and delivered to the employees.",
+        "outcome": "Focus on AI Value narrative and differentiated learning journeys (by persona)\nGain knowledge from some of the best experts  from renowned academic institutes and Accenture.\nMotivates learners to adopt continuous learning as a way of life, be curious and  challenge self\nOpportunity to practice with pre-existing industry data sets in an engaging, gamified environment",
+        "links": {
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/df230493-f9d7-4511-b533-82b4a2ac5327"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "mySecurity Diagnostic for Data",
+        "sub_category": "Technology - Cybersecurity",
+        "description": "The mySecurity Diagnostic for Data provides a no-cost option to the client that is powered by our ecosystem partner Securiti.ai that can help catalog data stores within the cloud environment, highlight potential risks, and more.",
+        "challenge": "How to identify and protect sensitive data at scale\nHow to summarize data security posture readiness\nWhat compliance gaps should we address\nWhich data assets are publicly exposed and \nWhich security vulnerabilities should we prioritize",
+        "outcome": "Highlight risks within the data stores  for remediation efforts to close security gaps.\nIdentify sensitive data within a key data system to help enable any downstream security controls.\nNo cost option for clients to quickly mobilize the capability for a quick and valuable outcome.",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_97v4a7jy",
+          "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/f5981e16-1d81-4da5-9ccd-a0cc7461e695"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "mySecurity for Data: Data Security Stress Test (DSST)",
+        "sub_category": "Technology - Cybersecurity",
+        "description": "The data security stress test helps to quickly evaluate an organization's security posture in preventing the loss of sensitive data across various technologies and data use cases. It helps to identify potential gaps in a client's security posture.",
+        "challenge": "comprehensive evaluation of the data security measures for  potential data loss vectors & use cases",
+        "outcome": "Develop actionable recommendations to strengthen data security capabilities and reduce risks.\nIdentify risks in the organization's security posture by assessing different data loss vectors\nThorough evaluation of technology coverage to address data exfiltration risks",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_e4zu7xur",
+          "Stage 0 deck": "https://ts.accenture.com/:p:/s/DataAISecurityProjectAutoProtect/EWUyAlKUvDRCgGSvh4H5jjIBe88HjS55E4YD-vpuChUOlg?e=ruyQpM"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Transformation GPS",
+        "sub_category": "Talent & Organization",
+        "description": "Predictive and prescriptive analytics tool and platform to evaluate an organization's change readiness on transformation programs.",
+        "challenge": "Failure to meet business case objectives\n\n\nLack of comprehensive view on risks\nLack of right data",
+        "outcome": "Efficient transformation using the power of right data & advanced analytics\n\nImprove productivity",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+          "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Velocity Application Fabric,Data & Insights",
+        "sub_category": "Tech - Cloud First",
+        "description": "Data and Insights provide functionality through which multiple, configurable blocks can be deployed using the Velocity Core application. It offers both blocks and patterns that encompass the features to support advanced reporting and governance.",
+        "challenge": "Higher costs.\nLonger deployment times",
+        "outcome": "Greater than 50% reduction in Data Lake Deployment time vs pre-Velocity\nInnovate faster\nModernize the network with speed and agility. Reduces Time To Market from Months to Weeks.\n\nOptimize and reduce costs. 90% Cost reduction vs build from scratch.",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_lhtft752",
+          "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/15272a9f-1656-47b6-a8ae-44cc9769fc3b"
+        },
+        "is_genai": false
+      }
+    ],
+    "delivery_platforms": [
+      {
+        "name": "GenWizard App Modernization",
+        "sub_category": "GenWizard",
+        "description": "GenWizard App modernization assets assist in migrating legacy applications to modern environments by enhancing architecture and upgrading platform infrastructures for better scalability, performance, and flexibility.",
+        "challenge": "Determining the approach for migration / modernization & minimize end-user impact\nIdentifying lineage in complex systems and tracking data",
+        "outcome": "Automated approach to app modernization by combining GenAI and intelligent orchestration\nDefines tailored modernization paths based on use cases\nMigration across various domains and cloud environments, ensuring scalability and flexibility",
+        "links": {
+          "Demo URL": "https://kxdocuments.accenture.com/contribution/1bb3fe24-613a-4236-9072-1904880c9cd5",
+          "Stage 0 deck": "https://login.microsoftonline.com/e0793d39-0939-496d-b129-198edd916feb/oauth2/authorize?client_id=ff545fde-41f9-4e68-a9ad-503512f9b45f&redirect_uri=https%3a%2f%2fkxdocuments.accenture.com%2fsignin-oidc&response_type=id_token&scope=openid+profile&response_mode=form_post&nonce=638924819551131710.YjhkNmQwMmQtZDgyZi00M2E1LTgwNmItNTg4MmE1NmIwZjVkODRkY2I2OGYtYWYxYS00NTU4LWFmMDUtZjhiNzc5MzZmNjRh&state=CfDJ8JxmrGnM_sNEkWGMPcU8367BO7nMtZIGCxqJgzYMX4JMNIoID9lrSd2ovlGTCw30NX2wftlnr4UbDuxVV-bTewqP-Rnf7h-u25bmc-YIxxsgsvDx98A_2Y9CHkhl9zhBKOiEsYyiCRXLVmi9gMlpbjgKz-6oPzchygvCC3S41PyBAvtGm_7B-lfyeCj7FAgefd_5BvDNQDEWtP7qiWqfHGBQ9-NY9IN1N6pi9kcHA7BxejRyD0WGvVAI5dFvMY5F9RG8TaugAOG4ALa2gL6OTjcpPKokRE4HUr99k3x7lDUf5NMne6BRK3klOZ1OaiHCULy8Rg9H8_fIWh47cqybfBpUAb9gxyFn63ElIWvA-ln-o2BiGVaQWmgNfK3_FWdyBw&x-client-SKU=ID_NET6_0&x-client-ver=6.15.1.0&sso_nonce=AwABEgEAAAADAOz_BQD0_0vG8EkBLQDlIJcrjXNvWHeo6esPGtrPICgf8FS6-4Qi5ydH21uqxE-LAALoQ9MDxYMVzM1cQlUbxc7Vh0ugQvIgAA&client-request-id=d101a93c-8990-463a-8860-50db30dc3fa7&mscrid=d101a93c-8990-463a-8860-50db30dc3fa7"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "GenWizard - Data Modernization",
+        "sub_category": "GenWizard",
+        "description": "Migrating data, BI, ETL pipelines, and code to the cloud, establishing reusable data products, and implementing master data management, governance, and lineage for transparency and value.",
+        "challenge": "Detecting and mitigating drifts as the model’s performance degrades\nDetermining the approach for migration / modernization & minimize end-user impact\nExcluding confidential data in test cases, covering a wide range of test scenarios\nIdentifying lineage in complex systems and tracking data",
+        "outcome": "Automate data mapping, code conversion, and test case generation, reduce migration effort by 40-50%\nDeduplication, metadata-driven MDM implementation, improve data consistency by 25-35%\nImprove data quality & accuracy by up to 30%  through profiling, cleansing, and validation\nSeamless integration of legacy and modernized systems, enhanced analytics, 15-25% faster insight",
+        "links": {
+          "Asset URL": "https://genwizard-demo1.accenture.com/genwizardai/",
+          "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/ac86349c-c911-4f85-9d2b-19787a35638e"
+        },
+        "is_genai": true
+      }
+    ]
+  },
+  "asset_summary": {
+    "total_assets": 12,
+    "by_category": {
+      "Foundation Assets": 3,
+      "Solution Specific Assets": 7,
+      "Delivery Platforms": 2
+    }
+  },
+  "kx_documents": [
+    {
+      "title": "Data Messaging Playbook-FY26",
+      "url": "https://kxdocuments.accenture.com/Contribution/66e142e0-3efa-4f46-9e24-8282774b876f",
+      "source": "STSolutionNarrative"
+    }
+  ]
+}

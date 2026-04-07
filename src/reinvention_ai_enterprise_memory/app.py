@@ -46,7 +46,9 @@ from src.reinvention_ai_enterprise_memory.services.ingestion_service import Inge
 from src.reinvention_ai_enterprise_memory.services.llm_answer_service import LLMAnswerService
 from src.reinvention_ai_enterprise_memory.services.llm_rerank_service import LLMRerankService
 from src.reinvention_ai_enterprise_memory.services.method_one_selection_service import MethodOneSASelectionService
+from src.reinvention_ai_enterprise_memory.services.arc_selection_service import ArcSolutionSelectionService
 from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_plan
+from src.reinvention_ai_enterprise_memory.utils.arc_solution_data import get_arc_solution
 from src.reinvention_ai_enterprise_memory.services.project_service import ProjectService
 from src.reinvention_ai_enterprise_memory.services.redis_cache_service import get_redis_cache_service
 from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import IngestionRepository
@@ -733,6 +735,7 @@ async def retrieve_documents(
             filter_criteria=request.filter_criteria,
             next_token=request.next_token,
             method_one_retrieval=request.method_one_retrieval,
+            arc_retrieval=request.arc_retrieval,
         )
 
         # Create validation context for logging
@@ -928,6 +931,10 @@ async def retrieve_documents(
         if validated_request.method_one_retrieval:
             cache_key = cache_key + ":m1"
         
+        # Differentiate cache when arc_retrieval is active
+        if validated_request.arc_retrieval:
+            cache_key = cache_key + ":arc"
+        
         logger.info(f"Cache key generated: {cache_key[:100]}...")
         
         cached_results = None
@@ -1013,6 +1020,21 @@ async def retrieve_documents(
                         sa_plan = get_sa_plan(selected_sa)
                         logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
                 
+                # ARC solution selection — always runs live, not cached
+                arc_solution_data = None
+                if validated_request.arc_retrieval:
+                    logger.info("ARC retrieval (cache hit) — running solution selection")
+                    arc_service = ArcSolutionSelectionService()
+                    selected_arc_slug = arc_service.select_solution(
+                        query=search_query,
+                        chunks=paginated_chunks,
+                        llm_service=embedding_service,
+                        llm_model=llm_model,
+                    )
+                    if selected_arc_slug:
+                        arc_solution_data = get_arc_solution(selected_arc_slug)
+                        logger.info("Loaded ARC solution JSON for '%s'", selected_arc_slug)
+                
                 return RetrievalResponse(
                     search_query=request.search_query,
                     chunks=paginated_chunks,
@@ -1023,6 +1045,7 @@ async def retrieve_documents(
                     llm_response=llm_answer,
                     selected_sa=selected_sa,
                     sa_plan=sa_plan,
+                    arc_solution=arc_solution_data,
                     metadata={
                         "ingestion_id": request.ingestion_id,
                         "tenant_id": tenant_id,
@@ -1038,6 +1061,7 @@ async def retrieve_documents(
                         "cache_hit": True,
                         "cache_lookup_latency_ms": round(cache_lookup_timer.elapsed_ms, 2),
                         "method_one_retrieval": validated_request.method_one_retrieval,
+                        "arc_retrieval": validated_request.arc_retrieval,
                         **({
                             "source_id": request.source_id,
                             "project_id": request.source_id
@@ -1153,6 +1177,21 @@ async def retrieve_documents(
                 sa_plan = get_sa_plan(selected_sa)
                 logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
 
+        # ARC solution selection
+        arc_solution_data = None
+        if validated_request.arc_retrieval:
+            logger.info("ARC retrieval — running solution selection")
+            arc_service = ArcSolutionSelectionService()
+            selected_arc_slug = arc_service.select_solution(
+                query=search_query,
+                chunks=candidate_pool,
+                llm_service=embedding_service,
+                llm_model=llm_model,
+            )
+            if selected_arc_slug:
+                arc_solution_data = get_arc_solution(selected_arc_slug)
+                logger.info("Loaded ARC solution JSON for '%s'", selected_arc_slug)
+
         if final_chunks:
             ingestion_pairs = list(
                 {
@@ -1198,6 +1237,7 @@ async def retrieve_documents(
             llm_response=llm_answer,
             selected_sa=selected_sa,
             sa_plan=sa_plan,
+            arc_solution=arc_solution_data,
             metadata={
                 "ingestion_id": ingestion_id,
                 "tenant_id": tenant_id,
@@ -1214,6 +1254,7 @@ async def retrieve_documents(
                 "cache_lookup_latency_ms": round(cache_lookup_timer.elapsed_ms, 2),
                 "retrieval_latency_ms": round(retrieval_timer.elapsed_ms, 2),
                 "method_one_retrieval": validated_request.method_one_retrieval,
+                "arc_retrieval": validated_request.arc_retrieval,
                 **({"source_id": source_id, "project_id": source_id} if source_id else {}),
             },
         )
