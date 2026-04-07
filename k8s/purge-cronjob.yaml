@@ -3,7 +3,7 @@ kind: CronJob
 metadata:
   name: enterprise-memory-purge
 spec:
-  schedule: "0 0 * * *"
+  schedule: "20 * * * *"
   # Run at 12:00 AM daily. Timezone values: Asia/Kolkata (IST), Etc/UTC (UTC/GMT).
   timeZone: "Etc/UTC"
   concurrencyPolicy: Forbid
