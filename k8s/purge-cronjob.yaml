@@ -3,7 +3,7 @@ kind: CronJob
 metadata:
   name: enterprise-memory-purge
 spec:
-  schedule: "0 0 * * *"
+  schedule: "2 0 * * *"
   # Run at 12:00 AM daily. Timezone values: Asia/Kolkata (IST), Etc/UTC (UTC/GMT).
   timeZone: "Etc/UTC"
   concurrencyPolicy: Forbid
@@ -18,7 +18,7 @@ spec:
           restartPolicy: OnFailure
           containers:
             - name: purge-job
-              image: enterprise-memory:latest
+              image: reinvention-ai/enterprise-memory:latest
               imagePullPolicy: IfNotPresent
               command: ["python", "-m", "src.reinvention_ai_enterprise_memory.jobs.purge_runner"]
               env:
