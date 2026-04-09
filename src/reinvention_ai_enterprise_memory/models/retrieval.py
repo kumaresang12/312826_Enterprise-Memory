@@ -36,9 +36,13 @@ class RetrievalRequest(BaseModel):
             "more than 100 pages, reduce chunk_limit or narrow the search query."
         ),
     )
-    ingestion_id: str | None = Field(
+    ingestion_id: str | list[str] | None = Field(
         default=None,
-        description="Optional upload-level ingestion_id to filter by all documents in that upload/batch",
+        description=(
+            "Optional ingestion ID(s) to filter retrieval. "
+            "Accepts either a single string or a list of strings. "
+            "When multiple IDs are provided, retrieves documents from ANY of the specified ingestions."
+        ),
     )
     document_id: str | None = Field(
         default=None,

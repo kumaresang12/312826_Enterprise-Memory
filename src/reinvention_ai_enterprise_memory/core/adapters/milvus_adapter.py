@@ -461,13 +461,13 @@ class MilvusAdapter:
         tenant_id: str,
         top_k: int = 10,
         specified_version: Optional[int] = None,
-        ingestion_id: Optional[str] = None
+        ingestion_ids: Optional[List[str] | str] = None
     ) -> List[Dict[str, Any]]:
         """
         Search for similar embeddings with version filtering and latest version selection.
         When version is -1, returns latest version of each document.
         When version is specified, returns only that version.
-        When ingestion_id is provided, search is filtered server-side to that ingestion prefix.
+        When ingestion_ids are provided, search is filtered server-side to those ingestion prefixes.
         
         Uses pymilvus native search with client-side version management.
         Returns an empty list if pymilvus search fails.
@@ -478,7 +478,7 @@ class MilvusAdapter:
             tenant_id: Tenant identifier
             top_k: Number of results to return
             specified_version: Specific version to search (optional, None if -1)
-            ingestion_id: Base ingestion ID to filter against (matches stored IDs like {ingestion_id}_*)
+            ingestion_ids: Single ingestion ID (str), list of IDs, or None to filter against
             
         Returns:
             List of similar documents sorted by similarity score
@@ -508,7 +508,7 @@ class MilvusAdapter:
                 return self._search_hybrid_pymilvus(
                     collection_name, query_embedding, tenant_id,
                     classification_context, language,
-                    top_k, specified_version, ingestion_id
+                    top_k, specified_version, ingestion_ids
                 )
             except Exception as e:
                 logger.error(
@@ -521,7 +521,7 @@ class MilvusAdapter:
                         "language": language,
                         "top_k": top_k,
                         "specified_version": specified_version,
-                        "ingestion_id_provided": bool(ingestion_id),
+                        "ingestion_ids_provided": bool(ingestion_ids),
                         "error": str(e),
                     },
                 )
@@ -541,12 +541,15 @@ class MilvusAdapter:
         language: str,
         top_k: int = 10,
         specified_version: Optional[int] = None,
-        ingestion_id: Optional[str] = None
+        ingestion_ids: Optional[List[str] | str] = None
     ) -> List[Dict[str, Any]]:
         """
         Search using pymilvus with version filtering and latest version selection.
-        Applies optional server-side ingestion_id and version filtering via expr.
+        Applies optional server-side ingestion_ids and version filtering via expr.
         Raises on pymilvus failures; caller handles fallback behavior.
+        
+        Args:
+            ingestion_ids: Single ID (str), list of IDs, or None
         """
         try:
             from pymilvus import Collection
@@ -568,15 +571,35 @@ class MilvusAdapter:
 
             # Build expression/filter for ingestion and version
             expr_parts = []
-            if ingestion_id:
-                ingestion_id_escaped = (
-                    ingestion_id
-                    .replace('\\', '\\\\')
-                    .replace('"', '\\"')
-                    .replace('%', '\\%')
-                    .replace('_', '\\_')
-                )
-                expr_parts.append(f'ingestion_id like "{ingestion_id_escaped}"')
+            
+            # Normalize ingestion_ids to list format
+            if ingestion_ids is not None:
+                if isinstance(ingestion_ids, str):
+                    ids_list = [ingestion_ids]
+                elif isinstance(ingestion_ids, list):
+                    ids_list = ingestion_ids
+                else:
+                    ids_list = []
+                
+                # Build OR conditions for multiple ingestion IDs
+                if ids_list:
+                    id_conditions = []
+                    for ingestion_id in ids_list:
+                        if not ingestion_id:  # Skip empty strings
+                            continue
+                        ingestion_id_escaped = (
+                            ingestion_id
+                            .replace('\\', '\\\\')
+                            .replace('"', '\\"')
+                            .replace('%', '\\%')
+                            .replace('_', '\\_')
+                        )
+                        id_conditions.append(f'ingestion_id like "{ingestion_id_escaped}"')
+                    
+                    if id_conditions:
+                        # Wrap all ID conditions in parentheses and join with OR
+                        expr_parts.append("(" + " or ".join(id_conditions) + ")")
+            
             if specified_version is not None:
                 if has_version_field:
                     expr_parts.append(f'version == {int(specified_version)}')

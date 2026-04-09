@@ -654,10 +654,18 @@ async def retrieve_documents(
             f"Normalized: '{normalized_query[:50]}...' (length: {len(search_query)} -> {len(normalized_query)})"
         )
 
+        # Normalize ingestion_id to list format for consistent handling
         if request.ingestion_id:
-            ingestion_id = InputValidator.validate_ingestion_id(request.ingestion_id)
+            if isinstance(request.ingestion_id, str):
+                ingestion_ids = [InputValidator.validate_ingestion_id(request.ingestion_id)]
+            elif isinstance(request.ingestion_id, list):
+                if not request.ingestion_id:  # Empty list
+                    raise HTTPException(status_code=400, detail="ingestion_id list cannot be empty")
+                ingestion_ids = [InputValidator.validate_ingestion_id(iid) for iid in request.ingestion_id]
+            else:
+                raise HTTPException(status_code=400, detail="ingestion_id must be string or list of strings")
         else:
-            ingestion_id = None
+            ingestion_ids = None
 
         if request.document_id:
             document_id = InputValidator.validate_ingestion_id(
@@ -682,12 +690,13 @@ async def retrieve_documents(
         # Auto-detect source_id from database when ingestion_id is provided
         # This ensures retrieval searches in the same collection where documents were ingested
         # Database source_id takes precedence over request source_id for consistency
-        if ingestion_id:
+        if ingestion_ids:
             ingestion_repo = IngestionRepository()
             try:
-                # Query database to get source_id from ingestion records
+                # Query database to get source_id from first ingestion record
+                # All ingestion IDs under the same source_id should have matching source_ids
                 docs = ingestion_repo.get_documents_by_ingestion_id(
-                    ingestion_id=ingestion_id,
+                    ingestion_id=ingestion_ids[0],  # Use first ID to detect source_id
                     tenant_id=tenant_id,
                     classification_context=classification_context,
                     language=language,
@@ -703,7 +712,7 @@ async def retrieve_documents(
                             )
                         source_id = db_source_id
                         logger.info(
-                            f"source_id='{source_id}' from ingestion_id='{ingestion_id}'"
+                            f"source_id='{source_id}' from ingestion_ids={ingestion_ids}"
                         )
                     else:
                         # Documents were ingested without source_id, use default tenant collection
@@ -714,19 +723,19 @@ async def retrieve_documents(
                             )
                         source_id = None
                         logger.info(
-                            f"Ingestion '{ingestion_id}' has no source_id, using default tenant collection"
+                            f"Ingestion IDs {ingestion_ids} have no source_id, using default tenant collection"
                         )
                 else:
-                    logger.warning(f"No documents found for ingestion_id='{ingestion_id}'")
+                    logger.warning(f"No documents found for ingestion_ids={ingestion_ids}")
             except Exception as e:
-                logger.warning(f"Failed to auto-detect source_id from ingestion: {e}")
+                logger.warning(f"Failed to auto-detect source_id from ingestion IDs {ingestion_ids}: {e}")
             finally:
                 ingestion_repo.close()
 
         # Create validated request object for downstream use (immutable pattern)
         validated_request = RetrievalRequest(
             search_query=search_query,
-            ingestion_id=ingestion_id,
+            ingestion_id=ingestion_ids,  # Pass normalized list or None
             document_id=document_id,
             chunk_limit=chunk_limit,
             source_id=source_id,
@@ -810,7 +819,7 @@ async def retrieve_documents(
         logger.info(
             f"Retrieval request - "
             f"query: '{search_query}', "
-            f"ingestion_id: {ingestion_id}, "
+            f"ingestion_ids: {ingestion_ids}, "
             f"tenant: {tenant_id}, "
             f"context: {classification_context}, "
             f"language: {language}"
@@ -856,17 +865,18 @@ async def retrieve_documents(
             source_id=source_id,
         )
 
-        # Initialize specified_version as None - will be determined from PostgreSQL if ingestion_id provided
+        # Initialize specified_version as None - will be determined from PostgreSQL if ingestion_ids provided
         specified_version = None
 
-        # When ingestion_id is provided, fetch latest version from PostgreSQL
+        # When ingestion_ids are provided, fetch latest version from PostgreSQL
         # This ensures PostgreSQL is the source of truth for document versioning
-        if ingestion_id:
+        # Note: For multiple ingestion IDs, we check the first ID to determine version strategy
+        if ingestion_ids:
             ingestion_repo = IngestionRepository()
             try:
-                # Query database to get documents for this ingestion_id
+                # Query database to get documents for the first ingestion_id
                 docs = ingestion_repo.get_documents_by_ingestion_id(
-                    ingestion_id=ingestion_id,
+                    ingestion_id=ingestion_ids[0],  # Check first ID for version info
                     tenant_id=tenant_id,
                     classification_context=classification_context,
                     language=language,
@@ -881,20 +891,20 @@ async def retrieve_documents(
                             specified_version = latest_version
                             logger.info(
                                 f"Fetched latest version {latest_version} from PostgreSQL "
-                                f"for ingestion_id='{ingestion_id}' - will retrieve only latest version from Milvus"
+                                f"for ingestion_ids={ingestion_ids} - will retrieve only latest version from Milvus"
                             )
                         else:
                             logger.warning(
-                                f"Latest document found but version is None for ingestion_id='{ingestion_id}'"
+                                f"Latest document found but version is None for ingestion_ids={ingestion_ids}"
                             )
                     else:
                         logger.warning(
-                            f"No documents with is_latest=True found for ingestion_id='{ingestion_id}'"
+                            f"No documents with is_latest=True found for ingestion_ids={ingestion_ids}"
                         )
                 else:
-                    logger.warning(f"No documents found for ingestion_id='{ingestion_id}'")
+                    logger.warning(f"No documents found for ingestion_ids={ingestion_ids}")
             except Exception as e:
-                logger.warning(f"Failed to fetch latest version from PostgreSQL for ingestion_id '{ingestion_id}': {e}")
+                logger.warning(f"Failed to fetch latest version from PostgreSQL for ingestion_ids {ingestion_ids}: {e}")
             finally:
                 ingestion_repo.close()
 
@@ -1057,7 +1067,7 @@ async def retrieve_documents(
                     query_embedding=query_embedding,  
                     top_k=candidate_k,
                     threshold=similarity_threshold,
-                    ingestion_id=request.ingestion_id,
+                    ingestion_ids=validated_request.ingestion_id,  # Pass list or None
                     specified_version=specified_version,
                 )
                 score_key = "score"
@@ -1069,7 +1079,7 @@ async def retrieve_documents(
                     tenant_id=tenant_id,
                     top_k=candidate_k,
                     specified_version=specified_version,
-                    ingestion_id=request.ingestion_id,
+                    ingestion_ids=validated_request.ingestion_id,  # Pass list or None
                 )
                 candidates_scored = [
                     row
@@ -1199,7 +1209,7 @@ async def retrieve_documents(
             selected_sa=selected_sa,
             sa_plan=sa_plan,
             metadata={
-                "ingestion_id": ingestion_id,
+                "ingestion_ids": ingestion_ids,  # Now a list or None
                 "tenant_id": tenant_id,
                 "classification_context": classification_context,
                 "language": language,

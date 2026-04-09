@@ -31,22 +31,50 @@ class MilvusBM25SearchAdapter:
     @staticmethod
     def _build_filter_expr(
         available_fields: set[str],
-        ingestion_id: str | None = None,
+        ingestion_ids: list[str] | str | None = None,
         specified_version: int | None = None,
     ) -> str | None:
+        """Build Milvus filter expression with support for multiple ingestion IDs.
+        
+        Args:
+            available_fields: Set of available field names
+            ingestion_ids: Single ingestion ID (str), list of IDs, or None
+            specified_version: Specific version to filter by
+            
+        Returns:
+            Filter expression string or None
+        """
         expr_parts: list[str] = []
 
-        if ingestion_id:
-            ingestion_id_escaped = (
-                ingestion_id.replace("\\", "\\\\")
-                .replace('"', '\\"')
-                .replace("%", "\\%")
-                .replace("_", "\\_")
-            )
-            expr_parts.append(
-                f'(ingestion_id == "{ingestion_id_escaped}" '
-                f'or ingestion_id like "{ingestion_id_escaped}_%")'
-            )
+        # Normalize ingestion_ids to list format
+        if ingestion_ids is not None:
+            if isinstance(ingestion_ids, str):
+                ids_list = [ingestion_ids]
+            elif isinstance(ingestion_ids, list):
+                ids_list = ingestion_ids
+            else:
+                ids_list = []
+            
+            # Build OR conditions for multiple ingestion IDs
+            if ids_list:
+                id_conditions = []
+                for ingestion_id in ids_list:
+                    if not ingestion_id:  # Skip empty strings
+                        continue
+                    ingestion_id_escaped = (
+                        ingestion_id.replace("\\", "\\\\")
+                        .replace('"', '\\"')
+                        .replace("%", "\\%")
+                        .replace("_", "\\_")
+                    )
+                    id_conditions.append(
+                        f'(ingestion_id == "{ingestion_id_escaped}" '
+                        f'or ingestion_id like "{ingestion_id_escaped}_%")'
+                    )
+                
+                if id_conditions:
+                    # Wrap all ID conditions in parentheses and join with OR
+                    expr_parts.append("(" + " or ".join(id_conditions) + ")")
 
         if specified_version is not None:
             if "version" in available_fields:
@@ -192,7 +220,7 @@ class MilvusBM25SearchAdapter:
         k: int = 20,
         mode: str = "hybrid",
         query_embedding: list[float] | None = None,
-        ingestion_id: str | None = None,
+        ingestion_ids: list[str] | str | None = None,
         specified_version: int | None = None,
     ) -> list[dict[str, Any]]:
         if mode not in {"sparse", "dense", "hybrid"}:
@@ -211,7 +239,7 @@ class MilvusBM25SearchAdapter:
 
         expr = self._build_filter_expr(
             available_fields=available_fields,
-            ingestion_id=ingestion_id,
+            ingestion_ids=ingestion_ids,
             specified_version=specified_version,
         )
         logger.info(
@@ -322,7 +350,7 @@ class MilvusBM25SearchAdapter:
         tenant_id: str,
         top_k: int = 10,
         threshold: float = 0.0,
-        ingestion_id: str | None = None,
+        ingestion_ids: list[str] | str | None = None,
         specified_version: int | None = None,
     ) -> list[dict[str, Any]]:
         try:
@@ -330,7 +358,7 @@ class MilvusBM25SearchAdapter:
                 available_fields=self._resolve_collection_fields(collection_name)[
                     "available_fields"
                 ],
-                ingestion_id=ingestion_id,
+                ingestion_ids=ingestion_ids,
                 specified_version=specified_version,
             )
             logger.info(
@@ -343,7 +371,7 @@ class MilvusBM25SearchAdapter:
                 query=query,
                 k=top_k,
                 mode="sparse",
-                ingestion_id=ingestion_id,
+                ingestion_ids=ingestion_ids,
                 specified_version=specified_version,
             )
 
@@ -443,7 +471,7 @@ class MilvusBM25SearchAdapter:
         vector_weight: float = 0.6,
         bm25_weight: float = 0.4,
         threshold: float = 0.0,
-        ingestion_id: str | None = None,
+        ingestion_ids: list[str] | str | None = None,
         specified_version: int | None = None,
     ) -> list[dict[str, Any]]:
         try:
@@ -455,7 +483,7 @@ class MilvusBM25SearchAdapter:
                 query_embedding=query_embedding,
                 k=fusion_k,
                 mode="dense",
-                ingestion_id=ingestion_id,
+                ingestion_ids=ingestion_ids,
                 specified_version=specified_version,
             )
 
@@ -465,7 +493,7 @@ class MilvusBM25SearchAdapter:
                 query_embedding=query_embedding,
                 k=fusion_k,
                 mode="sparse",
-                ingestion_id=ingestion_id,
+                ingestion_ids=ingestion_ids,
                 specified_version=specified_version,
             )
 
