@@ -261,7 +261,6 @@ class KafkaConsumerService:
             for chunk, embedding in zip(chunks, embeddings, strict=True):
                 chunk["chunk_embedding"] = embedding
                 chunk["topic_id"] = 0
-                chunk["topic_name"] = "General"
 
             # Step 6: Store embeddings in Milvus (CRITICAL FIX - actually store!)
             logger.info(f"   Storing {len(chunks)} chunks with embeddings in Milvus...")

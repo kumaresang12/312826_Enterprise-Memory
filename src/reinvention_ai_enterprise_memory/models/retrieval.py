@@ -74,16 +74,6 @@ class RetrievalRequest(BaseModel):
         ),
     )
 
-    @field_validator("next_token")
-    @classmethod
-    def validate_next_token(cls, v: int | None) -> int | None:
-        if v is not None and v > 100:
-            raise ValueError(
-                f"next_token={v} exceeds the maximum allowed page number of 100. "
-                "Please reduce chunk_limit or refine the search query to narrow results."
-            )
-        return v
-
 
 class ChunkResult(BaseModel):
     """Individual chunk result"""
@@ -113,9 +103,6 @@ class RetrievalResponse(BaseModel):
 
     search_query: str
     total_results: int
-    current_page: int
-    chunks_per_page: int
-    total_pages: int
     chunks: list[ChunkResult]
     metadata: dict[str, Any] = {}
     llm_response: str | None = Field(

@@ -73,7 +73,7 @@ class IngestionService:
                 logger.info(f"Creating new ingestion_id: {ingestion_id}")
 
             # Create ingestion record in dynamic table
-            success, version, ingested_chunks_id = self.ingestion_repo.create_ingestion(
+            success, version, returned_ingestion_id = self.ingestion_repo.create_ingestion(
                 ingestion_id=ingestion_id,
                 tenant_id=tenant_id,
                 classification_context=classification_context,
@@ -106,12 +106,11 @@ class IngestionService:
                 metadata={
                     "version": version,
                     "is_latest": True,
-                    "ingested_chunks_id": ingested_chunks_id,
                     "trace_id": trace_id,
                 },
             )
 
-            return response, ingestion_id, version, ingested_chunks_id
+            return response, ingestion_id, version, returned_ingestion_id
 
         except Exception as e:
             logger.error(f"Error creating ingestion record: {e!s}", exc_info=True)
@@ -348,7 +347,6 @@ class IngestionService:
             metadata = {
                 "version": record["version"],
                 "is_latest": record["is_latest"],
-                "ingested_chunks_id": record["ingested_chunks_id"],
             }
 
             # Include source_id (project_id) if present — populated when ingestion was
@@ -544,7 +542,6 @@ class IngestionService:
             # For now, assign default topic to all chunks
             for i, chunk in enumerate(chunks):
                 chunk["topic_id"] = 0  # Use integer 0 for default topic
-                chunk["topic_name"] = "General"
 
             total_topics = len(
                 set(chunk.get("topic_id") for chunk in chunks if chunk.get("topic_id"))
@@ -571,7 +568,7 @@ class IngestionService:
 
             success = vector_store.store_embeddings(
                 ingested_chunks_id=ingested_chunks_id,
-                chunks=chunks,  # Now has chunk_id, chunk_text, chunk_embedding, topic_id, topic_name
+                chunks=chunks,  # Now has chunk_id, chunk_text, chunk_embedding, topic_id
                 tenant_id=tenant_id,
                 classification_context=classification_context,
                 language=language,
@@ -593,7 +590,6 @@ class IngestionService:
                 version=version,
                 status=IngestionStatus.COMPLETED.value,
                 total_chunks=len(chunks),
-                total_topics=total_topics,
             )
 
             logger.info(f"Successfully completed ingestion {ingestion_id} v{version}")

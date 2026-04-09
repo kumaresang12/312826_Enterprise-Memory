@@ -394,7 +394,6 @@ class MilvusBM25SearchAdapter:
                         "file_name": metadata.get("file_name", ""),
                         "page_number": metadata.get("page_number"),
                         "topic_id": metadata.get("topic_id"),
-                        "topic_name": metadata.get("topic_name"),
                         "version": int(row.get("version", metadata.get("version", 1)) or 1),
                         "source_id": metadata.get("source_id"),
                     }
@@ -593,7 +592,6 @@ class MilvusBM25SearchAdapter:
                         "file_name": metadata.get("file_name", ""),
                         "page_number": metadata.get("page_number"),
                         "topic_id": metadata.get("topic_id"),
-                        "topic_name": metadata.get("topic_name"),
                         "version": int(row.get("version", metadata.get("version", 1)) or 1),
                         "source_id": metadata.get("source_id"),
                     }
