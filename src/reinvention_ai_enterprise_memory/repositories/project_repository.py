@@ -59,7 +59,7 @@ class ProjectRepository:
                     SELECT column_name
                     FROM information_schema.columns
                     WHERE table_schema = 'public'
-                      AND table_name = 'projects'
+                      AND table_name = 'em_projects'
                       AND column_name IN ('project_status', 'purged_at')
                     """
                 )
@@ -82,17 +82,17 @@ class ProjectRepository:
                             SELECT 1
                             FROM information_schema.columns
                             WHERE table_schema = 'public'
-                              AND table_name = 'projects'
+                              AND table_name = 'em_projects'
                               AND column_name = 'status'
                         )
                         AND NOT EXISTS (
                             SELECT 1
                             FROM information_schema.columns
                             WHERE table_schema = 'public'
-                              AND table_name = 'projects'
+                              AND table_name = 'em_projects'
                               AND column_name = 'project_status'
                         ) THEN
-                            ALTER TABLE projects RENAME COLUMN status TO project_status;
+                            ALTER TABLE em_projects RENAME COLUMN status TO project_status;
                         END IF;
                     END
                     $$;
@@ -102,7 +102,7 @@ class ProjectRepository:
             self.db.execute(
                 text(
                     """
-                    ALTER TABLE projects
+                    ALTER TABLE em_projects
                     ADD COLUMN IF NOT EXISTS purged_at TIMESTAMP;
                     """
                 )
@@ -173,12 +173,12 @@ class ProjectRepository:
                 logger.error(
                     f"FK violation creating project '{project_id}': "
                     f"(tenant_id='{tenant_id}', classification_context='{classification_context}') "
-                    f"does not exist in tenant_configs."
+                    f"does not exist in em_tenant_configs."
                 )
                 raise ValueError(
                     f"Cannot create project: tenant_id '{tenant_id}' with "
                     f"classification_context '{classification_context}' does not exist "
-                    f"in tenant_configs. Register the tenant configuration first."
+                    f"in em_tenant_configs. Register the tenant configuration first."
                 ) from e
             # Surface unique-constraint violations (race-condition duplicate) with a
             # clear message so the service layer can roll back Milvus and return 409.
