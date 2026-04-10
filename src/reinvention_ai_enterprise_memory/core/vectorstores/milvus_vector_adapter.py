@@ -229,7 +229,6 @@ class MilvusVectorAdapter(VectorStoreAdapter):
                         "content_source": chunk.get("content_source", "text"),
                         "page_number": chunk.get("page_number"),
                         "topic_id": chunk.get("topic_id"),
-                        "topic_name": chunk.get("topic_name"),
                     },
                     "tenant_id": tenant_id,
                     "created_at": chunk.get("created_timestamp", None),
@@ -432,7 +431,6 @@ class MilvusVectorAdapter(VectorStoreAdapter):
                         "file_name": metadata.get("file_name"),
                         "page_number": metadata.get("page_number"),
                         "topic_id": metadata.get("topic_id"),
-                        "topic_name": metadata.get("topic_name"),
                         "version": (
                             int(result.get("version"))
                             if result.get("version") is not None

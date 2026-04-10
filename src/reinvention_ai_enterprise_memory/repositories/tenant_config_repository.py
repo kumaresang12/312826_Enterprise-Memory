@@ -35,7 +35,7 @@ class TenantConfigRepository:
             result = self.db.execute(
                 text("""
                     SELECT generate_presigned_url 
-                    FROM tenant_configs 
+                    FROM em_tenant_configs 
                     WHERE tenant_id = :tenant_id 
                     AND LOWER(classification_context) = LOWER(:classification_context)
                 """),
@@ -60,7 +60,7 @@ class TenantConfigRepository:
             result = self.db.execute(
                 text("""
                     SELECT presigned_url_expiry_minutes
-                    FROM tenant_configs 
+                    FROM em_tenant_configs 
                     WHERE tenant_id = :tenant_id 
                     AND LOWER(classification_context) = LOWER(:classification_context)
                 """),
