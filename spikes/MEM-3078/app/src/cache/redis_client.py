@@ -1,5 +1,5 @@
+import hashlib
 import json
-from typing import Any
 
 from redis.asyncio import Redis
 
@@ -24,4 +24,6 @@ class RedisCache:
 
 
 def cache_key(prefix: str, tenant_id: str, project_id: str, user_query: str) -> str:
-    return f"{prefix}:{tenant_id}:{project_id}:{user_query}"
+    normalized_query = " ".join(user_query.split())
+    query_hash = hashlib.sha256(normalized_query.encode("utf-8")).hexdigest()[:24]
+    return f"{prefix}:{tenant_id}:{project_id}:q:{query_hash}"

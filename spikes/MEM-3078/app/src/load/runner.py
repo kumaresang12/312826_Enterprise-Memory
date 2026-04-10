@@ -5,7 +5,6 @@ from src.pipeline.context_frame import ContextFrameService
 
 
 async def run_load_test(service: ContextFrameService, req: LoadTestRequest) -> dict:
-    sem = asyncio.Semaphore(req.concurrency)
     query_templates = [
         (
             "Generate an enterprise planning summary for project-1 with milestones, dependencies, and critical-path risks.\n"
@@ -22,17 +21,38 @@ async def run_load_test(service: ContextFrameService, req: LoadTestRequest) -> d
     ]
 
     async def _call(idx: int) -> None:
-        async with sem:
-            payload = ContextFrameRequest(
-                tenant_id="tenant-a",
-                project_id="project-1",
-                user_query=query_templates[idx % len(query_templates)],
-                cache_mode=req.cache_mode,
-                parallel=req.parallel,
-            )
-            await service.run(payload, scenario=req.scenario)
+        payload = ContextFrameRequest(
+            tenant_id="tenant-a",
+            project_id="project-1",
+            user_query=query_templates[idx % len(query_templates)],
+            cache_mode=req.cache_mode,
+            parallel=req.parallel,
+        )
+        await service.run(payload, scenario=req.scenario)
 
-    await asyncio.gather(*[_call(i) for i in range(req.requests)])
+    queue: asyncio.Queue[int | None] = asyncio.Queue()
+
+    async def _worker() -> None:
+        while True:
+            idx = await queue.get()
+            try:
+                if idx is None:
+                    return
+                await _call(idx)
+            finally:
+                queue.task_done()
+
+    workers = [asyncio.create_task(_worker()) for _ in range(req.concurrency)]
+
+    for i in range(req.requests):
+        await queue.put(i)
+
+    for _ in range(req.concurrency):
+        await queue.put(None)
+
+    await queue.join()
+    await asyncio.gather(*workers)
+
     return {
         "scenario": req.scenario,
         "requests": req.requests,

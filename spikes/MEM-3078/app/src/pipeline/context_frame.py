@@ -45,9 +45,10 @@ class ContextFrameService:
         if payload.cache_mode == "full":
             start = perf_counter()
             cached_full = await self.redis.get_json(full_key)
-            cache_hit_ms = (perf_counter() - start) * 1000.0
+            cache_get_ms = (perf_counter() - start) * 1000.0
             if cached_full is not None:
                 cache_hit = True
+                cache_hit_ms = cache_get_ms
                 CACHE_HIT_COUNTER.labels(scenario=scenario, cache_mode=payload.cache_mode).inc()
                 STAGE_HISTOGRAM_MS.labels(stage="cache_hit", scenario=scenario).observe(cache_hit_ms)
                 total_ms = (perf_counter() - request_start) * 1000.0
@@ -67,7 +68,6 @@ class ContextFrameService:
                     data=cached_full,
                     latency=StageLatency(**row),
                 )
-            CACHE_MISS_COUNTER.labels(scenario=scenario, cache_mode=payload.cache_mode).inc()
 
         project_start = perf_counter()
         project_context = await fetch_project_context(payload.tenant_id, payload.project_id)

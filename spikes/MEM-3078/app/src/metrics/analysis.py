@@ -35,7 +35,11 @@ def build_scenario_report(scenario: str, rows: list[dict]) -> ScenarioReport:
         hits = sum(1 for r in rows if r.get("cache_hit"))
         cache_ratio = round((hits / len(rows)) * 100.0, 2)
 
-    cache_ms_values = [r["cache_hit_ms"] for r in rows if r.get("cache_hit_ms") is not None]
+    cache_ms_values = [
+        r["cache_hit_ms"]
+        for r in rows
+        if r.get("cache_hit") and r.get("cache_hit_ms") is not None
+    ]
 
     return ScenarioReport(
         scenario=scenario,
