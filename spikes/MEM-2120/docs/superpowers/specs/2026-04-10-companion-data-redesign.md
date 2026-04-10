@@ -40,7 +40,7 @@ One per unique asset at `output/assets/{slug}.json`. Replaces the single `asset_
 | `description` | `description`, `short_description`, `use_case` text fields | Asset Extract Excel |
 | `contacts` | `owner` (email), `poc` (semicolon-separated emails), `sponsor` (email) | Asset Extract Excel |
 | `solutions` | List of solution slugs this asset appears in | SolutionComponent.csv |
-| `metadata` | `platform`, `asset_type`, `asset_sub_type`, `is_genai`, `is_demo`, `is_monetized`, `is_catalogued`, `onboarding_status` | Asset Extract Excel |
+| `metadata` | `platform`, `asset_type`, `asset_sub_type`, `is_genai`, `is_demo`, `is_monetized`, `is_catalogued`, `onboarding_status`, `version_uid` | Asset Extract Excel |
 
 ### Solution Companion JSON Files
 
@@ -74,6 +74,8 @@ Each asset entry retains its existing fields (`name`, `uid`, `category`, `sub_ca
 | `contacts` | `owner`, `poc`, `sponsor` | Asset Extract Excel |
 | `is_demo` | Boolean | Asset Extract Excel |
 
+**Note on duplication:** Client stories are stored per asset in the source data, not per solution-asset pair. The same client stories will appear in every solution companion that includes a given asset. This is an intentional trade-off for self-containment — loading a solution companion gives the complete picture without cross-referencing asset files.
+
 ## Retrieval Pipeline Changes
 
 ### Current Flow (unchanged)
@@ -95,7 +97,7 @@ Parses chunk metadata and produces a candidate list. Each candidate includes:
 - `entity_type` — "solution" or "asset" (from `source_id` prefix)
 - `confidence` — best similarity score across its chunks
 - `chunk_count` — how many chunks this entity contributed
-- `content_types_hit` — which document types surfaced (from `file_name` parsing)
+- `content_types_hit` — which document types surfaced (from `file_name` parsing). For asset entities, set to `["asset"]` (asset file names don't encode a document type).
 
 All identified entities are passed forward. No top-K cutoff. No minimum similarity floor — the LLM handles all filtering.
 
@@ -136,7 +138,7 @@ Sections are global across all selected entities. If the LLM selects `[assets, c
 - Assets: load from `output/assets/{slug}.json`
 - For each loaded file: always include base fields, extract only the sections specified by Step 4, discard the rest
 
-**Post-load budget check:** After all files are loaded and filtered, measure total character count. If it exceeds a configurable threshold (`config.py`), trim from the bottom of the entity list (the LLM returns entities in priority order). Drop the lowest-priority entity's data, re-check, repeat until under budget. If a single entity's filtered data exceeds the budget (e.g., a solution with 60 assets), truncate within the section deterministically (featured assets first, cap at N entries).
+**Post-load budget check:** After all files are loaded and filtered, measure total character count. If it exceeds a configurable threshold (`config.py`), trim from the bottom of the entity list (the LLM returns entities in priority order). Reduce the lowest-priority entity to **base fields only** (name, slug, deep_link) rather than dropping it entirely — this prevents the synthesis LLM from hallucinating URLs for entities it sees in chunks but has no companion data for. Re-check, repeat until under budget. If a single entity's filtered data exceeds the budget (e.g., a solution with 60 assets), truncate within the section deterministically (featured assets first, cap at N entries).
 
 ### Remaining Steps (unchanged)
 
@@ -175,7 +177,7 @@ No changes. Prose documents for Milvus are unaffected.
 
 - **No logic changes to companion data rendering.** Section filtering happens at load time. `build_synthesis_context()` renders whatever companion data is present.
 - **Add contact rendering.** When companion data includes contacts (expert emails, experts deep link, owner, poc, sponsor), render them in the context block so the synthesis LLM can cite them.
-- **Synthesis prompt unchanged.** Already instructs the LLM to use provided data, cite URLs, and acknowledge gaps.
+- **Synthesis prompt tuning.** The existing prompt is generic enough to work with the new data types, but should be updated during implementation to explicitly mention contacts ("include expert email addresses when the user asks about contacts") and client stories ("include client story URLs when referencing engagement references").
 
 ## Evaluation
 
@@ -199,6 +201,8 @@ No changes. Prose documents for Milvus are unaffected.
 | "Who should I contact about the Energy SAP solution?" | Expert emails + experts deep link returned |
 | "What client stories does Transformation GPS have?" | Client story URLs returned |
 | "Show me demos for the Indirect Spend Management solution's assets" | Catalog-level demo_video links present in solution companion asset entries |
+
+**Existing unit tests:** `test_companion_data_generator.py` and `test_selection_service.py` test the current generation and selection logic. These will need updating for the new file structure (individual asset files replacing the catalog) and new selection approach (LLM-driven with section filtering).
 
 ## File Structure
 
