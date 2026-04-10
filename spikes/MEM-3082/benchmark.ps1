@@ -20,7 +20,6 @@ if (Test-Path $envFile) {
 # Validate required credentials
 $neo4jUser = $env:NEO4J_USER
 $neo4jPassword = $env:NEO4J_PASSWORD
-$fusekiUser = $env:FUSEKI_USER
 $fusekiPassword = $env:FUSEKI_PASSWORD
 
 if ([string]::IsNullOrWhiteSpace($neo4jUser) -or [string]::IsNullOrWhiteSpace($neo4jPassword)) {
@@ -29,8 +28,8 @@ if ([string]::IsNullOrWhiteSpace($neo4jUser) -or [string]::IsNullOrWhiteSpace($n
     exit 1
 }
 
-if ([string]::IsNullOrWhiteSpace($fusekiUser) -or [string]::IsNullOrWhiteSpace($fusekiPassword)) {
-    Write-Host "ERROR: FUSEKI_USER and FUSEKI_PASSWORD must be set." -ForegroundColor Red
+if ([string]::IsNullOrWhiteSpace($fusekiPassword)) {
+    Write-Host "ERROR: FUSEKI_PASSWORD must be set." -ForegroundColor Red
     Write-Host "Copy .env.example to .env and configure credentials." -ForegroundColor Yellow
     exit 1
 }
@@ -141,7 +140,7 @@ CREATE (intent:Intent {id: 'intent1', name: 'Digital Transformation Pitch', doma
 
 # ---------- Seed RDF ----------
 Write-Host "Seeding RDF..."
-$ttlPath = Join-Path (Get-Location) "data.ttl"
+$ttlPath = Join-Path $PSScriptRoot "data.ttl"
 if (!(Test-Path $ttlPath)) {
   throw "data.ttl not found at $ttlPath"
 }
@@ -153,7 +152,8 @@ try {
     -InFile $ttlPath -UseBasicParsing | Out-Null
   Write-Host "RDF seeded (no auth)"
 } catch {
-  $fusekiAuth = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("${fusekiUser}:${fusekiPassword}"))
+  # Fuseki default username is always 'admin'
+  $fusekiAuth = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("admin:${fusekiPassword}"))
   Invoke-WebRequest -Uri "http://localhost:3030/ds/data" `
     -Method Post -ContentType "text/turtle" `
     -InFile $ttlPath -UseBasicParsing `

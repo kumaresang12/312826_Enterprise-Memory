@@ -105,16 +105,16 @@ if ([int]$tripleCount -lt 10) {
             -ContentType 'text/turtle' -InFile $ttlPath -UseBasicParsing | Out-Null
         Write-Host "  Fuseki reseeded (no auth)." -ForegroundColor Green
     } catch {
-        $fusekiUser = $env:FUSEKI_USER
         $fusekiPassword = $env:FUSEKI_PASSWORD
         
-        if ([string]::IsNullOrWhiteSpace($fusekiUser) -or [string]::IsNullOrWhiteSpace($fusekiPassword)) {
-            Write-Host "  ERROR: Fuseki requires authentication but FUSEKI_USER/FUSEKI_PASSWORD not set." -ForegroundColor Red
+        if ([string]::IsNullOrWhiteSpace($fusekiPassword)) {
+            Write-Host "  ERROR: Fuseki requires authentication but FUSEKI_PASSWORD not set." -ForegroundColor Red
             Write-Host "  Set credentials in .env file." -ForegroundColor Yellow
             exit 1
         }
         
-        $fusekiAuth = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("${fusekiUser}:${fusekiPassword}"))
+        # Fuseki default username is always 'admin'
+        $fusekiAuth = [Convert]::ToBase64String([Text.Encoding]::ASCII.GetBytes("admin:${fusekiPassword}"))
         Invoke-WebRequest -Uri 'http://localhost:3030/ds/data' -Method Post `
             -ContentType 'text/turtle' -InFile $ttlPath -UseBasicParsing `
             -Headers @{ Authorization = "Basic $fusekiAuth" } | Out-Null
@@ -128,7 +128,7 @@ if ([int]$tripleCount -lt 10) {
 $queries = @(
     @{
         id = 'Q1'
-        title = 'Full Traversal from Intent (1 to 5 hops)'
+        title = 'Full Traversal from Intent (Neo4j: 1-5 hops, SPARQL: unbounded)'
         purpose = 'Expand the full reasoning graph from intent1 to all reachable downstream nodes'
         cypher = "MATCH p=(intent:Intent {id: 'intent1'})-[*1..5]->(downstream)
 RETURN DISTINCT downstream.id AS node_id, labels(downstream)[0] AS node_type, downstream.name AS name

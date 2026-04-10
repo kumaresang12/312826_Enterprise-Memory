@@ -39,9 +39,10 @@ Relationships:
    ```bash
    NEO4J_USER=your_username
    NEO4J_PASSWORD=your_secure_password
-   FUSEKI_USER=your_username
    FUSEKI_PASSWORD=your_secure_password
    ```
+   
+   **Note:** Fuseki username is always `admin` (hardcoded by the Docker image)
 
 3. **Never commit `.env` to Git** — it's already in `.gitignore`
 
@@ -50,7 +51,7 @@ Relationships:
 ```yaml
 services:
   neo4j:
-    image: neo4j:latest
+    image: neo4j:5.18  # Pinned for reproducibility
     ports:
       - "7474:7474"
       - "7687:7687"
@@ -58,11 +59,11 @@ services:
       NEO4J_AUTH: ${NEO4J_USER}/${NEO4J_PASSWORD}  # From .env file
 
   fuseki:
-    image: stain/jena-fuseki
+    image: stain/jena-fuseki:5.0.0  # Pinned for reproducibility
     ports:
       - "3030:3030"
     environment:
-      ADMIN_PASSWORD: ${FUSEKI_PASSWORD}  # From .env file
+      ADMIN_PASSWORD: ${FUSEKI_PASSWORD}  # From .env file (username is always 'admin')
     command: ["--update", "--mem", "/ds"]
 ```
 
@@ -72,10 +73,10 @@ services:
 docker compose up -d
 ```
 
-WSL alternative:
+WSL alternative (from repository root):
 
 ```bash
-cd "/mnt/c/Spike - Neo4j-RDF-SPARQL"
+cd spikes/MEM-3082
 docker compose up -d
 ```
 
@@ -84,26 +85,47 @@ Fuseki Query UI: http://localhost:3030/#/dataset/ds/query
 
 > Note: The Fuseki home page may show "Loading..." — use the direct query URL above.
 
-## Automated Seed and Benchmark
+## Automated Testing Options
 
-HTTP-based (recommended — no docker exec required):
+### Option 1: Full Automated Flow (Recommended for First Run)
 
-```powershell
-powershell -ExecutionPolicy Bypass -File .\run-benchmark.ps1
-```
-
-Docker exec-based (requires docker exec to work from host):
+**Docker exec-based** — starts containers, seeds, benchmarks:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\benchmark.ps1
 ```
 
 This will:
-1. Start containers
-2. Seed Neo4j with Context Graph model (17 nodes, 24 relationships)
-3. Seed Fuseki with RDF triples (82 triples from data.ttl)
-4. Run benchmark queries (Cypher and SPARQL)
-5. Generate results in `results/` folder
+1. Start containers (`docker compose up -d`)
+2. Wait for services to be ready
+3. Seed Neo4j with Context Graph model (17 nodes, 24 relationships)
+4. Seed Fuseki with RDF triples (82 triples from data.ttl)
+5. Run benchmark queries (Cypher and SPARQL)
+6. Generate results in `results/` folder
+
+**Requires:** Docker exec access (may not work in all WSL configurations)
+
+### Option 2: Check & Seed If Needed
+
+**HTTP-based** — checks data, reseeds if missing, runs queries:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\check-and-capture.ps1
+```
+
+**Requires:** Containers already running (`docker compose up -d`)
+
+### Option 3: Benchmark Only (Fast Iteration)
+
+**HTTP-based** (no docker exec required) — runs queries against existing data:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\run-benchmark.ps1
+```
+
+**Requires:** Containers running AND data already seeded
+
+**Use when:** Iterating on query performance or modifying result formatting
 
 ## Manual Testing
 

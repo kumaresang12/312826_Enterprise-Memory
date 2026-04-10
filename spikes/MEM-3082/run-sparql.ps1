@@ -47,7 +47,7 @@ function Invoke-Sparql($label, $sparql) {
 }
 
 # Q1
-Invoke-Sparql "Q1: Full Traversal from intent1 (1-5 hops)" @'
+Invoke-Sparql "Q1: Full Traversal from intent1 (unbounded - SPARQL limitation)" @'
 PREFIX ex: <http://example.com/>
 SELECT DISTINCT ?node ?type ?name WHERE {
   ex:intent1 (ex:governedBy|ex:constrainedBy|ex:validatedBy|ex:decomposesInto
@@ -88,16 +88,11 @@ ORDER BY ?relationship
 # Q4
 Invoke-Sparql "Q4: Depth-Limited Traversal (max 3 hops)" @'
 PREFIX ex: <http://example.com/>
-SELECT DISTINCT ?node1_id ?node2_id WHERE {
+SELECT ?node1 ?node2 ?node3 WHERE {
   ex:intent1 ?p1 ?node1 .
-  ?node1 ex:id ?node1_id .
-  OPTIONAL {
-    ?node1 ?p2 ?node2 .
-    FILTER(isIRI(?node2))
-    ?node2 ex:id ?node2_id .
-  }
+  OPTIONAL { ?node1 ?p2 ?node2 .
+    OPTIONAL { ?node2 ?p3 ?node3 } }
 }
-ORDER BY ?node1_id ?node2_id
 '@
 
 # Q5

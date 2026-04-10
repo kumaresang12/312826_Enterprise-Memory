@@ -15,9 +15,10 @@
    ```bash
    NEO4J_USER=your_username
    NEO4J_PASSWORD=your_secure_password
-   FUSEKI_USER=your_username
    FUSEKI_PASSWORD=your_secure_password
    ```
+
+   **Note:** Fuseki username is always `admin` (hardcoded by the Docker image)
 
 3. **Never commit `.env` to Git** — it's already in `.gitignore`
 
@@ -27,10 +28,10 @@
 
 ### Step 1: Start Containers (WSL)
 
-Open your WSL terminal and run:
+Open your WSL terminal and navigate to this spike's directory from the repository root:
 
 ```bash
-cd "/mnt/c/Spike - Neo4j-RDF-SPARQL"
+cd spikes/MEM-3082
 docker compose up -d
 ```
 
@@ -46,10 +47,18 @@ Both `neo4j` and `fuseki` should show status `Up`.
 
 ### Step 2: Seed Both Databases + Run Benchmark
 
-Open PowerShell (any directory - script resolves paths automatically) and run:
+Navigate to the spike directory and run:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File "C:\Spike - Neo4j-RDF-SPARQL\run-benchmark.ps1"
+cd spikes\MEM-3082
+powershell -ExecutionPolicy Bypass -File .\check-and-capture.ps1
+```
+
+This script checks if data is already seeded, reseeds if needed, then runs all benchmarks.
+
+**Alternative:** If you prefer docker exec and want to force a fresh seed:
+```powershell
+powershell -ExecutionPolicy Bypass -File .\benchmark.ps1
 ```
 
 Expected output:
@@ -233,9 +242,10 @@ This is the key ergonomics gap between the two systems.
 Open these files in VS Code or read via PowerShell:
 
 ```powershell
-type "C:\Spike - Neo4j-RDF-SPARQL\results\kpi-summary.md"
-type "C:\Spike - Neo4j-RDF-SPARQL\results\neo4j-summary.md"
-type "C:\Spike - Neo4j-RDF-SPARQL\results\sparql-summary.md"
+cd spikes\MEM-3082
+type .\results\kpi-summary.md
+type .\results\neo4j-summary.md
+type .\results\sparql-summary.md
 ```
 
 ---
@@ -245,7 +255,7 @@ type "C:\Spike - Neo4j-RDF-SPARQL\results\sparql-summary.md"
 | What | Where | Credentials |
 |---|---|---|
 | Neo4j Browser | http://localhost:7474 | From .env file (NEO4J_USER / NEO4J_PASSWORD) |
-| Fuseki Query UI | http://localhost:3030/#/dataset/ds/query | From .env file (FUSEKI_USER / FUSEKI_PASSWORD) |
+| Fuseki Query UI | http://localhost:3030/#/dataset/ds/query | username: `admin` / password: from .env (FUSEKI_PASSWORD) |
 | Run benchmark | `run-benchmark.ps1` in PowerShell | - |
 | KPI results | `results\kpi-summary.md` | - |
 | Neo4j detail | `results\neo4j-summary.md` | - |
@@ -259,7 +269,7 @@ type "C:\Spike - Neo4j-RDF-SPARQL\results\sparql-summary.md"
 ```cypher
 MATCH (n) RETURN count(n)
 ```
-If 0, the seed did not run. Re-run `run-benchmark.ps1`.
+If 0, the seed did not run. Re-run `check-and-capture.ps1` or `benchmark.ps1`.
 
 **Fuseki returns 0 triples:**
 
@@ -267,7 +277,7 @@ Open http://localhost:3030/#/dataset/ds/query and run:
 ```sparql
 SELECT * WHERE { ?s ?p ?o } LIMIT 10
 ```
-If empty, re-run `run-benchmark.ps1` — it retries auth automatically.
+If empty, re-run `check-and-capture.ps1` — it checks data and reseeds automatically.
 
 **Fuseki home page shows "Loading..." indefinitely:**
 
@@ -280,12 +290,18 @@ docker compose logs neo4j
 docker compose logs fuseki
 ```
 
-**`run-benchmark.ps1` path errors (Access denied to system32):**
-Always run via full path:
+**Script path errors (Access denied to system32):**
+Navigate to the spike directory first:
 ```powershell
-powershell -ExecutionPolicy Bypass -File "C:\Spike - Neo4j-RDF-SPARQL\run-benchmark.ps1"
+cd spikes\MEM-3082
+powershell -ExecutionPolicy Bypass -File .\check-and-capture.ps1
 ```
-The script uses `$PSScriptRoot` internally so it always writes results to the correct folder regardless of where PowerShell was launched from.
+
+**Recommended approach:** Navigate to the spike directory first:
+```powershell
+cd spikes\MEM-3082
+powershell -ExecutionPolicy Bypass -File .\run-benchmark.ps1
+```
 
 ---
 

@@ -1,8 +1,9 @@
 # SECURITY: Credentials MUST be provided via .env file
 # Copy .env.example to .env and configure before running docker compose up
+# Version pinning: Using specific versions for reproducibility
 services:
   neo4j:
-    image: neo4j:latest
+    image: neo4j:5.18
     ports:
       - "7474:7474"
       - "7687:7687"
@@ -13,7 +14,7 @@ services:
       - neo4j_logs:/logs
 
   fuseki:
-    image: stain/jena-fuseki
+    image: stain/jena-fuseki:5.0.0
     ports:
       - "3030:3030"
     environment:
