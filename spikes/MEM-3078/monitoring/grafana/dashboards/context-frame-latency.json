@@ -1,0 +1,185 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 0
+      },
+      "id": 1,
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.5, sum(rate(context_frame_total_duration_ms_bucket[5m])) by (le, scenario))",
+          "legendFormat": "p50 {{scenario}}",
+          "refId": "A"
+        },
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(context_frame_total_duration_ms_bucket[5m])) by (le, scenario))",
+          "legendFormat": "p95 {{scenario}}",
+          "refId": "B"
+        },
+        {
+          "expr": "histogram_quantile(0.99, sum(rate(context_frame_total_duration_ms_bucket[5m])) by (le, scenario))",
+          "legendFormat": "p99 {{scenario}}",
+          "refId": "C"
+        }
+      ],
+      "title": "Total Latency p50/p95/p99",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 0
+      },
+      "id": 2,
+      "targets": [
+        {
+          "expr": "sum(rate(context_frame_stage_duration_ms_sum[5m])) by (stage, scenario) / sum(rate(context_frame_stage_duration_ms_count[5m])) by (stage, scenario)",
+          "legendFormat": "{{scenario}} :: {{stage}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Stage Average Latency",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percent"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 8
+      },
+      "id": 3,
+      "targets": [
+        {
+          "expr": "100 * sum(rate(context_frame_cache_hits_total[5m])) by (scenario, cache_mode) / clamp_min(sum(rate(context_frame_requests_total[5m])) by (scenario, cache_mode), 1)",
+          "legendFormat": "{{scenario}} :: {{cache_mode}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Cache Hit Ratio",
+      "type": "timeseries"
+    },
+    {
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS_PROMETHEUS}"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "ms"
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 8
+      },
+      "id": 4,
+      "targets": [
+        {
+          "expr": "sum(rate(context_frame_stage_duration_ms_sum{stage=\"cache_hit\"}[5m])) by (scenario) / clamp_min(sum(rate(context_frame_stage_duration_ms_count{stage=\"cache_hit\"}[5m])) by (scenario), 1)",
+          "legendFormat": "cache_hit {{scenario}}",
+          "refId": "A"
+        }
+      ],
+      "title": "Cache Retrieval Latency",
+      "type": "timeseries"
+    }
+  ],
+  "refresh": "10s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "mem-3078",
+    "latency",
+    "context-frame"
+  ],
+  "templating": {
+    "list": [
+      {
+        "current": {
+          "selected": false,
+          "text": "Prometheus",
+          "value": "Prometheus"
+        },
+        "hide": 0,
+        "includeAll": false,
+        "label": "datasource",
+        "multi": false,
+        "name": "DS_PROMETHEUS",
+        "options": [],
+        "query": "prometheus",
+        "refresh": 1,
+        "regex": "",
+        "skipUrlSync": false,
+        "type": "datasource"
+      }
+    ]
+  },
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "title": "MEM-3078 Context Frame Latency",
+  "uid": "mem3078-latency",
+  "version": 1,
+  "weekStart": ""
+}
