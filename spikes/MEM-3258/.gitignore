@@ -1,0 +1,9 @@
+.attic
+.env
+__pycache__/
+*.pyc
+data/
+.DS_Store
+token_manager.py
+output/
+superpowers/
