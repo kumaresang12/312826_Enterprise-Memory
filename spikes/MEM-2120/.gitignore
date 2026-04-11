@@ -3,4 +3,7 @@
 __pycache__/
 *.pyc
 data/
+methodone/
+output/
 .DS_Store
+token_manager.py
