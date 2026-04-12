@@ -8,6 +8,7 @@ from pathlib import Path
 from statistics import mean
 from typing import Any
 
+import numpy as np
 from dotenv import load_dotenv
 
 from run_spike import LiteLLMEmbedder, MilvusStore, Neo4jStore, load_json
@@ -20,6 +21,159 @@ def safe_int(value: str, default: int) -> int:
         return default
 
 
+def _normalize_vectors(vectors: np.ndarray) -> np.ndarray:
+    if vectors.size == 0:
+        return vectors
+    norms = np.linalg.norm(vectors, axis=1, keepdims=True)
+    norms[norms == 0] = 1.0
+    return vectors / norms
+
+
+def _top_k_indices(scores: np.ndarray, k: int) -> list[int]:
+    if scores.size == 0:
+        return []
+    k = max(1, min(k, scores.size))
+    idx = np.argpartition(-scores, k - 1)[:k]
+    idx_sorted = idx[np.argsort(-scores[idx])]
+    return idx_sorted.tolist()
+
+
+class MilvusGraphRagRetriever:
+    """Milvus Graph RAG-style retrieval over entity/relation/passage embeddings."""
+
+    def __init__(
+        self,
+        embedder: LiteLLMEmbedder,
+        corpus: list[dict[str, Any]],
+        target_degree: int = 1,
+    ) -> None:
+        self.embedder = embedder
+        self.corpus = corpus
+        self.target_degree = max(1, target_degree)
+
+        self.entities: list[str] = []
+        self.relations: list[str] = []
+        self.passages: list[str] = [item.get("text", "") for item in corpus]
+        self.passage_chunk_ids: list[str] = [item.get("chunk_id", "") for item in corpus]
+
+        self.entityid_2_relationids: dict[int, list[int]] = defaultdict(list)
+        self.relationid_2_passageids: dict[int, list[int]] = defaultdict(list)
+
+        self._build_graph()
+        self._build_embeddings()
+        self._build_adjacency()
+
+    def _build_graph(self) -> None:
+        for passage_id, item in enumerate(self.corpus):
+            domain = item.get("domain", "document")
+            journey_type = item.get("journey_type", "document_retrieval")
+            intent = item.get("intent", "knowledge_lookup")
+            chunk_id = item.get("chunk_id", f"chunk_{passage_id:04d}")
+
+            triplets = [
+                [domain, "has_journey", journey_type],
+                [journey_type, "has_intent", intent],
+                [intent, "maps_to_chunk", chunk_id],
+            ]
+
+            for triplet in triplets:
+                if triplet[0] not in self.entities:
+                    self.entities.append(triplet[0])
+                if triplet[2] not in self.entities:
+                    self.entities.append(triplet[2])
+
+                relation = " ".join(triplet)
+                if relation not in self.relations:
+                    self.relations.append(relation)
+                    relation_id = len(self.relations) - 1
+                    self.entityid_2_relationids[self.entities.index(triplet[0])].append(relation_id)
+                    self.entityid_2_relationids[self.entities.index(triplet[2])].append(relation_id)
+
+                self.relationid_2_passageids[self.relations.index(relation)].append(passage_id)
+
+    def _build_embeddings(self) -> None:
+        entity_vectors = self.embedder.encode(self.entities) if self.entities else np.array([], dtype=np.float32)
+        relation_vectors = self.embedder.encode(self.relations) if self.relations else np.array([], dtype=np.float32)
+        passage_vectors = self.embedder.encode(self.passages) if self.passages else np.array([], dtype=np.float32)
+
+        self.entity_vectors = _normalize_vectors(entity_vectors)
+        self.relation_vectors = _normalize_vectors(relation_vectors)
+        self.passage_vectors = _normalize_vectors(passage_vectors)
+
+    def _build_adjacency(self) -> None:
+        if not self.entities or not self.relations:
+            self.entity_relation_adj = np.zeros((0, 0), dtype=np.float32)
+            self.relation_adj_target_degree = np.zeros((0, 0), dtype=np.float32)
+            return
+
+        entity_relation_adj = np.zeros((len(self.entities), len(self.relations)), dtype=np.float32)
+        for entity_id in range(len(self.entities)):
+            relation_ids = self.entityid_2_relationids.get(entity_id, [])
+            entity_relation_adj[entity_id, relation_ids] = 1.0
+
+        relation_adj_1_degree = entity_relation_adj.T @ entity_relation_adj
+        relation_adj_target_degree = relation_adj_1_degree
+        for _ in range(self.target_degree - 1):
+            relation_adj_target_degree = relation_adj_target_degree * relation_adj_1_degree
+
+        self.entity_relation_adj = entity_relation_adj
+        self.relation_adj_target_degree = relation_adj_target_degree
+
+    def retrieve(self, query: dict[str, Any], top_k: int) -> list[str]:
+        if not self.passages:
+            return []
+
+        query_text = query.get("user_statement", "")
+        query_embedding = self.embedder.encode([query_text])[0]
+        query_norm = np.linalg.norm(query_embedding)
+        if query_norm == 0:
+            query_norm = 1.0
+        query_embedding = query_embedding / query_norm
+
+        seed_entities = [
+            query.get("domain", "document"),
+            query.get("journey_type", "document_retrieval"),
+            query.get("intent", "knowledge_lookup"),
+        ]
+        seed_entities = [str(item) for item in seed_entities if item]
+        seed_embeddings = self.embedder.encode(seed_entities) if seed_entities else np.array([], dtype=np.float32)
+        seed_embeddings = _normalize_vectors(seed_embeddings)
+
+        entity_hit_ids: set[int] = set()
+        if self.entity_vectors.size and seed_embeddings.size:
+            for seed_vector in seed_embeddings:
+                scores = self.entity_vectors @ seed_vector
+                entity_hit_ids.update(_top_k_indices(scores, top_k))
+
+        relation_hit_ids: set[int] = set()
+        if self.relation_vectors.size:
+            relation_scores = self.relation_vectors @ query_embedding
+            relation_hit_ids.update(_top_k_indices(relation_scores, top_k))
+
+        expanded_relation_ids: set[int] = set(relation_hit_ids)
+        for relation_id in relation_hit_ids:
+            if relation_id < self.relation_adj_target_degree.shape[0]:
+                expanded_relation_ids.update(np.where(self.relation_adj_target_degree[relation_id] > 0)[0].tolist())
+
+        for entity_id in entity_hit_ids:
+            expanded_relation_ids.update(self.entityid_2_relationids.get(entity_id, []))
+
+        passage_candidate_ids: set[int] = set()
+        for relation_id in expanded_relation_ids:
+            passage_candidate_ids.update(self.relationid_2_passageids.get(relation_id, []))
+
+        if not passage_candidate_ids:
+            passage_candidate_ids = set(range(len(self.passages)))
+
+        candidate_ids = sorted(passage_candidate_ids)
+        candidate_vectors = self.passage_vectors[candidate_ids]
+        passage_scores = candidate_vectors @ query_embedding
+        best_local_indices = _top_k_indices(passage_scores, top_k)
+        ranked_passage_ids = [candidate_ids[i] for i in best_local_indices]
+
+        return [self.passage_chunk_ids[idx] for idx in ranked_passage_ids if idx < len(self.passage_chunk_ids)]
+
+
 def evaluate_query(
     query: dict[str, Any],
     chunk_text_by_id: dict[str, str],
@@ -27,6 +181,7 @@ def evaluate_query(
     milvus_raw: MilvusStore,
     milvus_graph: MilvusStore,
     neo4j_store: Neo4jStore,
+    milvus_graph_rag: MilvusGraphRagRetriever,
     top_k: int,
 ) -> dict[str, Any]:
     user_query = query.get("user_statement", "")
@@ -67,6 +222,11 @@ def evaluate_query(
     raw_retrieved_chunk_ids = [hit.chunk_id for hit in raw_hits]
     graph_retrieved_chunk_ids = [hit.chunk_id for hit in graph_hits]
 
+    milvus_graph_rag_chunk_ids = milvus_graph_rag.retrieve(query=query, top_k=top_k)
+    milvus_graph_rag_top_chunk = milvus_graph_rag_chunk_ids[0] if milvus_graph_rag_chunk_ids else None
+    milvus_graph_rag_accuracy = 1 if milvus_graph_rag_top_chunk == expected_chunk_id else 0
+    milvus_graph_rag_hit_at_k = 1 if expected_chunk_id in milvus_graph_rag_chunk_ids else 0
+
     return {
         "query_id": query.get("query_id"),
         "domain": query.get("domain"),
@@ -75,14 +235,19 @@ def evaluate_query(
         "expected_chunk_text_snippet": expected_chunk_text[:220],
         "raw_top_chunk_id": raw_top_chunk,
         "graph_top_chunk_id": graph_top_chunk,
+        "milvus_graph_rag_top_chunk_id": milvus_graph_rag_top_chunk,
         "raw_top_text_snippet": (raw_top_text or "")[:220],
         "graph_top_text_snippet": (graph_top_text or "")[:220],
+        "milvus_graph_rag_top_text_snippet": (chunk_text_by_id.get(milvus_graph_rag_top_chunk, "") or "")[:220],
         "raw_retrieved_chunk_ids": raw_retrieved_chunk_ids,
         "graph_retrieved_chunk_ids": graph_retrieved_chunk_ids,
+        "milvus_graph_rag_retrieved_chunk_ids": milvus_graph_rag_chunk_ids,
         "raw_accuracy": raw_accuracy,
         "graph_accuracy": graph_accuracy,
+        "milvus_graph_rag_accuracy": milvus_graph_rag_accuracy,
         "raw_hit_at_k": raw_hit_at_k,
         "graph_hit_at_k": graph_hit_at_k,
+        "milvus_graph_rag_hit_at_k": milvus_graph_rag_hit_at_k,
         "graph_candidate_count": len(candidate_ids),
     }
 
@@ -96,8 +261,10 @@ def write_markdown_report(path: Path, rows: list[dict[str, Any]]) -> None:
 
     raw_accuracy = mean(row["raw_accuracy"] for row in rows)
     graph_accuracy = mean(row["graph_accuracy"] for row in rows)
+    milvus_graph_rag_accuracy = mean(row["milvus_graph_rag_accuracy"] for row in rows)
     raw_hit_at_k = mean(row["raw_hit_at_k"] for row in rows)
     graph_hit_at_k = mean(row["graph_hit_at_k"] for row in rows)
+    milvus_graph_rag_hit_at_k = mean(row["milvus_graph_rag_hit_at_k"] for row in rows)
 
     lines: list[str] = []
     lines.append("# Chunk ID Accuracy Report (Graph vs Non-Graph)")
@@ -106,23 +273,27 @@ def write_markdown_report(path: Path, rows: list[dict[str, Any]]) -> None:
     lines.append("")
     lines.append(f"- Non-graph top-1 accuracy: {raw_accuracy:.3f}")
     lines.append(f"- Graph top-1 accuracy: {graph_accuracy:.3f}")
+    lines.append(f"- Milvus Graph RAG top-1 accuracy: {milvus_graph_rag_accuracy:.3f}")
     lines.append(f"- Non-graph hit@k: {raw_hit_at_k:.3f}")
     lines.append(f"- Graph hit@k: {graph_hit_at_k:.3f}")
+    lines.append(f"- Milvus Graph RAG hit@k: {milvus_graph_rag_hit_at_k:.3f}")
     lines.append("")
     lines.append("## Per Query")
     lines.append("")
-    lines.append("| query_id | domain | user_query | expected_chunk_id | expected_chunk_text | raw_top_chunk_id | raw_top_chunk_text | graph_top_chunk_id | graph_top_chunk_text | raw_retrieved_chunk_ids | graph_retrieved_chunk_ids | raw_accuracy | graph_accuracy | raw_hit@k | graph_hit@k |")
-    lines.append("|---|---|---|---|---|---|---|---|---|---|---|---:|---:|---:|---:|")
+    lines.append("| query_id | domain | user_query | expected_chunk_id | expected_chunk_text | raw_top_chunk_id | raw_top_chunk_text | graph_top_chunk_id | graph_top_chunk_text | milvus_graph_rag_top_chunk_id | milvus_graph_rag_top_chunk_text | raw_retrieved_chunk_ids | graph_retrieved_chunk_ids | milvus_graph_rag_retrieved_chunk_ids | raw_accuracy | graph_accuracy | milvus_graph_rag_accuracy | raw_hit@k | graph_hit@k | milvus_graph_rag_hit@k |")
+    lines.append("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---:|---:|---:|---:|---:|---:|")
 
     for row in rows:
         query_text = (row.get("user_query") or "").replace("|", " ").replace("\n", " ").strip()
         expected_text = (row.get("expected_chunk_text_snippet") or "-").replace("|", " ").replace("\n", " ")
         raw_top_text = (row.get("raw_top_text_snippet") or "-").replace("|", " ").replace("\n", " ")
         graph_top_text = (row.get("graph_top_text_snippet") or "-").replace("|", " ").replace("\n", " ")
+        milvus_graph_rag_top_text = (row.get("milvus_graph_rag_top_text_snippet") or "-").replace("|", " ").replace("\n", " ")
         raw_ids = ", ".join(row.get("raw_retrieved_chunk_ids") or []) or "-"
         graph_ids = ", ".join(row.get("graph_retrieved_chunk_ids") or []) or "-"
+        milvus_graph_rag_ids = ", ".join(row.get("milvus_graph_rag_retrieved_chunk_ids") or []) or "-"
         lines.append(
-            "| {query_id} | {domain} | {user_query} | {expected_chunk_id} | {expected_text} | {raw_top_chunk_id} | {raw_top_text} | {graph_top_chunk_id} | {graph_top_text} | {raw_ids} | {graph_ids} | {raw_accuracy} | {graph_accuracy} | {raw_hit_at_k} | {graph_hit_at_k} |".format(
+            "| {query_id} | {domain} | {user_query} | {expected_chunk_id} | {expected_text} | {raw_top_chunk_id} | {raw_top_text} | {graph_top_chunk_id} | {graph_top_text} | {milvus_graph_rag_top_chunk_id} | {milvus_graph_rag_top_text} | {raw_ids} | {graph_ids} | {milvus_graph_rag_ids} | {raw_accuracy} | {graph_accuracy} | {milvus_graph_rag_accuracy} | {raw_hit_at_k} | {graph_hit_at_k} | {milvus_graph_rag_hit_at_k} |".format(
                 query_id=row["query_id"],
                 domain=row["domain"],
                 user_query=query_text,
@@ -132,12 +303,17 @@ def write_markdown_report(path: Path, rows: list[dict[str, Any]]) -> None:
                 raw_top_text=raw_top_text,
                 graph_top_chunk_id=row["graph_top_chunk_id"] or "-",
                 graph_top_text=graph_top_text,
+                milvus_graph_rag_top_chunk_id=row.get("milvus_graph_rag_top_chunk_id") or "-",
+                milvus_graph_rag_top_text=milvus_graph_rag_top_text,
                 raw_ids=raw_ids,
                 graph_ids=graph_ids,
+                milvus_graph_rag_ids=milvus_graph_rag_ids,
                 raw_accuracy=row["raw_accuracy"],
                 graph_accuracy=row["graph_accuracy"],
+                milvus_graph_rag_accuracy=row["milvus_graph_rag_accuracy"],
                 raw_hit_at_k=row["raw_hit_at_k"],
                 graph_hit_at_k=row["graph_hit_at_k"],
+                milvus_graph_rag_hit_at_k=row["milvus_graph_rag_hit_at_k"],
             )
         )
 
@@ -149,11 +325,11 @@ def write_metrics_readme(path: Path) -> None:
     lines = [
         "# Metrics README",
         "",
-        "This folder contains retrieval evaluation outputs for graph vs non-graph methods.",
+        "This folder contains retrieval evaluation outputs for non-graph, graph-assisted, and Milvus Graph RAG methods.",
         "",
         "## Files",
         "",
-        "- `chunk_id_accuracy_metrics.json`: Raw metrics payload with summary and per-query rows.",
+        "- `chunk_id_accuracy_metrics.json`: Raw metrics payload with summary and per-query rows for all three methods.",
         "- `chunk_id_accuracy_report.md`: Detailed per-query markdown report.",
         "- `final_retrieval_evaluation_report.md`: Executive summary report for quick review.",
         "",
@@ -163,6 +339,8 @@ def write_metrics_readme(path: Path) -> None:
         "- `graph_accuracy`: Top-1 binary accuracy for graph-assisted retrieval.",
         "- `raw_hit_at_k`: Hit@k for non-graph retrieval.",
         "- `graph_hit_at_k`: Hit@k for graph-assisted retrieval.",
+        "- `milvus_graph_rag_accuracy`: Top-1 binary accuracy for Milvus Graph RAG-style retrieval.",
+        "- `milvus_graph_rag_hit_at_k`: Hit@k for Milvus Graph RAG-style retrieval.",
         "",
         "### Binary Rule",
         "",
@@ -193,26 +371,35 @@ def write_final_report(path: Path, summary: dict[str, Any], rows: list[dict[str,
     lines.append(f"- Total queries: {summary.get('total_queries', 0)}")
     lines.append(f"- Non-graph top-1 accuracy: {summary.get('raw_top1_accuracy', 0.0):.3f}")
     lines.append(f"- Graph top-1 accuracy: {summary.get('graph_top1_accuracy', 0.0):.3f}")
+    lines.append(f"- Milvus Graph RAG top-1 accuracy: {summary.get('milvus_graph_rag_top1_accuracy', 0.0):.3f}")
     lines.append(f"- Non-graph hit@k: {summary.get('raw_hit_at_k', 0.0):.3f}")
     lines.append(f"- Graph hit@k: {summary.get('graph_hit_at_k', 0.0):.3f}")
+    lines.append(f"- Milvus Graph RAG hit@k: {summary.get('milvus_graph_rag_hit_at_k', 0.0):.3f}")
     lines.append("")
 
     lines.append("## Domain Breakdown")
     lines.append("")
-    lines.append("| Domain | Query Count | Non-Graph Top-1 | Graph Top-1 | Non-Graph Hit@k | Graph Hit@k |")
-    lines.append("|---|---:|---:|---:|---:|---:|")
+    lines.append("| Domain | Query Count | Non-Graph Top-1 | Graph Top-1 | Milvus Graph RAG Top-1 | Non-Graph Hit@k | Graph Hit@k | Milvus Graph RAG Hit@k |")
+    lines.append("|---|---:|---:|---:|---:|---:|---:|---:|")
 
     for domain in sorted(by_domain.keys()):
         domain_rows = by_domain[domain]
         raw_acc = mean(r["raw_accuracy"] for r in domain_rows)
         graph_acc = mean(r["graph_accuracy"] for r in domain_rows)
+        milvus_graph_rag_acc = mean(r["milvus_graph_rag_accuracy"] for r in domain_rows)
         raw_hit = mean(r["raw_hit_at_k"] for r in domain_rows)
         graph_hit = mean(r["graph_hit_at_k"] for r in domain_rows)
+        milvus_graph_rag_hit = mean(r["milvus_graph_rag_hit_at_k"] for r in domain_rows)
         lines.append(
-            f"| {domain} | {len(domain_rows)} | {raw_acc:.3f} | {graph_acc:.3f} | {raw_hit:.3f} | {graph_hit:.3f} |"
+            f"| {domain} | {len(domain_rows)} | {raw_acc:.3f} | {graph_acc:.3f} | {milvus_graph_rag_acc:.3f} | {raw_hit:.3f} | {graph_hit:.3f} | {milvus_graph_rag_hit:.3f} |"
         )
 
-    winner = "graph" if summary.get("graph_top1_accuracy", 0) >= summary.get("raw_top1_accuracy", 0) else "non-graph"
+    method_scores = {
+        "non-graph": float(summary.get("raw_top1_accuracy", 0.0)),
+        "graph": float(summary.get("graph_top1_accuracy", 0.0)),
+        "milvus_graph_rag": float(summary.get("milvus_graph_rag_top1_accuracy", 0.0)),
+    }
+    winner = max(method_scores.items(), key=lambda item: item[1])[0]
     lines.append("")
     lines.append("## Conclusion")
     lines.append("")
@@ -273,6 +460,12 @@ def main() -> None:
         api_key=litellm_api_key,
     )
 
+    milvus_graph_rag = MilvusGraphRagRetriever(
+        embedder=embedder,
+        corpus=corpus,
+        target_degree=safe_int(os.getenv("GRAPH_RAG_TARGET_DEGREE", "1"), 1),
+    )
+
     embedding_dim = int(embedder.encode(["ping"]).shape[1])
 
     milvus_raw = MilvusStore(
@@ -318,6 +511,7 @@ def main() -> None:
                     milvus_raw=milvus_raw,
                     milvus_graph=milvus_graph,
                     neo4j_store=neo4j_store,
+                    milvus_graph_rag=milvus_graph_rag,
                     top_k=args.top_k,
                 )
             )
@@ -326,8 +520,10 @@ def main() -> None:
             "total_queries": len(rows),
             "raw_top1_accuracy": mean(row["raw_accuracy"] for row in rows) if rows else 0.0,
             "graph_top1_accuracy": mean(row["graph_accuracy"] for row in rows) if rows else 0.0,
+            "milvus_graph_rag_top1_accuracy": mean(row["milvus_graph_rag_accuracy"] for row in rows) if rows else 0.0,
             "raw_hit_at_k": mean(row["raw_hit_at_k"] for row in rows) if rows else 0.0,
             "graph_hit_at_k": mean(row["graph_hit_at_k"] for row in rows) if rows else 0.0,
+            "milvus_graph_rag_hit_at_k": mean(row["milvus_graph_rag_hit_at_k"] for row in rows) if rows else 0.0,
         }
 
         output_json_path = (base_path / args.output_json).resolve()

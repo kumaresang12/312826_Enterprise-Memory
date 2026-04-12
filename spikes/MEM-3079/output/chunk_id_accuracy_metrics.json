@@ -3,8 +3,10 @@
     "total_queries": 12,
     "raw_top1_accuracy": 0.9166666666666666,
     "graph_top1_accuracy": 0.3333333333333333,
+    "milvus_graph_rag_top1_accuracy": 0.9166666666666666,
     "raw_hit_at_k": 1,
-    "graph_hit_at_k": 0.8333333333333334
+    "graph_hit_at_k": 0.6666666666666666,
+    "milvus_graph_rag_hit_at_k": 1
   },
   "rows": [
     {
@@ -15,8 +17,10 @@
       "expected_chunk_text_snippet": "Context Graphs Applied to Reinven4onAI References: h\"ps://founda-oncapital.com/context-graphs-ais-trillion-dollar-opportunity/ h\"ps://x.com/ashugarg/status/2017397286767301116?s=20 Introduc/on A lossless record of the re",
       "raw_top_chunk_id": "chunk_0001",
       "graph_top_chunk_id": "chunk_0001",
+      "milvus_graph_rag_top_chunk_id": "chunk_0001",
       "raw_top_text_snippet": "Context Graphs Applied to Reinven4onAI References: h\"ps://founda-oncapital.com/context-graphs-ais-trillion-dollar-opportunity/ h\"ps://x.com/ashugarg/status/2017397286767301116?s=20 Introduc/on A lossless record of the re",
       "graph_top_text_snippet": "Context Graphs Applied to Reinven4onAI References: h\"ps://founda-oncapital.com/context-graphs-ais-trillion-dollar-opportunity/ h\"ps://x.com/ashugarg/status/2017397286767301116?s=20 Introduc/on A lossless record of the re",
+      "milvus_graph_rag_top_text_snippet": "Context Graphs Applied to Reinven4onAI References: h\"ps://founda-oncapital.com/context-graphs-ais-trillion-dollar-opportunity/ h\"ps://x.com/ashugarg/status/2017397286767301116?s=20 Introduc/on A lossless record of the re",
       "raw_retrieved_chunk_ids": [
         "chunk_0001",
         "chunk_0006",
@@ -25,13 +29,23 @@
         "chunk_0003"
       ],
       "graph_retrieved_chunk_ids": [
+        "chunk_0001",
         "chunk_0001"
+      ],
+      "milvus_graph_rag_retrieved_chunk_ids": [
+        "chunk_0001",
+        "chunk_0006",
+        "chunk_0004",
+        "chunk_0005",
+        "chunk_0003"
       ],
       "raw_accuracy": 1,
       "graph_accuracy": 1,
+      "milvus_graph_rag_accuracy": 1,
       "raw_hit_at_k": 1,
       "graph_hit_at_k": 1,
-      "graph_candidate_count": 1
+      "milvus_graph_rag_hit_at_k": 1,
+      "graph_candidate_count": 4
     },
     {
       "query_id": "q_0002",
@@ -41,8 +55,10 @@
       "expected_chunk_text_snippet": "For this discussion let us assume that the prompt though underspecified, is valid for further expansion. Step 1.1 \u2014Integra.on Hub (Orchestrator) assembles the reasoning envelope Before calling any MCP, the Integration Hu",
       "raw_top_chunk_id": "chunk_0002",
       "graph_top_chunk_id": "chunk_0009",
+      "milvus_graph_rag_top_chunk_id": "chunk_0002",
       "raw_top_text_snippet": "For this discussion let us assume that the prompt though underspecified, is valid for further expansion. Step 1.1 \u2014Integra.on Hub (Orchestrator) assembles the reasoning envelope Before calling any MCP, the Integration Hu",
       "graph_top_text_snippet": "Decision nodes D1: Decision \u2014 \"Claims prioritized as Wave 1\" D2: Decision \u2014 \"Avoid greenfield language\" Edges D1 --applies_to--> N7 D2 --constrains--> N2 subtree These decisions: \u2022 were not user-entered \u2022 were not tool o",
+      "milvus_graph_rag_top_text_snippet": "For this discussion let us assume that the prompt though underspecified, is valid for further expansion. Step 1.1 \u2014Integra.on Hub (Orchestrator) assembles the reasoning envelope Before calling any MCP, the Integration Hu",
       "raw_retrieved_chunk_ids": [
         "chunk_0002",
         "chunk_0003",
@@ -52,16 +68,25 @@
       ],
       "graph_retrieved_chunk_ids": [
         "chunk_0009",
+        "chunk_0009",
         "chunk_0010",
-        "chunk_0006",
-        "chunk_0004",
-        "chunk_0005"
+        "chunk_0010",
+        "chunk_0006"
+      ],
+      "milvus_graph_rag_retrieved_chunk_ids": [
+        "chunk_0002",
+        "chunk_0003",
+        "chunk_0007",
+        "chunk_0008",
+        "chunk_0009"
       ],
       "raw_accuracy": 1,
       "graph_accuracy": 0,
+      "milvus_graph_rag_accuracy": 1,
       "raw_hit_at_k": 1,
       "graph_hit_at_k": 0,
-      "graph_candidate_count": 7
+      "milvus_graph_rag_hit_at_k": 1,
+      "graph_candidate_count": 112
     },
     {
       "query_id": "q_0003",
@@ -71,8 +96,10 @@
       "expected_chunk_text_snippet": "Step 1.1 \u2014Integra.on Hub (Orchestrator) assembles the reasoning envelope Before calling any MCP, the Integration Hub (Orchestrator) constructs a context frame from Enterprise Memory: Enterprise defaults (examples) \u2022 Enga",
       "raw_top_chunk_id": "chunk_0002",
       "graph_top_chunk_id": "chunk_0009",
+      "milvus_graph_rag_top_chunk_id": "chunk_0002",
       "raw_top_text_snippet": "For this discussion let us assume that the prompt though underspecified, is valid for further expansion. Step 1.1 \u2014Integra.on Hub (Orchestrator) assembles the reasoning envelope Before calling any MCP, the Integration Hu",
       "graph_top_text_snippet": "Decision nodes D1: Decision \u2014 \"Claims prioritized as Wave 1\" D2: Decision \u2014 \"Avoid greenfield language\" Edges D1 --applies_to--> N7 D2 --constrains--> N2 subtree These decisions: \u2022 were not user-entered \u2022 were not tool o",
+      "milvus_graph_rag_top_text_snippet": "For this discussion let us assume that the prompt though underspecified, is valid for further expansion. Step 1.1 \u2014Integra.on Hub (Orchestrator) assembles the reasoning envelope Before calling any MCP, the Integration Hu",
       "raw_retrieved_chunk_ids": [
         "chunk_0002",
         "chunk_0003",
@@ -82,16 +109,25 @@
       ],
       "graph_retrieved_chunk_ids": [
         "chunk_0009",
+        "chunk_0009",
         "chunk_0010",
-        "chunk_0006",
+        "chunk_0010",
+        "chunk_0006"
+      ],
+      "milvus_graph_rag_retrieved_chunk_ids": [
+        "chunk_0002",
+        "chunk_0003",
+        "chunk_0007",
         "chunk_0004",
-        "chunk_0005"
+        "chunk_0008"
       ],
       "raw_accuracy": 0,
       "graph_accuracy": 0,
+      "milvus_graph_rag_accuracy": 0,
       "raw_hit_at_k": 1,
       "graph_hit_at_k": 0,
-      "graph_candidate_count": 7
+      "milvus_graph_rag_hit_at_k": 1,
+      "graph_candidate_count": 112
     },
     {
       "query_id": "q_0004",
@@ -101,8 +137,10 @@
       "expected_chunk_text_snippet": "Context graph starts before decomposi7on Nodes created (pre-content) N0: Intent \"Pitch a digital transformation engagement for an insurance carrier\" N0a: EnterpriseDefaults { industry=insurance, tone=executive, risk=cons",
       "raw_top_chunk_id": "chunk_0004",
       "graph_top_chunk_id": "chunk_0009",
+      "milvus_graph_rag_top_chunk_id": "chunk_0004",
       "raw_top_text_snippet": "Context graph starts before decomposi7on Nodes created (pre-content) N0: Intent \"Pitch a digital transformation engagement for an insurance carrier\" N0a: EnterpriseDefaults { industry=insurance, tone=executive, risk=cons",
       "graph_top_text_snippet": "Decision nodes D1: Decision \u2014 \"Claims prioritized as Wave 1\" D2: Decision \u2014 \"Avoid greenfield language\" Edges D1 --applies_to--> N7 D2 --constrains--> N2 subtree These decisions: \u2022 were not user-entered \u2022 were not tool o",
+      "milvus_graph_rag_top_text_snippet": "Context graph starts before decomposi7on Nodes created (pre-content) N0: Intent \"Pitch a digital transformation engagement for an insurance carrier\" N0a: EnterpriseDefaults { industry=insurance, tone=executive, risk=cons",
       "raw_retrieved_chunk_ids": [
         "chunk_0004",
         "chunk_0010",
@@ -112,16 +150,25 @@
       ],
       "graph_retrieved_chunk_ids": [
         "chunk_0009",
+        "chunk_0009",
         "chunk_0010",
-        "chunk_0006",
+        "chunk_0010",
+        "chunk_0006"
+      ],
+      "milvus_graph_rag_retrieved_chunk_ids": [
         "chunk_0004",
-        "chunk_0005"
+        "chunk_0010",
+        "chunk_0003",
+        "chunk_0006",
+        "chunk_0009"
       ],
       "raw_accuracy": 1,
       "graph_accuracy": 0,
+      "milvus_graph_rag_accuracy": 1,
       "raw_hit_at_k": 1,
-      "graph_hit_at_k": 1,
-      "graph_candidate_count": 7
+      "graph_hit_at_k": 0,
+      "milvus_graph_rag_hit_at_k": 1,
+      "graph_candidate_count": 112
     },
     {
       "query_id": "q_0005",
@@ -131,8 +178,10 @@
       "expected_chunk_text_snippet": "MethorOne input is not just the user prompt. It\u2019s: intent + defaults + format + validation constraints. MethodOne output: - Business objectives - Core systems modernization - Data & analytics - Regulatory & risk - Operat",
       "raw_top_chunk_id": "chunk_0005",
       "graph_top_chunk_id": "chunk_0009",
+      "milvus_graph_rag_top_chunk_id": "chunk_0005",
       "raw_top_text_snippet": "MethorOne input is not just the user prompt. It\u2019s: intent + defaults + format + validation constraints. MethodOne output: - Business objectives - Core systems modernization - Data & analytics - Regulatory & risk - Operat",
       "graph_top_text_snippet": "Decision nodes D1: Decision \u2014 \"Claims prioritized as Wave 1\" D2: Decision \u2014 \"Avoid greenfield language\" Edges D1 --applies_to--> N7 D2 --constrains--> N2 subtree These decisions: \u2022 were not user-entered \u2022 were not tool o",
+      "milvus_graph_rag_top_text_snippet": "MethorOne input is not just the user prompt. It\u2019s: intent + defaults + format + validation constraints. MethodOne output: - Business objectives - Core systems modernization - Data & analytics - Regulatory & risk - Operat",
       "raw_retrieved_chunk_ids": [
         "chunk_0005",
         "chunk_0006",
@@ -142,16 +191,25 @@
       ],
       "graph_retrieved_chunk_ids": [
         "chunk_0009",
+        "chunk_0009",
         "chunk_0010",
+        "chunk_0010",
+        "chunk_0006"
+      ],
+      "milvus_graph_rag_retrieved_chunk_ids": [
+        "chunk_0005",
         "chunk_0006",
         "chunk_0004",
-        "chunk_0005"
+        "chunk_0001",
+        "chunk_0010"
       ],
       "raw_accuracy": 1,
       "graph_accuracy": 0,
+      "milvus_graph_rag_accuracy": 1,
       "raw_hit_at_k": 1,
-      "graph_hit_at_k": 1,
-      "graph_candidate_count": 7
+      "graph_hit_at_k": 0,
+      "milvus_graph_rag_hit_at_k": 1,
+      "graph_candidate_count": 112
     },
     {
       "query_id": "q_0006",
@@ -161,8 +219,10 @@
       "expected_chunk_text_snippet": "MethodOne output: - Business objectives - Core systems modernization - Data & analytics - Regulatory & risk - Operating model & governance - Phased execution plan Step 2.1: Context graph expands New nodes N1: Workstream ",
       "raw_top_chunk_id": "chunk_0006",
       "graph_top_chunk_id": "chunk_0009",
+      "milvus_graph_rag_top_chunk_id": "chunk_0006",
       "raw_top_text_snippet": "MethodOne output: - Business objectives - Core systems modernization - Data & analytics - Regulatory & risk - Operating model & governance - Phased execution plan Step 2.1: Context graph expands New nodes N1: Workstream ",
       "graph_top_text_snippet": "Decision nodes D1: Decision \u2014 \"Claims prioritized as Wave 1\" D2: Decision \u2014 \"Avoid greenfield language\" Edges D1 --applies_to--> N7 D2 --constrains--> N2 subtree These decisions: \u2022 were not user-entered \u2022 were not tool o",
+      "milvus_graph_rag_top_text_snippet": "MethodOne output: - Business objectives - Core systems modernization - Data & analytics - Regulatory & risk - Operating model & governance - Phased execution plan Step 2.1: Context graph expands New nodes N1: Workstream ",
       "raw_retrieved_chunk_ids": [
         "chunk_0006",
         "chunk_0005",
@@ -172,16 +232,25 @@
       ],
       "graph_retrieved_chunk_ids": [
         "chunk_0009",
+        "chunk_0009",
         "chunk_0010",
+        "chunk_0010",
+        "chunk_0006"
+      ],
+      "milvus_graph_rag_retrieved_chunk_ids": [
         "chunk_0006",
-        "chunk_0004",
-        "chunk_0005"
+        "chunk_0005",
+        "chunk_0001",
+        "chunk_0008",
+        "chunk_0002"
       ],
       "raw_accuracy": 1,
       "graph_accuracy": 0,
+      "milvus_graph_rag_accuracy": 1,
       "raw_hit_at_k": 1,
       "graph_hit_at_k": 1,
-      "graph_candidate_count": 7
+      "milvus_graph_rag_hit_at_k": 1,
+      "graph_candidate_count": 112
     },
     {
       "query_id": "q_0007",
@@ -191,8 +260,10 @@
       "expected_chunk_text_snippet": "Step 2.2: Agent loop con.nues: valida.on + expansion (ART MCP) The Integration Hub (Orchestrator) reasons: \u2022 \u201cCore systems modernization is too coarse\u201d \u2022 \u201cEnterprise default expects phased execution\u201d \u2022 \u201cInsurance domain ",
       "raw_top_chunk_id": "chunk_0007",
       "graph_top_chunk_id": "chunk_0008",
+      "milvus_graph_rag_top_chunk_id": "chunk_0007",
       "raw_top_text_snippet": "Step 2.2: Agent loop con.nues: valida.on + expansion (ART MCP) The Integration Hub (Orchestrator) reasons: \u2022 \u201cCore systems modernization is too coarse\u201d \u2022 \u201cEnterprise default expects phased execution\u201d \u2022 \u201cInsurance domain ",
       "graph_top_text_snippet": "ART input \u2022 Node N2 \u2022 Entire current context graph \u2022 Validation policy (must avoid greenfield assumptions) ART output - Claims processing modernization - Policy administration modernization - Billing & premium management",
+      "milvus_graph_rag_top_text_snippet": "Step 2.2: Agent loop con.nues: valida.on + expansion (ART MCP) The Integration Hub (Orchestrator) reasons: \u2022 \u201cCore systems modernization is too coarse\u201d \u2022 \u201cEnterprise default expects phased execution\u201d \u2022 \u201cInsurance domain ",
       "raw_retrieved_chunk_ids": [
         "chunk_0007",
         "chunk_0002",
@@ -202,13 +273,24 @@
       ],
       "graph_retrieved_chunk_ids": [
         "chunk_0008",
+        "chunk_0008",
+        "chunk_0007",
         "chunk_0007"
+      ],
+      "milvus_graph_rag_retrieved_chunk_ids": [
+        "chunk_0007",
+        "chunk_0002",
+        "chunk_0003",
+        "chunk_0006",
+        "chunk_0008"
       ],
       "raw_accuracy": 1,
       "graph_accuracy": 0,
+      "milvus_graph_rag_accuracy": 1,
       "raw_hit_at_k": 1,
       "graph_hit_at_k": 1,
-      "graph_candidate_count": 2
+      "milvus_graph_rag_hit_at_k": 1,
+      "graph_candidate_count": 12
     },
     {
       "query_id": "q_0008",
@@ -218,8 +300,10 @@
       "expected_chunk_text_snippet": "ART input \u2022 Node N2 \u2022 Entire current context graph \u2022 Validation policy (must avoid greenfield assumptions) ART output - Claims processing modernization - Policy administration modernization - Billing & premium management",
       "raw_top_chunk_id": "chunk_0008",
       "graph_top_chunk_id": "chunk_0008",
+      "milvus_graph_rag_top_chunk_id": "chunk_0008",
       "raw_top_text_snippet": "ART input \u2022 Node N2 \u2022 Entire current context graph \u2022 Validation policy (must avoid greenfield assumptions) ART output - Claims processing modernization - Policy administration modernization - Billing & premium management",
       "graph_top_text_snippet": "ART input \u2022 Node N2 \u2022 Entire current context graph \u2022 Validation policy (must avoid greenfield assumptions) ART output - Claims processing modernization - Policy administration modernization - Billing & premium management",
+      "milvus_graph_rag_top_text_snippet": "ART input \u2022 Node N2 \u2022 Entire current context graph \u2022 Validation policy (must avoid greenfield assumptions) ART output - Claims processing modernization - Policy administration modernization - Billing & premium management",
       "raw_retrieved_chunk_ids": [
         "chunk_0008",
         "chunk_0007",
@@ -229,13 +313,24 @@
       ],
       "graph_retrieved_chunk_ids": [
         "chunk_0008",
+        "chunk_0008",
+        "chunk_0007",
         "chunk_0007"
+      ],
+      "milvus_graph_rag_retrieved_chunk_ids": [
+        "chunk_0008",
+        "chunk_0007",
+        "chunk_0006",
+        "chunk_0009",
+        "chunk_0005"
       ],
       "raw_accuracy": 1,
       "graph_accuracy": 1,
+      "milvus_graph_rag_accuracy": 1,
       "raw_hit_at_k": 1,
       "graph_hit_at_k": 1,
-      "graph_candidate_count": 2
+      "milvus_graph_rag_hit_at_k": 1,
+      "graph_candidate_count": 12
     },
     {
       "query_id": "q_0009",
@@ -245,8 +340,10 @@
       "expected_chunk_text_snippet": "Decision nodes D1: Decision \u2014 \"Claims prioritized as Wave 1\" D2: Decision \u2014 \"Avoid greenfield language\" Edges D1 --applies_to--> N7 D2 --constrains--> N2 subtree These decisions: \u2022 were not user-entered \u2022 were not tool o",
       "raw_top_chunk_id": "chunk_0009",
       "graph_top_chunk_id": "chunk_0009",
+      "milvus_graph_rag_top_chunk_id": "chunk_0009",
       "raw_top_text_snippet": "Decision nodes D1: Decision \u2014 \"Claims prioritized as Wave 1\" D2: Decision \u2014 \"Avoid greenfield language\" Edges D1 --applies_to--> N7 D2 --constrains--> N2 subtree These decisions: \u2022 were not user-entered \u2022 were not tool o",
       "graph_top_text_snippet": "Decision nodes D1: Decision \u2014 \"Claims prioritized as Wave 1\" D2: Decision \u2014 \"Avoid greenfield language\" Edges D1 --applies_to--> N7 D2 --constrains--> N2 subtree These decisions: \u2022 were not user-entered \u2022 were not tool o",
+      "milvus_graph_rag_top_text_snippet": "Decision nodes D1: Decision \u2014 \"Claims prioritized as Wave 1\" D2: Decision \u2014 \"Avoid greenfield language\" Edges D1 --applies_to--> N7 D2 --constrains--> N2 subtree These decisions: \u2022 were not user-entered \u2022 were not tool o",
       "raw_retrieved_chunk_ids": [
         "chunk_0009",
         "chunk_0008",
@@ -256,16 +353,25 @@
       ],
       "graph_retrieved_chunk_ids": [
         "chunk_0009",
+        "chunk_0009",
+        "chunk_0010",
+        "chunk_0010",
+        "chunk_0006"
+      ],
+      "milvus_graph_rag_retrieved_chunk_ids": [
+        "chunk_0009",
+        "chunk_0008",
         "chunk_0010",
         "chunk_0006",
-        "chunk_0004",
-        "chunk_0005"
+        "chunk_0004"
       ],
       "raw_accuracy": 1,
       "graph_accuracy": 1,
+      "milvus_graph_rag_accuracy": 1,
       "raw_hit_at_k": 1,
       "graph_hit_at_k": 1,
-      "graph_candidate_count": 7
+      "milvus_graph_rag_hit_at_k": 1,
+      "graph_candidate_count": 112
     },
     {
       "query_id": "q_0010",
@@ -275,8 +381,10 @@
       "expected_chunk_text_snippet": "} } Edge EDGE <id> { from: <node_id> to: <node_id> type: <governed_by | constrained_by | validated_by | decomposes_into | includes | applies_to | derived_from | influenced_by | formatted_by> } STEP 1 \u2014 User intent only (",
       "raw_top_chunk_id": "chunk_0010",
       "graph_top_chunk_id": "chunk_0009",
+      "milvus_graph_rag_top_chunk_id": "chunk_0010",
       "raw_top_text_snippet": "} } Edge EDGE <id> { from: <node_id> to: <node_id> type: <governed_by | constrained_by | validated_by | decomposes_into | includes | applies_to | derived_from | influenced_by | formatted_by> } STEP 1 \u2014 User intent only (",
       "graph_top_text_snippet": "Decision nodes D1: Decision \u2014 \"Claims prioritized as Wave 1\" D2: Decision \u2014 \"Avoid greenfield language\" Edges D1 --applies_to--> N7 D2 --constrains--> N2 subtree These decisions: \u2022 were not user-entered \u2022 were not tool o",
+      "milvus_graph_rag_top_text_snippet": "} } Edge EDGE <id> { from: <node_id> to: <node_id> type: <governed_by | constrained_by | validated_by | decomposes_into | includes | applies_to | derived_from | influenced_by | formatted_by> } STEP 1 \u2014 User intent only (",
       "raw_retrieved_chunk_ids": [
         "chunk_0010",
         "chunk_0009",
@@ -286,16 +394,25 @@
       ],
       "graph_retrieved_chunk_ids": [
         "chunk_0009",
+        "chunk_0009",
         "chunk_0010",
-        "chunk_0006",
+        "chunk_0010",
+        "chunk_0006"
+      ],
+      "milvus_graph_rag_retrieved_chunk_ids": [
+        "chunk_0010",
+        "chunk_0009",
         "chunk_0004",
-        "chunk_0005"
+        "chunk_0005",
+        "chunk_0006"
       ],
       "raw_accuracy": 1,
       "graph_accuracy": 0,
+      "milvus_graph_rag_accuracy": 1,
       "raw_hit_at_k": 1,
       "graph_hit_at_k": 1,
-      "graph_candidate_count": 7
+      "milvus_graph_rag_hit_at_k": 1,
+      "graph_candidate_count": 112
     },
     {
       "query_id": "q_0011",
@@ -305,8 +422,10 @@
       "expected_chunk_text_snippet": "Store in: Kafka/Pulsar + object storage, or a DB that supports append-only well. Op/on B \u2014 Document store (JSON-\ufb01rst, \u201cgraph as a document\u201d) Persist: the whole graph as JSON: { \"nodes\": [...], \"edges\": [...], \"defaults\":",
       "raw_top_chunk_id": "chunk_0011",
       "graph_top_chunk_id": "chunk_0011",
+      "milvus_graph_rag_top_chunk_id": "chunk_0011",
       "raw_top_text_snippet": "Store in: Kafka/Pulsar + object storage, or a DB that supports append-only well. Op/on B \u2014 Document store (JSON-\ufb01rst, \u201cgraph as a document\u201d) Persist: the whole graph as JSON: { \"nodes\": [...], \"edges\": [...], \"defaults\":",
       "graph_top_text_snippet": "Store in: Kafka/Pulsar + object storage, or a DB that supports append-only well. Op/on B \u2014 Document store (JSON-\ufb01rst, \u201cgraph as a document\u201d) Persist: the whole graph as JSON: { \"nodes\": [...], \"edges\": [...], \"defaults\":",
+      "milvus_graph_rag_top_text_snippet": "Store in: Kafka/Pulsar + object storage, or a DB that supports append-only well. Op/on B \u2014 Document store (JSON-\ufb01rst, \u201cgraph as a document\u201d) Persist: the whole graph as JSON: { \"nodes\": [...], \"edges\": [...], \"defaults\":",
       "raw_retrieved_chunk_ids": [
         "chunk_0011",
         "chunk_0012",
@@ -316,13 +435,24 @@
       ],
       "graph_retrieved_chunk_ids": [
         "chunk_0011",
+        "chunk_0011",
+        "chunk_0012",
         "chunk_0012"
+      ],
+      "milvus_graph_rag_retrieved_chunk_ids": [
+        "chunk_0011",
+        "chunk_0012",
+        "chunk_0004",
+        "chunk_0003",
+        "chunk_0001"
       ],
       "raw_accuracy": 1,
       "graph_accuracy": 1,
+      "milvus_graph_rag_accuracy": 1,
       "raw_hit_at_k": 1,
       "graph_hit_at_k": 1,
-      "graph_candidate_count": 2
+      "milvus_graph_rag_hit_at_k": 1,
+      "graph_candidate_count": 32
     },
     {
       "query_id": "q_0012",
@@ -332,8 +462,10 @@
       "expected_chunk_text_snippet": "Store in: Elasticsearch/OpenSearch. Op/on E \u2014 Wide-column / KV store (high-scale, simple access pa]erns) Persist: keys like: \u2022 graph:{id}:latest \u2192 snapshot \u2022 graph:{id}:nodes:{node_id} \u2192 node record \u2022 graph:{id}:edges:{s",
       "raw_top_chunk_id": "chunk_0012",
       "graph_top_chunk_id": "chunk_0011",
+      "milvus_graph_rag_top_chunk_id": "chunk_0012",
       "raw_top_text_snippet": "Store in: Elasticsearch/OpenSearch. Op/on E \u2014 Wide-column / KV store (high-scale, simple access pa]erns) Persist: keys like: \u2022 graph:{id}:latest \u2192 snapshot \u2022 graph:{id}:nodes:{node_id} \u2192 node record \u2022 graph:{id}:edges:{s",
       "graph_top_text_snippet": "Store in: Kafka/Pulsar + object storage, or a DB that supports append-only well. Op/on B \u2014 Document store (JSON-\ufb01rst, \u201cgraph as a document\u201d) Persist: the whole graph as JSON: { \"nodes\": [...], \"edges\": [...], \"defaults\":",
+      "milvus_graph_rag_top_text_snippet": "Store in: Elasticsearch/OpenSearch. Op/on E \u2014 Wide-column / KV store (high-scale, simple access pa]erns) Persist: keys like: \u2022 graph:{id}:latest \u2192 snapshot \u2022 graph:{id}:nodes:{node_id} \u2192 node record \u2022 graph:{id}:edges:{s",
       "raw_retrieved_chunk_ids": [
         "chunk_0012",
         "chunk_0011",
@@ -343,13 +475,24 @@
       ],
       "graph_retrieved_chunk_ids": [
         "chunk_0011",
+        "chunk_0011",
+        "chunk_0012",
         "chunk_0012"
+      ],
+      "milvus_graph_rag_retrieved_chunk_ids": [
+        "chunk_0012",
+        "chunk_0011",
+        "chunk_0010",
+        "chunk_0001",
+        "chunk_0006"
       ],
       "raw_accuracy": 1,
       "graph_accuracy": 0,
+      "milvus_graph_rag_accuracy": 1,
       "raw_hit_at_k": 1,
       "graph_hit_at_k": 1,
-      "graph_candidate_count": 2
+      "milvus_graph_rag_hit_at_k": 1,
+      "graph_candidate_count": 32
     }
   ]
 }
