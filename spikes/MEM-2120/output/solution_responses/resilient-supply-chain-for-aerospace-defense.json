@@ -1,0 +1,186 @@
+{
+  "slug": "resilient-supply-chain-for-aerospace-defense",
+  "name": "Resilient Supply Chain for Aerospace & Defense",
+  "uid": "49ef1463-6225-43e9-bdb8-92e82129c664",
+  "description": "Our unique assets lay the foundation for future-ready supply chains, enabling businesses to assess resilience maturity, gain end-to-end visibility, and map suppliers to the N-Tier level. These assets empower informed decisions, driving efficiency and risk mitigation.",
+  "narrative": {
+    "business_context": "Aerospace and Defense (A&D) companies must develop resilient and agile supply chains capable of withstanding disruptions. Given that over 60% of the end product value is tied to external sources, supply chain operations are crucial for delivering overall value. Recent research shows that while 85% of aerospace executives are not confident in deliveries, up from 77% in August 2024, yet supply chain sentiment remains fragile with 94% still report moderate to severe impact from part of shortages. To meet customer demands amidst ongoing challenges such as pandemics, wars, political instability, natural disasters, market shifts, technological innovations, regulatory changes, and cyber threats, A&D companies must adopt a holistic and proactive approach to enhance supply chain resilience. This involves improving capabilities in four key areas:This involves enhancing capabilities in four key areas:1-Increasing Production Efficiency and Quality2-Managing Demand and Supply Fluctuations3-Fostering Information Sharing and Coordination4-Leveraging Data and Analytics for Decision-MakingBy improving these capabilities, A&D companies can achieve the resilience needed to gain a competitive edge.\nResilient Supply Chain for Aerospace & Defense Sustainable Performance: Sustainability is driven by what companies do on scope-1, 2, and 3 emissions reduction and how products are designed and delivered. A&D OEMs can reduce carbon emissions across their supply chain by optimizing production planning and logistics. AI-enabled control towers provide visibility to proactively mitigate disruptions, optimize asset utilization, and enable just-in-time manufacturing. Exploring sustainable innovations like dynamic routing further minimizes waste and carbon footprint. Supply chain resilience is imperative for OEMs to achieve emission reduction goals amid volatile demand. Improved Visibility: A&D OEMs gain comprehensive visibility into their network suppliers by implementing an AI-powered digital supply chain control tower. This allows proactive identification of 80% of potential disruptions before impact and reduces the average time to restart supply chains by 50%. Exploring innovations such as predictive analytics and scenario planning enables OEMs to maximize the potential of end-to-end visibility. Companies with better visibility into their ecosystem partners and networks are 2.6 times more likely to increase revenue by 10%.",
+    "solution_overview": "We understand the complex challenges Aerospace and Defense (A&D) companies face in supply chains today. Only 8% of firms take an enterprise-wide approach to transformation. Commercial Aerospace revenue is projected to reach $340B and defense revenue $493B by 2026. Companies need resilient, agile, and sustainable supply chains to capture this growth. Innovations like digital twin modeling and multi-tier visibility can enable these chains.We leverage our deep aerospace and defense manufacturing and engineering expertise to empower the reinvention of your end-to-end ecosystem.Our integrated digital solutions provide predictive planning, supply chain risk mitigation, including ESG risks, and rapid adaptation to shop floor disruptions. This enterprise-wide approach drives 10% higher revenue growth and 13% lower costs than finite programs – delivering transformative outcomes in optimization, resilience, and agility.\nN-Tier Visibility In the aerospace and defense industry, transparent and seamless data transactions are pivotal in enhancing operational efficiency and agility. Our N-Tier visibility solution facilitates this by providing complete data transaction visibility. This heightened visibility enables you to manage your supply chain better and respond swiftly to shifts in demand.Moreover, a crucial aspect of agility lies in foreseeing and managing potential disruptions. To this end, our parts delay prediction solution anticipates interruptions in your supply chain, ensuring you are better prepared and can respond in real-time to maintain seamless operations. Further enhancing our offering is our sophisticated scenario planning and modeling tool. This tool provides you with the insights you need to make data-driven decisions and devise flexible, robust, and agile strategies, mirroring the fast-paced dynamics of the aerospace and defense sector. Finally, to ensure efficient data management and collaboration, our solution incorporates master data attributes management and data collaborating modeling. These elements break down data silos and foster cross-functional collaboration, enhancing overall supply chain efficiency and effectiveness. Our N-Tier visibility solution offers a comprehensive approach to data management, collaboration, and decision-making, enabling your supply chain to be agile, responsive, and efficient in a highly competitive and unpredictable industry landscape. Impact at Shop Floor In the aerospace and defense industry, the shop floor often serves as the operational epicenter, where raw materials transform into finished products. A truly agile supply chain should be in close harmony with shop floor operations; thus, we have concentrated on developing a robust shop floor assessment solution. Our methodology includes an in-depth assessment, a crucial component in identifying potential bottlenecks or disruptions on the shop floor.",
+    "unique_value_proposition": "Through our ability to rapidly reconfigure operations, we help Aerospace & Defense companies achieve unmatched supply chain agility to meet changing needs. Our real-time visibility and predictive analytics enable quick decisions. We offer flexible partnerships for fast capacity scaling. We use digital twin modeling and multi-tier data analytics to improve coordination across the supply chain. This approach enhances your supply chain's resilience, responsiveness, and performance. Our solutions help Aerospace & Defense companies respond quickly to changes in demand, logistics, and production.\nProactive Threat Mitigation Intelligent Process for Supply Chain - Competitor Analysis for Accenture's USP • Unprecedented Visibility: End-to-end orchestration provides a digital thread that connects data and processes across the value chain, revealing risks and opportunities and reducing supply chain disruptions by 20-30%. • Real-Time Coordination: Over 60% of product value comes from external sources, and real-time orchestration of inventory, capacity, logistics and other parameters allows for rapid response to changes in demand or supply. • Enhanced Efficiency: Integrated cross-chain insights optimize total landed cost and quality, leading to significant cost savings and efficiency improvements. • Proactive Risk Management: AI-powered monitoring and simulation across the ecosystem helps identify issues early, reducing impact investigation efforts by 80%. • Accelerated Decision-Making: Integrated data and analytics empower faster, higher-quality decisions through automation, enhancing overall operational agility. • Operational Flexibility and Sustainability: Breaking down operational silos and enabling a change-ready, sustainable supply chain ensures long-term resilience and adaptability, aligning with the industry's demands for enduring performance and sustainability. Quality Resilience Assurance Rethinking the course to manufacturing’s future Commercial Aerospace Insight 2025 Comprehensive A&D Expertise & Orchestration We offer a holistic supply chain management plan for the Aerospace and Defense (A&D) industry, where only 8% of companies currently implement a comprehensive plan. Our solution provides synchronized visibility across the entire value chain, including all tiers of the supply base, engineering partners, manufacturing facilities, logistics providers, MRO services, and OEMs. By leveraging advanced analytics and control towers, we transform fragmented data into actionable insights using technologies like digital twin modeling. Our supply chain agility solution supports the full end-to-end transformation of A&D operations, guiding clients through every phase from vision and roadmap development to implementation and ongoing managed services. Our expertise spans strategy, operations, technology, and change management, drawn from extensive experience in both defense and commercial programs.",
+    "implementation_capabilities": "The Resilient Supply Chain Solution enhances operational agility and reliability in the Aerospace and Defense industry. Core components include Digital Twin integration, Resilience and Risk impact tools, N-Tier visibility, and shop floor impact. Click on ‘Show All Sub Solutions’ and ‘Show All Sub Solution Components’ for more details.\nStress Test Accenture proprietary asset that uncover the weak links on the supply chain, runs on top of the digital twin. Supply Chain Digital Twin Set of algorithms, business rules, tools and accelerators that combined deploy the digital twin tool. Stress Test Accenture proprietary asset that uncover the weak links on the supply chain, runs on top of the digital twin. Solution framework: data model, data sharing model & architecture Set of technical assets and procedures that defines and accelerate the integration of digital twin strategy: -Architecture framework adapts to each client architecture the predefined asset -Data Model: gives a common target data model to map the supply chain and where the algorithms will be connected -Data sharing model: strategy defined between client and client suppliers' to share the needed data to implement long term relationship implementing digital twin Risk, Impact and industry framework Aerospace & Defense specific framework that shows how to understand, identify, measure, translate and mitigate the different risk affecting supply chain. Risk, Impact and industry framework Aerospace & Defense specific framework that shows how to understand, identify, measure, translate and mitigate the different risk affecting supply chain. Supply Chain Digital Twin Set of algorithms, business rules, tools and accelerators that combined deploy the digital twin tool. Risk, Impact and industry framework Aerospace & Defense specific framework that shows how to understand, identify, measure, translate and mitigate the different risk affecting supply chain. Solution framework: data model, data sharing model & architecture Set of technical assets and procedures that defines and accelerate the integration of digital twin strategy: -Architecture framework adapts to each client architecture the predefined asset -Data Model: gives a common target data model to map the supply chain and where the algorithms will be connected -Data sharing model: strategy defined between client and client suppliers' to share the needed data to implement long term relationship implementing digital twin Supply Chain Digital Twin Set of algorithms, business rules, tools and accelerators that combined deploy the digital twin tool. Risk, Impact and industry framework Aerospace & Defense specific framework that shows how to understand, identify, measure, translate and mitigate the different risk affecting supply chain. Risk, Impact and industry framework Aerospace & Defense specific framework that shows how to understand, identify, measure, translate and mitigate the different risk affecting supply chain."
+  },
+  "journey_title": "Supply Chain Agility Asset-led Journey",
+  "deep_link": "https://reinventionconsole.accenture.com/new/briefcase/49ef1463-6225-43e9-bdb8-92e82129c664/preview-briefcase?mode=reader",
+  "assets": {
+    "foundation_assets": [
+      {
+        "name": "Supply Chain Resilience Maturity Assessment",
+        "sub_category": "Assessments",
+        "description": "Online tool to quickly assess Resilience through 29 questions covering practices on 8 focus areas. Includes built-in benchmarks for 5 industries (High Tech, Auto OEM, Auto Tier 1, Life Science, Food and Beverage), and additional to be added soon",
+        "challenge": "The need to assess their current supply chain resilience maturity against external benchmarks.\nTo identify high-level improvement areas based on current practices.\nTo investigate differences across business units, functions or geographies.",
+        "outcome": "Fast benchmarking to support buy in for allocation of investments/resources.\nFully customizable approach to collecting answers.\nMaturity score and insights into gaps vs peers delivered within 2-3 weeks.\nOn-line tool to quickly assess Resilience through 29 questions covering practices on 8 Focus areas.",
+        "links": {
+          "SC Resilience Maturity Assessment": "https://mydiagnostic-portal.accenture.com/gallery?group=27&type=4&row=a439ecd5-22f6-47e7-b733-cffcde1a9133&item=2bae7faa-7521-4150-aa7e-ab26db55df2c&industryitem=2e8bc9be-fc70-4c87-a084-fad9c19ad2d7",
+          "Stage O Deck": "https://kxdocuments.accenture.com/contribution/a376c627-9089-47ba-a53b-baf094ab215e"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Nature.VC",
+        "sub_category": "Data & Benchmarks",
+        "description": "Nature.VC is an Accenture-developed solution that uses carefully selected credible geospatial datasets and best-in-class technology to enable clients to embed nature into their business strategies.",
+        "challenge": "Creating nature plans is complex and challenging.\nEnvironmental loss risks $44 trillion of global GDP\nNeed localized approaches and manage many parameters.\nUnpredictable cause-effect relationships complicate planning.",
+        "outcome": "Alignment on action plan to reduce the negative impacts\nMonitor impacts to drive performance and transition at scale\nPrioritized risks and opportunities, and disclosure readiness\nScoping of interactions with nature direct operations and supply chain",
+        "links": {
+          "Nature.VC - Asset URL": "https://cdi.accenture.com/nature-vc/#/home"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Enterprise Technology Blueprint for Supply Chain & Operations",
+        "sub_category": "Enterprise Technology Blueprints (ETB)",
+        "description": "Enterprise Tech Blueprint for Supply Chain & Operations offers function context, key challenges, tech trends, EA approach with L1–L3 capabilities and guiding principles for SC&O. Stay tuned for the upcoming ecosystem partner overlay.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "Enterprise Technology Blueprint for Aerospace & Defence",
+        "sub_category": "Enterprise Technology Blueprints (ETB)",
+        "description": "This is the first version of the Aerospace & Defense Enterprise Technology Blueprint.",
+        "challenge": "Aligning technology investments with business objectives and measuring ROI\nEnsuring consistent and high-quality delivery across projects\nKeeping teams up-to-date with the latest technology trends and best practices\nStaying informed about emerging trends and their potential business impact",
+        "outcome": "Boosts team tech knowledge in industries & functions, enhancing skills through tailored training.\nEnables client talks & sales by providing insights on trends impacting their business landscape.\nImproves delivery quality & certainty using standard frameworks refined from prior project lessons.",
+        "links": {
+          "Asset Link": "https://kxdocuments.accenture.com/contribution/8ef066b9-456a-4a81-b62b-7c769f32a4ba"
+        },
+        "is_genai": false
+      }
+    ],
+    "enterprise_assets": [],
+    "solution_specific_assets": [
+      {
+        "name": "Climate.MAP",
+        "sub_category": "CFO & Enterprise Value",
+        "description": "Climate.MAP performs ESG peer benchmarking and assesses ESG disclosure readiness and climate-related risks and opportunities",
+        "challenge": "Make operational recommendations to help client embed this process into their business\nPerform a gaps assessment of client current disclosures\nPerform physical and transition risk scenario analysis to support disclosures",
+        "outcome": "Accelerates ESG Disclosure Gaps Assessment\nPerforms high level scenario analysis\nPerforms peer benchmarking of emissions and renewable energy",
+        "links": {
+          "Asset URL": "https://cdi.accenture.com/climate-map/",
+          "Stage O Deck": "https://kxdocuments.accenture.com/contribution/1b220b30-f0ad-4155-abc8-229a76fe7599"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "B2B Commerce Platform",
+        "sub_category": "Products",
+        "description": "B2B Commerce platform accelerates Industrial business's transformation from distributor centric & offline (sales and service) channel to next-gen online customer centric business",
+        "challenge": "Manual quote management lengthens sales cycle.\nNo subscription selling or product-as-a-service.\nOffline, distributor-focused business model.\nReactive field service management.",
+        "outcome": "Accelerates transition to online, customer-centric business.\nAutomates quote-to-order for faster sales cycle.\nEnables preventive maintenance and real-time monitoring.\nSupports subscription selling and product-as-a-service.",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "N-Tier Supply Chain Resilience",
+        "sub_category": "Supply Chain & Operations",
+        "description": "The widget allows a Client to discover its suppliers till Nth Tier (often for a chosen commodity) & figure out dependancies. Optionally, it can help identify supplier risks & recommend alternate suppliers",
+        "challenge": "'Discover' alternate suppliers to optimize SC costs.\n'Early warning system' for predicting/mitigating risks proactively & thereby improving SC resilience\nGain visibility across the N-tier network.\nPandemics, climate change, and accidents cause supply chain delays",
+        "outcome": "Identify risk alerts with potential material & create an initial digital twin to present findings.\nIncrease visibility along with identification of risky suppliers\nN-Tier suppliers (sub-tiers) create the greatest risk to revenue due to convergence in the upstream.\nPrescribe alternative suppliers to reduce costs and improve the overall Supply Chain resiliency",
+        "links": {
+          "N-tier Supply Chain Navigator Overview": "https://kxdocuments.accenture.com/contribution/e9d85c4a-b1dd-44d9-99d6-07fde717ed35"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Intelligent Supply Chain Platform_ISCP",
+        "sub_category": "Supply Chain & Operations",
+        "description": "ISCP is a platform to accelerate Data led transformation programs. From Data model map to IP/algorithms to support Supply chain reinvention",
+        "challenge": "Disparate analytics, platforms and architecture \ncapabilities.\nLimited innovation and improvement of supply chain \ncapabilities.\nSiloed data sources, ‘lakes’, repositories, etc.\n\nWeak value realization and tracking for cloud, data, \nand AI",
+        "outcome": "Alerts & visibility from end-to-end SCO\nImproved delivery service planning to \nreduce operational costs.\n\nImprove demand forecasting accuracy\nOptimize supply chain operations (inventory, fulfillment etc.)",
+        "links": {},
+        "is_genai": true
+      },
+      {
+        "name": "Supply Chain Decarbonizer",
+        "sub_category": "Sustainability Services",
+        "description": "SCD is an on-the-go solution that provides a customized game plan to achieve the decarbonization targets, based on user-specific inputs. Given the ‘what’ to achieve, it helps user understand ‘how’ to reach the goal.",
+        "challenge": "Difficulty in creating a customized game plan for decarbonization targets\nNeed for flexibility in choosing target scenarios and time periods\nPrioritizing the most valuable levers for effective decarbonization at scale\nTranslating decarbonization targets into actionable levers and cost estimates",
+        "outcome": "Conversion of spend to emissions\nDecarbonization target setting in-line with industry established standards\nInputs for building decarbonization strategy",
+        "links": {
+          "Asset URL": "https://cdi.accenture.com/supplychaindecarbonizer/#/",
+          "Demo Url": "https://mediaexchange.accenture.com/media/1_4h2m00g8"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "ESG Risk Mitigator: Child Protection",
+        "sub_category": "Sustainability Services",
+        "description": "Accenture's risk modeler brings together millions of data points to identify risk of child labor. Overlaying our client's multi-tier supply chains to the hotspot world map we can surface where clients high-risk suppliers operate & risk severity.",
+        "challenge": "Engaging partners for risk mitigation\nIdentifying child labor risks in complex supply chains\nNavigating multi-tier supplier networks\nPrioritizing actions to mitigate risks effectively",
+        "outcome": "In combination with the multitier network understand where in the extended supply chain the risk of \nSmart prioritization of actions to take in cooperation with external partners\nUsing a patented data science model to understand where child labor is happening from a geographical",
+        "links": {
+          "Asset URL": "https://cdi.accenture.com/ChildLabor/#/home",
+          "Demo Url": "https://mediaexchange.accenture.com/id/1_9ije6igz"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Accenture Supply Chain Decarbonisation Suite (SCDS)",
+        "sub_category": "Sustainability Services",
+        "description": "Accenture's Supply Chain Decarbonisation Suite (SCDS) is your client's solution to the E2E decarbonisation of their supply chain.",
+        "challenge": "Financial and regulatory pressures of decarbonizing the supply chain.\nNeed to generate new revenue streams while optimizing costs\nReducing Scope 3 emissions across the supply chain is challenging",
+        "outcome": "Build a decarbonization 'marketplace' of products and services\nRun decarbonization initiatives across many suppliers at once, rather depend on individual efforts\nSimulate emissions and reductions across multi-tier supply chain networks\nTrack decarbonization targets for improved recommendations.",
+        "links": {
+          "Demo Url": "https://mediaexchange.accenture.com/media/t/1_1x48yoev",
+          "Stage O Deck": "https://kxdocuments.accenture.com/contribution/25b3cecb-81e9-49a0-af6c-f8efbe43e4e1"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Circular Business Hub (CBH)",
+        "sub_category": "Sustainability Services",
+        "description": "Circular Business Hub provides a holistic view of circular performance and impact.\nComprised of three, interconnected ‘groups ’of metrics, this tool enables visibility of how your business is performing on circularity today (Pillar metrics), what value circular progress is driving for your business and the environment (Impact metrics), and how are you setting up your organization and ecosystem for success (System metrics)",
+        "challenge": "Absence of continuous tracking, forecasting, and alerting for circular KPIs\nDifficulty in understanding the impact of circular practices on environmental outcomes and business \nLimited visibility into the full value chain and circular performance\nReliance on manual measurement for circular metrics",
+        "outcome": "Identify areas for improvement of circular performance\nMeasure the impact of such improvement in circular performance\nVisibility of circular performance",
+        "links": {
+          "Asset URL": "https://cdi.accenture.com/CBH/#/home",
+          "Demo Url": "https://mediaexchange.accenture.com/media/1_wy8g5m7f"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Transformation GPS",
+        "sub_category": "Talent & Organization",
+        "description": "Large-scale audience survey and analytics tool for transformation programs. This is a predictive and prescriptive change analytic that takes a research-based insight and predictive analytical approach to provide organizations with a navigation system, and the insights and support they need to achieve exceptional performance across times of major transformation.",
+        "challenge": "Determine an optimal path to High Performance for the organization and each key stakeholder group.\nIdentify trouble spots before a transformation goes off track, and to initiate corrective actions.\nNeed to effectively plan, manage, and guide their transformation programs to achieve outcomes.",
+        "outcome": "2 Mn+ individual responses to change from 300 organizations across 700 transformation programs.\nConsists of drivers of successful transformation which underpins a validated questionnaire.\nOptimizes the organization's path to high performance from over 26.6 trillion possible combinations.",
+        "links": {
+          "Transformation GPS Demo": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+          "Transformation GPS Overview": "https://in.accenture.com/talentandorganizationprocom/organizational-analytics/transformationgps/"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Skills.AI For Talent & Skilling",
+        "sub_category": "Talent & Organization",
+        "description": "An AI-powered analytics tool that helps an organization understand what skills they have, what skills they need, their skill gaps, and how to best address these skill gaps (build, borrow, buy).",
+        "challenge": "How do we address these gaps (build, borrow, buy)?\nWhat are the skill gaps?\nWhat skills do we have?\nWhat skills do we need?",
+        "outcome": "360Ã‚º view of talent using AI\nDe-risked, data informed talent decisions based on science + human exp\nReduced costs by upskilling in-house as AI identifies skills adjacencies and role proximities\nSpeed to value using quick win actions to address talent gaps",
+        "links": {
+          "Skills.AI Overview": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+          "V1_Solutions.AI for Talent & Skilling - Demo": "https://mediaexchange.accenture.com/media/t/1_0v0352ql"
+        },
+        "is_genai": true
+      }
+    ],
+    "delivery_platforms": []
+  },
+  "asset_summary": {
+    "total_assets": 14,
+    "by_category": {
+      "Foundation Assets": 4,
+      "Solution Specific Assets": 10
+    }
+  },
+  "kx_documents": []
+}

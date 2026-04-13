@@ -1,0 +1,234 @@
+{
+  "slug": "life-sciences-operations-resilience",
+  "name": "Life Sciences Operations Resilience",
+  "uid": "612254ca-f71b-4f74-8f3f-d34806e46a38",
+  "description": "",
+  "narrative": {
+    "business_context": "The pandemic propelled biopharma industry growth and brand equity to new highs – collectively, the industry innovated faster than ever before and brought life-saving treatments and vaccines to a global population in need. The industry sustained a new pace with incredible focus. However, looking ahead, biopharma leaders are entering into a period of low growth largely due to pipeline expectations and patent expirations while expecting increasing margin pressures due to the new legislation in the US. The macro-events of supply chain disruptions, geopolitical tensions with China, increasing cyber threats and a potential upcoming recession are putting further pressure on biopharma to balance growth, efficiency and resiliency all at the same time. Disruptive events such as pandemics, geopolitical tension with China and extreme weather events have impacted the supply chain and manufacturing over the last 30 years. Biopharma supply chains are increasingly reliant on growth markets such as China and India to manufacture medicines, active pharmaceutical ingredients (APIs), and key starting materials (KSMs), leaving the US in a vulnerable position. Overall, this trend of reliance on overseas supply has contributed to widespread disruption, drug shortages, and, price gouging.\nLife Sciences Operations Resilience 3000+ mentions of the phrase “supply chain disruption” on S&P 500 companies’ earnings calls—during just one week in October 2021Source: Bloomberg (link) Life Sciences Operations Resilience Stage 0 >95% of large-scale and 72% of total API manufacturing sites are located outside of the USSource: FDA Website (link), CABI report (link), WSJ (link) 100+ Pharmaceutical drugs are currently in short supply across the US — many of those life-savingSource: FDA Drug Shortages (link) 46.7% of supply chains reported six-plus unique disruptive events over the last 12 monthsSource: BCI Supply Chain Resilience Report (link) Complex Portfolios How might we meet demands for highly complex therapies? Sustainable Operations How might we incorporate more sustainable practices into our operations to reduce our impact and fuel future resiliency? Operational Continuity How might we make our operations flexible & resilient to respond & deliver to patients in a faster & more agile way? Patient Expectations How might we build trust with patients by enabling a transparent, more patient-centric value chain? Broad Partner Ecosystem How might we enable collaborative operations and partner networks to improve patient & business outcomes? 2. Enable more responsive agile operations - Drive resilience and growth by digitally transforming manufacturing and quality 3. Establish a reliable & resilient supply network - Transform end-to-end supply networks to become more patient-centric, cost-effective and sustainable 1. Accelerate product launch & scale - Leapfrog in New Science to scale new modalities 5.",
+    "solution_overview": "The global supply chain and manufacturing landscape is experiencing seismic shifts due to new tariffs, geopolitical issues, and extreme weather. This volatility is making traditional methods less effective, we must speed up R&D and create scalable, high-quality drug recipes. This situation has resulted in disruptions, increased complexity, drug shortages, and price hikes, especially in the US, which depends on markets like China and India for medicine production and key materials.At Accenture, we offer a strategic approach that leverages cutting-edge technologies like Generative AI and agentic architecture to transform your supply chain and manufacturing processes. Ensuring faster and more efficient product launches, enhancing operational excellence to reduce costs and improve quality, and creating intelligent, resilient supply chains, we help clients mitigate disruptions and capitalize on new opportunities. These advancements not only streamline operations but also drive significant revenue growth by accelerating time to market, optimizing costs, and fostering continuous innovation.\nUnlock value with improved products and services: Create continuous improvement with the highest value across the product lifecycle, cost-effectively at speed - Clarify, align, measure, direct and intensify transformative change to deliver 360° value through compressed transformation framework Client Value: Using end to end approach Accenture can help clients reduce COGS by 5-7 % and working capital by 5% over a period of 4 years. (Internal reference only) Sustainable Value Chain Companies are facing four compounding pressures from Investors, Consumers, Governments and Employees, creating a new sense of urgency around sustainability and causing a global rethink of how we do business. By developing a sustainable value chain, companies can deliver transparency in social and environmental risks across the partner ecosystem, drive resource efficiency, and enable more sustainable, circular products and services. Accenture designs for impact by helping organizations to embed sustainability into every stage of the value chain to deliver trusted, net-zero and circular value chains.We ensure companies are making their operations not only resilient but ‘resilient with a purpose’. The new resilient strategies will need to account for environmental, social and governance factors to support growth potential.Business Outcomes:1. Establish reliable & resilient supply network - Transform end-to-end supply networks to become more patient-centric, cost effective and sustainable2. Enable more responsive agile operations - Drive resilience and growth by digitally transforming manufacturing and quality3.",
+    "unique_value_proposition": "Accenture Life Sciences has unmatched experience and specialized skills to help create future-ready value networks that deliver across three key priorities: Resilience – preparing, mitigating and responding to disruption; Relevance – agile and patient-centric, addressing demand changes and New Science advances cost-effectively; and Responsible – converting scientific advances to transformative therapies sustainably.\nOur Supply Chain & Operations capabilities help clients achieve visibility and act with agility to become a more responsive and resilient organization Improve experience and innovation - Digital continuity across the product lifecycle - Accelerate design, prototyping, development, testing and manufacture of new products Our multi-disciplinary approach drives productivity (yield, process robustness), and benefits a variety of stakeholders across the network. This holistic approach can help achieve COG Savings of up to $300m and working capital reductions of up to $579m in ~4 years for a “Mega blockbuster” biologic. 1. R&D – Unlock the potential in R&D to enable faster re-development and scale up a more efficient manufacturing process 2. Regulatory Approval – Digitize CMC filling process for faster regulatory approval timings globally 3. Change Control – Create Digital Thread to enable faster technology transfer to deliver vertical flawless start-ups into commercial manufacturing 4. Manufacturing – Unlock Insights into the manufacturing process to deliver higher product output and quality 5. Quality – Optimize Lab scheduling and tracking of batches to enable reduced QA & QC time 6. Supply Chain – E2E Supply Chain Control Tower to improve short term and long-term planning across the product life cycle Download slides for details. Scale new modalities - Reduced time-to-market - Success of launch - Differentiated capabilities (logistics tracking, product & patient journey) Enable more responsive agile operations Unlock resilience and growth - Improved yield and cycle time - Reduced COGS - Secure supply chains and operations (network, facilities) We partnered with a global biopharmaceutical company to create a Control Tower Solution and manufacturing digital twin to improve data accuracy and visibility and enable short- and long-term decision making to protect service levels. Key Outcomes - Created a Control Tower Solution, meeting DOS targets more than 90% of the time and achieving 35% reduction in turnaround time for the end-to-end treatment journey. - Our digital twin model enabled scenario planning in evaluating alternative resource plans to shape our client’s manufacturing plant growth strategy. - Utilized AI and machine learning to build a proactive, resilient supply chain & manufacturing process. Compressed Transformation Life Sciences companies have an opportunity to unlock value and create continuous improvement across the product lifecycle, cost-effectively at speed.",
+    "implementation_capabilities": "These individual solution components address the end to end supply chain challenges\nSupplier Management Drive better relationships, innovation, savings, risk & resiliency management, sustainability & inclusion Omni-Channel Commerce & Fulfillment Enables a fast, flexible, omni-channel order experience with full order tracking visibility for patients and customers Intelligent Order Management Enables orders to be routed through the network accounting for inventory availability, speed of delivery, and cost to fulfill while supporting future direct to patient and alternative offerings Change & Talent Management Management of change and transformation affecting Procurement OCM in GxP OCM in GxP Coming Soon Quality & Risk Management DTLS defines the TPP (target product profile) and CQAs (critical to quality attributes) in one location. Users can track target vs. actual quality performance along the entire product train to mitigate quality risk. Revolutionize New Product Launch Challenge traditional approaches to new product launch with digital thread; avoiding missed revenue opportunities with improved time to launch and decreased WIP / COGS Accelerated Batch Release DTLS enables batch release by exception and real-time batch release, accelerating release to market. Manufacturing Strategy & Operating Model Manufacturing Strategy & Operating Model Coming Soon End-to-end value chain Decarbonization E2E value chain decarbonization seeks to measure, manage and reduce emissions across the entire lifecycle of products and services by Re-imagining and re-designing existing value chains to enable net zero processes, manufacturing & transportation Leveraging technology across the value chain to focus on performance rather than measurement of hard to manage supply chain emissions Operationalizing the transformative shift to net zero business models. Spend Transformation Build future ready , strategic capability for managing categories Tech Transfer & Facility Fit Utilize DTLS to direct users i.e., (R&D, Manufacturing, Quality) to one source of truth governing product recipes, enabling smooth handoff from R&D to Manufacturing and less time spent on troubleshooting issues. Segmented SC Network & Strategy Enables the E2E network to be designed to support the segmented service strategies while minimizing cost-to-serve Asset Management Strategy & Operating Model Set up strong foundation with effective strategies and agile operating model and deploy standards, work management process & leading practices for asset lifecycle management."
+  },
+  "journey_title": "Life Sciences Operations Resilience Asset Journey",
+  "deep_link": "https://reinventionconsole.accenture.com/new/briefcase/612254ca-f71b-4f74-8f3f-d34806e46a38/preview-briefcase?mode=reader",
+  "assets": {
+    "foundation_assets": [
+      {
+        "name": "Responsible Procurement Diagnostic",
+        "sub_category": "Assessments",
+        "description": "The ‘Responsible Procurement Diagnostic’ (RPD) and is a web-based questionnaire made up of 60+ questions to assess organisations' Responsible Procurement maturity and inspire a roadmap for progression",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "Procurement Mastery",
+        "sub_category": "Assessments",
+        "description": "The Closed Loop Spend Management (CLSM) Mastery assessment is designed to assess in-depth, the Procurement organization maturity of our clients.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "Procurement Digital Diagnostic (Voyager)",
+        "sub_category": "Assessments",
+        "description": "The Procurement Voyager Survey allows participants to Self-Assess their Digital Procurement maturity across 13 key Procurement Capabilities to help clients discover, review and assess relevant strategies for enhancing Digital Procurement maturity.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "Supply Chain & Operations (SC&O) Benchmarks Console",
+        "sub_category": "Data & Benchmarks",
+        "description": "Enables SC&O professionals to evaluate a client's performance with industry peers in supply chain functions such as Planning, Sourcing and Procurement, Manufacturing, Fulfillment, and Service Management, and assisting in pinpointing struggling areas",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      }
+    ],
+    "enterprise_assets": [],
+    "solution_specific_assets": [
+      {
+        "name": "Accenture Operations Twin (AOT)",
+        "sub_category": "Industry X",
+        "description": "AOT provides a software architecture and accelerators for the delivery of event-driven digital twin solutions to manufacturing clients.",
+        "challenge": "How might we make our operations flexible & resilient to respond & deliver to patients faster",
+        "outcome": "Accelerate product launch & scale - Leapfrog in New Science to scale new modalities",
+        "links": {},
+        "is_genai": true
+      },
+      {
+        "name": "AVEVA PI Accelerators for Manufacturing",
+        "sub_category": "Industry X",
+        "description": "AVEVA PI System is an Industrial IoT Platform that enables industrial organizations to collect, enrich, store, visualize and deliver reliable, real-time operations data to users, analytic tools and enterprise applications",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "Manufacturing Execution System (MES) Accelerators",
+        "sub_category": "Industry X",
+        "description": "Our MES/MOM Accelerators consist of designs, templates, tools, code and frameworks to accelerate the implementation of projects. This includes MES implementations covering Aveva MES/OMI, SAP DM, Parsec TrakSYS, Ignition and Rockwell PharmaSuite.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "Digital Thread for Life Sciences in SAP",
+        "sub_category": "Products",
+        "description": "Digital Thread for Life Sciences is a concept and a menu of digital solutions enabling digitization of the end to end product lifecycle within the Life Sciences industry.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "Velocity Labs",
+        "sub_category": "Products",
+        "description": "Joint offering between Accenture and AWS to improve lab experience, enhance operational efficiency and accelerate the journey to lab transformation through next generation cloud capabilities, automation, and AI.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "N-Tier Supply Chain Resilience",
+        "sub_category": "Supply Chain & Operations",
+        "description": "The Accelerator allows a client to discover its suppliers till Nth Tier (often for a chosen commodity and a product) & figure out dependencies. Optionally, it can help identify supplier risks & recommend alternate suppliers",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": true
+      },
+      {
+        "name": "Accenture Supply Chain Decarbonisation Suite (SCDS)",
+        "sub_category": "Sustainability Services",
+        "description": "Accenture's Supply Chain Decarbonisation Suite (SCDS) is your client's solution to the E2E decarbonisation of their supply chain.",
+        "challenge": "Sustainable Operations How might we incorporate more sustainable practices into our operations",
+        "outcome": "Establish reliable & resilient supply network\nEnable more responsive agile operations\nUnlock value",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "Skills.AI For Talent & Skilling",
+        "sub_category": "Talent & Organization",
+        "description": "An AI-powered analytics tool that helps an organization understand what skills they have, what skills they need, their skill gaps, and how to best address these skill gaps (build, borrow, buy).",
+        "challenge": "Operational Continuity How might we make our operations flexible & resilient",
+        "outcome": "Ability to attract, retain, and upskill talent - Unlock human ingenuity to empower the workforce",
+        "links": {},
+        "is_genai": true
+      }
+    ],
+    "delivery_platforms": [
+      {
+        "name": "SynOps for Governance",
+        "sub_category": "SynOps",
+        "description": "A representation of clients’ Intelligent Operations Journey, including data, metrics, assets, roadmap and value realized. It includes SynOps Client Cockpit, Frontdoor, and Value Meter for enhanced digital operations.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      },
+      {
+        "name": "SynOps for Life Sciences",
+        "sub_category": "SynOps",
+        "description": "SynOps revolutionizes Life Sciences R&D, boosting efficiency and speeding market readiness which has enhanced artwork processing, medical coding, and optimizes workflows for timely, standardized operations.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": false
+      }
+    ]
+  },
+  "asset_summary": {
+    "total_assets": 14,
+    "by_category": {
+      "Foundation Assets": 4,
+      "Solution Specific Assets": 8,
+      "Delivery Platforms": 2
+    }
+  },
+  "kx_documents": [
+    {
+      "title": "Sustainable & Resilient Pharma Supply Chain",
+      "url": "https://kxdocuments.accenture.com/contribution/4854ead2-06f3-4b7b-b7aa-effad5ef0439",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Responsible Value Chain - Stage 0",
+      "url": "https://kxdocuments.accenture.com/contribution/85b68553-73fe-4fe0-8354-80d8dbb89089",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Multi-Disciplinary Approach",
+      "url": "https://kxdocuments.accenture.com/contribution/11552da6-d0c0-4f20-95c4-0460069ca0a9",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Life Sciences Operations Resilience Stage 0",
+      "url": "https://kxdocuments.accenture.com/contribution/f66d4b27-ff7b-4552-bc60-537071744836",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Life Sciences Project Accelerate",
+      "url": "https://kxdocuments.accenture.com/contribution/6fa82008-7b97-4cbc-9574-818fbf04f667",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Smart Connected Product Design and Development Stage 0 for MedTech",
+      "url": "https://kxdocuments.accenture.com/contribution/0743ca32-03ba-4294-8535-5a75fa6e1508",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Intelligent Products & Platforms (IPP) Offering Overview",
+      "url": "https://kxdocuments.accenture.com/contribution/36efb054-b28f-41ce-9389-a5726594c686",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Digital Thread for Life Sciences Stage 0",
+      "url": "https://kxdocuments.accenture.com/contribution/cc9168dd-7bba-49cc-977d-018b319c5545",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Supply Chain Resilience Stage 0",
+      "url": "https://kxdocuments.accenture.com/Contribution/38a6f077-d14a-40e1-b3f2-2c11fa37b004",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Intelligent Asset Management Stage 0",
+      "url": "https://kxdocuments.accenture.com/Contribution/167ad222-2ac8-442f-b561-a0947f1d4dad",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Life Sciences Closed\nLoop Spend Management – Stage 0",
+      "url": "https://kxdocuments.accenture.com/contribution/56d71532-d83a-4520-9216-d2209f503daa",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "IX - Manufacturing Innovation in Life Sciences with ESP and Accenture",
+      "url": "https://kxdocuments.accenture.com/contribution/a800c8e7-5ae3-416c-88b5-dd308de52bb5",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Batch-celerate Overview",
+      "url": "https://kxdocuments.accenture.com/contribution/e23ee24e-0eef-4d8f-a78e-5a45d62f2b01",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Production & Operations Stage 0",
+      "url": "https://kxdocuments.accenture.com/contribution/c3a8d1db-b33b-4870-8e55-e4d1bed4be2d",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Life Sciences\nPatient-Centric Supply Chain – Stage 0",
+      "url": "https://kxdocuments.accenture.com/contribution/706ac4d5-d859-4948-aec1-58fb8cda1588",
+      "source": "STSolutionNarrative"
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "slug": "communications-network-transformation",
+  "name": "Communications Network Transformation",
+  "uid": "b7584a18-ba48-4f07-b079-8b67862b81ae",
+  "description": "Accenture's Comms Networks asset strategy drives growth through innovative offerings and services, leveraging deep ecosystem partnerships, relevant ACN assets, smart build approaches, and API-based architecture to deliver value to clients.",
+  "narrative": {
+    "business_context": "The Global Telecommunications Market is overall facing a difficult period with falling stock prices, limited pricing power and stalling growth. Revenues are stagnant (1.6% CAGR 2017-2021), majorly driven by declining ARPU, low brand loyalty and minor market share gain potential. Moreover, the B2B market as a beacon of hope for new revenue streams currently observes less investments seeing the economic slowdown in business demand. On the other side, network TCO is expected to further rise ($1.1tn CSP global CapEx 2020-2025, of which $890bn on 5G) due to traffic volume growth (+137% projected growth by 2026), continuous increasing customer quality expectations in network services but foremost rising operational expenditures – most notably on energy (Telecom networks account for 2-3% of global energy use) and personnel level, amplified by inflation. Overall, there is an on-going, growing emphasis on monetization and multi-tenancy of assets from connectivity to towers and cloud edge data centers, sustained by accelerated NetCo/ServCo separation. Thus, the time has come to recalibrate the business strategy and operational efficiency – continue a pure Evolution path is barley a good option anymore, Transformation in different dimensions is becoming a key success element to keep up with the current challenges:\nCommunications Network Transformation TBR Telecom Edge Compute Market Forecast (2021-2026): TBR Research ADVISE | DEPLOY | ENGINEER: Mobile Network Innovation, Cloudification & Disaggregation Large-scale 5G adoption is driving the rollout pace. Network disaggregation, virtualization and cloudification (incl. Open Core and Open RAN) are showing huge momentum and accelerating innovation & deployment. Market Forecast 2023-2027: - Total infrastructure spend: $238bn - Accenture addressable market: $24bn ADVISE | DEPLOY: Fiber Rollout Fiber has been massively rolled out, accelerated by heavy governmental subsidization (especially in Europe and North America). Market Forecast 2023-2027: - Total CapEx: $215bn - Accenture addressable market: $17bn Elevator Pitch Video-Communications Network Transformation 5G Research: Unlocking the promise of 5G value Key Client Questions Analysis Mason: Private LTE/5G Networks Forecast OPERATE | TEST | SECURE: Network Operations and Managed Assurance, Performance & Security Services Multi-vendor trends are opening an opportunity window for both incumbent vendors and emerging players to enter the market. Automation and the new Production Fabric as enabler for boosting performance, UX and cost efficiency.",
+    "solution_overview": "Accenture’s Communications Network Transformation Solution outlines a comprehensive framework to transform, innovate and monetize Comms Networks across the entire value chain. The Offering House includes a variety of solutions designed to holistically address network growth, transformation, modernization and profitability. At the core of the solution is Agentic AI — powered by autonomous, intent-driven agents that intelligently automate complex network operations, engineering, and design workflows. These agents leverage continuous learning, proactive issue resolution, and cross-domain orchestration to drive dramatic improvements in efficiency, agility, and service experience. The result is a truly adaptive and customer-centric network transformation, aligned with evolving business demands. #### For an overview of our holistic offering (CNT Offering House) - please refer to the “Also Available” section at the bottom. #### For Stage 0 decks - please refer to the \"Solution Components\" tile.\nOur Differentiators Holistic & highly scalable service portfolio, tooling, skillset, and industry knowledge position us as the ideal, holistic transformation partner for each CSP across the entire lifecycle:- Industrialized delivery model to serve our Clients in-quality, at scale and consistently across the globe.- Strong network engineering capabilities, enhanced by recent acquisitions umlaut, Arca and AFD.Tech.- Proprietary platform-based real-time, zero-touch automation (CNAS) and pre-engineered solutions (CloudBox) to accelerate adoption and time-to-market across the whole lifecycle (Network Planning, Deployment, Orchestration, and Operations) while ensuring cost-efficiency.- Our network of federated 5G & Cloud Network Studio labs proven solution stacks to explore the complex vendor ecosystem, prototype, and showcase as well as to accelerate technology selection & validation and reduce testing efforts for CSPs, vendors, and industry. Overall E2E Network TransformationThis solution focuses on providing end-to-end nw transformation services.It aims to establish a value case for transformation by leveraging a 360-deg framework.The goal is to accelerate the transformation program to achieve value through modern program management,data-driven diagnostics & assessments across processes,people,data & technology.It involves redefining the operating model & processes to reduce TCO,improve business agility & enhance CX. Modern Network DeploymentThis solution emphasizes enhancing capital productivity through demand-driven deployment of cloud native nws.It aims to reduce operational costs & improve nw efficiency by implementing self-governing nws,leveraging AI & automation for deployment & governance, with agentic AI-driven smart nw planning & optimization.",
+    "unique_value_proposition": "Pre-engineered Network Solutions developed with Ecosystem partner to transform, optimize, operate and monetize the Cloud Native Network.\nSustainability Accenture has a full range of capabilities, skills and solutions to solve client’s Sustainability challenges. We have a deep industry capability for sustainability matters which makes us successful in serve clients from telecommunications sector. Key Solutions comprise of Sustainability Strategy, Net Zero Transitions, Sustainable Measurement, Data & Analytics, Sustainable Value Chain, Sustainable Technology, Nature & Biodiversity, Sustainable Leadership & Organization and Sustainable Customer Experience & Brand. Accenture partners with key ecosystem players to create digital platform-powered solutions to deliver Sustainability outcomes for customers, business operations, the environment and society, in a virtuous way. HFS Horizon Telecom Service Providers, 2025 - Accelerated transformation due to functional and industry specific expertise. - Excellent delivery experience for medium- to high-complex sustainability strategies and transformation projects. - Tailored networks solutioning, covering the full spectrum of required expertise across each step from strategy to reporting and driving ESG transparency and impact - Clients benefit from the access to the most recent frameworks, cutting-edge concepts and future-ready solutions for sustainability. -Constant digital trust, network security, and quality of service improvement deriving into increased digital inclusion and digitalization of the economy, closing the gaps for underserved populations, and offering affordable and reliable connectivity solutions. -Proven experience in implementing sustainability initiatives which at the same time lead significant cost savings (OpEx and CapEx) Global 5G & Cloud Network Studios Global 5G & Cloud Networks Studios for Network Solutions Engineering, Certification and Validation, Testing-as-a-Service.",
+    "implementation_capabilities": "The solution empowers CSPs to reimagine, modernize, and monetize their networks end-to-end. Harnessing Intelligent & Autonomous Networks, Orchestration, Modern Deployment, and Monetization, it elevates efficiency, agility, and customer experience while unlocking new revenue streams and cost efficiencies through AI, GenAI, and cloud innovations.\nART Network Deployment Accenture's agentic framework for modern network deployment outlines an AI-driven ecosystem designed to revolutionize the planning, construction, and quality assurance of telecommunications infrastructure. By integrating specialized Tech Design, Field Tech, and QA Assistants, the framework digitizes the construction lifecycle—reducing human error, accelerating design timelines, and ensuring real-time compliance from ground-break to site acceptance. Benchmark & Optimize Market-leading methodology & tools for mobile/fixed performance/QoE benchmarking, auditing, & continuous improvement. Our globally harmonized framework, co-shaped with the industry, provides for international comparability & acceptance. OSS to Production Fabric Transformation Moving legacy OSS into the new, shaping & delivering the modular Prod. Fabric to support next-gen NW lifecycle management. A holistic partner enabling CSPs’ OpModel shift and common data fabric. Test: Network, Device & IoT Testing Comprehensive & robust Network, Device and IoT testing managed services & solutions to ensure performance/UX and cope with the growing adoption of 5G, IoT & Cloud tech. Fiber Network Deployment Deep Dive A deep dive to the Fiber Network Deployment Network Operations Deep Dive Placeholder for Sustainability related components in Network Operations Private Network for Industry - ​Oil & Gas In this version of stage 1 deck, we are focusing on our Offering in Private Wireless for Oil & Gas Industry. It includes details like market context, our offering in space of private network, relevant use cases for Oil & Gas industry and some of our credentials. 5G ORAN Enablement Deep Dive A deep dive to the 5G ORAN Enablement Mobile Network Deployment Deep Dive A deep dive to the Mobile Network Deployment NOC Jump-starter deck Accenture's Agentic NOC Automation Solution, developed by the AI Refinery, to transform network operations using AI agents. Key features include automated alarm classification, intelligent suppression, incident ticketing, and guided workflows, addressing challenges like alert fatigue, slow response times, and inefficiencies. It emphasizes operational efficiency, reduced downtime, and scalable AI-driven reinvention. ART Network Engineering A strategic roadmap for implementing AI agents in telecom networks to automate RAN optimization, energy management, and CAPEX planning through a layered cognitive architecture."
+  },
+  "journey_title": "5G Cloud Network Transformation Asset-led Journey",
+  "deep_link": "https://reinventionconsole.accenture.com/new/briefcase/b7584a18-ba48-4f07-b079-8b67862b81ae/preview-briefcase?mode=reader",
+  "assets": {
+    "foundation_assets": [
+      {
+        "name": "Comms & Media (C&M) Benchmarks Console",
+        "sub_category": "Data & Benchmarks",
+        "description": "Evaluates strategic and operational metrics based on the eTOM framework. It enables Telco & Media clients to examine their critical business functions against industry standards and optimize their performance.",
+        "challenge": "Customer Satisfaction Improvement\nCustomer Support Enhancement\nOperational Efficiency Optimization\nRevenue Band Optimization",
+        "outcome": "Adaptability and Guidance\nComprehensive Assessment\nStrategic Decision Support",
+        "links": {
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/d314e8e1-90e4-417a-84a8-8a794bbd55e1"
+        },
+        "is_genai": false
+      }
+    ],
+    "enterprise_assets": [],
+    "solution_specific_assets": [
+      {
+        "name": "Cloud Native Automation System (CNAS) - Intelligent Network Operations (INO)",
+        "sub_category": "Communications, Media and Technology",
+        "description": "Network Operations are the vital enabler at the core of our telco clients’ businesses. CTOs spend significant portions of their budgets ($13.3B addressable market globally) on operations of networks and rely on strategic partnerships with supporting vendors to ensure service quality and business continuity. INO provides automation of events and alarms and related advanced Use Cases; focusing on the following operational areas: \n\n// Network Operations Centre (NOC) (network surveillance, ticket management, problem/incident management, configuration management and capacity planning, etc.)\n\n// Customer Technical Assistance (provisioning, assurance, etc.) which, combined with the NOC, will enable synergies that so far very few clients/players have realized in the market\n\n// Network Optimization and Quality of XP excellence through continuous improvement of service KPIs and network quality\n\n// Field operations orchestration/support, empowering activities of dispatching and execution of field intervention",
+        "challenge": "Fragmented Tooling Landscape - Verticals per networks, process, vendor\nLittle E2E Customer experience management\nLow Automation & Process Control\nNo E2E data control for predictive operations",
+        "outcome": "~ 20-30 % increase in Remote Resolution & ~ 30-40% increase in Field Productivity \n~ 20-30% reduction in Installation & Repair Lead time & ~  50-60% increase in field effectiveness \n~ 30-40% FTE reduction across NOC L1 / L2 & ~ 5-10% - improvement in CX Score (NPS)\n~ 50-60 % reduction MTTR in IM & ~ 20-30% reduction in Incidents",
+        "links": {
+          "CNAS Trailer Video": "https://mediaexchange.accenture.com/media/t/1_9bqchv6c"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Network Benchmarking and Engineering Assets (NBE)",
+        "sub_category": "Communications, Media and Technology",
+        "description": "Streamlines mobiles network performance analysis, analytics and security via cloud-based tools.",
+        "challenge": "Capacity limitations and degraded service resulting from lack of network infrastructure scalability.\nIncreased operational costs by inefficient resource utilization resulting in wasted capacity\nLoss of market share and potential customers resulting from inadequate competitive positioning\nSuboptimal network planning due to non-relevant or data, leading to inefficient expansion decision..",
+        "outcome": "Data Driven Network Optimization & Analytics\n\nNetwork Performance Certification\nNW Engineering Wide span of services from technology intro over design & planning to RF clean-up\nNW Performance Benchmarking",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_flw2tu9m"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Gen AI-powered 3D Simulator",
+        "sub_category": "Communications, Media and Technology",
+        "description": "3D Geospatial Center is enhancing Telco Network by elevating situational awareness and advancing smart planning through cutting-edge 3D data visualization, simulation, and the integration of Gen AI Agent capabilities",
+        "challenge": "Green Network (Energy Consumption)\nInfrastructure Maintenance and Inventory Management\nMonetization, Marketing and Network Planning\nNetwork Performance and Optimization",
+        "outcome": "3D Geospatial Center of Network infra to monitor cellular n/w and wave propagation\nAI predictive algorithms for nw planning, tower asset strategy, marketing and support for sales\nCutting-edge 3D geospatial visualization and interactive map displays\nGen AI agent for NW Engineering to assist n/w ops with monitoring and Smart Planning optimization",
+        "links": {
+          "Demo URL": "https://ts.accenture.com/sites/ThreeUK-GreenNetwork/_layouts/15/stream.aspx?id=%2Fsites%2FThreeUK%2DGreenNetwork%2FShared%20Documents%2FGeneral%2F03%2E%20Deliverables%2FGreen%20Network%2Emov&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E9f3af2d4%2Dfda7%2D4e57%2Dae30%2Ddea0ea7155cf",
+          "GenAI powered 3D Simulator": "https://mediaexchange.accenture.com/media/t/1_tc6vcosd"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "TIP Academy upskilling platform",
+        "sub_category": "Communications, Media and Technology",
+        "description": "TIP Academy is a collaboration between Accenture and Telecom Infra Project that addresses the skills & talent gap, necessary to drive the industry shift to open and disaggregated networks.  TIP Academy provides learning content that focuses on competencies which allows to deliver a unique value to the organizations and to the learner in a form of personalized, role-based courses.",
+        "challenge": "Competency model to enable the industry to develop\nKnowledge adoption\nRecruitment\nTIP Academy is building a portfolio of curricula to address market demand and challenges:",
+        "outcome": "Competency driven learning: Learning objectives of learning programs aligned with competency model\nContinuous course development: Starting with OpenRAN, Telco Cloud\nPersonalized Learning Pathways: Learning paths based on people's learning needs and role in the org\nSupport for learning transfer: Enagagement of line managers in driving learners through the journey",
+        "links": {
+          "Demo URL": "https://www.tip.academy/demo",
+          "Stage 0 Deck": "https://www.tip.academy/tip-academy-catalog"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Cloud-Native Automation System (CNAS) - Cloud Network Automation and Orchestration (CNAO)",
+        "sub_category": "Communications, Media and Technology",
+        "description": "Manages lifecycle management (design,  rollout, onboarding, testing) and in-life automation / orchestration for network cloud infrastructure and Cloud Native Functions (5G)",
+        "challenge": "Demand Management and Ticketing Integration, Multidomain and Baremetal Orchestration\nE2E Network & Security testing, Multi-vendor Release Management\nHybrid Cloud Lifecycle Management Automation and 3rd Party Pipeline Integration\nNetwork Functions Artefacts Repository, Network Functions Lifecycle Management Automation",
+        "outcome": "Network Certification: ensures that the validated network function is deployed in the production\nNetwork Functions Deployment: from multiple vendors on a multi-cloud, multi-platform environment\nNetwork Lifecycle Observability: monitor the deployment stages and application logs\nNetwork Resource Onboarding: caters to the needs of onboarding resources.",
+        "links": {
+          "CNAO Demo": "https://mediaexchange.accenture.com/media/t/1_flw2tu9m",
+          "CNAO Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/ad508df6-b17f-4594-8b07-94a712cdaf87"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "Cloud Native Automation System (CNAS)",
+        "sub_category": "Communications, Media and Technology",
+        "description": "CNAS 2.0 is suite of tools and accelerators with different levels of maturity and productization. In general, it provides foundational capabilities as framework for customization or full-fledged assets used for efficient delivery",
+        "challenge": "Fragmented Tooling Landscape - Verticals per networks, process, vendor\nLittle E2E Customer experience management\n\nLow Automation & Process Control\n\nNo E2E data control for predictive operations",
+        "outcome": "Availability/Uptime improvement\n\nConfiguration Effort and Time reduction\n\nConstruction Time Reduction\n\nDelivery time reduction",
+        "links": {
+          "CNAS Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/cc29a05b-a986-4165-a0ab-0543cd0a674e",
+          "Demo Link": "https://mediaexchange.accenture.com/media/t/1_lmrf2jb0"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Cloud-Native Automation System (CNAS) - Smart Network Planning and Deployment",
+        "sub_category": "Communications, Media and Technology",
+        "description": "It provides E2E Network deployment Orchestration with Network Design and Builds acceleration across 4G/5G Radio Networks and Fiber . The capabilities include Network & Capex Planning, Network performance management, Network Optimization, Network acceptance, site survey & Acquisition, Permit Management, Network Migration, Decommissioning, Digital Twin/Walk-in, and Field Force transformation.",
+        "challenge": "AI-Driven Network of Optimization, Digital Twin & Walk-in for Network Maintenance\nE2E Fiber Network Planning & Design, E2E Fiber Network Deployment\nE2E Network Deployment Tracking & Acceptance, 4G/5G Network Analytics and Benchmarking\nE2E RAN Planning & Design, Automated RAN Configuration & Deployment",
+        "outcome": "Increase first time right acceptance from 24% to 90%. Re-use of existing infrastructure.\nIncrease in percentage of on-time construction from 9% to 95%.\nReduction in average construction time. Increase in system update accuracy from 50% to 95%.\nSpeedy implementation of a new fiber-based network including the last mile for residential customers",
+        "links": {
+          "CNAS Demo URL": "https://mediaexchange.accenture.com/media/t/1_flw2tu9m",
+          "CNAS Stage 0": "https://kxdocuments.accenture.com/contribution/ad508df6-b17f-4594-8b07-94a712cdaf87"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "AI Refinery",
+        "sub_category": "Data/AI",
+        "description": "AI Refinery is an AI foundation platform that helps companies turn raw AI technology into useful business solutions. This describes Accenture’s Agentic NOC/ITSM Automation solution, using AI agents to streamline and automate network operations and incident management, reducing downtime and enhancing efficiency.",
+        "challenge": "Alert fatigue leading to missed critical issues\nInefficient ticketing and escalation processes\nLack of real-time guidance for agents\nSlow incident response times",
+        "outcome": "Decreased risk exposure by handling alarms automatically\nImproved service quality with guided workflows\nLower operational costs by automating tasks\nReduced downtime through faster issue resolution",
+        "links": {
+          "NOC Jumpstarter Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/9d5103cb-4a60-418e-8cb5-7d42caac6934",
+          "NOC Workbench Access Link": "https://reinventionconsole-art-demo.accenture.com/digitaltwin/8c382ace-9326-4676-b1fa-524476cf9670"
+        },
+        "is_genai": true
+      },
+      {
+        "name": "Green Software Suite",
+        "sub_category": "Sustainability Services",
+        "description": "The drive towards becoming a Green Software Organization is a multi-year, multi-step journey .Green Software Suite is a set of tools that offer support across all the impact areas for Client's Green Software Journey.",
+        "challenge": "",
+        "outcome": "",
+        "links": {},
+        "is_genai": true
+      },
+      {
+        "name": "Transformation GPS",
+        "sub_category": "Talent & Organization",
+        "description": "Large-scale audience survey and analytics tool for transformation programs.",
+        "challenge": "Correct data assessment of the target audience and identifying right change recommendations\nManagement of large-scale tech-transformation",
+        "outcome": "Better ability to manage change successfully ongoing\nTarget critical issues and groups requiring interventions for a transformation program",
+        "links": {
+          "Transformation GPS Demo URL": "https://mediaexchange.accenture.com/media/t/1_uymsz249"
+        },
+        "is_genai": true
+      }
+    ],
+    "delivery_platforms": [
+      {
+        "name": "SynOps for Governance",
+        "sub_category": "SynOps",
+        "description": "A representation of clients’ Intelligent Operations Journey, including data, metrics, assets, roadmap and value realized. It includes SynOps Client Cockpit, Frontdoor, and Value Meter for enhanced digital operations.",
+        "challenge": "Difficulty in tracking performance across multiple sources\nInability to measure tangible value delivered\nLack of unified view of SynOps elements\nLimited client visibility into Intelligent Operations journey",
+        "outcome": "Enhanced client visibility into Intelligent Operations journey\nMeasurable value delivery across six dimensions\nReal-time tracking of performance and value delivered\nUnified visual representation of SynOps elements",
+        "links": {
+          "Demo URL": "https://mediaexchange.accenture.com/media/t/1_m905jp6z",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/cc2e6742-bb76-4c9c-8175-62a4bc5ca1b0"
+        },
+        "is_genai": false
+      },
+      {
+        "name": "SynOps for Network",
+        "sub_category": "SynOps",
+        "description": "SynOps for Network Services Operations focuses on enabling Comms Network Managed Services across the Network Life Cycle Management and Network / Service Operations, leveraging the Foundation tools and Technology Domain specific tools.",
+        "challenge": "Inability to leverage data for innovation\nLow operations maturity among CSPs\nReactive rather than proactive operations\nStrategy as a barrier to operational transformation",
+        "outcome": "$300m in cost savings through standardization and automation\n30% reduction in network deployment costs\nAccelerated planning and deployment from 80 to 50 days\nFiber broadband delivered to over 5 million homes and businesses",
+        "links": {
+          "Demo URL": "https://www.figma.com/proto/XF1638cEWCZbzZe8Db4lao/Network-demo?node-id=338-57997&node-type=frame&t=XBsE2zoVre9Etjtv-8&scaling=scale-down-width&content-scaling=fixed&page-id=338%3A57996&starting-point-node-id=338%3A57997&hide-ui=1",
+          "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/7f017420-5b7e-4c58-b7d7-a2a44ce4597b"
+        },
+        "is_genai": false
+      }
+    ]
+  },
+  "asset_summary": {
+    "total_assets": 13,
+    "by_category": {
+      "Foundation Assets": 1,
+      "Solution Specific Assets": 10,
+      "Delivery Platforms": 2
+    }
+  },
+  "kx_documents": []
+}

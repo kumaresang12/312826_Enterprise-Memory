@@ -101,7 +101,12 @@ class MilvusVectorAdapter(VectorStoreAdapter):
             results = self.pg_cursor.fetchall()
 
             # Build mapping
-            latest_versions = {row[0]: row[1] for row in results}
+            # There can be multiple rows per ingestion_id (e.g., multiple documents in one batch).
+            # Take the max version to avoid overwriting with an arbitrary row.
+            latest_versions: dict[str, int] = {}
+            for ingestion_id, version in results:
+                if ingestion_id not in latest_versions or version > latest_versions[ingestion_id]:
+                    latest_versions[ingestion_id] = version
 
             logger.info(
                 f"Queried ingestions table {table_name}: found latest versions for "
@@ -213,18 +218,17 @@ class MilvusVectorAdapter(VectorStoreAdapter):
 
                 record = {
                     "ingestion_id": batch_ingestion_id,
+                    "document_id": doc_id,
+                    "version": version,
                     "chunk_id": chunk_id,
                     "text": chunk.get("chunk_text", ""),
                     "embedding": chunk["chunk_embedding"],
                     "metadata": {
                         "file_name": file_name,
-                        "document_id": doc_id,
                         "source_id": source_id,
                         "content_source": chunk.get("content_source", "text"),
                         "page_number": chunk.get("page_number"),
                         "topic_id": chunk.get("topic_id"),
-                        "topic_name": chunk.get("topic_name"),
-                        "version": version,
                     },
                     "tenant_id": tenant_id,
                     "created_at": chunk.get("created_timestamp", None),
@@ -234,7 +238,7 @@ class MilvusVectorAdapter(VectorStoreAdapter):
                 if idx == 0:
                     logger.info(
                         f"🔍 [DEBUG] First chunk record - ingestion_id={record['ingestion_id']}, "
-                        f"metadata.document_id={record['metadata']['document_id']}"
+                        f"document_id={record['document_id']}, version={record['version']}"
                     )
                 # project_id field only exists on project-scoped collections(_PR_XXXXXX_XX suffix)
                 if source_id:
@@ -427,8 +431,11 @@ class MilvusVectorAdapter(VectorStoreAdapter):
                         "file_name": metadata.get("file_name"),
                         "page_number": metadata.get("page_number"),
                         "topic_id": metadata.get("topic_id"),
-                        "topic_name": metadata.get("topic_name"),
-                        "version": result.get("version", 1),
+                        "version": (
+                            int(result.get("version"))
+                            if result.get("version") is not None
+                            else int(metadata.get("version", 1))
+                        ),
                         "source_id": result_project_id,
                         "cosine_similarity": score,
                     }
@@ -442,10 +449,7 @@ class MilvusVectorAdapter(VectorStoreAdapter):
             filtered_results.sort(key=lambda x: x["cosine_similarity"], reverse=True)
             filtered_results = filtered_results[:limit]
 
-            logger.info(
-                f"Returning {len(filtered_results)} chunks "
-                f"(deduplication disabled - all versions included)"
-            )
+            logger.info(f"Returning {len(filtered_results)} chunks (latest-only enforced in Milvus)")
 
             logger.info(
                 f"Found {len(filtered_results)} chunks with similarity >= {threshold} "

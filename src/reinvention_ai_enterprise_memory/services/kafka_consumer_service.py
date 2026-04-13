@@ -182,6 +182,7 @@ class KafkaConsumerService:
             # Step 1: Update status to PROCESSING
             await self.repository.update_ingestion_status_simple(
                 ingestion_id=ingestion_id,
+                document_id=document_id or ingestion_id,
                 tenant_id=tenant_id,
                 classification_context=classification_context,
                 language=language,
@@ -219,6 +220,7 @@ class KafkaConsumerService:
                 logger.warning(f"   No chunks extracted from {filename}")
                 await self.repository.update_ingestion_status_simple(
                     ingestion_id=ingestion_id,
+                    document_id=document_id or ingestion_id,
                     tenant_id=tenant_id,
                     classification_context=classification_context,
                     language=language,
@@ -259,7 +261,6 @@ class KafkaConsumerService:
             for chunk, embedding in zip(chunks, embeddings, strict=True):
                 chunk["chunk_embedding"] = embedding
                 chunk["topic_id"] = 0
-                chunk["topic_name"] = "General"
 
             # Step 6: Store embeddings in Milvus (CRITICAL FIX - actually store!)
             logger.info(f"   Storing {len(chunks)} chunks with embeddings in Milvus...")
@@ -272,7 +273,8 @@ class KafkaConsumerService:
             # or ingestion_id (for single file uploads)
             chunk_identifier = document_id if document_id else ingestion_id
             ingested_chunks_id = f"{chunk_identifier}_chunks"
-            version = 0  # Batch ingestions are v0
+            # Preserve the ingestion-driven version computed during record preparation.
+            version = int(event.get("version", 0) or 0)
 
             logger.info(
                 f"   [DEBUG] Before store_embeddings - document_id={document_id}, ingestion_id={ingestion_id}"
@@ -301,7 +303,8 @@ class KafkaConsumerService:
             status_id = document_id if document_id else ingestion_id
 
             await self.repository.update_ingestion_status_simple(
-                ingestion_id=status_id,
+                ingestion_id=ingestion_id,
+                document_id=status_id,
                 tenant_id=tenant_id,
                 classification_context=classification_context,
                 language=language,
@@ -362,6 +365,7 @@ class KafkaConsumerService:
             try:
                 await self.repository.update_ingestion_status_simple(
                     ingestion_id=ingestion_id,
+                    document_id=document_id or ingestion_id,
                     tenant_id=tenant_id,
                     classification_context=classification_context,
                     language=language,

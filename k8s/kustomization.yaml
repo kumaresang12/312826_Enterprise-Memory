@@ -9,6 +9,7 @@ resources:
   - configmap.yaml
   - secrets.yaml
   - ingress.yaml
+  - purge-cronjob.yaml
 
   # LiteLLM and LiteLLM PostgreSQL are managed externally in EKS
   - external-services/litellm.yaml

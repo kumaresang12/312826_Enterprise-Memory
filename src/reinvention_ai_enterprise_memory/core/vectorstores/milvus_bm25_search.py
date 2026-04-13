@@ -30,7 +30,9 @@ class MilvusBM25SearchAdapter:
 
     @staticmethod
     def _build_filter_expr(
-        ingestion_id: str | None = None, specified_version: int | None = None
+        available_fields: set[str],
+        ingestion_id: str | None = None,
+        specified_version: int | None = None,
     ) -> str | None:
         expr_parts: list[str] = []
 
@@ -47,7 +49,10 @@ class MilvusBM25SearchAdapter:
             )
 
         if specified_version is not None:
-            expr_parts.append(f'metadata["version"] == {int(specified_version)}')
+            if "version" in available_fields:
+                expr_parts.append(f'version == {int(specified_version)}')
+            else:
+                expr_parts.append(f'metadata["version"] == {int(specified_version)}')
 
         return " and ".join(expr_parts) if expr_parts else None
 
@@ -138,13 +143,16 @@ class MilvusBM25SearchAdapter:
             "chunk_id",
             "original_index",
             "ingestion_id",
+            "document_id",
             "tenant_id",
+            "version",
             "metadata",
         ]
         output_fields = [field for field in output_fields if field in available_fields]
 
         return {
             "collection": collection,
+            "available_fields": available_fields,
             "text_field": text_field,
             "dense_field": dense_field,
             "sparse_field": sparse_field,
@@ -159,6 +167,7 @@ class MilvusBM25SearchAdapter:
         for doc in hits:
             entity = doc.get("entity", {})
             text_value = entity.get(text_field, "")
+            metadata = self._parse_metadata(entity.get("metadata", {}))
             rows.append(
                 {
                     "id": entity.get(id_field, doc.get("id")),
@@ -168,7 +177,9 @@ class MilvusBM25SearchAdapter:
                     "content": text_value,
                     "ingestion_id": entity.get("ingestion_id"),
                     "tenant_id": entity.get("tenant_id"),
-                    "metadata": entity.get("metadata", {}),
+                    "metadata": entity.get("metadata", {}) or {},
+                    "document_id": entity.get("document_id", metadata.get("document_id")),
+                    "version": entity.get("version", metadata.get("version", 0)),
                     "score": float(doc.get("distance", 0.0) or 0.0),
                 }
             )
@@ -193,12 +204,15 @@ class MilvusBM25SearchAdapter:
         text_field = field_config["text_field"]
         id_field = field_config["id_field"]
         output_fields = field_config["output_fields"]
+        available_fields = field_config["available_fields"]
 
         if mode in {"dense", "hybrid"} and query_embedding is None:
             raise ValueError("query_embedding is required for dense and hybrid modes")
 
         expr = self._build_filter_expr(
-            ingestion_id=ingestion_id, specified_version=specified_version
+            available_fields=available_fields,
+            ingestion_id=ingestion_id,
+            specified_version=specified_version,
         )
         logger.info(
             "BM25 search using expr: %s",
@@ -313,7 +327,11 @@ class MilvusBM25SearchAdapter:
     ) -> list[dict[str, Any]]:
         try:
             expr = self._build_filter_expr(
-                ingestion_id=ingestion_id, specified_version=specified_version
+                available_fields=self._resolve_collection_fields(collection_name)[
+                    "available_fields"
+                ],
+                ingestion_id=ingestion_id,
+                specified_version=specified_version,
             )
             logger.info(
                 "BM25 search using expr: %s",
@@ -348,8 +366,7 @@ class MilvusBM25SearchAdapter:
                         "file_name": metadata.get("file_name", ""),
                         "page_number": metadata.get("page_number"),
                         "topic_id": metadata.get("topic_id"),
-                        "topic_name": metadata.get("topic_name"),
-                        "version": metadata.get("version", 1),
+                        "version": int(row.get("version", metadata.get("version", 1)) or 1),
                         "source_id": metadata.get("source_id"),
                     }
                 )
@@ -505,6 +522,29 @@ class MilvusBM25SearchAdapter:
                 fused_rows.append(fused_row)
 
             fused_rows.sort(key=lambda item: float(item.get("score", 0.0) or 0.0), reverse=True)
+            # Latest-only semantics (when specified_version is None):
+            # filter to the maximum `version` per ingestion series.
+            if specified_version is None:
+                def _base_ingestion_id(full_ingestion_id: Any) -> str:
+                    s = str(full_ingestion_id or "")
+                    return s.split("_v", 1)[0]
+
+                latest_by_base: dict[str, int] = {}
+                for r in fused_rows:
+                    base_id = _base_ingestion_id(r.get("ingestion_id"))
+                    v = r.get("version")
+                    if v is None:
+                        v = (self._parse_metadata(r.get("metadata", {})).get("version", 0))
+                    v = int(v or 0)
+                    if base_id not in latest_by_base or v > latest_by_base[base_id]:
+                        latest_by_base[base_id] = v
+
+                fused_rows = [
+                    r
+                    for r in fused_rows
+                    if int(r.get("version") or 0) == latest_by_base.get(_base_ingestion_id(r.get("ingestion_id")), -1)
+                ]
+
             rows = fused_rows[:top_k]
 
             hybrid_results: list[dict[str, Any]] = []
@@ -524,8 +564,7 @@ class MilvusBM25SearchAdapter:
                         "file_name": metadata.get("file_name", ""),
                         "page_number": metadata.get("page_number"),
                         "topic_id": metadata.get("topic_id"),
-                        "topic_name": metadata.get("topic_name"),
-                        "version": metadata.get("version", 1),
+                        "version": int(row.get("version", metadata.get("version", 1)) or 1),
                         "source_id": metadata.get("source_id"),
                     }
                 )

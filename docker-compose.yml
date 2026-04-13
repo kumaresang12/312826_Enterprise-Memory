@@ -334,6 +334,35 @@ services:
       - 'host.docker.internal:host-gateway'
 
   # ============================================================================
+  # One-shot Purge Job (optional local execution)
+  # ============================================================================
+  purge-job:
+    build: .
+    container_name: em_purge_job
+    profiles: ['purge']
+    restart: 'no'
+    depends_on:
+      postgres:
+        condition: service_healthy
+      milvus:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      MILVUS_URL: http://milvus:19530
+      MILVUS_TOKEN: milvus-enterprise-memory-token-2026
+      MILVUS_DB: default
+    command:
+      - python
+      - -m
+      - src.reinvention_ai_enterprise_memory.jobs.purge_runner
+    volumes:
+      - ./src:/app/src
+      - ./.env:/app/.env
+    networks:
+      - em_network
+
+  # ============================================================================
   # Kafka Consumer Services - Background document processing (3 instances)
   # ============================================================================
   kafka-consumer-1:

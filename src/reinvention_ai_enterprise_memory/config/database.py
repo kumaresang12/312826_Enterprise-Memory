@@ -71,7 +71,7 @@ def get_table_name(tenant_id: str, classification_context: str, language: str, t
 
 class TenantConfigTable(Base):
     """Tenant configuration table - Manually created in RDS"""
-    __tablename__ = "tenant_configs"
+    __tablename__ = "em_tenant_configs"
     
     tenant_id = Column(String, primary_key=True)
     classification_context = Column(String, primary_key=True)
@@ -122,8 +122,8 @@ class TenantConfigTable(Base):
     
     # NOTE: generate_presigned_url and presigned_url_expiry_minutes columns are optional and may not exist in all deployments
     # If needed, add via:
-    #   ALTER TABLE tenant_configs ADD COLUMN generate_presigned_url BOOLEAN DEFAULT FALSE;
-    #   ALTER TABLE tenant_configs ADD COLUMN presigned_url_expiry_minutes INTEGER DEFAULT 1440;
+    #   ALTER TABLE em_tenant_configs ADD COLUMN generate_presigned_url BOOLEAN DEFAULT FALSE;
+    #   ALTER TABLE em_tenant_configs ADD COLUMN presigned_url_expiry_minutes INTEGER DEFAULT 1440;
     # The application handles missing generate_presigned_url and presigned_url_expiry_minutes columns
     # gracefully (defaults to False and 1440 respectively)
     # The rerank_chunks column is required because it is mapped directly in the ORM model above.
@@ -138,18 +138,18 @@ class ProjectsTable(Base):
     Projects table - tracks project initialization and Milvus collection mapping.
 
     Security: (tenant_id, classification_context) is enforced as a composite foreign key
-    referencing tenant_configs, preventing orphaned projects for unknown tenants/contexts.
+    referencing em_tenant_configs, preventing orphaned projects for unknown tenants/contexts.
     """
-    __tablename__ = "projects"
+    __tablename__ = "em_projects"
 
-    # Composite FK constraint: (tenant_id, classification_context) must exist in tenant_configs
+    # Composite FK constraint: (tenant_id, classification_context) must exist in em_tenant_configs
     # Partial unique index: prevents duplicate active projects at the DB level, closing the race-
     # condition window that exists when relying on application-layer checks alone. The WHERE clause
     # intentionally excludes inactive projects so a project name can be reused after deactivation.
     __table_args__ = (
         ForeignKeyConstraint(
             ["tenant_id", "classification_context"],
-            ["tenant_configs.tenant_id", "tenant_configs.classification_context"],
+            ["em_tenant_configs.tenant_id", "em_tenant_configs.classification_context"],
             name="fk_projects_tenant",
             ondelete="CASCADE",
             onupdate="CASCADE",
@@ -161,7 +161,7 @@ class ProjectsTable(Base):
             "classification_context",
             "language",
             unique=True,
-            postgresql_where=text("status = 'ACTIVE'"),
+            postgresql_where=text("project_status = 'ACTIVE'"),
         ),
     )
 
@@ -173,7 +173,8 @@ class ProjectsTable(Base):
     language = Column(String, nullable=False, default="EN")
     milvus_collection_name = Column(String, unique=True, nullable=False)
     embedding_dimension = Column(Integer, nullable=False, default=1024)
-    status = Column(String, nullable=False, default="ACTIVE")
+    project_status = Column(String, nullable=False, default="ACTIVE")
+    purged_at = Column(DateTime, nullable=True)
     created_at = Column(DateTime, default=datetime.utcnow, nullable=False)
     updated_at = Column(DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, nullable=False)
 

@@ -95,14 +95,10 @@ class RetrievalService:
             vector_store = VectorStoreFactory.create_adapter(vector_store_type)
             logger.info(f"Created adapter: {type(vector_store).__name__}")
 
-            # Step 4: Calculate pagination
-            # Total rows to fetch (all rows up to current page)
-            max_rows = request.chunk_limit * request.next_token
-
-            # Step 5: Convert similarity percentage to threshold (0.0 to 1.0)
+            # Step 4: Convert similarity percentage to threshold (0.0 to 1.0)
             threshold = request.filter_criteria.similarity_percentage / 100.0
 
-            # Step 6: Get source_id filter if provided
+            # Step 5: Get source_id filter if provided
             source_id_filter = (
                 request.filter_criteria.source_id if request.filter_criteria else None
             )
@@ -110,32 +106,27 @@ class RetrievalService:
             logger.info(
                 f"Searching with threshold: {threshold} "
                 f"(similarity >= {request.filter_criteria.similarity_percentage}%), "
-                f"max_rows: {max_rows}, page: {request.next_token}, "
+                f"limit: {request.chunk_limit}, "
                 f"source_id_filter: {source_id_filter}"
             )
 
-            # Step 7: Perform similarity search
+            # Step 6: Perform similarity search
             chunks_data = vector_store.search_similar_chunks(
                 tenant_id=tenant_id,
                 classification_context=classification_context,
                 language=language,
                 query_embedding=query_embedding,
-                limit=max_rows,
+                limit=request.chunk_limit,
                 threshold=threshold,
                 source_id=source_id_filter,
-                version=request.version if request.version is not None else -1,
+                version=-1,
             )
 
             logger.info(f"Found {len(chunks_data)} chunks with similarity >= {threshold}")
 
-            # Step 7: Apply pagination (slice results for current page)
-            start_idx = (request.next_token - 1) * request.chunk_limit
-            end_idx = start_idx + request.chunk_limit
-            paginated_chunks = chunks_data[start_idx:end_idx]
-
-            # Step 8: Convert to ChunkResult models
+            # Step 7: Convert to ChunkResult models
             chunk_results = []
-            for chunk in paginated_chunks:
+            for chunk in chunks_data:
                 chunk_results.append(
                     ChunkResult(
                         chunk_id=chunk["chunk_id"],
@@ -154,16 +145,10 @@ class RetrievalService:
                     )
                 )
 
-            # Step 9: Calculate total pages
-            total_pages = (len(chunks_data) + request.chunk_limit - 1) // request.chunk_limit
-
-            # Step 10: Build response
+            # Step 8: Build response
             response = RetrievalResponse(
                 search_query=request.search_query,
                 total_results=len(chunks_data),
-                current_page=request.next_token,
-                chunks_per_page=request.chunk_limit,
-                total_pages=total_pages,
                 chunks=chunk_results,
                 metadata={
                     "tenant_id": tenant_id,
@@ -175,8 +160,7 @@ class RetrievalService:
             )
 
             logger.info(
-                f"Retrieval complete: {len(chunk_results)} chunks returned "
-                f"(page {request.next_token}/{total_pages})"
+                f"Retrieval complete: {len(chunk_results)} chunks returned"
             )
 
             return response

@@ -75,6 +75,6 @@ PROJECT_INIT_RESPONSES: dict = {
     201: {"description": "Project initialized successfully with a dedicated Milvus collection", "model": ProjectInitResponse},
     400: {"description": "Bad Request — missing required fields or invalid input", "model": ProjectErrorResponse},
     409: {"description": "Conflict — a project with the same name, tenant, context, and language already exists", "model": ProjectErrorResponse},
-    422: {"description": "Unprocessable Entity — (tenant_id, classification_context) pair not found in tenant_configs (foreign key violation)", "model": ProjectErrorResponse},
+    422: {"description": "Unprocessable Entity — (tenant_id, classification_context) pair not found in em_tenant_configs (foreign key violation)", "model": ProjectErrorResponse},
     500: {"description": "Internal Server Error — failed to create Milvus collection or database error", "model": ProjectErrorResponse},
 }

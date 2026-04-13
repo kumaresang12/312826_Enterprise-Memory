@@ -58,7 +58,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/reinvention_ai_enterprise_memory"]
+packages = ["src/reinvention_ai_enterprise_memory", "src/reinvention_ai_auth_shim"]
 
 [tool.pytest.ini_options]
 # pytest-asyncio: treat every async test function as asyncio-mode automatically
