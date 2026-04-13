@@ -1,0 +1,23 @@
+# Git / metadata
+.git
+.gitignore
+
+# Python caches / venv
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+
+# Local outputs and temp
+output/
+*.log
+
+# Local env files
+.env
+
+# Editor files
+.vscode/
+.idea/
+*.swp
