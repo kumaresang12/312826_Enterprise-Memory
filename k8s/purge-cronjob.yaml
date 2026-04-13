@@ -21,6 +21,11 @@ spec:
               image: reinvention-ai/enterprise-memory:latest
               imagePullPolicy: IfNotPresent
               command: ["python", "-m", "src.reinvention_ai_enterprise_memory.jobs.purge_runner"]
+              envFrom:
+                - configMapRef:
+                    name: enterprise-memory-config
+                - secretRef:
+                    name: enterprise-memory-secrets
               env:
                 - name: PURGE_JOB_ENABLED
                   value: "true"
