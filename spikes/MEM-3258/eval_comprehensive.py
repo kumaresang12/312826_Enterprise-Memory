@@ -1048,11 +1048,11 @@ def evaluate_single(
                 # Demo links check
                 if entity.entity_type == "solution":
                     for a in cd.get("assets", []):
-                        if a.get("catalog_links", {}).get("demo_video") or any("demo" in k.lower() for k in a.get("links", {})):
+                        if a.get("catalog_links", {}).get("demo_videos") or any("demo" in k.lower() for k in a.get("links", {})):
                             result.companion_has_demo_links = True
                             break
                 elif entity.entity_type == "asset":
-                    if cd.get("catalog_links", {}).get("demo_video"):
+                    if cd.get("catalog_links", {}).get("demo_videos"):
                         result.companion_has_demo_links = True
                 # Client stories check
                 if entity.entity_type == "solution":

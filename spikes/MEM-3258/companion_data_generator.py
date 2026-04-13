@@ -19,6 +19,25 @@ from slugify import slugify
 log = logging.getLogger(__name__)
 
 
+def _filter_links(links: dict) -> dict:
+    """Filter out empty/nan link values, handling both string and list types."""
+    result = {}
+    for k, v in links.items():
+        if isinstance(v, list):
+            if v:  # non-empty list
+                result[k] = v
+        elif v and str(v) != "nan":
+            result[k] = v
+    return result
+
+
+def _fix_briefcase_url(url: str) -> str:
+    """Insert /digitalbriefcase into reinventionconsole briefcase URLs if missing."""
+    if url and "/new/briefcase/" in url and "/digitalbriefcase/" not in url:
+        return url.replace("/new/briefcase/", "/digitalbriefcase/new/briefcase/")
+    return url
+
+
 def _collect_kx_links(uid: str, satellites: dict) -> list[dict]:
     """Collect and deduplicate KX links from satellite HTML content."""
     all_links: list[dict] = []
@@ -64,6 +83,7 @@ def generate_solution_companions(data: dict, output_dir: Path | None = None) -> 
         # Deep link
         deep_link_template = sol.get("DeepLink", "")
         deep_link = deep_link_template.replace("{0}", CONSOLE_BASE_URL) if deep_link_template else ""
+        deep_link = _fix_briefcase_url(deep_link)
 
         # Offerings
         offerings_raw = data["offerings"].get(uid, [])
@@ -101,12 +121,8 @@ def generate_solution_companions(data: dict, output_dir: Path | None = None) -> 
             # Enrich with catalog-level asset data from asset_extract
             extract_entry = data["asset_extract"].get(asset["asset_uid"], {})
 
-            # catalog_links: 6 stable link fields, filtered for None/nan
-            catalog_links = {
-                k: v
-                for k, v in extract_entry.get("links", {}).items()
-                if v and str(v) != "nan"
-            }
+            # catalog_links: link fields filtered for empty/None/nan
+            catalog_links = _filter_links(extract_entry.get("links", {}))
 
             # client_stories: list of {client_name, title, description, url}
             client_stories = [
@@ -169,6 +185,7 @@ def generate_solution_companions(data: dict, output_dir: Path | None = None) -> 
                     deep_link_template = row.get("DeepLink", "")
                     if deep_link_template:
                         experts_deep_link = deep_link_template.replace("{0}", CONSOLE_BASE_URL)
+                        experts_deep_link = _fix_briefcase_url(experts_deep_link)
 
         # KX documents
         kx_docs = _collect_kx_links(uid, data["satellites"])
@@ -240,8 +257,7 @@ def generate_asset_catalog(data: dict, output_path: Path | None = None) -> Path:
         em_source_id = _asset_source_id(f"asset--{asset_slug}")
         # The slug as it appears after stripping the "asset." prefix from source_id
         em_slug = em_source_id.replace("asset.", "", 1)
-        # Filter out None/nan links
-        links = {k: v for k, v in asset.get("links", {}).items() if v and str(v) != "nan"}
+        links = _filter_links(asset.get("links", {}))
 
         catalog[uid] = {
             "name": asset["name"],
@@ -293,8 +309,8 @@ def generate_asset_files(data: dict, output_dir: Path | None = None) -> dict[str
         em_source_id = _asset_source_id(f"asset--{asset_slug}")
         em_slug = em_source_id.replace("asset.", "", 1)
 
-        # Catalog links — filter out None/nan
-        links = {k: v for k, v in asset.get("links", {}).items() if v and str(v) != "nan"}
+        # Catalog links — filter out empty/None/nan
+        links = _filter_links(asset.get("links", {}))
 
         # Client stories — pass through as-is (list of dicts)
         raw_stories = asset.get("client_stories", [])

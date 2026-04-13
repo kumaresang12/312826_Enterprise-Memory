@@ -2,9 +2,11 @@
 
 import csv
 import logging
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
+from urllib.parse import urlparse
 
 # Some CSVs contain very large HTML fields; raise the limit to handle them.
 csv.field_size_limit(sys.maxsize)
@@ -111,6 +113,65 @@ def _load_offerings() -> dict[str, list[dict]]:
     return dict(offerings)
 
 
+_DOMAIN_LABELS = {
+    "kxdocuments.accenture.com": "KX Document",
+    "mediaexchange.accenture.com": "Demo Video",
+    "youtube.com": "Demo Video",
+    "www.youtube.com": "Demo Video",
+    "youtu.be": "Demo Video",
+    "bpmnavigator.accenture.com": "BPM Navigator",
+    "collections.accenture.com": "Collection",
+    "wspresentations.reinventionconsole.accenture.com": "Presentation",
+    "myconcerto.accenture.com": "myConcerto Portal",
+    "cdi.accenture.com": "CDI Tool",
+    "cdi-insights.accenture.com": "CDI Tool",
+}
+
+_CONSOLE_PATH_LABELS = {
+    "assetdatahub": "Asset Data Hub",
+    "genusecase": "GenAI Use Case",
+    "explore/asset-details": "Asset Detail Page",
+    "console/explore": "Asset Detail Page",
+}
+
+
+def _label_url(url: str) -> str:
+    """Derive a human-readable label from a URL's domain and path."""
+    parsed = urlparse(url)
+    netloc = parsed.netloc.lower()
+    path = parsed.path.lower()
+
+    if netloc in _DOMAIN_LABELS:
+        return _DOMAIN_LABELS[netloc]
+
+    if netloc == "reinventionconsole.accenture.com":
+        for fragment, label in _CONSOLE_PATH_LABELS.items():
+            if fragment in path:
+                return label
+        return "Reinvention Console"
+
+    return netloc
+
+
+def _split_and_label_urls(raw: str) -> list[dict]:
+    """Split a semicolon-delimited URL string and label each URL by domain.
+
+    Returns a list of {"label": str, "url": str} dicts.
+    Returns an empty list if raw is None/empty/nan.
+    """
+    if not raw or str(raw) == "nan":
+        return []
+
+    parts = re.split(r";(?=https?://)", raw)
+    result = []
+    for part in parts:
+        part = part.strip()
+        if part.startswith("http"):
+            result.append({"label": _label_url(part), "url": part})
+
+    return result
+
+
 def _load_asset_extract() -> dict[str, dict]:
     """Load asset attribute extract -> {AssetUId: aggregated_asset_dict}.
 
@@ -144,8 +205,8 @@ def _load_asset_extract() -> dict[str, dict]:
                 "description": str(row["AssetVersionDescription"]) if pd.notna(row["AssetVersionDescription"]) else "",
                 "use_case": fix_mojibake(str(row["UseCase"])) if pd.notna(row["UseCase"]) else "",
                 "links": {
-                    "direct_url": str(row["Direct Url"]) if pd.notna(row["Direct Url"]) else None,
-                    "demo_video": str(row["demo video url"]) if pd.notna(row["demo video url"]) else None,
+                    "direct_links": _split_and_label_urls(str(row["Direct Url"]) if pd.notna(row["Direct Url"]) else ""),
+                    "demo_videos": _split_and_label_urls(str(row["demo video url"]) if pd.notna(row["demo video url"]) else ""),
                     "microsite": str(row["microsite url"]) if pd.notna(row["microsite url"]) else None,
                     "press_release": str(row["PressRelease"]) if pd.notna(row["PressRelease"]) else None,
                     "product_roadmap": str(row["Product Roadmap"]) if pd.notna(row["Product Roadmap"]) else None,

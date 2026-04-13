@@ -1,4 +1,4 @@
-from data_loader import load_all_data
+from data_loader import _split_and_label_urls, load_all_data
 
 
 def test_load_all_data_returns_expected_keys():
@@ -61,3 +61,55 @@ def test_asset_extract_has_assets():
     data = load_all_data()
     extract = data["asset_extract"]
     assert len(extract) > 1000
+
+
+def test_asset_extract_direct_links_are_labelled_lists():
+    data = load_all_data()
+    extract = data["asset_extract"]
+    for uid, asset in extract.items():
+        direct_links = asset["links"]["direct_links"]
+        assert isinstance(direct_links, list), f"direct_links should be a list for {uid}"
+        for entry in direct_links:
+            assert "label" in entry and "url" in entry, f"Bad entry in {uid}: {entry}"
+        break  # spot check first asset
+
+
+def test_split_and_label_urls_empty():
+    assert _split_and_label_urls("") == []
+    assert _split_and_label_urls("nan") == []
+    assert _split_and_label_urls(None) == []
+
+
+def test_split_and_label_urls_single():
+    result = _split_and_label_urls("https://demo.momentum.accenture.com/")
+    assert len(result) == 1
+    assert result[0]["url"] == "https://demo.momentum.accenture.com/"
+    assert result[0]["label"] == "demo.momentum.accenture.com"
+
+
+def test_split_and_label_urls_multi():
+    raw = (
+        "https://demo.momentum.accenture.com/;"
+        "https://kxdocuments.accenture.com/contribution/abc123;"
+        "https://mediaexchange.accenture.com/media/t/1_xyz"
+    )
+    result = _split_and_label_urls(raw)
+    assert len(result) == 3
+    assert result[0]["label"] == "demo.momentum.accenture.com"
+    assert result[1]["label"] == "KX Document"
+    assert result[2]["label"] == "Demo Video"
+
+
+def test_split_and_label_urls_console_paths():
+    raw = (
+        "https://reinventionconsole.accenture.com/assetdatahub/explorer?x=1;"
+        "https://reinventionconsole.accenture.com/genusecase/usecase-details/abc;"
+        "https://reinventionconsole.accenture.com/explore/asset-details/xyz;"
+        "https://reinventionconsole.accenture.com/omod/ioa"
+    )
+    result = _split_and_label_urls(raw)
+    assert len(result) == 4
+    assert result[0]["label"] == "Asset Data Hub"
+    assert result[1]["label"] == "GenAI Use Case"
+    assert result[2]["label"] == "Asset Detail Page"
+    assert result[3]["label"] == "Reinvention Console"

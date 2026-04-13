@@ -75,11 +75,17 @@ def build_synthesis_context(result) -> str:
                         links_str = ", ".join(f"{k}: {v}" for k, v in solution_links.items())
                         parts.append(f"    Solution Links: {links_str}")
 
-                    # Catalog-level links (skip None values)
-                    catalog_links = {k: v for k, v in a.get("catalog_links", {}).items() if v is not None}
+                    # Catalog-level links (skip None/empty values)
+                    catalog_links = {k: v for k, v in a.get("catalog_links", {}).items() if v}
                     if catalog_links:
-                        links_str = ", ".join(f"{k}: {v}" for k, v in catalog_links.items())
-                        parts.append(f"    Catalog Links: {links_str}")
+                        link_parts = []
+                        for k, v in catalog_links.items():
+                            if isinstance(v, list):
+                                for item in v:
+                                    link_parts.append(f"{item['label']}: {item['url']}")
+                            else:
+                                link_parts.append(f"{k}: {v}")
+                        parts.append(f"    Catalog Links: {', '.join(link_parts)}")
 
                     # Asset contacts (owner and poc)
                     contacts = a.get("contacts", {})
@@ -115,12 +121,16 @@ def build_synthesis_context(result) -> str:
             parts.append(f"GenAI: {is_genai}")
             parts.append(f"Demo: {is_demo}")
 
-            # Catalog links (non-None values)
-            catalog_links = {k: v for k, v in cd.get("catalog_links", {}).items() if v is not None}
+            # Catalog links (non-empty values)
+            catalog_links = {k: v for k, v in cd.get("catalog_links", {}).items() if v}
             if catalog_links:
                 parts.append("Catalog Links:")
                 for k, v in catalog_links.items():
-                    parts.append(f"  - {k}: {v}")
+                    if isinstance(v, list):
+                        for item in v:
+                            parts.append(f"  - {item['label']}: {item['url']}")
+                    else:
+                        parts.append(f"  - {k}: {v}")
 
             # Legacy links (kept for backward compatibility)
             links = cd.get("links", {})

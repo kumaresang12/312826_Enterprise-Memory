@@ -149,7 +149,7 @@ def test_companion_asset_entries_have_catalog_links(tmp_path):
                 found = True
                 assert isinstance(catalog_links, dict)
                 # At least one of the standard link keys should be present
-                known_keys = {"direct_url", "demo_video", "microsite", "product_roadmap", "additional_docs", "press_release"}
+                known_keys = {"direct_links", "demo_videos", "microsite", "product_roadmap", "additional_docs", "press_release"}
                 assert known_keys & catalog_links.keys(), f"No known link keys in catalog_links: {catalog_links.keys()}"
                 break
         if found:
@@ -244,5 +244,42 @@ def test_companion_has_experts_deep_link(tmp_path):
             assert "preview-who/experts" in deep_link, (
                 f"experts_deep_link missing expected path 'preview-who/experts': {deep_link}"
             )
+            assert "/digitalbriefcase/new/briefcase/" in deep_link, (
+                f"experts_deep_link missing /digitalbriefcase/ prefix: {deep_link}"
+            )
             break
     assert found, "No companion with non-empty experts_deep_link found"
+
+
+def test_companion_deep_link_has_digitalbriefcase_prefix(tmp_path):
+    data = load_all_data()
+    result = generate_solution_companions(data, output_dir=tmp_path)
+    for slug, path in result.items():
+        companion = json.loads(path.read_text())
+        deep_link = companion.get("deep_link", "")
+        if deep_link:
+            assert "/digitalbriefcase/new/briefcase/" in deep_link, (
+                f"deep_link in {slug} missing /digitalbriefcase/ prefix: {deep_link}"
+            )
+            break
+
+
+def test_companion_asset_direct_links_are_labelled_lists(tmp_path):
+    data = load_all_data()
+    result = generate_solution_companions(data, output_dir=tmp_path)
+    found = False
+    for slug, path in result.items():
+        companion = json.loads(path.read_text())
+        for asset in companion.get("assets", []):
+            direct_links = asset.get("catalog_links", {}).get("direct_links", [])
+            if direct_links:
+                found = True
+                assert isinstance(direct_links, list)
+                for link in direct_links:
+                    assert "label" in link, f"direct_links entry missing 'label': {link}"
+                    assert "url" in link, f"direct_links entry missing 'url': {link}"
+                    assert link["url"].startswith("http"), f"direct_links URL invalid: {link['url']}"
+                break
+        if found:
+            break
+    assert found, "No companion asset with direct_links found"
