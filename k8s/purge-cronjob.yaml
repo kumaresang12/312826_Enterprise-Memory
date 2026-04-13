@@ -30,7 +30,7 @@ spec:
                 - name: PURGE_JOB_ENABLED
                   value: "true"
                 - name: PURGE_DRY_RUN
-                  value: "true"
+                  value: "false"
                 - name: PURGE_TIMEZONE
                   value: "Etc/UTC"
                 - name: PURGE_RUNTIME_SCHEMA_SYNC
