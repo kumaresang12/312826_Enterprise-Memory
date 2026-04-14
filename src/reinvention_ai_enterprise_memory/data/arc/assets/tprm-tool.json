@@ -1,0 +1,49 @@
+{
+  "name": "TPRM Tool",
+  "slug": "tprm-tool",
+  "em_slug": "tprm-tool",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "accenture-it-demo.appiancloud.com",
+        "url": "https://accenture-it-demo.appiancloud.com/suite/sites/generic-risk-management"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:v:/s/TPRM2022-NEW/EQ5RCBEyj6RPvNJ5vqlCYJ8B-4-dW__-Wr1fr_KUafeFew?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=NEQfkV"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "vendor risk due diligence and evaluation at 360 degrees and less risks occuring",
+    "People productivity"
+  ],
+  "description": {
+    "description": "2E tool for risk management associated with third parties in the due diligence and monitoring phase, through the definition of ad hoc workflow and reporting. _x000D_\nRisk asssessment functionalities in order to evaluate vendor risk at 360 degrees and related vendor information (contributing to those risks)._x000D_\nMonitoring of vendor risk lifecycle through a alert system feature._x000D_\nReady-to-use materials for training sessions aimed at spreading the culture of risk and safety within the organization. Guided and \"customizable\" toolkit to help the user in the correct classification of outsourcing agreements",
+    "short_description": "Application designed to support the third-party due diligence processes by guiding users in daily activities. With personalized dashboards and reports the user can easily identify the issue, analyze its causes and make decisions based on data",
+    "use_case": "<p>TIM - due diligence tool for compliance in order to evaluate third parties risk</p><p>Pirelli - procurement tool that integrate risk management features together with vendor rating and performance</p><p>Mediaset - procurement tool for vendor risk management</p>"
+  },
+  "contacts": {
+    "owner": "francesco.ariani@accenture.com",
+    "poc": "arianna.moretti@accenture.com;chiara.gambone@accenture.com;elisa.barile@accenture.com;marisa.saporito@accenture.com;michele.romani@accenture.com;patrick.perchinunno@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "indirect-spend-management",
+    "risk-compliance"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified",
+    "version_uid": "6c63c9ad-67bb-4c73-a04d-5448095cdd80"
+  }
+}

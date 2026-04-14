@@ -1,0 +1,70 @@
+{
+  "name": "AMLET",
+  "slug": "amlet",
+  "em_slug": "amlet",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "testintranet.secservizi.sec",
+        "url": "https://testintranet.secservizi.sec/amlet/initAml"
+      },
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/EJ8UPbRimssHeceKIv9691/AMLET_eng?node-id=0-7017&t=UQ5yyxjs1r9ftS8y-1&starting-point-node-id=1104%3A42596"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/EJ8UPbRimssHeceKIv9691/AMLET_eng?node-id=0-7017&t=UQ5yyxjs1r9ftS8y-1&starting-point-node-id=1104%3A42596"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:v:/r/sites/DemoCNP/Shared%20Documents/General/Video%20Demo%20Name%20screening%20CNP.mp4?csf=1&web=1&e=gwcCX6",
+    "product_roadmap": "https://ts.accenture.com/:p:/r/sites/Asset-AMLET/Shared%20Documents/General/17%20-%20English%20Value%20Proposition/OLD/Reinvention%20Console/RoadMap_Evolutions_NON%20ELIMINARE.pptx?d=w5dbf0b42d43b4ceab6143a9623bb67db&csf=1&web=1&e=gFjeig",
+    "additional_docs": "https://ts.accenture.com/:p:/s/Asset-AMLET/Edk3x6wSWEFNj_2c-qiJVeAB8sRsyz_a45emavskVjtG9g?e=mIxdRo&CID=06A94EB6-2129-47A5-A27F-A136F0897C95&wdLOR=c72CB2BA2-4BA2-4D33-88D5-8C4BA6825F77"
+  },
+  "client_stories": [
+    {
+      "client_name": "Banca Credito Emiliano S.p.A.",
+      "title": "Credem",
+      "description": "Duration: 24 months_x000D_\nObjectives: Evolve entire AML IT architecture_x000D_\nKey steps: First phase regards AMLET activation to orchestrate different systems in order to support KYC and collect data during on boarding . Second phase focused on Due Diligence and Txm efficiency",
+      "url": ""
+    },
+    {
+      "client_name": "Cassa Depositi e Prestiti S.p.A.",
+      "title": "CDP",
+      "description": "Duration: 12 months_x000D_\nObjectives: Remove obsolete AML application_x000D_\nKey steps: Start up AML services producing a set of detections focusing corporate risk scenarios; progressively extend Amlet functions including external infoprovider, risk profile calculation, TXM",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Efficiency: _x000D_\n- Up to 10% FTE’s reduction for process’s synergies_x000D_\n- Up to 60% Human Based effort due to Agentic Based Op Model _x000D_",
+    "TCO:_x000D_\n-Up to 25% Application and infrastructure rationalized /decommissioned_x000D_\n- Up to 35% Increased reuse / share of technology assets_x000D_\n- Up to 50% reduction in mainframe and data costs",
+    "Compliance and Quality: _x000D_\n- Maintenance / enhancement of compliance quality_x000D_\n- Rollout of consistent standards and decisioning_x000D_\n- Accurate and enhanced measurement of policy Risk & compliance tolerance",
+    "Volumes:_x000D_\n- Up to 25% False Positive Reduction_x000D_\n- 10% - 50% Data sharing among Banks (according to the models and regulator constraints; es. Art 75)"
+  ],
+  "description": {
+    "description": "AMLET is a unique platform that supports key AML processes through a series of functional modules, which can be activated individually or in combination based on the intermediary's needs. The Portal serves as the suite’s front-end orchestrator, enabling workflow management and integration with internal applications and external providers._x000D_\n_x000D_\nThe Customer Due Diligence & Profiling Module is highly customizable, based on a profiling engine with an open structure and transparent rule management, ensuring continuous parameterization and traceability of changes. _x000D_\n_x000D_\nThe Transaction Monitoring Module enables a detection engine and an alerting workflow with ex-ante controls on a daily or event-driven basis._x000D_\n_x000D_\nThe Suspicious Activity Reporting (SAR) Module provides structured support for the reporting process and a central repository for generating regulatory reports. _x000D_\n_x000D_\nThe Self-Assessment & Regulatory Monitoring Module ensures constant updates on regulatory developments and supports self-assessment processes._x000D_\n_x000D_\nFinally, the Data Layer serves as a central repository for structured data collection, shared across all modules, allowing for risk model calibration and integration with advanced analytics and machine learning tools.",
+    "short_description": "AMLET is an advanced solution for monitoring and analyzing financial transactions, designed to support banks and financial intermediaries in the prevention of money laundering (AML) and counter-terrorism financing (CFT).",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "giulio.tedeschi@accenture.com",
+    "poc": "giovanni.mercuri@accenture.com;maria.c.malvinni@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "risk-compliance"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "3361e1d9-db8a-41c5-9a11-295f8cabd020"
+  }
+}

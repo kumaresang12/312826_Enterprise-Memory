@@ -1,0 +1,76 @@
+{
+  "name": "Accenture Life Insurance and Annuity Platform (ALIP)",
+  "slug": "accenture-life-insurance-and-annuity-platform-alip",
+  "em_slug": "accenture-life-insurance-and-annuity-platform-alip",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/us-en/products/accenture-software-life-annuity"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_dbrtbpto"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/b3ed3a48-eab1-4807-8f39-6dd5de05b873",
+    "press_release": "https://newsroom.accenture.com/news/2024/f-g-and-accenture-collaborate-to-optimize-technology-platform-capabilities-for-retail-annuity-growth",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/e8a3f617-2d5a-4111-a9ae-f4302ab9bf10",
+    "additional_docs": "https://in.accenture.com/lifeannuitysoftware/articles-page/"
+  },
+  "client_stories": [
+    {
+      "client_name": "Client Story",
+      "title": "ALIP",
+      "description": "A Cloud transformation, deploying ALIP on AWS for speed + flexibility",
+      "url": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/f0aaab2a-17a4-4eb9-8a60-21b6337d6d8e/client-story-detail-new/6739dd78-53d7-43c6-945b-54ddbbcdd96e/e8544dd1-d099-4ff8-84aa-272a8460f74a?mode=reader"
+    },
+    {
+      "client_name": "Client Story 1",
+      "title": "ALIP",
+      "description": "Accelerate growth across multiple lines of business, expand globally with cloud deployment",
+      "url": ""
+    },
+    {
+      "client_name": "Client Story 2",
+      "title": "ALIP",
+      "description": "Build a flexible platform for today and tomorrow",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Expert delivery and service programs_x000D_\nGet live quickly with SaaS delivery and ongoing enhancements, continuous upgrades and on-demand training programs.",
+    "Industry leading functionality and configurability_x000D_\nLaunch new products quickly and easily. Jumpstart with out-of-the-box templates and configuration workbenches that easily configure products and processes.",
+    "Superior architecture_x000D_\nOpen, lightweight and fully containerized architecture that’s API-driven, scalable and highly available.",
+    "Innovations that raise customer satisfaction_x000D_\nCustomers are serviced quickly with Agentic AI-powered underwriting, policy services, user guides and pre-integrated solutions that deliver personalized communications, analytics, chatbot and portals.",
+    "Ecosystem connectivity_x000D_\nExpand capabilities quickly and easily by plugging into ALIP’s partner ecosystem and Interface Exchange library of prebuilt & pretested interfaces."
+  ],
+  "description": {
+    "description": "ALIP unlocks significant value through advanced capabilities in new business, underwriting, and policy administration, all supported by an extensive partner network. Accenture’s expertise in core system modernization—leveraging Agentic AI, automation, cloud, and data analytics—empowers life and annuity carriers to achieve shared success with customers and distributors._x000D_\n_x000D_\nUtilizing a componentized architecture and Angular-based technology, ALIP is a robust, scalable solution that automates operational support across the policy lifecycle. Our comprehensive business rules engine offers unmatched configurability, allowing users to build, test, and launch products in days or weeks without IT involvement._x000D_\n_x000D_\nALIP provides flexible functionality as a complete integrated suite or as standalone solutions for Electronic Applications, Case Management, Underwriting, and Administration. This simplified integration approach enables carriers to lower total cost of ownership, enhance productivity, and connect seamlessly to insurance ecosystems._x000D_\n_x000D_\nOur AI-First strategy integrates Agentic AI across three foundational pillars to drive unprecedented value:_x000D_\nEnhanced Applications: Introducing competitive features directly into the ALIP platform._x000D_\nCloud DevOps Managed Services: Embedding partner capabilities to maximize operational efficiency._x000D_\nTransformed SDLC: Weaving Accenture and ALIP capabilities throughout development cycles to ensure streamlined efficiencies across all domains.",
+    "short_description": "The Accenture Life Insurance and Annuity Platform (ALIP) equips life insurance and annuity carriers to compete effectively. Our platform drives innovation and superior service, delivered with speed and scalability.",
+    "use_case": "Golden Templates are not directly client-accessible. We create tailored Client Solutions using Golden Templates via our Studio app, which are then scrubbed and ported back on to myConcerto Portal._x000D_\nhttps://myconcerto.accenture.com/portals/core/Pages/LandingPage.aspx?type=Client"
+  },
+  "contacts": {
+    "owner": "mohini.parekh@accenture.com",
+    "poc": "jemima.ashley@accenture.com;marcel.raybaud@accenture.com;margaret.p.b.burns@accenture.com;robert.vale@accenture.com;rowena.hudgson@accenture.com;shay.alon@accenture.com;shilpa.shailendra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-led-insurance-transformation-for-claims",
+    "ai-led-insurance-transformation-for-underwriting",
+    "insurance-future-ready-technology-and-operations"
+  ],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "7ecf1032-34c3-405a-b2f6-95b9b5eed1bf"
+  }
+}

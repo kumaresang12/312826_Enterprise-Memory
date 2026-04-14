@@ -1,0 +1,58 @@
+{
+  "name": "Carbon Intelligence",
+  "slug": "carbon-intelligence",
+  "em_slug": "carbon-intelligence",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "demo.myindustry-energy.com",
+        "url": "https://demo.myindustry-energy.com/carbonintelligence/#/home"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_hob3ck0q"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/1879fabc-39b5-46d7-b65d-724dca6b2cbb"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Well shut in simulator and vendor selection simulation for emissions management.",
+    "Scope 1, Scope 2 and Scope 3 emissions can be monitored and optimized",
+    "Scope 3 optimization and management across 11 modules.",
+    "Real time data visualizations on dashboards and maps. Frequency is customizable.",
+    "Aggregate data from field sensors, ariel sensors to give a contextualized insights"
+  ],
+  "description": {
+    "description": "Carbon Intelligence is a set of capabilities that enables organizations to control, improve, and_x000D_\ndrive value creation, by embedding carbon (and broader ESG) business intelligence into the core_x000D_\nbusiness and across the value chain. _x000D_\nUnlocking carbon value will require ‘carbon intelligent’ organizations to ‘rewire’ to embed carbon across a broad set of use cases. _x000D_\nUSP of carbon emission platform is:_x000D_\n1. Identifying high emission sources in real time across geography._x000D_\n2. Global optimal analytics for better business decision based on multiple constraints to optimize emissions._x000D_\n3. Real time production economics simulator consider the global optimal to maximize margin & minimize emissions._x000D_\n4. It shows data from regional, compressor, well level to the equipment level as per clients requirements._x000D_\n5. Data from satellites, ariel drones, IOT and OT sensors, Historians, other backend systems is aggregated and contextualized.   ",
+    "short_description": "Carbon Emissions Management allows organizations to aggregate Carbon emissions data from multiple sources and sensors to create intuitive visualizations and maps. It allows monitoring of Scope 1, 2 and 3 emissions on a near real-time basis.",
+    "use_case": "1. Showcases emission Data from well level to Asset level using sensors and_x000D_\nariel data._x000D_\n2. Optimize portfolio of wells for profit by combining production data with_x000D_\nemission data._x000D_\n3. Analyze impact on profit by varying data related to market trends (Carbon cost, Oil price, Gas price etc.)_x000D_\n4. Show carbon emission for each asset, vendor and type of purchased energy_x000D_\n5. Optimization of purchased energy to select the combination that is most_x000D_\ncost effective_x000D_\n6. Showcase renewal credits to be purchased to meet targets"
+  },
+  "contacts": {
+    "owner": "kavita.yogesh.raut@accenture.com",
+    "poc": "shivaraj.kumar@accenture.com;vishwa.bhatt@accenture.com",
+    "sponsor": "muqsit.ashraf"
+  },
+  "solutions": [
+    "connect-and-optimize-operations-for-energy",
+    "corporate-strategy-growth",
+    "energy-transition-decarbonization-solutions",
+    "insurance-future-ready-technology-and-operations",
+    "net-zero-transition",
+    "sustainability-measurement-analytics-performance",
+    "sustainable-value-chain"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "81ad72ee-8a2e-4a3e-8faa-c8f898f30379"
+  }
+}

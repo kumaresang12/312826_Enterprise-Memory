@@ -6,6 +6,11 @@ from typing import Any, Optional
 
 from pydantic import BaseModel, Field, field_validator, model_serializer
 
+from src.reinvention_ai_enterprise_memory.models.arc_retrieval import (
+    ArcEntity,
+    PipelineMetadata,
+)
+
 
 class FilterCriteria(BaseModel):
     """Filter criteria for retrieval"""
@@ -56,6 +61,34 @@ class RetrievalRequest(BaseModel):
             "When true, performs LLM-based selection from top vector search candidates "
             "to identify the best-matching Standard Approach. "
             "The selected SA slug is returned in the response's selected_sa field."
+        ),
+    )
+
+    # ARC enriched retrieval fields
+    arc_retrieval: bool = Field(
+        default=False,
+        description=(
+            "Enable ARC enriched retrieval pipeline. "
+            "When true, triggers entity-aware retrieval with companion data loading "
+            "for Accenture solutions and assets. Mutually exclusive with method_one_retrieval."
+        ),
+    )
+    requested_sections: list[str] | None = Field(
+        default=None,
+        description=(
+            "Companion data sections to load. None = all sections. "
+            "Solution sections: kx_documents, experts, experts_deep_link, offerings, "
+            "asset_summary, assets, industries, services. "
+            "Asset sections: catalog_links, client_stories, benefits, description, "
+            "contacts, solutions, metadata."
+        ),
+    )
+    skip_query_optimization: bool = Field(
+        default=False,
+        description=(
+            "Skip LLM query optimization (Step 1). "
+            "When true, the raw search_query is used as-is for Milvus retrieval. "
+            "Only applicable when arc_retrieval=true."
         ),
     )
 
@@ -110,9 +143,23 @@ class RetrievalResponse(BaseModel):
         ),
     )
 
+    # ARC enriched retrieval fields
+    entities: list[ArcEntity] | None = Field(
+        default=None,
+        description="Selected entities with companion data. Only present when arc_retrieval=true.",
+    )
+    pipeline_metadata: PipelineMetadata | None = Field(
+        default=None,
+        description="ARC pipeline execution metadata. Only present when arc_retrieval=true.",
+    )
+    warnings: list[str] | None = Field(
+        default=None,
+        description="Soft failure messages from the ARC pipeline. Only present when arc_retrieval=true.",
+    )
+
     @model_serializer(mode="wrap")
     def _serialize(self, handler):
-        """Include selected_sa and sa_plan only when method_one_retrieval is active."""
+        """Conditionally include method_one and ARC fields based on metadata flags."""
         data = handler(self)
         if self.metadata.get("method_one_retrieval"):
             data["selected_sa"] = self.selected_sa
@@ -120,4 +167,13 @@ class RetrievalResponse(BaseModel):
         else:
             data.pop("selected_sa", None)
             data.pop("sa_plan", None)
+
+        if self.metadata.get("arc_retrieval"):
+            data["entities"] = [e.model_dump() for e in self.entities] if self.entities else []
+            data["pipeline_metadata"] = self.pipeline_metadata.model_dump() if self.pipeline_metadata else None
+            data["warnings"] = self.warnings if self.warnings else []
+        else:
+            data.pop("entities", None)
+            data.pop("pipeline_metadata", None)
+            data.pop("warnings", None)
         return data

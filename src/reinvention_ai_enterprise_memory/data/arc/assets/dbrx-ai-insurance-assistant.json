@@ -1,0 +1,42 @@
+{
+  "name": "DBRX AI Insurance Assistant",
+  "slug": "dbrx-ai-insurance-assistant",
+  "em_slug": "dbrx-ai-insurance-assistant",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/Skills.AIArchitecture/_layouts/15/stream.aspx?id=%2Fsites%2FSkills%2EAIArchitecture%2FShared%20Documents%2FGeneral%2FGen%20AI%20Studio%27s%20Assets%2FDBRX%20AI%20Insurance%20Assistant%20Demo%20Video%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Eeba3e929%2D82e9%2D4680%2D803b%2D40dcd6eb1a03"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/s/Skills.AIArchitecture/EbdlTh-kJzpMmOLG8hw0hpwBBKQzm7Xz16AeQPBh--MKQQ?e=ijNPyl"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Cost savings from streamlined claims handling & fraud detection",
+    "Reduced wait times and greater accuracy due to instant responses and 24x7 availability",
+    "Speed to value, reducing claims processes from weeks to days"
+  ],
+  "description": {
+    "description": "Our intelligent Auto Insurance AI Assistant revolutionizes customer service by optimizing efficiency, leading to significant cost savings and higher productivity. Through personalized interactions and streamlined processes, we enhance customer experiences while maximizing operational effectiveness.​_x000D_\n_x000D_\nIntegrating Generative AI into existing systems presents significant challenges, particularly when tailoring solutions to specific industries(i.e. insurance)and organizational data. The complexity of implementation can be daunting, as businesses must ensure that the AI seamlessly integrates with existing processes while addressing unique industry needs. Additionally, the high costs associated with developing and deploying advanced AI models can be a barrier, especially for organizations trying to justify the investment. Furthermore, handling sensitive, industry-specific and customer identifiable data introduces added layers of complexity, as robust security measures and compliance with regulations are critical._x000D_\n_x000D_\nOur solution is a strategic partnership between Accenture and Databricks, combining Databricks' powerful data infrastructure and AI capabilities with Accenture's deep industry expertise. This collaboration offers a comprehensive approach to building secure, scalable, and tailored Generative AI applications that meet the specific needs of different sectors. The demo shows a specific implementation in the Auto Insurance space but has features that are applicable across industries. By leveraging Databricks' Open Source DBRX model and Vector Indexes, the solution is not only cost-effective but also highly customizable, enabling businesses to fine-tune AI to their unique requirements. Additionally, the use of Databricks' Unity Catalog and Vector Search Index ensures that data security and compliance are maintained, providing the necessary safeguards for sensitive information.",
+    "short_description": "An AI agent designed to answer customers' insurance related questions by referencing policy documents, automating and streamlining the insurance process for customers.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "nitu.nivedita@accenture.com",
+    "poc": "almore.cato@accenture.com;jay.arvin.ricaros@accenture.com;sally.lin@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "5c857fe5-3ea3-4a4f-b85c-0aadaa659ab4"
+  }
+}

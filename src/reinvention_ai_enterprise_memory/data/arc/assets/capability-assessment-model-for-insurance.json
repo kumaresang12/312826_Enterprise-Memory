@@ -1,0 +1,65 @@
+{
+  "name": "Capability Assessment Model for Insurance",
+  "slug": "capability-assessment-model-for-insurance",
+  "em_slug": "capability-assessment-model-for-insurance",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "BPM Navigator",
+        "url": "https://bpmnavigator.accenture.com/pages/cams.aspx?SegmentId=218"
+      },
+      {
+        "label": "BPM Navigator",
+        "url": "https://bpmnavigator.accenture.com/pages/cams.aspx?SegmentId=224"
+      },
+      {
+        "label": "BPM Navigator",
+        "url": "https://bpmnavigator.accenture.com/pages/cams.aspx?SegmentId=247"
+      },
+      {
+        "label": "BPM Navigator",
+        "url": "https://bpmnavigator.accenture.com/pages/cams.aspx?SegmentId=252"
+      },
+      {
+        "label": "BPM Navigator",
+        "url": "https://bpmnavigator.accenture.com/pages/cams.aspx?SegmentId=253"
+      },
+      {
+        "label": "BPM Navigator",
+        "url": "https://bpmnavigator.accenture.com/pages/cams.aspx?SegmentId=271"
+      },
+      {
+        "label": "BPM Navigator",
+        "url": "https://bpmnavigator.accenture.com/pages/cams.aspx?SegmentId=54"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Helps evaluate value, maturity and consistency of processes",
+    "Helps improve existing processes in accordance with industry standards",
+    "Assists in gaining insights for process prioritization and improvement methods"
+  ],
+  "description": {
+    "description": "A Capability Assessment Model (CAM) is a asset built to serve as an effective indicator of robustness with which a client’s processes are defined and executed relative to the ‘best in class’ operators- along three key dimensions : people, process & technology and maturity levels : basic, advanced, leading and emerging.",
+    "short_description": "Qualitative Best Practices on a 4-scale maturity Model of Basic, Advanced, Leading and Emerging",
+    "use_case": "<ul><li><span style=\"color:black;\"><strong>Process Diagnostics/ Maturity Assessments:&nbsp;</strong> Enables businesses to identify strengths, weaknesses, and prioritize improvement opportunities, fostering a structured path towards higher BPM maturity and operational efficiency</span></li><li><span style=\"color:black;\"><strong>Process Re-engineering: </strong>Provides good reference of leading practices to re-design and enhance the way processes are executed</span></li><li><span style=\"color:black;\"><strong>Technology Transformation: </strong>CAMs is used to assess the gap in as-is and to-be architecture and recommend technology solutions/ enablers to reach the target-state architecture.</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "bibek.kumar@accenture.com",
+    "poc": "aditi.peer@accenture.com;arvind.b.singh@accenture.com;divya.balasa.shankar@accenture.com;rahul.ahuja@accenture.com;smruthi.srinivasa@accenture.com",
+    "sponsor": "pietro.pieretti"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "83274d20-74b5-4686-be76-37a9f70bf1f6"
+  }
+}

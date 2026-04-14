@@ -1,0 +1,54 @@
+{
+  "name": "Accenture Life Insurance and Annuity Platform (ALIP) - Business Configuration Workbench",
+  "slug": "accenture-life-insurance-and-annuity-platform-alip-business-configuration-workbench",
+  "em_slug": "accenture-life-insurance-and-annuity-platform-alip-business-configuration-workbench",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/us-en/services/insurance/accenture-software-life-annuity"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/b3ed3a48-eab1-4807-8f39-6dd5de05b873",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/e8a3f617-2d5a-4111-a9ae-f4302ab9bf10"
+  },
+  "client_stories": [
+    {
+      "client_name": "Client Story 4",
+      "title": "Agility and Efficiency",
+      "description": "Achieve greater business agility, operating efficiency and self-sufficiency",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Streamline Multi-Version Management - Manage multiple versions of business configurations through a single BCW instance, eliminating the need to replicate configuration setup across different use cases improving consistency and saving time.",
+    "Accelerate Time to Market - Advanced configuration tools empower users to implement business changes quickly, reducing development cycles by weeks and enabling faster rollouts of product updates and rule changes.",
+    "Enhanced user experience through a modern and user-friendly UI",
+    "Modern, scalable, componentized and cloud-native",
+    "Leverage Reusable Assets Across Configurations - Reduce rework with reusable rules, pages, and services. This promotes consistency and lowers development efforts across new and existing business configurations",
+    "No-Code End-to-End Business Process Design - Configure workflows, business rules, and UI pages visually without writing code. Reduce dependency on IT and empower business users to manage complex processes from start to finish.",
+    "Highly configurable solution with prebuilt templates and processes for reusability"
+  ],
+  "description": {
+    "description": "The Business Configuration Workbench (BCW) configures comprehensive, end-to-end business processes. We have designed BCW to ensure that users can create highly complex workflows without any prior coding knowledge, democratizing the ability to innovate across the organization. Built on a modern technology stack, BCW is fast, future-ready, and engineered to maximize operational efficiency._x000D_\n_x000D_\nWe offer a deployment model that is both simple and flexible. As a stand-alone application, a single instance of BCW can manage multiple versions of business configurations across various sites, eliminating the need for redundant installations. To further simplify the user experience, we utilize XML and JSON formats for data storage. This ensures that creating pages, rules, and workflows does not require complex database management skills or deep RDBMS knowledge._x000D_\n_x000D_\nOur workbench includes built-in visual tools that allow for the creation of feature-rich UI pages. We enable users to develop sophisticated business rules and seamlessly link them to associated pages and services through our integrated workflow tool. This cohesive environment ensures a unified end-to-end process. Furthermore, we have optimized the user experience for speed and usability, requiring minimal clicks for navigation. With a fully responsive UI, we ensure that our team members can access BCW effectively from any mobile device._x000D_\n_x000D_\nEnhanced Productivity with Agentic AI: To support continuous learning, we provide immediate access to up-to-date user guides, comprehensive training materials, and an extensive video library. We are further revolutionizing the configuration experience through the Business Configuration Assistant. This Agentic AI features an intuitive \"Ask Me Anything\" Q&A capability, which significantly reduces training times, boosts productivity, and provides a superior, supported experience for every user._x000D_\n",
+    "short_description": "ALIP's Business Configuration Workbench (BCW) is a modern and user-friendly workbench that provides comprehensive configuration tools to create web pages, configure business rules and manage data without the need for technical knowledge.",
+    "use_case": "ALIP clients and client teams utilize the ALIP Business Configuration Workbench across all components of ALIP._x000D_\nURL for deck with sample client use cases provided._x000D_\nURL for stage 0 deck provided."
+  },
+  "contacts": {
+    "owner": "mohini.parekh@accenture.com",
+    "poc": "abhijit.ashok.mahale@accenture.com;marcel.raybaud@accenture.com;margaret.p.b.burns@accenture.com;rowena.hudgson@accenture.com;shay.alon@accenture.com;shilpa.shailendra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "c58cae76-ece3-406b-a3d6-cbdc76055311"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "Conversational Commerce",
+  "slug": "conversational-commerce",
+  "em_slug": "conversational-commerce",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/CommerceGenAI-CoreTeam-Amadillo/_layouts/15/stream.aspx?id=%2Fsites%2FCommerceGenAI%2DCoreTeam%2DAmadillo%2FShared%20Documents%2FAmadillo%2F06%2E%20Sales%20%26%20BD%2FDemo%20Videos%2FCurrys%20POC%20Demo%5F1May%5Fv3%5Fe62f95ee%2D80b4%2D415c%2D8d0e%2De5bf9b7203ad%2Dnarrated%2Dv0%2Emp4&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E11e52915%2D8a92%2D4e4e%2D8bfd%2D227693a2524b"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/CommerceGenAI-CoreTeam-Amadillo/_layouts/15/stream.aspx?id=%2Fsites%2FCommerceGenAI%2DCoreTeam%2DAmadillo%2FShared%20Documents%2FAmadillo%2F06%2E%20Sales%20%26%20BD%2FDemo%20Videos%2FCurrys%20POC%20Demo%5F1May%5Fv3%5Fe62f95ee%2D80b4%2D415c%2D8d0e%2De5bf9b7203ad%2Dnarrated%2Dv0%2Emp4&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E11e52915%2D8a92%2D4e4e%2D8bfd%2D227693a2524b"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/s/NASongCommerce/EaOHh18Zn6NPo44IerKsKngBZLfvrfzzWjViJu_HW7OwMQ?e=g7dcrg"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Metrics: average order value, customer retention rate, order frequency, percentage reduction in customer service labor, customer dwell time, checkout time",
+    "Serve more customers in more languages –unlock global scaling of your services",
+    "Conversation Design-led experiences",
+    "Increased conversions, retention, upsell/cross sell rate, customer lifetime value and satisfaction",
+    "Decreased churn rate, returned items, customer effort",
+    "Modular, Headless infrastructure"
+  ],
+  "description": {
+    "description": "Conversational commerce is the new frontier of gen AI-powered customer-to-business engagement. This asset leveraging large language models (LLMs) provides clients with a conversational AI layer to enrich their customer commerce journeys, enabling reductions in cost and increasing conversions. Through a centralized demo platform, our team pairs back-end product and company data with expert conversational and UI design on the front-end. This conversational interface transforms the customer journey by simplifying search for products and providing human-like support for situational and personalized needs. A modular framework provides adaptability for a variety of tech stack scenarios and a wide spectrum of potential ecommerce platform integrations.",
+    "short_description": "Conversational commerce is the new frontier of gen AI-powered customer engagement. This asset leveraging LLMs offers clients custom strategy, system integration, conversational design and application development services for accelerated solutions.",
+    "use_case": "<ul><li>Proactively cross-sell and upsell</li><li>Easily answer customer inquiries</li><li>Provide personalized recommendations</li><li>Mitigate problems with 24/7 support</li></ul>"
+  },
+  "contacts": {
+    "owner": "giles.hitchcock@accenture.com",
+    "poc": "alex.nordenson@accenture.com;caitlyn.ford@accenture.com;lucas.yelland@accenture.com;neha.wadhwa@accenture.com;raghav.vadlamani@accenture.com;ranga.subramanian@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "commerce-execution",
+    "commerce-platform-design",
+    "grow-digital-commerce",
+    "grow-digital-commerce-for-consumer-goods-retail-and-travel",
+    "marketing-content-activation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "9992c4a4-c44e-4de6-a77e-ad5631702e9f"
+  }
+}

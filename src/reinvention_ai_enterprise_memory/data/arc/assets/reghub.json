@@ -1,0 +1,51 @@
+{
+  "name": "RegHUB",
+  "slug": "reghub",
+  "em_slug": "reghub",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "regulatoryhub.accenture.it",
+        "url": "https://regulatoryhub.accenture.it/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:v:/r/sites/RSManager/Shared%20Documents/General/ACTION%20PLAN%20-%20Aggiornamento%20ARC/VIDEO%20DEMO/202507_Video%20Suite%20completa%20Info-AI-LI-Sanz-Scad-DL-ricerca.mp4?csf=1&web=1&e=PdWePG"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "- Provide prompt information on What’s new in the Regulatory Horizon including preliminary impact analysis that enable clients to plan required changes on time and reduce Compliance risks",
+    "- Keep track of all the Regulatory changes affecting the business (~ 3.500 Regulatory items published only in the last year in FS sector) enabling clients’ FTE savings for more operational tasks and focus on more value added activities (e.g. Regulation analysis / Regulatory strategy definition)",
+    "Access regulatory knowledge in a more powerful way, thanks to verified databases combined with a GenAI model, that allows for an unprecedented level of content exploration. Users can delve deeper into complex regulations, ask specific questions in natural language, and compare different jurisdiction or compare applicable vs consultative docs.",
+    "- Provide structured views on the Regulatory changes (eg. changes classified by Regulatory topics, main process affected, timeline to be compliant) that facilitate users in navigating the new requirements and the complexity resulting from multiple Regulatory sources"
+  ],
+  "description": {
+    "description": "Regulatory HUB (RegHUB) is the modular web portal that transforms how organizations interact with external regulations. The solution includes a number of data providing services and evolved features like: Daily/weekly Alerts from Regulatory sources under daily monitoring; Impact analysis focus on new consultation papers and regulations and complete map of regulatory developments; Legal inventory for compliance control activities and risk assessment, easy to integrate in internal workflows; Mapping and analysis of sanctions imposed by Supervisory bodies._x000D_\nWhat Makes RegHUB Unique?_x000D_\n1. Easy to use evolved web Portal: interact with regulations, search and summarize contents, activate email customized reports and download precise and updated data.  _x000D_\n2. Geographic Expansion: RegHUB now includes local regulations from the US, UK, Germany, Austria, France, Spain, and Luxembourg, available in both Italian and English.  _x000D_\n3. Industries Coverage: Expanded support for industries like telecommunications, gaming, and utilities, addressing cross-cutting issues such as data protection, anti-corruption, and cybersecurity._x000D_\nAdvanced Features for 2024 and Beyond_x000D_\n4. Digital Library Plus: Powered by the generative AI model Claude Sonnet 3.7, users can interact in natural language with the entire regulatory archive, request multilingual summaries, and compare binding, in place sources to draft consultation papers and different jurisdictions.  _x000D_\n5. ESG RegRisk : For the financial sector, a regulatory mapping system highlights the environmental, social, and governance impact of each obligation, supported by qualitative indicators.  _x000D_\n6. New AML Sanctions service: a constantly updated database of AML sanctions and sentences, enhanced by Generative AI that enables natural language queries and delivers real-time, detailed summaries of each supervisory action._x000D_\nTailored Support for Clients_x000D_\nA dedicated team of over 30 professionals provides continuous support, training, and technical assistance.",
+    "short_description": "RegHUB provides a set of full, updated, and well-organized regulatory data sorted by subject area from a web Portal evolved by GenAI, with a simple operating model (no IT implementation in clients’ environments) and fee based pricing approach.",
+    "use_case": "<p>As today more then 100 clients are using RegHUB features. Some typical use cases are related to:</p><p>Client using REGHUB SERVICES to keep the entire organization aligned on new regulatory obligations</p><p>Client using REGHUB SERVICES to perform compliance controls on a complete set of binging requirements. Contents can be integrated into clients IT solutions, e.g. the tool selected by the Client to manage the risk assessment process. (RegHUB database is compatible with the main GRC Tools)</p><p>Client using REGHUB SERVICES to perform periodical forward looking regulatory heat maps and internal reporting on change management</p><p>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "nicoletta.scano@accenture.com",
+    "poc": "antonio.savino@accenture.com;fernando.monaco@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-led-insurance-transformation-for-underwriting",
+    "risk-compliance"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "d63db031-7f94-4519-ac74-b93886661e33"
+  }
+}
