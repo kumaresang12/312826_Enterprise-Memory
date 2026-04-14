@@ -1,0 +1,353 @@
+version: '3.8'
+
+services:
+  litellm-postgres:
+    image: postgres:15
+    container_name: mem-spike-litellm-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: litellm
+    ports:
+      - "5434:5432"
+    volumes:
+      - postgres_litellm_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d litellm -p 5432"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - em_network
+
+  litellm:
+    image: docker.litellm.ai/berriai/litellm:main-stable
+    restart: unless-stopped
+    container_name: litellm-proxy
+    depends_on:
+      litellm-postgres:
+        condition: service_healthy
+    volumes:
+      - ./dev_setup/litellm.yaml:/app/config.yaml:ro
+    env_file:
+      - .env
+    environment:
+      # LiteLLM Configuration
+      DATABASE_URL: postgresql://postgres:postgres@litellm-postgres:5432/litellm
+      LITELLM_MASTER_KEY: litellm-master-key-2026
+      LITELLM_SALT_KEY: enterprise-memory-salt-key-2026
+      UI_USERNAME: litellm-admin
+      UI_PASSWORD: admin-litellm
+      STORE_MODEL_IN_DB: True
+      LITELLM_LOG: INFO
+    ports:
+      - "4000:4000"
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - 'python3 -c "import urllib.request; urllib.request.urlopen(''http://localhost:4000/'')" || exit 1'
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 40s
+    networks:
+      - em_network
+
+  etcd:
+    image: quay.io/coreos/etcd:v3.5.5
+    container_name: mem-spike-etcd
+    environment:
+      ETCD_AUTO_COMPACTION_MODE: revision
+      ETCD_AUTO_COMPACTION_RETENTION: 1000
+      ETCD_QUOTA_BACKEND_BYTES: 4294967296
+      ETCD_SNAPSHOT_COUNT: 50000
+    command: etcd -advertise-client-urls=http://etcd:2379 -listen-client-urls http://0.0.0.0:2379 --data-dir /etcd
+    volumes:
+      - etcd_data:/etcd
+    healthcheck:
+      test: ["CMD", "etcdctl", "endpoint", "health"]
+      interval: 30s
+      timeout: 20s
+      retries: 5
+    networks:
+      - em_network
+
+  minio:
+    image: minio/minio:RELEASE.2023-03-20T20-16-18Z
+    container_name: mem-spike-minio
+    environment:
+      MINIO_ACCESS_KEY: minioadmin
+      MINIO_SECRET_KEY: minioadmin
+    command: minio server /minio_data --console-address ":9001"
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio_data:/minio_data
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9000/minio/health/live"]
+      interval: 30s
+      timeout: 20s
+      retries: 5
+    networks:
+      - em_network
+
+  milvus:
+    image: milvusdb/milvus:v2.3.9
+    container_name: mem-spike-milvus
+    command: ["milvus", "run", "standalone"]
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      ETCD_ENDPOINTS: etcd:2379
+      MINIO_ADDRESS: minio:9000
+    ports:
+      - "19530:19530"
+      - "9091:9091"
+    volumes:
+      - milvus_data:/var/lib/milvus
+    depends_on:
+      - etcd
+      - minio
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9091/healthz"]
+      interval: 30s
+      timeout: 20s
+      start_period: 90s
+      retries: 8
+    networks:
+      - em_network
+
+  neo4j:
+    image: neo4j:5.22
+    container_name: mem-spike-neo4j
+    ports:
+      - "7474:7474"
+      - "7687:7687"
+    environment:
+      NEO4J_AUTH: neo4j/password
+      NEO4J_server_memory_heap_initial__size: 512m
+      NEO4J_server_memory_heap_max__size: 512m
+      NEO4J_server_memory_pagecache_size: 256m
+    volumes:
+      - neo4j_data:/data
+      - neo4j_logs:/logs
+    healthcheck:
+      test: ["CMD-SHELL", "cypher-shell -u neo4j -p password 'RETURN 1;' || exit 1"]
+      interval: 30s
+      timeout: 20s
+      retries: 8
+    networks:
+      - em_network
+
+  mem-spike-runner:
+    image: mem-spike-app:local
+    build: .
+    container_name: mem-spike-runner
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      PYTHONUNBUFFERED: "1"
+      MILVUS_HOST: milvus
+      MILVUS_PORT: 19530
+      MILVUS_COLLECTION: mem_query_strategy_eval
+      MILVUS_RAW_COLLECTION: mem_query_strategy_eval_raw
+      MILVUS_GRAPH_COLLECTION: mem_query_strategy_eval_graph
+      LITELLM_PROXY_URL: http://litellm:4000
+      LITELLM_EMBEDDING_MODEL: cohere.embed-multilingual-v3
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: password
+      OUTPUT_DIR: output
+      TOP_K_CANDIDATES: 3,5,8
+      RELEVANCE_THRESHOLDS: 0.15,0.25,0.35
+    depends_on:
+      milvus:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+      litellm:
+        condition: service_healthy
+    command: ["python", "-u", "run_spike.py"]
+    networks:
+      - em_network
+
+  mem-spike-data-builder:
+    image: mem-spike-app:local
+    container_name: mem-spike-data-builder
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./Context Graphs Applied to ReinventionAI 1.pdf:/app/input/source.pdf:ro
+    environment:
+      PYTHONUNBUFFERED: "1"
+      SOURCE_PDF: /app/input/source.pdf
+    command:
+      [
+        "python",
+        "-u",
+        "build_domain_data_from_pdf.py",
+        "--pdf",
+        "/app/input/source.pdf",
+        "--out-dir",
+        "/app/data",
+        "--max-chunk-chars",
+        "2000"
+      ]
+    networks:
+      - em_network
+
+  mem-spike-accuracy-eval:
+    image: mem-spike-app:local
+    container_name: mem-spike-accuracy-eval
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - ./data:/app/data
+      - ./output:/app/output
+    environment:
+      PYTHONUNBUFFERED: "1"
+      MILVUS_HOST: milvus
+      MILVUS_PORT: 19530
+      MILVUS_RAW_COLLECTION: mem_query_strategy_eval_raw
+      MILVUS_GRAPH_COLLECTION: mem_query_strategy_eval_graph
+      LITELLM_PROXY_URL: http://litellm:4000
+      LITELLM_API_KEY: "${LITELLM_API_KEY}"
+      LITELLM_EMBEDDING_MODEL: cohere.embed-multilingual-v3
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: password
+    depends_on:
+      milvus:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+      litellm:
+        condition: service_healthy
+    command:
+      [
+        "python",
+        "-u",
+        "evaluate_chunk_id_accuracy.py",
+        "--corpus",
+        "/app/data/corpus_document.json",
+        "--queries",
+        "/app/data/evaluation_queries_document.json",
+        "--output-json",
+        "/app/output/chunk_id_accuracy_metrics.json",
+        "--output-report",
+        "/app/output/chunk_id_accuracy_report.md",
+        "--recreate-index",
+        "--top-k",
+        "5"
+      ]
+    networks:
+      - em_network
+
+  mem-spike-full-pipeline:
+    image: mem-spike-app:local
+    container_name: mem-spike-full-pipeline
+    working_dir: /app
+    volumes:
+      - ./:/app
+      - ./data:/app/data
+      - ./output:/app/output
+      - ./Context Graphs Applied to ReinventionAI 1.pdf:/app/input/source.pdf:ro
+    environment:
+      PYTHONUNBUFFERED: "1"
+      MILVUS_HOST: milvus
+      MILVUS_PORT: 19530
+      MILVUS_RAW_COLLECTION: mem_query_strategy_eval_raw
+      MILVUS_GRAPH_COLLECTION: mem_query_strategy_eval_graph
+      LITELLM_PROXY_URL: http://litellm:4000
+      LITELLM_API_KEY: "${LITELLM_API_KEY}"
+      LITELLM_EMBEDDING_MODEL: cohere.embed-multilingual-v3
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: password
+    depends_on:
+      milvus:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+      litellm:
+        condition: service_healthy
+    command:
+      [
+        "sh",
+        "-lc",
+        "python -u build_domain_data_from_pdf.py --pdf /app/input/source.pdf --out-dir /app/data --max-chunk-chars 2000 && python -u evaluate_chunk_id_accuracy.py --corpus /app/data/corpus_document.json --queries /app/data/evaluation_queries_document.json --output-json /app/output/chunk_id_accuracy_metrics.json --output-report /app/output/chunk_id_accuracy_report.md --output-final-report /app/output/final_retrieval_evaluation_report.md --output-metrics-readme /app/output/METRICS_README.md --recreate-index --top-k 5"
+      ]
+    networks:
+      - em_network
+
+  mem-spike-ui:
+    image: mem-spike-app:local
+    container_name: mem-spike-ui
+    working_dir: /app
+    volumes:
+      - ./:/app
+    ports:
+      - "8501:8501"
+    environment:
+      MILVUS_HOST: milvus
+      MILVUS_PORT: 19530
+      MILVUS_COLLECTION: mem_query_strategy_eval
+      MILVUS_RAW_COLLECTION: mem_query_strategy_eval_raw
+      MILVUS_GRAPH_COLLECTION: mem_query_strategy_eval_graph
+      LITELLM_PROXY_URL: http://litellm:4000
+      LITELLM_API_KEY: "${LITELLM_API_KEY}"
+      LITELLM_EMBEDDING_MODEL: cohere.embed-multilingual-v3
+      NEO4J_URI: bolt://neo4j:7687
+      NEO4J_USER: neo4j
+      NEO4J_PASSWORD: password
+    depends_on:
+      milvus:
+        condition: service_healthy
+      neo4j:
+        condition: service_healthy
+      litellm:
+        condition: service_healthy
+    command: ["streamlit", "run", "ui_app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    networks:
+      - em_network
+
+  mem-spike-milvus-graph-rag:
+    image: mem-spike-app:local
+    container_name: mem-spike-milvus-graph-rag
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      PYTHONUNBUFFERED: "1"
+      MILVUS_URI: http://milvus:19530
+      LITELLM_PROXY_URL: http://litellm:4000
+      LITELLM_API_KEY: "${LITELLM_API_KEY}"
+      LITELLM_EMBEDDING_MODEL: cohere.embed-multilingual-v3
+      LITELLM_CHAT_MODEL: bedrock-claude
+      GRAPH_RAG_QUERY: What contribution did the son of Euler's teacher make?
+      GRAPH_RAG_QUERY_NER: Euler
+      GRAPH_RAG_TOP_K: 3
+      GRAPH_RAG_TARGET_DEGREE: 1
+    depends_on:
+      milvus:
+        condition: service_healthy
+      litellm:
+        condition: service_healthy
+    command: ["python", "-u", "run_spike_milvus.py"]
+    networks:
+      - em_network
+
+volumes:
+  postgres_litellm_data:
+  etcd_data:
+  minio_data:
+  milvus_data:
+  neo4j_data:
+  neo4j_logs:
+
+networks:
+  em_network:
