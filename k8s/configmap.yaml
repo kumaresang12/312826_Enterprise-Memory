@@ -10,7 +10,7 @@ data:
   APP_HOST: '0.0.0.0'
   APP_PORT: '8000'
   LOG_LEVEL: 'INFO'
-  VECTOR_STORE_TYPE: 'postgres'
+  VECTOR_STORE_TYPE: 'milvus'
 
   # PostgreSQL (app) - external AWS PostgreSQL/RDS
   POSTGRES_HOST: '${POSTGRES_HOST}'
