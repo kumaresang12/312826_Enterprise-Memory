@@ -25,9 +25,24 @@ class RetrievalRequest(BaseModel):
     """Request model for document retrieval"""
 
     search_query: str = Field(..., description="User's search query")
-    ingestion_id: str | None = Field(
+    next_token: int | None = Field(
+        default=1,
+        ge=1,
+        le=100,
+        description=(
+            "1-based page number for pagination. "
+            "Maximum value is 100 — requests beyond page 100 are rejected to prevent "
+            "runaway pagination and excessive memory usage. If your result set requires "
+            "more than 100 pages, reduce chunk_limit or narrow the search query."
+        ),
+    )
+    ingestion_id: str | list[str] | None = Field(
         default=None,
-        description="Optional upload-level ingestion_id to filter by all documents in that upload/batch",
+        description=(
+            "Optional ingestion ID(s) to filter retrieval. "
+            "Accepts either a single string or a list of strings. "
+            "When multiple IDs are provided, retrieves documents from ANY of the specified ingestions."
+        ),
     )
     document_id: str | None = Field(
         default=None,

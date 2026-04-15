@@ -40,6 +40,7 @@ class DocumentParserFactory:
         'xlsx': 'excel',
         'xls': 'excel',
         'xlsm': 'excel',
+        'csv': 'excel',
         'pptx': 'powerpoint',
         'ppt': 'powerpoint',
         'html': 'html',
