@@ -1,0 +1,32 @@
+{
+  "name": "Anti-Greenwashing Solution",
+  "slug": "anti-greenwashing-solution",
+  "em_slug": "anti-greenwashing-solution",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/c00c9573-cbe4-409c-b473-d7ae744ff28c"
+  },
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Organizations making sustainability disclosures face the risk of greenwashing due to the varying quality of their sustainability claims. Beyond legal and financial penalties, greenwashing can erode customer trust and inflict significant reputational damage. To address this, regulators worldwide are enforcing stricter mandates for robust and consistent disclosures. For instance, the UK’s Financial Conduct Authority (FCA) has introduced an Anti-Greenwashing rule, requiring organizations to evaluate their sustainability claims against four key parameters: correctness, completeness, clarity, and comparability._x000D_\nThe Anti-Greenwashing (AGW) Solution, powered by Generative AI (GenAI), is designed to enhance the quality of sustainability disclosures. This innovative solution reviews organizational disclosures, identifies sustainability claims, and evaluates them based on the four parameters, providing quality ratings. Additionally, it incorporates a human-in-the-loop mechanism, enabling experts to review and validate the AI-generated ratings. This approach significantly reduces manual effort—by approximately 60%—while ensuring accuracy and reliability.",
+    "short_description": "The Anti-Greenwashing (AGW) Solution, based on the FCA's Anti-Greenwashing regulation, uses GenAI to evaluate sustainability claims for correctness, completeness, clarity, and comparability, reducing effort and increasing accuracy.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "achal.singhal@accenture.com",
+    "poc": "ashish.y.verma@accenture.com;j.fitzgerald@accenture.com;mehr.sawhney@accenture.com;tim.callahan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "8ddcb182-c132-4129-abff-d0aa0a1e8094"
+  }
+}

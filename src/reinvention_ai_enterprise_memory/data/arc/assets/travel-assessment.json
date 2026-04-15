@@ -1,0 +1,46 @@
+{
+  "name": "Travel Assessment",
+  "slug": "travel-assessment",
+  "em_slug": "travel-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabE1nNDhQQ0s4a2l1UXlPL2lLNzlCeW5JSmRwVkdHZS9qM1o="
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/Gallery?group=33&item=7fc468dc-afb7-4428-a91e-8912047171a1"
+      }
+    ],
+    "microsite": "https://mydiagnostic-portal.accenture.com/Gallery?group=33&item=7fc468dc-afb7-4428-a91e-8912047171a1"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Help clients identify maturity in customer services, care and loyalty."
+  ],
+  "description": {
+    "description": "Industry capability maturity assessment for the clients in the travel industry across the following areas:_x000D_\n- Customer service_x000D_\n- Care_x000D_\n- Loyalty",
+    "short_description": "Industry capability maturity assessment for the clients in the travel industry.",
+    "use_case": "To be used when accounts need to identify maturity for clients in the travel industry."
+  },
+  "contacts": {
+    "owner": "abhishek.venkata@accenture.com",
+    "poc": "n.madangopalan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "50e07a9c-bbc5-4b2e-a38a-70c0186a2b58"
+  }
+}

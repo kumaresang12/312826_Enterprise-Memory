@@ -1,0 +1,46 @@
+{
+  "name": "Oracle Cloud Deployment Framework",
+  "slug": "oracle-cloud-deployment-framework",
+  "em_slug": "oracle-cloud-deployment-framework",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_hv57ykd4"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Oracle Cloud Deployment framework automates the deployment of custom components to Oracle PaaS and SaaS platform.",
+    "Modularized and re-usable architecture can be deployed with minimal effort across the client.",
+    "Simple UI based tool to select code based on the code repository and deploy to multiple environments.",
+    "UI also allows to maintain code manifests or service repository for re-usable artefacts",
+    "Oracle SaaS BIP deployments automated using Rest API’s.",
+    "Existing client DevOps platform can also be leveraged to install Oracle Cloud Deployment Framework"
+  ],
+  "description": {
+    "description": "Oracle Cloud Deployment framework automates the deployment of custom components to Oracle PaaS and SaaS platform._x000D_\nSimple UI based tool to select code based on the code repository and deploy to multiple environments._x000D_\nUI also allows to maintain code manifests or service repository for re-usable artefacts_x000D_\nModularized and re-usable architecture can be deployed with minimal effort across the client._x000D_\nExisting client DevOps platform can also be leveraged to install Oracle Cloud Deployment Framework_x000D_\nOracle SaaS BIP deployments automated using Rest API’s._x000D_\n",
+    "short_description": "Oracle Cloud Deployment Framework for Cloud Deployment Automation",
+    "use_case": "Asset can be used for Clients having Oracle SaaS & PaaS implementation and having deployment framework._x000D_\nAssets is available for both clients in SI Delivery and AO Asset"
+  },
+  "contacts": {
+    "owner": "r.babu.madhavaraj@accenture.com",
+    "poc": "charlotte.wells@accenture.com;k.e.jain@accenture.com;namratha.c.shekar@accenture.com;ratish.nair@accenture.com;smriti.narula@accenture.com",
+    "sponsor": "charlotte.wells"
+  },
+  "solutions": [
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c032e77b-672f-4f89-80a2-bd63e8c1e70b"
+  }
+}

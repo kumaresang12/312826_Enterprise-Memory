@@ -1,0 +1,45 @@
+{
+  "name": "mySecurity for Cyber Strategy: Integrated Regulatory and Controls Framework",
+  "slug": "mysecurity-for-cyber-strategy-integrated-regulatory-and-controls-framework",
+  "em_slug": "mysecurity-for-cyber-strategy-integrated-regulatory-and-controls-framework",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_r1zb23uq"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/2455e94c-6bd2-4686-b7d4-ea1a380ec64f"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Standardization: Enables common risk language and taxonomy",
+    "Scalability: Allows for evolution of risk controls against rapidly changing regulatory landscape",
+    "Enhanced Reporting Supports streamlined reporting against multiple frameworks and regulations",
+    "Efficiency: Reduces complexity and streamline risk assessment processes"
+  ],
+  "description": {
+    "description": "Accenture has developed the Harmonized Regulatory and Controls Framework to be used by an organization’s Governance, Risk and Compliance (GRC) team to achieve a consistent approach to risk management across the entire organization, fostering a proactive risk culture and supporting long-term sustainability.​_x000D_\n_x000D_\n​_x000D_\n_x000D_\nThis harmonized set of cybersecurity requirements ensures seamless alignment between regulatory requirements and internal controls, minimizing risks, reducing redundancies, and enhancing organizational compliance and efficiency. ​",
+    "short_description": "Harmonized set of cybersecurity requirements across global cyber regulations and industry frameworks. ​",
+    "use_case": "<p>​</p><p>​<span style=\"background-color:rgb(245,245,245);color:rgb(0,0,0);\">In a complex regulatory environment, the Harmonized Regulatory and Controls Framework offers a robust solution to streamline compliance processes, reduce audit fatigue, and enhance overall efficiency. By adopting this framework, organizations can better manage their regulatory obligations and maintain a strong compliance posture in an ever-changing landscape.</span></p><p>​</p>"
+  },
+  "contacts": {
+    "owner": "malvika.pathak@accenture.com",
+    "poc": "neetu.a.kataria@accenture.com;silke.t.larson@accenture.com;yawei.yuan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "operational-technology-reinvention-for-mining"
+  ],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "f47f67b8-0762-41af-879d-3d8ec6818a2c"
+  }
+}

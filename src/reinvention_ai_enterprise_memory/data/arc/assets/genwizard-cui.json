@@ -1,0 +1,43 @@
+{
+  "name": "GenWizard CUI",
+  "slug": "genwizard-cui",
+  "em_slug": "genwizard-cui",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizardsd.accenture.com",
+        "url": "https://genwizardsd.accenture.com/appstore/portfolio-items/conversational-ui/"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Tool Orchestrator: - Seamless integration with external systems- Custom tool creation- Workflow optimization- Legacy modernization",
+    "Knowledge Manager (RAG): Grounded, accurate responses- Contextual precision- Localized enterprise data- Dynamic updates",
+    "Personas: Consistent tone and style- Contextual accuracy- Personalized workflows- Advanced automation",
+    "Extensibility: Vendor flexibility- Plug-and-play architecture- Scalable deployment",
+    "Conversational Orchestration: Maintains multi-turn context- Integrated intelligence- Controlled outputs"
+  ],
+  "description": {
+    "description": "The GenAI based Conversational UI Platform enables end-users to interact with enterprise data and_x000D_\nsystems using natural language. The platform uses a Large Language Model (LLM) to process user_x000D_\nqueries, generate context-aware responses, and deliver them through an intuitive chat interface._x000D_\nA defining capability of the platform is its persona-driven customization and extensible tool_x000D_\norchestration, allowing users to build powerful, context-specific conversational agents. The integration_x000D_\nof Retrieval-Augmented Generation (RAG) via the Knowledge Manager ensures that the system can_x000D_\naccess both internal and external data sources for accurate, grounded responses.",
+    "short_description": "Delivering seamless, persona-driven conversational experiences that bridge users, knowledge, and_x000D_\nenterprise systems through the power of generative AI and intelligent automation",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "pavan.kumar.sure@accenture.com",
+    "poc": "asha.a.krishna@accenture.com;foram.katharotiya@accenture.com;sanjay.mittal@accenture.com;suresh.murapaka@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "b4505efb-7bad-4e08-938f-be50f9586221"
+  }
+}

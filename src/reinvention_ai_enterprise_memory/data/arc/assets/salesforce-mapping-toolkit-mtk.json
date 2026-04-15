@@ -1,0 +1,49 @@
+{
+  "name": "Salesforce Mapping Toolkit (MTK)",
+  "slug": "salesforce-mapping-toolkit-mtk",
+  "em_slug": "salesforce-mapping-toolkit-mtk",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myconcerto-prod.secure.force.com",
+        "url": "https://myconcerto-prod.secure.force.com/ara?urlType=Ara&enterpriseId={userEntId}&type=Innovation for CIO&assetName=Salesforce Mapping Toolkit (MTK)"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_s3uwozee"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/bfea42f6-d626-414c-8059-d81d3f18ce1a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Its easy to use! _x000D_\nThe asset is low effort to implement and easy to maintain. The asset provides a simplified way of working.",
+    "Centralized Collaboration_x000D_\nWith this asset improve communication and collaboration across teams. Uphold processes and drive reviews to improve data quality.",
+    "Digitized Documentation_x000D_\nGet away from spreadsheets. Minimize human error. Enhance visibility and traceability.",
+    "Real Time Data_x000D_\nUse the asset to track and report on progress and status with ease. Allow others to self-service themselves to access information."
+  ],
+  "description": {
+    "description": "The Mapping Toolkit (MTK) is a Salesforce Managed Package that supports data model governance and data integration related activities associated with a Salesforce project. Its capabilities include the following:_x000D_\n_x000D_\n- Digitized Data Dictionary Documentation_x000D_\n- Streamlined Application Data Model Governance _x000D_\n- Integration and Data Migration Scope Management_x000D_\n- Integration and Data Migration Requirement Tracking_x000D_\n- Integration and Data Migration Task Management_x000D_\n- Integration and Data Migration Defect Management and Reporting_x000D_\n_x000D_\nIf you're on a Salesforce project and you are (a) maintaining your data dictionary in a spreadsheet, (b) managing your data model governance process in a spreadsheet and/or (c) capturing field mapping & transformation requirements for data migration and integration efforts in a source to target mapping spreadsheet ... then this tool is for you!",
+    "short_description": "The Mapping Toolkit (MTK) is a Salesforce Managed Package that supports data model governance and data integration related activities associated with a Salesforce project._x000D_\n",
+    "use_case": "<p>This asset is applicable to you if:</p><ul><li><span style=\"color:black;\">You maintain your data dictionary in a spreadsheet</span></li><li><span style=\"color:black;\">You manage your data model governance review and approval process in a spreadsheet or don't have a defined process</span></li><li><span style=\"color:black;\">You don’t have an easy way to track and share your org’s data model changes with others</span></li><li><span style=\"color:black;\">You’re on a data migration project and need to track field mapping and transformation requirements</span></li><li><span style=\"color:black;\">You’re on an integration project and need to track field mapping requirements and transformation requirements</span></li><li><span style=\"color:black;\">You’re on an org cleanup project and need to track metadata changes and impacts to data and integrations</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "enrico.de.mannentreu@accenture.com",
+    "poc": "akhilesh.sks@accenture.com;elvis.hombe.karanja@accenture.com;swamy.a.v.s@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "e9738ff2-f75e-49de-a99f-d9a00b5cde17"
+  }
+}

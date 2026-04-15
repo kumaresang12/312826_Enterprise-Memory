@@ -1,0 +1,43 @@
+{
+  "name": "GenWizard Marketplace",
+  "slug": "genwizard-marketplace",
+  "em_slug": "genwizard-marketplace",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard.accenture.com",
+        "url": "https://genwizard.accenture.com/marketplace"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Future-ready investment — the platform provides a scalable foundation for adding new asset types and features with minimal incremental cost.",
+    "Optimized reuse and faster onboarding of AI assets across categories (Agents, Prompts, Patterns, Workflows), reducing duplication of effort across teams.",
+    "Accelerated delivery by leveraging the existing modular marketplace framework, achieving a ~50% reduction in overall development and deployment effort.",
+    "Expanded reach and engagement by enabling external access — projected to double asset visibility and increase user interaction by 2–3x compared to internal-only systems.",
+    "Lower operational overhead through a cloud-native architecture (React, Kubernetes, DocumentDB) that ensures scalability and reduces maintenance costs."
+  ],
+  "description": {
+    "description": "The GenWizard Marketplace delivers a standalone, internet-accessible marketplace that allows public exploration without login, differentiating it from internal-only platforms. It provides a unified, modular ecosystem to showcase and manage diverse AI-powered assets — Agents, Prompts, Workflows, Patterns, etc.",
+    "short_description": "The Genwizard Marketplace will serve as a centralized platform to showcase, distribute, and manage AI-powered assets across multiple categories.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "pavan.kumar.sure@accenture.com",
+    "poc": "asha.a.krishna@accenture.com;jayden.jong@accenture.com;swetha.subbaiyan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "f61fc0c4-c7f5-48d1-aa6a-1df13fd78d99"
+  }
+}

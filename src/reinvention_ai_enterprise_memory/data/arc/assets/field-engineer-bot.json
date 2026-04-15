@@ -1,0 +1,30 @@
+{
+  "name": "Field Engineer Bot",
+  "slug": "field-engineer-bot",
+  "em_slug": "field-engineer-bot",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "The GCP Agent Builder Gen AI-based Field Engineer Assistant Bot provides real-time support for field engineers. Leveraging generative AI on Google Cloud, this bot offers on-demand troubleshooting, documentation access, and technical guidance. It enables engineers to solve problems efficiently and make informed decisions directly from their devices.",
+    "short_description": "The GCP Agent Builder Gen AI-based Field Engineer Assistant Bot provides real-time support for field engineers. Leveraging generative AI on Google Cloud, this bot offers on-demand troubleshooting, documentation access, and technical guidance, enablin",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "achal.pandey@accenture.com",
+    "poc": "pradeepta.pramanik@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": true,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "17ac8685-0020-4928-8f7e-053a52918ad0"
+  }
+}

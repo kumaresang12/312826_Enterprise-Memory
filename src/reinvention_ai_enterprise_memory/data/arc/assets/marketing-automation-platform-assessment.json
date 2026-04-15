@@ -1,0 +1,41 @@
+{
+  "name": "Marketing Automation Platform Assessment",
+  "slug": "marketing-automation-platform-assessment",
+  "em_slug": "marketing-automation-platform-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0lSc0lQa2NhMGh1UXhHdUlvOGEvSjJiejFCamx0eG9Nam4="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Easier decision making on the selection of marketing automation tool"
+  ],
+  "description": {
+    "description": "Marketing automation platform assessment is an asset which provides a comprehensive analysis about different platforms and helps clients make a decision on which platform to select based on their requirement_x000D_\n1. It contains a detailed questionnaire which clients will need to answer along with a consultant to provide with their marketing needs_x000D_\n2. The asset does an analysis based on the client requirement and provides a recommendation about the platform",
+    "short_description": "This asset provides a comparison between different marketing automation platforms over a series of categories",
+    "use_case": "<ol><li>Client can get a view on what each platforms can offer</li><li>Can customize based on client requirements</li></ol>"
+  },
+  "contacts": {
+    "owner": "sivaraman.mani@accenture.com",
+    "poc": "harsh.pandya@accenture.com;sanjay.basavaraju@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "marketing-transformation"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "4486c5a4-dc09-4c72-9f02-c3cb49558a94"
+  }
+}

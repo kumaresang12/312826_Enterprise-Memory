@@ -1,0 +1,54 @@
+{
+  "name": "Care 24x7 (Microsoft)",
+  "slug": "care-24x7-microsoft",
+  "em_slug": "care-24x7-microsoft",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/IESIndustryReferenceTemplate.aspx?segmentId=306&techId=10005&Care%2024X7"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_2ea2k46m"
+      }
+    ],
+    "microsite": "https://ambgshowcase.accenture.com/plays/HN8EfFY2xRaY/care-24-7-plus"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Connect patients, providers and families",
+    "Reduce risk for patients and providers",
+    "Minimize back-and-forth for clinicians between locations and rounds",
+    "Maximize clinician efficiency and streamline or eliminate paperwork",
+    "Deliver better outcomes by enabling collaboration across multiple specialists more easily",
+    "Improve care team collaboration"
+  ],
+  "description": {
+    "description": "Care 24/7 is a set of solutions that can be stand-alone or integrated and that can help you rethink how to improve patient and member experiences. By addressing the unique concerns of caregivers, patients, their families and administrators, this set of solutions enables better operational and clinical outcomes through improved patient engagement, care team collaboration and data-driven insights. Powered by machine learning and AI, Care 24/7 improves efficiency, reduces costs and increases agility with a differentiated platform, backed by the Microsoft technologies you know and trust._x000D_\n",
+    "short_description": "Care 24/7 enhances the patient and provider experience by automating and reducing human workloads and helps clinicians focus more of their attention on the patient. ​_x000D_\n_x000D_\n",
+    "use_case": "<ul><li>• Discharge Planning&nbsp;</li><li>Transitions in Care (Hospital to Home, Home Health, Long-Term Care, Hospice)</li><li>Condition Management&nbsp;</li><li>Care Coordination&nbsp;</li><li>Multi-Disciplinary Collaboration&nbsp;</li><li>Employee/Clinical Engagement&nbsp;</li><li>Covid-19 Symptom Tracker&nbsp;</li><li>Field Service for Home Health&nbsp;</li><li>Intelligent Patient Engagement&nbsp;</li><li>EMR Virtual Assistant&nbsp;</li><li>Equipment and Supplies Management&nbsp;</li><li>Virtual Care (Includes Virtual Patient Clinical Visit, Virtual Clinical Rounding, Virtual Huddles, Virtual Tumor Board, Clinician's Virtual Assistant)</li></ul>"
+  },
+  "contacts": {
+    "owner": "alexander.holt@accenture.com",
+    "poc": "christiana.voelker@accenture.com;minal.patankar@accenture.com;prakshi.vig@accenture.com;sarika.anand@accenture.com;umesh.darbhe@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "health-digital-core-non-clinical-apps",
+    "health-provider-care-reinvention"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "5e94249d-6e4b-470a-9921-a0b9b1b241ae"
+  }
+}

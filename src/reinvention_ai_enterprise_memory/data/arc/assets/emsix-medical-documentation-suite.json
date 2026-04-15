@@ -1,0 +1,49 @@
+{
+  "name": "EMSix - medical documentation suite",
+  "slug": "emsix-medical-documentation-suite",
+  "em_slug": "emsix-medical-documentation-suite",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.telenotarzt.de",
+        "url": "https://www.telenotarzt.de/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://www.youtube.com/watch?v=eLFyDMPHw4k"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Optimized / (semi)automated billing",
+    "Compliance with legal requirements (i.e. 'time to assistance' period, quality assurance)",
+    "fast and legally compliant medical documentation",
+    "collaboration of all resources involved in patient treatment",
+    "Faster, on-demand professional medical support"
+  ],
+  "description": {
+    "description": "EMSix is a platform for medical documentation as well as telemedical treatment and therapy in emergency rescue, clinic and elderly care. In addition to a highly scalable infrastructure for the backendservices including a electronic health record (ePCR, ePA, ...) and a mobile solution various third party interfaces are implemented (i.e. dispatch center, clinic, medical devices, HL7 FHIR, ...). Furhtermore a highly available and customized audio & video communication system (PBX) is included.",
+    "short_description": "EMSix is a solution for medical documentation as well as telemedical treatment and therapy in emergency medical service (EMS), clinic and elderly care.",
+    "use_case": "telemedic use case:_x000D_\nThe german EMS system is based on a rendezvous-system between ambulances staffed with paramedics and a vehicle with an emergency physician. The operator in the EMS dispatcher center decides to send either only the ambulance or both vehicles in the case of a potentially life-threatening emergency. Since physicians are a scarce & expensive resource and by german law only physicians are allowed to prescribe drugs the EMSs has faced serious issues including negative effects on patient outcome due to prolonged response intervals. With the introduciton of EMSix a holistic mobile teleconsultation system is established that supports on-scene paramedics from a remote site with experienced physicians in all kinds of emergency medical situations._x000D_\n_x000D_\nsystem is ready to be used for further use cases including documentation within an ambulance, teleconsultaion across multiple clinics or e.g. retirement homes"
+  },
+  "contacts": {
+    "owner": "f.schenkat@accenture.com",
+    "poc": "bernd.valentin@accenture.com;c.e.schneider@accenture.com;peter.seidenberg@accenture.com",
+    "sponsor": "c.e.schneider"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "d74bffad-a178-4bc2-a988-3b5e422ff662"
+  }
+}

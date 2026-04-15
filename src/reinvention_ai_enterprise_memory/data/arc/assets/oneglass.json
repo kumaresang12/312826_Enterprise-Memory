@@ -1,0 +1,57 @@
+{
+  "name": "OneGlass",
+  "slug": "oneglass",
+  "em_slug": "oneglass",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/intelligent-sales-customer-operations/oneglass"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/2ef2129f-0f91-45c0-88b1-31be980daa1a"
+      },
+      {
+        "label": "oneglass.accenture.com",
+        "url": "https://OneGlass.Accenture.com"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_bthovk8y"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/ed607d0f-cd41-4b47-9968-f41ecf412a8f",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/3bcc21de-9942-4326-a064-6cf39123eb0c"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhanced Productivity & Efficiency_x000D_\na) Provides a unified workspace within any browser eliminating the need to switch between multiple tools._x000D_\nb) Automates tasks like call logging, note-taking, and data entry, allowing agents to focus on meaningful _x000D_\n      interactions.",
+    "AI-Driven Insights for Better Decision-Making_x000D_\n  a) Offers GenAI-curated summaries, real-time call transcription, and sentiment analysis to improve engagement_x000D_\nb) Enables managers to track performance using call recordings, scorecards, and KPI dashboards.",
+    "Seamless Integration & Ease of Use_x000D_\n  a) Works as a lightweight browser plug-in, requiring minimal setup and no complex integrations._x000D_\nb) Compatible with any web-based CRM or application, ensuring flexibility across different platforms."
+  ],
+  "description": {
+    "description": "OneGlass is a lightweight Chromium browser plug-in that seamlessly integrates with any web-based CRM or application. It enhances productivity by providing AI-driven insights, real-time call transcription, and automated workflows for sales, support, and operations teams. With features like speech-to-text, call tracking, and performance monitoring, OneGlass ensures efficiency and better decision-making without disrupting existing workflows._x000D_\nKey Features & Capabilities_x000D_\n1) Seamless CRM Integration_x000D_\n    a) Works as an overlay on any browser-based CRM, including OneCRM, Salesforce, and other platforms._x000D_\n    b) Requires minimal setup—simply add it as a browser extension and whitelist it for use._x000D_\n2) AI-Powered Assistance & Call Management_x000D_\n    a) Provides GenAI-curated summaries of prospect information to help agents prepare for calls._x000D_\n    b) Displays key messages, talk tracks, and contextual insights during conversations._x000D_\n    c) Enables speech-to-text transcription with real-time call monitoring and diarization._x000D_\n3) Automated Workflows & Performance Tracking_x000D_\n    a) Automatically logs call outcomes, notes, and action items into the CRM._x000D_\n    b) Stores call recordings, transcripts, and insights in a centralized location for analysis._x000D_\n    c) Offers quality feedback and scorecards to track agent performance and optimize coaching._x000D_\n4) Data-Driven Insights & Reporting_x000D_\n    a) Captures customer interactions and provides actionable insights for decision-making._x000D_\n    b) Integrates with AI-driven analytics platforms to generate reports on engagement trends._x000D_\n    c) Supports KPI tracking, staffing insights, and productivity monitoring.",
+    "short_description": "OneGlass is a CRM-integrated productivity tool designed to streamline operations, enhance agent efficiency, and improve customer interactions. It provides a centralized and data-driven approach to managing sales, service, and operational activities.",
+    "use_case": "Inside sales campaigns - including prospecting, lead qualification, direct sales and upsell/customer satisfaction campaigns"
+  },
+  "contacts": {
+    "owner": "suman.pr@accenture.com",
+    "poc": "rakesh.ganesh@accenture.com;venugopal.prabhu@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "8a1f4535-3177-47f9-b35c-c6aba20dd946"
+  }
+}

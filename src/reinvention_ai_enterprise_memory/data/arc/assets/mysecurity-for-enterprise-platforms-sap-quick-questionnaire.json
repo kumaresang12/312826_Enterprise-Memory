@@ -1,0 +1,39 @@
+{
+  "name": "mySecurity for Enterprise Platforms: SAP Quick Questionnaire",
+  "slug": "mysecurity-for-enterprise-platforms-sap-quick-questionnaire",
+  "em_slug": "mysecurity-for-enterprise-platforms-sap-quick-questionnaire",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajlodzRibGRkNG11UXdqcmxiSFhpZXh1Q0FBZXRteW5oYzA="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "The SAP Security Quick Questionnaire is meant to get initial knowledge about the participants SAP Security organization and technical landscape. It includes the categories “General information”, “Current state of the SAP Landscape” and “Target vision of the SAP Landscape”."
+  ],
+  "description": {
+    "description": "The SAP Security Quick Questionnaire is meant to get initial knowledge about the participants SAP Security organization and technical landscape. It includes the categories “General information”, “Current state of the SAP Landscape” and “Target vision of the SAP Landscape”.",
+    "short_description": "The SAP Security Quick Questionnaire is meant to get initial knowledge about the participants SAP Security organization and technical landscape.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "britta.simms@accenture.com",
+    "poc": "andreas.kirchebner@accenture.com;b.periyasamy@accenture.com;g.a.manikumar@accenture.com;lars.scherhag@accenture.com;silke.t.larson@accenture.com;stefan.lach@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "d616b505-fcce-4b90-9360-f021095e2acf"
+  }
+}

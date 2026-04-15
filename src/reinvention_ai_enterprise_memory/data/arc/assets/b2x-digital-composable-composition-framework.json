@@ -1,0 +1,105 @@
+{
+  "name": "B2X Digital Composable Composition Framework",
+  "slug": "b2x-digital-composable-composition-framework",
+  "em_slug": "b2x-digital-composable-composition-framework",
+  "catalog_links": {
+    "microsite": "https://marketplace.commercetools.com/accelerators/b2xaccelerator",
+    "product_roadmap": "https://mindcurv.atlassian.net/jira/software/c/projects/MC3SB2BX/boards/525/timeline"
+  },
+  "client_stories": [
+    {
+      "client_name": "Aptar",
+      "title": "Composable Commerce, POC, Industrial",
+      "description": "Providing the technical backbone for first E-Commerce business for a global leader in the packaging industry​",
+      "url": "https://mindcurvgroup.com/en/work/franka-emika.html"
+    },
+    {
+      "client_name": "BASF",
+      "title": "SAP Hybris Migration,Composable Commerce,Industrial",
+      "description": "Global transformation started with the migration of Europe’s largest SAP Hybris platform to commercetools​",
+      "url": "https://machalliance.org/case-studies/basf-Digital-Commerce-Platform"
+    },
+    {
+      "client_name": "Building Materials Europe",
+      "title": "Backend-Integration, Mulit-ERP, Building Materials",
+      "description": "Unified commerce backbone for one of Europe’s largest building materials distributor​",
+      "url": ""
+    },
+    {
+      "client_name": "Davea",
+      "title": "AR/VR, Omnichannel, Retail",
+      "description": "Platform with web-based 3D staging & rendering of interior design products and furniture for omnichannel retailers​",
+      "url": ""
+    },
+    {
+      "client_name": "DEHN",
+      "title": "Composable Commerce, Replatforming, Industrial",
+      "description": "Migration of the existing webshop solution to a MACH-based composable architecture to ensure future online growth",
+      "url": ""
+    },
+    {
+      "client_name": "Foodl",
+      "title": "Marketplace, Food",
+      "description": "Building the Netherland's first B2B food marketplace",
+      "url": ""
+    },
+    {
+      "client_name": "Franka Emika",
+      "title": "Marketplace, IoT, Robotics",
+      "description": "MACH-based commerce platform and marketplace for robotics-fleet management and licensing ​",
+      "url": ""
+    },
+    {
+      "client_name": "Panasonic",
+      "title": "MACH-Architecture, Omnichannel, Retail-Furniture",
+      "description": "Migration of .NET legacy application to commercetools as well as building new subscription use cases on the new platform​",
+      "url": ""
+    },
+    {
+      "client_name": "Porta",
+      "title": "MACH-Architecture, Omnichannel, Retail-Furniture",
+      "description": "Implementation of a new MACH based backbone for omnichannel commerce to improve customer experience ​",
+      "url": ""
+    },
+    {
+      "client_name": "Schmalz",
+      "title": "Composable Commerce, Replatforming, Industrial",
+      "description": "Migration of the existing shop solution based on Magento to commercetools & Bloomreach to streamline country rollouts",
+      "url": "https://mindcurvgroup.com/en/work/case-study-schmalz.html"
+    },
+    {
+      "client_name": "vitra",
+      "title": "Configurator, MACH-Architecture, Retail-Furniture",
+      "description": "Development of future-proof e-commerce backbone for omnichannel commerce and configurator solutions​",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Support a design-led ​approach_x000D_\nAlign business and technology using wireframes, prototypes, and iterative design principles.​",
+    "Address all layers ​of complexity _x000D_\nCovering everything from front-end UX/UI to organizational enablement ​_x000D_\nto deep backend integration.​",
+    "Enable iterative ​value creation_x000D_\nDeploy component by component in phases, validate early, and continuously improve based on real-world feedback.​",
+    "Gain fast results _x000D_\nMove from idea to implementation quickly with pre-built capabilities, processes and blueprints.​"
+  ],
+  "description": {
+    "description": "Digital experience accelerator, specialized on agile delivery methods with multi-cloud support. _x000D_\n- Preconfigured and reproducible functionalities and business process extensions for MACH based solutions to support complex B2B/B2C  and market place use cases_x000D_\n- Clients benefit from a tailored ready-to-use and future ready architecture offering faster time to market with lower risk and lower costs_x000D_\n- Build for reaplce to easily swop 3rd party solutions _x000D_\n- It includes:_x000D_\n- Composable building blocks – from frontend to backoffice_x000D_\n- Pre-built integrations – ERP, PIM, CRM, OMS_x000D_\n- Ready-to-use apps and tooling – empowering business users, not just developers_x000D_\n- IoT touchpoints and AI-enhanced features for forward-looking use cases_x000D_\n_x000D_\nB2X doesn’t just offer features._x000D_\nIt enables MACH-driven change enablement—embedding new thinking and new ways of working._x000D_\nWe empower product-centric teams to deliver fast, govern smartly, and adapt continuously._x000D_\n_x000D_\nB2X Accelerator is designed to support iterative value creation through every project stage._x000B_From first ideation to global rollout—we break down the complexity, prioritize what matters most, and deliver value in tangible steps._x000D_\nStart small: Validate business value early with MVPs and wireframes._x000D_\nScale with confidence: Integrate real systems with real data._x000D_\nContinuously evolve: Every sprint is a chance to learn and improve._x000D_\nThis is not just agile—it’s valueable composition aligned to business goals._x000B__x000D_\n_x000D_\nComprehensive and modular at the same time it supports in major re-platforming projects as a precomposed solution but as well in smaller moves where single components can help to built a targeted solution in short time._x000D_\n_x000D_\n",
+    "short_description": "Our Composable Commerce Accelerator is an asset package of pre-built features, integrations, processes, ways of working, tools and project resources that help organizations to adapt a composable project and thinking. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "dirk.paschke@accenture.com",
+    "poc": "amjad.liaquat@accenture.com;caroline.krauss@accenture.com;markus.tillmann@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "a9958892-e1e9-4614-a48f-c3acd1bce04a"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Amazon Q Developer Extension",
+  "slug": "amazon-q-developer-extension",
+  "em_slug": "amazon-q-developer-extension",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://youtu.be/wBM1X6-EDGw?si=k0LlnqcxKoog5MK-"
+      }
+    ],
+    "product_roadmap": "https://youtu.be/wBM1X6-EDGw?si=k0LlnqcxKoog5MK-"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accelerated Migration Planning: Automates workload assessments and generates tailored migration strategies, reducing manual analysis time._x000D_\n_x000D_\nEnhanced Developer Productivity: Provides AI-driven code recommendations, documentation support, and contextual insights to speed up modernization tasks._x000D_\n_x000D_\nImproved Accuracy & Consistency: Minimizes human error"
+  ],
+  "description": {
+    "description": "This version of our cloud migration accelerator integrates Amazon Q Extension with Claude Sonnet 4.5 to deliver advanced AI-driven support throughout the migration lifecycle. By combining Amazon Q’s contextual intelligence with Claude Sonnet’s generative reasoning, the asset enables automated assessment of legacy workloads, intelligent recommendation of migration paths, and streamlined execution of modernization tasks._x000D_\n_x000D_\nThe enhanced capabilities reduce manual effort, accelerate decision-making, and improve accuracy in planning and execution. Teams benefit from faster knowledge exchange, improved documentation, and reduced migration risks, ultimately achieving smoother transitions to cloud environments while maintaining business continuity.",
+    "short_description": "Enhanced cloud migration accelerator powered by Amazon Q Extension with Claude Sonnet 4.5. This version showcases how generative AI augments migration planning, accelerates execution, and improves knowledge exchange efficiency across teams.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "s.c.pasha@accenture.com",
+    "poc": "a.rasheedkhan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myInnovation",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "b8b18f01-9bae-4374-90d9-5f95f2fb036c"
+  }
+}

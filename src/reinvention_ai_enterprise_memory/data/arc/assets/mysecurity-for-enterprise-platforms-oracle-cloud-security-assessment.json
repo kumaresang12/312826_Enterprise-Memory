@@ -1,0 +1,55 @@
+{
+  "name": "mySecurity for Enterprise Platforms: Oracle Cloud Security Assessment",
+  "slug": "mysecurity-for-enterprise-platforms-oracle-cloud-security-assessment",
+  "em_slug": "mysecurity-for-enterprise-platforms-oracle-cloud-security-assessment",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_3hybgql3"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/270978a9-4aea-427f-acdb-9533dadf9d1a",
+    "press_release": "https://kxdocuments.accenture.com/contribution/e58cfa35-225c-485a-b2bd-5d8b899b6968",
+    "additional_docs": "https://kxdocuments.accenture.com/Contribution/d8f4c689-625b-4038-bb6a-2e2cd8cbe8e7"
+  },
+  "client_stories": [
+    {
+      "client_name": "Multinational Food Company",
+      "title": "Finding and Remediating Security Flaws in Oracle Cloud Environment",
+      "description": "How Accenture strengthened the security of the client’s existing Oracle cloud environment and provided an initial application assessment focused on the segregation of duty (SOD).",
+      "url": "https://kxdocuments.accenture.com/contribution/c0d7a561-a9d9-40eb-abc2-c5623ab64a92"
+    }
+  ],
+  "benefits": [
+    "Automation minimizes cost of ownership; Business level output provides actionable, prioritized recommendations; Subject matter expertise ready to provide immediate remediation.",
+    "Address SOD and sensitive access controls early in the project to avoid added expense of rework; Avoid brand damage from a breach by minimizing attack surface;  Reduce risk of fines from regulatory bodies.",
+    "Segregation of Duties (SOD) and sensitive access violations are very common, exposing the organization to risk of fraud, data breaches, and insider threats; _x000D_\nRemediation costs for a failed audit are 3-5x higher than if secure role design was addressed earlier in the project.",
+    "Unique intellectual property developed over numerous client deployments; Stop overpaying for cloud subscription; Oracle Cloud deployments with seeded roles are prone to failed audits and higher cloud subscription costs."
+  ],
+  "description": {
+    "description": "In Oracle Cloud deployments, security hardly ever gets investment to be implemented comprehensively.  Since these applications often house sensitive customer, financial and employee data, the risk to our clients can be huge.  These risks include major vulnerability to theft and fraud, a rich attack surface for hackers, and risk of fines from failed SOX or GDPR audits. ​_x000D_\n ​_x000D_\nThe Oracle Cloud Security Assessment both saves money and reduces risk by analyzing existing systems through a repeatable standards-based framework using our own IP to show the client specific issues that need remediation, including segregation of duties conflicts, sensitive access control violations, infrastructure misconfigurations and more.  These recommendations often find efficiencies in operations that also lower the cost of security while increasing their overall risk posture. ​_x000D_\n _x000D_\nThe Oracle Cloud Security Assessment encompasses three Accenture proprietary assets:​_x000D_\n- Our Oracle Cloud Security Reference Architecture (CSRA) provides a structure to assess not just the application but the platform and infrastructure that interacts with the application, including API's, databases, identity systems, audit/logging and more. The CSRA ensures a comprehensive view of security surrounding the app.  ​_x000D_\n- SaaS Secure helps determine if a client will fail an audit for SOX.  It's is an affordable cloud-based assessment tool for testing, analyzing and reporting on segregation of duties and sensitive access controls in Oracle Cloud. ​_x000D_\n- The Secure Cloud Foundation provides best practices for securing the Oracle Cloud Infrastructure underlying the applications with monitoring, vulnerability scanning, identity integration, and data privacy requirements. Its companion DDI4OCI automates the scanning and remediation of operating system and database hardening.​_x000D_\n",
+    "short_description": "Repeatable standards-based framework to show specific issues that need remediation, such as segregation of duties and sensitive access control conflicts, infrastructure issues & more. Oracle Cloud Security Assessment saves money & reduces risk.",
+    "use_case": "A large healthcare client compared Accenture with another Oracle Cloud assessment tool, and found a large TCO benefit. Accenture cuts all manual effort needed to complete the assessment, reduces maintenance and support costs, and reduces need for fulltime resource to support SOD activities."
+  },
+  "contacts": {
+    "owner": "himanshu.d.agrawal@accenture.com",
+    "poc": "c.l.lesac@accenture.com;jose.l.ngo.jr@accenture.com;patrick.n.s.foronda@accenture.com;silke.t.larson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cybersecurity",
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "8139d1d5-6360-477c-be79-ccab560e349a"
+  }
+}

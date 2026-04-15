@@ -1,0 +1,51 @@
+{
+  "name": "Machine Creative Studio (MCS)",
+  "slug": "machine-creative-studio-mcs",
+  "em_slug": "machine-creative-studio-mcs",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/6e1fe00c-5419-49ac-a6a4-a742648e5994"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_qgl3wkn2"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Quick Turnaround: Generate new product description and image quickly by leveraging LLM and image generation model. _x000D_\nHigher Productivity of team in truly meaningful areas._x000D_\nHigher ROAS_x000D_\nPersonalization: Generative AI can generate personalized product description and image based on user preference input._x000D_\nImproved product/marketing/sales performance. _x000D_\nIncrease scalability to support richer, integrated CXs._x000D_\nHighly customized with incorporated brand guidelines"
+  ],
+  "description": {
+    "description": "Machine Creative Studio, a Marketing accelerator, is a Generative AI-based accelerator that kick-starts content creation across channels by producing initial drafts that incorporate multimedia, text and brand guidelines. Skilled content teams can further refine these drafts into final products. MCS offers both Google & Open AI gen AI technology- Dall E2, BARD & GPT 3.5 to create images and text respectively. It caters to any type of marketing content, be it ad creative, product description or even blogs. The content generated is based on creative idea, channel type and platform type. MCS not only generates the relevant image and text from the GenAI base capabilities, but also overlays the brand guidelines, and ensures the generated content is customized and adherers to these guidelines. The variants can be generated for multiple markets, supported by its multi-language capabilities. _x000D_\n_x000D_\nMCS alpha signifies the initial stage of the beta iteration of MCS, specifically tailored to the travel industry (and other sectors in the development pipeline). It uses Midjourney & GPT 3.5 to generate compelling images & text, catering to emails, social media, and text messages. Editing options are conveniently accessible through the user interface, facilitating swift improvements and modifications. The integration of CRISP visual attention analysis contributes to anticipatory insights, while a feedback loop ensures a continual enhancement of outcomes. Once the final version is prepared, the platform streamlines the generation of diverse adaptations to effectively reach a wide array of segments, channels, platforms, markets and customer touchpoints._x000D_\n_x000D_\nIn both versions, the user-friendly & intuitive interface simplifies the input process by providing predefined prompts that concentrate on various key ad parameters to harness the capabilities of LLMs to swiftly transform these inputs into exceptionally engaging content. ",
+    "short_description": "MCS is a Gen AI accelerator for Marketing that kick-starts content production by creating multi-modal first draft content. MCS-Alpha is the beta version of MCS and it was tailormade for Travel Industry, however it can be customized for any Industry.",
+    "use_case": "<figure class=\"table\"><table><tbody><tr><td>• Create mockups and prototypes of new product offerings.<br>• Create prototypes of new campaign concepts<br>• Create first drafts of content and creative assets.<br>• Generate variants of marketing assets across multiple placements<br>• Automate production of commerce content at scale</td></tr></tbody></table></figure>"
+  },
+  "contacts": {
+    "owner": "neha.wadhwa@accenture.com",
+    "poc": "nikita.rajgopal@accenture.com;raghav.vadlamani@accenture.com;ranga.subramanian@accenture.com;r.bb.kumar@accenture.com;vijay.w.singh@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "brand-creative",
+    "customer-growth-strategy",
+    "design-digital-products",
+    "marketing-content-activation",
+    "marketing-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "5717c4c7-311f-4d6d-9777-6cd9da1ddd75"
+  }
+}

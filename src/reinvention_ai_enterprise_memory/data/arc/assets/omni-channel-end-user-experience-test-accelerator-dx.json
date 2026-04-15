@@ -1,0 +1,39 @@
+{
+  "name": "Omni Channel End User Experience Test Accelerator (DX)",
+  "slug": "omni-channel-end-user-experience-test-accelerator-dx",
+  "em_slug": "omni-channel-end-user-experience-test-accelerator-dx",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_jn1eu0a4"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduction in Manual Testing Efforts (approximately 1185 man-hours saved)"
+  ],
+  "description": {
+    "description": "DX tool is an Accenture proprietary tool, built using Java and Selenium. It is a small utility that helps to enhance end-user experience testing. End-user experience testing is done at the client-side of the application post/pre-production of the application, where user experience is tested like the visual parts of the application (which is web elements location, layout, color, font, position, etc.), accessibility test, content matching and provides feedback based on the performance. ",
+    "short_description": "Omni Channel End User Experience Test (DX) accelerator for enriched end-user delight and optimized experience across channels by identifying early-stage design, content, GUI, RWD/UX performance bottlenecks issues and more._x000D_\n",
+    "use_case": "<p><strong>DX – Saves ~70% effort in Visual UI/Data Testing</strong></p><p>1.Multinational consumer goods company&nbsp;based in UK, Accenture delivery team is supporting in QE testing efforts and the client team is looking for accelerators to perform document validation across releases.</p><p>2.Salesforce content validation across <strong>5500 webpages </strong>with 200+ data fields/page was tested using this tool<strong> </strong>which replaces visual eyeball comparison of documents with the ability to quickly scan at pixel level and highlight the differences between the document/ webpages.</p><p>3.Client team could optimize the overall manual testing efforts by ~70% efforts which led to 1387 man-hours&nbsp;savings.​<br><strong>DX – Saves ~75% effort in Cross Browser UI/UX/ PX Testing</strong></p><p>1.Banking, Wealth Management &amp; Investment services client based out of APAC/EMEA, Accenture delivery team is supporting this Diamond client in E2E testing efforts covering multiple releases across multiple countries for mobile and desktop channel rollouts. Client team was looking to optimize the current manual testing efforts for UI/UX across browsers/devices/OS.</p><p>2.This tool is used for cross browser response web design GUI testing across 6 markets in short-time team could report <strong>55+ UI/UX defects before go-live across iOS, Android Web and Desktop web&nbsp;browsers.</strong></p><p>3.Client team could reduce the overall manual testing efforts by ~75% (1185 man-hours saved)​ and team received appreciation in bringing the required thought leadership, defect yield and efficiencies.</p><p><span style=\"color:black;\">4.Largest Singapore based Personal Banking, Credit Cards, Ready Credit, Home Loan Services, Deposits, Investments, Insurance etc., for 30+ different languages localization content validation covered for Text validation between resource bundles and actual </span>web application.&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "muralidhar.yalla@accenture.com",
+    "poc": "tabitha.sharon@accenture.com;tippani.sahithi@accenture.com",
+    "sponsor": "mallika.fernandes"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "a5ffdd12-a1e9-4770-a237-396da0a78350"
+  }
+}

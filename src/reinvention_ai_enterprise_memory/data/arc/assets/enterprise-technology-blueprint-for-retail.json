@@ -1,0 +1,53 @@
+{
+  "name": "Enterprise Technology Blueprint for Retail",
+  "slug": "enterprise-technology-blueprint-for-retail",
+  "em_slug": "enterprise-technology-blueprint-for-retail",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/9ab879b0-6d03-447c-8e01-da150deb8b6f"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhances delivery quality and certainty through the use of standard frameworks developed and refined with latest research materials and from recent client engagements as practitioners gets a set of information at one place",
+    "Enhances sales & delivery team knowledge and support practitioners in building the skills in enterprise architecture which can help in technology transformation within industries and functions",
+    "Supports client conversation and helps in demand generation & sales by providing industry/function and technical insights highlighting technology trends impacting the clients and how enterprise architecture approach can support technology transformation"
+  ],
+  "description": {
+    "description": "The Enterprise Technology Blueprint Assets, developed jointly by Technology Strategy & Advisory and Retail Industry practices, offer clients a comprehensive framework to navigate the complexities of the rapidly evolving technological landscape. The Retail industry is undergoing a significant transformation driven by the rise of e-commerce, changing consumer behaviors, and the need for omnichannel retailing. This blueprint provides valuable insights into the Retail industry context, technology trends, architectural capabilities, and application landscapes, along with guiding principles that serve as inputs for a future state reference architecture. By leveraging this blueprint, Retail clients can overcome challenges such as managing complex supply chains, enhancing customer experience, and improving operational efficiency. The Enterprise Technology Blueprint can help address these challenges by providing a roadmap for technology adoption, enabling clients to stay competitive in a rapidly evolving market and capitalize on emerging opportunities in areas such as digital transformation, data analytics, and sustainability. This, in turn, drives business growth, improves customer satisfaction, and enhances overall industry resilience.",
+    "short_description": "Enterprise Technology Blueprint for Retail gives the industry context,  latest challenges and technology trends, enterprise architecture approach with architecture framework and guiding principles with ecosystem partner overlay for Retail industry.",
+    "use_case": "<p>Enhances delivery quality and certainty through the use of standard frameworks developed and refined from Accenture experience.</p>"
+  },
+  "contacts": {
+    "owner": "andrew.g.long@accenture.com",
+    "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cloud-strategy-design",
+    "commerce-media-and-data-monetization",
+    "customer-centric-supply-chain-ccsc-for-retail",
+    "grow-digital-commerce-for-consumer-goods-retail-and-travel",
+    "retail-enterprise-transformation-on-sap-technologies",
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Enterprise Technology Blueprints (ETB)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "d9406df1-8811-49c7-b2f2-3d6ead8af3a7"
+  }
+}

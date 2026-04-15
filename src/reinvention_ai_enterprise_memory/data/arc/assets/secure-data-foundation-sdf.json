@@ -1,0 +1,34 @@
+{
+  "name": "Secure Data Foundation (SDF)",
+  "slug": "secure-data-foundation-sdf",
+  "em_slug": "secure-data-foundation-sdf",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/Contribution/bee8e3c7-98a0-478a-9a4c-12370b77413c"
+  },
+  "client_stories": [],
+  "benefits": [
+    "The SDF3.0 Agentic Framework is a generative AI-powered system designed to streamline data ingestion from RDBMS or Flat File Sources to GCP with minimal effort. It automates data quality checks, ensures integrity, and promotes consistency through schema and completeness validations. The framework optimizes cloud resource usage, enabling cost saving"
+  ],
+  "description": {
+    "description": "Module 1: SDF Agentic Framework – IngestPro Accelerator_x000D_\nThe IngestPro Accelerator leverages the Agentic framework for efficient batch ingestion from Google Cloud Storage (GCS) to BigQuery. It ensures data accuracy through schema validation, integrity checks, and quality assessments such as file size verification, partition validation, and duplicate detection._x000D_\n_x000D_\nSteering Agent: Manages the ingestion lifecycle by interpreting user inputs, determining intent, and triggering Cloud Run via webhooks. It generates a process ID for ongoing status tracking and monitoring._x000D_\n_x000D_\nChecker Sub-Agent: Confirms the presence of schema, configuration, and data files in GCS. Automatically generates missing files and alerts users when required assets are unavailable._x000D_\n_x000D_\nData Quality Sub-Agent: Validates data completeness, primary key availability, and detects issues like null values to ensure consistency and integrity._x000D_\n_x000D_\nSensitivity Check Sub-Agent: Uses Agent to detect sensitive data and recommends masking strategies for privacy and compliance._x000D_\n_x000D_\nIngestion Pipeline: Orchestrated using Apache Airflow via Cloud Composer. DAGs manage data transformation and ingestion processes. The pipeline sends automatic email notifications upon successful completion._x000D_\n_x000D_\nData Reconciliation Agent: Performs post-ingestion checks to ensure consistency and accuracy._x000D_\n_x000D_\nSmart Data Explorer Agent: Enables users to query ingested data using natural language (NLP to SQL), delivering insights with visualizations._x000D_\n_x000D_\nPerformance Optimization Agent: Analyzes pipeline performance, identifies inefficiencies, and suggests DAG improvements._x000D_\n_x000D_\nModule 2: SDF – RITE (RDBMS Ingestion Transfer Engine)_x000D_\nThe RITE module enables ingestion of relational database (RDBMS) data into GCS using PySpark on Dataproc Serverless. It supports fault-tolerant, scalable processing and generates Parquet-format files ready for downstream analytics and processing.",
+    "short_description": "This system enables data engineers to efficiently ingest, validate, analyze, and manage data files while ensuring data quality, security, and optimal resource use. Leveraging an agentic framework automates pipelines and boosts ingestion efficiency.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "ruchi.kansal@accenture.com",
+    "poc": "neha.s.agarwal@accenture.com;sasikala.kuppusamy@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "9159cb39-4d51-4867-bce3-71be9bd05c3b"
+  }
+}

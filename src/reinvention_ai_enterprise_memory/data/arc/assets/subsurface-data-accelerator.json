@@ -1,0 +1,54 @@
+{
+  "name": "Subsurface Data Accelerator",
+  "slug": "subsurface-data-accelerator",
+  "em_slug": "subsurface-data-accelerator",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_wzugcl74"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/898cdd00-7ae3-4658-bed4-b44017de8b6f",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/9aa7af0e-80b4-4079-bd4e-217613ef049e"
+  },
+  "client_stories": [
+    {
+      "client_name": "Norwegian Client",
+      "title": "Accelerating digital  transformation for oil and gas companies using OSDU OnePlatform",
+      "description": "The client, an independent energy company on the Norwegian Continental Shelf, faced data silos and delayed decision-making. Accenture implemented the OSDU platform using an agile approach, integrating key data types and enhancing cross-department collaboration, which improved operational efficiency and future-proofed the client's subsurface data.",
+      "url": "https://kxdocuments.accenture.com/contribution/5fd8951a-d153-4d2f-a685-1d60727c89e4?referrer=https://search.accenture.com/search?aid=arc&k=osdu&page=1"
+    }
+  ],
+  "benefits": [
+    "Eliminating Data Silos: By eliminating data silos, it enables seamless integration across the value chain, fostering interoperability between applications without the need for additional plugins.",
+    "Cross functional collaboration: Its platform-agnostic design ensures seamless data interoperability while optimizing costs. Additionally, it fosters cross-functional collaboration, enabling organizations to derive greater value from their data while maintaining a scalable and future-ready infrastructure.",
+    "Business workflow efficiency: Its platform-agnostic design ensures seamless data interoperability while optimizing costs. Additionally, it fosters cross-functional collaboration, enabling organizations to derive greater value from their data while maintaining a scalable and future-ready infrastructure.",
+    "Platform Agnostic: This solution transforms unstructured data into structured formats, ensuring consistency through standard data models and AI/ML-driven standardization."
+  ],
+  "description": {
+    "description": "Subsurface Data Accelerator is an Open-sourced, cloud-focused and technology-agnostic data platform which is a one-stop orchestration solution for data extraction, schema mapping, metadata generation and data ingestion that is operationally efficient, reduces manual effort and is platform agnostic. _x000D_\nIt ensures that all OSDU services are available with just one click without any need for extra plugins or any open-source installations. _x000D_\nThe Subsurface Data Accelerator can be used to manage the PAAS services and interoperability between ISV workflows via the customizable interface creating unique user business workflows depending on requirements.",
+    "short_description": "Subsurface Data Accelerator helps to address current data challenges of oil and gas operators and helps leverage data to its maximum.",
+    "use_case": "One of our Energy clients had challenges like huge amount of critical data lying in silos which was an impediment to innovation and efficient operations; they were looking at exploring the Data Lineage and Decoupling of data from Application data._x000D_\nWith implementation of OSDU OnePlatform, the well trajectory data files were extracted from CDF by consuming API’s. The data of 5000 well bore headers and 8 Trajectories (Operated +Non-Operated) was ingested in ADME using the Accenture One Platform within 10 days. Trajectory data files from 5 wells were ingested using dataset services.​_x000D_\nhe OSDU OnePlatform accelerated the data ingestion process by adopting various automated processes which resulted in faster processing in a short time.​_x000D_\n_x000D_\nMoreover, the OSDU OnePlatform provided recommendations that reduced the manual effort needed for Schema mapping. ​_x000D_\n_x000D_\nBy leveraging the OSDU OnePlatform, client noticed significant benefits and a visible difference in their business operations. ​"
+  },
+  "contacts": {
+    "owner": "terry.bagust@accenture.com",
+    "poc": "ashish.d.saxena@accenture.com;jegan.a.baskaran@accenture.com;sarika.anand@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "connect-and-optimize-operations-for-energy",
+    "energy-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "0e8c7b47-76d9-4210-aec7-7339111db628"
+  }
+}

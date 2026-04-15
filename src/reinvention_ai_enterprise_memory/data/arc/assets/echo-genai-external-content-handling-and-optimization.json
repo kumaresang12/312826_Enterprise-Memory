@@ -1,0 +1,34 @@
+{
+  "name": "ECHO-GenAI (External Content Handling and Optimization)",
+  "slug": "echo-genai-external-content-handling-and-optimization",
+  "em_slug": "echo-genai-external-content-handling-and-optimization",
+  "catalog_links": {
+    "microsite": "https://innovations.oracle.accenture.com/cloud-developer-portal/view-asset?id=15907"
+  },
+  "client_stories": [],
+  "benefits": [
+    "This tool gathers and evaluates data from external sources to understand customer opinions, reviews and sentiments on specific products. This data provides valuable insights that can guide in inventory planning, allowing stock level adjustments and enabling more accurate and responsive inventory management."
+  ],
+  "description": {
+    "description": "This is version one of ECHO-GenAI (External Content Handling and Optimization). A generative AI tool that gathers and evaluates data from external sources to understand customer opinions, reviews and sentiments on specific products. ",
+    "short_description": "This is version one of ECHO-GenAI (External Content Handling and Optimization)",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "mark.madoc.s.fabrero@accenture.com",
+    "poc": "redemption.e.ablang@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Enterprise Assets",
+    "asset_sub_type": "Enterprise Assets",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "32c2dbf7-3013-4a3d-943a-cc03136d4dcb"
+  }
+}

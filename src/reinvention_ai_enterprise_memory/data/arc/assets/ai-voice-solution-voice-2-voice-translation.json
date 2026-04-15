@@ -1,0 +1,34 @@
+{
+  "name": "AI Voice Solution - Voice 2 Voice Translation",
+  "slug": "ai-voice-solution-voice-2-voice-translation",
+  "em_slug": "ai-voice-solution-voice-2-voice-translation",
+  "catalog_links": {
+    "product_roadmap": "krisp.ai"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enables real-time translation of spoken conversations between different languages, allowing seamless communication without language barriers. This supports global customer engagement, improves accessibility, and reduces the need for multilingual staffing."
+  ],
+  "description": {
+    "description": "Voice-to-Voice (V2V) Translation solutions, enable real-time speech translation during live calls. The solution instantly translates spoken language between agents and customers while preserving conversational context, tone, and intent. It integrates seamlessly with existing telephony and contact center platforms and requires no changes to agent workflows or customer behavior._x000D_\n",
+    "short_description": "A real-time Voice-to-Voice Translation solution that translates live conversations bi-directionally, enabling agents and customers to speak naturally in their own languages while hearing translated speech instantly._x000D_\n",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "venugopal.prabhu@accenture.com",
+    "poc": "suman.pr@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "5cf95fa2-9f19-4252-a064-64726e56946c"
+  }
+}

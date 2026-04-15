@@ -1,0 +1,40 @@
+{
+  "name": "B2B Cloud Native Billing (Oracle BRM)",
+  "slug": "b2b-cloud-native-billing-oracle-brm",
+  "em_slug": "b2b-cloud-native-billing-oracle-brm",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "myindustry.accenture.com",
+        "url": "https://myindustry.accenture.com/Industries/CommunicationsMedia/Communications/EcoSystemPartners/CLOUD-BSS-OSS?sc=lob&filter="
+      }
+    ],
+    "microsite": "https://myindustry.accenture.com/Industries/CommunicationsMedia/Communications/EcoSystemPartners/CLOUD-BSS-OSS?sc=lob&filter="
+  },
+  "client_stories": [],
+  "benefits": [
+    "This asset helps client to transform legacy billing to Cloud Native billing from Oracle platform. This will significantly improve the time to market for new product launches and ability to scale billing as the volume grows."
+  ],
+  "description": {
+    "description": "Oracle BRM provides comprehensive features in core Telecom Billing, Online Rating through Elastic Charging Engine (ECE), Oracle Mediation for handling events, Billing Care & Business Operations Center for customer support services. Oracle has been a proven Billing platform over many years in the Telco market and it has been successfully implemented across many CSP's_x000D_\n_x000D_\nKey cloud native features_x000D_\n_x000D_\n•    Cloud native BRM provides Docker container images such as including BRM, Elastic Charging Server, 5G HTTP/2 Gateway, Diameter Gateway, Radius Gateway, Offline Mediation, Pricing Design Center, Billing Care and the Business Operations Center._x000D_\n•    Incorporate BRM configuration and extension support_x000D_\n•    Rating Support: Realtime (Oracle ECE) and Batch Rating Engine (Pipeline) supported in Cloud native._x000D_\n•    Oracle ECE in Cloud native enabled with 5G HTTP/2 Gateway and TMF REST APIs_x000D_\n•    Oracle ECE also supports Diameter Gateway, Radius Gateway, and Network Mediation Integration in both Offline and Online._x000D_\n•    Oracle PDC supported in Cloud native, PDC is TMF approved Pricing Design Center tool with REST Prcing Manage service._x000D_\n•    Pricing Design Center is a unified platform for Catalog development and Sync across Batch and Realtime Charging._x000D_\n•    BRM REST API framework supports TMF API for Account Management, Payment, Usage Management, and Customer Bills._x000D_\n•    Oracle Billing Care GUI-based web service portal for managing Customers/Assets/Subscriptions/Payments is supported in Cloud Native._x000D_\n•    Oracle Business Operation Center in Cloud native supports schedule jobs in Oracle BRM. _x000D_\n•    Choice of Oracle database can be either physical or containerized_x000D_\n•    Helm charts simplify installation of BRM and its dependencies into a Kubernetes cluster_x000D_\n•    Utilize any CI/CD pipeline to support the rapid launch of differentiating services_x000D_\n•    Deployable on private clouds behind a firewall or public cloud infrastructure_x000D_\n•    Supports industry-standard cloud native technologies",
+    "short_description": "Oracle Billing and Revenue Management is available in a cloud native deployment option, supporting a Kubernetes-orchestrated containerized multi-service architecture to facilitate continuous integration, continuous delivery, and DevOps practices. ",
+    "use_case": "1) Rating scenarios for a Telco B2B IoT business_x000D_\n2) Billing Product Catalog Creation to demonstrate faster time to market_x000D_\n3) Cloud Native Billing Execution and Monitoring "
+  },
+  "contacts": {
+    "owner": "govinda.ramaswamy@accenture.com",
+    "poc": "ragavan.rs@accenture.com",
+    "sponsor": "mathangi.sandilya"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "b979cd42-b01c-406e-b5d4-3e8f4fff693d"
+  }
+}

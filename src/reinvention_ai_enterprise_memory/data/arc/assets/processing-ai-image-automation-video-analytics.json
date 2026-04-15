@@ -1,0 +1,42 @@
+{
+  "name": "Processing.AI Image Automation & Video Analytics",
+  "slug": "processing-ai-image-automation-video-analytics",
+  "em_slug": "processing-ai-image-automation-video-analytics",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace//products/insight-details/4c0ec51c-eb60-4001-b783-8e839d9f8911"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/9570bd12-155f-45b8-8e2e-2046a2be0070"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accurate at scale analysis of satellite, aerial or other imagery, and video-surveillance cameras for real-time alerts and insights."
+  ],
+  "description": {
+    "description": "Image Automation automates end-to-end utility organizations using computer vision and artificial intelligence. It creates a cloud-sourced virtual workforce that can complement the human workforce by automating high-volume, labor-intensive, repetitive tasks across metering, billing, repair, field services, outage management, asset management, forestation processes, invoice processing, etc._x000D_\n_x000D_\nAccenture’s platform solution ingests and accurately analyzes at-scale aerial, satellite, LIDAR, and mobile imagery, or video-surveillance cameras for real-time alerts and insights, with Machine Learning to recognize key data elements and determine recommendations that a human can confirm, thus improving outcomes, reducing costs, freeing up talent and shifting operational spend to strategic initiatives._x000D_\n_x000D_\nThe standardized software engineering platform provides GIS-based visualization, Human-in-the-loop features and accelerates the deployment of industry-specific image automation capabilities for Utilities (Transmission & Distribution Assets Detections and Condition Assessment, Vegetation Management, Post Storm Monitoring, Generation Assets Monitoring), Public Service (Real Estate detection & footprint extraction, tax band compliance), Comms & Media (Proactive telco Repair and Install) and others. As part of Accenture Solutions.AI for Processing, the Video Analytics Service Platform (VASP) package for video surveillance provides a flexible end-to-end platform that can improve ROI from existing CCTV investments and adapt easily to any business use case, allowing for real-time insight into operations, interactions, and events for immediate course corrections and compliance checks.",
+    "short_description": "Analyze satellite, aerial, and other imagery and video surveillance cameras at scale using artificial intelligence to provide real-time alerts and actionable insights.",
+    "use_case": "<ul><li>SunRun; Automating solar panel configuration and design using generative AI and satellite imagery</li><li>French Land Registry; Detection of unclaimed pools using advanced deep learning models and satellite imagery integrated with legacy GIS system</li><li>Schiphol Airport; Managing and optimizing Passenger throughput through security lines</li><li>Safe City Singapour; Managing Singapore City's Safety through Advanced Video Analytics Service Platform</li><li>T Mobile; using Genai to create GIS-ready fiber maps from archive-printed maps</li><li>OpenFiber; Audtomating QC for desingers for fiber network</li><li>Wings For Aid; An Airport in a Box</li><li>Sempra: vegetation management</li><li>DTE; using mobile captured imagery for damage inspection of power poles</li></ul>"
+  },
+  "contacts": {
+    "owner": "florin.cremenescu@accenture.com",
+    "poc": "bryan.yip@accenture.com;mahesh.dhananjaya@accenture.com;m.sheykhmousa@accenture.com;r.kumbhar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "net-zero-infrastructure"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "72bc49b2-af63-4dec-8330-e569f7f81063"
+  }
+}

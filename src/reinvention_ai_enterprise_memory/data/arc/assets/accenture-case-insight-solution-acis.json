@@ -1,0 +1,51 @@
+{
+  "name": "Accenture Case Insight Solution (ACIS)",
+  "slug": "accenture-case-insight-solution-acis",
+  "em_slug": "accenture-case-insight-solution-acis",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_upwlu37a"
+      }
+    ],
+    "product_roadmap": "https://ts.accenture.com/:b:/r/sites/ChildWelfare/Shared%20Documents/Assets/ACIS/Asset%20Monetization/ACIS%20roadmap%20FY25.pdf?csf=1&web=1&e=8XUPJC"
+  },
+  "client_stories": [
+    {
+      "client_name": "Wyoming DFS",
+      "title": "WYOSAFE",
+      "description": "WYOSAFE is the only CWIS solution from any vendor that was delivered in scope, on schedule and within budget. This solution enables the state to manage care for their most vulnerable citizens. It puts the information they need at their finger-tips, taking what would have taken days or weeks down to the touch of a button.",
+      "url": "https://www.youtube.com/watch?v=KZbEgVV7fHg"
+    }
+  ],
+  "benefits": [
+    "Results for children: The intuitive workflow in ACIS enables workers to move a case through the system faster and more efficiently. It helps them focus on and complete the priority tasks that enable safety, permanency, and well-being for every child the agency serves.",
+    "Results for agency leaders: ACIS provides insights into what's working, where there are unmet needs, and what actions needs to be taken. This data helps reveal which child needs which thing from the agency right now to stay home, go home, or find home. These data insights drive informed decision making across the agency.",
+    "Results for caseworkers: Selecting ACIS means eliminating redundant data entry so caseworkers can be more engaged with children and families. Whether in the field or in the office, workers have immediate access to information about the people they are serving."
+  ],
+  "description": {
+    "description": "The Accenture Case Insight Solution (ACIS) is an end-to-end replacement for decades old technology in state child welfare agencies. States can receive up to a 50% match from the federal government for systems integration. ACIS modernizes child welfare with innovative, high-value features co-designed with thought leaders from across the industry, resulting in a solution that is modular, integrated, data-centered, and outcome-focused. _x000D_\n_x000D_\nACIS was designed and built as a pre-configured set of modules that support the universal business processes of child welfare case management. These modules stand ready as a federally compliant CCWIS system, and they cover key functionality including intake, investigations, case management, person management, provider management, eligibility & finance, and reporting & analytics. This foundational design, capability and compliance helps our clients accelerate design and implementation because we are simply selecting and configuring for the unique needs of each agency.",
+    "short_description": "Accenture Case Insight Solution (ACIS) is an end-to-end child welfare case management system configured on the Salesforce platform. ",
+    "use_case": "<p><span style=\"color:black;\">Legacy systems – Using old technology that’s inconvenient for caseworkers – are most problematic because of what happens to children and families when caseworkers can’t get the insights they need.</span></p><p><span style=\"color:black;\">Most child welfare systems are costly to maintain, difficult to update and difficult, if not impossible, to use in the moments that matter.&nbsp;</span></p>"
+  },
+  "contacts": {
+    "owner": "molly.tierney@accenture.com",
+    "poc": "alexa.a.saplala@accenture.com;ankur.u.omar@accenture.com;daniel.g.buie@accenture.com;ryan.o.powell@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "workforce-transformation-for-public-service"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "70d115fb-e96f-4666-8427-3b1f21422b35"
+  }
+}

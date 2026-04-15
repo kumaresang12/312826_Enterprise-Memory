@@ -1,0 +1,156 @@
+{
+  "slug": "circular-economy",
+  "name": "Circular Economy",
+  "uid": "3d541fa6-ddd6-4b7e-8311-f7c25288d8c1",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/3d541fa6-ddd6-4b7e-8311-f7c25288d8c1/preview-briefcase?mode=reader",
+  "last_modified": "2025-02-12",
+  "journey_title": "Circular Economy Asset-led Journey",
+  "industries": [
+    "Cross Industry"
+  ],
+  "services": [
+    "Multi Service",
+    "Strategy"
+  ],
+  "offerings": [
+    "Circular Strategy",
+    "Data & Technology",
+    "Procurement and Operations"
+  ],
+  "experts": [
+    "wesley.spindler@accenture.com",
+    "r.bhangale@accenture.com",
+    "gemma.l.baker@accenture.com",
+    "joshua.curtis@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/3d541fa6-ddd6-4b7e-8311-f7c25288d8c1/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 3,
+    "by_category": {
+      "Solution Specific Assets": 3
+    },
+    "genai_count": 1,
+    "featured_count": 2
+  },
+  "assets": [
+    {
+      "name": "Packaging 360",
+      "uid": "12f7d106-f63e-4194-b3b8-fe0e0b1430b7",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": true,
+      "offerings": [
+        "Procurement and Operations",
+        "Circular Strategy"
+      ],
+      "links": {
+        "Asset URL": "https://reinventionconsole.accenture.com/explore/asset-details/MTJmN2QxMDYtZjYzZS00MTk0LWIzYjgtZmUwZTBiMTQzMGI3/NzRmZDczNzktM2E3OC00NjhiLThhMjQtZDhmZTNhZWM0YWEz/c29sdXRpb250YWJsZXQ/M2Q1NDFmYTYtZGRkNi00YjdlLTgzMTEtZjdjMjUyODhkOGMx/U29sdXRpb25Db21wb25lbnRWaWV3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "directmaterial-packaging-v7-dot-acn-direct-materials.uc.r.appspot.com",
+            "url": "https://directmaterial-packaging-v7-dot-acn-direct-materials.uc.r.appspot.com/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tdcrt67e"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/dbcc96a2-f423-461a-8c6a-0131c928cab5",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b3ac8e9c-70d9-442a-9c38-4e3e11774399"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global F&B Leader",
+          "title": "Packaging Design-To-Value",
+          "description": "Global F&B client aimed to implement \"Design to Value\" to improve COGS and productivity but faced challenges like lack of structure, siloed work, and limited capability. Accenture deployed its Packaging 360 tool, ran regional pilots, identified $50M+ cost savings, and achieved sustainability gains",
+          "url": "https://kxdocuments.accenture.com/contribution/bfdc462f-95b3-49d4-81ed-80bcd950c3a8"
+        },
+        {
+          "client_name": "Global Sportswear Brand",
+          "title": "Packaging Complexity Reduction",
+          "description": "A global sportswear brand reduced carton variants from 2,989 to 23, boosting fill rates and automation compliance. This identified $5.2M–$5.9M in annual U.S. savings ($8.8M–$10.5M global), improved operational efficiency, and advanced sustainability by reducing repackaging materials",
+          "url": "https://kxdocuments.accenture.com/contribution/8433f06a-e0bc-4203-9919-07b391df7320"
+        }
+      ],
+      "contacts": {
+        "owner": "p.y.kumar.srivastava@accenture.com",
+        "poc": "mudit.a.verma@accenture.com;sudhindra.k.ghanathe@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "ESGen.AI Reporting Accelerator",
+      "uid": "03940a10-0bfa-45da-ad19-853592d30f1a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Data & Technology"
+      ],
+      "links": {
+        "Asset URL": "https://reinventionconsole.accenture.com/explore/asset-details/MDM5NDBhMTAtMGJmYS00NWRhLWFkMTktODUzNTkyZDMwZjFh/ZDk0M2YyMGYtZTE1ZS00MWMzLThhMWEtMzZkNDY3ZDhkZGM4/NzYwYjI0NTYtZDFlNy00NGFkLWIwZTktNDA0ZTIxMTczZmZi/c29sdXRpb250YWJsZXQ/YTk0YjE5YjktMjJjNC00YWE3LWE1OGYtODc4N2M0ODJiNTc4/U29sdXRpb25Db21wb25lbnRWaWV3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "csrdwebapp03.azurewebsites.net",
+            "url": "https://csrdwebapp03.azurewebsites.net/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_at9auxqs"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6589f7cf-245a-4750-a75f-ee2f2e83f3c2"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sundeep.singh@accenture.com",
+        "poc": "arushi.g.garg@accenture.com;dhruv.a.malik@accenture.com;pranav.purohit@accenture.com;saket.keshav@accenture.com;shreyans.f.jain@accenture.com;somya.k.gupta@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Circular Business Hub (CBH)",
+      "uid": "cdc27605-2701-4cd9-8d57-7f06f35483f5",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": true,
+      "offerings": [
+        "Data & Technology"
+      ],
+      "links": {
+        "Asset URL": "https://reinventionconsole.accenture.com/#code=1.AXsAOT154DkJbUmxKRmO3ZFv68lOALIE1w1Nl1xDYYiy9757APJ7AA.AgABBAIAAABVrSpeuWamRam2jAF1XRQEAwDs_wUA9P9LVvuaHpLyAuR2F1i0v54t22QhCD8xjGRBE-6jh_Ei8yRpiG4lfcjLggrJk3WCe8T7t30AjNZxbZHVKKlXFT2HgRZLsEofUh3-ii3WzkbMSvw5SlYekpczhI5tWrAxNo9GF-Qi7SuFOlOQuVcABWdhu_ZtG8nTfgXitCqgktxwS9IIdP8hyH34MQQJaX0qHdU0SsaoetXWHddO_KzMiFTLLa3dQS3t9ykwrWQDdEyTUjVb2h3cIoD6rHgfrIq7TH8EkWioMftKynbaGg3tWUBcKyMIJ11KVGmNzOpqsTIzmg9N7TBHZjMKOq7_M_x09-gipuchgfTcrNtRQy1mWDw1gy6jp9Jd9kkTZ3cuVymWErVHI8FkNWh8gm7GF0KVBdbHC9XPQItMNZ_m17H68D7kiTMx6uhzw9VhnyL2Axg2W2QMT_YYQcw3F7BhKb8XB47LNVYwBKciXJEkT8uphG8dNpvYDHFpQ5-Fge2c6_eo6iHxzNhfSiiSQSjMJD_LGOIL9rVGdB2WM3cIQK93UqxJGCoazb9H-_Ck08w1V53se3jRaUwnylMVK_TpDP2uY35OLuF5_S6U2CbUMUHS-D6YjrbZltsJJ2eyWC4T2-eBEXh6Lii97R3SW8tLeh-VHd29EptT_eCxQDCOshESR6YEF4cd47-RzSYXe0NbKpnQ_u_8DnigrMjcso_B2-OZBbSY8X4wq_fhjzEw32yXcVw6A8ficqPVhuHl3MMQEdBS0it0sj40j_DrDpnQBg2kE9FPpbVTMR19Ql-3or1vgI3RFYCJGTD-UFH9XJ_9PoIYbRYe_6_4M8gdAW2FJ10A42BD_8KsEAIn61ViQXq-dPOXp-q9o8thDUaY5z4JDcjY6F_qz5DqKh_33up6KF4NRCUjaNAAkpx04PHED0jFuKzdy7LcX30TjWghbF2QtlKEXBQBSRi9n_2d35cQggQwQn2RdbF4mUPKPOGqPnL743DEByuf4zaDPKLp79MA7Xrt-JHu7zS7xkRmFNV5DL9k0la0zzwa_wVdYGxKMeyEMjOoNBLGE78ciOANJj0h04pbY7_kUgrZtB_3oblk0oOlwYkHxyr4eb66cZeE3EfTHU-bp0zUUsWgHZ2DdDvPNLCI747Sl0BVUfA72OIzP0QId-37kt_Cn9_H_qwdtNOg5mRMlPqiPy5FUVCvyCSp4tdMSEStfIn6imUEvsCl04wk&client_info=eyJ1aWQiOiJiZWM3MDVhYi1iZjNjLTQ2YmYtYTMxMi1kZGIzMDg3OGU2ZTgiLCJ1dGlkIjoiZTA3OTNkMzktMDkzOS00OTZkLWIxMjktMTk4ZWRkOTE2ZmViIn0&state=eyJpZCI6IjlmYTc2YWY4LTUwMjQtNDNkZC1hNzk0LTM0NTZiYWQ0NWQwYSIsIm1ldGEiOnsiaW50ZXJhY3Rpb25UeXBlIjoicmVkaXJlY3QifX0%3d&session_state=35f486bf-6004-4d47-9ff6-e6c6be2c7786"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/CBH/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_wy8g5m7f"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/cbb57b58-dba3-4205-bcfa-c590161d4ea3"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "auri.p.munivelu@accenture.com",
+        "poc": "abhishek.ch@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com",
+        "sponsor": "ajay.vasal"
+      },
+      "is_demo": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Early Warning and Opportunity Signals",
+  "slug": "early-warning-and-opportunity-signals",
+  "em_slug": "early-warning-and-opportunity-signals",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace//products/insight-details/bdcd159b-dd5f-46f3-bc68-0e6f07a4f9a5"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/faf18d06-f6b6-4265-ad9d-b589aa0b5023"
+  },
+  "client_stories": [],
+  "benefits": [
+    "• Enable the client with early identification of stressed businesses _x000D_\n• Understand the profile of businesses and compare its resilience to competitors and overall industry_x000D_\n• Offer deep understanding of the business performance by leveraging intelligent financial, website traffic, news, social media enagagement, customer & employee experience based signals"
+  ],
+  "description": {
+    "description": "EWOS (Early Warning and Opportunity Solution) powered by insights from external data and AI solutions aims to help clients monitor their corporate banking portfolio for early warning stress & growth indicators, ahead of time and competition.",
+    "short_description": "Create leading signals and EWOS (Early Warning and Opportunity Signals) Index for businesses to ascertain business resiliency or stress. The insight widget also benchmarks a given organization with their industry peers.",
+    "use_case": "<ul><li>Helps client to identify stressed businesses</li><li><span style=\"background-color:rgb(255,255,255);color:rgb(32,33,36);\">Signals extracted using multiple 3rd party data sources can help banks to assess threats with respect to their clients financials.&nbsp;</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "jeyakarna.kr@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;preeti.b.gupta@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [
+    "commercial-corporate-banking-transformation"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "162c53e6-31f4-4c92-9701-321e4d6a9311"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Employee Experience Platform (EEP) Zendesk",
+  "slug": "employee-experience-platform-eep-zendesk",
+  "em_slug": "employee-experience-platform-eep-zendesk",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "go.accenture.com",
+        "url": "https://go.accenture.com/TfOEEP"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/EEP"
+      }
+    ],
+    "microsite": "https://go.accenture.com/EEPDemo"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Please refer the EEP Overview Deck: https://go.accenture.com/EEPKX"
+  ],
+  "description": {
+    "description": "Employee Experience is a human thing… not a software implementation. We provide a compelling, empathetic and consumer-grade digital suite of tools that support a variety of access channels to bring together self-service content and guided moments that matter experiences all connected to our trusted advisors. The tool also serves as an intelligent automation platform for Accenture to manage and deliver services.",
+    "short_description": "An employee-centric experience for delivering personalized and integrated services",
+    "use_case": "HR Business Processes                                                                    "
+  },
+  "contacts": {
+    "owner": "fred.t.schafer@accenture.com",
+    "poc": "andrew.swiston@accenture.com;camilla.kenward@accenture.com;hari.karnati@accenture.com;nagendra.g.p@accenture.com;pushpendra.tiwari@accenture.com;rajeev.s.kamath@accenture.com;sahana.harish.kamath@accenture.com;scot.g.schneider@accenture.com;tushar.abhay.pandey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "24cd8438-08f4-4d5d-850a-b7e96f557e5e"
+  }
+}

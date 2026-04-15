@@ -1,0 +1,39 @@
+{
+  "name": "AI DataMap Wizard",
+  "slug": "ai-datamap-wizard",
+  "em_slug": "ai-datamap-wizard",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "github.com",
+        "url": "https://github.com/AccentureGCPS/agbg-asset-dev"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Time Savings: Automates the data mapping process, reducing the time and effort required compared to manual mapping. This allows data professionals to focus on more strategic tasks._x000D_\n_x000D_\nImproved Accuracy: Utilizes machine learning and natural language processing to increase the accuracy of data mappings, minimizing errors that can occur with manual processes._x000D_\n_x000D_\nEnhanced Efficiency: Streamlines data integration projects, speeding up the workflow and making it easier to manage complex data mappings across diverse schemas._x000D_\n_x000D_\nUser-Friendly: Designed for use by data engineers, data analysts, and other professionals, with intuitive features that make it accessible even for those with limited technical expertise._x000D_\n_x000D_\nMetadata Discovery and Gap Analysis: Identifies differences between source and target schemas, helping users understand and resolve discrepancies efficiently."
+  ],
+  "description": {
+    "description": "AI DataMap Wizard is an AI-powered data mapping tool that simplifies the process of mapping data between source and target schemas. This tool leverages machine learning and natural language processing to automate the generation of data mappings, saving time and effort compared to manual methods._x000D_\n_x000D_\nDesigned for data engineers, data analysts, and other professionals, AI DataMap Wizard enhances the accuracy and efficiency of data integration projects. Key features of the tool include:_x000D_\n_x000D_\nMetadata Gap Analysis: Identifies differences between source and target data schemas._x000D_\nMetadata Generator: Uses large language models (LLMs) to generate target schema metadata._x000D_\nLLM Fine-Tuning: Improves metadata generation accuracy through fine-tuning._x000D_\nData Mapping with LLM: Employs LLMs to create mappings between data schemas._x000D_\nRAG Architecture: Utilizes retrieval augmented generation for enhanced mapping._x000D_\nSemantic Similarity Search: Identifies the best schema matches using semantic similarity._x000D_\n_x000D_\nAI DataMap Wizard is an essential asset for professionals seeking to automate and optimize their data integration processes",
+    "short_description": "Al DataMap Wizard is an AI-powered data mapping generator tool that simplifies data mapping between source and target data schemas using GenAI services ",
+    "use_case": "<p>Client's data resides in various formats and structures across different legacy systems, including inventory management, sales, and customer databases. The manual mapping of these diverse data schemas to the new cloud platform is time-consuming and error-prone, potentially leading to data inconsistency and loss during migration.</p>"
+  },
+  "contacts": {
+    "owner": "papai.sadhukhan@accenture.com",
+    "poc": "achal.pandey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "f23196a5-4f33-41a0-b2b4-cf22080bba76"
+  }
+}

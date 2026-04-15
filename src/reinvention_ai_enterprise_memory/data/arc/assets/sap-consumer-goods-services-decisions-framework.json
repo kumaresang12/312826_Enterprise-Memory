@@ -1,0 +1,45 @@
+{
+  "name": "SAP Consumer Goods & Services Decisions Framework",
+  "slug": "sap-consumer-goods-services-decisions-framework",
+  "em_slug": "sap-consumer-goods-services-decisions-framework",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/CrossIndustry/Pages/decisionframework.aspx?tab=FoundationalDecisions&Ind=9;10;12;13;14"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_8rpdljob"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduction in implementation time, thereby increasing the business value of new Compressed Transformation"
+  ],
+  "description": {
+    "description": "This Assets desribes about decision points are based on years of experience in both SAP transformations as well as extensive operations practice won large consumer goods and services companies around the globe. They articulate decision options, leading practices and related implications._x000D_\nThis asset can be leveraged in the value case and roadmap phase or later in the solution confirmation / blueprint phase of S/4HANA transformation programs and provides an effort-saving in the range of 15-20% thanks to more efficient business interaction on important decision elements which are immediately elevated and articulated with options to business decision makers.",
+    "short_description": "Foundational decisions bring Accenture’s deep point of view on the industry leading practice, key considerations, and recommended approach.",
+    "use_case": "<ul><li><span style=\"font-family:Verdana, Geneva, sans-serif;\">Align to leading practices and drive standardization</span></li><li><span style=\"font-family:Verdana, Geneva, sans-serif;\">Set the guardraills for the transformation upfront</span></li><li><span style=\"font-family:Verdana, Geneva, sans-serif;\">Drive design more efficiently</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "renzo.merlo@accenture.com",
+    "poc": "i.o.sharma@accenture.com;j.j.chandrasekaran@accenture.com;s.a.setia@accenture.com;shruti.o.jain@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "d46da7c1-9c79-424b-acd0-d34959ad788c"
+  }
+}

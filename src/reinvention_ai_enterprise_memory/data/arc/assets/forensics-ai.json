@@ -1,0 +1,60 @@
+{
+  "name": "Forensics.Ai",
+  "slug": "forensics-ai",
+  "em_slug": "forensics-ai",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/forensics-ai/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_zdfn5wjj"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/3666ba59-350c-40af-bbd3-0bb3c27121aa"
+  },
+  "client_stories": [
+    {
+      "client_name": "Forensics.AI in Action",
+      "title": "Client Stories",
+      "description": "Driving Cost Transformation",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Value unlock across different categories (e.g. Contractors, Travel, Logistics. Value depends on complexity of category, client in-flight initiatives/ context)",
+    "Achieve cost transparency (P&L Visibility based on Financial, Operational data)",
+    "Identify and capture new growth opportunities",
+    "Institute should cost behavior"
+  ],
+  "description": {
+    "description": "Platform brings differentiated assets, innovation and AI/ML enabled analytics to help companies have greater visibility into what they spend, build operating resilience, identify opportunities, instill a new cost mindset and identify and capture new and sustainable growth potential to emerge stronger. Core benefits to the client would be:_x000D_\n1. Accelerates speed to value, maximizes ROI and acts as an enabler to sustain transformation agenda._x000D_\n2. Financial and operational data is loaded into a single platform and the analysis can be refreshed on an ongoing basis_x000D_\n3. Builds capabilities into category excellence in the organization",
+    "short_description": "An E2E Cost Transformation platform that accelerates speed to value, maximizes ROI and acts as a key enabler to sustain the transformation agenda. The benefits include value generation, cross-functional alignment and governance.",
+    "use_case": "<p>Business stakeholders can leverage Forensics.ai to:&nbsp;</p><ol><li>Utilize Visibility to achieve full transparency of costs across enterprise-wide Cost Centers and&nbsp;<br>functions for Effective Decision Making</li><li>Embark on a Profitable growth journey while achieving Corporate Responsibility objectives using end to end Visibility, Value Targeting and Control &amp; Monitoring module</li><li>Analytics to scenario plan the&nbsp;future, and lock-in ‘Should cost’ budgets using Value Targeting Module</li><li>Positively reinforced Closed Loop Spend Management culture &amp; behaviors, hard-wired to achieve&nbsp;<br>Business goals based on Zero Based Mindset</li></ol>"
+  },
+  "contacts": {
+    "owner": "suyash.sharma@accenture.com",
+    "poc": "neetika.gupta@accenture.com;rohit.ragupal@accenture.com;sri.p.vimjamuri@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "connect-and-optimize-operations-for-energy",
+    "cost-productivity-reinvention",
+    "indirect-spend-management"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "a93408e2-01d5-4a1f-b2ff-f078ff4586be"
+  }
+}

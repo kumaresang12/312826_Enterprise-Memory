@@ -1,0 +1,34 @@
+{
+  "name": "End2End Digital Thread Roundtable",
+  "slug": "end2end-digital-thread-roundtable",
+  "em_slug": "end2end-digital-thread-roundtable",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/d6dc7fa2-858f-45cc-af39-083891582b10"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Physical showcase in our IIoT Center to demo e2e digital thread capabilities"
+  ],
+  "description": {
+    "description": "The End2end Digital Thread Roundtable is a physical showcase in our IIoT Center Garching to demo end-to-end Digital Thread capabilities. Clients can co-create their vision for their digital thread along with Accenture's expertise. This asset is also relevant for capital projects.",
+    "short_description": "The End2End Digital Thread Roundtable is a physical showcase that strongly focuses on telling a continuous story, in-line with all possible applications of 3DS to develop highly functional products and services.",
+    "use_case": "Physical showcase for End-to-End Digital Thread capabilities to envision a target state for prospective clients"
+  },
+  "contacts": {
+    "owner": "d.mitterbuchner@accenture.com",
+    "poc": "nidhi.c.prakash@accenture.com;ravi.k.madappawale@accenture.com;tejas.khadilkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Intelligent Engineering and Manufacturing Platform",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "807e2e5f-2537-44f1-85ec-876f49c3257d"
+  }
+}

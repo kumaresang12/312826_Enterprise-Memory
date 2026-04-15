@@ -1,0 +1,39 @@
+{
+  "name": "Social Landscape Analyzer - Consumer Personas",
+  "slug": "social-landscape-analyzer-consumer-personas",
+  "em_slug": "social-landscape-analyzer-consumer-personas",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/4c746ed3-f729-4faf-a8aa-f30e5f8ce758?referrer=https://search.accenture.com&aid=ikn&k=social%20landscape%20analyzer&page=1&usersessionid=2023091019385790832&usersearchid=2023091019393757314"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "A Far-Reaching module with consumer engagement segments, Automotive themes , consumer behavior, brand and celebrity associations _x000D_"
+  ],
+  "description": {
+    "description": "Snapshot of key engagement segments, themes and influencer overview_x000D_\nDeep dive into important themes for automotive enthusiasts, with associated sentiment across geography and Brand_x000D_\n",
+    "short_description": "A Far-Reaching module with consumer engagement segments, Automotive themes , consumer behavior, brand and celebrity associations _x000D_\n",
+    "use_case": "<p><span style=\"color:black;\">Snapshot of key engagement segments, themes and influencer overview</span></p><p><span style=\"color:black;\">Deep dive into important themes for automotive enthusiasts, with associated sentiment across geography and Brand</span></p><p><span style=\"color:black;\">Brand and Celebrity association of users across Brand and engagement segment</span></p>"
+  },
+  "contacts": {
+    "owner": "ramkishore.mellam@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;shiva.b.shankar@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "be2c3fe9-9ce2-4eef-9978-88d77334b954"
+  }
+}

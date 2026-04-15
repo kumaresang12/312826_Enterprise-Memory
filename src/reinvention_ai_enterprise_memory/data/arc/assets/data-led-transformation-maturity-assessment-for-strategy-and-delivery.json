@@ -1,0 +1,48 @@
+{
+  "name": "Data-led Transformation Maturity Assessment for Strategy and Delivery",
+  "slug": "data-led-transformation-maturity-assessment-for-strategy-and-delivery",
+  "em_slug": "data-led-transformation-maturity-assessment-for-strategy-and-delivery",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa01lMXZqME0rMXk3eFFJR2V3M2ZhdVFZTjV0Q3FGUWVrUU1sNEpGd2NydQ=="
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/Gallery?group=27&item=fae1c64d-da87-48f5-89b1-6681d10f47f4"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/b2e594d9-da86-4c1a-94bf-09c6cf8f410a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Helps to identify key areas of opportunity and high-level business case and roadmap for client's journey to Data-led Transformation"
+  ],
+  "description": {
+    "description": "Strategy & Delivery: Assess your client’s current and desired Data-led Transformation capabilities at a high level across value realization, talent and ways of working intelligent data and AI platforms. The results help identify key areas of opportunity and high-level business case and roadmap._x000D_\nStrategy & Delivery:_x000D_\nDuring the delivery/first phase of a Data-led Transformation program to: _x000D_\n- Understand your client’s data and AI maturity, as well as its ability to adapt and innovate to create value_x000D_\n- Understand your client’s current and target state across value realization, Talent & Ways of working, and Intelligent data & AI platform_x000D_\n- Identify and uncover areas of opportunity and build a high-level business case and roadmap._x000D_\nWho is it meant for?_x000D_\nStrategy & Delivery:_x000D_\n- Accenture Account Team, to understand and align client’s perspective on where they are today and ambition for the future_x000D_\n- DLT delivery teams",
+    "short_description": "Assess your client’s current and desired capabilities at a high level across value realization, talent and ways of working intelligent data and AI platforms. The results help identify key areas of opportunity and high-level business case and roadmap.",
+    "use_case": "<p><span style=\"color:#7500C0;\"><strong>Enterprise Search for Gen AI </strong><i><strong>(Search and access everything from one search box)</strong></i></span></p><ul><li><span style=\"color:#595959;\">Search for Corporate Search Portals</span></li><li><span style=\"color:#595959;\">Requires a Wide Variety of Content Sources</span></li><li><span style=\"color:#595959;\">Aspire has been used for 100's of corporate search portals (including our own \"search.accenture.com\")</span></li></ul><p>&nbsp;</p><p><span style=\"color:#7500C0;\"><strong>Storage Management</strong></span><span style=\"color:black;\"> </span><span style=\"color:#7500C0;\"><i><strong>(Manage massive (billion file / petabyte scale) storage systems like Large Windows / Unix shared drives, Cloud Storage, Document Management Systems (SharePoint, OpenText, etc.) and Hadoop file stores)</strong></i></span></p><ul><li><span style=\"color:#595959;\">Storage Remediation</span></li><li><span style=\"color:#595959;\">Reduce storage size &amp; cost</span></li><li><span style=\"color:#595959;\">Migrate content from one system to another</span></li><li><span style=\"color:#595959;\">Large-scale storage cleanup &amp; re-organization</span></li><li><span style=\"color:#595959;\">Mergers &amp; Acquisitions Divestitures</span></li><li><span style=\"color:#595959;\">Lightweight, Large Scale eRecords Management</span></li></ul><p>&nbsp;</p><p><span style=\"color:#7500C0;\"><strong>Data Catalog Search</strong></span><span style=\"color:black;\"> </span><span style=\"color:#7500C0;\"><i><strong>(Inventory, catalog and search data assets across the organization)</strong></i></span></p><ul><li><span style=\"color:#595959;\">Automatically Scan and Catalog Datasets</span></li><li><span style=\"color:#595959;\">Automatically Summarize / Profile Content</span></li><li><span style=\"color:#595959;\">Automated Semantic Tagging of Content</span></li><li><span style=\"color:#595959;\">Data Commerce / Data Marketplace Features</span></li></ul><p>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "eric.b.johnson@accenture.com",
+    "poc": "ankush.manchanda@accenture.com;jyoti.tyagi.yadav@accenture.com;linda.a.brown@accenture.com;roxana.dubash@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "data-services"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "f0bd23b6-c975-4720-9d35-135f4a8fca64"
+  }
+}

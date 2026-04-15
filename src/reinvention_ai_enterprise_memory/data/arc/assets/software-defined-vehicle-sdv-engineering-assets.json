@@ -1,0 +1,62 @@
+{
+  "name": "Software Defined Vehicle (SDV) Engineering Assets",
+  "slug": "software-defined-vehicle-sdv-engineering-assets",
+  "em_slug": "software-defined-vehicle-sdv-engineering-assets",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/574bcd62-534c-44eb-a132-d5432b0c64c7"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/5ed9200c-df37-4b3b-a266-1bebc27fc809"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/71694522-a3ac-4664-b086-ca0c33a57179"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/91ea7d2e-5340-40ad-a809-49b98d54a8be"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/d85aaf4d-5144-4fe5-8dfb-215ac82e969f"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "3. Device Farm: - Service and tools to setup, host, maintain and support centralized devices used for development and testing in the automotive industry.",
+    "2. Cyber Garage Prague: - One-stop shop for vehicle security, and penetration testing for the SW-defined vehicle and it's components. In the cyber garage, we can test all vehicle electronic parts for their cybersecurity risks and play out threats from real attack scenarios.",
+    "4. Eclipse OpenBSW: - Open source, developer friendly runtime for complex embedded software for Automotive embedded MCUs - distilled from 20 yeas of SOP projects.  It supports RTOS (Real Time Operating Systems) like FreeRTOS, as well as Linux Foundation zephyr or potentially Eclipse ThreadX.",
+    "5. Horizon: - Free, cloud-powered, developer-focused reference development platform. It is designed to solve common engineering challenges in automotive software development. It focuses on software-centric approaches and virtual development at scale.",
+    "1. Battery Test Lab: - Facility to test traction and stationary batteries. Tests include SW tests, abuse, mechanical, electrical and safety."
+  ],
+  "description": {
+    "description": "This page provides an overview of all Software Defined Vehicle (SDV) Engineering Assets.",
+    "short_description": "This is a grouping page for all Software Defined Vehicle (SDV) Engineering Assets, from where team can identify best suited asset/s for their project/s:- _x000D_\n1. Battery Test Lab _x000D_\n2. Cyber Garage Prague_x000D_\n3. Device Farm _x000D_\n4. Eclipse OpenBSW _x000D_\n5. Horizon",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "christof.horn@accenture.com",
+    "poc": "d.mitterbuchner@accenture.com;krishna.bsharma@accenture.com;liam.friel@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "smart-connected-products-services",
+    "software-defined-vehicle"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "8b36669b-cc77-4ca7-aaba-19546b7cc445"
+  }
+}

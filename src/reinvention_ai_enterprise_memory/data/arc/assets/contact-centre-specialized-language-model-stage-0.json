@@ -1,0 +1,30 @@
+{
+  "name": "Contact Centre Specialized Language Model - Stage 0",
+  "slug": "contact-centre-specialized-language-model-stage-0",
+  "em_slug": "contact-centre-specialized-language-model-stage-0",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Center For Advanced AI's Stage 0 for the Contact Centre SLM. Completed in August 2024.",
+    "short_description": "Completed in August 2024.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "r.rozga@accenture.com",
+    "poc": "ankit.b.mehta@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Reinvention Navigator",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "a2a42635-1370-47d4-94a3-d2c448372d1d"
+  }
+}

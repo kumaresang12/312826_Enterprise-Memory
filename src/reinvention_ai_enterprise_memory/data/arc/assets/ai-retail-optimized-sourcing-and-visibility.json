@@ -1,0 +1,49 @@
+{
+  "name": "ai.RETAIL Optimized sourcing and visibility",
+  "slug": "ai-retail-optimized-sourcing-and-visibility",
+  "em_slug": "ai-retail-optimized-sourcing-and-visibility",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "airetaildemohub.azurewebsites.net",
+        "url": "https://airetaildemohub.azurewebsites.net/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/channel/ai.RETAIL/141476391"
+      }
+    ],
+    "microsite": "https://in.accenture.com/retail/retail-analytics/"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Combine internal and external data sources to get sourcing visibility and create sourcing strategy. _x000D_\n1. Create country, vendor, factory sourcing strategy by balancing between landed Cost, lead time and risk factors to improve margins, reduce overall lead time, and bring product faster to market while navigating any sourcing disruption. _x000D_\n2. Macro level risk analysis like Transportation, Productivity, Sustainability and Political risk which helps sourcing manager to effectively identify and mitigate against country and supplier risk factors to navigate potential disruption, thereby balancing country/supplier portfolio for reduced risk_x000D_\n3. Logistics Visibility Views for different priority modes of transportation and recommendations for appropriate modes for shipment balancing tranportation time and cost."
+  ],
+  "description": {
+    "description": "Sourcing Country/Supplier Optimization _x000D_\n1. Consolidate Supplier views - Combine internal and external data sources to create a consolidated supplier database to inform sourcing strategy._x000D_\n2. Visualize Sourcing Plan - Provide detailed visibility of current sourcing plan and enable granular analysis of product costs, lead times and risk factors by country and supplier._x000D_\n3. Identify Macro Trends & Risks - Identify and assess the macro trends (e.g., commodity prices, country profiles, inflation) and risk factors that have the potential to meaningfully impact sourcing performance._x000D_\n4. Simulate Sourcing Scenarios - Conduct detailed scenario simulations and what-if analysis to identify the optimal balance between product costs, lead times and risk profiles to achieve the desired sourcing objectives. _x000D_\n_x000D_\nSourcing analytics _x000D_\n1. Sourcing Factory capacity visibility. _x000D_\n2. Logistics and Supplier capacity visibility_x000D_\n3. Supplier performance_x000D_\n4. Cost and margin impact of leveraging various modes of transportation. _x000D_\n5. What-if scenarios of alternate sourcing and shipment modes to minimize cost and lead time. _x000D_\n",
+    "short_description": "ai.RETAIL's Optimized Sourcing solution provides recommendations of product to be sourced from different country, vendors and factories. ",
+    "use_case": "<p>1) Scalable cloud-based sourcing data foundation.</p><p>2) Leverage 1P data and augment with supplier 2P data to gain accurate view.</p><p>3) Alerts to focus business users on priority activities: production disruptions or logistics delays.</p><p>4) Track supplier performance using a scorecard methodology to inform future sourcing decisions.</p><p>5) Introduce scenario simulations to identify the optimal country, vendor and logistics mix to achieve cost, lead-time and resilience objectives.</p><p>6) Augment capabilities where relevant with 3P data particularly for ESG.</p><p>7) Minimize employee intervention by increasing automation and introducing management by exception.</p>"
+  },
+  "contacts": {
+    "owner": "anoop.k.gopinatha@accenture.com",
+    "poc": "abhishek.ch@accenture.com;amarendar.r.andhe@accenture.com;andrea.souter@accenture.com;dhruv.bajpai@accenture.com;m.pasrija@accenture.com;nandini.sachdev@accenture.com;tyler.davis@accenture.com",
+    "sponsor": "jill.standish"
+  },
+  "solutions": [
+    "customer-centric-supply-chain-ccsc-for-retail",
+    "direct-materials-supply-chain"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "5d1b207e-ea1e-4bd6-8bc5-af75c48b5887"
+  }
+}

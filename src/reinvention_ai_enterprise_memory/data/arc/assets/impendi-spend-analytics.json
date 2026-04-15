@@ -1,0 +1,34 @@
+{
+  "name": "Impendi Spend Analytics",
+  "slug": "impendi-spend-analytics",
+  "em_slug": "impendi-spend-analytics",
+  "catalog_links": {
+    "microsite": "https://ts.accenture.com/:p:/r/sites/CLSMBriefcase/Shared%20Documents/General/0.%20Admin/0.%20CLSM%20Budget%20Request/R%26D%20Request/5.%20FY25/V%26A%20Budgets/Spend%20Analytics_Impendi_MDI.pptx?d=wc932b620dcc7479282289cca6c5368e3&csf=1&web=1&e=QqjZzb"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Overall third party spend visibility_x000D_\n-Ongoing insights into a wide range of new savings opportunities_x000D_\n-Greater spend under management_x000D_\n-Reduced sourcing cycle time_x000D_\n-Improved compliance_x000D_\n-Greater cash released"
+  ],
+  "description": {
+    "description": "Acquired by Accenture, Impendi Spend Analytics provides companies exceptionally accurate, ongoing insights into their spend to reduce costs, improve compliance, optimize the supply base, and release more cash._x000D_\n_x000D_\nHighlights include:_x000D_\nRapid, flexible data collection_x000D_\nAI-powered spend classification, curated by category experts_x000D_\nCustom taxonomy, designed by industry practitioners_x000D_\n20+ pre-configured savings analyses _x000D_\nSelf-service reporting_x000D_\nCash Release analyses included_x000D_\nOptional 3rd party content (e.g., ESG, diversity, risk)_x000D_\n",
+    "short_description": "Acquired by Accenture, Impendi Spend Analytics provides companies exceptionally accurate, ongoing insights into their spend to reduce costs, improve compliance, optimize the supply base, and release more cash",
+    "use_case": "<ul><li>Corporate or Private Equity use cases:</li><li>Sourcing baselines</li><li>Tail spend consolidation</li><li>Payment terms analysis</li><li>Maverick spend reduction/preferred contract bypass</li><li>Supplier diversity measurement and risk mitigation</li><li>Leveraged purchasing program</li><li>Supplier rationalization</li><li>Price optimization</li><li>Invoice/PO analytics</li><li>Cash release/working capital analytics</li><li>Savings diagnostics</li></ul>"
+  },
+  "contacts": {
+    "owner": "geoff.farrell@accenture.com",
+    "poc": "erin.j.fogarty@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "ccf7de01-959d-47c0-b6ec-6582ddd379d4"
+  }
+}

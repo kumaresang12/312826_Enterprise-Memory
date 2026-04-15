@@ -1,0 +1,32 @@
+{
+  "name": "AR Empowered Digital Checklist",
+  "slug": "ar-empowered-digital-checklist",
+  "em_slug": "ar-empowered-digital-checklist",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [
+    "Hands-free interaction_x000D_\nAudit trail & traceability_x000D_\nEnhanced accuracy_x000D_\nImproved efficiency_x000D_\n42% alignment time reduction_x000D_\nCompliance adherence"
+  ],
+  "description": {
+    "description": "By integrating AR into quality procedures, organizations can streamline inspection and documentation tasks, improve accuracy, and optimize overall quality assurance practices. As a result, businesses can gain a competitive edge, reduce costs associated with defects, and reinforce their commitment to delivering high-quality products and services.",
+    "short_description": "The AR Empowered Digital Checklist leverages Augmented Reality technology to enhance the execution of quality control processes, procedures, and documentation. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "lucas.kempe@accenture.com",
+    "poc": "aarti.shesh@accenture.com;aditya.co.kumar@accenture.com;anja.delfabbro@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "cfde8d1c-abd8-432c-9a36-0092c1152486"
+  }
+}

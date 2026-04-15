@@ -1,0 +1,44 @@
+{
+  "name": "SAP Industry Solution for Mining",
+  "slug": "sap-industry-solution-for-mining",
+  "em_slug": "sap-industry-solution-for-mining",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/13165186-95b6-4744-88dd-3dc29231640c"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Digital use cases help streamline business processes, eliminating bottlenecks and improving overall efficiency.",
+    "End-to-End (E2E) process provides a comprehensive view of the new age capabilities (usually Level 3 processes) to make a logical flow of the linked processes wherein insight to actions-based tools will drive the decisions and report based on predictions. For example: Order to Cash, Procure to Pay, Record to Report, etc.",
+    "Users can leverage the process repository to model processes accurately within SAP, ensuring alignment with business requirements. It includes processes tailored to mining industries, allowing organizations to adopt industry standards quickly and effectively.",
+    "Accenture Building Blocks (ABB’s) help in further refining, the Core Solution capabilities and subsequently reduce the GAP’s."
+  ],
+  "description": {
+    "description": "SAP Industry Solution for Mining delivers an industry-differentiated End to End SAP solution catering to mining specific requirements. It provides an extensive range of assets such as Process repository, E2E scenarios, Mining differentiators & Digital use case to kick start the transformation journey.",
+    "short_description": "SAP Industry Solution for Mining",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "gourav.soni@accenture.com",
+    "poc": "pallavi.g.sharma@accenture.com;sheetal.rathore@accenture.com;singh.garima@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "mining-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "23507379-8e83-4189-9ed8-cfc7655c9c07"
+  }
+}

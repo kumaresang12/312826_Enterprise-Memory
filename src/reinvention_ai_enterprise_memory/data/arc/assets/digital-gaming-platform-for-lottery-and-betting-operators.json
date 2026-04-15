@@ -1,0 +1,48 @@
+{
+  "name": "Digital Gaming Platform for Lottery and Betting Operators",
+  "slug": "digital-gaming-platform-for-lottery-and-betting-operators",
+  "em_slug": "digital-gaming-platform-for-lottery-and-betting-operators",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/cbfac3f8-d088-49d3-a668-285e174c4ed4"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "cdp-dev-public.dgp-lab.com:9200",
+        "url": "https://cdp-dev-public.dgp-lab.com:9200"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Provides a limitless gaming",
+    "Helps to define the best experience for the player and the retailer",
+    "Takes advantage of innovative technologies, such as cloud-based technologies",
+    "Provides a unified and integrated business operation, in order to efficiently support the entire organization"
+  ],
+  "description": {
+    "description": "The Digital Gaming Platform is a flexible and innovated platform that’s aims to help lottery/betting operators to operate the business in an end-to-end way in a simple and efficient way, where together we can offer a quality customized service at very competitive costs._x000D_\nThe Digital Gaming Platform is based on 4 main pillars: Player and Retailer Centric; Holistic and Modular; Omnichannel and Cloud-Based._x000D_\nIs a modern platform, based:_x000D_\n•  Open technologies and microservices-based architecture with decoupled components; _x000D_\n•  Container-based and event driven platform;_x000D_\n•  Easy and fast integration;_x000D_\n•  Continuous delivery practice (DevSecOps);_x000D_\n•  Based on security principles, integrity, robustness, flexibility, efficiency, reliability, availability and operability, following the best market practices;_x000D_\n•  Advanced governance model that guarantees a unified and integrated business operation;_x000D_\n•  Unified and integrated back-office for all the organization.",
+    "short_description": "Digital Gaming Platform is an all-inclusive and unified platform designed to cater the diverse and ever-increasing needs of a modern lottery/betting operator.",
+    "use_case": "<p>Digital transformation of lottery/betting operators. Revitalizing and evolving the digital player's experience. Advocate innovation in games and ride new disruptive trends, channels and services. Rapid time to market.</p>"
+  },
+  "contacts": {
+    "owner": "helder.cardoso@accenture.com",
+    "poc": "daniel.grosso@accenture.com",
+    "sponsor": "a.manzano.arrabal"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "9bd05d4d-a2d2-4518-9b2c-1b7a781cbbcb"
+  }
+}

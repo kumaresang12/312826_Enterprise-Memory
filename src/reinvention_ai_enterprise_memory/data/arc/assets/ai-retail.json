@@ -1,0 +1,76 @@
+{
+  "name": "ai.Retail",
+  "slug": "ai-retail",
+  "em_slug": "ai-retail",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "airetaildemohub.azurewebsites.net",
+        "url": "https://airetaildemohub.azurewebsites.net/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/channel/ai.RETAIL/141476391"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/7a5df37e-deb5-4627-9f21-188c490bc73a",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/69696580-3f58-44e6-97a8-8c704706b009",
+    "additional_docs": "https://mediaexchange.accenture.com/media/t/1_x9jn39j9"
+  },
+  "client_stories": [
+    {
+      "client_name": "Customer Insights Platform and retail media monetization",
+      "title": "CIP & RTD",
+      "description": "Customer insights across loyalty, next best actions, product/price propensity, and brand affinity. Understand customer behavior, needs, and context using internal and external data for personalized real-time experiences. Creates dynamic campaign audiences, activation across AdTech platforms, and detailed analytics.",
+      "url": ""
+    },
+    {
+      "client_name": "Dynamic Merchandizing and Assortment",
+      "title": "DMA",
+      "description": "AI-driven solution optimizes category, assortment, and space management, providing data-driven insights for retail decisions. Assortment optimization considers customer needs, product attributes, and transferability. Macro space optimization adjusts category space based on incremental sales impact.",
+      "url": ""
+    },
+    {
+      "client_name": "Supply Network Analytics and Profitability (SNAP)",
+      "title": "SNAP",
+      "description": "Intelligent Response System offers end-to-end supply chain visibility, identifying and resolving disruptions. The Supply Chain Control Tower anticipates issues, simulates scenarios, and prevents operational impacts. Supply Planning & Forecasting helps forecast demand and assess readiness to meet customer service levels.",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "SUPPLY NETWORK & ANALYTICS PROFITABILITY: INCREASED VISIBILITY, ALERTS AND RECOMMENDED ACTIONS CAN INCREASE EBITDA MARGIN BY 0.5%-2.0%",
+    "DYNAMIC MERCHANDIZING ASSORTMENT: AI-POWERED MERCHANDISING HAS THE POTENTIAL TO DELIVER 0.40%-2.25% IN GROSS MARGIN EXPANSION",
+    "CUSTOMER INSIGHTS PLATFORM: ENHANCING THE FRONT OFFICE WITH DATA & AI HAS THE POTENTIAL TO UNLOCK BETWEEN 0.5%-3% SALES GROWTH"
+  ],
+  "description": {
+    "description": "ai.RETAIL Customer Insights Platform: Generates macro and micro segments, creates personalized campaigns, measures campaign effectiveness, and powers data monetization initiatives with a robust customer data foundation._x000D_\n_x000D_\nai.RETAIL Retail Media data monetization: Enables new revenue streams by providing brand partners access to customer insights, running 3rd party advertising campaigns, and tracking performance. Offers a unified platform for data-driven insights and decision-making._x000D_\n_x000D_\nai.RETAIL Supply Network Analytics and Profitability (SNAP): Provides E2E visibility for inventory/supplier performance, anticipates issues, provides proactive alerts, and runs simulations for dynamic inventory rebalancing. Combines internal and external data for end-to-end supply chain visibility._x000D_\n_x000D_\nai.RETAIL Dynamic Merchandizing and Assortment (DMA) - Category insights and Assortment Optimization: Tailor product ranges for each store, optimize assortments, channels, and space to meet customer expectations, drive sales growth, increase margins, and reduce working capital._x000D_\n_x000D_\nai.RETAIL Optimized sourcing and visibility: Provides product sourcing recommendations from different countries, vendors, and factories. Combines visibility with customizable simulations and optimization on a scalable cloud platform._x000D_\n_x000D_\nSteps for Accessing Asset URL:_x000D_\nStep 1. User Needs to onboard into ai.Retail account, please send a request via email to ai.Retail.DevOps@accenture.com and please request Manish Pasrija (m.pasrija@accenture.com) for approval on same email._x000D_\nStep 2. Once above step is completed and while accessing the URL a request will sent to your MS authenticator app for approving the code and then you will be able to access the URL._x000D_\n",
+    "short_description": "ai.Retail is a suite of customizable AI-powered solutions and decision products that accelerate the scaling and adoption of data analytics and AI across a retailer’s marketing, merchandising and supply chain functions.​",
+    "use_case": "<p><span style=\"background-color:rgb(255,255,255);color:rgb(36,36,36);\">Workforce Analytics provides detailed insights regarding talent acquisition, retention, engagement and productivity, in order formulate future talent strategies to engage talent effectively to achieve organization goals.&nbsp;</span></p>"
+  },
+  "contacts": {
+    "owner": "anoop.k.gopinatha@accenture.com",
+    "poc": "abhishek.ch@accenture.com;akshay.tutika@accenture.com;amarendar.r.andhe@accenture.com;andrea.souter@accenture.com;dhruv.bajpai@accenture.com;m.pasrija@accenture.com;nandini.sachdev@accenture.com;tyler.davis@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "commerce-media-and-data-monetization",
+    "frontline-workforce-management-for-retail",
+    "grow-digital-commerce",
+    "grow-digital-commerce-for-consumer-goods-retail-and-travel",
+    "intelligent-marketing-performance",
+    "retail-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "8e4f653f-4b63-4255-a84d-6221ad3663af"
+  }
+}

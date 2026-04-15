@@ -1,0 +1,40 @@
+{
+  "name": "Content Supply Chain Maturity Assessment",
+  "slug": "content-supply-chain-maturity-assessment",
+  "em_slug": "content-supply-chain-maturity-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa05ndzREaGM2eFd1UXdwNmZmeUt0ZTR3ZnN1dVI4bGVGYmU="
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3f0a8df3-f026-433c-a898-8ba84aa05df6"
+  },
+  "client_stories": [],
+  "benefits": [
+    "A tool designed for c-suite and senior executives to help measure the content supply chain maturity of an organization through a series of questions across 6 key components and enabling business functions, arriving at an index that classifies an organization’s capabilities."
+  ],
+  "description": {
+    "description": "A tool designed for c-suite and senior executives to help measure the content supply chain maturity of an organization through a series of questions across 6 key components and enabling business functions, arriving at an index that classifies an organization’s capabilities. ",
+    "short_description": "Current version has been revised with UI and content changes per review with asset SMEs. ",
+    "use_case": "<p>To gather inputs from client on pre-designed assessment questionnaire to measure the metrics on content supply chain maturity.&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "ruchika.saboo@accenture.com",
+    "poc": "g.a.manikumar@accenture.com;surbhi.a.kakkar@accenture.com;tushar.shukla@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c8b3fb94-25fe-4751-8821-088e15b30bf4"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Customer Data Architecture (CDA)",
+  "slug": "customer-data-architecture-cda",
+  "em_slug": "customer-data-architecture-cda",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_egorr3n1"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/674cdc21-c02c-4416-8588-3eda33ffe9e2"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increase in sales/Revenue",
+    "Cost Savings/Takeout (Media Wast)",
+    "Ways of working (efficiency)"
+  ],
+  "description": {
+    "description": "The CDA, enables near real-time, audience-centric marketing and personalization across channels by leveraging integrated customer data to drive over 20 marketing use cases. Our messaging is “own your tech + data in privacy-safe environment to drive meaningful marketing outcomes” has resonated well with the Top G2000 (Fortune Global 2000) clients.",
+    "short_description": "Accenture co-developed CDA with Google, as an over-the-the-top solution for marketers and IT teams to leverage their 1P data to orchestrate onsite and paid media experiences.",
+    "use_case": "Understanding your Customer Data_x000D_\n360-View of Customer_x000D_\nInsights Democratization_x000D_\nPersonalized Marketing_x000D_\nMarketing Spend Optimization_x000D_\nOmni Channel Frequency Mgt_x000D_\nMMM_x000D_\nAttribution Modeling_x000D_\neComm Product Recos & Promos_x000D_\nLifetime Value Optimization_x000D_\nChurn/Funnel Abandonment_x000D_\nPropensity to Convert _x000D_\n1:1 Content Personalization_x000D_\nContinuous Experimentation_x000D_\nTrend Spotting_x000D_\nSentiment Analysis_x000D_\nAccelerating Qualification & Innovation_x000D_\nReal-time Journey Orchestration_x000D_\nReal-time Data Science _x000D_\nCross-brand Consumer Genome"
+  },
+  "contacts": {
+    "owner": "satish.ramamoorthy@accenture.com",
+    "poc": "lauren.krohn@accenture.com;vinay.kumar.a.singh@accenture.com",
+    "sponsor": "todd.taplin"
+  },
+  "solutions": [
+    "automotive-omnichannel-experience",
+    "brand-creative",
+    "intelligent-marketing-performance"
+  ],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "93fc6aef-2e5f-45a9-b9c7-e44638c206c3"
+  }
+}

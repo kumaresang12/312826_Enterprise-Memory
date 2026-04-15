@@ -1,0 +1,62 @@
+{
+  "name": "mySecurity for Applications: Intelligent Application Security Platform",
+  "slug": "mysecurity-for-applications-intelligent-application-security-platform",
+  "em_slug": "mysecurity-for-applications-intelligent-application-security-platform",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/collection.aspx?b=f19b1bcb-ad31-ea11-8187-0a360102099e"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_eefdzgxr"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/df6a0dff-5ab3-4b01-b7f1-aa7e13ed412e",
+    "product_roadmap": "https://ts.accenture.com/:p:/r/sites/mySecurityStatusandReporting/Shared Documents/Status/Status Reporting/mySecurity Asset Monthly Update- March meeting.pptx?d=w8ce29fa1167242679e77142a9cf5c125&csf=1&web=1&e=kpmrK9"
+  },
+  "client_stories": [
+    {
+      "client_name": "CIO",
+      "title": "Internal",
+      "description": "Accenture CIO manages 700+ apps used daily by 700K+ global employees. Cost Savings $18.4M+ (80+ FTE effort saved).",
+      "url": "https://mediaexchange.accenture.com/media/t/1_1ieu3xkm"
+    }
+  ],
+  "benefits": [
+    "Reduced remediation effort by 10-13 hours per app",
+    "Reduced time to detect vulnerabilities by 30-50x",
+    "Automated remediation (Java and .Net Languages) up to 90% coverage",
+    "Improved efficiency via orchestration from 40-60%"
+  ],
+  "description": {
+    "description": "A collection of assets to manage security testing of applications at scale. All the assets are integrated into a cloud hosted (AWS) platform. The features include application testing automation and abstraction from testing technology, automated false positive analysis, automated remediation advice, results correlation and prioritization, data enrichment for additional insights and prioritization, dashboards and reporting (integration with data analytics systems). In this version enhanced by interactive bots automating tasks like lightweight threat modeling (ARCBot), specific penetration testing use cases (PenBot), advisory to devs on false positive analysis and remediation/mitigation (CodeBot).",
+    "short_description": "Intelligent application security platform for application security testing orchestration, correlation, remediation, posture management and abstraction at scale, enhanced by genAI to provide next gen remediation automation and advisory. ",
+    "use_case": "<p>This platform helps the following team/roles in a client set up:</p><ol><li>Security/Compliance Office: Ease of running application security at scale with advantage of automated orchestration and automated triaging, the results get automatically cleaned and priortised. Reports from different scanning types gets consolidated to provide a nice view application security posture.</li><li>DevOps/DevSecOps: Ease of integrating with any devops platform to run application security in the pipeline as part of feature development. The simple architecture takes away otherwise complex process to integrate scanning tools in pipeline.</li><li>Developers: Application teams get the priortised and filtered list right into the ALM tools they use for regular sprint/work planning. The false positives are automatically removed and they need to only focus on the true positive vulnerabilities. The auto-remediation capabilities help fix the vulnerabilities automatically in most cases letting developers focus on core feature development. This along with the security training module help prevent vulnerabilities getting created in the first instance.</li></ol>"
+  },
+  "contacts": {
+    "owner": "karel.kohout@accenture.com",
+    "poc": "jyoti.hotte@accenture.com;richard.b.levine@accenture.com;silke.t.larson@accenture.com;sushree.r.behera@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "application-transformation",
+    "cybersecurity",
+    "smart-connected-products-services",
+    "software-defined-vehicle"
+  ],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "c8ee79f7-646a-4250-a8ed-5fecc2d44866"
+  }
+}

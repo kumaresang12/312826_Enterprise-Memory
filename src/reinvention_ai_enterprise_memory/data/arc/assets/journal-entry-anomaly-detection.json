@@ -1,0 +1,56 @@
+{
+  "name": "Journal Entry Anomaly Detection",
+  "slug": "journal-entry-anomaly-detection",
+  "em_slug": "journal-entry-anomaly-detection",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/WZBuF2lYwbHyjvPno8mCtU/IFO---HA?type=design&node-id=3070-50368&t=oaHghnn6boOyJGvw-8&scaling=scale-down-width&page-id=3051%3A51176&starting-point-node-id=3051%3A51177&show-proto-sidebar=1&hide-ui=1"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_m2whvbom"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/061896ec-7f56-4791-b70d-a2ec166874fb"
+  },
+  "client_stories": [
+    {
+      "client_name": "An American Healthcare Provider",
+      "title": "AI Driven Anomaly Detection",
+      "description": "An AI-driven anomaly detection system for an American healthcare provider's SAP journal entries. The solution aims to identify and flag high-risk journals and line items, enhancing the efficiency.",
+      "url": "https://kxdocuments.accenture.com/contribution/e29128eb-9a4b-4e68-b73d-57e5c8c150a6"
+    }
+  ],
+  "benefits": [
+    "15%-20% Increase in anomalous journal detection",
+    "15%-20% Improvement in accuracy of account reconciliation process",
+    "10%-20% Prevention of misallocation of funds in the wrong journal",
+    "30%-50% Month end FTE effort for journal validation"
+  ],
+  "description": {
+    "description": "The Journal Entry Anomaly Detection solution is a near real-time/on-demand, data science-based tool designed to score every journal transaction for identifying 9 different anomalies. It aims to reduce journal validation effort, pre-close analysis effort, flux analysis effort, and potential open items._x000D_\n_x000D_\nThis solution can be used by accounting teams to perform anomaly detection and pattern recognition on large volumes of historic and real-time journal data. It leverages advanced computational techniques and an advanced rule engine to detect accounting policies and rules._x000D_\n_x000D_\nThe solution identifies anomalies such as unusual amounts, text, currency, document type, and account behavior, missing transactions and duplicate journals. It also detects missing accruals, validates journal backups, and integrates accounting standards._x000D_\n_x000D_\nThe solution addresses several client problems, including reducing the effort required for journal validation, pre-close analysis, and flux analysis. It also helps in identifying and reducing potential open items, ensuring more accurate and efficient accounting processes._x000D_\n_x000D_\nThe Journal Entry Anomaly Detection solution stands out due to its ability to perform near real-time anomaly detection and pattern recognition on vast amounts of data. Its advanced Rule Engine and AI-ML capabilities, along with the integration of accounting standards, make it a comprehensive tool for clients. The solution can be customized for individual client needs, including client choice of ERP system.",
+    "short_description": "Journal Entry Anomaly Detection is an AI-ML solution enhancing accounting productivity by flagging anomalous entries and probable open items. It detects 9-10 anomalies, allowing RTR teams to improve balance sheet accuracy and save analysis time.",
+    "use_case": "<p><span style=\"color:black;\"><strong>Current Problem statement</strong></span></p><p>•<span style=\"color:black;\">Journals posted to SAP throughout the monthly period</span></p><p>•<span style=\"color:black;\">FTEs examine all journals during reconciliation at the end of each month</span></p><p>•<span style=\"color:black;\">100-150K journals posted per period</span></p><p>•<span style=\"color:black;\">800K-1M line items posted per period</span></p><p><span style=\"color:black;\"><strong>AI Solution</strong></span></p><p>•<span style=\"color:black;\">Detect anomalous <strong>line items </strong>in journal entries as they are posted to SAP</span></p><p>•<span style=\"color:black;\"><strong>Flag high risk journals </strong>containing anomalous line items</span></p><p>•<span style=\"color:black;\"><strong>Flag low risk journals </strong>that contain purely low risk transactions</span></p><p><span style=\"color:black;\"><strong>Results</strong></span></p><p>•<span style=\"color:#A212FF;\"><strong>Risk Identification</strong></span></p><p>•<span style=\"color:black;\">Anomaly models flag up to <strong>1500 anomalous journals per period</strong>, from a total of 100K -150K journals posted per period (riskiest 1% of journals)</span></p><p>•<span style=\"color:black;\">Anomaly models flag up to <strong>2000 anomalous line items per period </strong>from a total of 800K – 1M line items added per period (riskiest 0.2% of line items)</span></p><p>•<span style=\"color:black;\">Assumes flagging a maximum of ten anomalous line items per journal</span></p><p>•<span style=\"color:black;\">Line-item flagging would increase by 50% if this configurable filter is removed</span></p>"
+  },
+  "contacts": {
+    "owner": "vijay.desai@accenture.com",
+    "poc": "aaron.levine@accenture.com;monali.more@accenture.com;vaibhav.arun.zaveri@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "32e7ad5d-0e62-4fd4-ac2a-4887062c996e"
+  }
+}

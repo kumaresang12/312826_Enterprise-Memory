@@ -1,0 +1,52 @@
+{
+  "name": "Model Switchboard",
+  "slug": "model-switchboard",
+  "em_slug": "model-switchboard",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "demo.modelswitchboard.accentureanalytics.com",
+        "url": "https://demo.modelswitchboard.accentureanalytics.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_874z5r9a/"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/ce9b2cd9-fd1e-42a1-99fd-5f38bf76056c",
+    "press_release": "https://newsroom.accenture.com/news/2023/accenture-launches-specialized-services-to-help-companies-customize-and-manage-foundation-models",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/a9839a97-913b-4950-bafc-ec94f88d35ea",
+    "additional_docs": "https://collections.accenture.com/collections/576269f4-66b4-4a95-8efa-8390c223ddbb"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Compliance and Governance:_x000D_\nThe model switchboard facilitates access to pre-approved models while integrating security and Responsible AI (RAI) controls._x000D_\nIt supports usage tracking and monitoring, offering visibility and control over spending._x000D_\nThis ensures that enterprises can maintain compliance with regulatory requirements.",
+    "Complexity in Model Decisioning:_x000D_\nThe model switchboard can simplify the selection process among several options by automating decision metrics and reducing the need for long experimentation periods._x000D_\nIt ensures consistency in decision metrics and provides clear domain validation standards, helping enterprises make more informed decisions.",
+    "Lower cost of ownership for GenAI apps:_x000D_\nclients about to create tens of apps would only use one OpenAI-compatible endpoint, which guarantees minimal integration cost, extreme configurability, low code complexity, and seamless switching - all of that with zero lock-in",
+    "Reliability of LLM Operations:_x000D_\nThe model switchboard improves the reliability of operations by addressing issues such as latency, load balancing, rate limits, and capacity planning._x000D_\nBy dynamically switching between models based on current load and performance metrics, it enhances overall system stability and responsiveness."
+  ],
+  "description": {
+    "description": "Model Switchboard is an Accenture asset to help companies manage and optimize the use of foundation models._x000D_\n- Proprietary Model Switchboard can flex to the right model based on cost, accuracy or business context._x000D_\n- Enables services to customize the use of large-language models (LLMs) for specific use cases and proprietary data sources for greater impact._x000D_\n_x000D_\nModel Switchboard can be deployed to a client’s chosen cloud environment, on premises, or hosted by Accenture AIP. It enables routing of LLM calls originating from GenAI applications to one of the many LLMs based on user-defined policies or dynamic routing capabilities. New applications and models can be onboarded through a simple API, where users can take advantage of a robust prompt library of tested and reliable use case and industry defined prompts._x000D_\n_x000D_\nModel Switchboard aims to encourage users to:_x000D_\n- Explore: Users and use case owners can survey and discover pre-approved and certified LLM models for specific use cases _x000D_\n- Decide: Test and compare models across multiple prompts on qualitative and quantitative parameters and configure the optimal model setup_x000D_\n- Infer: Dynamically route queries to the optimal LLM model, based on the configured preferences or criteria with the embedded Martian module_x000D_\n- Govern: Embed and configure enterprise benchmarks and controls to monitor for access, security, cost, usage, energy, and many other rules_x000D_\n_x000D_\nAccenture's Model Switchboard will help our clients minimize their cost of operation, control operational risk in GenAI applications, and observe and optimize their model portfolio in real time. Model Switchboard is more than a technology intervention it is a people enablement tool to provide enterprise AI solutions._x000D_\n_x000D_\nModel Switchboard will be installed with Accenture’s AI Control Plane, which further enables monitoring and control of connected tenant applications and LLMs. This includes support for budgeting, RAI guardrails, access control, and more.",
+    "short_description": "Model Switchboard v2.2 (202508)_x000D_\n_x000D_\nThis version is ready for client deployment but is still in development. Check in the with enablement team for additional information.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "paolo.compieta@accenture.com",
+    "poc": "anand.saranath.sr@accenture.com;colemann.omalley@accenture.com;dean.a.sauer@accenture.com;devayani.v.deosthali@accenture.com;donna.lewin@accenture.com;kanishk.santoshi@accenture.com;sambaran.dutta@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "b8f76b8b-63ad-4bd5-a22c-8df39f559592"
+  }
+}

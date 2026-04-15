@@ -1,0 +1,45 @@
+{
+  "name": "Sustainability ESG GRI 300 Assessment",
+  "slug": "sustainability-esg-gri-300-assessment",
+  "em_slug": "sustainability-esg-gri-300-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0FBeS9UVU5QcGc2QndLRHM0bUltTzl6MmVPcHp0bWgyRjZyWWZNV3o4PQ=="
+      }
+    ],
+    "microsite": "https://mydiagnostic-portal.accenture.com/Gallery?group=27&item=80E4FC34-FDCF-4A0B-A4AB-03C50A552FBE"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Monitor organization’s sustainability performance and identify areas in which companies can enhance their performance"
+  ],
+  "description": {
+    "description": "The GRI Standards enable any organization to understand and report on their impacts on the economy, environment and people in a comparable and credible way, thereby increasing transparency on their contribution to sustainable development._x000D_\nThe Environment Series comprises following disclosures: Materials, Energy, Water and Effluents, Biodiversity, Emissions, Waste and Supplier Environmental Assessment._x000D_\nOrganizations can undertake the GRI 300 assessment to assess their environmental sustainability performance and identify areas in which they lag and lead and thereby enhance their overall performance.",
+    "short_description": "The ESG GRI 300 assessment helps assess compliance to internationally established regulatory standards for economic, environmental and social disclosures",
+    "use_case": "The Assessment is meant for organizations which aim to enhance their environmental sustainability performance and improve transparency in their disclosures to gain the trust of stakeholders including shareholders, employees, customers, community, policy makers, capital markets, etc."
+  },
+  "contacts": {
+    "owner": "surbhi.shridhar@accenture.com",
+    "poc": "nabila.rumane@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "energy-transition-decarbonization-solutions",
+    "intelligent-work-and-asset-management-for-utilities",
+    "sustainability-measurement-analytics-performance",
+    "sustainability-strategy"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "93836e04-7dbf-4421-ab45-10612069b3c3"
+  }
+}

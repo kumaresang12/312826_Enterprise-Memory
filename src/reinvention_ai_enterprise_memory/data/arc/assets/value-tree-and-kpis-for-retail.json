@@ -1,0 +1,65 @@
+{
+  "name": "Value Tree and KPIs for Retail",
+  "slug": "value-tree-and-kpis-for-retail",
+  "em_slug": "value-tree-and-kpis-for-retail",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "BPM Navigator",
+        "url": "https://bpmnavigator.accenture.com/Pages/kpi.aspx?SegmentId=282"
+      },
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/0QotrI0B4wnDl-x3aRzR"
+      },
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/collections/69f898b4-8470-4894-aeb8-c2752ce36cef"
+      },
+      {
+        "label": "Asset Data Hub",
+        "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Retail&fatype=ValueDriver&segmentname=Fashion%20%26%20Luxury"
+      },
+      {
+        "label": "Asset Data Hub",
+        "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Retail&fatype=ValueDriver&segmentname=Grocery"
+      },
+      {
+        "label": "Asset Data Hub",
+        "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Retail&fatype=ValueDriver&segmentname=Integrated%20Retail"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Value trees and KPIs can be used to understand how various Accenture business capabilities influence value drivers and help achieve a client's strategic objective.",
+    "Value trees help pinpoint which drivers to focus on by revealing gaps against benchmarks, enabling sharper strategic decisions.",
+    "Simplifies Communication: Provides a visual representation that is easy to explain to stakeholders",
+    "Structured Thinking: Breaks down broad objectives into sub-components (e.g., Revenue → Volume × Price) and helps teams understand how individual elements contribute to the whole."
+  ],
+  "description": {
+    "description": "Value trees document the relationship between the client’s strategic objectives, value drivers, value levers and key metrics through a hierarchical structure. Value trees are used to support business case development by identifying value drivers associated with a client's strategic objectives. The asset also helps in tracking overall value generated through Accenture initiatives by measuring performance of relevant KPIs against industry benchmarks / targets.Key Performance Indicators (KPIs) are types of Metrics which measure progress towards key business goals.",
+    "short_description": "Contains value drivers, value levers and KPIs consolidated and developed by SMEs aligned to Industry, Function and Services.",
+    "use_case": "<ul><li><span style=\"color:black;\"><strong>Business case development</strong>: Value trees support business case development by identifying value drivers associated with a client’s strategic objectives</span></li><li><span style=\"color:black;\"><strong>Value tracking</strong>: Value trees can help in tracking overall value generated through Accenture initiatives by measuring performance of relevant KPIs against industry benchmarks / targets</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "david.m.pugmire@accenture.com",
+    "poc": "aditi.be.sharma@accenture.com;k.peshin@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "customer-centric-supply-chain-ccsc-for-retail",
+    "retail-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Value Trees & KPIs",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "30893f0a-0c10-4571-af0c-34e8bde6d26c"
+  }
+}

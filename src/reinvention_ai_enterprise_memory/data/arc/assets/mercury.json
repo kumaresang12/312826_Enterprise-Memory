@@ -1,0 +1,41 @@
+{
+  "name": "Mercury",
+  "slug": "mercury",
+  "em_slug": "mercury",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "github.com",
+        "url": "https://github.com/Accenture/mercury"
+      }
+    ],
+    "microsite": "https://in.accenture.com/cloudnative/mercury/"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Make Java the best programming language with full integration of preemptive multitasking, coroutine and suspend function to build high performance composable functions.",
+    "Reduce development effort with easy to use in-memory and network event systems."
+  ],
+  "description": {
+    "description": "Reactive programming is important and doing it right would improve application performance dramatically. However, reactive programming is not intuitive, and Java is perceived as lacking behind modern programming languages such as GoLang and Node.js. Java 19 is closing that gap with the \"Virtual Thread\" feature that supports \"cooperative multitasking comparable to coroutine in GoLang. _x000D_\n_x000D_\nIn Mercury version 3, we bring coroutine and suspend functions to current Java versions (1.8 and above) before Java 19 becomes mainstream. This allows developers to combine preemptive multitasking, cooperative multitasking and async/await into a single application that yields the highest performance without complexity of reactive programming. i.e. you can easily define a function as a coroutine with one line of annotation and your RPC call would become nonblocking._x000D_\n_x000D_\nAs an event-driven framework, Mercury provides platform abstraction layer for in-memory and network event stream systems. Pub/Sub are done behind the curtain. The developer can write simple non-blocking sequential code in each composable function, and you can wire them together to run as a single application._x000D_\n_x000D_\nIn addition to traditional pub/sub for digital decoupling among domains, your applications can handle real-time events for request-response (RPC), drop-n-forget, callback, pipeline, workflow and streaming._x000D_\n_x000D_\nUnder the hood, Eclipse Vertx is used as the in-memory event system and Kotlin is used for coroutine and suspend functions. For network event streams, Kafka, ActiveMQ, Hazelcast and TIBCO are encapsulated as 'cloud-connectors'._x000D_\n_x000D_\nYou can use your favorite frameworks and tools with Mercury. For example, Spring Boot. However, for even lighter weight deployment such as AWS lambda, you can use Mercury as an application server without the weight of Spring Boot. It provides a non-blocking high performance REST automation so you can write REST endpoints without code.",
+    "short_description": "Reference implementation of composable event driven microservices. Enhance Java to be at par with modern programming languages such as GoLang and Node.js, adding coroutine and suspend functions to make code easier to read, test and deploy.",
+    "use_case": "National Pricing System 2.0 for Kaiser Permanente where Mercury is used as an accelerator for offshore teams to write event-driven microservices that perform complex rating calculations for underwriters."
+  },
+  "contacts": {
+    "owner": "eric.law@accenture.com",
+    "poc": null,
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "953680e0-0efd-4ee3-a43e-154f16285c29"
+  }
+}

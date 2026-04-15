@@ -1,0 +1,39 @@
+{
+  "name": "EV 360 - Customer Propensity Analyzer",
+  "slug": "ev-360-customer-propensity-analyzer",
+  "em_slug": "ev-360-customer-propensity-analyzer",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d8b47dbe-640d-4f11-950a-b374759fe6ae"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "An All-Encompassing vista of customer spanning multiple dimensions, which identifies the customer’s propensity to purchase an EV based on a multitude of Financial, Demographic, Auto, Educational, Occupational dimensions_x000D_"
+  ],
+  "description": {
+    "description": "Trigger personalized marketing campaigns targeting specific customers who are most likely to purchase an EV_x000D_\nA snapshot of the EV customer’s personas vis-à-vis Internal Combustion Engine vehicles_x000D_\nKey Factors that contribute towards elevating the consideration for EV purchase_x000D_\n",
+    "short_description": "An All-Encompassing vista of customer spanning multiple dimensions, which identifies the customer’s propensity to purchase an EV based on a multitude of Financial, Demographic, Auto, Educational, Occupational dimensions_x000D_\n",
+    "use_case": "<p><span style=\"color:black;\">Trigger personalized marketing campaigns targeting specific customers who are most likely to purchase an EV</span></p><p><span style=\"color:black;\">A snapshot of the EV customer’s personas vis-à-vis Internal Combustion Engine vehicles</span></p><p><span style=\"color:black;\">Key Factors that contribute towards elevating the consideration for EV purchase</span></p>"
+  },
+  "contacts": {
+    "owner": "ramkishore.mellam@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;shiva.b.shankar@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "7e4acc45-1238-4394-b9d8-820c5898c0c6"
+  }
+}

@@ -1,0 +1,297 @@
+{
+  "slug": "digital-inside-sales",
+  "name": "Digital Inside Sales",
+  "uid": "22f61c2f-27b8-486a-b1c6-12e8f0a1c8a0",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/22f61c2f-27b8-486a-b1c6-12e8f0a1c8a0/preview-briefcase?mode=reader",
+  "last_modified": "2025-07-14",
+  "journey_title": "Omnichannel Growth for Service Providers Asset-led Journey",
+  "industries": [
+    "Automotive",
+    "Chemicals",
+    "Comms & Media",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Industrial",
+    "Life Sciences",
+    "Retail",
+    "Software & Platforms"
+  ],
+  "services": [
+    "Consulting",
+    "Operations",
+    "Song",
+    "Technology"
+  ],
+  "offerings": [
+    "Full Cycle Sales"
+  ],
+  "experts": [
+    "sri.narasimhan@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "jose.a.goncalves@accenture.com",
+    "ilaria.tiezzi@accenture.com",
+    "agata.u.janczak@accenture.com",
+    "mia.eppler@accenture.com",
+    "c.hergesell@accenture.com",
+    "tameron.ricker@accenture.com",
+    "nicole.e.gehring@accenture.com",
+    "emily.m.fannon@accenture.com",
+    "bassel.abushaban@accenture.com",
+    "jeffrey.s.gibson@accenture.com",
+    "michael.d.buckles@accenture.com",
+    "steve.kerho@accenture.com",
+    "shawn.d.meyer@accenture.com",
+    "charles.dimier@accenture.com",
+    "sean.m.bani@accenture.com",
+    "brett.gentzel@accenture.com",
+    "julio.bezerra@accenture.com",
+    "dash.rothberg@accenture.com",
+    "alain.stephan@accenture.com",
+    "mohamed.beshir@accenture.com",
+    "j.dawson@accenture.com",
+    "rodrigo.alvarez@accenture.com",
+    "sara.porter@accenture.com",
+    "edward.a.rodriguez@accenture.com",
+    "shivi.shelley@accenture.com",
+    "erik.j.sandquist@accenture.com",
+    "ryan.m.schroeter@accenture.com",
+    "juan.iglesias.caride@accenture.com",
+    "andrei.razov@accenture.com",
+    "amiya.sinha@accenture.com",
+    "pawan.sachdeva@accenture.com",
+    "les.abernethy@accenture.com",
+    "rick.roberts@accenture.com",
+    "emmeline.cardozo@accenture.com",
+    "sophie.wilson@accenture.com",
+    "puja.khurana@accenture.com",
+    "frederique.schmitt@accenture.com",
+    "simone.morandi@accenture.com",
+    "truly.pompei@accenture.com",
+    "karla.g.gallardo@accenture.com",
+    "anupam.a.mohapatra@accenture.com",
+    "nival.ramkelwan@accenture.com",
+    "nan.chin@accenture.com",
+    "adam.m.koblenz@accenture.com",
+    "c.simpson@accenture.com",
+    "amit.x.kumar@accenture.com",
+    "amit.ahluwalia@accenture.com",
+    "tsvetomira.hristova@accenture.com",
+    "fan.ishii@accenture.com",
+    "anuj.saraf@accenture.com",
+    "monica.frigerio@accenture.com",
+    "eleanor.scott@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/22f61c2f-27b8-486a-b1c6-12e8f0a1c8a0/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Accenture generative AI for customer growth survey, 2023",
+      "url": "https://kxdocuments.accenture.com/contribution/2fcc09a5-643a-4b98-8569-faffd30af50c",
+      "source": "STCSuite"
+    }
+  ],
+  "asset_summary": {
+    "total": 5,
+    "by_category": {
+      "Foundation Assets": 2,
+      "Solution Specific Assets": 2,
+      "Delivery Platforms": 1
+    },
+    "genai_count": 2,
+    "featured_count": 2
+  },
+  "assets": [
+    {
+      "name": "BPM Assets for Song",
+      "uid": "3ecf6ad0-86e1-4d35-8b30-340525b05480",
+      "category": "Foundation Assets",
+      "sub_category": "Business Process Models (BPM)",
+      "is_featured": false,
+      "offerings": [
+        "Full Cycle Sales"
+      ],
+      "links": {
+        "LOM for Sales": "https://accenturebpmassets.mavimcloud.com/Portal/Topics?webdcv1=w335d3174144c3236640v234004&view1=Chart&source1=d3174144c3236642v234004&page1=0&webdcv2=w335d3174144c3236641v234004&view2=Chart&source2=d3174144c3236704v234004&page2=0&maximize=false&latest=true&focus=false"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?function=Marketing&fatype=Canvas&entityid=9732f16e-f27c-436a-82af-b9e9afa3df05&lomoverlay=yes"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?function=Sales&fatype=Canvas&entityid=722c61ae-d990-45c4-8f25-22d441a55d0f&lomoverlay=yes"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "richa.c.pandey@accenture.com;sneh.k.srivastava@accenture.com;subhasri.behera@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Value Tree and KPIs for Song",
+      "uid": "2325179a-32ed-4047-bd5b-99be73097361",
+      "category": "Foundation Assets",
+      "sub_category": "Value Cases (Value Trees, KPIs, EVI)",
+      "is_featured": false,
+      "offerings": [
+        "Full Cycle Sales"
+      ],
+      "links": {
+        "Value Tree for Song": "https://collections.accenture.com/collections/9f221a51-315b-4b6b-83d0-2b4fdf9f8129"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/kpi.aspx?SegmentId=96"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/searchResult/d7tok4sBZ_gyP8QFBzWK/bm"
+          },
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/9f221a51-315b-4b6b-83d0-2b4fdf9f8129"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?fatype=ValueTreeFull&segmentname=Service"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?function=Customer&fatype=ValueDriver"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "david.m.pugmire@accenture.com",
+        "poc": "aditi.be.sharma@accenture.com;k.peshin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Agentic B2B Sales Reinvention",
+      "uid": "791648b5-b7db-43cd-8b4a-0abcb88f82a7",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Enterprise Platforms",
+      "is_featured": true,
+      "offerings": [
+        "Full Cycle Sales"
+      ],
+      "links": {
+        "Demo": "https://mediaexchange.accenture.com/playlist/dedicated/1_n7k7xzzm/1_j5fjznzq",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/414106b8-ebf6-42f2-859a-52724c16696c"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "myaccenture.my.salesforce-sites.com",
+            "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Functional Plays&assetName=B2B Sales"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_n7k7xzzm/1_j5fjznzq"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/414106b8-ebf6-42f2-859a-52724c16696c",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/76a959e0-5040-4d6e-8f21-02fcb3008b2b",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/1bc623ae-1d53-4392-9577-dbeea4be65cd"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sharad.deshpande@accenture.com",
+        "poc": "andrei.razov@accenture.com;bhaskar.reddy.pota@accenture.com;brice.rey-herme@accenture.com;carly.hughes@accenture.com;hannah.mcgroder@accenture.com;manoj.b.kumar.mishra@accenture.com;michael.d.buckles@accenture.com;simanta.chakladar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Full Cycle Sales"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Sales Services and Operations",
+      "uid": "9aa66172-9ceb-4732-b82a-11bece680ffd",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": true,
+      "offerings": [
+        "Full Cycle Sales"
+      ],
+      "links": {
+        "Demo Link": "https://www.youtube.com/watch?v=BtV_3U32Imc",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/ed607d0f-cd41-4b47-9968-f41ecf412a8f"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/fTGFBGX5UrglZVfZ5MMGOc/Synops-Sales-Operations?page-id=1%3A12456&node-id=2316-53110&viewport=3464%2C8755%2C0.59&t=V7bsUWAcmbK6KWYn-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A12458&hide-ui=1"
+          },
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/HOXfcWGya2E3XAjJ3lDo2A/SS-Inside-Sales?page-id=0%3A1&type=design&node-id=0-40702&viewport=11952%2C8086%2C0.38&t=0WRQXodL0ms3E4xW-8&scaling=scale-down-width&starting-point-node-id=0%3A40702&hide-ui=1"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/fTGFBGX5UrglZVfZ5MMGOc/Synops-Sales-Operations?page-id=1%3A12456&node-id=1-12494&viewport=3464%2C8755%2C0.59&t=V7bsUWAcmbK6KWYn-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A12458&hide-ui=1"
+          }
+        ],
+        "microsite": "https://in.accenture.com/accentureoperations/old-sell-deliver/salesserviceoperations/",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/c337eb35-4123-4e67-9db4-152df1280257"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "venugopal.prabhu@accenture.com",
+        "poc": "rakesh.ganesh@accenture.com;srikanth.narayanan@accenture.com;suman.pr@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Cloud-Native Automation System (CNAS) - Smart Network Planning and Deployment",
+  "slug": "cloud-native-automation-system-cnas-smart-network-planning-and-deployment",
+  "em_slug": "cloud-native-automation-system-cnas-smart-network-planning-and-deployment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/565f5fff-a57a-4f16-a397-3067ef7aae16"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/bed77d83-326b-4802-992c-faeb9bafd9fc"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_rezoavlf"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/16d0fe6a-5887-47e9-bb23-42376a481c42"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduction in average construction time (from 12 to 6 months per municipality)",
+    "Speedy Implementation of a new fibre-based networks including “the-last-mile” for residential customers",
+    "Increase in system update accuracy from 50% to 95%",
+    "Increase in percentage of on-time construction from 9% to 95%",
+    "Increase first time right acceptance from 24% to 90%"
+  ],
+  "description": {
+    "description": "It provides E2E Network deployment Orchestration with Network Design and Build acceleration across 4G/5G Fiber and Radio Networks. The capabilities include Network & Capex Planning, Network performance management, Network Optimization, Network acceptance, site survey & Acquisition, Permit Management, Network Migration, Decommissioning, Digital Twin/Walk-in and Field Force transformation.",
+    "short_description": "Supports and automates a cost-based/ROI-based deployment of 5G and FTTH architecture with data-driven analysis and pervasive automation",
+    "use_case": "RF planning, high-level (HLD) and low-level design (LLD_x000D_\nRAN demand and site planner, Benchmarking & Business Case_x000D_\n (Access Network, Edge, Transport, Power, Space & Cooling)_x000D_\nRAN site selection & preliminary cost identification _x000D_\nRAN equipment design, configuration and implementation_x000D_\nAutomated RAN Configuration_x000D_\nRAN equipment implementation verification_x000D_\nDeployment planning, orchestration, tracking & dashboards_x000D_\nDeployment analytics and acceleration _x000D_\nSite acquisition and permit management_x000D_\nSite survey, selection, execution, acceptance and turn up_x000D_\nNetwork capital planning (Wireless & Wireline)_x000D_\nNetwork Performance measurement, benchmarking & optimization_x000D_\nNetwork decommissioning decision tool_x000D_\n_x000D_\n_x000D_\n_x000D_\n_x000D_\n_x000D_\n_x000D_\n"
+  },
+  "contacts": {
+    "owner": "karim.attia@accenture.com",
+    "poc": "bojan.rakic@accenture.com;ettore.moroni@accenture.com;nithyanandan.pd@accenture.com;paolo.pasqualucci@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "communications-network-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Draft",
+    "version_uid": "e6138d8e-310c-4d7d-a271-cfb7b1a90483"
+  }
+}

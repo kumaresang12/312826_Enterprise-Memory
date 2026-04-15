@@ -1,0 +1,38 @@
+{
+  "name": "Supplier Risk Management",
+  "slug": "supplier-risk-management",
+  "em_slug": "supplier-risk-management",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/Contribution/93306c57-7314-409c-8673-fbf9bed77558"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increase re-order point accuracy.",
+    "Reduce revenue impact of lost sales.",
+    "Increase in On Time In Full delivery.",
+    "Reduce average lead time.",
+    "Reduction in time to recovery."
+  ],
+  "description": {
+    "description": "This version of the asset is activated on Microsoft Fabric with alerts and recommendations being generated on Insights App powered by Power Platform. Copilot studio is used to develop Gen AI capabilities._x000D_\nHere are the high level technical details of this version of the asset._x000D_\na.\tMigrating Python based AI/ML model to Fabric – Import all codes to Notebook and install the required PySpark libraries._x000D_\nb.\tData ETL and storage - Input data in the form of CSV is uploaded in Fabric One Lake and then cleaned up through python based._x000D_\nc.\tWrite transactional output from Fabric to Dataverse_x000D_\nd.\tBuild alerts and dashboards on the Dataverse tables using Insights App (Power Platform)_x000D_\ne.\tCustom Copilot Bot – Chatbot powered by copilot studio is integrated to Insights App that answers queries on DataVerse tables.",
+    "short_description": "This version of the asset is activated on Microsoft Fabric with alerts and recommendations being generated on Insights App powered by Power Platform. Copilot studio is used to develop Gen AI capabilities.",
+    "use_case": "<p>a)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; PO Risk delay: Modelized frequent operational disruptions at execution level.</p><p>b)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Business rules and Inputs: To qualitatively access events likelihood and input time for disruption for infrequent and big disruption events.</p><p>c)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Demand coverage projection: Given the certain risk over the time, different probability scenarios can be simulated to understand the risk impact considering severity.</p><p>d)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Actions simulations and Optimization: To analyze impact considering risks, but also mitigation actions to identify the best solution.</p>"
+  },
+  "contacts": {
+    "owner": "kumar.majety@accenture.com",
+    "poc": "anna.costa@accenture.com;bradley.k.pawlowski@accenture.com;j.a.ganapathi@accenture.com;jaime.r.lagunas@accenture.com;radhika.seth.pande@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "bb82df59-4f1c-4632-957d-b2711f592fc5"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Integrated ESG-EPM planning",
+  "slug": "integrated-esg-epm-planning",
+  "em_slug": "integrated-esg-epm-planning",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/69746171-abf1-4dd1-8317-3d27bfee1f29"
+      },
+      {
+        "label": "us1a.app.anaplan.com",
+        "url": "https://us1a.app.anaplan.com/a/apps/app/23b2252e-dd25-4009-b996-7e931f09810e/boards/7fe6b6db-d6c9-4c73-965b-440462a9e4a3"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/69746171-abf1-4dd1-8317-3d27bfee1f29"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduction in emissions using proactive measures, scenario modelling & consistent performance monitoring"
+  ],
+  "description": {
+    "description": "Evaluate the financial & emission impact of every business & operational decision and anticipate & adapt to evolving stakeholder expectations & requirements._x000D_\n",
+    "short_description": "Integrate ESG metrics into planning, budgeting & performance management processes_x000D_\n",
+    "use_case": "<p>Leverage client's existing business processes &amp; business drivers and embed it with emission factors to arrive at emissions as an output.</p>"
+  },
+  "contacts": {
+    "owner": "falguni.thakkar@accenture.com",
+    "poc": "devrath.ahuja@accenture.com;jens.laue@accenture.com;madhumitha.a.shankar@accenture.com;pankaj.nagar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "enterprise-performance-management",
+    "intelligent-finance-operations",
+    "sustainability-measurement-analytics-performance"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified",
+    "version_uid": "65b5c471-5ab7-48fc-b1d5-5895c581b726"
+  }
+}

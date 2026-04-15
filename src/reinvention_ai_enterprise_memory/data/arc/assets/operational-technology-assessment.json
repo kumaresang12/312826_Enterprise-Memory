@@ -1,0 +1,41 @@
+{
+  "name": "Operational Technology Assessment",
+  "slug": "operational-technology-assessment",
+  "em_slug": "operational-technology-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa2dHeE1ETEsra2x1UXp2NGFnQ2pUQVZycThOZ2JnS2Jjakg="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Anytime and for anyone who aims to discover their application landscape. Should there be any other project in future when this is in scope, it can be reused. It helps wit discovering applications in various applicaiton capabilities and capture some details of them which may help with scoring maturity, integration and complexity of the applicaitons."
+  ],
+  "description": {
+    "description": "The OT assessment is about recording all the solutions (applications, tools, physical logbooks, etc.) used to enable the plant’s operation. It should take you around 5-10 minutes to provide answers for each recorded application. Please note, that OEM applications are not in scope of the questionnaire, so you do not need to record those.",
+    "short_description": "The OT assessment is about recording all the solutions (applications, tools, physical logbooks, etc.) used to enable the plant’s operation. It should take you around 5-10 minutes to provide answers for each recorded application. ",
+    "use_case": "<p><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">Anytime and for anyone who aims to discover their application landscape. Should there be any other project in future when this is in scope, it can be reused. It helps wit discovering applications in various applicaiton capabilities and capture some details of them which may help with scoring maturity, integration and complexity of the applicaitons.</span></p>"
+  },
+  "contacts": {
+    "owner": "vudaya.bhaskar@accenture.com",
+    "poc": "g.a.manikumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "operational-technology-reinvention-for-mining"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "84944ec4-e6fe-405b-979b-2736ef377d20"
+  }
+}

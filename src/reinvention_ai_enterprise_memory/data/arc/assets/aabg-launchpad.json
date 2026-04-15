@@ -1,0 +1,95 @@
+{
+  "name": "AABG LaunchPad",
+  "slug": "aabg-launchpad",
+  "em_slug": "aabg-launchpad",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "go.accenture.com",
+        "url": "https://go.accenture.com/awslaunchpad"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/0c910a91-f1a2-40fe-9a6e-fc9e432dc2bc"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/18cd7d22-3775-48dc-9c14-519d1938639c"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/4bc06d3d-d1a0-4fb5-adfe-6c61a1ef9686"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/5521e447-c18e-4574-aca0-21566cbf2b94"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/64d4ec93-4be9-4ab8-9adb-a5280a067965"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/7fc5748b-d872-4f4a-a125-86da16bf4df1"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/921111a3-8307-4173-b0ac-8727e8e0f2ec"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/95092e14-d239-4f93-92f1-bcf6ade694af"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/cac56d82-d455-4e36-9f2b-ec369ae86af8"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/f0c75225-566d-41da-bfd7-84f9901ece1e"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/f839801d-3307-4a35-beac-f4a8083da165"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/collection.aspx?b=d6901594-40cf-e911-8183-0a360102099e"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/a3f06b8a-4aac-4b42-86e4-cc0b97911cc2",
+    "product_roadmap": "https://collections.accenture.com/collections/25d49e4b-6f0a-e911-817b-0a360102099e"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Proactively showcase a solution to the client.",
+    "Respond to an RFP with confidence.",
+    "Increase client confidence in the solution."
+  ],
+  "description": {
+    "description": "LaunchPad is an incubator for AABG to develop and enhance​ assets and accelerators in a manner that is driven by client feedback and​ direction. We work with client account teams​ to identify opportunities where AWS solutions would be a fit and work to enhance​ existing assets or build new assets that meet that need and can be shown to both​ that client as well as future clients.​",
+    "short_description": "LaunchPad is an incubator for AABG to develop and enhance​ assets and accelerators in a manner that is driven by client feedback and​ direction.",
+    "use_case": "Comm & Media, High Tech Software & Platforms_x000D_\n_x000D_\nBusiness Process Management for COTS Products, Omni-Channel Customer Experience, Virtual Customer Engagement Tools, Cloud Native Enterprise Service Bus, Campaign Performance Monitoring, Real-Time Insight on Customer, Multi-Channel Contact Center, Asset Tracking_x000D_\n_x000D_\nBanking, Capital Markets, Insurance_x000D_\n_x000D_\nAutomated Lost Card Bot, Next Generation Customer Experience, Digital Customer Onboarding, AI Powered Speech Analytics, Voice Authentication, Data Lake & ETL, Enhanced Telephone based Brokerage, Advanced Customer Experience, E2E Digital Banking, Portfolio Optimization, Insurance Claims Processing_x000D_\n_x000D_\nHealth & Public Services_x000D_\n_x000D_\nIdentity solutions for clinicians, Audit Efficiency, Security Compliance Standards, Customer Data Insight, Customer Call Centers, Data Analytics Platform, License Processing, Virtual Visit Platform_x000D_\nFile Management, Remote Monitoring of High-Risk Individuals by Police Force, Voting System, Digital Accessibility, Digital Tax Agency, Data Driven Insight to Reduce Crime_x000D_\n_x000D_\nConsumer Goods, Retail and Industrial_x000D_\n_x000D_\nMachine Learning POS Monitoring, Data Lakes and ETL, Connected Construction, Connected Ports, High Performance Computer for Engineers, Data Architecture and Visualization, Predicting Service, Cycles of Ship Engines and Power Turbines, Automated Bar for Venue Operator, Automated Voice Based Order Acquisition, Real-Time Customer Insights_x000D_\n_x000D_\nMobility and Travel_x000D_\n_x000D_\nData Analytics Platform, Cloud Native CMS Platform, Guest Safety, Customer Loyalty using, Blockchain, Predicting customers before arriving to Airport, Call Center of Future, CRM, Track and Trace_x000D_\n_x000D_\nEnergy and Natural Resources_x000D_\n_x000D_\nVegetation Management, Call Center Modernization, Field Equipment Inspection, Speech Analytics, Trading Decision Support, Document Text Analysis, Insights about supplier_x000D_\n_x000D_\nUtilities_x000D_\n_x000D_\nDocument Management, Legacy Call Center Migration and SFDC Integration, Next Generation Customer Experience, Interacting with Customer using chatbots"
+  },
+  "contacts": {
+    "owner": "nicolas.j.vargas@accenture.com",
+    "poc": "sreeharsha.bg@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "generative-ai-greater-china"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "d1b60259-2aef-4b6e-835c-6a3c497e56e4"
+  }
+}

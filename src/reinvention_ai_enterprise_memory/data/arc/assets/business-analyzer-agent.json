@@ -1,0 +1,34 @@
+{
+  "name": "Business Analyzer Agent",
+  "slug": "business-analyzer-agent",
+  "em_slug": "business-analyzer-agent",
+  "catalog_links": {
+    "microsite": "https://ts.accenture.com/sites/myWizard/GenWizard/SitePages/Business%20Analyzer.aspx"
+  },
+  "client_stories": [],
+  "benefits": [
+    "One-stop solution for users to seamlessly analyse the requirement documentation and translate it to delivery-ready requirements. Interactions with ALM tools to facilitate publishing and retrieval of data as per need."
+  ],
+  "description": {
+    "description": "The Business Analyzer Agent helps streamline how business requirements are managed throughout their lifecycle. It analyzes Business Requirement Documents (BRDs) to identify ambiguities, supports clarification of those ambiguities, and converts business inputs into detailed requirements. ",
+    "short_description": "The Business Analyzer Agent helps streamline how business requirements are managed throughout their lifecycle. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "supriya.chandramouli@accenture.com",
+    "poc": "h.nisarahmed@accenture.com;sivarama.krishnan.k@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "fb42113a-f257-4171-b90b-b4fc05c57904"
+  }
+}

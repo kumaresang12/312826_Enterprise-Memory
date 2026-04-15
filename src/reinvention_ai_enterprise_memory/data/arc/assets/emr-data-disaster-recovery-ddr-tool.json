@@ -1,0 +1,32 @@
+{
+  "name": "EMR Data Disaster Recovery (DDR) Tool",
+  "slug": "emr-data-disaster-recovery-ddr-tool",
+  "em_slug": "emr-data-disaster-recovery-ddr-tool",
+  "catalog_links": {
+    "microsite": "https://ts.accenture.com/:p:/s/ABGBDigitalHuman/Ed8dKbFSFg5AvjQQqtzqF_UB7RL9WPuHflj-me5iHF2_eQ?e=bghJ8X"
+  },
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "A resilient disaster recovery solution that continuously extracts and backs up essential patient and care operations data from the EPIC system to Google Cloud Platform (GCP). In the event of a disruption, this backup enables rapid recovery and uninterrupted access to patient information, supporting care continuity, reducing recovery time and cost, and strengthening the organization’s overall data resilience and compliance posture_x000D_\n",
+    "short_description": "A resilient disaster recovery solution that continuously extracts and backs up essential patient and care operations data from the EMR system to Google Cloud Platform (GCP)",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sudhindra.k.ghanathe@accenture.com",
+    "poc": "james.a.catan@accenture.com;neha.s.agarwal@accenture.com;prince.a.kumar@accenture.com;sachin.b.ahuja@accenture.com;tanya.l.ehler@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "49cb96e4-e200-4a2c-a908-8fc047e07246"
+  }
+}

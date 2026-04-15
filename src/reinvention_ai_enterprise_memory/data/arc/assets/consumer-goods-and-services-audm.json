@@ -1,0 +1,48 @@
+{
+  "name": "Consumer Goods and Services AUDM",
+  "slug": "consumer-goods-and-services-audm",
+  "em_slug": "consumer-goods-and-services-audm",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace/products/datamodel-details/Ds_GKIsB2KMMqpO2qAfF"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_yidrkkk0"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Properly represent people and organisations when conducting marketing outreach",
+    "Improved data literacy, establish common language and understanding between business and technology",
+    "Organisations can then intelligently address data quality",
+    "Cleaner relationships between data subject areas allows advanced technologies (e.g., Data Science models) to predict / prescribe more targeted outcomes"
+  ],
+  "description": {
+    "description": "A good amount of AUDM models are applicable such as constructs for logistics, purchases, bill of material, supplier performance etc.",
+    "short_description": "A good amount of AUDM models are applicable such as constructs for logistics, purchases, bill of material, supplier performance etc.",
+    "use_case": "<ul><li>Effective product merchandising and placement</li><li>Ways to capture and analyse details of processes to improve efficiencies</li><li>Developing great relationships with all parties including customers, vendors, partners, employees, and stakeholders</li><li>Planning and forecasting models to effectively match supply and demand</li><li>Flexibility to accommodate new business models and methods</li></ul>"
+  },
+  "contacts": {
+    "owner": "amit.chander.gupta@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;shibananda.mishra@accenture.com;timothy.pickering@accenture.com",
+    "sponsor": "amit.chander.gupta"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Data Models (AUDM)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "b8176265-0b41-48ae-bf32-c872abf489d0"
+  }
+}

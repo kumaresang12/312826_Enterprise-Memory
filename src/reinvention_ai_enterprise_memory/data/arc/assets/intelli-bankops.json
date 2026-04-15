@@ -1,0 +1,62 @@
+{
+  "name": "Intelli-BankOps",
+  "slug": "intelli-bankops",
+  "em_slug": "intelli-bankops",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/banking/task-manager/"
+      },
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/U758lNp4xiatsMhZBXxXxC/SS-SynOps-for-Banking?page-id=3%3A1787&type=design&node-id=47-492970&viewport=7237%2C12835%2C0.33&t=nDsjb8ZEdE7uknYM-8&scaling=scale-down-width&starting-point-node-id=3%3A44364&hide-ui=1"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_q4per9hw"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/6ce75d6f-dc01-47ec-a761-e5a5d213ce71",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/e92f2888-336e-41f7-ad94-29e075873a5a",
+    "additional_docs": "https://mediaexchange.accenture.com/channel/Intelli-BankOps%2BVideos%2B%2540%2BSynOps%2Bfor%2BBanking/210365563"
+  },
+  "client_stories": [
+    {
+      "client_name": "Large Italian Bank",
+      "title": "Banking on Innovation: A Leading European Bank Reinvented its Operations to Fuel Growth",
+      "description": "Multi-year collaboration including creation of joint venture",
+      "url": "https://kxdocuments.accenture.com/Contribution/fcc0b59f-03e0-4715-939f-40efc3c6f81f?"
+    }
+  ],
+  "benefits": [
+    "Efficiency: 20-40% improvement in operations efficiency (depending on current manual activities)",
+    "Automation: Limited manual intervention with RPA-powered data and process management",
+    "Delivery: 25-30% reduction in time to close the case.",
+    "Quality: Daily non-value-added tasks handled by bots along with automated reconciliation"
+  ],
+  "description": {
+    "description": "This is a  a group of Banking assets - platform and foundation to enable next gen Future of Operations services within Accenture Operations._x000D_\n_x000D_\nVision Statement: Development of product which is requiring minimal coding. Target is to have 70%-80% configurability for any client deployment._x000D_\n_x000D_\nThe platform has enabled a structured & optimized management for a variety of processes in banking operations. Requests are created based on various ingestion methods, then automatically classified and categorized based on skill, capacity, volumes and customer relevance. Dashboards provide complete control over the team's load and resources, along with providing real-time insights to allow optimal process management at the highest productivity level.",
+    "short_description": "Intelligent Banking Operations Work Orchestraton is a cloud-based platform that orchestrates banking business processes in a multi-domain instance leveraging RPA and AI. It facilitates humanmachine interaction for seamless processing of requests. ",
+    "use_case": "<p>Given: Highly manual, less secure, human error prone, bulky, and less fluid scenario having no real time insight available and requirement to store data periodically.</p><p>Solution: Intelli-BankOps has the ability to provide work orchestration around the specific banking requirements, bringing all stakeholders on a common platform, where all relevant information can be stored, maintained, shared and retrieved as and when required along with data insights with the help of dynamic reports and dashboards.</p>"
+  },
+  "contacts": {
+    "owner": "venkatraman.iyer@accenture.com",
+    "poc": "adarsh.mohan@accenture.com;alankar.sain@accenture.com;amit.w.agarwal@accenture.com;ankita.a.sachan@accenture.com;tushar.abhay.pandey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "441df40b-5d71-4ff7-918d-2f1deb54e07a"
+  }
+}

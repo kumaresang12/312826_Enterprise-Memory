@@ -1,0 +1,47 @@
+{
+  "name": "Accenture Data Conversion Manager for Cloud",
+  "slug": "accenture-data-conversion-manager-for-cloud",
+  "em_slug": "accenture-data-conversion-manager-for-cloud",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/accentureproductsplatforms/hcm-offerings/"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/0008159a-95a0-49e1-9c28-871999ea4a80 ",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/c32da06e-c116-4e2d-bbb4-64605779eed7"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Effort Reduction through automation in the mapping, transformation and load process",
+    "Timeline optimization to ensure adherence to critical milestones throughout the implementation",
+    "Risk mitigation and quality improvement through removal of file-based, complex solutions",
+    "Ease of alignment and review of data conversion design",
+    "Fast and reliable data migration"
+  ],
+  "description": {
+    "description": "Today, customers face the need to transition their landscape to either interim hybrid scenarios or to a full cloud setup. This applies to large business transformations with SAP S/4HANA Public Cloud roll-outs as well as the adoption of cloud based HCM systems, like SAP SuccessFactors or Workday. Traditionally, data migrations have been complex and risky with huge manual configuration and coding effort; typically leading to underestimated effort and prolonged project timelines._x000D_\n_x000D_\nAccenture Data Conversion Manager for Cloud reinvents the migration process utilizing Artificial Intelligence to generate data conversion design and execute data transformations for faster, more intuitive and reliable results.",
+    "short_description": "Accenture Data Conversion Manager for Cloud uses Generative AI to reinvent the migration process and provides a holistic end to end view of the entire data migration.",
+    "use_case": "<p>The application will be used in HR system implementation projects in the SAP environment. The application will primarily be used by Data Conversion Leads of such a project</p>"
+  },
+  "contacts": {
+    "owner": "silvia.struemper@accenture.com",
+    "poc": "damla.bulut@accenture.com;david.gudmundsson@accenture.com;franz.hoellich@accenture.com;margaret.p.b.burns@accenture.com;nina.kruschitz@accenture.com;victoria.fellhauer@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "finance-platform-transformation"
+  ],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "88eb754d-3550-4202-ab9a-c2cfd20d31e7"
+  }
+}

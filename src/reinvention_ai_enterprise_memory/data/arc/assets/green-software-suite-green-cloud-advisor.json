@@ -1,0 +1,61 @@
+{
+  "name": "Green Software Suite - Green Cloud Advisor",
+  "slug": "green-software-suite-green-cloud-advisor",
+  "em_slug": "green-software-suite-green-cloud-advisor",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalZoc29XVkE2a254RHdXTHR0eWZhdHdGVS9OOGNGUFgwVmpCMjE0SlR1Nw%3D%3D"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_tgs3a6v7"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/f9e79bee-939d-42f6-93cb-57dbfd90331c?referrer=https://collections.accenture.com/collection.aspx?b=198a6340-98e0-ea11-b11c-0a0b3d281f9d&tag=Green%20Cloud%20Advisor"
+  },
+  "client_stories": [],
+  "benefits": [
+    "The Green Cloud Advisor module helps articulate, demonstrate, and address the sustainability gap as clients migrate to the cloud._x000D_\nQuantify and operationalize decision making concerning cloud migrations and sustainability, estimating sustainability improvements to help the organization achieve its strategic environmental goals."
+  ],
+  "description": {
+    "description": "Green Cloud Advisor(GCA) helps clients reduce the DC emission footprint and identifies green cloud providers and locations which will provide a roadmap towards emission reduction opportunities_x000D_\nGCA helps create a baseline of the carbon footprint of client Data Centers. It also provides simulation of CO2 reduction potential and total benefits for recommended Green Cloud migration option_x000D_\nThe baseline is based on machine learning algorithm and provides more accurate estimate for On-prem & Cloud emission_x000D_\n",
+    "short_description": "Green Cloud Advisor(GCA) helps clients reduce the DC emission footprint and identifies green cloud providers and locations which will provide a roadmap towards emission reduction opportunities      ",
+    "use_case": "Green Cloud Advisor is designed to embed environmental considerations within overall cloud solutions. It will augment cloud decisions based on economic and environmental benefits. This will help to choose not only the right Green Cloud but also the right green location."
+  },
+  "contacts": {
+    "owner": "akshay.kasera@accenture.com",
+    "poc": "arpan.r.jaiswal@accenture.com;dinesh.devarajan@accenture.com;sanjay.mittal@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "commercial-corporate-banking-transformation",
+    "consumer-goods-services-enterprise-transformation-on-sap-technologies",
+    "core-banking-transformation",
+    "enterprise-transformation-on-oracle",
+    "enterprise-transformation-on-sap-technologies",
+    "green-software-ai-cloud",
+    "high-tech-enterprise-transformation-on-sap-technologies",
+    "infrastructure-engineering",
+    "net-zero-transition",
+    "resilient-supply-chain-networks",
+    "retail-enterprise-transformation-on-sap-technologies",
+    "sustainability-for-h-ps",
+    "sustainability-on-sap-technologies",
+    "utilities-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myNav",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "87c331b1-77e1-4c0f-8722-c750cd285e9c"
+  }
+}

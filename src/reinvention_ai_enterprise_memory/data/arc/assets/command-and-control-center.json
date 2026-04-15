@@ -1,0 +1,40 @@
+{
+  "name": "Command and Control Center",
+  "slug": "command-and-control-center",
+  "em_slug": "command-and-control-center",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_9unacwjp"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/9c9bedee-bd1a-4ed8-89e6-4e82c258678d"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enterprise wide real time visibility and monitoring Streamlined processes and improved business growth_x000D_\nImproved customer trust _x000D_\nProactive actions to avoid hazardous incidents _x000D_\nSystemized adherence to standard protocols"
+  ],
+  "description": {
+    "description": "Digitally reinforce field force for better customer handling and efficient partner mgmt. The USP is integration with FCC for real time visibility and action to lock the entire business unit in case of critical violations. It comes with bundled SoPs for energy retail. Its extensibility to EV and other industries makes it more powerful. _x000D_\n",
+    "short_description": "Command and Control Center : To monitor alerts | alarms generated at the Site and to follow business SOP for each of the alerts | alarm generated.",
+    "use_case": "<p>Price change alerts to the platform, RSP mismatch identification. Helped in compliance of policies&nbsp;</p><p>Pressure temperature monitoring helped to improve safety standards</p>"
+  },
+  "contacts": {
+    "owner": "shridevi.bale@accenture.com",
+    "poc": "pallavi.narayan@accenture.com;prayushi.sharma@accenture.com;rohit.f.bansal@accenture.com",
+    "sponsor": "shridevi.bale"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "7c00c81a-c7eb-404d-89cf-4815fdfc53fc"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Clinical Value Targeting",
+  "slug": "clinical-value-targeting",
+  "em_slug": "clinical-value-targeting",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace//products/insight-details/2040a92c-5ba4-4890-894b-cdb6bf532477"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/00c9eb81-7304-473d-9979-737e24fe19f0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "• Dynamic clinical cost and utilization dashboard with summary views as well as drill-down capabilities (by geography, line of business, provider type, service setting)​_x000D_\n• Updated with most recent industry benchmarks available from Milliman​_x000D_\n• Cost & utilization metrics linked to improvement hypotheses options_x000D_\n• Projected value in cost savings from implementing the hypotheses, based on previous engagements and adjusted for each client size ​"
+  ],
+  "description": {
+    "description": "The Clinical Value Diagnostic Tool provides a thorough, easy-to-read and understandable Interactive Dashboard that analyses KPIs across cohorts and compares against industry benchmarks to identify and quantify medical cost savings for Health Plan clients. This helps in reducing claims paid with no authorization, overbilling, upcoding, etc. Connects the dots between clinical operations and claims payment to “pay as policies allow.",
+    "short_description": "A rigorous, data-driven approach to identifying, quantifying, and realizing medical cost savings for health plan clients.",
+    "use_case": "<p>The idea of Clinical Value Targeting is to look at how a Payer is performing across Industry Standards by using Industry Benchmarks and different Hypothesis that enables cost saving for the client.&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "varsha.b.gupta@accenture.com",
+    "poc": "abhishek.ch@accenture.com;mitchell.b.goldstein@accenture.com;nandini.sachdev@accenture.com;pratyush.cavutur@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "a930961b-a225-45ce-818d-e3d10f609599"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "SAP Industry Solution for Automotive",
+  "slug": "sap-industry-solution-for-automotive",
+  "em_slug": "sap-industry-solution-for-automotive",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/13165186-95b6-4744-88dd-3dc29231640c"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "The Digital Use Cases repository combines ERP, emerging technology, and digital innovations to achieve business value propositions, helping visualize the future scope of Auto use cases by detailing context, challenges and value proposition, day in a life, and LOA for a comprehensive flow",
+    "Decision Framework can be leveraged in the value case and roadmap phase or later in the solution confirmation / blueprint phase of SAP S/4HANA transformation programs and with more efficient business interaction on important decision elements which are immediately elevated and articulated with options to business decision makers.",
+    "End to end scenarios refer to typical processes adopted in the Industrial equipment industry which are described through artifacts that can be leveraged in project delivery with minimal adjustment, therefore accelerating and de-risking the delivery.",
+    "Business Process Blueprint Workshop helps Automotive clients to review the existing end to end business processes and drive standardization with the new Auto SAP S/4HANA features and also decide the Key Design Decisions bringing the most optimal way of processing and ensuring high value realization."
+  ],
+  "description": {
+    "description": "The Automotive Original Equipment Manufacturer (OEM) industry is a critical sector that SAP S/4HANA supports comprehensively with its suite of functionalities tailored to meet the unique demands of automotive manufacturing.. With increasingly complex supply chains and intensifying competition, it supports companies in optimizing operations, enhancing customer satisfaction, driving innovation, and maintaining competitive advantage in a rapidly evolving market landscape. Implementing SAP S/4HANA in the Automotive industry means harnessing the power of the digital core. This process is not merely about adopting software, it involves embracing a paradigm shift towards agility and innovation which is vital for thriving in today's dynamic marketplace._x000D_\n_x000D_\nAccenture's SAP Industry Solution for Automotive provides a comprehensive suite of assets and tools designed for every stage of the client's SAP S/4HANA transformation journey, right from discovery to scaling. By leveraging SAP S/4HANA industry-leading technology and Accenture's expertise, we facilitate transformative change that goes beyond traditional boundaries, unlocking new opportunities and delivering unparalleled value across these industries. The SAP Industry Solution for Automotive Industry includes various jump-start assets across all phases of the project lifecycle.",
+    "short_description": "SAP Industry Solution for Automotive delivers an industry-differentiated, E2E SAP solution. It provides an extensive suite of assets as a jump start, tailored for every stage of the Automotive client's SAP S/4HANA transformation journey.",
+    "use_case": "<p>SAP Industry Solution for Automotive asset spans across all the phases of the transformation journey and can be leveraged for your Automotive clients across sales, solutioning or delivery engagements. These assets accelerate the Automotive client's transformation journey with a Compressed Transformation approach, leveraging SAP S/4HANA to build a digital core faster, more cost-effectively, and delivering business value sooner and throughout the journey.</p>"
+  },
+  "contacts": {
+    "owner": "muthu.ramakrishnan@accenture.com",
+    "poc": "arul.a.arockiasamy@accenture.com;bharathi.v.r@accenture.com;mohanraj.a.natarajan@accenture.com;navin.balaji@accenture.com;s.narayana.murthy@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "industrial-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "3b2314e0-d9f1-49b1-af4d-14abfe79e08e"
+  }
+}

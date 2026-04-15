@@ -1,0 +1,41 @@
+{
+  "name": "NIST Cyber Security Framework Assessment",
+  "slug": "nist-cyber-security-framework-assessment",
+  "em_slug": "nist-cyber-security-framework-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1Jxc3ZlVGZxeFN1UXp3Rk5iZUcwTkdkT1prVGVMNmVZOTI="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "This assessment helps clients evaluate the maturity of their current cybersecurity processes in compliance with the NIST CSF framework. It consists of a collection of questionnaires, each providing an individual maturity score. The results highlight the client's desired status and focus areas for improvement and prioritization."
+  ],
+  "description": {
+    "description": "The purpose of this assessment is for clients to evaluate their current cyber security processes maturity, related to compliance with NIST CSF framework, it is made up of a collection of questionnaires. An individual maturity score will be calculated for each questionnaire. Their desired status in order to provide the client focus areas that they need to look and prioritize.",
+    "short_description": "The purpose of this assessment is for clients to evaluate their current cyber security processes maturity, related to compliance with NIST CSF framework, it is made up of a collection of questionnaires. ",
+    "use_case": "<p>The purpose of this assessment is for clients to evaluate their current cyber security processes maturity, related to compliance with NIST CSF framework, it is made up of a collection of questionnaires. An individual maturity score will be calculated for each questionnaire. Their desired status in order to provide the client focus areas that they need to look and prioritize</p><p>WHEN IS IT USED?</p><p>The Organization can use this automated Assessment tool to evaluate their current cyber security maturity score against the desired maturity score in each domains in NIST CSF</p><p>WHO IS IT MEANT FOR?</p><p>Cyber security Compliance Assessor from Various Industry</p>"
+  },
+  "contacts": {
+    "owner": "jinesh.kunnakkattil@accenture.com",
+    "poc": "g.a.manikumar@accenture.com;s.g.krishnan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "net-zero-infrastructure"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "b4997d88-0e4f-4bea-b3fd-206de28de7c3"
+  }
+}

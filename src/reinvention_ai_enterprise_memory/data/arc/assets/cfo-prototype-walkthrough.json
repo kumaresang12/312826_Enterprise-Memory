@@ -1,0 +1,44 @@
+{
+  "name": "CFO Prototype Walkthrough",
+  "slug": "cfo-prototype-walkthrough",
+  "em_slug": "cfo-prototype-walkthrough",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "view.officeapps.live.com",
+        "url": "https://view.officeapps.live.com/op/view.aspx?src=https%3A%2F%2F7349-newcollections-s3-prd.s3.us-east-1.amazonaws.com%2Fsecure%2F7349_uploadedFiles%2FNewCollectionImages%2FFiles%2Fcbfcb25a-25c3-41b0-aa98-10a4cba95f23%2FCFO_PrototypeWalkthrough.pptx%3FX-Amz-Algorithm%3DAWS4-HMAC-SHA256%26X-Amz-Content-Sha256%3DUNSIGNED-PAYLOAD%26X-Amz-Credential%3DAKIAR7VBG25ALFJSGLI5%252F20250811%252Fus-east-1%252Fs3%252Faws4_request%26X-Amz-Date%3D20250811T192843Z%26X-Amz-Expires%3D3600%26X-Amz-Signature%3D0b44b6276791ef5ba58a1e39f882d19c445624a8c9f13aee5e8caf60dcc7f59c%26X-Amz-SignedHeaders%3Dhost%26x-id%3DGetObject&wdOrigin=BROWSELINK"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/OracleGenerativeAI-CFOUseCases/_layouts/15/stream.aspx?id=%2Fsites%2FOracleGenerativeAI%2DCFOUseCases%2FShared%20Documents%2FCFO%20Use%20Cases%2FPromo%20Video%2FAOBG%20%2D%20GenAI%5FCFO%5FDemoVideo%5FFinal2%2E0%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E45fa4de1%2D5698%2D46a5%2D9b54%2D39726fbcd8c9"
+      }
+    ],
+    "additional_docs": "https://www.figma.com/proto/Yp8kS8Xk0kpzqFrvFdp4tK/CFO-UseCases?page-id=1797%3A4129&node-id=2016-8593&node-type=FRAME&viewport=1644%2C1231%2C0.23&t=ZYlcmtSYJeE5QF26-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=2016%3A8593&hide-ui=1"
+  },
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "This document provides instructions as to how to utilize the Figma Prototype for the CFO use cases. 1. Prototype Intentions & Limitations 2. Use Case 1 – Procurement Spend Analysis 3. Procurement Spend Analysis demo guide 4. Dynamic Scenario Planning demo guide",
+    "short_description": "This document provides instructions as to how to utilize the Figma Prototype for the CFO use cases. 1. Prototype Intentions & Limitations 2. Use Case 1 – Procurement Spend Analysis 3. Procurement Spend Analysis demo guide 4. Dynamic Scenario Planning",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "gwen.oconnor@accenture.com",
+    "poc": "laureen.luo@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "63afffb9-0f34-433e-b2e3-3757e4ab689f"
+  }
+}

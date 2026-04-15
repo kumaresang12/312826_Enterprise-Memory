@@ -1,0 +1,43 @@
+{
+  "name": "Pulse for Code",
+  "slug": "pulse-for-code",
+  "em_slug": "pulse-for-code",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_6mw9rucl"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/7cf5e3b8-7c3e-4097-bb67-16fce4eb1b60"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Supports wide range of code discovery use cases",
+    "Cloud agnostic",
+    "Dependency Analysis",
+    "Creates inventory and code complexity report for migration planning"
+  ],
+  "description": {
+    "description": "Pulse for Code is designed to interrogate data platforms to reveal the complexities in their code deployment. This is a precursor to code conversion to quickly evaluate the client ecosystem to identify the total number of objects and generate a view based on complexity and its dependencies to prioritize the migration.",
+    "short_description": "Pulse for Code for performing code discovery analysis ",
+    "use_case": "Code analysis and conversion for different use cases for Automated code conversion, Supports wide range of code conversion use cases, Cloud agnostic, Creates inventory and code complexity report for migration planning."
+  },
+  "contacts": {
+    "owner": "tim.oliver@accenture.com",
+    "poc": "archana.a.premkumar@accenture.com;juli.roy@accenture.com;nitu.c.sharma@accenture.com;rajeev.john@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myNav",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "21f17bd4-5c90-4f2e-ab0d-0e7b9a8fe476"
+  }
+}

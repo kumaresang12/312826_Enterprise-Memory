@@ -1,0 +1,40 @@
+{
+  "name": "Traveller Processing Index - Borders & Immigration Benchmarking Tool",
+  "slug": "traveller-processing-index-borders-immigration-benchmarking-tool",
+  "em_slug": "traveller-processing-index-borders-immigration-benchmarking-tool",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/605acae1-f609-4fc3-a1ac-f954ddb61d29"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Many of our clients ask us: 'what do other countries do?' and 'how do I become a world-leading border agency'? This asset helps address these questions in a quantifiable way, using public KPI data from trusted sources such as WEF, World Bank and UN.",
+    "This asset provides an outside-in view on a country's performance in border management and immigration, travel facilitation. Often this helps gain new perspectives on where our clients should focus on to provide a better service / perform better. It has proven to be an excellent conversation starter to unlock new clients, new work."
+  ],
+  "description": {
+    "description": "TPI analyses over 20 indicators from global databases, including the World Economic Forum, International Migration Institute, and UN Refugee Agency among others. The TPI measures countries’ performance across the dimensions of border infrastructure, immigration services and travel & border processing. This tool is the foundation for our 'State of the Border' and 'State of Immigration' reports. We use these reports to:_x000D_\n(A) Present back to border services clients the data on their performance that others hold and the analysis of what that data means in the context of macro and country specific trends._x000D_\n(B) Help quantify border services clients externally facing ambition or status – what does it mean to be ‘world class’ – and pose questions about their performance – are they in a position to refute, confirm or explain what these indices are saying about them? What if their political masters ask them for an explanation \t\t\t                or to show that they are world class?_x000D_\n(C) Support business cases for large transformation programmes or to inform aspects of operating model design – e.g. augmenting the identification of KPIs to measure capability performance._x000D_\n",
+    "short_description": "The Traveller Processing Index (TPI) analyses over 20 indicators from global databases, measuring countries’ performance across the dimensions of border infrastructure, immigration services and travel & border processing. ",
+    "use_case": "To present back to immigration agencies the data on their performance that others hold and the analysis of what that data means in the context of macro and country specific trends._x000D_\n_x000D_\nTo help quantify immigration agencies’ externally facing ambition or status – what does it mean to be ‘world class’ – and pose questions about their performance – are they in a position to refute, confirm or explain what these indices are saying about them? What if their political masters ask them for an explanation \t\t\t                or to show that they are world class?_x000D_\n_x000D_\nTo support business cases for large transformation programmes or to inform aspects of operating model design – e.g. augmenting the identification of KPIs to measure capability performance._x000D_\n"
+  },
+  "contacts": {
+    "owner": "prasanna.ellanti@accenture.com",
+    "poc": "abhishek.ch@accenture.com;alexander.de.voet@accenture.com;nandini.sachdev@accenture.com",
+    "sponsor": "anita.f.puri"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "60395286-f158-4677-8e25-10e5110c75b7"
+  }
+}

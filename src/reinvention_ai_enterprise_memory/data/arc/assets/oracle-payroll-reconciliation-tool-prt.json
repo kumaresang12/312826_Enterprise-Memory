@@ -1,0 +1,53 @@
+{
+  "name": "Oracle Payroll Reconciliation Tool (PRT)",
+  "slug": "oracle-payroll-reconciliation-tool-prt",
+  "em_slug": "oracle-payroll-reconciliation-tool-prt",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/collections/8666c79f-9be3-eb11-b12b-0a0b3d281f9d?tagText=Plan"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/3aed58bf-6127-4b84-8cd1-e107f88e3b38"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_t3ga29p4"
+      }
+    ],
+    "microsite": "https://myconcerto.accenture.com/portals/core/Pages/LandingPage.aspx?segmentid=103&techid=10004&landingpetal0=Scale&landingpetal1=Delivery%20Tools&landingpetal2=Payroll%20Reconciliation%20Tool",
+    "additional_docs": "https://kxdocuments.accenture.com/Contribution/00d8b4d8-4d69-43ac-9896-a09d4372df97"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Payroll Reconciliation Tool (PRT) allows the payroll processing of large number of employees in relatively short time.  PRT also provides a user-friendly view of assessing payroll errors for resolution."
+  ],
+  "description": {
+    "description": "Accenture Payroll Reconciliation Tool (PRT) is technology-agnostic web application that facilitates quick and high-quality comparison of production payroll with new target payroll system. It drives efficiency and accuracy by producing a repeatable standard set of impact analysis reports, decrease turnaround times and reduce analysis effort of the overall process.",
+    "short_description": "Payroll Reconciliation Tool (PRT) – Enhance Oracle payroll processing for large-scale clients_x000D_\n",
+    "use_case": "<p>The ability to process at least 500K employees in less than 1 day.</p><p>The ability to categorize payroll issues for quick resolution.</p>"
+  },
+  "contacts": {
+    "owner": "franz.mari.ignacio@accenture.com",
+    "poc": "jose.l.ngo.jr@accenture.com;nimish.r.patel@accenture.com;patrick.n.s.foronda@accenture.com;raquel.dunbar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "2d962344-d38b-405a-bc6c-4f67636e63da"
+  }
+}

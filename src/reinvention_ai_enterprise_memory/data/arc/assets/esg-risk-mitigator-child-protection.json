@@ -1,0 +1,52 @@
+{
+  "name": "ESG Risk Mitigator: Child Protection",
+  "slug": "esg-risk-mitigator-child-protection",
+  "em_slug": "esg-risk-mitigator-child-protection",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/ChildLabor/#/home"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/id/1_9ije6igz"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/629d2cec-5de7-40d1-a113-d959b531149a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "smart prioritization of actions to take in cooperation with external partners",
+    "using a patented data science model to understand where child labor is happening from a geographical perspective",
+    "in combination with the multitier network understand where in the extended supply chain the risk of child labor is high"
+  ],
+  "description": {
+    "description": "Accenture's risk modeler brings together millions of data points to identify risk of child labor. Overlaying our client's multi-tier supply chains to the hotspot world map we can surface where clients high-risk suppliers operate and the severity of the risk they pose. With these perception insights supply chain actors are able to mitigate their child labor risk in collaboration with their mitigation partner network of N.G.O.s, audit partners and local organizations.",
+    "short_description": "Accenture's risk modeler brings together millions of data points to identify risk of child labor. Overlaying our client's multi-tier supply chains to the hotspot world map we can surface where clients high-risk suppliers operate & risk severity. ",
+    "use_case": "<p>We have many use cases and cases studies available to discuss and share. If you would like to hear more about these, please reach out to: M.Pollmann-Larsen or Poppy.Brewer.&nbsp;</p><p>We have successfully delivered these capabilities for 100+ client engagements contributing.&nbsp;</p><ul><li>$43m+ pipeline revenue</li><li>$7.6m delivered value</li><li>100,000+ suppliers engaged</li><li>20m Mt+ CO2e under management</li></ul><p>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "nadine.tupaika@accenture.com",
+    "poc": "abhishek.ch@accenture.com;auri.p.munivelu@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "direct-materials-supply-chain",
+    "resilient-supply-chain-for-aerospace-defense",
+    "resilient-supply-chain-networks"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "25793133-7a72-4203-9aaf-1b78fbcf7360"
+  }
+}

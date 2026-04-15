@@ -1,0 +1,46 @@
+{
+  "name": "SAP Communications & Media E2E Scenarios",
+  "slug": "sap-communications-media-e2e-scenarios",
+  "em_slug": "sap-communications-media-e2e-scenarios",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/scenario.aspx?segmentid=270&techid=10003&type=1&tabmodulename=SAP%20FI"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ldq792yp"
+      }
+    ],
+    "microsite": "https://myconcerto.accenture.com/portals/core/Pages/scenario.aspx?segmentid=270&techid=10003&type=1&tabmodulename=SAP%20FI"
+  },
+  "client_stories": [],
+  "benefits": [
+    "In this step you can create companies. The company is an organizational unit in accounting that allows you to organize your enterprise to meet certain legal requirements in a country/region."
+  ],
+  "description": {
+    "description": "It is an asset for Media Finance - Finance Processes -SAP Initial configuration for Company Code Creation (TCode - OBY6)",
+    "short_description": "SAP Initial configuration for Company Code Creation (TCode - OBY6)",
+    "use_case": "•If your organization uses several clients, the companies which only appear as group-internal business partners, and are not operational in each system, must be maintained in each client. This is a precondition for the account assignment of a group-internal trading partner._x000D_\n_x000D_\n•Companies must be cataloged in a list of company IDs that is consistent across the group. The parent company usually provides this list of company IDs._x000D_\n_x000D_\n•It is also acceptable to designate legally dependent branches 'companies' and join them together as a legal unit by consolidation._x000D_\n"
+  },
+  "contacts": {
+    "owner": "abhinav.c.shukla@accenture.com",
+    "poc": "pala.narasimha.rao@accenture.com;veena.chandrashekar@accenture.com",
+    "sponsor": "sarah.x.su"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "e7b0dbbf-8701-4ef8-ad9b-a6519def675d"
+  }
+}

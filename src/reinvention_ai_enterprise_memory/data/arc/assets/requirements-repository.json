@@ -1,0 +1,47 @@
+{
+  "name": "Requirements Repository",
+  "slug": "requirements-repository",
+  "em_slug": "requirements-repository",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/CrossIndustry/SitePages/Requirement.aspx"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_yipen7wy"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Solutions for requirements across geography, technology & platform can be leveraged from one place"
+  ],
+  "description": {
+    "description": "Requirements Repository is a one stop shop for localization requirements i.e. compilation of a set of Regulatory, Taxation or Industry specific requirements based on our experience with our client programs across the globe. The repository also encompasses the configuration / jump start solutions required to address the specific localization needs._x000D_\n_x000D_\nBusiness Value & Benefits_x000D_\nRequirement repository works as a reference for the delivery teams as well as clients to envisage the impact of localization requirements, helps optimize the schedule and cost by providing jump start solutions and avoiding ambiguity in understanding of these business critical requirements.\"",
+    "short_description": "Requirements Repository is a one stop shop for localization requirements i.e. compilation of a set of Regulatory, Taxation or Industry specific requirements based on our experience with our client programmes across the globe.",
+    "use_case": "-Enables user to bulk upload multiple requirements in one go along with process node mapping_x000D_\n-Depicts the table view of requirements with details like country, requirement title, team, solution type etc_x000D_\n-Enables user to view the related artifacts mapped to the same process node & belonging to the same region"
+  },
+  "contacts": {
+    "owner": "b.pamidighantam@accenture.com",
+    "poc": "mini.sundaram@accenture.com;sureshkumar.marappan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "chemicals-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "33b312c3-92f1-4295-88fe-e61f4123ed6c"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "Cloud Admin for SAP",
+  "slug": "cloud-admin-for-sap",
+  "em_slug": "cloud-admin-for-sap",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/c6f5d2ae-d8d9-4728-9d4d-62ca4d58bfd3"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_fyq19eg4"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Run SAP landscape operations on Cloud with intelligent automation (including self-healing)"
+  ],
+  "description": {
+    "description": "It accommodates 35+ Basis automation scenarios for job management, system refresh, kernel upgrade, transport administration, local client copy, etc._x000B__x000B_It helps to simplify day-to-day SAP Basis administration activities and is easy to use which would reduce dependencies on SMEs.",
+    "short_description": "This module enables supervised SAP Basis automation and scripted SAP Basis and Platform operations.",
+    "use_case": "<p>Run SAP landscape Basis administration activities with intelligent automation (including self-healing)</p>"
+  },
+  "contacts": {
+    "owner": "karthic.raj@accenture.com",
+    "poc": "arindam.ganguly@accenture.com;dinesh.devarajan@accenture.com",
+    "sponsor": "alok.tyagi"
+  },
+  "solutions": [
+    "utilities-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myNav",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "054369cf-6ed6-4e61-95ed-c6087a57a7d4"
+  }
+}

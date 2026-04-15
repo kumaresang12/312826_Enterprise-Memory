@@ -1,0 +1,48 @@
+{
+  "name": "Pack Price Architecture 2.0 (PPA 2.0)",
+  "slug": "pack-price-architecture-2-0-ppa-2-0",
+  "em_slug": "pack-price-architecture-2-0-ppa-2-0",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace/products/insight-details/019015a1-46b8-7e27-abee-c64c03235867"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_h1epl9ho"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/9f13ce0f-b72b-468f-93c5-b46b3051ff67"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhanced portfolio performance through aligning product mix with customer preferences, leading to higher customer satisfaction",
+    "Improved operational efficiency through SKU Rationalization and optimization",
+    "Increased revenue and profitability through strategic product mix ensuring higher sales volumes and improved margins, ultimately boosting the company's bottom line"
+  ],
+  "description": {
+    "description": "Pack Price Architecture 2.0 (PPA 2.0) is a strategic tool that helps consumer goods companies to optimize their product portfolios by aligning offerings with consumer needs and willingness to pay. This AI tool involves assessing current brand and category dynamics, identifying gaps and opportunities, testing and simulating scenarios, and implementing optimized product configurations. The tool is based on the framework that leverages consumer insights, competitive dynamics, and company capabilities and uses ML algorithms to help CPGs optimize revenue growth, innovation and consumer engagement.",
+    "short_description": "Pack-Price Architecture 2.0 (PPA 2.0) tool aims to optimize revenue and profitability by strategically managing product assortment and aligning those with market demands.",
+    "use_case": "<p>Pack Price Architecture 2.0 tool&nbsp;is the enabler to understand the optimal synthesis of products to meet business targets across store channels and categories</p>"
+  },
+  "contacts": {
+    "owner": "pallavi.g.bhowmick@accenture.com",
+    "poc": "abhishek.ch@accenture.com;ashish.a.palve@accenture.com;nandini.sachdev@accenture.com;parthajit.mukherjee@accenture.com;sombit.sarkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "2fd3f082-5e54-4f39-acc3-21f4cd69ff0c"
+  }
+}

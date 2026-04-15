@@ -1,0 +1,54 @@
+{
+  "name": "BPM Assets for Supply Chain & Operations",
+  "slug": "bpm-assets-for-supply-chain-operations",
+  "em_slug": "bpm-assets-for-supply-chain-operations",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/657c3437-09cf-4433-bdcf-d41f90c8f94e"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/76f0f60c-1224-4cab-83ce-86b6d835fb79"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/9a2fef11-152e-404f-a544-e065385a3de3"
+      },
+      {
+        "label": "Asset Data Hub",
+        "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?function=Supply%20Chain&fatype=Canvas&entityid=86f846fd-6a16-4fee-9893-610a6fc46a69&lomoverlay=yes"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Process Flows ensures alignment with company standards which enables in-depth analysis to optimize inefficiencies and bottlenecks and guarantees consistency and continuity of output through well-documented processes, improving overall operational efficiency.",
+    "The Logical Operating Model and Process Hierarchy provide structured view of business capabilities, aligning people, processes & technology with strategic objectives to streamline process understanding, identify interactions and enterprise support processes",
+    "Process Impact Matrix helps evaluate the direct business impact of processes and take corrective actions. PIM asset has the potential to drive business strategy execution and establish a clear linkage of processes to strategic imperatives for better alignment.",
+    "End to End helps understand daily business activity, bottlenecks and achieve efficiencies, cost reductions in sub-processes. They optimize processes from both people and technology perspectives, driving overall performance."
+  ],
+  "description": {
+    "description": "BPM assets provide a comprehensive framework for understanding, analyzing and optimizing organizational processes. This framework consists of various assets which act as a foundation for process reengineering, improvement, and process excellence. Logical Operating Model and Process Hierarchy - Logical Operating Model (LOM) is a logical, visual representation of key strategic & enabling business domains/capabilities required by an organization to operate and consists of Level 1 and Level 2 capabilities, while Process Hierarchy follows a parent-child relationship structure and provides a decomposition of key capabilities in the LOM and goes up to level 5. Process Flows provide a detailed, visual representation of business activities within sub-capabilities, connecting events, tasks, actors, input data, functions, rules, and outputs in chronological order. They are created using modeling standards like BPMN or EPC and are linked to the lowest nodes of the Process Hierarchy. End-to-End (E2E) processes deliver a holistic view of interconnected capabilities, often at Level 3, to represent logical flows such as Order-to-Cash, Complaint-to-Resolution, or Hire-to-Retire, ensuring seamless process integration. Process Impact Matrix (PIM) evaluates and identifies high-impact processes by aligning them with global macroeconomic, industry, and client-specific goals. This asset is instrumental during the diagnostic and exploratory phases, assessing processes against business objectives to drive strategic decisions.",
+    "short_description": "BPM includes LOM with a one-page industry view; Process Hierarchy with capability breakdown; End-to-End flows showing a holistic process view; Process Flows, detailing execution steps; and PIM, identifying high-impact processes for strategic goals.",
+    "use_case": "<ul><li><span style=\"color:black;\"><strong>C-Suite/ Leadership Viewer: </strong>LOM and Process hierarchy can be used as a single source of truth for the leadership of an organization to plan, analyze, and take decisions around the business functions/ capabilities</span></li><li><span style=\"color:black;\"><strong>Transformation Acceleration:</strong> LOM and Process Hierarchy can help prioritize critical/high-value capabilities for technology enablement, platform transformation and digital transformation projects</span></li><li><span style=\"color:black;\"><strong>Post-Merger Integrations:</strong> Both LOM and Process Hierarchy can be used to compare and integrate two or more operating models in case of Post-Merger Integration (PMI) scenarios and help unify various operating models</span></li><li><span style=\"color:black;\"><strong>Business Process Re-engineering/IT Transformations: </strong>LOM enables standardization and optimization of processes and Process Hierarchy helps with setting-up of a robust governance structure. A customized process hierarchy and process taxonomy for a specific business unit/ region can be used in critical transformation engagements. They serves as a backbone for all process and IT transformation projects with an aim to reduce costs and improve operational efficiency (For example: S4 Transformation)</span></li><li><span style=\"color:black;\"><strong>Business Process Led Application Maintenance: </strong>LOM and Process Hierarchy capabilities are used to map ticket analysis as per capabilities/ business functions. This mapping can be used to prioritize critical processes, map process KPIs, assign technology KPIs and resolve technology issues from a business led approach</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "bibek.kumar@accenture.com",
+    "poc": "karin.e.stevens@accenture.com;reshu.a.sharma@accenture.com;richa.c.pandey@accenture.com;sneh.k.srivastava@accenture.com;subhasri.behera@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Business Process Models (BPM)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified",
+    "version_uid": "f62dcfb4-0986-454f-9456-cb7a40c92057"
+  }
+}

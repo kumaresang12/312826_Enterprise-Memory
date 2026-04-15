@@ -1,0 +1,55 @@
+{
+  "name": "iActivate",
+  "slug": "iactivate",
+  "em_slug": "iactivate",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_4xr4p6c1"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_4xr4p6c1"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/117d420f-6c9a-4dcf-99c7-fd35edc874f5"
+  },
+  "client_stories": [
+    {
+      "client_name": "iACTIVATE",
+      "title": "Intelligent Artwork Compliance",
+      "description": "Efficiency gain of 4- to 45% with cost reduction of greater than 50%",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Compares the content with 100% accuracy. Finds difference that is difficult through human eyes.",
+    "Reduction of processing time from an existing 190 mins per Artwork to 110 mins with AI tool adoption",
+    "57% increase in productivity in Phase -1 of AI tool adoption and reduction of manual effort"
+  ],
+  "description": {
+    "description": "It uses AI algorithms to process the text comparison on these unstructured file formats._x000D_\niActivate is WPF standalone application developed using .NET framework to compare multi-lingual artworks and highlight the discrepancies. _x000D_\n- Language agnostic and can process Multilingual Artworks_x000D_\n- Compare Artwork to Artwork and highlight Cycle to Cycle level changes. _x000D_\n- Auto compare using Pattern matching will enable spot differences between two images. _x000D_\n- Text Distance Algorithm for extracting “Best Match”. _x000D_\n- Summary of difference using NLP._x000D_\n- Computer Vision to spot the differences in 2 images.",
+    "short_description": "iActivate is the first of its kind Artificial Intelligence tool that helps in comparing the content of 2 unstructured files. Mainly developed to compare the Master text files to the Artworks.",
+    "use_case": "<p>In an end to end Artwork review process, iACTIVATE is used to review the Artworks against the master text to increase the productivity and accuracy</p>"
+  },
+  "contacts": {
+    "owner": "shobhit.shrotriya@accenture.com",
+    "poc": "manoj.kumar.mandal@accenture.com;masthankhan.md.gouse@accenture.com;raghavendra.m.pattar@accenture.com;vinod.g.kumar@accenture.com",
+    "sponsor": "warren.gavin"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "1fbb8b1b-89d9-47f6-8b37-037c012cb85f"
+  }
+}

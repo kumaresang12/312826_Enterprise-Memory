@@ -1,0 +1,40 @@
+{
+  "name": "SAP Mining Digital Use Cases",
+  "slug": "sap-mining-digital-use-cases",
+  "em_slug": "sap-mining-digital-use-cases",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/usecases/Pages/usecases.aspx?query=KoUaExnlh3I="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Digital use cases help streamline business processes, eliminating bottlenecks and improving overall efficiency.",
+    "By leveraging SAP’s analytics and data management capabilities, organizations can make informed decisions based on real-time data."
+  ],
+  "description": {
+    "description": "Mining digital use cases drive digital transformation by integrating advanced technologies into everyday business operations, resulting in increased efficiency, agility, and innovation._x000D_\n",
+    "short_description": "Mining Digital Use Cases ",
+    "use_case": "<p>Mining digital use case offers clients significant advantages by enhancing operational efficiency, reducing costs, and providing a superior customer experience. Automation and streamlined processes minimize errors and free up resources for more strategic tasks, while data-driven insights enable informed decision-making and agile responses to market changes. Digital solutions also provide scalability and flexibility, allowing businesses to grow and adapt quickly.&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "gourav.soni@accenture.com",
+    "poc": "pallavi.g.sharma@accenture.com;sheetal.rathore@accenture.com;singh.garima@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "e23804c1-b4d6-4d21-a588-7e5182f36409"
+  }
+}

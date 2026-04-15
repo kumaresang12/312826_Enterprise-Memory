@@ -1,0 +1,37 @@
+{
+  "name": "Cloud Migration Orchestration",
+  "slug": "cloud-migration-orchestration",
+  "em_slug": "cloud-migration-orchestration",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/2da25eda-56f8-4316-b993-f69ba3717c7a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Consistent execution at scale",
+    "Reduced migration effort"
+  ],
+  "description": {
+    "description": "Develops migration roadmap for application and data and does the actual migration for the applications from start to finish._x000D_\n- Application Disposition (7 R’s)_x000D_\n- Distribute L1 Questionnaire to gather dispositioning inputs_x000D_\n- Calculate disposition per application_x000D_\nMigration Planning_x000D_\n- Distribute L2 Questionnaire to construct detailed understanding of application  architecture, related infrastructure and application dependencies_x000D_\n- Assign technical migration approaches to workloads, define migration bundles and add them to migration schedule_x000D_\nMigration Design_x000D_\n- Create detailed templates of activities per migration method and apply them to workloads_x000D_\n- Define sequencing of activities within bundle to create hour-by-hour migration cutover plan_x000D_\nExecution_x000D_\n- Enable users with individualized view to execute assigned activities_x000D_\n- Enable management with consolidated view of all activities and issues_x000D_\n- Provide reports to surface progress and pinpoint issues",
+    "short_description": "End-to-end solution that supports the common phases of a migration journey and enables gathering of data, creation of the migration plan, architecture of the technical migration approach, and orchestration of workflows of migration activities.",
+    "use_case": "myNav Migrate is an internally developed tool that is designed to support and enable Accenture’s migration methodology.myNav Migrate provides the ability to easily manage large volumes of activities across Migration Waves which are all at different points in their life cycles, allowing for parallel work to occur seamlessly."
+  },
+  "contacts": {
+    "owner": "karl.m.schuenzel@accenture.com",
+    "poc": "d.studer@accenture.com;jeffrey.w.abbott@accenture.com;umananda.hegde@accenture.com;william.j.walsh@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "infrastructure-engineering"
+  ],
+  "metadata": {
+    "platform": "myNav",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "7170476d-6a5a-4775-9df8-265a7d791a9f"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "OSS Data Lake",
+  "slug": "oss-data-lake",
+  "em_slug": "oss-data-lake",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/a086fe36-c742-459f-9ea7-348e0d30df57"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/ffed011c-ce0d-4c3a-af40-aaef71f32aad"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Simplify Data Access: Consumers (BI, Data Science, Apps, APIs, ML, agent AI) can access data using standard formats and protocols",
+    "Automation & Traceability: Easy to monitor, log, schedule, and replicate, facilitating data auditing and governance",
+    "Flow Standardization: Generic ingestion enables data to be normalized during the collection phase, improving quality and consistency",
+    "Fast Onboarding: New data sources can be added quickly with minimal technical effort",
+    "Sel Service Implementation: Third-party systems can reuse exposed services independently, without relying on the IT team or data engineers",
+    "Reuse and Interoperability: The same data entities can be reused across multiple contexts (dashboards, models, applications) without duplication.",
+    "Flexibility in Sources: Ingestion from multiple sources (APIs, databases, files, IoT, streams, etc.) without the need to create custom pipelines for each one"
+  ],
+  "description": {
+    "description": "Telecom operators face the challenge of managing highly fragmented OSS environments, with data distributed across multiple heterogeneous systems such as Inventory Management and Traffic Data. This fragmentation hinders end-to-end service visibility, slows down analytics, and complicates integration with diverse domains._x000D_\n_x000D_\nOSS Data Lake addresses these challenges by introducing a standards Unified Data Model (UDM), designed to harmonize OSS data and provide a scalable foundation for new data products and APIs. Leveraging Google Cloud’s fully managed services, the solution ensures elasticity, resilience, and operational efficiency._x000D_\n_x000D_\nThe platform features a unified ingestion framework supporting both real-time and batch data streams, a flexible access layer via APIs, BigQuery, and Cloud Storage, and a microservices-driven architecture to enable modular exposure and integration with external platforms. This makes it possible to deliver timely insights for various scenarios._x000D_\n_x000D_\nWith OSS Data Lake, telcos can accelerate decision-making, reduce data silos, and enable GenAI use cases across multiple domains — from fulfillment and network planning to traffic and network data analytics. The outcome is greater operational agility, improved service quality, and more efficient processes, with a direct impact on customer experience.",
+    "short_description": "OSS Data Lake is a cloud-native platform that unifies fragmented OSS data into a standardized model, enabling real-time analytics, AI/ML use cases, and seamless integration to boost efficiency, insights, and service quality.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "donatella.enei@accenture.com",
+    "poc": "fabio.marino@accenture.com;sara.rosina@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "8b1e770e-bea5-41c9-bc08-c92477703c28"
+  }
+}

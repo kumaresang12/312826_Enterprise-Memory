@@ -1,0 +1,48 @@
+{
+  "name": "Pulse for SAS",
+  "slug": "pulse-for-sas",
+  "em_slug": "pulse-for-sas",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mynavfrontdoor.accenture.com",
+        "url": "https://mynavfrontdoor.accenture.com/Services"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_o0h10k1z"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Cloud Enablement",
+    "Automated conversion",
+    "Data Match Accuracy",
+    "ETL based SAS Inventory"
+  ],
+  "description": {
+    "description": "It helps determining the Relative complexity of SAS programs on the Client eco-system and recommend prioritization for migration using data sources, workload classification and Insights and prioritization._x000D_\nPython Scripts are used for usage and complexity analyses. Tableau and Power BI for visualizations that provide insights into the systems_x000D_\nUsers can customize logic to identify criticality, complexity, and usage._x000D_\nBy combining the data lineage and workload classification analyses outcomes, you may determine the relative complexity of each SAS program to inform prioritization for open-source conversion. ",
+    "short_description": "Pulse for SAS provides the approach for migration of legacy SAS platform capabilities to the cloud and open source._x000D_\nInventory Analysis of Data Consumption tools on the Client ecosystem which provides key insights and recommendation for Migration.",
+    "use_case": "<p>Below are the case details:- 1. Humana 2. Synchrony 3. ANZ bank 4. TD bank 5. Discover 6. Cigna 7. Sanofi 8. Kaiser Permanente</p>"
+  },
+  "contacts": {
+    "owner": "rajeev.john@accenture.com",
+    "poc": "archana.a.premkumar@accenture.com;nitu.c.sharma@accenture.com;twinkle.mathew@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myNav",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "41ee8fc6-940d-4b6b-a630-69c0feb08bda"
+  }
+}

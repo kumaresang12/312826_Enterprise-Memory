@@ -1,0 +1,47 @@
+{
+  "name": "Recruiting Accelerators for Oracle Recruiting Cloud",
+  "slug": "recruiting-accelerators-for-oracle-recruiting-cloud",
+  "em_slug": "recruiting-accelerators-for-oracle-recruiting-cloud",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:f:/r/sites/AIHEP/Shared%20Documents/Project%20Lightning/Health%20ARC%20Enablement%20Documents/HCM-%20Provider%20Recruiting%20Accelerator?csf=1&web=1&e=WqA0yv"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:p:/r/sites/AIHEP/Shared%20Documents/Project%20Lightning/Health%20ARC%20Enablement%20Documents/HCM-%20Provider%20Recruiting%20Accelerator/Enhancement%20in%20the%20Recruiting%20solutions%20for%20Healthcare%20client%20v0.2.pptx?d=w93b6a54918484e96893fd79341e1bb50&csf=1&web=1&e=RKpvfh"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "With this solution, when candidates enter keywords while searching for jobs, all jobs associated with those keywords are listed at the top. This improves the candidate experience and helps organizations hire the best candidates, reducing the chance of losing candidates who can't find suitable jobs during their search.",
+    "The Position Default and Recruiter Dispatch process minimizes the manual work for hiring managers and recruiters in updating requisitions, ensuring 100% audit compliance. This solution saves time in posting and sourcing requisitions, reducing manual effort for hiring managers in requisition submission and preparation for sourcing.",
+    "The solution for updating payroll relationships has helped the HRIS team by eliminating the need for manual transfers. This integration fixes a known system gap, especially beneficial for internal hirings, as it removes the need for HR Specialists to manually update payroll relationships."
+  ],
+  "description": {
+    "description": "Automating of updating requisition fields that are tied to position. Hiring Manager once submits the requisition does not have to manually update the fields, the integration build should be able to update the fields automatically. _x000D_\nRecruiter and onboarder fields is also automated where the hiring manager does not have to manually update the recruiter and onboarder details. These details will be updated automatically based on the service line definition. This has been done by creating a mapping between Job, Department and Business Unit._x000D_\nJob search functionality has been enhanced by creating a mapping between Job, Department and Business Unit and acronym has been added to this mapping._x000D_\nFor transfer cases where there is change in the payroll relationship, we are updating the close date for the old payroll relationship and adding the new payroll relationship in core hr._x000D_\nSalary basis while creating job offer has been auto populated based on Hourly and Salaried code.",
+    "short_description": "We have tried to automate the field update from Position. Also, we have tried to automate the recruiter and onboarder field based on service line. Job search functionality is being enhanced by updating job search tags. Payroll close date being update",
+    "use_case": "<p>We have implemented above features for a Health Care Client. The above features are still being used by the client for thier daily operations</p>"
+  },
+  "contacts": {
+    "owner": "venkata.r.tumuluri@accenture.com",
+    "poc": "e.arun.bhattacharya@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "a48ba6b1-5e67-445a-b3f6-485be8e49e75"
+  }
+}

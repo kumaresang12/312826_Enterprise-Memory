@@ -1,0 +1,58 @@
+{
+  "name": "Accenture Data Quality Platform (ADQP)",
+  "slug": "accenture-data-quality-platform-adqp",
+  "em_slug": "accenture-data-quality-platform-adqp",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "uat2-console.dqp-accenture.net",
+        "url": "https://uat2-console.dqp-accenture.net/login"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d6a4678a-ad50-4c5b-8ae9-fc31e67730d0"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/40bc2d9e-562c-43fb-9d34-810165dad789",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/e17b019e-eb25-4f75-8e3b-a1776b50125c",
+    "additional_docs": "https://collections.accenture.com/collections/8bbf768d-4a42-47ab-9f5d-84a7c28feee1"
+  },
+  "client_stories": [
+    {
+      "client_name": "Accenture Data Quality Platform",
+      "title": "ADQP",
+      "description": "Collection for Client Teams who do Workday Implementation Projects and want to use ADQP for data quality management.",
+      "url": "https://collections.accenture.com/collections/8bbf768d-4a42-47ab-9f5d-84a7c28feee1"
+    }
+  ],
+  "benefits": [
+    "Cross dependency checks allow for greater data integrity and minimizes amount of rework",
+    "Allows other functional areas to test their configuration earlier in the implementation",
+    "Fewer disruptions during the Workday tenant build due to improved data quality",
+    "Higher data quality in Workday tenant"
+  ],
+  "description": {
+    "description": "Accenture Data Quality Platform (ADQP) is a cloud based, scalable, fast performing, cost effective solution in validating and identifying data quality issues in the Data Gathering Workbooks (DGW’s). It uses a rule based, intuitive, automated Data Quality (DQ) Analysis algorithm which can be easily configured for new and existing DGWs. It publishes a detailed report with a DQ Score, helping clients to identify and data quality issues and take corrective measures to enhance the overall data quality._x000D_\n_x000D_\nADQP empowers clients to independently perform DQ analyses, significantly reducing the need for pass-backs of the DGWs between clients and Accenture Consultants (AC), allowing the ACs to focus on strategic activities._x000D_\n_x000D_\nADQP measures the quality of data using the following checks, otherwise known as Dimensions for usability._x000D_\nCompleteness – Checks for records with missing required values._x000D_\nCompliance – Checks for records with incorrect values._x000D_\nConformity – Checks for records with invalid data types._x000D_\nConsistency – Checks for records with invalid Workday Reference IDs._x000D_\nUniqueness – Checks for duplicate records._x000D_\nCross Dependency – Checks for records that violate the rules defined in DGWs._x000D_\nAddress Validation – Checks for records that violate address standards by country._x000D_\nCircular Relationship – Checks for records with circular relationships._x000D_\n_x000D_\nAn exemplary score in all the Dimensions above indicates high-quality data. The results of a DQ Analysis and the Score are published on an interactive dashboard with a list of all the records with data quality issues organized in various sections that are easy for a user to understand._x000D_\n_x000D_\nAuto-Detects and Auto-Assigns pre-built Data Validation Rules to columns in the Worksheets based on column attributes in the Data Gathering Workbooks._x000D_\nSupports Cross Workbook and Cross Worksheet Validations of columns using Pre-Configured Dependency Rules._x000D_\nSupports Address Data Validation (All Countries)._x000D_\nSupports concurrent analyses.",
+    "short_description": "Empower the clients to proactively perform data cleansing of their legacy data as part of their migration. Tool has been designed in bringing value to client by allowing them to address data quality issues, built with greater accuracy & completeness.",
+    "use_case": "- Allows for client specific customization of data validation._x000D_\n- Allows for supplemental files to be consolidated with the original files during data validation._x000D_\n- Allows for results of analysis to be exported to Excel."
+  },
+  "contacts": {
+    "owner": "subhas.modi@accenture.com",
+    "poc": "jochen.nagel@accenture.com;kandakumar.ma@accenture.com;margaret.p.b.burns@accenture.com;victoria.fellhauer@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "7ab0dc56-3657-4d1d-abe6-fffed802830c"
+  }
+}

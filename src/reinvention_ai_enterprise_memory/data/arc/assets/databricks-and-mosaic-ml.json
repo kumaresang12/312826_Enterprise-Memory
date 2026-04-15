@@ -1,0 +1,39 @@
+{
+  "name": "Databricks and Mosaic ML",
+  "slug": "databricks-and-mosaic-ml",
+  "em_slug": "databricks-and-mosaic-ml",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/fileviewer/1b46bd51-c4e2-4c7e-9531-ae6b8f533140"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "This integration enables users to harness the power of distributed computing for machine learning, leading to faster data processing and more accurate models."
+  ],
+  "description": {
+    "description": "Version 1.0 provides a solid foundation for users new to integrating Databricks and Mosaic ML, with future versions planned to include more advanced use cases and features.",
+    "short_description": "Version 1.0 of the Databricks and Mosaic ML integration guide.",
+    "use_case": "<p><strong>Health Insurance Company</strong></p><p>The Company faced the challenge of growing its cybersecurity skills in a competitive market while aligning with strategic priorities.</p><p>The organization sought a solution to drive efficiency, productivity, and continuous upskilling within its cybersecurity workforce.</p><p>Accenture and Databricks collaborated to accelerate the Health Insurance Company’s cybersecurity skills pathways by utilizing the Databricks Intelligence Platform and Accenture's generative AI solution.</p><p>The Skill Extractor solution identified 400+ skills, mapped them to relevant courses, and, with Databricks Mosaic tools, developed custom Large Language Model (LLM) models for skills extraction.</p><p>This solution provided the Healthcare Company with a highly efficient, data-driven approach to curate personalized learning pathways, enhancing HR practices and aligning with the organization's business priorities.</p>"
+  },
+  "contacts": {
+    "owner": "paul.a.barrett@accenture.com",
+    "poc": "jay.arvin.ricaros@accenture.com;michaela.m.loveres@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "a67925d4-77d5-4bf6-8dba-bc74b77c32cd"
+  }
+}

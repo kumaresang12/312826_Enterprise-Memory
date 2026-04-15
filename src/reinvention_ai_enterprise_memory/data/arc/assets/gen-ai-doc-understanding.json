@@ -1,0 +1,43 @@
+{
+  "name": "Gen AI Doc Understanding",
+  "slug": "gen-ai-doc-understanding",
+  "em_slug": "gen-ai-doc-understanding",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_xhigtp4i"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/871324fa-9d03-4c29-8af7-2fd8a56d25c8"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Consistency: Generate documents at scale that are consistent and high quality",
+    "Integrated solution for minimal manual updates: Implement a fully integrated solution that automates content extraction, content generation, reducing errors and the need for frequent manual works",
+    "Derive insights:  Huge amounts of unstructured texts, from multiple business verticals can be analyzed at scale to discover insights",
+    "Increased efficiency: Leverage AI/ML algorithms for document generation and information extraction, resulting in less manual effort, less time, improved accuracy"
+  ],
+  "description": {
+    "description": "Intelligent QnA: Intelligent Question Answering on documents_x000D_\nIntelligent Summarization: Generate summary for corpus of documents through configurable summary catalogues including experiment workbench.  Allows QnA on summary table generated_x000D_\nIntelligent Document Comparison:  Compare baseline/Standards against documents and provide insights",
+    "short_description": "Intelligent QnA_x000D_\nIntelligent Summarization_x000D_\nIntelligent Document Comparison",
+    "use_case": "<ul><li><span style=\"color:hsl(0,0%,0%);\"><strong>Finance and Banking</strong></span><br><span style=\"color:hsl(0,0%,0%);\"><strong>Document Verification: </strong>Extracting and verifying information from customer documents for account openings, loan applications, or KYC processes.</span></li><li><span style=\"color:hsl(0,0%,0%);\"><strong>Healthcare</strong></span><br><span style=\"color:hsl(0,0%,0%);\"><strong>Clinical Data Extraction:</strong> Extracting information from medical records, lab reports, and clinical notes for patient care, research, and billing purposes.</span></li><li><span style=\"color:hsl(0,0%,0%);\"><strong>Legal</strong></span><br><span style=\"color:hsl(0,0%,0%);\"><strong>Contract Review:</strong> Analyzing legal contracts to extract key terms, conditions, and obligations.</span><br><span style=\"color:hsl(0,0%,0%);\"><strong>Legal Research:</strong> Extracting and summarizing legal precedents, case law, and relevant information for legal research.</span></li><li><span style=\"color:hsl(0,0%,0%);\"><strong>Retail and E-commerce</strong></span><br><span style=\"color:hsl(0,0%,0%);\"><strong>Product Information Extraction:</strong> Extracting product details, specifications, and pricing information from catalogs and websites.</span></li><li><span style=\"color:hsl(0,0%,0%);\"><strong>Manufacturing</strong></span><br><span style=\"color:hsl(0,0%,0%);\"><strong>Supply Chain Management:</strong> Extracting and analyzing data from documents such as invoices, purchase orders, and shipping records to optimize supply chain processes.</span></li><li><span style=\"color:hsl(0,0%,0%);\"><strong>Human Resources</strong></span><br><span style=\"color:hsl(0,0%,0%);\"><strong>Resume Parsing:</strong> Extracting relevant information from resumes to streamline the recruitment process.</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "asit.agarwal@accenture.com",
+    "poc": "akshay.tutika@accenture.com;g.krishna.c.s@accenture.com;m.o.chandrashekar@accenture.com;zarina.moosa.juneja@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Applied Intelligence Platform",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "d8f6ced7-99e7-49e9-b0fc-5149cd4da455"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Secure Data Foundation (SDF 2.0)",
+  "slug": "secure-data-foundation-sdf-2-0",
+  "em_slug": "secure-data-foundation-sdf-2-0",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/AGBGDAI-AGBGSDF3.0/_layouts/15/stream.aspx?id=%2Fsites%2FAGBGDAI%2DAGBGSDF3%2E0%2FShared%20Documents%2FAGBG%20SDF3%2E0%2FSDF%20ARC%20Documents%2FStreamingIngestion%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ed5b742a3%2Dd1d6%2D4ba5%2D8ffd%2Db9404b45aaa2"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/r/sites/AGBGDAI-AGBGSDF3.0/_layouts/15/Doc.aspx?sourcedoc=%7B0869857F-55B6-404B-B8B6-7537C03226B5%7D&file=SDF%20slides.pptx&action=edit&mobileredirect=true",
+    "product_roadmap": "https://ts.accenture.com/sites/AGBGDAI-AGBGSDF3.0/_layouts/15/stream.aspx?id=%2Fsites%2FAGBGDAI%2DAGBGSDF3%2E0%2FShared%20Documents%2FAGBG%20SDF3%2E0%2FSDF%20ARC%20Documents%2FStreamingIngestion%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ed5b742a3%2Dd1d6%2D4ba5%2D8ffd%2Db9404b45aaa2"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Faster Data Ingestion: Data can be ingested starting from the fifth week and immediately used for analytics use cases.",
+    "Modular Design: The modular approach allows easy onboarding of new datasets for additional data and AI use cases.",
+    "Accelerated Time-to-Market: Enhanced data ingestion and processing capabilities help accelerate time-to-market for data-driven initiatives and insights.",
+    "Pluggable Transformation Module: This supports native SQLs and provides modular, reusable code.",
+    "Reduced Setup Time: With ingestion automation, the setup time can be reduced to 4-6 weeks.",
+    "Flexible Ingestion: The framework includes Dataflow Flex Templates with versatile ingestion capabilities.",
+    "GCP-Centric Framework: The SDF framework is ready to implement and simplifies integration with existing systems, reducing the complexity and risks associated with data projects.",
+    "Seamless Integration: It integrates effortlessly with platform services such as Observability, Data Security, and Data Orchestration, facilitating faster movement of workloads to production."
+  ],
+  "description": {
+    "description": "SDF is a templated accelerator built on Google Cloud Platform (GCP), designed to streamline the process of ingesting Batch, Streaming, and RDBMS data into BigQuery. This framework incorporates several advanced features, including Dataflow Flex Templates, a versatile error handling framework with customizable checks, and configurable data validation capabilities. Additionally, it offers data observability through a monitoring dashboard, enhancing the ability to track and monitor data processes in real time._x000D_\n_x000D_\nSDF's Batch Ingestion framework is highly configurable to accommodate different client needs, leveraging Dataflow Flex Templates and native GCP services. It supports multiple file formats and provides configurable data validation checks for each step of the ingestion process. The framework also allows users to track the ingestion process using audit tracking tables and offers options for custom error notifications. The entire pipeline is orchestrated through Cloud Composer, ensuring seamless management and operation._x000D_\n_x000D_\nKey features of the batch ingestion include resilience, where any errors in the Dataflow jobs are logged in audit tables and cloud logs. The framework also includes file-level validation checks, such as missing file checks, duplicate file detection (using MD5 checksums), and zero-byte file checks to prevent processing of invalid data. Additionally, the data-level validation ensures that all required fields are populated, numeric fields are within valid ranges, and the incoming data conforms to the expected schema. Invalid records are flagged and stored in an error table for further analysis._x000D_\nIn the context of streaming ingestion, SDF enables real-time data processing, where data is ingested from Pub/Sub, processed using Dataflow, and stored in BigQuery. This streaming pipeline is also orchestrated using Cloud Composer, providing a comprehensive solution for handling real-time data flows, including data validation and error handling.",
+    "short_description": "Secure Data Foundation is a GCP accelerator that processes Batch, Streaming, and RDBMS data into BigQuery. It features Dataflow Flex templates, error handling with configurable checks, data validation, and a monitoring dashboard for observability",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "ruchi.kansal@accenture.com",
+    "poc": "a.kalyanasundaram@accenture.com;prince.a.kumar@accenture.com;sasikala.kuppusamy@accenture.com;sudhindra.k.ghanathe@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "c848829c-6938-4aae-8b0f-f30d58796742"
+  }
+}

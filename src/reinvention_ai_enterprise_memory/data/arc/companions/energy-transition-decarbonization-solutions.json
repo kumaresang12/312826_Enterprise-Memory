@@ -1,0 +1,744 @@
+{
+  "slug": "energy-transition-decarbonization-solutions",
+  "name": "Energy Transition & Decarbonization Solutions",
+  "uid": "9b672b2d-32a0-4295-a0bf-9177614dd55a",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/9b672b2d-32a0-4295-a0bf-9177614dd55a/preview-briefcase?mode=reader",
+  "last_modified": "2025-12-01",
+  "journey_title": "Energy transition and  Decarbonization for Energy Asset Journey",
+  "industries": [
+    "Comms & Media",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Energy",
+    "Industrial",
+    "Retail"
+  ],
+  "services": [
+    "Consulting",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Asset Decarbonization",
+    "Carbon Intelligence",
+    "Energy Transition Growth Strategy",
+    "Energy Transition Operating model"
+  ],
+  "experts": [
+    "melissa.stark@accenture.com",
+    "sylvain.vaquer@accenture.com",
+    "manvi.a.arora@accenture.com",
+    "pruthvi.nagineni@accenture.com",
+    "akshata.berry@accenture.com",
+    "r.camba@accenture.com",
+    "antonia.cobb@accenture.com",
+    "stephanie.guimbellot@accenture.com",
+    "peter.d.corkum@accenture.com",
+    "farshad.family@accenture.com",
+    "thomas.ruaudel@accenture.com",
+    "bjoern.bernhardt@accenture.com",
+    "matthew.hammond@accenture.com",
+    "caroline.j.brown@accenture.com",
+    "sophie.j.mayo@accenture.com",
+    "nicki.willis@accenture.com",
+    "aakash.a.agarwal@accenture.com",
+    "piyush.soni@accenture.com",
+    "dhruv.a.malik@accenture.com",
+    "sacha.b.abinader@accenture.com",
+    "alistair.j.smith@accenture.com",
+    "debasish.bera@accenture.com",
+    "john.k.rhoads@accenture.com",
+    "shridevi.bale@accenture.com",
+    "thomas.beswetherick@accenture.com",
+    "robbi.davies@accenture.com",
+    "poppy.brewer@accenture.com",
+    "russell.n.warren@accenture.com",
+    "j.oconnell@accenture.com",
+    "jessica.van.singel@accenture.com",
+    "david.rabley@accenture.com",
+    "john.downie@accenture.com",
+    "m.bermudez.neubauer@accenture.com",
+    "plamen.ganev@accenture.com",
+    "jacek.rodzen@accenture.com",
+    "dibyajit.dutta@accenture.com",
+    "inge.b.oosterhuis@accenture.com",
+    "allison.m.horn@accenture.com",
+    "les.abernethy@accenture.com",
+    "dondi.s.schneider@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/9b672b2d-32a0-4295-a0bf-9177614dd55a/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Energy Industry Narrative 2022",
+      "url": "https://kxdocuments.accenture.com/contribution/35055d4d-4f9b-4a70-b5cf-8bd75be3c184",
+      "source": "STCSuite"
+    },
+    {
+      "title": "Reimagining future-fit clean Hydrogen supply chains",
+      "url": "https://kxdocuments.accenture.com/contribution/496f4bf2-a7ee-4b77-98a1-2fa30ef28e7c?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STCSuite"
+    },
+    {
+      "title": "Water Management for the Industry December 2022",
+      "url": "https://kxdocuments.accenture.com/contribution/2a8dcb78-bf86-4b81-8b21-bc2084ebc2ba",
+      "source": "STCSuite"
+    },
+    {
+      "title": "Iconic deals:&nbsp;",
+      "url": "https://kxdocuments.accenture.com/contribution/3b1e4ea5-fc13-4d3c-b25b-a9d77ea7095f",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "NexTier",
+      "url": "https://kxdocuments.accenture.com/contribution/ce58e66f-f240-4086-a1e6-d217548e3abb",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Scope\n3 Emissions modelling and calculation with SAP EHS",
+      "url": "https://kxdocuments.accenture.com/contribution/f9c50f26-cc61-457e-a113-ce5ebf0fbd86",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "ESG Accelerators",
+      "url": "https://kxdocuments.accenture.com/contribution/44e45708-4c9d-4817-8499-f5811e90057a",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Duke\nEnergy",
+      "url": "https://kxdocuments.accenture.com/contribution/19b4baf1-a59a-41c4-8a64-510d66d1bef2",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 14,
+    "by_category": {
+      "Foundation Assets": 2,
+      "Solution Specific Assets": 12
+    },
+    "genai_count": 5,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "Sustainability ESG GRI 300 Assessment",
+      "uid": "b794fad2-5f2b-4a5e-8975-70ce14ef8434",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Energy Transition Growth Strategy",
+        "Carbon Intelligence"
+      ],
+      "links": {
+        "Sustainability ESG GRI 300 assessment Overview": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0FBeS9UVU5QcGc2QndLRHM0bUltTzl6MmVPcHp0bWgyRjZyWWZNV3o4PQ%3D%3D"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0FBeS9UVU5QcGc2QndLRHM0bUltTzl6MmVPcHp0bWgyRjZyWWZNV3o4PQ=="
+          }
+        ],
+        "microsite": "https://mydiagnostic-portal.accenture.com/Gallery?group=27&item=80E4FC34-FDCF-4A0B-A4AB-03C50A552FBE"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "surbhi.shridhar@accenture.com",
+        "poc": "nabila.rumane@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Value Tree and KPIs for Energy",
+      "uid": "29df9b35-5282-4ef1-a579-ed4267ef396c",
+      "category": "Foundation Assets",
+      "sub_category": "Value Cases (Value Trees, KPIs, EVI)",
+      "is_featured": false,
+      "offerings": [
+        "Energy Transition Growth Strategy",
+        "Energy Transition Operating model"
+      ],
+      "links": {
+        "KPIs - Energy": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/5VX0r40BixWRxFEXkOkC",
+        "Value Tree - Energy": "https://collections.accenture.com/collections/a3bea3d1-2404-4ab0-81a6-15e225691486"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=179"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=189"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=223"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=235"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=266"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=83"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=85"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=87"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=88"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=90"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/4lX0r40BixWRxFEXIOka"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/5VX0r40BixWRxFEXkOkC"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/6FX1r40BixWRxFEXGulm"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/6lX2r40BixWRxFEXbumE"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/dNP2r40BfTFO044n-xAh"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/iAryr40B4wnDl-x3wnmA"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/Z9Pzr40BfTFO044nsRCe"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/ZNPzr40BfTFO044nORAl"
+          },
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/a3bea3d1-2404-4ab0-81a6-15e225691486"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Energy&fatype=ValueDriver&segmentname=Downstream"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Energy&fatype=ValueDriver&segmentname=Fuel%20Retail"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Energy&fatype=ValueDriver&segmentname=Midstream"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Energy&fatype=ValueDriver&segmentname=Upstream"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "david.m.pugmire@accenture.com",
+        "poc": "aditi.be.sharma@accenture.com;k.peshin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Carbon Go",
+      "uid": "af4bbe59-b247-409e-8920-47520a2e107e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Resources",
+      "is_featured": true,
+      "offerings": [
+        "Energy Transition Growth Strategy",
+        "Carbon Intelligence",
+        "Asset Decarbonization"
+      ],
+      "links": {
+        "CarbonGO Demo": "https://mediaexchange.accenture.com/media/t/1_58euqb35",
+        "CarbonGO Stage 0": "https://kxdocuments.accenture.com/contribution/1f612a76-5680-4ff8-8acb-bf956de98e16"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_58euqb35"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1f612a76-5680-4ff8-8acb-bf956de98e16"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "pallavi.narayan@accenture.com",
+        "poc": "jainik.jain@accenture.com;mudit.e.gupta@accenture.com;omran.basit.shaik@accenture.com;shyam.k.reddy.anugu@accenture.com",
+        "sponsor": "shridevi.bale"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Water Management Platform",
+      "uid": "eb554283-8fbd-4b9e-ae51-f08ce2e2dcc4",
+      "category": "Solution Specific Assets",
+      "sub_category": "Resources",
+      "is_featured": true,
+      "offerings": [
+        "Energy Transition Growth Strategy",
+        "Asset Decarbonization"
+      ],
+      "links": {
+        "Water Management Overview - Demo": "https://mediaexchange.accenture.com/media/t/1_pzo24h8j",
+        "Water Management Stage 0": "https://kxdocuments.accenture.com/contribution/2a8dcb78-bf86-4b81-8b21-bc2084ebc2ba"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_pzo24h8j"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/2a8dcb78-bf86-4b81-8b21-bc2084ebc2ba"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "stephen.s.siegel@accenture.com",
+        "poc": "manuel.lopez-cepero@accenture.com;maxime.heller@accenture.com;naomi.irani@accenture.com",
+        "sponsor": "john.downie"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Carbon Intelligence",
+      "uid": "f7986c09-249f-43af-be4d-04eee371344c",
+      "category": "Solution Specific Assets",
+      "sub_category": "Resources",
+      "is_featured": true,
+      "offerings": [
+        "Carbon Intelligence",
+        "Asset Decarbonization"
+      ],
+      "links": {
+        "Carbon Intelligence Overview Stage 0": "https://kxdocuments.accenture.com/contribution/dd55054c-9a2a-4700-9e73-ce16224149dc",
+        "Emission Management - Carbon Intelligence": "https://mediaexchange.accenture.com/media/t/1_hob3ck0q"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "demo.myindustry-energy.com",
+            "url": "https://demo.myindustry-energy.com/carbonintelligence/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_hob3ck0q"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1879fabc-39b5-46d7-b65d-724dca6b2cbb"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "kavita.yogesh.raut@accenture.com",
+        "poc": "shivaraj.kumar@accenture.com;vishwa.bhatt@accenture.com",
+        "sponsor": "muqsit.ashraf"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "GrowthOS",
+      "uid": "4f9d0a0e-5f64-4518-b5e2-6a59659b396f",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": false,
+      "offerings": [
+        "Energy Transition Growth Strategy"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "songhub.accenture.com",
+            "url": "https://songhub.accenture.com/gfd"
+          },
+          {
+            "label": "thegrowthos.com",
+            "url": "https://thegrowthos.com"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "myoffice.accenture.com",
+            "url": "https://myoffice.accenture.com/:v:/g/personal/jordan_kerzee_accenture_com/EY2O9cZenA1BoMGh4QnB4GcBmn3bgAYJp52zQUw8Z0ty8Q?e=ajVtVA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/b55d1d0f-a703-4920-9549-fa9e053be1ca",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/e4f30356-9de0-4dda-be56-822c8d4ad8ad"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "jordan.kerzee@accenture.com",
+        "poc": "anoushka.asthana@accenture.com;bharat.mohta@accenture.com;cecilia.nguyen@accenture.com;coryn.maher@accenture.com;hili.banjo@accenture.com;jason.mcdonald@accenture.com;jessica.richardson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "ESGen.AI Reporting Accelerator",
+      "uid": "03940a10-0bfa-45da-ad19-853592d30f1a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Carbon Intelligence"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_at9auxqs",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/6589f7cf-245a-4750-a75f-ee2f2e83f3c2"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "csrdwebapp03.azurewebsites.net",
+            "url": "https://csrdwebapp03.azurewebsites.net/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_at9auxqs"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6589f7cf-245a-4750-a75f-ee2f2e83f3c2"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sundeep.singh@accenture.com",
+        "poc": "arushi.g.garg@accenture.com;dhruv.a.malik@accenture.com;pranav.purohit@accenture.com;saket.keshav@accenture.com;shreyans.f.jain@accenture.com;somya.k.gupta@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Supply Chain Decarbonizer",
+      "uid": "501a6584-16bc-9138-6a6f-511f393553b6",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Energy Transition Operating model",
+        "Asset Decarbonization"
+      ],
+      "links": {
+        "Supply Chain Decarbonizer - Overview": "https://mediaexchange.accenture.com/media/1_4h2m00g8",
+        "Supply Chain Decarbonizer - Stage 0": "https://kxdocuments.accenture.com/contribution/639f2207-7898-4c25-adfe-7714ae8ad121"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/supplychaindecarbonizer/#/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_4h2m00g8"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/639f2207-7898-4c25-adfe-7714ae8ad121"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "auri.p.munivelu@accenture.com",
+        "poc": "abhishek.ch@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com",
+        "sponsor": "ajay.vasal"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Sustainability Data Models & Visualization",
+      "uid": "78e114bd-4573-4bd3-ae96-d73da48d709f",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Carbon Intelligence",
+        "Asset Decarbonization"
+      ],
+      "links": {
+        "Demo URL": "https://ts.accenture.com/sites/GHGIntelligenceScope3DataModelVisualization/_layouts/15/stream.aspx?id=%2Fsites%2FGHGIntelligenceScope3DataModelVisualization%2FShared%20Documents%2FGeneral%2FARC%20Upload%20%2D%20DO%20NOT%20EDIT%20or%20DELETE%2FDemo%20Video%20%2D%20Scope%203%20Data%20Model%20%26%20Visualization%2Emp4&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ecb4dd102%2D6e0b%2D46c1%2Dbd4f%2D0b1f223a3d1a",
+        "Stage 0 Deck": "https://ts.accenture.com/:p:/s/GHGIntelligenceScope3DataModelVisualization/Ebt3IMdDBNxMufKEGdVunIIB_2k8c2xbZG37RpSvd-mTdw?e=gj9p0k"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:v:/s/GHGIntelligenceScope3DataModelVisualization/EUjF8I2nxsNPosenZepgu48Bx4_-hKC9A6PhohILIpLYgA?e=4jzzU4"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/s/GHGIntelligenceScope3DataModelVisualization/Ebt3IMdDBNxMufKEGdVunIIB_2k8c2xbZG37RpSvd-mTdw?e=gj9p0k"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "raghav.ravichandran@accenture.com",
+        "poc": "mithilesh.b.kumar@accenture.com;p.iyengar@accenture.com;utkarsh.roy@accenture.com;yuvrajsinh.yadav@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Energy Optimization Scanner",
+      "uid": "87734b4e-6a21-48b8-92e6-648c39addc09",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Energy Transition Growth Strategy",
+        "Asset Decarbonization"
+      ],
+      "links": {
+        "Demo link": "https://www.figma.com/proto/EWNQR9m7gWbLFq4s6akfVO/Energy-Optimization-Scanner-%23sustainability-%23EOS?page-id=110%3A24699&type=design&node-id=118-26349&viewport=-2737%2C-1131%2C0.28&t=wItfee79gxdlmJqL-1&scaling=min-zoom&starting-point-node-id=118%3A26349"
+      },
+      "catalog_links": {
+        "microsite": "https://www.figma.com/proto/EWNQR9m7gWbLFq4s6akfVO/Energy-Optimization-Scanner-%23sustainability-%23EOS?page-id=110%3A24699&type=design&node-id=118-26349&viewport=-2737%2C-1131%2C0.28&t=wItfee79gxdlmJqL-1&scaling=min-zoom&starting-point-node-id=118%3A26349"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "auri.p.munivelu@accenture.com",
+        "poc": "abhishek.ch@accenture.com;baptiste.pecresse@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com;teymour.bourial@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Decarbonization Accelerator",
+      "uid": "93a8b6f7-0c38-4f59-97c0-4db9772a8a65",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Energy Transition Growth Strategy",
+        "Asset Decarbonization"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_zw1mhhei",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/f2f061fa-76ec-4bd2-a8f2-3d4fe78d556e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "eusustainabilitymanager.crm.dynamics.com",
+            "url": "https://eusustainabilitymanager.crm.dynamics.com/main.aspx?appid=b2516330-577c-ed11-81ad-00224824e812&forceUCI=1&pagetype=entityrecord&etn=avasa_companydetails&id=9422a94c-b74b-ee11-be6f-0022482272ba"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_zw1mhhei"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/f2f061fa-76ec-4bd2-a8f2-3d4fe78d556e"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "manvi.a.arora@accenture.com",
+        "poc": "lokesh.reddy.muli@accenture.com;piyush.ab.jain@accenture.com;saajan.dhall@accenture.com;vignesh.i.ravi@accenture.com;v.v.kumar.singh@accenture.com;yogesh.palavalli@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Energy Transition Operating model"
+      ],
+      "links": {
+        "Intelligent Organization Accelerator Stage 0": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "OM & OD Advisor Demo": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Energy Transition Growth Strategy",
+        "Energy Transition Operating model",
+        "Asset Decarbonization"
+      ],
+      "links": {
+        "Transformation GPS Overview - Navigate for Success": "https://kxdocuments.accenture.com/contribution/b76b5924-2372-4598-9211-5f387be44c4a",
+        "Transformation GPS Teaser Video": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Energy Transition Operating model"
+      ],
+      "links": {
+        "Skills.AI Overview": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "Talent Transformation": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/0e12297b-1de0-4f44-b948-b59afcbb6c36/preview-briefcase?mode=reader"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

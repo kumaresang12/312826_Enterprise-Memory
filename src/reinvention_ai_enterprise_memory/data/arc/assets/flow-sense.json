@@ -1,0 +1,42 @@
+{
+  "name": "Flow Sense",
+  "slug": "flow-sense",
+  "em_slug": "flow-sense",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:v:/r/sites/FlowPath/Shared%20Documents/General/FlowScense_Demo/FlowSense_V1.mov?csf=1&web=1&e=Tslyje"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Improved Service Level",
+    "Improved Resource Utilization",
+    "Better Network Efficiency",
+    "Transportation Freight Reduction"
+  ],
+  "description": {
+    "description": "Flow Sense is a bespoke flow path optimization solution designed to enhance network efficiency by optimizing routes, minimizing congestion, and improving overall performance across transport, logistics, and communication networks. Built using Google Cloud tools and other advanced optimization frameworks, Flow Sense leverages AI-driven decision-making to ensure optimal flow distribution, resource utilization, and service reliability._x000D_\nKey Features_x000D_\n1. Custom Network Flow Optimization – Tailored to specific business needs, ensuring the most efficient routing and movement within the network._x000D_\n2. Dynamic Route Adjustments – Adapts to real-time conditions such as demand fluctuations, capacity constraints, and network disruptions._x000D_\n3. Multi-Objective Optimization – Balances factors like cost, time, capacity utilization, and service level requirements._x000D_\n4. Predictive Analytics & AI – Uses Google AI/ML tools to forecast future congestion and optimize proactively._x000D_\n5. Scenario Simulation – Evaluates multiple strategies before implementation, helping businesses make data-backed decisions._x000D_\n6. Cloud-Based Scalability – Built on Google Cloud, ensuring high availability, security, and seamless integration with existing systems._x000D_\n7. Integration with Existing Systems – Connects with ERP, SCM, GIS, and IoT systems for real-time insights and automation.",
+    "short_description": "Flow Sense is a flow path optimization tool designed to enhance network efficiency by optimizing routes, minimizing congestion, and improving overall performance. It enables data-driven decision-making ensuring optimal flow distribution.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sudhindra.k.ghanathe@accenture.com",
+    "poc": "akash.pushkar@accenture.com;prince.a.kumar@accenture.com;pronob.mukherjee@accenture.com;soumyo.kanti.mitra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "d85194e6-6ff5-493a-87d2-15c56ea7a68a"
+  }
+}

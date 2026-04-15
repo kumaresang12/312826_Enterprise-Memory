@@ -1,0 +1,39 @@
+{
+  "name": "Accenture and Databricks Gen AI",
+  "slug": "accenture-and-databricks-gen-ai",
+  "em_slug": "accenture-and-databricks-gen-ai",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/fileviewer/474a8128-e17c-40c4-80ad-c332a8834de1"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "This solution powered by Accenture and Databricks Gen AI enhances efficiency, scalability, and decision-making, while driving cost savings, customer satisfaction, and fostering innovation."
+  ],
+  "description": {
+    "description": "This version offers improved data processing speed, more accurate machine learning models, and richer analytics. It also includes new features such as real-time data streaming and automated data cleaning, making it a more powerful tool for your business.",
+    "short_description": "This version brings significant enhancements by integrating Databricks Gen AI.",
+    "use_case": "<p>American Brewery Company</p><p><br><span style=\"color:black;\">Databricks serves as an endpoint that processes queries and responses. It interacts with various data sources, including Azure, SQL DB, and Vector DB, to fetch and process data.</span></p><p><span style=\"color:black;\">Specifically, Databricks plays a crucial role in tasks such as search ranking and embedding to create unique, SEO-optimized content for better search visibility.</span></p>"
+  },
+  "contacts": {
+    "owner": "paul.a.barrett@accenture.com",
+    "poc": "jay.arvin.ricaros@accenture.com;michaela.m.loveres@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "910cb5af-9fbf-4884-9276-d2294f06c8d0"
+  }
+}

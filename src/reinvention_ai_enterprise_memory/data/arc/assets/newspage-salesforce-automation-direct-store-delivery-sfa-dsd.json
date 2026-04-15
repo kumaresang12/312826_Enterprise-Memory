@@ -1,0 +1,49 @@
+{
+  "name": "NewsPage - Salesforce Automation/Direct Store Delivery (SFA/DSD)",
+  "slug": "newspage-salesforce-automation-direct-store-delivery-sfa-dsd",
+  "em_slug": "newspage-salesforce-automation-direct-store-delivery-sfa-dsd",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "demo.np.accenture.com",
+        "url": "https://demo.np.accenture.com/DMS_PS"
+      }
+    ],
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/3e5f555d-4ba2-4b86-acf8-75471fabad32"
+  },
+  "client_stories": [
+    {
+      "client_name": "Kimberly-Clark",
+      "title": "Kimberly-Clark continues digitalization with Accenture NewsPage",
+      "description": "Kimberly-Clark’s order to cash digitalization journey started a few years ago with the implementation of Accenture’s NewsPage solution in Malaysia followed by Vietnam and India. Having reaped the benefits of the solution.",
+      "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=15350&caturl=aHR0cHM6Ly9pbi5hY2NlbnR1cmUuY29tL2FjY2VudHVyZXByb2R1Y3RzcGxhdGZvcm1zL25ld3Mv"
+    }
+  ],
+  "benefits": [
+    "100% accuracy of orders punched from SFA",
+    "Single source of truth as common date supports all  personas & zero integration issues",
+    "20% increase in store coverage"
+  ],
+  "description": {
+    "description": "Sales Force Automation(SFA) handheld software used by front end sales reps & merchandisers will be able to download the master data required from the central console to operate and will submit transaction(Order to Cash, Retail execution & Asset Auditing & Tracking) information to central console. SFA can operate completely offline to cater to growth markets and sync the data on availability of internet.",
+    "short_description": "Sales Force Automation(SFA) handheld software used by front end sales reps & merchandisers will be able to download the master data required from the central console to operate and will submit transaction information to central console",
+    "use_case": "•\tReal time visibility to sales, coverage, inventory of distributors, promotion budget utilization _x000D_\n•\tCoverage - Adding 10% direct coverage to existing base_x000D_\n•\tProductivity - Keeping 90% of coverage active and productive_x000D_\n•\tPerfect Stores - 80% stores having distribution and visibility as per guidelines_x000D_\n"
+  },
+  "contacts": {
+    "owner": "serene.neo@accenture.com",
+    "poc": "laifuen.foong@accenture.com;margaret.p.b.burns@accenture.com;pradeep.j.ananth@accenture.com;shilpa.shailendra@accenture.com;siew.chong.chan@accenture.com;teik.ee.ewe@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "6de2c3e5-e724-440d-a5b3-e4cceb4c8fa4"
+  }
+}

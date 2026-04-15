@@ -1,0 +1,51 @@
+{
+  "name": "Aspire - Connectors & Content Preparation for Generative AI",
+  "slug": "aspire-connectors-content-preparation-for-generative-ai",
+  "em_slug": "aspire-connectors-content-preparation-for-generative-ai",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "contentanalytics.digital.accenture.com",
+        "url": "https://contentanalytics.digital.accenture.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/us-en/services/applied-intelligence/search-content-analytics-aspire"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/e31851c2-258d-46b0-92c5-a1160e59aa7a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Aspire for Deep Meaning Search",
+    "Aspire for Automatic content enrichment",
+    "Aspire Connects Business Data to Generative AI"
+  ],
+  "description": {
+    "description": "The Aspire platform is a content ingestion and content processing platform, primarily for unstructured document-based content sources for the purposes of gathering data for search and Gen AI. It fetches business knowledge from your existing systems so it can be read by the LLMs and used to answer questions. It contains connectors for many content management systems (e.g. Web Crawler, Documentum, Salesforce, SharePoint, Confluence, etc.) as well as standard infrastructure sources (RDB, File Systems, NTFS, FTP) and big data sources (DBServer, Kafka)._x000D_\n_x000D_\nAspire contains pre-built publishers to many search engine destinations (Elasticsearch, Solr, GSA, SharePoint) as well some Big Data destinations (Kafka, HDFS)._x000D_\n_x000D_\nAs part of the acquisition of Search Technologies, Aspire fills a gap in Accenture's content capabilities. Aspire enables the next generation of precision insights by providing a true 360 view of the data. As opposed to most analytics today where the signal is extracted from operational structured data (aka a data base), Aspire enables the understanding of unstructured data (i.e., free text, video, voice) and poly-structured data (i.e., email with attachments), which when combined with structured data provides rich context, and thereby improves the accuracy and commercial value of analytics.",
+    "short_description": "The Aspire platform is a content ingestion and content processing platform, primarily for unstructured document based content sources for the purposes of gathering data for search & Gen AI. It contains connectors for many content management systems.",
+    "use_case": "<p><span style=\"color:#7500C0;\"><strong>Enterprise Search for Gen AI </strong><i><strong>(Search and access everything from one search box)</strong></i></span></p><ul><li><span style=\"color:#595959;\">Search for Corporate Search Portals</span></li><li><span style=\"color:#595959;\">Requires a Wide Variety of Content Sources</span></li><li><span style=\"color:#595959;\">Aspire has been used for 100's of corporate search portals (including our own \"search.accenture.com\")</span></li></ul><p>&nbsp;</p><p><span style=\"color:#7500C0;\"><strong>Storage Management</strong></span><span style=\"color:black;\"> </span><span style=\"color:#7500C0;\"><i><strong>(Manage massive (billion file / petabyte scale) storage systems like Large Windows / Unix shared drives, Cloud Storage, Document Management Systems (SharePoint, OpenText, etc.) and Hadoop file stores)</strong></i></span></p><ul><li><span style=\"color:#595959;\">Storage Remediation</span></li><li><span style=\"color:#595959;\">Reduce storage size &amp; cost</span></li><li><span style=\"color:#595959;\">Migrate content from one system to another</span></li><li><span style=\"color:#595959;\">Large-scale storage cleanup &amp; re-organization</span></li><li><span style=\"color:#595959;\">Mergers &amp; Acquisitions Divestitures</span></li><li><span style=\"color:#595959;\">Lightweight, Large Scale eRecords Management</span></li></ul><p>&nbsp;</p><p><span style=\"color:#7500C0;\"><strong>Data Catalog Search</strong></span><span style=\"color:black;\"> </span><span style=\"color:#7500C0;\"><i><strong>(Inventory, catalog and search data assets across the organization)</strong></i></span></p><ul><li><span style=\"color:#595959;\">Automatically Scan and Catalog Datasets</span></li><li><span style=\"color:#595959;\">Automatically Summarize / Profile Content</span></li><li><span style=\"color:#595959;\">Automated Semantic Tagging of Content</span></li><li><span style=\"color:#595959;\">Data Commerce / Data Marketplace Features</span></li></ul><p>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "paul.e.nelson@accenture.com",
+    "poc": "david.wiggin@accenture.com;dayana.badawy.reyes@accenture.com;luis.soler.martinez@accenture.com;maynor.alvarado@accenture.com;r.ramirez.alfaro@accenture.com;tonmoy.kumar.maiti@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "advanced-ai",
+    "customer-service-reinvention"
+  ],
+  "metadata": {
+    "platform": "Applied Intelligence Platform",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "f71e811c-dd3c-4584-a156-06ad74af7a6d"
+  }
+}

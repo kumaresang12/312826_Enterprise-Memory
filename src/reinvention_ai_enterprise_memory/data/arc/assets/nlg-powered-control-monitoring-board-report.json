@@ -1,0 +1,43 @@
+{
+  "name": "NLG-Powered Control Monitoring Board Report",
+  "slug": "nlg-powered-control-monitoring-board-report",
+  "em_slug": "nlg-powered-control-monitoring-board-report",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_mp0bixd1"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/ee5584a5-3561-4f84-9df2-189be2ec6679"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Automates the tracking and reporting of the control testing process reducing manual monitoring and reporting time by 50%, allowing compliance teams to focus on higher-priority tasks.",
+    "Leverages automated tracking and Natural Language Generation (NLG) commentary to streamline violation reporting, reducing the need for manual reporting and analysis, leading to cost savings of 10-15% in operational expenses.",
+    "Ensures timely tracking and reporting of errors across key risk areas, improving SLA adherence by reducing delays in report generation and ensuring timely escalation of issues leading to 100% SLA adherence.",
+    "Automated reporting ensures compliance with regulatory requirements, mitigating risks and reinforcing governance standards ensuring 100% regulatory compliance."
+  ],
+  "description": {
+    "description": "The NLG-powered dashboard is self-service, touch-free and can:_x000D_\nTrack & report the progress and challenges within the control testing process and create interactive visualizations supported/complimented by NLG (Natural Language Generation) commentary for the views which makes consumption of information easier._x000D_\n",
+    "short_description": "NLG Powered narrative writing for Insights in Board Reports for Conduct Risk Controls,  that tracks Violations, Violators and Recidivists across time, rendering higher Compliance adherence",
+    "use_case": "<p><span style=\"color:#A100FF;\">CLIENT CHALLENGE</span></p><p><span style=\"color:black;\">Collation of conduct risk violation data across business units and locations to&nbsp;create CXO level reports is often an error-prone, excel-aided process.</span></p><p>&nbsp;</p><p><span style=\"color:#A100FF;\">IDEAL SOLUTION</span></p><p><span style=\"color:black;\">A tableau-based dashboard to track violations, violators and recidivists over time across conduct risk areas, business units etc. for higher compliance adherence. It would add narrative to the views and charts for easier ingestion by the stakeholders.</span></p>"
+  },
+  "contacts": {
+    "owner": "lalitha.satheesh@accenture.com",
+    "poc": "ankita.a.sachan@accenture.com;jhilam.dutta@accenture.com;sajitha.mc@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c6b0535b-c394-4306-8317-1d26e5895c09"
+  }
+}

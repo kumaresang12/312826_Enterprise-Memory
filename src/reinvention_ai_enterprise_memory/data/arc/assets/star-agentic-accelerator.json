@@ -1,0 +1,75 @@
+{
+  "name": "STAR - Agentic Accelerator",
+  "slug": "star-agentic-accelerator",
+  "em_slug": "star-agentic-accelerator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:p:/s/ASGLiquidStudio2.0/EQ-aPu5qf7dCsRvN5vBXIlwBdG86wEoRui5p1tHNSIY0hw?e=XDAii2"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/collections/d345b131-7845-4934-a8e3-1c6c6a1430fc"
+      }
+    ],
+    "microsite": "https://scalabletoolkit.accenture.com/agentic-accelerator",
+    "press_release": "https://www.netzwoche.ch/news/2025-07-02/prozesse-partner-und-prototypen-accenture-zeigt-neues-genai-studio"
+  },
+  "client_stories": [
+    {
+      "client_name": "Kieler Woche",
+      "title": "Agentic AI",
+      "description": "Agentic AI for the largest sailing regatta in the world. Kieler Woche 'SailBot' connects users to critical sailing information, racing status, regatta results, weather, Kieler Woche program & activities all at their fingertips with a mobile app or in person with a conversational AI agent in Kiel!",
+      "url": ""
+    },
+    {
+      "client_name": "NRF",
+      "title": "Agentic AI",
+      "description": "During the National Retail Federation NRF '25: Retail's Big Show, we introduced an Agentic AI-driven digital shop that transforms the luxury digital retail experience by enhancing customer engagement, simplifying product discovery and elevating the shopping journey. Visitors can ask the AI about specific luxury products, and it instantly provides d",
+      "url": ""
+    },
+    {
+      "client_name": "SKY Germany",
+      "title": "Agentic AI",
+      "description": "Conversational AI assistant designed for Sky Deutschland that provides personalized customer support through natural language interactions. This AI-powered avatar helps users navigate Sky's entertainment offerings, troubleshoot technical issues, and manage their subscriptions.",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Scalable and customizable - Adaptable to your unique business needs - whether it's HR, customer service, or sales enablement.",
+    "Secure Hosting - Hosted on Accenture-managed infrastructure with enterprise grade security.",
+    "Tool - Amplify the agent's ability to act, decide, and achieve outcomes effectively.",
+    "Agent builder - Simple, no-code agent creation interface.",
+    "Knowledge - Personalize your AI agent by uploading or linking an existing knowledge base.",
+    "Compliance-first design - Ensuring data privacy, GDPR compliance and internal polic alignment.",
+    "Model agnostic - Connect to any number of available large language models.",
+    "This innovative solution empowers clients to explore and evaluate cutting-edge AI technologies, seamlessly transforming test cases into scalable enterprise AI systems. With just a few simple steps, you can configure your own AI Agents—securely and tailored for your enterprise.",
+    "Multiple cloud & vendor-agnostic - Ensuring seamless deployment into each client's unique IT landscape.",
+    "Modular - Secure, stable, and scalable environment, hosted on either Accenture servers or the client's infrastructure."
+  ],
+  "description": {
+    "description": "Smart. Secure. Ready to Work._x000D_\n_x000D_\nSpeed to Value: build your AI Agent in minutes, without writing a single line of code​_x000D_\nKnowledge: personalize the knowledge for your AI agent by uploading files or linking an existing knowledge base​_x000D_\nModels: connect to any number of available models such as OpenAI, Claude 3 and GPT​_x000D_\nTools: enable tools for your agent to allow them to to act purposefully and effectively within their environment.​ We are building a platform that can handle large amounts of data & knowledge with safeguards in place.",
+    "short_description": "With just a few simple steps, you can configure your own AI Agents",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "arnaud.dolignon@accenture.com",
+    "poc": "alexandre.avranches@accenture.com;kevin.petrikas@accenture.com;leoni.mehlhorn@accenture.com;marco.mantoan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "21497cbb-61cb-4a97-acd5-d2e9b1199830"
+  }
+}

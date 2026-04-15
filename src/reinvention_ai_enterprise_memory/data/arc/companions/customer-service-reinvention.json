@@ -1,0 +1,636 @@
+{
+  "slug": "customer-service-reinvention",
+  "name": "Customer Service Reinvention",
+  "uid": "38fd7145-9d4b-4040-a2ac-7a057d614a6b",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/38fd7145-9d4b-4040-a2ac-7a057d614a6b/preview-briefcase?mode=reader",
+  "last_modified": "2025-04-25",
+  "journey_title": "Customer Service Transformation Asset-led Journey",
+  "industries": [
+    "Banking",
+    "Comms & Media",
+    "Cross Industry",
+    "Energy",
+    "Retail",
+    "Software & Platforms",
+    "Utilities"
+  ],
+  "services": [
+    "Consulting",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Customer Service Insight and Growth",
+    "Customer Service Strategy and Implementation",
+    "Intelligent Customer Service Enablement"
+  ],
+  "experts": [
+    "stephen.m.wroblewski@accenture.com",
+    "les.abernethy@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/38fd7145-9d4b-4040-a2ac-7a057d614a6b/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 14,
+    "by_category": {
+      "Foundation Assets": 1,
+      "Solution Specific Assets": 9,
+      "Delivery Platforms": 4
+    },
+    "genai_count": 7,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "Customer Experience AUDM",
+      "uid": "45b7dab7-87cf-3f62-23f6-55b043ae1f07",
+      "category": "Foundation Assets",
+      "sub_category": "Data Models (AUDM)",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Customer Service Enablement"
+      ],
+      "links": {
+        "Asset URL": "https://cdi.accenture.com/datamarketplace/products/datamodel-details"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/datamodel-details/-s-_KIsB2KMMqpO2agaR"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "timothy.pickering@accenture.com",
+        "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;shibananda.mishra@accenture.com",
+        "sponsor": "amit.chander.gupta"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Digital Omni Channel Platform",
+      "uid": "23cc2422-d32b-43fa-ad37-78febd1d2a48",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Customer Service Enablement"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/97562168-09e6-4e5d-b02c-b6fa84a2a139"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_6ovybq6s"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_b4wzsjby"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ciivkgsf"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_fole2ewz"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_jlmj5pn4"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_s63xqwcx"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_u46qb901"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/97562168-09e6-4e5d-b02c-b6fa84a2a139"
+      },
+      "client_stories": [
+        {
+          "client_name": "Digital omni-channel Transformation",
+          "title": "European Telco",
+          "description": "Digital omni-channel transformation: empowering European Telco to re-imagine Customer Experience",
+          "url": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/459ece82-bfc5-475b-a6bc-a9a14fcb2ccb/client-story-detail-new/6739dd78-53d7-43c6-945b-54ddbbcdd96e/6009cb0f-e176-40b4-867d-f61e19502df1?mode=reader"
+        }
+      ],
+      "contacts": {
+        "owner": "ivano.melegatti@accenture.com",
+        "poc": "alfonso.orlando@accenture.com;debora.checcucci@accenture.com;francesco.brogi@accenture.com;gaetano.biancardi@accenture.com;gioia.bernardinello@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Aspire - Connectors & Content Preparation for Generative AI",
+      "uid": "9a314852-8042-4782-9c1b-a70a1f704465",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Customer Service Enablement"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/e31851c2-258d-46b0-92c5-a1160e59aa7a"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "contentanalytics.digital.accenture.com",
+            "url": "https://contentanalytics.digital.accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "www.accenture.com",
+            "url": "https://www.accenture.com/us-en/services/applied-intelligence/search-content-analytics-aspire"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e31851c2-258d-46b0-92c5-a1160e59aa7a"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "paul.e.nelson@accenture.com",
+        "poc": "david.wiggin@accenture.com;dayana.badawy.reyes@accenture.com;luis.soler.martinez@accenture.com;maynor.alvarado@accenture.com;r.ramirez.alfaro@accenture.com;tonmoy.kumar.maiti@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Customer Experience Analyzer",
+      "uid": "2388bcc9-5131-a6bb-6d0c-b5b919d36d93",
+      "category": "Solution Specific Assets",
+      "sub_category": "Financial Services",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Customer Service Enablement"
+      ],
+      "links": {
+        "Demo URL": "https://cdi.accenture.com/datamarketplace//products/insight-details/ef4969ab-5d3e-47bd-96d8-b536284e4883"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace//products/insight-details/ef4969ab-5d3e-47bd-96d8-b536284e4883"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tlbv11d8"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "saloni.chawla@accenture.com",
+        "poc": "abhishek.ch@accenture.com;anjali.a.chandra@accenture.com;nandini.sachdev@accenture.com",
+        "sponsor": "ajay.vasal"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Utilities Immersive Virtual Branch",
+      "uid": "2d315067-42c7-497c-95f0-fc16788c8af9",
+      "category": "Solution Specific Assets",
+      "sub_category": "Resources",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Customer Service Enablement"
+      ],
+      "links": {
+        "Demo URL": "https://sun.virtualshowfloor.cloud/auth/login?event=VirtualBranch"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "sun.virtualshowfloor.cloud",
+            "url": "https://sun.virtualshowfloor.cloud/auth/login?event=VirtualBranch"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:v:/r/sites/VirtualShowFloor-Showcases-Utilityspaces2/Shared%20Documents/Immersive%20Virtual%20Branch/240116_Bowie_Captions.mp4?csf=1&web=1&e=cc8nav"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:v:/r/sites/VirtualShowFloor-Showcases-Utilityspaces2/Shared%20Documents/Immersive%20Virtual%20Branch/240116_UtilityAssist_Captions.mp4?csf=1&web=1&e=8TbA0q"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:b:/s/VirtualShowFloor-Showcases-Utilityspaces2/ERrIdJr0li9Kro57tKXmax4BwgYFq-7ETCJzns3cOEcJwQ?e=4QOuvX"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "a.rust@accenture.com",
+        "poc": "tim.collombon@accenture.com",
+        "sponsor": "dondi.s.schneider"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Agent Ally",
+      "uid": "8b193194-6002-4774-a80a-82f9e8af9f47",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": true,
+      "offerings": [
+        "Intelligent Customer Service Enablement"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/adce8e27-f0d7-4b9f-8a0b-461b593bed4c"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_rqwswv1r"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "neha.wadhwa@accenture.com",
+        "poc": "asmita.khaneja@accenture.com;nikita.rajgopal@accenture.com;raghav.vadlamani@accenture.com;ranga.subramanian@accenture.com;vijay.w.singh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Conversation Analytics & Language Modelling (CALM)",
+      "uid": "8bbd04ef-5803-4fc0-905a-6c900dc1de86",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": true,
+      "offerings": [
+        "Intelligent Customer Service Enablement",
+        "Customer Service Insight and Growth"
+      ],
+      "links": {
+        "Identify the root causes of customer service inter": "https://www.youtube.com/watch?v=pyORBT40kYU",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/9520e980-1a4d-4034-8c16-2efdc4004bc3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/accentureproductsplatforms/customerengagement-CALM/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/4987378e-6c5a-413e-be86-dbf53c4c2faa"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/9520e980-1a4d-4034-8c16-2efdc4004bc3"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_369oqlgz/1_ckatxnp6"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/245677152/1_zmg4why6/1_kcdrvd2w"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kcdrvd2w"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/61235a34-38ca-4b00-8d2d-07af9eb86e98",
+        "additional_docs": "https://www.accenture.com/za-en/services/data-ai/conversation-analytics-language-modeling"
+      },
+      "client_stories": [
+        {
+          "client_name": "Large European Telco Company",
+          "title": "Virgin Media O2",
+          "description": "Virgin Media O2 leverages Accenture intent discovery platform to drive customer care transformation",
+          "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=20314"
+        },
+        {
+          "client_name": "North American Health Insurance & Medical Care Company",
+          "title": "Kaiser Permanente",
+          "description": "Kaiser Permanente leverages Accenture’s GenAI call analytics platform to illuminate employee HR Service Operations",
+          "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=20519"
+        },
+        {
+          "client_name": "US Govt State Department",
+          "title": "Georgia Department of Revenue (DOR)",
+          "description": "Georgia Department of Revenue accelerates its customer service operations with CALM",
+          "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=19210"
+        }
+      ],
+      "contacts": {
+        "owner": "shalini.hollingum@accenture.com",
+        "poc": "darleen.svatek@accenture.com;jonathan.m.hamilton@accenture.com;ken.concagh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Care Coach",
+      "uid": "9fee35b8-9cef-461a-b483-26678d9ff8da",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": true,
+      "offerings": [
+        "Customer Service Strategy and Implementation"
+      ],
+      "links": {
+        "Accelerate training for your agents": "https://mediaexchange.accenture.com/media/t/1_s75707k7",
+        "Demo for Voice Training": "https://mediaexchange.accenture.com/media/t/1_ioh01egl"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/accentureproductsplatforms/accenture-care-coach/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/14032301-dd26-4154-b7b8-27a0fb022609"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c66655bd-a42b-4d68-9e73-68c1fce1e7a6"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/245677152/1_2zngtuwz/1_s75707k7"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ioh01egl"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/585cd69a-e649-49c8-9f85-3c9e6273f19c",
+        "additional_docs": "https://www.accenture.com/us-en/services/data-ai/training-platform-service-professionals"
+      },
+      "client_stories": [
+        {
+          "client_name": "Increasing agent’s speed to  proficiency",
+          "title": "NA Telco",
+          "description": "Accenture’s Care Coach solution boosted agent conversation skills, engagement and preparedness for real-_x000B_world scenarios by leveraging GenAI to create realistic simulations of live complex conversations.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "shalini.hollingum@accenture.com",
+        "poc": "darleen.svatek@accenture.com;jonathan.m.hamilton@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Customer Service Strategy and Implementation"
+      ],
+      "links": {
+        "Demo Url": "https://mediaexchange.accenture.com/media/t/1_rh4mn7iy",
+        "Stage O Deck": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Customer Service Enablement"
+      ],
+      "links": {
+        "Demo Url": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage O Deck": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Next Generation Customer Operations",
+      "uid": "38c3720d-79e8-46f9-b99d-4040e20b3f32",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Customer Service Enablement",
+        "Customer Service Insight and Growth"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/bf4b0f12-734a-4ef2-aa37-0e2153f60fee"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/uBXybVm3fDXIuTWyI9rBMm/NGCO---HA?type=design&node-id=3001-46589&t=96rMM1ACO053F1s8-1&scaling=scale-down-width&page-id=3001%3A46586&hide-ui=1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/bf4b0f12-734a-4ef2-aa37-0e2153f60fee",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/02094164-41ea-435c-b0ca-5d9c0467c386"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "venugopal.prabhu@accenture.com",
+        "poc": "senthil.k.padmanaban@accenture.com;subodh.kumar.sarangi@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Diagnostics",
+      "uid": "3baa96f2-d496-4d28-bb46-3304a67cbbb7",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Customer Service Enablement",
+        "Customer Service Strategy and Implementation"
+      ],
+      "links": {
+        "Stage 0": "https://in.accenture.com/technologyforoperations/toolsnavigator/foundation-tools/"
+      },
+      "catalog_links": {
+        "microsite": "https://in.accenture.com/technologyforoperations/toolsnavigator/foundation-tools/"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "tushar.chothani@accenture.com",
+        "poc": "barnali.adhikari@accenture.com;mehul.kamath@accenture.com;rohit.sunkara@accenture.com;shanthala.n.murthy@accenture.com;subodh.kumar.sarangi@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Quality, Process, and Workforce",
+      "uid": "4a1068f8-fd55-482e-93e1-84e6cccb7825",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Customer Service Enablement"
+      ],
+      "links": {
+        "SynOps Assets Navigator": "https://in.accenture.com/technologyforoperations/toolsnavigator/foundation-tools/"
+      },
+      "catalog_links": {
+        "microsite": "https://in.accenture.com/technologyforoperations/toolsnavigator/foundation-tools/"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "tushar.chothani@accenture.com",
+        "poc": "marlon.a.bajarias@accenture.com;sabrina.mcwilson@accenture.com;sanket.d.chawre@accenture.com;sumanth.vaidya@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Automation",
+      "uid": "ba1ced48-210e-41ab-90a0-b13f9bb4a7cf",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Customer Service Enablement"
+      ],
+      "links": {
+        "Technology for Operations (TfO)": "https://in.accenture.com/technologyforoperations/delivery-team/tfo-automation-team/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/technologyforoperations/delivery-team/tfo-automation-team/"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "prakash.ghatage@accenture.com",
+        "poc": "rbsanthosh.kumar@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

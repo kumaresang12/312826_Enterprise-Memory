@@ -1,0 +1,52 @@
+{
+  "name": "Citizen Experience Excellence Index (CXXI) System",
+  "slug": "citizen-experience-excellence-index-cxxi-system",
+  "em_slug": "citizen-experience-excellence-index-cxxi-system",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/b697c0ca-efde-40cd-a033-e53cc807c051"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/f8c94c07-2ec2-42e7-a600-58cdb4997189"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_k4qulynr"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/0f500244-8c37-4517-a070-67030a8f8a1b"
+  },
+  "client_stories": [],
+  "benefits": [
+    "1) Adoption of CXI (Accenture proprietary Citizen experience index to assess the Citizen level of satisfaction) ​_x000D_\n2)Easy adoption by Public Administrations: no configuration and development needed thanks to prepackaged accelerators​_x000D_\n3)Comparability of collected data: continuous and standardized tracking of changes in Citizen Experience​_x000D_\n4)Scalability and innovation: easy industrialization to all Global Public Administrations by leveraging an evolved CFM tool (Qualtrics)"
+  ],
+  "description": {
+    "description": "The Citizen Experience Excellence Index (CXXI)  System is a holistic system to measure the Citizen Experience, based on a specific KPI framework designed for Public Services. The Citizen Excellence Index System consists of two key components:​_x000D_\n1)Citizen Experience Excellence Index (CXXI) ​, KPI Framework specifically designed for PAs, to measure the main 6 dimensions for an excellent citizen experience_x000D_\n2)Citizen Excellence Measurement Solutions​, a three-level approach that enables the collection, analysis and activation of feedback based on the Citizen Experience Measurement maturity level of the individual Public Service. The three level are:_x000D_\n    - 0.1 Intelligent Digital Listening - Plug&Play IT solution to measure and analyze the main touchpoints along the Citizen Experience on digital channels _x000D_\n    - 0.2 Omnichannel Feedback Collection: customized solution to enable the omnichannel feedback collection, by activating the target data architecture_x000D_\n    - 0.3 Citizen XM Activation: a solution that allows PAs to transform collected feedback into improvement initiatives, facilitated by the operating model_x000D_\n_x000D_\nThe different Public Services may choose to embrace the best solutions for them, depending on their level of maturity.​_x000D_\n",
+    "short_description": "First Draft of Citizen Experience Excellence Index (CXXI)  System Asset",
+    "use_case": "<p>Typical Client needs addressed by this asset:</p><ol><li>Define Measurement KPIs system for &nbsp;HPS Clients&nbsp;</li><li>Activate first Measurement pilot on digital channels</li><li>Scale up Measurement to all channels (not only digital)</li><li>Activate Close the Loop processes (Inner and Outer Loop)</li></ol>"
+  },
+  "contacts": {
+    "owner": "e.aliberti@accenture.com",
+    "poc": "antonio.pagliaro@accenture.com;gerard.c.m.mendoza@accenture.com;reo.ralph.olivarez@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "citizen-experience"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "f536f98a-9fd9-4e7a-9a66-7e12351276eb"
+  }
+}

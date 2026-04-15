@@ -1,0 +1,54 @@
+{
+  "name": "Smart Procurement (Salesforce)",
+  "slug": "smart-procurement-salesforce",
+  "em_slug": "smart-procurement-salesforce",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myaccenture.my.salesforce-sites.com",
+        "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Innovation for CIO&assetName=Smart Procurement"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_03l26lth"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Adaptability: Custom prefabs can be adapted to specific project requirements. Whether it's a custom user interface element, a specialized data visualization, or a unique business logic component, prefabs can be tailored to suit the needs of your application.",
+    "Consistency: By creating custom prefabs, you can maintain a consistent look and behavior throughout your application. This is particularly useful for ensuring a cohesive user experience.",
+    "Easier Updates: When updates or improvements are made to a custom prefab, those changes can be propagated across all instances where the prefab is used. This ensures that the latest version of a component is consistently applied throughout the application",
+    "The asset uses Wavemaker is a low-code platform for building and deploying applications.",
+    "Collaboration: Custom prefabs facilitate collaboration among development teams. Once a prefab is created, it can be shared and reused by other team members, promoting consistency in development practices",
+    "The Wavemaker platform leverages Prefabs (or components) which are reusable elements that encapsulate a specific piece of functionality or user interface. This ensures scalability & modularity during the application development process.",
+    "Rapid Prototyping: Prefabs can speed up the prototyping phase of development. You can quickly assemble and test different components without having to build everything from scratch.",
+    "Modularity: Prefabs promote modularity in your application architecture. Each prefab can represent a modular unit of functionality, making it easier to manage and update specific features without affecting the entire application.",
+    "Reusability: Custom prefabs allow you to encapsulate and reuse specific pieces of functionality or UI elements across multiple pages or applications. This can significantly reduce development time and effort.",
+    "Simplified Development Workflow: Working with custom prefabs can simplify the overall development workflow. Developers can focus on building unique and complex components, while using prefabs for common and repetitive elements"
+  ],
+  "description": {
+    "description": "The Smart Procurement application is designed to streamline and automate the process of hiring new employees and facilitating the procurement of their onboarding kits especially during the mergers / acquisitions & divestitures scenarios. This application leverages integration with various enterprise systems, including Workday, SuccessFactors, Coupa, Ariba, and SAP. The MuleSoft integration tool is utilized to handle the authentication process for these endpoints. The asset also helps streamline the procurement process. The asset helps organizations increase efficiency with rapid value realization. It is a low code/no-code solution which can be implemented without much worry about the impact on backend systems. With Salesforce as the backend or Frontend platform the solution is highly scalable, Reliable and Maintainable which utilizes the Mulesoft's API led well. ",
+    "short_description": "Smart Procurement is a composable pilot project, a no code-low code solution, using MuleSoft as an integration tool, to demonstrate new hiring, management of onboarding formalities & procurement  in case of mergers/acquisitions & divestitures.",
+    "use_case": "<p>Solution for Enablement of New Hires.</p><p>Resource Optimization in case of Mergers and Acquisitions.</p><p>Can be used as a model for integrating other Systems.</p>"
+  },
+  "contacts": {
+    "owner": "ashish.bo.jain@accenture.com",
+    "poc": "akhilesh.sks@accenture.com;g.a.kumar.singh@accenture.com;jishnu.pal@accenture.com;swamy.a.v.s@accenture.com;v.reddy.ganta@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "94648bd8-539d-4730-b96a-02b4f46882d7"
+  }
+}

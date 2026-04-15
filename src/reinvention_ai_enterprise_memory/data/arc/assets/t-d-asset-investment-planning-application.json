@@ -1,0 +1,45 @@
+{
+  "name": "T&D Asset & Investment Planning Application",
+  "slug": "t-d-asset-investment-planning-application",
+  "em_slug": "t-d-asset-investment-planning-application",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_a5xwnkjm"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_bc11vn08"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduction in critical equipment failure"
+  ],
+  "description": {
+    "description": "Investment Planning Dashboard and a Maintenance Planning Dashboard developed for a Distribution Network Operator using Microsoft Power BI for data visualization related with context, condition and risk for HV overhead lines, transformers and circuit breakers. The objective is to support asset and maintenance managers, as well as their teams, with an improved investment/ maintenance data-driven decision making. For this purpose, Dashboards allow to: Evaluate the condition of assets (health index and associated parameters); Monitor the evolution of risk (probability and consequence of failure); Compare assets in the available dimensions, supporting the definition of priorities for intervention on the asset park. ",
+    "short_description": "Application to enable DSOs to extract significant value from analytics to enhance initiatives such as assets performance management, predictive maintenance, investment planning and risk management.",
+    "use_case": "Client Use Cases_x000D_\nDevelopment across 2 main capabilities (Investment Planning and Maintenance Planning) to answer several main questions_x000D_\nWhat needs to be transformed in the operations to ensure value capture?_x000D_\nWhich analytical models/ outputs are required to improve Asset Management decisions?_x000D_\nHow should the visualization layer be set up to optimize decision making and facilitate adoption? _x000D_\nWhat is the potential value at stake from transforming asset management through a data & analytics approach?_x000D_\nHow should the client proceed in scaling/ industrializing this work to ensure a ‘new normal’ for Asset Management?_x000D_\n"
+  },
+  "contacts": {
+    "owner": "gary.boyle@accenture.com",
+    "poc": "i.ramos@accenture.com;milind.bapu.gaonkar@accenture.com;rajesh.shetty@accenture.com",
+    "sponsor": "pim.spierenburg"
+  },
+  "solutions": [
+    "industrial-ai"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "48ba8a94-f155-4144-8a27-f374bb91ccc3"
+  }
+}

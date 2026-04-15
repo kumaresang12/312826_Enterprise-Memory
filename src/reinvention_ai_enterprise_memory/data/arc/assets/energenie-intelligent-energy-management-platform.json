@@ -1,0 +1,50 @@
+{
+  "name": "EnerGenie - Intelligent Energy Management Platform",
+  "slug": "energenie-intelligent-energy-management-platform",
+  "em_slug": "energenie-intelligent-energy-management-platform",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.carbonminus.com",
+        "url": "https://app.carbonminus.com/login"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_0e6tiwcm"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/85d833e7-1f38-4767-9d2e-4911a37f90eb"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhanced operational performance and excellence",
+    "Real-time monitoring and data-driven insights",
+    "Optimized resource utilization for improved efficiency",
+    "Increased system reliability and reduced downtime",
+    "Significant reduction in energy and operational costs"
+  ],
+  "description": {
+    "description": "EnerGenie is a cutting-edge energy and emissions management solution designed to empower industrial and commercial operations with complete visibility into their energy landscape. From plant-wide consumption down to individual equipment performance, EnerGenie delivers real-time insights into energy usage, cost drivers, and operational efficiency._x000D_\n_x000D_\nKey Capabilities:_x000D_\nComprehensive Energy Performance Monitoring- Focused primarily on electrical power, EnerGenie also captures data on fuel and other utilities, enabling a holistic view of total energy consumption._x000D_\n_x000D_\nDrill-Down Analytics- Users can break down energy use across products, sub-processes, and asset classes, uncovering hidden inefficiencies and optimization opportunities at granular levels._x000D_\n_x000D_\nAsset Condition Monitoring- Integrates energy data with condition monitoring, allowing proactive maintenance and performance management across diverse equipment types._x000D_\n_x000D_\nSustainability & Carbon Management- Delivers actionable carbon insights and supports GHG emissions accounting in line with established international standards, streamlining sustainability reporting and regulatory compliance._x000D_\n_x000D_\nCross-Industry Compatibility- Hardware-independent and sector-agnostic, EnerGenie ensures seamless integration with a wide range of existing systems and equipment, regardless of industry._x000D_\n_x000D_\nAutomated Reporting & Compliance- Simplifies the generation of reports for energy audits, ESG disclosures, and regulatory submissions, helping organizations meet compliance requirements efficiently._x000D_\n_x000D_\nWith EnerGenie, businesses can optimize energy use, lower operating costs, and reduce their carbon footprint—all through a single intelligent platform designed for scalability and adaptability.",
+    "short_description": "Real-time energy intelligence to optimize usage, cut costs, stay compliant for a sustainable future ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "utkarsh.roy@accenture.com",
+    "poc": "n.bhalchandra.sawant@accenture.com;p.iyengar@accenture.com;raghav.ravichandran@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "ae98db8e-f7ca-4ffa-aa34-97f1ce4cfa96"
+  }
+}

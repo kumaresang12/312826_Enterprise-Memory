@@ -1,0 +1,53 @@
+{
+  "name": "Independent Verification Shared Service (IVSS) Workflow",
+  "slug": "independent-verification-shared-service-ivss-workflow",
+  "em_slug": "independent-verification-shared-service-ivss-workflow",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "dwp.accenture.com",
+        "url": "https://dwp.accenture.com/VMSST/"
+      },
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:f:/r/sites/FoxtrotDocuments/Shared%20Documents/General/Recordings/Workflow%20Tool%20Training?csf=1&web=1&e=TgsnYn"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_fox3kom2"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/0aa659f4-6a07-49d8-8b68-e57295f4f550"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Breach reduction: Once controls are implemented and followed, increasingly frequent attempts to fraudulently divert vendor payments are stopped.",
+    "No Modifications happen in Client systems until Foxtrot Validation is completed",
+    "Accuracy: Tool-based validations to accept responses from valid contacts.",
+    "Data protection: Data is stored in the Workflow Tool until the retention period of the records defined in the client contract; an automated job deletes the records that match the retention threshold."
+  ],
+  "description": {
+    "description": "IVSS provides a set of controls that involve an Independent Verification (IV) process, which meets stringent security requirements. The VM Shared Services teams perform the IV process by following a set of guidelines to identify whether a change request is genuine or not. Accordingly, the client delivery team can either update the vendor master record or reject the request.",
+    "short_description": "Implements a proactive process to prevent business email compromise (BEC) of vendor payments",
+    "use_case": "<p>IVSS provides a set of controls that involve an Independent Verification (IV) process, which meets stringent security requirements. The VM Shared Services teams perform the IV process by following a set of guidelines to identify whether a change request is genuine or not. Accordingly, the client delivery team can either update the vendor master record or reject the request.</p>"
+  },
+  "contacts": {
+    "owner": "peter.s.carpenter@accenture.com",
+    "poc": "anjana.a.gopinath@accenture.com;kamal.gurbaxani@accenture.com;roopa.kempegowda@accenture.com;stanislas.david@accenture.com;sunil.bm@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c0a5a4a7-5b3f-487e-942d-96b458b1ef07"
+  }
+}

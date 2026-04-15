@@ -1,0 +1,48 @@
+{
+  "name": "Digital Core Diagnostic",
+  "slug": "digital-core-diagnostic",
+  "em_slug": "digital-core-diagnostic",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalpsc3ZmaEJxb2d4RFVzSlBNbUlwNkU4UGVVOVhON003NTI4TmpHMG4wPQ=="
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/ab6b9f68-671d-4881-af72-3ed9e804e551"
+  },
+  "client_stories": [],
+  "benefits": [
+    "What Digital Core components are priority and where you can focus origination pursuits.",
+    "See how current state and ambition stack up against each other – all in one place – as well as against anonymized, aggregated peer sets (within and across industries where sufficient comparison data is available)",
+    "What the relative required effort is for each Digital Core component and what may be “low hanging fruit” opportunities vs. larger transformation opportunities.",
+    "Translation of components to solutions and offerings (coming soon: views of how Gen AI enables these business capabilities)"
+  ],
+  "description": {
+    "description": "The Digital Core Diagnostic can be used as a qualitative high-level assessment and door opener conversation around a client’s Digital Core. It provides the ability to assess and prioritize high-level actions needed to enable a company’s Digital Core, based on their qualitative current state and desired ambition across three areas:_x000D_\no\tDigital Core: What are the digital foundations and platforms needed to achieve your New Performance Frontier or intended business outcomes?_x000D_\no\tPowered by Data: What data will you need, and from where will you source it?_x000D_\no\tTechnology Enabled Op Model: How will technology and data be fused more deeply into your operating model?",
+    "short_description": "The Digital Core Diagnostic can be used as a qualitative high-level assessment and door opener conversation around a client’s Digital Core. ",
+    "use_case": "<p>The Client insights generated from completing this assessment can help our teams and Clients establish an action map of opportunities for Digital Core as well as compare Client maturity to an aggregated Industry or cross-Industry average.</p>"
+  },
+  "contacts": {
+    "owner": "amy.g.latzke@accenture.com",
+    "poc": "abhishek.bk.kumar@accenture.com;g.a.manikumar@accenture.com;sankaran.viswanathan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "application-transformation",
+    "digital-core-transformation-for-comms",
+    "digital-core-transformation-for-high-tech",
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "b8ba4a4e-b740-4b7c-923a-4299bd8d1dc2"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "SynOps Future Ready Technical Publications Platform",
+  "slug": "synops-future-ready-technical-publications-platform",
+  "em_slug": "synops-future-ready-technical-publications-platform",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ecy5v32o"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/6c496f50-d9b4-43fd-b7ec-5c5eb5a7f52d"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduced TechPub OPEX by technology innovations & automation focusing on reusability",
+    "Enhancing content quality and legacy conversions by tailor made solutions and assets",
+    "Reduce time-to-transform TechPub processes",
+    "Improving turn-around time and speed to market by upstream and downstream integration",
+    "Reduce time-to-transform TechPub to Industry X-way of working"
+  ],
+  "description": {
+    "description": "Modular Tech Pub Platform to fast-track IX transformation : Orchestration, Content normalization, Automation, Reusability and Process Efficiency._x000D_\n_x000D_\n1- Smart work orchestration and analysis retrieving information from several data sources of engineering, manufacturing & suppliers, and assisting the TechPub impact analysis & orchestration of the authoring_x000D_\n2- Efficient authoring, focused on maximal re-use of content (author once and use multiple times)_x000D_\n3- Automated and Data driven content management platform linked with various entities_x000D_\n4- Assisted data Migration, automated quality checks and model optimization_x000D_\n5- Assisted repair facilities with remote diagnostic capabilities and interactive info navigation_x000D_\n6- Personalized and Immersive operator experience by AR/VR and in-context information_x000D_\n_x000D_\n_x000D_\n",
+    "short_description": "SynOps for Future Ready Technical Publications re-invents the way Technical Publications are being authored and consumed, and creates the foundations for after-sales process re-invention with technical information threads.",
+    "use_case": "<p>Producing service manuals, maintenance manuals, parts catalogues, inspection manuals, repair manuals, owner manuals, installation guides, service bulletins is often still perceived today by OEMs as an activity that must be done, but which does not generate new business value. In the last years, they reached a limit on OPEX optimization, through sourcing panel rationalization and offshoring. Today, they are looking for support to leverage technology to bring OPEX efficiency at a new scale, but also to enable competitive differentiating new capabilities leveraging the aftersales technical information.</p><p>They understand that they need to :&nbsp;</p><p>• Shift from static content to in-context interactive dynamic content experience (Personalized, interactive and contextual)</p><p>&nbsp;• Reach efficiency excellence in authoring: Efficient authoring, focused on maximal re-use of content, across products and in multiple publication medias&nbsp;</p><p>• Maximize automation : Automated and Data driven content management platform, assisted Migration, automated quality checks and model optimization</p><p>• Create homogeneous content for global subsidiaries with multiple different processes &amp; IS/IT environments&nbsp;</p><p>• Provide easiness of use of their products: Personalized and Immersive operator experience by AR/VR and in-context information. Assisted repair facilities with remote diagnostic capabilities and interactive info navigation This is exactly what the Future ready TechPub is enabling.</p>"
+  },
+  "contacts": {
+    "owner": "ritu.chandra@accenture.com",
+    "poc": "milind.p.kharat@accenture.com;tushar.abhay.pandey@accenture.com;wadjikar.ashish@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "after-sales-service-reinvention"
+  ],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "288e57a3-69d6-4bb3-ae39-7db54f27736a"
+  }
+}

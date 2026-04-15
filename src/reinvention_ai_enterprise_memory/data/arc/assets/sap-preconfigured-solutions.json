@@ -1,0 +1,44 @@
+{
+  "name": "SAP Preconfigured Solutions",
+  "slug": "sap-preconfigured-solutions",
+  "em_slug": "sap-preconfigured-solutions",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/LandingPage.aspx?type=Acc&l0=Scale&l1=Delivery%20Assets%20&%20Solutions&l2=Industry%20Reference%20Templates"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Client Customizable (Pre Configured configurations saved as BC Sets)",
+    "Automated testing of each scenario",
+    "Cost and Time saver (Saves time and Cost needed for manual configuration)",
+    "Comes with detailed docmentation (Detailed documentation as per ADM methodology available)",
+    "Easy to Deploy (BC sets can be easily imported in CRP/client system)",
+    "Provides Client relatable User experience (BC set values can be modified as per Client Business details)"
+  ],
+  "description": {
+    "description": "The Industry Reference Template are setup and configured with industry leading practices and process hosted on the Cloud environment, to help accelerate and jump start design sessions and built of client development environments. These are demo-ready generic scenarios covering all domains and modules. The myConcerto Industry Reference Template facilitates business users to understand the standard Industry and Product functionalities using a live system. These reference systems are built by the functional expert and Industry expert to be reused by Industry teams in client delivery work & Conference Room Pilot to confirm and simplify requirements._x000D_\n_x000D_\nThe business value and benefits that these systems offer is:_x000D_\n1. De risk Solution: Already Preconfigured system tested, and proven solution built in this reference template de risk the solution_x000D_\n2. Users focus on key design topics rather than general application functionality_x000D_\n3. Use pre-configured myConcerto environment, as inputs to process design workshops._x000D_\n4. Jumpstart CRP using the myConcerto reference system as the baseline. Use CRP to sign off vlue printing._x000D_\n5. Validate the assumptions on extent of adoption from myConcerto._x000D_\n6. These templates enable  a more predictable solution delivery",
+    "short_description": "The Industry Reference Template are setup and configured with industry leading practices and process hosted on the Cloud environment, to help accelerate and jump start design sessions and built of client development environments. ",
+    "use_case": "Leverage industry reference template for industry specific leading processes_x000D_\nLeverage cross industry reference template  for identified industry agnostic standard process._x000D_\n"
+  },
+  "contacts": {
+    "owner": "kamal.kant.kapoor@accenture.com",
+    "poc": "ameya.khanvilkar@accenture.com;archita.sinha@accenture.com;p.x.hariharan@accenture.com",
+    "sponsor": "deepa.yendigeri"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c45a4fb7-a192-4d2d-92ec-7c3c9985adaf"
+  }
+}

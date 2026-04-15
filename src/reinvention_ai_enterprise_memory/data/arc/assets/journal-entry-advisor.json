@@ -1,0 +1,59 @@
+{
+  "name": "Journal Entry Advisor",
+  "slug": "journal-entry-advisor",
+  "em_slug": "journal-entry-advisor",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "bps.quickbase.com",
+        "url": "https://bps.quickbase.com/nav/app/bnzcyb9jk/"
+      },
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/artificialintelligence/advisor-showcase/advisors/rtr-je-advisor-new/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/0_jpg4hpjd"
+      }
+    ]
+  },
+  "client_stories": [
+    {
+      "client_name": "Marriott",
+      "title": "Global Hospitality Company",
+      "description": "RTR JE Advisor reduces stretch hours by over _x000D_\n50% & helps in reduction of accounting errors (First Pass _x000D_\nYield), for one of the biggest hospitality chain.",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Improvement in Journal processing First Pass Yield% stabilized at 99% from the baseline of 75%.",
+    "50%+ stretch reduction due to faster ML based validations",
+    "Manual effort reduction",
+    "Reduction in account selection errors"
+  ],
+  "description": {
+    "description": "JE Advisor is an AI powered SaaS solution that applies machine learning classification algorithms to predict and validate the department and account of journal entries, and validate the back-up documents using OCR engine. It automatically validates prepared journal entries by predicting the chart of accounts, department and account selected in the journal template. It also leverages complex rule and inference engine to automatically execute multiple validations involving the journal entries and back-up documents like invoices. The solution is a webservice plug in which requires a workflow for the front end.",
+    "short_description": "JE Advisor is an AI powered SaaS solution that applies machine learning classification algorithms to predict and validate the department and account of journal entries, and validate the back-up documents using OCR engine",
+    "use_case": "<ul><li>Journal Entry validation of accounting accuracy - Chart of Account validation</li><li>Back - up document validation</li></ul>"
+  },
+  "contacts": {
+    "owner": "rohit.choudary@accenture.com",
+    "poc": "e.munguia.tapia@accenture.com;priyankar.bhowal@accenture.com;vaibhav.arun.zaveri@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "b7a94979-832e-4d46-9fb3-2a9a127e5706"
+  }
+}

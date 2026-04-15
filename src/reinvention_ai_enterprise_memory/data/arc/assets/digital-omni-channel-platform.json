@@ -1,0 +1,80 @@
+{
+  "name": "Digital Omni Channel Platform",
+  "slug": "digital-omni-channel-platform",
+  "em_slug": "digital-omni-channel-platform",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_6ovybq6s"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_b4wzsjby"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ciivkgsf"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_fole2ewz"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_jlmj5pn4"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_s63xqwcx"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_u46qb901"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/97562168-09e6-4e5d-b02c-b6fa84a2a139"
+  },
+  "client_stories": [
+    {
+      "client_name": "Digital omni-channel Transformation",
+      "title": "European Telco",
+      "description": "Digital omni-channel transformation: empowering European Telco to re-imagine Customer Experience",
+      "url": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/459ece82-bfc5-475b-a6bc-a9a14fcb2ccb/client-story-detail-new/6739dd78-53d7-43c6-945b-54ddbbcdd96e/6009cb0f-e176-40b4-867d-f61e19502df1?mode=reader"
+    }
+  ],
+  "benefits": [
+    "Lift Revenue",
+    "Reduced deployment time",
+    "TCO Reduction",
+    "Churn reduction",
+    "NPS Improvement"
+  ],
+  "description": {
+    "description": "DOCP is a user led, data driven and AI powered solution built for Telcos. It drives customer experience transformation while maximizing the value of existing system investments._x000D_\nThe solution offers: _x000D_\n- A consistent omni-channel experience and logic enabling the fast deployment of innovative omni-channel UX Journeys. _x000D_\n- A Data-driven approach that delivers real-time, insights-driven recommendations, and personalized and contextual experience. _x000D_\n- AI-powered interaction capabilities that extend and expand human care agent capabilities by understanding, acting, and learning. _x000D_\n",
+    "short_description": "Digital Omni Channel Platform is an accelerator for the Digital Transformation journey via omni channel CX, next-generation commerce, decoupled architecture and API frameworks, in order to enable a seamless experience across all touchpoints_x000D_\n",
+    "use_case": "<p>1) B2C Asset-Based Order Scenario: A&nbsp;registered customer&nbsp;logs into MyAccount page&nbsp;to view the details of his subscriptions. Then, he decides to&nbsp;perform a change plan&nbsp;by choosing between the&nbsp;compatible offers provided by&nbsp;BuyingX (Oracle DX4C)&nbsp;and even adding a new device/optional service to his order. 2) B2C New Subscription Order Scenario: An existing customer wants to purchase a new subscription; the focus has been given to how DX4C services can be used to submit orders and check their status. 3) B2C Prospect Scenario: A prospect user accesses the Telco's homepage to explore the different plans and products and decides to register and log into the site in order to purchase a subscription. 4) B2B Lead2Order Scenario A Sales Agent, due to the interest of B2B users in purchasing a Telco product, manages the lead-to-opportunity funnel for that user through to quote creation. Then the user is able autonomously to proceed with the submission of the order on Telco's website. The purchase will then be displayed on the Customer 360 Dashboard by a Care representative. 5) B2B Scenario Empowered by Search Functionalities The fleet manager logs into his account to see the B2B customer dashboard of his company and easily see and manage the information of the global company and its branches thanks to the advanced search &amp; filtering capabilities 6) B2B New Organization Registration Scenario The agent logs into his account to see his B2B dashboard where he can have a general view about its customer's details and the case he has to manage. From this dashboard, the agent that has been contacted by a client has also the possibility to easily create and register a new organization. 7) B2C Prospect Customer Acquisition Scenario A B2C prospect customer, while browsing the Internet, lands on the Telco’s homepage and decides to purchase a new Wireline subscription after completing the order, he is required to fill in a registration form.</p>"
+  },
+  "contacts": {
+    "owner": "ivano.melegatti@accenture.com",
+    "poc": "alfonso.orlando@accenture.com;debora.checcucci@accenture.com;francesco.brogi@accenture.com;gaetano.biancardi@accenture.com;gioia.bernardinello@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-powered-marketing-sales-and-service-for-communications",
+    "customer-service-reinvention",
+    "digital-core-transformation-for-comms",
+    "grow-smb-for-comms"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "fac45614-e1b6-4108-ad81-d5d9b3fe3885"
+  }
+}

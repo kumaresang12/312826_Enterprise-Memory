@@ -1,0 +1,50 @@
+{
+  "name": "CMO Cloud Spend Optimization",
+  "slug": "cmo-cloud-spend-optimization",
+  "em_slug": "cmo-cloud-spend-optimization",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/accenturecloudplatform/cmo-cso-offering/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/accenturecloudplatform/cmo-cso-offering/"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Custom cost optimization recommendations tailored to specific policies, leading to the rightsizing of over-provisioned resources and the elimination of unused resources.",
+    "Reduced manual effort by automating cost reallocation rules, ensuring accurate and efficient distribution of expenses across different business owners.",
+    "Proactive alerts to stakeholders when cost centers are projected to exceed predefined budgets, facilitating timely interventions.",
+    "Enhanced cost visibility through in-depth cost analytics, enabling more informed financial decisions."
+  ],
+  "description": {
+    "description": "CMO Cloud Spend Optimization continuously analyzes, reports, and offers quick opportunities to optimize total cloud spending. It sets cloud operating budgets and proactively monitors and alerts when actual costs surpass monthly budgets. Operations are streamlined with custom policies that automate daily cloud tasks, accelerate decision-making, and minimize risk. ",
+    "short_description": "CMO Cloud Spend Optimization continuously analyzes and reports on cloud expenses, offering real-time opportunities to optimize overall cloud spending._x000D_\n",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "paul.sebastian@accenture.com",
+    "poc": "anand.abhinav@accenture.com;avantika.nigam@accenture.com;Mainak.Basu@accenture.com;marek.osinski@accenture.com;rucha.argade@accenture.com;sonam.kesari@accenture.com;sridevi.reddy@accenture.com;stuart.baines@accenture.com;swetabh.verma@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "infrastructure-engineering"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "8df93581-bf9d-47a8-b86f-a8ae5fa5cc35"
+  }
+}

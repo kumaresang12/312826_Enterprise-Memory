@@ -1,0 +1,47 @@
+{
+  "name": "Cybersecurity Insights Portal",
+  "slug": "cybersecurity-insights-portal",
+  "em_slug": "cybersecurity-insights-portal",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/groups/93db9dce-00e9-4f13-a11d-71aa384f4e0b/reports/6ffda315-d927-455c-bd9c-69f89aad4d7f/8b090ccc380834c83c47?chromeless=1&experience=power-bi&bookmarkGuid=1a414319d366b63d2b49"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/1d421f0e-aa2e-416f-9971-ab126b413113"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Real-time observability of security posture to determine next actions",
+    "Efficiency and performance of underlying capabilities",
+    "Measurable, data-driven effectiveness",
+    "Ability to trace investments to impact",
+    "Helps build a roadmap of what’s next"
+  ],
+  "description": {
+    "description": "We consolidate key reporting metrics into a single, centralized view, represented by tiles for each domain area within security. This asset is a unified view of the posture across all the attack surfaces-on premise, cloud, AI assets. _x000D_\n_x000D_\nThe asset is built on customer’s Power BI instance and hence hosted in the customer premises._x000D_\n_x000D_\nThe unique proposition of this asset is its flexibility to adapt to a heterogenous landscape of security vendors. It can function  and stay relevant (through reconfiguration) with the customer’s evolving landscape through technology refresh or vendor consolidation initiatives._x000D_\n_x000D_\nKey drivers that guide the adoption of this asset is the insights that CISOs need across:_x000D_\n•\tCyber security posture_x000D_\n•\tRisk exposure_x000D_\n•\tOperational efficiency_x000D_\n•\tCompliance and tracking of cyber initiatives – roadmap",
+    "short_description": "An executive dashboard for key security KPIs, delivering focused highlights and detailed views from posture to ROI.",
+    "use_case": "<p><span style=\"background-color:white;\">A Chief Information Security Officer (CISO) needs to present the current security posture and ROI of security investments to the board of directors.</span></p><p>&nbsp;</p><p><span style=\"background-color:white;\">A Risk Manager wants to identify and prioritize the most critical security risks facing the organization.</span></p><p>&nbsp;</p><p><span style=\"background-color:white;\">A Chief Financial Officer (CFO) needs to justify the budget for upcoming security investments.</span></p>"
+  },
+  "contacts": {
+    "owner": "aparna.wagle@accenture.com",
+    "poc": "nicholas.j.rasche@accenture.com;prateek.das@accenture.com;silke.t.larson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cyber-physical-security",
+    "cybersecurity"
+  ],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "a4158612-1371-429d-9111-9019073d9b62"
+  }
+}

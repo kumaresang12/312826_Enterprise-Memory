@@ -1,0 +1,37 @@
+{
+  "name": "Enterprise DMA Banking Peer Benchmarking Final Deliverable",
+  "slug": "enterprise-dma-banking-peer-benchmarking-final-deliverable",
+  "em_slug": "enterprise-dma-banking-peer-benchmarking-final-deliverable",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myoffice.accenture.com",
+        "url": "https://myoffice.accenture.com/:p:/r/personal/jeff_mcgurk_accenture_com/Documents/Clients/Fannie%20Mae/DMA%20Organization%20%26%20Function%20Benchmarking/Enterprise%20DMA%20Banking%20Peer%20Benchmarking%20Final%20Deliverable%20-%20Cleansed.pptx?d=wc63b748dc7bc4e8e936b8ed9c01ca4ec&csf=1&web=1&e=Bw3mWC"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "The scope of the benchmarking included the Data, Modeling (ML/AI), and Analytics organizations. It also touched on GenAI and Agentic AI, in terms of what the leaders in these areas are doing. We did a slimmed down version of the myDiagnostic, \"Data-led Transformation Maturity Assessment for Strategy and Delivery\" asset.",
+    "short_description": "We were asked to perform a benchmarking exercise for a CDO across banking and payments organizations. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "jeff.mcgurk@accenture.com",
+    "poc": "daniella.espinoza@accenture.com;keenan.meitz@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "d6c3a07e-32a2-495e-8cc1-a33f154657bf"
+  }
+}

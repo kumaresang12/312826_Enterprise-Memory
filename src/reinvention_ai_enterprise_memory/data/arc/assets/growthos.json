@@ -1,0 +1,59 @@
+{
+  "name": "GrowthOS",
+  "slug": "growthos",
+  "em_slug": "growthos",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "songhub.accenture.com",
+        "url": "https://songhub.accenture.com/gfd"
+      },
+      {
+        "label": "thegrowthos.com",
+        "url": "https://thegrowthos.com"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "myoffice.accenture.com",
+        "url": "https://myoffice.accenture.com/:v:/g/personal/jordan_kerzee_accenture_com/EY2O9cZenA1BoMGh4QnB4GcBmn3bgAYJp52zQUw8Z0ty8Q?e=ajVtVA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/b55d1d0f-a703-4920-9549-fa9e053be1ca",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/e4f30356-9de0-4dda-be56-822c8d4ad8ad"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Cost Savings​ | GrowthOS provides cost-effective market testing via digital experiments, saving on traditional testing expenses.​",
+    "Informed Decisions​ | GrowthOS supports data-driven decision making, reducing risk in launching new offerings.​",
+    "Benchmarking​ | Clients can compare their results with GrowthOS's extensive experiment database, enhancing strategic planning.​"
+  ],
+  "description": {
+    "description": "The GrowthOS: A platform, incorporating GenAI, that maintains rigor while accelerating speed to outcomes through every step of the innovation process. ​_x000D_\n_x000D_\n​Resulting in:​_x000D_\nDe-risked growth-focused capital deployment ​_x000D_\nRapid launch of new customer-relevant solutions ​_x000D_\nThe internal muscle for always-on growth​",
+    "short_description": "A platform that helps companies de-risk growth-focused capital deployment by rapidly launching new customer-relevant solutions while building the internal muscle for always-on growth​",
+    "use_case": "<p>Our client asked us to help them find new incentives for their employees during hiring. &nbsp;We launched 16 advertisements across Facebook and Instagram to test what is most important to our applicants.​ (1) Flexibility, (2) Benefits and (3) Retention, (4) Growth in role, (5) Compensation​<br>We have had 496,000 users see the ad, 182,334 users clicked on the ads; 541 of which have shared their contact information to learn more and 500 of which took a survey. The larger the CTR the more the ad resonated with our audience. Feeling valued and flexibility had the highest click rates.​<br>​ New job descriptions were posted based on our findings from digital experiments which increased application rates by 43% as a result of our experiment.&nbsp;<br>Head of Manufacturing and Executive Sponsor at Client​ “The insights that have come from this movement have far surpassed my expectations. I was skeptical, but I’m blown away by it—particularly the social media aspect. Now that I look back on it, my question is “why haven’t we been doing this all along?”​<br>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "jordan.kerzee@accenture.com",
+    "poc": "anoushka.asthana@accenture.com;bharat.mohta@accenture.com;cecilia.nguyen@accenture.com;coryn.maher@accenture.com;hili.banjo@accenture.com;jason.mcdonald@accenture.com;jessica.richardson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "brand-creative",
+    "customer-growth-strategy",
+    "design-digital-products",
+    "energy-transition-decarbonization-solutions",
+    "utilities-connected-energy-services"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "cac5981f-77a9-4064-bf70-ebde1e62d2c4"
+  }
+}

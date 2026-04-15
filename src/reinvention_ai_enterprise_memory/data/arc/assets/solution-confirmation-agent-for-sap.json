@@ -1,0 +1,39 @@
+{
+  "name": "Solution Confirmation Agent for SAP",
+  "slug": "solution-confirmation-agent-for-sap",
+  "em_slug": "solution-confirmation-agent-for-sap",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard.accenture.com",
+        "url": "https://genwizard.accenture.com/marketplace/agent/7a25fe6d-574d-4b7d-b4ec-aab12d9a6294"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Provides a head start for solution architects on SAP projects"
+  ],
+  "description": {
+    "description": "Analyzes client business processes, maps them to SAP standards requiring customization, and generates process design documents, user stories, key design decisions and workshop materials, including session recordings and calendars.",
+    "short_description": "Maps business processes to SAP standards to generate process design documents, user stories, and workshop facilitation material",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "deepa.yendigeri@accenture.com",
+    "poc": "nidhi.ashok.shetty@accenture.com;tushar.lakhe@accenture.com;tushar.s.bhogle@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "511ef019-5ff6-4eef-b4b0-23907650df64"
+  }
+}

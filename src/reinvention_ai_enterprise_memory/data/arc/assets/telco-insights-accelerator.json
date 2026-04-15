@@ -1,0 +1,38 @@
+{
+  "name": "Telco Insights Accelerator",
+  "slug": "telco-insights-accelerator",
+  "em_slug": "telco-insights-accelerator",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/Contribution/d05098c1-b523-4519-82f1-33624f4b1bc9"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Cross Sell/Up-sell",
+    "Prospect Acquisition"
+  ],
+  "description": {
+    "description": "Telco Insights accelerator Identifies key traits and personas for optimized targeting of potential Telecom subscribers (B2C), by performing rich segmentation based on digital signals  and interest affinities​ using 3P data. Helps perform customer targeting through the right channels in a cost-effective manner with minimal marketing budget​._x000D_\n",
+    "short_description": "Data & AI powered solution, interlinking offline data and individual’s digital footprint for targeted acquisition and cross-sell opportunities, optimizing sales conversion_x000D_\n",
+    "use_case": "HT/Alta fiber - Leveraged AI and Machine Learning to create consumer profiles based on demographic, lifestyle and digital signals. Predictive models were created to identify and prioritize high-quality leads. Channels to target the leads were analyzed  and custom landing pages were created for each micro-segment. _x000D_\n"
+  },
+  "contacts": {
+    "owner": "juhi.munjal@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;taranath.s.bhatt@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [
+    "ai-powered-marketing-sales-and-service-for-communications",
+    "b2c-growth-for-comms"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c73e4d6c-22d2-49f3-b265-c3bd14413576"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "GenWizard for Connected Solutions",
+  "slug": "genwizard-for-connected-solutions",
+  "em_slug": "genwizard-for-connected-solutions",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard-demo1.accenture.com",
+        "url": "https://genwizard-demo1.accenture.com/genwizardai/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_lqbcela2"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/f32a5694-bd0d-4bbe-a321-3976f1f60fd8"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reducing effort through automation of the TDLC tasks with GenWizard (Gen AI)",
+    "Increasing collaboration within our Accenture teams and with our clients",
+    "Producing higher quality work with the power of generative AI and knowledge repository",
+    "Delivering additional value to our clients with the GenAI powered solutions"
+  ],
+  "description": {
+    "description": "GenWizard for Connected Solutions stands as a testament to our commitment to digital excellence and transformative business solutions. From streamlining complex data analytics to automating routine tasks, it opens a new realm of possibilities for Various platforms/Products under Connected Solutions.",
+    "short_description": "GenWizard for Connected Solutions is a GenAI solution for Connected Solutions",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sathappan.narayanan@accenture.com",
+    "poc": "chandra.ijjapureddy@accenture.com;deepa.yendigeri@accenture.com;jan.mohamed@accenture.com;manisha.divekar@accenture.com;r.shanmugasundaram@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "finance-platform-transformation"
+  ],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "a0c34c18-5589-4cc1-bf38-4b223c0d6cfa"
+  }
+}

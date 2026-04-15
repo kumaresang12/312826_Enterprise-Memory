@@ -1,0 +1,30 @@
+{
+  "name": "AiOps for SAP ABAP",
+  "slug": "aiops-for-sap-abap",
+  "em_slug": "aiops-for-sap-abap",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "- Command Center with single pane of glass view_x000D_\n- SAP Infrastructure, Database, PI interface, and Background jobs monitoring _x000D_\n- ML based analytics of on historical data to predict future events proactively_x000D_\n- Executive dashboard capable of linking/ drill-down logs and error messages_x000D_\n- Service reliability matrix with KPIs for SAP Order to Cash and Procure to Pay_x000D_\n- Process chain monitoring with prediction for SAP BI and SAP APO_x000D_\n- IDoc monitoring, reporting with self healing automation capability_x000D_\n- Centralised management with role based user management_x000D_\n- Cross Correlate OS level information with SAP infrastructure related T-Codes",
+    "short_description": "An intelligent monitoring and alerting application that uses big data analytics to monitor SAP systems. Analytical and Predictive Capabilities are utilized to provide a centralized near real-time monitoring and management view of SAP Business Process",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "k.gopalakrishna@accenture.com",
+    "poc": "n.anand.darwatkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "ae5da2cb-5a3b-43b7-b790-73a3bc9a9325"
+  }
+}

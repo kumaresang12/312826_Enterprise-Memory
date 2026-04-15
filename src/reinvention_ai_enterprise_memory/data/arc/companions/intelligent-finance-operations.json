@@ -1,0 +1,811 @@
+{
+  "slug": "intelligent-finance-operations",
+  "name": "Intelligent Finance Operations",
+  "uid": "1158fd4c-7b1a-47a8-9ad8-b06b39079fe3",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/1158fd4c-7b1a-47a8-9ad8-b06b39079fe3/preview-briefcase?mode=reader",
+  "last_modified": "2025-04-24",
+  "journey_title": "Intelligent Finance Operations Asset-led Journey",
+  "industries": [
+    "Automotive",
+    "Banking",
+    "Comms & Media",
+    "Con Goods & Services",
+    "Cross Industry",
+    "High Tech",
+    "Industrial",
+    "Life Sciences",
+    "Retail",
+    "Travel"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Global Capability Center Services",
+    "Intelligent Finance Operating Model Design",
+    "Transformation and Run of Finance Business Services - Core Finance Operations",
+    "Transformation and Run of Finance Business Services - Strategic Finance Operations"
+  ],
+  "experts": [
+    "jitendra.n.kumar@accenture.com",
+    "archana.sreenivas@accenture.com",
+    "saurabh.akhauri@accenture.com",
+    "marco.maffei@accenture.com",
+    "prashant.u.gupta@accenture.com",
+    "pawan.giri@accenture.com",
+    "tomoaki.sato@accenture.com",
+    "anjali.kumar@accenture.com",
+    "samuel.holmes@accenture.com",
+    "m.x.angheluta@accenture.com",
+    "manik.singh@accenture.com",
+    "sudipta.b.banerjee@accenture.com",
+    "manish.savla@accenture.com",
+    "y.goyal@accenture.com",
+    "suresh.koteeswaran@accenture.com",
+    "craig.richey@accenture.com",
+    "subrato.basu@accenture.com",
+    "paul.d.prendergast@accenture.com",
+    "amit.chitlangia@accenture.com",
+    "tushar.kumar@accenture.com",
+    "paul.e.jeruchimowitz@accenture.com",
+    "andrea.g.francis@accenture.com",
+    "charles.e.brownfield@accenture.com",
+    "prakhar.b.singhal@accenture.com",
+    "dhruv.jain@accenture.com",
+    "sundeep.gandhi@accenture.com",
+    "anandi.thyagarajan@accenture.com",
+    "rajiv.malhotra@accenture.com",
+    "harshita.sabharwal@accenture.com",
+    "raghav.jhawar@accenture.com",
+    "amit.sareen@accenture.com",
+    "padma.narayanan@accenture.com",
+    "rachel.m.casini@accenture.com",
+    "amit.maggu@accenture.com",
+    "les.abernethy@accenture.com",
+    "nicole.a.bayliss@accenture.com",
+    "shane.hayes@accenture.com",
+    "cristina.c.matisz@accenture.com",
+    "elena.m.pienkowski@accenture.com",
+    "kent.mcmillan@accenture.com",
+    "priyanka.d.gupta@accenture.com",
+    "deepak.subramanian@accenture.com",
+    "vidya.iyer@accenture.com",
+    "kumaran.doraiswamy@accenture.com",
+    "a.b.kumar.chatterjee@accenture.com",
+    "anurag.ai.gupta@accenture.com",
+    "hitesh.telwala@accenture.com",
+    "donna.l.menzies@accenture.com",
+    "denise.c.mitchell@accenture.com",
+    "elizabeth.a.moss@accenture.com",
+    "xavier.gallardo@accenture.com",
+    "michael.w.wallace@accenture.com",
+    "tarun.a.mittal@accenture.com",
+    "rachin.goel@accenture.com",
+    "trevor.hammond@accenture.com",
+    "roy.a.duffin@accenture.com",
+    "deep.kular@accenture.com",
+    "joan.sendra@accenture.com",
+    "vikram.javeri@accenture.com",
+    "arvind.kelkar@accenture.com",
+    "surinder.a.pal.singh@accenture.com",
+    "ambrose.shannon@accenture.com",
+    "roshni.mathur@accenture.com",
+    "shannon.adkins@accenture.com",
+    "hillary.wacks@accenture.com",
+    "jack.azagury@accenture.com",
+    "david.c.shaw@accenture.com",
+    "allison.m.horn@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/1158fd4c-7b1a-47a8-9ad8-b06b39079fe3/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Integrated Planning for Banking",
+      "url": "https://kxdocuments.accenture.com/contribution/6a72c6c5-8164-4a8e-abf3-8d3100ff44d0?preview=1",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Integrated&nbsp;Planning for Energy / Oil &amp; Gas",
+      "url": "https://kxdocuments.accenture.com/contribution/b166e556-16a8-46cf-b134-bbe37640b397?preview=1",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Integrated Planning for Consumer Goods &amp; Services",
+      "url": "https://kxdocuments.accenture.com/contribution/f351bfc6-5195-4ee5-a9d1-8ade86adb5b4?preview=1",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "IFO Process Mining Playbook",
+      "url": "https://kxdocuments.accenture.com/contribution/a0bfbfe0-b42b-407d-9ad0-3c73a8278f36?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Process Mining Credentials",
+      "url": "https://kxdocuments.accenture.com/contribution/1ef86964-3043-4391-b26d-56bab568ba93?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Integrated Planning for SaaS",
+      "url": "https://kxdocuments.accenture.com/contribution/692f7995-ceed-481b-a417-c2bca60d6df6?preview=1",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Integrated Planning for&nbsp;",
+      "url": "https://kxdocuments.accenture.com/contribution/e188c806-2616-4a9e-af10-cc332de42d8a?preview=1",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Retail",
+      "url": "https://kxdocuments.accenture.com/contribution/e188c806-2616-4a9e-af10-cc332de42d8a",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 17,
+    "by_category": {
+      "Foundation Assets": 2,
+      "Enterprise Assets": 1,
+      "Solution Specific Assets": 7,
+      "Delivery Platforms": 7
+    },
+    "genai_count": 7,
+    "featured_count": 4
+  },
+  "assets": [
+    {
+      "name": "Sustainability Accounting Standards Board Assessment (SASB)",
+      "uid": "5736385e-f4b4-4640-878a-9f0109426d2a",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Transformation and Run of Finance Business Services - Core Finance Operations"
+      ],
+      "links": {
+        "Demo Link": "https://mydiagnostic-portal.accenture.com/Gallery?group=9&item=64c9a419-fcf0-4c2a-8288-ad5d50d2d8e2",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/30a3e8b6-653d-42d0-9aba-e43f467728cb"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabFFUMGZlRk9qUVN6YTJQREUwSW5rdUpORGJ4UUZvPQ=="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/30a3e8b6-653d-42d0-9aba-e43f467728cb"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "surbhi.shridhar@accenture.com",
+        "poc": null,
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Finance Operations (IFO)/CFO-EV Benchmarks Console",
+      "uid": "62019321-2995-4d4d-8047-c75392047c22",
+      "category": "Foundation Assets",
+      "sub_category": "Data & Benchmarks",
+      "is_featured": false,
+      "offerings": [
+        "Transformation and Run of Finance Business Services - Strategic Finance Operations",
+        "Global Capability Center Services",
+        "Transformation and Run of Finance Business Services - Core Finance Operations",
+        "Intelligent Finance Operating Model Design"
+      ],
+      "links": {
+        "Asset URL": "https://cdi.accenture.com/datamarketplace/products/insight-details"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/financebenchmarks/#/home"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "suraj.g.jadhav@accenture.com",
+        "poc": "abhishek.ch@accenture.com;lalit.hazarika@accenture.com;ritika.kalra@accenture.com;sivakumar.naganathan@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Process Value Explorer",
+      "uid": "2a249c51-9f7f-4c53-8615-490a2eec4a48",
+      "category": "Enterprise Assets",
+      "sub_category": null,
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Finance Operating Model Design"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/2793714f-b605-4f69-b54f-a0d2f4f1a2ca"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/99e335d8-9376-4726-b670-ad126d586619"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/a156e63f-f65a-49b5-8206-1c7450c53e70"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/b0cc1d4a-c9ad-4c96-a4c4-4cee2f2acf93"
+          },
+          {
+            "label": "pve.accenture.com",
+            "url": "https://pve.accenture.com"
+          },
+          {
+            "label": "pve.demo.accenture.com",
+            "url": "https://pve.demo.accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_09mlcs3f"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/d5d6be4a-2aea-4f65-b925-fd4c5086a98d",
+        "additional_docs": "https://in.accenture.com/technologyforoperations/toolsnavigator/caas/process_mining_using_celonis/"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Communication, Media & Technology Company",
+          "title": "Increase scalability, reduce cost, enhance customer service",
+          "description": "The PVE-led analysis of the supply chain operations found that 18-34% of FTEs were engaged in non-value adding activities that could be eliminated or automated. The study identified root causes for over 250,000 annual customer order cancellations, valued at recurring $60+ million.",
+          "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+        },
+        {
+          "client_name": "Global Confectionary Company",
+          "title": "Unlocking efficiency to complement a platform transformation",
+          "description": "Embedding PVE part of the Discovery approach for a Kinaxis-led blueprint transformation helped to unlock 2X incremental ROI through Intelligent Automation & Managed Services. Over 30 identified opportunities are expected to drive a 5-year benefit of over $60M with an effort of $13M, improving KPIs like forecast accuracy and planner efficiency.",
+          "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+        },
+        {
+          "client_name": "Global Consumer Goods Company",
+          "title": "Digital Process Reimagination of Logistics Operations",
+          "description": "PVE-led discovery of logistics operations identified over 40 opportunities for process improvement and intelligent automation to achieve a superior network, agile operations, and better collaboration with supply chain leaders and partners. Tier 1 opportunities could boost productivity by 5-8% and generate a GOGS impact of $13M - $28M.",
+          "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+        }
+      ],
+      "contacts": {
+        "owner": "mark.o.george@accenture.com",
+        "poc": "alana.j.eyster@accenture.com;elise.van.lierde@accenture.com;gandhar.dharashivkar@accenture.com;ken.v.buxton@accenture.com;mark.o.george@accenture.com;sameep.desai@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Gen AI - Financial Variance Analysis",
+      "uid": "25566540-c8fa-47ed-aa83-17186fda2a17",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Transformation and Run of Finance Business Services - Strategic Finance Operations"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_7bhzpl2u"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/gen-ai-cfoev/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_7bhzpl2u"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sidd.singh@accenture.com",
+        "poc": "abhay.g.gupta@accenture.com;abhishek.ch@accenture.com;benny.du@accenture.com;nandini.sachdev@accenture.com;parthajit.a.mishra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Gen AI - Financial Sensitivity Analysis",
+      "uid": "fb2ebe32-82e6-47d7-816a-a5bc76d25a11",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Transformation and Run of Finance Business Services - Strategic Finance Operations"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_he9vqpqd"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/gen-ai-cfoev/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_he9vqpqd"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sidd.singh@accenture.com",
+        "poc": "abhay.g.gupta@accenture.com;abhishek.ch@accenture.com;benny.du@accenture.com;nandini.sachdev@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Gen AI Copilot Management Reporting",
+      "uid": "ad5b42ae-0c26-48b2-a6d9-1efda9630a95",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Transformation and Run of Finance Business Services - Strategic Finance Operations"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/1d83d449-fadb-41a3-932c-01c7410cf217"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/gen-ai-cfoev/#/home"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/1d83d449-fadb-41a3-932c-01c7410cf217"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sidd.singh@accenture.com",
+        "poc": "abhay.g.gupta@accenture.com;abhishek.ch@accenture.com;benny.du@accenture.com;nandini.sachdev@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Integrated ESG-EPM planning",
+      "uid": "1e6541b6-519a-490f-bf4d-fea1e9885b60",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Transformation and Run of Finance Business Services - Strategic Finance Operations"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/69746171-abf1-4dd1-8317-3d27bfee1f29"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/69746171-abf1-4dd1-8317-3d27bfee1f29"
+          },
+          {
+            "label": "us1a.app.anaplan.com",
+            "url": "https://us1a.app.anaplan.com/a/apps/app/23b2252e-dd25-4009-b996-7e931f09810e/boards/7fe6b6db-d6c9-4c73-965b-440462a9e4a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/69746171-abf1-4dd1-8317-3d27bfee1f29"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "falguni.thakkar@accenture.com",
+        "poc": "devrath.ahuja@accenture.com;jens.laue@accenture.com;madhumitha.a.shankar@accenture.com;pankaj.nagar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "ESG Reporting & Compliance Accelerators",
+      "uid": "c25f4430-605d-4767-8fc7-382183ccfd02",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Transformation and Run of Finance Business Services - Strategic Finance Operations"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/133d9a69-e5d1-4bac-ada6-10900c8ad235"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "csrd.preprod.accenture.com",
+            "url": "https://csrd.preprod.accenture.com/prweb/PRServlet/app/default/uaZR1ANQQ63me6DAxV9KEDKPdvZbQL-1*/!STANDARD"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/133d9a69-e5d1-4bac-ada6-10900c8ad235",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/f6d8ae69-960f-4bd6-a5b8-a82798ca2df1",
+        "additional_docs": "https://reinventionconsole.accenture.com/explore/asset-details/ZjZjMzZkMmYtYWE0NC00YmYyLWFmZDgtZDVjYzc3MzhiMDgy/bnVsbA%3D%3D"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Construction Company",
+          "title": "Automated IRO Pre-Assessment​",
+          "description": "- Double Materiality Assessment was enhanced with Gen AI to streamline and accelerate the process with quality outputs​._x000D_\n_x000D_\n- The tool generated various reports (e.g., based on stakeholders, case status, etc..), which the project team used to effectively steer and manage the project​.",
+          "url": ""
+        },
+        {
+          "client_name": "Global Education Company",
+          "title": "Data Gap Assessment​",
+          "description": "- The tool facilitated a comprehensive gap assessment for CSRD and IFRS regulations incorporating the overlap between both the regulations​._x000D_\n_x000D_\n- This streamlined approach minimized duplication and achieved significant time savings across over 800 cases.",
+          "url": ""
+        },
+        {
+          "client_name": "UK-based Law FirmClients",
+          "title": "Automated IRO Pre-Assessment​",
+          "description": "- Over 150 IROs were pre-assessed using Gen-AI, significantly reducing time, cost, and effort for the client while ensuring accuracy and traceability​._x000D_\n_x000D_\n- The tool enabled effective stakeholder mobilization across the organization to facilitate Double Materiality Assessment of over 2,800 IRO cases​.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "john.prendergast@accenture.com",
+        "poc": "pavan.d.sharma@accenture.com;shivani.b.batra@accenture.com;sparshita.verma@accenture.com;suparna.havelia@accenture.com;tanishk.a.gupta@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Finance Operating Model Design"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_rh4mn7iy",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Finance Operating Model Design"
+      ],
+      "links": {
+        "Demo Link": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Stage0 Deck": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Finance & Accounting - Order to Cash",
+      "uid": "29755041-4ba7-421d-993a-c891abd9dfc0",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": true,
+      "offerings": [
+        "Transformation and Run of Finance Business Services - Core Finance Operations"
+      ],
+      "links": {
+        "Stage 0": "https://ts.accenture.com/:p:/s/IntelligentFinanceOperationsSolutionTabletRepository/EQcvAwJdxPZJk7iPtBiZBjgB7vi6Cj8J4h99noFagyjQlQ?e=tteStM&previoussessionid=a7b586f8-bbcd-d227-ae92-e66641abbeb4"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/WZBuF2lYwbHyjvPno8mCtU/IFO---HA?type=design&node-id=42-154&t=ToNUm8t0Jvi042Ay-1&scaling=scale-down-width&page-id=0%3A1&starting-point-node-id=52%3A3070&hide-ui=1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/d7f5e5f3-a62c-4ca6-9a2f-f0bc90e7602e",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/94c56720-29be-4080-90fb-4b0fe4a2a39d",
+        "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/EcLN8Zo19gdFtYhgU8LLM4UBjNyFKmV2dxoyJGSWww16mg?e=85RXFm&CID=79120DDA-F62B-4646-AC42-5A25A89EB6F2&wdLOR=cCADEAE64-E5B8-424B-993F-660084E0E44C"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "padma.narayanan@accenture.com",
+        "poc": "amit.maggu@accenture.com;himanshu.g.joshi@accenture.com;sreevidya.prasad@accenture.com;subodh.kumar.sarangi@accenture.com;vineet.dubey@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Finance & Accounting - Financial Planning & Analysis",
+      "uid": "3ba23c7e-7ad7-4862-b4dd-af3dd9bae763",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": true,
+      "offerings": [
+        "Transformation and Run of Finance Business Services - Strategic Finance Operations"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/9fae4cfe-91ad-4ea8-997f-28c53379bc23?preview"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/WZBuF2lYwbHyjvPno8mCtU/IFO---HA?type=design&node-id=42-154&t=ToNUm8t0Jvi042Ay-1&scaling=scale-down-width&page-id=0%3A1&starting-point-node-id=52%3A3070&hide-ui=1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/9fae4cfe-91ad-4ea8-997f-28c53379bc23",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b25ea237-d28a-4daf-b1a3-457281788139",
+        "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/EQLRlmEeXTdPgOPOHSwlh_wBk8kUim1xSxPS1nxhUL5XSg?e=23Yczc&CID=E1A6E1F9-065E-45F6-943B-60D14B3532DC&wdLOR=cBE3878E2-DA0F-4781-920E-AE49C3BBD3B7"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "rajat.goyel@accenture.com",
+        "poc": "amit.maggu@accenture.com;priyanka.d.gupta@accenture.com;ritdhwara.jain@accenture.com;sreevidya.prasad@accenture.com;subodh.kumar.sarangi@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Work Orchestration(Client)",
+      "uid": "55a1785a-9f9b-47cc-98c1-3c920677492c",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Transformation and Run of Finance Business Services - Core Finance Operations"
+      ],
+      "links": {
+        "Demo": "https://mediaexchange.accenture.com/id/1_kfycdn3r"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_kfycdn3r"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "manoj.kumar.mandal@accenture.com",
+        "poc": "g.sadanand@accenture.com",
+        "sponsor": "sekhar.j.s"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Governance",
+      "uid": "66b8e51b-c4e4-4202-91a0-f558da296420",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Transformation and Run of Finance Business Services - Core Finance Operations"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/cc2e6742-bb76-4c9c-8175-62a4bc5ca1b0"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_m905jp6z"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/cc2e6742-bb76-4c9c-8175-62a4bc5ca1b0",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/5ae35941-3c1c-4c1f-86d3-3310769b1cfa"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "komal.a.saini@accenture.com",
+        "poc": "amit.du.singh@accenture.com;subodh.kumar.sarangi@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Finance & Accounting - Record to Report",
+      "uid": "7b7c7625-fe7f-4ea7-8e17-b84f3b4e42da",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": true,
+      "offerings": [
+        "Transformation and Run of Finance Business Services - Core Finance Operations"
+      ],
+      "links": {
+        "Stage 0": "https://ts.accenture.com/:p:/s/IntelligentFinanceOperationsSolutionTabletRepository/EVzNZK5kciBHu2ED_nToPFgB8f2i4Zw4KCOh4P7tPhj2tw?e=ZYqHfk"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/WZBuF2lYwbHyjvPno8mCtU/IFO---HA?type=design&node-id=42-154&t=ToNUm8t0Jvi042Ay-1&scaling=scale-down-width&page-id=0%3A1&starting-point-node-id=52%3A3070&hide-ui=1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/9ee77cf1-b054-4a37-b193-b29e98868fcb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/d134591c-8865-4bde-b4f1-e46b3f98a03a",
+        "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/EePA-bF59LBFi8UqU4pcU4gB5EQAKo2XLfbwGn8mrfR0xg?e=dbc91F&CID=BBEA98A5-1C6E-497C-AE08-C0D7343186E3&wdLOR=c7BCB3936-CEC5-451E-80CD-0C799FF2EC7A"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "padma.narayanan@accenture.com",
+        "poc": "amit.maggu@accenture.com;priyanka.d.gupta@accenture.com;rajat.goyel@accenture.com;sreevidya.prasad@accenture.com;subodh.kumar.sarangi@accenture.com;vineet.dubey@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Automation",
+      "uid": "ba1ced48-210e-41ab-90a0-b13f9bb4a7cf",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Transformation and Run of Finance Business Services - Strategic Finance Operations",
+        "Global Capability Center Services",
+        "Transformation and Run of Finance Business Services - Core Finance Operations",
+        "Intelligent Finance Operating Model Design"
+      ],
+      "links": {
+        "TFO Automation": "https://in.accenture.com/technologyforoperations/delivery-team/tfo-automation-team/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/technologyforoperations/delivery-team/tfo-automation-team/"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "prakash.ghatage@accenture.com",
+        "poc": "rbsanthosh.kumar@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Finance & Accounting - Procure to Pay",
+      "uid": "ea2b7d2a-1e02-45f3-8d0d-a247a3c52bb2",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": true,
+      "offerings": [
+        "Transformation and Run of Finance Business Services - Core Finance Operations"
+      ],
+      "links": {
+        "Stage 0": "https://ts.accenture.com/:p:/s/IntelligentFinanceOperationsSolutionTabletRepository/EWhteCwsAJpFqzb4zX2pEW0B7D5g6BbhpA7JUt1IZ2sAdw?e=APi8fG"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/WZBuF2lYwbHyjvPno8mCtU/IFO---HA?type=design&node-id=42-154&t=ToNUm8t0Jvi042Ay-1&scaling=scale-down-width&page-id=0%3A1&starting-point-node-id=52%3A3070&hide-ui=1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3696825d-0b1c-4fae-8236-37673203a0a2",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/3792b677-6dea-4893-88c3-c6bdf50b54c6",
+        "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/EdnGhATo15BCgHYnufHg6zwBDH-8V1bVCepbNJikRmEfPA?e=Th1uuT&CID=2B616730-6B20-441F-9701-C7272F2880BF&wdLOR=c92B3EE22-B204-4CE8-9F07-4729C703C08E"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "saravanan.mj@accenture.com",
+        "poc": "amit.maggu@accenture.com;priyanka.d.gupta@accenture.com;ritdhwara.jain@accenture.com;subodh.kumar.sarangi@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

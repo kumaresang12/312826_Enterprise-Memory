@@ -1,0 +1,622 @@
+{
+  "slug": "intelligent-work-and-asset-management-for-utilities",
+  "name": "Intelligent Work and Asset Management for Utilities",
+  "uid": "a6572ecc-e171-4c69-ab0c-10a4ba2c56d4",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/a6572ecc-e171-4c69-ab0c-10a4ba2c56d4/preview-briefcase?mode=reader",
+  "last_modified": "2025-07-18",
+  "journey_title": "Utilities - Core Infrastructure Modernization Asset-led Journey",
+  "industries": [
+    "Capital Markets",
+    "Chemicals",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Energy",
+    "Industrial",
+    "Life Sciences",
+    "Natural Resources",
+    "Utilities"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Asset Management (AM) for Utilities",
+    "Connected Worker (CW)",
+    "Integrated GIS Solutions Across the Utility Enterprise (GIS)"
+  ],
+  "experts": [
+    "sean.lim@accenture.com",
+    "joshua.skolnick@accenture.com",
+    "les.abernethy@accenture.com",
+    "giuseppe.de.pinto@accenture.com",
+    "jeffrey.p.colborn@accenture.com",
+    "benjamin.kauffmann@accenture.com",
+    "brent.zylmans@accenture.com",
+    "roberto.falco@accenture.com",
+    "timothy.p.delaney@accenture.com",
+    "brian.j.mathias@accenture.com",
+    "william.r.doering@accenture.com",
+    "megan.krug@accenture.com",
+    "valentina.piga@accenture.com",
+    "alexandre.gravel@accenture.com",
+    "k.yamashita@accenture.com",
+    "jorik.dekkers@accenture.com",
+    "kris.x.timmermans@accenture.com",
+    "kia.lashgari@accenture.com",
+    "john.alford@accenture.com",
+    "chad.g.grey@accenture.com",
+    "kabi.zaghbour@accenture.com",
+    "andres.cadenas@accenture.com",
+    "gary.boyle@accenture.com",
+    "ruari.monahan@accenture.com",
+    "s.orneli@accenture.com",
+    "rachel.m.casini@accenture.com",
+    "andrew.p.young@accenture.com",
+    "grant.s.hempel@accenture.com",
+    "s.macphail@accenture.com",
+    "gregorio.ogliaro@accenture.com",
+    "karen.mok@accenture.com",
+    "jens.laue@accenture.com",
+    "paul.e.jeruchimowitz@accenture.com",
+    "gaston.carrion@accenture.com",
+    "cali.ressler@accenture.com",
+    "terry.m.maxey@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "patrick.a.ford@accenture.com",
+    "nicola.tavender@accenture.com",
+    "jessica.van.singel@accenture.com",
+    "dannetta.bland@accenture.com",
+    "emily.crites@accenture.com",
+    "sanjay.podder@accenture.com",
+    "priyanka.abbi@accenture.com",
+    "eloise.omara@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/a6572ecc-e171-4c69-ab0c-10a4ba2c56d4/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Stage 0 KX document",
+      "url": "https://kxdocuments.accenture.com/contribution/d2f16786-825c-42be-84e2-1fe1a7788097",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "see all awards and recognition",
+      "url": "https://kxdocuments.accenture.com/contribution/b14dc3eb-6e99-49b9-9acb-edc5729321f7",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 11,
+    "by_category": {
+      "Foundation Assets": 4,
+      "Solution Specific Assets": 7
+    },
+    "genai_count": 6,
+    "featured_count": 1
+  },
+  "assets": [
+    {
+      "name": "Capability Assessment Model for Utilities",
+      "uid": "069ce10a-497d-4202-b667-b0ed248b82bf",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Asset Management (AM) for Utilities",
+        "Connected Worker (CW)"
+      ],
+      "links": {
+        "Capability Assessment Model for Utilities": "https://reinventionconsole.accenture.com/explore/asset-details/MDY5Y2UxMGEtNDk3ZC00MjAyLWI2NjctYjBlZDI0OGI4MmJm/ZWY5ZWQ4MTMtZGU5NC00MjVlLWE1YWItMDI1ZGIxOTlkNzU3/ZDQxOThlOTEtNmI3NC00NWFiLTk3MTMtMjVmZTJiNDgzM2Iw/c29sdXRpb250YWJsZXQ"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/cams.aspx?SegmentId=241"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/cams.aspx?SegmentId=242"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/cams.aspx?SegmentId=244"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/cams.aspx?SegmentId=93"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/cams.aspx?SegmentId=94"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "dheeraj.gangadharan@accenture.com;divya.balasa.shankar@accenture.com;d.ramakant.singh@accenture.com;meenakshi.kumar@accenture.com;smruthi.srinivasa@accenture.com",
+        "sponsor": "pietro.pieretti"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "EA Maturity Assessment",
+      "uid": "5db97da8-c547-4eed-9d82-dadd2ea03f78",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Asset Management (AM) for Utilities"
+      ],
+      "links": {
+        "EA Maturity Assessment": "https://reinventionconsole.accenture.com/explore/asset-details/NWRiOTdkYTgtYzU0Ny00ZWVkLTlkODItZGFkZDJlYTAzZjc4/YThiZWM5NDYtNGNjYy00Mzk1LWJkMjYtY2QwN2M3OWM3MDUy"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0lUejVmYUF3MlIxVFFWdGw2bXkvcUJ2bFU0Z2c9PQ=="
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sidharth.khanna@accenture.com",
+        "poc": "deepak.jhunjhunwala@accenture.com;g.a.manikumar@accenture.com;vijit.a.kapoor@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Sustainability ESG GRI 300 Assessment",
+      "uid": "b794fad2-5f2b-4a5e-8975-70ce14ef8434",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Integrated GIS Solutions Across the Utility Enterprise (GIS)"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0FBeS9UVU5QcGc2QndLRHM0bUltTzl6MmVPcHp0bWgyRjZyWWZNV3o4PQ=="
+          }
+        ],
+        "microsite": "https://mydiagnostic-portal.accenture.com/Gallery?group=27&item=80E4FC34-FDCF-4A0B-A4AB-03C50A552FBE"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "surbhi.shridhar@accenture.com",
+        "poc": "nabila.rumane@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "BPM assets for Utilities (HPUM)",
+      "uid": "60d8e76b-8b3a-4dfa-85a5-55555cd3c7bd",
+      "category": "Foundation Assets",
+      "sub_category": "Business Process Models (BPM)",
+      "is_featured": true,
+      "offerings": [
+        "Asset Management (AM) for Utilities",
+        "Connected Worker (CW)"
+      ],
+      "links": {
+        "High Performance Utilities Model": "https://reinventionconsole.accenture.com/explore/asset-details/NjBkOGU3NmItOGIzYS00ZGZhLTg1YTUtNTU1NTVjZDNjN2Jk/MTE1N2VkNjgtOTdmMS00YTI5LWE4ODctMDc1ZmI0NjZkMWIw/ZDQxOThlOTEtNmI3NC00NWFiLTk3MTMtMjVmZTJiNDgzM2Iw/c29sdXRpb250YWJsZXQ"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenturebpm1.mavimcloud.com",
+            "url": "https://accenturebpm1.mavimcloud.com/"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=241"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=242"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=93"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=94"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/e2e.aspx?SegmentId=93"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/e2e.aspx?SegmentId=94"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Utilities&fatype=Canvas&segmentname=Energy%20Retail&entityid=6ee071f5-9050-4140-bc95-167ff63f4e10&lomoverlay=yes"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Utilities&fatype=Canvas&segmentname=Power%20Generation%20%28Conventional%29&entityid=dc27ba53-2a2b-4c7b-91fb-3fe18a0449b4&lomoverlay=yes"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Utilities&fatype=Canvas&segmentname=Power%20Generation%20%28Renewables%29&entityid=d5727a38-b0c4-408b-8675-597448f57c85&lomoverlay=yes"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Utilities&fatype=Canvas&segmentname=Transmission%20%26%20Distribution&entityid=d9a68da3-64f8-42b1-a4e1-c32f34de8d9a&lomoverlay=yes"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/ter/overview?indSegmentID=NmQ4M2RlNjAtNjNiYi01MGZhLTljYjEtMzk0OTZkYTIwZTk1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e05dd34f-7f6f-4d0f-acf4-7c4445c43841"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "meenakshi.kumar@accenture.com",
+        "poc": "dheeraj.gangadharan@accenture.com;dondi.s.schneider@accenture.com;d.ramakant.singh@accenture.com;gary.boyle@accenture.com;gopal.d.sharma@accenture.com;i.ramos@accenture.com;r.s.shetty@accenture.com;s.macphail@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Industrial Intelligence Suite (AIIS)",
+      "uid": "fa0ce905-1d59-4acb-8c8a-1c4419b8e73d",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Asset Management (AM) for Utilities"
+      ],
+      "links": {
+        "Accenture Completes Acquisition of Flutura": "https://newsroom.accenture.com/news/2023/accenture-completes-acquisition-of-flutura",
+        "Accenture Industrial Intelligence Suite (AIIS)": "https://reinventionconsole.accenture.com/explore/asset-details/ZmEwY2U5MDUtMWQ1OS00YWNiLThjOGEtMWM0NDE5YjhlNzNk/MjFiZTJmNjctZGRjMy00Y2IzLWI4ZDItNjc2NWQ0YzE1MGQ0/ZDQxOThlOTEtNmI3NC00NWFiLTk3MTMtMjVmZTJiNDgzM2Iw/c29sdXRpb250YWJsZXQ"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "aiis.accenture.com",
+            "url": "https://aiis.accenture.com"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_zgpds1mp/-1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/423b3ee9-6709-4a4e-935f-9b48f5edf692",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/daf5fb6a-eeef-4ce6-9aeb-3bf9aa93df93"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global CG&S Major",
+          "title": "Global Industrial AI rollout for CPG Manufacturing",
+          "description": "Global Industrial AI Rollout program across 100 sites globally, across business groups such as Nutrition, Beauty & Wellness, Personal Care. The AI use cases range from equipment predictive maintenance, process optimization as well as Energy optimization for their factories.",
+          "url": ""
+        },
+        {
+          "client_name": "Leading Drilling Services Provider",
+          "title": "Drilling Rig Maintenance Optimization",
+          "description": "Comprehensive Digital twin solution for a Drilling major, to optimize drilling rig maintenance across its fleet of rigs. The solution involved an AI based Asset health Scoring and Prediction models to prioritize maintenance and scheduling associated with critical drilling equipment at rigs, resulting in ~$6-10Mn annualized savings.",
+          "url": ""
+        },
+        {
+          "client_name": "Leading US based Refiner",
+          "title": "Generative AI powered Agents for Refinery Operations",
+          "description": "The Platform has been leveraged to provide Gen AI agents based solution for Refinery operations. These solutions include Operations Agent for LPO analysis across operations, HSE 360 agent for automated summaries of past incidents, and Methane Emissions agent for real-time visibility into Methane emission hotspots, improving Engineer's productivity.",
+          "url": ""
+        },
+        {
+          "client_name": "Specialty Chemicals Major (Adhesives)",
+          "title": "Quality Optimization solution, scaled across 150+ manufacturing lines",
+          "description": "Accelerated journey towards \"Golden Production\" for an Adhesives manufacturer, to solve a $100Mn worth quality problem across its facilities. The platform was leveraged to categorize quality compliance across all of its product batches, one-click RCA to save 4 weeks of manual RCA time, as well as in-process quality prediction to minimize wastages.",
+          "url": ""
+        },
+        {
+          "client_name": "US based O&G Upstream Major",
+          "title": "Autonomous Field of the Future",
+          "description": "Autonomous Field of the future, for a complex gathering network spanning across 200+ well pads, 30+ large compressor stations with more than 1500+ sensor readings in real-time. The solution helped reduce production deferment, saving $5-8Mn on an annual basis.",
+          "url": ""
+        },
+        {
+          "client_name": "World's largest Energy Company, headquartered in the Middle East",
+          "title": "Predictive Asset Performance Management for a fleet of 450+ equipment",
+          "description": "Predictive asset performance management solution, for a fleet of 450+ rotating equipment like Compressors, Pumps, Turbines. The AI solution led to $7-8Mn savings annually by avoiding unplanned downtime.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "tejas.sanketi@accenture.com",
+        "poc": "arun.ns@accenture.com;a.vijayabalan@accenture.com;derick.jose@accenture.com;jigar.doshi@accenture.com;punnam.divya@accenture.com;rajagopal.venugopal@accenture.com;rajesh.tadepalli@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SAP Maximo Hexagon EAM Accelerators for Manufacturing",
+      "uid": "2ae85bd5-4cec-4240-a24c-d4332c7e2fba",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": false,
+      "offerings": [
+        "Asset Management (AM) for Utilities"
+      ],
+      "links": {
+        "SAP EAM": "https://reinventionconsole.accenture.com/explore/asset-details/MmFlODViZDUtNGNlYy00MjQwLWEyNGMtZDQzMzJjN2UyZmJh/MTY5YzUwNzUtNmI0MS00YmE3LTg4ZGMtMDZmYTJmYjc3NWZj/ZDQxOThlOTEtNmI3NC00NWFiLTk3MTMtMjVmZTJiNDgzM2Iw/c29sdXRpb250YWJsZXQ"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "forms.office.com",
+            "url": "https://forms.office.com/pages/responsepage.aspx?id=OT154DkJbUmxKRmO3ZFv6wsuunPUqsFHjUp1LX5jUP1UMkNRNFdOSDFVTFgwMzZDMVpCOVRLTE05NC4u&route=shorturl"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/10072399-97b5-47ab-9aea-4c762d05a662"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e64a1a05-b5c2-4b23-9541-27f46372c296"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "s.jahunnathan@accenture.com",
+        "poc": "ameya.khanvilkar@accenture.com;anu.paruchuri@accenture.com;george.kunjukunju@accenture.com;sameer.wad@accenture.com;satyavathi.narni@accenture.com;shardul.s.ghorpade@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Next Gen Smart Workforce Solutions",
+      "uid": "0f9f2c24-7df2-418b-9fee-440aa6e6e894",
+      "category": "Solution Specific Assets",
+      "sub_category": "Resources",
+      "is_featured": false,
+      "offerings": [
+        "Connected Worker (CW)"
+      ],
+      "links": {
+        "Next Gen Smart Workforce Solutions": "https://reinventionconsole.accenture.com/explore/asset-details/MGY5ZjJjMjQtN2RmMi00MThiLTlmZWUtNDQwYWE2ZTZlODk0/MDE0MGQ4YmItZjY3ZS00NGU3LWFhMTMtZjM4NjU0YjhjMDQw/ZDQxOThlOTEtNmI3NC00NWFiLTk3MTMtMjVmZTJiNDgzM2Iw/c29sdXRpb250YWJsZXQ"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "10.178.162.75",
+            "url": "https://10.178.162.75/NextGen/"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:b:/s/ATCIIndustry/ERxqZ7OWUpdEky3tGShW8OYBM6T5RLrJpkACdxwsiFuunA?e=866mnF"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sanjay.rawat@accenture.com",
+        "poc": "akash.dave@accenture.com;kshama.m.joshi@accenture.com;prashant.karpe@accenture.com;swati.srinivasan@accenture.com",
+        "sponsor": "paula.j.clark"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "ESG Reporting & Compliance Accelerators",
+      "uid": "c25f4430-605d-4767-8fc7-382183ccfd02",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Asset Management (AM) for Utilities"
+      ],
+      "links": {},
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "csrd.preprod.accenture.com",
+            "url": "https://csrd.preprod.accenture.com/prweb/PRServlet/app/default/uaZR1ANQQ63me6DAxV9KEDKPdvZbQL-1*/!STANDARD"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/133d9a69-e5d1-4bac-ada6-10900c8ad235",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/f6d8ae69-960f-4bd6-a5b8-a82798ca2df1",
+        "additional_docs": "https://reinventionconsole.accenture.com/explore/asset-details/ZjZjMzZkMmYtYWE0NC00YmYyLWFmZDgtZDVjYzc3MzhiMDgy/bnVsbA%3D%3D"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Construction Company",
+          "title": "Automated IRO Pre-Assessment​",
+          "description": "- Double Materiality Assessment was enhanced with Gen AI to streamline and accelerate the process with quality outputs​._x000D_\n_x000D_\n- The tool generated various reports (e.g., based on stakeholders, case status, etc..), which the project team used to effectively steer and manage the project​.",
+          "url": ""
+        },
+        {
+          "client_name": "Global Education Company",
+          "title": "Data Gap Assessment​",
+          "description": "- The tool facilitated a comprehensive gap assessment for CSRD and IFRS regulations incorporating the overlap between both the regulations​._x000D_\n_x000D_\n- This streamlined approach minimized duplication and achieved significant time savings across over 800 cases.",
+          "url": ""
+        },
+        {
+          "client_name": "UK-based Law FirmClients",
+          "title": "Automated IRO Pre-Assessment​",
+          "description": "- Over 150 IROs were pre-assessed using Gen-AI, significantly reducing time, cost, and effort for the client while ensuring accuracy and traceability​._x000D_\n_x000D_\n- The tool enabled effective stakeholder mobilization across the organization to facilitate Double Materiality Assessment of over 2,800 IRO cases​.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "john.prendergast@accenture.com",
+        "poc": "pavan.d.sharma@accenture.com;shivani.b.batra@accenture.com;sparshita.verma@accenture.com;suparna.havelia@accenture.com;tanishk.a.gupta@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Connected Worker (CW)"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Connected Worker (CW)"
+      ],
+      "links": {
+        "Transformation GPS": "https://reinventionconsole.accenture.com/explore/asset-details/MDAxMDAwNzAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAw/MDAxMDAwNzAtMDAxMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAw/ZDQxOThlOTEtNmI3NC00NWFiLTk3MTMtMjVmZTJiNDgzM2Iw/c29sdXRpb250YWJsZXQ"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Connected Worker (CW)"
+      ],
+      "links": {
+        "Skills.AI For Talent & Skilling": "https://reinventionconsole.accenture.com/explore/asset-details/Mzk3YTU3MzktYWEwNy00OTlhLWFiM2YtZGQ2MGJhMzA4MmFl/YmM2YzBmY2QtMjViOS00ZmVmLWJhNWYtZDA0NWQzMjY1YTdk/ZDQxOThlOTEtNmI3NC00NWFiLTk3MTMtMjVmZTJiNDgzM2Iw/c29sdXRpb250YWJsZXQ"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

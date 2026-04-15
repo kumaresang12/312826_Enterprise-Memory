@@ -1,0 +1,39 @@
+{
+  "name": "SDG Chat",
+  "slug": "sdg-chat",
+  "em_slug": "sdg-chat",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "unas1usdaiapp01-ajdffhbwhshzcjam.eastus-01.azurewebsites.net",
+        "url": "https://unas1usdaiapp01-ajdffhbwhshzcjam.eastus-01.azurewebsites.net/"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "The chatbot enables stakeholders to effectively find SDG information published by the UN"
+  ],
+  "description": {
+    "description": "The Alpha version of the tool has ingested data published by selected divisions and departments at the UN specific to SDG implementation.  The tool is English, text only and has been tested by UN and small selected group of friends of UN",
+    "short_description": "Alpha Version: ingested with priority UN SDG info and tested mostly by UN only",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "wendy.l.chan@accenture.com",
+    "poc": "jason.kemper@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "bb68f8d7-60e9-4750-a94f-ad698288ba9a"
+  }
+}

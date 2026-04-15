@@ -1,0 +1,39 @@
+{
+  "name": "Social Landscape Analyzer - Brand Presence",
+  "slug": "social-landscape-analyzer-brand-presence",
+  "em_slug": "social-landscape-analyzer-brand-presence",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/f688d7b6-487c-4473-8f9f-b57c28cae485?referrer=https://search.accenture.com&aid=ikn&k=social%20landscape%20analyzer&page=1&usersessionid=2023091019385790832&usersearchid=2023091019393757314"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Cutting-Edge AI solution that leverages the power of social listening to deliver a comprehensive outlook on the brand’s social media strategy performance over time_x000D_"
+  ],
+  "description": {
+    "description": "Snapshot of Brand’s social presence, engagement and User’s view of the brand_x000D_\nUser outlook on key themes emerging from brand’s social interaction_x000D_\nBrand’s engagement within periscope of different media types across time_x000D_\n",
+    "short_description": "Cutting-Edge AI solution that leverages the power of social listening to deliver a comprehensive outlook on the brand’s social media strategy performance over time_x000D_\n",
+    "use_case": "<p><span style=\"color:black;\">Snapshot of Brand’s social presence, engagement and User’s view of the brand</span></p><p><span style=\"color:black;\">User outlook on key themes emerging from brand’s social interaction</span></p><p><span style=\"color:black;\">Brand’s engagement within periscope of different media types across time</span></p>"
+  },
+  "contacts": {
+    "owner": "ramkishore.mellam@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;shiva.b.shankar@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "3ec895fd-3a2e-4bf6-b76e-b8923e839936"
+  }
+}

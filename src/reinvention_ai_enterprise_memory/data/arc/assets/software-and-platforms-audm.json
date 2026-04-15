@@ -1,0 +1,43 @@
+{
+  "name": "Software and Platforms AUDM",
+  "slug": "software-and-platforms-audm",
+  "em_slug": "software-and-platforms-audm",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace/products/datamodel-details/xYzCKIsBi_qNeookmJBC"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "High quality relationships by virtue of having more clear and holistic information",
+    "Reduced systems maintenance costs since many changes can be accommodated without changing the underlying data structures",
+    "Increased insight for better decisions, structures that support clearer predictions, and models leading to quality prescriptive solutions",
+    "More efficient software development",
+    "Better forecasting and planning leading to lower costs and increased customer satisfaction"
+  ],
+  "description": {
+    "description": "One of the most matured model of AUDM, Software & Platforms covering various aspects of development and implementation of software & platform solutions",
+    "short_description": "One of the most matured model of AUDM, Software & Platforms covering various aspects of development and implementation of software & platform solutions",
+    "use_case": "<ul><li>Ensures client can retain people as we enable them to get the help they needed as soon as possible</li><li>Enable analysts to improve resilience and reduce incidents</li><li>Client differentiator &nbsp;allows to be a marketplace leader for trust and safety offerings</li></ul>"
+  },
+  "contacts": {
+    "owner": "timothy.pickering@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com",
+    "sponsor": "amit.chander.gupta"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Data Models (AUDM)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "53c25fe5-fa0a-40ce-a5b0-aae3901cc8bb"
+  }
+}
