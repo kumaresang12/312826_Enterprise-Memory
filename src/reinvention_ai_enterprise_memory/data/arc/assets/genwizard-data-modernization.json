@@ -1,0 +1,78 @@
+{
+  "name": "GenWizard - Data Modernization",
+  "slug": "genwizard-data-modernization",
+  "em_slug": "genwizard-data-modernization",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard.accenture.com",
+        "url": "https://genwizard.accenture.com/genwizardai/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_6idz7zed"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/ac86349c-c911-4f85-9d2b-19787a35638e",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/cf041411-4a3b-4082-a7bc-bbba405714c8",
+    "additional_docs": "https://collections.accenture.com/fileViewer/0909dffe-5491-4a2e-997e-6a661b023ae1"
+  },
+  "client_stories": [
+    {
+      "client_name": "FMCG Industry",
+      "title": "Data Management",
+      "description": "We partnered with a leading European beverages company to explore high-value GenAI use cases in Data Management, prioritizing Rule Viewer and Business Terms Generator, driving data-driven transformation through a successful proof of concept.",
+      "url": ""
+    },
+    {
+      "client_name": "Pharmaceutical Industry",
+      "title": "Data Transformations",
+      "description": "For ETL pipeline at Client BMS, we needed an automated solution to streamline complex business rule transformations in our ETL pipeline. GenWizard enabled quick code generation, reducing manual effort and errors. It adapts to rule changes seamlessly, improving scalability, reliability, and operational efficiency.",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Seamless Cross-Platform Compatibility – Supports migration across diverse platforms (e.g., BigQuery to Snowflake), enhancing interoperability and reducing system dependency risks by 40%.",
+    "Accelerated Migration & Modernization – Automates data mapping, code conversion, and test case generation, reducing migration effort by 40-50%, leading to faster deployment with minimal errors.",
+    "Greater Business Agility & Innovation – Enables rapid adoption of modernized data models, reducing data integration complexities by 35%, fostering innovation and digital transformation.",
+    "Optimized Performance & Cost Savings – Implements indexing, partitioning, and batch processing, improving query performance by 20-35%, reducing computational costs and enhancing system efficiency.",
+    "Faster Code Development & Deployment – Automates code generation for data transformation, cutting development time by 30-40%, accelerating project timelines and reducing errors.",
+    "Reduced Compliance & Security Risks – Identifies and protects Personally Identifiable Information (PII), ensuring 100% adherence to data governance policies and regulatory requirements like GDPR.",
+    "Minimized Downtime & Business Disruptions – Provides synthetic data for testing, validating all edge cases, and ensuring 99.9% reliability, reducing migration risks and preventing data corruption or loss.",
+    "Improved Resource Utilization & Scalability – Classifies and optimizes database objects, reducing redundancy and enhancing system scalability, enabling 20-30% better resource efficiency for future growth.",
+    "Data-Driven Insights & Competitive Advantage – Enables seamless integration of legacy and modernized systems, enhancing analytics capabilities and delivering 15-25% faster insights for strategic decision-making.",
+    "Streamlined Testing & Validation – Automates test case and script generation, increasing testing efficiency by 50%, ensuring accurate data migration and reducing manual effort.",
+    "Enhanced Data Quality & Accuracy – Identifies and resolves data inconsistencies through profiling, cleansing, and validation, improving data accuracy by up to 30%, ensuring reliable analytics and business decision-making.",
+    "Effective Master Data Management – Enables deduplication and metadata-driven MDM implementation, improving data consistency by 25-35%, ensuring a single source of truth."
+  ],
+  "description": {
+    "description": "GenWizard for Data Modernization is a comprehensive solution designed to accelerate the migration of data assets, BI tools, ETL pipelines, and legacy codebases to modern cloud platforms. By enhancing scalability and performance, it enables organizations to integrate modern technologies and adopt forward-looking methodologies that drive greater business value._x000D_\nImplementation of master data management and data governance frameworks ensure high standards of data quality, security, compliance, and transparency. Through clear data lineage and improved visibility, GenWizard empowers organizations to make informed, data-driven decisions with confidence._x000D_\n_x000D_\nIt includes the following sub-assets:_x000D_\n_x000D_\nPulse for Data:_x000D_\nPulse for Data is an accelerator designed to discover on-premise and cloud-native databases and provide insights through interactive dashboards to facilitate data migration, data supply chain modernization, and performance optimization initiatives._x000D_\n_x000D_\nPulse for BI: _x000D_\nPulse for BI enables clients to accelerate migration by assessing their BI landscape, to simplify BI landscape by providing information across multiple BI platforms and to proactively monitor the day-to-day operational activities to improve efficiency in the BI platforms._x000D_\n_x000D_\nSmart Data Mover_x000D_\nEnables the automated migration of data from an on-premise to a cloud-based data-lake. SDM eases data migration from diverse source data warehouses to cloud-native platforms like AWS, GCP, and Azure. _x000D_\n_x000D_\nSmart Data Validator_x000D_\nAutomated tool that accelerates post migration data reconciliation & validation process. SDV is cloud agnostic , light weight standalone accelerator that automates data validation post migration for database and file for different source and target.",
+    "short_description": "Migrating data, BI, ETL pipelines, and code to the cloud, establishing reusable data products, and implementing master data management, governance, and lineage for transparency and value.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "r.nagarajan@accenture.com",
+    "poc": "amar.bafna@accenture.com;ishwanku.bhardwaj@accenture.com;jayashri.sridevi@accenture.com;manuja.mahadevan@accenture.com;praneet.pasbola@accenture.com;sonalina.majumder@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-led-insurance-transformation-for-claims",
+    "ai-led-insurance-transformation-for-underwriting",
+    "data-services",
+    "digital-core-transformation-for-comms",
+    "insurance-future-ready-technology-and-operations"
+  ],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "d595728e-899b-4a93-a03a-657e81d75500"
+  }
+}

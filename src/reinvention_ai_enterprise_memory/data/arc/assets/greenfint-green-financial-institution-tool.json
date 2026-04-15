@@ -1,0 +1,39 @@
+{
+  "name": "GreenFInT - Green Financial Institution Tool",
+  "slug": "greenfint-green-financial-institution-tool",
+  "em_slug": "greenfint-green-financial-institution-tool",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/de710228-96c3-437d-8616-dcfca893a17f"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Helps estimate financed emissions, when reported emissions data of investees/clients is not available",
+    "Financed emissions in line with industry standards (e.g., PCAF, SBTi, IEA) and thoroughly document methods",
+    "Developing and comparing multiple decarbonization scenarios with different levels of sensitivity"
+  ],
+  "description": {
+    "description": "This asset consists of four modules:_x000D_\n1) Module 1: Absolute Emissions, Gaining initial overview of the portfolio’s carbon footprint_x000D_\n2) Module 2: Physical Intensities, Analysing in more depth the emissions and climate scenarios of priority sectors_x000D_\n3) Module 3: Business Case, Analysing profitability of portfolio companies as they transition to net zero_x000D_\n4) Module 4: Portfolio Steering & Reporting, Comparative analysis of multiple scenarios to support investment decisions, client selection and engagement",
+    "short_description": "GreenFInT - this tool supports to decarbonize organizations' financed emissions profitably, covering baselining, target setting, physical intensity calculations, net zero decarbonization levers, business use case development",
+    "use_case": "<p>Sample use case of Module 1 of the tool is described below, please refer to the asset stage 0 for detailed use cases of all the modules.<br><br><strong>Input required from FI clients </strong>- Portfolio investment and emissions data&nbsp;</p><p><strong>Asset Output of Module 1 - </strong>Financed absolute emissions: Measured financed emissions including different breakdown options (like across geography, business units, asset classes, etc.), economic intensities, benchmarking, data quality scores for baseline and subsequent years</p>"
+  },
+  "contacts": {
+    "owner": "achal.singhal@accenture.com",
+    "poc": "abhishek.ch@accenture.com;megha.g.agrawal@accenture.com;mohnish.jaiswal@accenture.com;nandini.sachdev@accenture.com;sabrina.vieweg@accenture.com;saket.malpani@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "sustainability-for-financial-services",
+    "sustainability-measurement-analytics-performance"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "dd08fdc3-1e84-4639-b357-2fb57755ce8c"
+  }
+}

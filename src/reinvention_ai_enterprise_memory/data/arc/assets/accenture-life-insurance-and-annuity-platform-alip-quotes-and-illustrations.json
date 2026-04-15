@@ -1,0 +1,50 @@
+{
+  "name": "Accenture Life Insurance and Annuity Platform (ALIP) - Quotes and Illustrations",
+  "slug": "accenture-life-insurance-and-annuity-platform-alip-quotes-and-illustrations",
+  "em_slug": "accenture-life-insurance-and-annuity-platform-alip-quotes-and-illustrations",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/us-en/products/accenture-software-life-annuity"
+      },
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/us-en/products/quote-box"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/b3ed3a48-eab1-4807-8f39-6dd5de05b873",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/e8a3f617-2d5a-4111-a9ae-f4302ab9bf10",
+    "additional_docs": "https://in.accenture.com/lifeannuitysoftware/articles-page/"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Users can submit lock-in request and view the Lock-in tab to track the request status.",
+    "Quotes and illustrations includes a dashboard that displays a list of quotes with associated statues and filters for tracking and management.",
+    "Each user type has access to specific tools and screens, such as broker proposal entry, home office rate management and quote assignment.",
+    "Quotes and illustrations use product setup, rate series and actuarial tables from ALIP’s configuration to support structured settlement quotes.",
+    "Users can create both quick quotes and full proposals for structured settlements annuities."
+  ],
+  "description": {
+    "description": "Quotes and illustrations is Accenture Life Insurance and Annuity Platform’s browser-based solution that supports the creation and management of structured settlement annuity quotes.   It provides brokers, broker admins, and home office users with centralized dashboards to manage quotes, submit lock-in requests, and generate reports. The platform supports both quick quotes and full proposals, enabling quote assignment, workbench and calculation engine to support structured settlement product setup, rate series and actuarial tables.",
+    "short_description": "Quotes and illustrations leverages ALIP to support structured settlement quoting, including quick quotes, proposals, lock-ins and reporting, with setup and calculations driven by ALIP’s product configuration engine.",
+    "use_case": "ALIP has an impressive number of new business and underwriting clients._x000D_\nThe URLs provided include the following:_x000D_\n1. URL for location of a PDF with sample client use cases_x000D_\n2. URL for location of a PDF of an overview of ALIP New Business and Underwriting"
+  },
+  "contacts": {
+    "owner": "mohini.parekh@accenture.com",
+    "poc": "jemima.ashley@accenture.com;marcel.raybaud@accenture.com;margaret.p.b.burns@accenture.com;robert.vale@accenture.com;rowena.hudgson@accenture.com;shay.alon@accenture.com;shilpa.shailendra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "ce72daaf-4162-4e49-9ab0-479609897bc6"
+  }
+}

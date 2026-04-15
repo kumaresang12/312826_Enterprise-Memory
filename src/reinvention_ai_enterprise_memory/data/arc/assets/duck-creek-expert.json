@@ -1,0 +1,39 @@
+{
+  "name": "Duck Creek Expert",
+  "slug": "duck-creek-expert",
+  "em_slug": "duck-creek-expert",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard.accenture.com",
+        "url": "https://genwizard.accenture.com/chatbot/chat?personaId=e7b4da3e-684f-4b0c-bd37-df038d0ee69e"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Improvement in delivery speed and quality of Duck Creek Implementation"
+  ],
+  "description": {
+    "description": "Duck Creek Agent automates the generation of features, user stories, Test Scenarios, create manual test cases, test scripts and code generation.",
+    "short_description": "Duck Creek Agent automates the generation of features, user stories, Test Scenarios, create manual test cases, test scripts and code generation.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "mahalakshmi.jz@accenture.com",
+    "poc": "meghana.y.r@accenture.com;ravi.a.prasath@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "10e47375-754d-400d-bd8d-0e8191c67758"
+  }
+}

@@ -1,4 +1,5 @@
 name: Enterprise Memory Build and Deploy
+run-name: Enterprise Memory Build and Deploy | env=${{ github.event.inputs.environment || 'n/a' }} | deploy=${{ github.event.inputs.deploy || 'false' }}
 
 on:
   # Uncomment this section when you are ready for a full automated build+deploy
@@ -31,6 +32,8 @@ on:
           - devops15
           - dev01
           - demo01
+          - uat01
+          - perf01
         default: "devops11"
 
       deploy:

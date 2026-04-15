@@ -18,14 +18,19 @@ spec:
           restartPolicy: OnFailure
           containers:
             - name: purge-job
-              image: enterprise-memory:latest
+              image: reinvention-ai/enterprise-memory:latest
               imagePullPolicy: IfNotPresent
               command: ["python", "-m", "src.reinvention_ai_enterprise_memory.jobs.purge_runner"]
+              envFrom:
+                - configMapRef:
+                    name: enterprise-memory-config
+                - secretRef:
+                    name: enterprise-memory-secrets
               env:
                 - name: PURGE_JOB_ENABLED
                   value: "true"
                 - name: PURGE_DRY_RUN
-                  value: "true"
+                  value: "false"
                 - name: PURGE_TIMEZONE
                   value: "Etc/UTC"
                 - name: PURGE_RUNTIME_SCHEMA_SYNC

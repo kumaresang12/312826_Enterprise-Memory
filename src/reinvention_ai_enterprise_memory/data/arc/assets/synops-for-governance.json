@@ -1,0 +1,56 @@
+{
+  "name": "SynOps for Governance",
+  "slug": "synops-for-governance",
+  "em_slug": "synops-for-governance",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_m905jp6z"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/cc2e6742-bb76-4c9c-8175-62a4bc5ca1b0",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/5ae35941-3c1c-4c1f-86d3-3310769b1cfa"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Integrated Solutions: Integrates with various systems and tools, providing a unified platform for managing and optimizing operations. It allows to import industry standard Benchmarks and compare deal's performance against them.",
+    "Enhanced Collaboration: Facilitates seamless collaboration between Accenture and clients, ensuring transparency and efficiency in value delivery. Enable identification of relevant BOIs for 360 Value Meter Dimensions to track value delivered to clients. Measure success across 6 dimensions – Financial, Experience, Sustainability, Talent, Inclusion",
+    "Comprehensive View: Provides a holistic view of operations, enabling clients to monitor performance, track progress, and make data-driven decisions. Gives view on account performance against operational BOs, SLAs and KPIs and enables end-to-end reporting.",
+    "Customizable Metrics: Allows customization of metrics and dimensions to align with specific client needs and objectives.",
+    "Real-time Tracking: Offers real-time tracking of productivity, efficiency, quality, and value delivered, helping clients stay informed and proactive. Faster and more accurate decisions based on data-driven insights including analyzing Business outcomes, Trends, Cross Metric, Mind-map. Real time productivity, efficiency, quality Tracking."
+  ],
+  "description": {
+    "description": "The SynOps for Governance is designed to enhance digital operations for clients through three key assets which empower businesses to make informed decisions, optimize operations, and achieve targeted outcomes. It includes Client Cockpit (for Client Leadership), Frontdoor (for Delivery Leads), and Value Meter (for Accenture and Client Leadership)._x000D_\n_x000D_\nIt provides a near real-time view of our transformation initiatives, performance across SynOps components and how they impact business outcomes. It integrates with our proprietary assets as well as 3rd party tools including client legacy systems. It enables to define and measure our success across six dimensions - Financial, Experience, Sustainability, Talent, Inclusion & Diversity and Customized dimension for each client._x000D_\n_x000D_\nClients get to experience the true power SynOps brings to their business operations. It is a group of data driven intelligent platforms that provides organizations, an overview to their operations helping drive efficiency and track business outcomes, key metrics, SLAs. This tool acts as a platform that brings together the account’s operational and other metrics from various Accenture tools and display to the end users.",
+    "short_description": "A representation of clients’ Intelligent Operations Journey, including data, metrics, assets, roadmap and value realized. It includes SynOps Client Cockpit, Frontdoor, and Value Meter for enhanced digital operations.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "komal.a.saini@accenture.com",
+    "poc": "amit.du.singh@accenture.com;subodh.kumar.sarangi@accenture.com;tabish.siddique@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-led-insurance-transformation-for-claims",
+    "ai-led-insurance-transformation-for-underwriting",
+    "communications-network-transformation",
+    "health-insurance-transformation",
+    "health-provider-care-reinvention",
+    "insurance-future-ready-technology-and-operations",
+    "intelligent-finance-operations",
+    "life-sciences-operations-resilience",
+    "platform-services",
+    "reimagine-banking-operations"
+  ],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "6cdd4cd1-62d8-4015-9782-1f67d11588ad"
+  }
+}

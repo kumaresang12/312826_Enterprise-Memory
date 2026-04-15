@@ -1,0 +1,34 @@
+{
+  "name": "Accenture Cards Capability Model",
+  "slug": "accenture-cards-capability-model",
+  "em_slug": "accenture-cards-capability-model",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/9d7fa8d0-5d79-4a17-97c4-fbba5233a6f7"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Provides a framework for a Cards Capability Assessment of a clients estate"
+  ],
+  "description": {
+    "description": "Aimed at helping guide and support client Cards Transformation work, it provides a base reference model for capability evaluations, project structuring or requirements and design activity.  The model itself is made up of a number of logical capabilities that can be linked together to create end to end processes to deliver an outcome for our clients customers.",
+    "short_description": "This asset and reference model provides a detailed overview of capabilities needed to run a Cards Issuing and/or Acquiring business. ",
+    "use_case": "<p>This would typically deployed in an initial programme sizing/scoping/analysis section to assess the overall functional capability coverage of the client.</p>"
+  },
+  "contacts": {
+    "owner": "ian.r.johnson@accenture.com",
+    "poc": "emily.t.belcher@accenture.com",
+    "sponsor": "carl.welford"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "5a2ddbb7-ce84-4cfb-bf0c-2f64ca23748e"
+  }
+}

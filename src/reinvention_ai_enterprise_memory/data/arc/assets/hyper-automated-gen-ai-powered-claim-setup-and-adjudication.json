@@ -1,0 +1,48 @@
+{
+  "name": "Hyper Automated  Gen AI Powered Claim Setup and Adjudication",
+  "slug": "hyper-automated-gen-ai-powered-claim-setup-and-adjudication",
+  "em_slug": "hyper-automated-gen-ai-powered-claim-setup-and-adjudication",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "workflowlite-stage.accenture.com",
+        "url": "https://workflowlite-stage.accenture.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/9e817be7-2fae-4b05-b739-d8eaf8cc220a"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/9e817be7-2fae-4b05-b739-d8eaf8cc220a",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/9e817be7-2fae-4b05-b739-d8eaf8cc220a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increased Productivity for Claim Handlers by 15-20% through digitization, data extraction and validation & 15-20% for adjudicators, with automated claim summaries & adjudicator notes",
+    "Enhanced Operational Efficiency by reducing processing times by 30 - 40%, accelerating claim intake, segmentation and adjudication"
+  ],
+  "description": {
+    "description": "The asset is built on Hyper Automation solution theme that encompasses  applications of multiple technology solutions such as document digitization, data extraction and classification, process orchestration, APIfication, business rules and AI interventions to deliver enhanced user experiences and productivity at a scale. _x000D_\n_x000D_\nComprehensive Automation: The solution spans across the claim intake, triaging, and adjudication processes.  _x000D_\n_x000D_\nClaims Processing Powered by GenAI: This solution integrates various GenAI capabilities for intelligent document ingestion and decision support, dramatically reducing manual efforts and error rates._x000D_\n_x000D_\n",
+    "short_description": "A Hyper Automation solution theme that encompasses  applications of multiple technology solutions such as document digitization, data extraction and classification, process orchestration, APIfication, business rules and AI interventions",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "alankar.sain@accenture.com",
+    "poc": "jithin.nair@accenture.com;sadasivuni.amarnadh@accenture.com;yogish.shivashankar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "5091c1be-c83a-45d1-9197-ccecbfe89e36"
+  }
+}

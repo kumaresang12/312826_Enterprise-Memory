@@ -1,0 +1,51 @@
+{
+  "name": "Intelli-SmartFlow",
+  "slug": "intelli-smartflow",
+  "em_slug": "intelli-smartflow",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "acs-intellismartflow.accenture.com",
+        "url": "https://acs-intellismartflow.accenture.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_hmekrbta"
+      }
+    ],
+    "microsite": "https://collections.accenture.com/fileviewer/8a222936-056a-4382-a696-96b708cc9e49",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/e92f2888-336e-41f7-ad94-29e075873a5a",
+    "additional_docs": "https://kxdocuments.accenture.com/Contribution/601a3d8e-6a49-42d0-9bc3-ea52c9d3e1d1"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Cost Savings 20% to 30% of FTE savings per process along with efficiency Improvement in operations efficiency (depending on current manual activities).  And provides enhanced compliance Adherence to compliance checks.",
+    "Asset is faster to Deploy, takes 30% lesser time to configure & deploy vs other workflow solutions; Also achieving higher speed to market with ease of applying rules and policies according to new products/ services.",
+    "Asset provides higher Productivity Potential to drive ~ 20% cycle-time reduction.",
+    "It's Low Cost to Serve, 40% lesser unit cost to design, setup and configure an E2E workflow"
+  ],
+  "description": {
+    "description": "Intelli-SmartFlow, built on Microsoft Azure is a highly configurable, modular workflow platform. The platform leverages a set of core building blocks visualization:_x000D_\n1. Intelligent allocations_x000D_\n2. Multiple ingestion channels_x000D_\n3. Configurable workflow_x000D_\n4. Enhanced & easy-to-use user interface_x000D_\n5. Seamless integrations with in-built Microsoft connectors_x000D_\n6. Reports, dashboards & analytics",
+    "short_description": "Intelli-Smart Flow is a low-code, no code hyper automation & digital transformation platform that provides ease of configuration of complex business workflows as well as powering real-time intelligent decisioning.",
+    "use_case": "<p>Banking: End to End Loan Underwriting, Insurance: Employee Benefits claims.</p>"
+  },
+  "contacts": {
+    "owner": "venkatraman.iyer@accenture.com",
+    "poc": "adarsh.mohan@accenture.com;alankar.sain@accenture.com;amit.w.agarwal@accenture.com;ankita.a.sachan@accenture.com;padmanav.chatterjee@accenture.com;tushar.abhay.pandey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "8f891c54-376d-4217-b087-5956f9d679bf"
+  }
+}

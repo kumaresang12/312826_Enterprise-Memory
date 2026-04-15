@@ -1,0 +1,53 @@
+{
+  "name": "Agent Performance Analytics",
+  "slug": "agent-performance-analytics",
+  "em_slug": "agent-performance-analytics",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/da4300e0-be2d-4699-92e8-fb5fb4f1769d"
+      },
+      {
+        "label": "ngcodemo.accenture.com",
+        "url": "https://ngcodemo.accenture.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "ngcodemo.accenture.com",
+        "url": "https://ngcodemo.accenture.com/"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/7c241b52-230a-486c-9ae8-4fbc3f07ac45"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Pre-built data models and frameworks that help deliver faster speed to value",
+    "Increase in agent productivity",
+    "Improvement in key Contact Center KPIs e.g. Quality Score improvement, CSAT-NPS",
+    "Reduction in Repeat calls"
+  ],
+  "description": {
+    "description": "Agent performance Analytics has multiple modules to drill down on contact center performance and acts as an agent coaching tool for the Delivery leads and QA teams. This accelerator can be used to enable insights for improved Contact Center performance and helps deliver faster speed to value with pre-built data models and frameworks",
+    "short_description": "One stop solution to equip Team Leads, Supervisors and Operations Managers with agent and call related information to help them identify possible areas of performance improvement. ",
+    "use_case": "<ul><li>NPS improvement led by Insights from Detractor Feedback for a leading Telecom Service provider in UK<br>&nbsp; &nbsp; &nbsp; - 7% improvement in NPS and Rep Success.<br>&nbsp; &nbsp; &nbsp; - 5 to 10% improvement in rep Success App</li><li>C-Sat improvement through Conversation Analytics for a US State deal (Healthare)<br>&nbsp; &nbsp; &nbsp;- 1.5% increment in the overall CSAT rate</li><li>Minimizing Repeat Contacts through Pro-active Care for a leading Insurance provider in US<br>&nbsp; &nbsp; &nbsp;~3.5% of Repeat Call Volume reduction&nbsp;</li></ul>"
+  },
+  "contacts": {
+    "owner": "venugopal.prabhu@accenture.com",
+    "poc": "aswani.dubey@accenture.com;karan.rangrej@accenture.com;kiran.cskumar@accenture.com;sadasivuni.amarnadh@accenture.com;tushar.abhay.pandey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "e75d2d95-0db7-41a7-b512-d993e0b68d2c"
+  }
+}

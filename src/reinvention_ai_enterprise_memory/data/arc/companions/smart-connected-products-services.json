@@ -1,0 +1,737 @@
+{
+  "slug": "smart-connected-products-services",
+  "name": "Smart Connected Products & Services",
+  "uid": "35b6aeba-e0c6-43b8-8abf-068d8d908c08",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/35b6aeba-e0c6-43b8-8abf-068d8d908c08/preview-briefcase?mode=reader",
+  "last_modified": "2025-08-21",
+  "journey_title": "Smart Connected Products & Services Asset-led Journey",
+  "industries": [
+    "Automotive",
+    "Cross Industry",
+    "Energy",
+    "Industrial",
+    "Insurance",
+    "Public Service",
+    "Travel",
+    "Utilities"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Connected Product & Organization Transformation",
+    "Connected Product Engineering services",
+    "Connected Product Strategy",
+    "Modern Platform Engineering",
+    "Platform Engineering Organization Design",
+    "Platform Engineering Tools & Methodology"
+  ],
+  "experts": [
+    "rina.strydom@accenture.com",
+    "alicia.ville@accenture.com",
+    "teun.van.wetten@accenture.com",
+    "isabelle.laros@accenture.com",
+    "eric.van.dorst@accenture.com",
+    "baptiste.sene@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/35b6aeba-e0c6-43b8-8abf-068d8d908c08/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Horizon Stage0 Deep Dive",
+      "url": "https://kxdocuments.accenture.com/contribution/71694522-a3ac-4664-b086-ca0c33a57179",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Horizon – The Future of Embedded Software Development for Automotive",
+      "url": "https://kxdocuments.accenture.com/contribution/475767e1-34a9-4b17-94e2-d47fbea098dc",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 14,
+    "by_category": {
+      "Foundation Assets": 3,
+      "Solution Specific Assets": 11
+    },
+    "genai_count": 5,
+    "featured_count": 4
+  },
+  "assets": [
+    {
+      "name": "Smart Connected Product Design and Development Assessment (SCPDD) - Detailed",
+      "uid": "3a4218a8-8d5b-4c2d-984c-88bfff133a31",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Connected Product Engineering services",
+        "Connected Product Strategy",
+        "Connected Product & Organization Transformation"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabFFSMHZibUNxNHg1bnkrRzhqeDNOZUZCNU9VRisrUE9Sdz0=",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/3c7a4f1f-e3dc-42cb-8f11-149c34093f71"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabFFSMHZibUNxNHg1bnkrRzhqeDNOZUZCNU9VRisrUE9Sdz0="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/3c7a4f1f-e3dc-42cb-8f11-149c34093f71"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3c7a4f1f-e3dc-42cb-8f11-149c34093f71"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "padmaja.thakur@accenture.com",
+        "poc": "g.a.manikumar@accenture.com;sheetabha.bajpayee@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Smart Connected Product Design and Development Assessment (SCPDD) - Tailoring",
+      "uid": "9f8b6895-4bb4-4261-923d-f4f2fc203f9a",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": true,
+      "offerings": [
+        "Connected Product Engineering services",
+        "Platform Engineering Tools & Methodology",
+        "Platform Engineering Organization Design",
+        "Modern Platform Engineering",
+        "Connected Product Strategy",
+        "Connected Product & Organization Transformation"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVablF4OHNIR0x2Tjg2Vk1TQnE5WDFzVzZ4UHlPVnhrN3FIbElhZz09",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/3c7a4f1f-e3dc-42cb-8f11-149c34093f71"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVablF4OHNIR0x2Tjg2Vk1TQnE5WDFzVzZ4UHlPVnhrN3FIbElhZz09"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3c7a4f1f-e3dc-42cb-8f11-149c34093f71"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "padmaja.thakur@accenture.com",
+        "poc": "rishi.chandran@accenture.com;sheetabha.bajpayee@accenture.com;shivali.a.verma@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Green Software Suite - Green Software Navigator",
+      "uid": "fc167171-3d25-4b8e-a04f-eef8f4926b7d",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Platform Engineering Tools & Methodology"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/0d66ba1a-b7cd-43c9-bf79-752791b11e91"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalVYd2ZlUWM5NGl1UXlwM1VOVHJmTWc5OVRPenREc3NWVVM="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/0d66ba1a-b7cd-43c9-bf79-752791b11e91",
+        "additional_docs": "https://reinventionconsole.accenture.com/explore/asset-details/MDA4MzU2NDgtOTA2Ny00YzQwLTk2NTItZDgyMWVjZjIzYTc0/ZjVlMzdmYmItOTNhNy00ZTczLWEzNmEtODA3NzExZDg5ZGM4/c29sdXRpb250YWJsZXQ/YjQ1NjUxZTAtMDdiMi00YjYyLWE3ZjAtODUyOGU3N2RkMjBj/U29sdXRpb25Db21wb25lbnRWaWV3"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "naveen.balani@accenture.com",
+        "poc": "nisha.ramachandra@accenture.com;sunanda.mitra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SDV Asset - Horizon",
+      "uid": "609a5e31-9f43-4c42-977a-09673dc92b0a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": true,
+      "offerings": [
+        "Connected Product Engineering services"
+      ],
+      "links": {
+        "Horizon Flyer": "https://kxdocuments.accenture.com/contribution/475767e1-34a9-4b17-94e2-d47fbea098dc",
+        "Stage 0 Deep Dive": "https://kxdocuments.accenture.com/contribution/71694522-a3ac-4664-b086-ca0c33a57179"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/65c364e1-b0de-4637-8af0-2ea42a3d7194"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/71694522-a3ac-4664-b086-ca0c33a57179"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/f08ad8e5-d551-41fd-bccb-b6928692a210"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_3uzbx7md"
+          }
+        ],
+        "press_release": "https://github.com/GoogleCloudPlatform/horizon-sdv",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/f79718f5-a511-4d3a-ad57-d73f81cf832a",
+        "additional_docs": "https://cloud.google.com/blog/topics/manufacturing/slash-android-automotive-os-build-times-and-get-to-market-faster-with-horizon-on-google-cloud"
+      },
+      "client_stories": [
+        {
+          "client_name": "Various Automotive Clients",
+          "title": "Horizon",
+          "description": "This document presents a collection of anonymized client stories that showcase how the Horizon platform is being applied in real-world automotive software development scenarios. It highlights the tangible impact Horizon has delivered in addressing client challenges such as toolchain fragmentation, inefficient cloud usage, and hardware dependency.",
+          "url": "https://kxdocuments.accenture.com/contribution/5e770ee0-65c6-4d03-a7df-92f9d172a22c"
+        }
+      ],
+      "contacts": {
+        "owner": "liam.friel@accenture.com",
+        "poc": "c.burger-ringer@accenture.com;christof.horn@accenture.com;konstantin.weber@accenture.com;krishna.bsharma@accenture.com;sarah.kern@accenture.com;stefan.beer@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Fleet Management",
+      "uid": "6c104698-cc33-4b76-bf20-1c59fab9a999",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": true,
+      "offerings": [
+        "Connected Product Engineering services",
+        "Platform Engineering Tools & Methodology",
+        "Platform Engineering Organization Design",
+        "Modern Platform Engineering",
+        "Connected Product Strategy",
+        "Connected Product & Organization Transformation"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_o09bgnj2",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/5fd11e27-5098-45a9-9d28-71155580c9bf"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_o09bgnj2"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/5fd11e27-5098-45a9-9d28-71155580c9bf"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "raffaele.menolascino@accenture.com",
+        "poc": "gener.neil.i.t.aviso@accenture.com;krishnan.sn@accenture.com;mhervin.j.v.agcaoili@accenture.com",
+        "sponsor": "raffaele.menolascino"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Software Defined Vehicle (SDV) Engineering Assets",
+      "uid": "cb5e920c-0582-4666-bba4-4a2a4e9b0f47",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": false,
+      "offerings": [
+        "Connected Product Engineering services"
+      ],
+      "links": {
+        "SDV Asset - Battery test lab": "https://reinventionconsole.accenture.com/explore/asset-details/MzFjMmMyODItODYwMy00Nzc5LTkzYTAtMDE4NjlhZTdmNmJl/bnVsbA%3D%3D",
+        "SDV Asset - Device Farm": "https://reinventionconsole.accenture.com/explore/asset-details/ODA2MmI1ODItYTNiYi00NjU2LTk0ZTMtMTEyNzFjMWEzNWMw/bnVsbA%3D%3D"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/574bcd62-534c-44eb-a132-d5432b0c64c7"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/5ed9200c-df37-4b3b-a266-1bebc27fc809"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/71694522-a3ac-4664-b086-ca0c33a57179"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/91ea7d2e-5340-40ad-a809-49b98d54a8be"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/d85aaf4d-5144-4fe5-8dfb-215ac82e969f"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "christof.horn@accenture.com",
+        "poc": "d.mitterbuchner@accenture.com;krishna.bsharma@accenture.com;liam.friel@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Master Toolkit (MTK) for Engineering",
+      "uid": "d0943629-7b68-5410-a220-69f5a99f52e3",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": true,
+      "offerings": [
+        "Connected Product Engineering services",
+        "Platform Engineering Tools & Methodology",
+        "Platform Engineering Organization Design",
+        "Modern Platform Engineering",
+        "Connected Product Strategy",
+        "Connected Product & Organization Transformation"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_za8tgwrl",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/ebebcab5-b7ae-4009-b3f8-050a41695279"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "agilefirmwareengineering.azurewebsites.net",
+            "url": "https://agilefirmwareengineering.azurewebsites.net"
+          },
+          {
+            "label": "awsmtkaccelerator.azurewebsites.net",
+            "url": "https://awsmtkaccelerator.azurewebsites.net/"
+          },
+          {
+            "label": "developermarketplace.accenture.com",
+            "url": "https://developermarketplace.accenture.com/developermarketplace/#/marketplace/devops/singletenantcommunity/single-tenant-provision"
+          },
+          {
+            "label": "id.atlassian.com",
+            "url": "https://id.atlassian.com/login?continue=https%3A%2F%2Fid.atlassian.com%2Fjoin%2Fuser-access%3Fresource%3Dari%253Acloud%253Ajira%253A%253Asite%252F7a6dd450-0dd9-4fac-8ac0-be6d70b79d71%26continue%3Dhttps%253A%252F%252Fmodernengineeringdemojiraenviornment.atlassian.net%252Fjira%252Fsoftware%252Fc%252Fprojects%252FSCP%252Fboards%252F6%252Fbacklog%253Fview%253Ddetail%2526issueLimit%253D100&application=jira"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/683b8d4a-d4b5-4279-a6d2-9454e0d1321c"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/6b7fcea8-8ebe-4200-b11d-1f8c4bb559ff"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/dbcaca0a-a0c4-47d4-afdf-7b5cc500acde"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_2u3vs4ox"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ger4b1dj"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_l5lcnvph"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_n992iqwt"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_q4gmffs0"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_vrqhjtf1"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_x80870by"
+          },
+          {
+            "label": "mtkdeploymentapp.azurewebsites.net",
+            "url": "https://mtkdeploymentapp.azurewebsites.net/"
+          },
+          {
+            "label": "mtkedgeaidevkit.azurewebsites.net",
+            "url": "https://mtkedgeaidevkit.azurewebsites.net/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_845xipus"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ebebcab5-b7ae-4009-b3f8-050a41695279",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/04ef762c-2c28-48ec-bd3c-8b900c68e286"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "vishruth.madhav@accenture.com",
+        "poc": "colm.murphy@accenture.com;n.ganta@accenture.com;nupur.mittal@accenture.com;pannuru.madhuri@accenture.com;robert.colbert@accenture.com;s.palanivelrajan@accenture.com;v.veerasangappa.kadi@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Applications: Intelligent Application Security Platform",
+      "uid": "e87a5302-303e-462b-9e0b-962e07594e36",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Modern Platform Engineering"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_eefdzgxr",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/df6a0dff-5ab3-4b01-b7f1-aa7e13ed412e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collection.aspx?b=f19b1bcb-ad31-ea11-8187-0a360102099e"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_eefdzgxr"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/df6a0dff-5ab3-4b01-b7f1-aa7e13ed412e",
+        "product_roadmap": "https://ts.accenture.com/:p:/r/sites/mySecurityStatusandReporting/Shared Documents/Status/Status Reporting/mySecurity Asset Monthly Update- March meeting.pptx?d=w8ce29fa1167242679e77142a9cf5c125&csf=1&web=1&e=kpmrK9"
+      },
+      "client_stories": [
+        {
+          "client_name": "CIO",
+          "title": "Internal",
+          "description": "Accenture CIO manages 700+ apps used daily by 700K+ global employees. Cost Savings $18.4M+ (80+ FTE effort saved).",
+          "url": "https://mediaexchange.accenture.com/media/t/1_1ieu3xkm"
+        }
+      ],
+      "contacts": {
+        "owner": "karel.kohout@accenture.com",
+        "poc": "jyoti.hotte@accenture.com;richard.b.levine@accenture.com;silke.t.larson@accenture.com;sushree.r.behera@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Cloud: Secure Cloud Express",
+      "uid": "f4d0ea33-9dc8-4058-95a7-57f958c7e66a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Modern Platform Engineering"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_qs356scn",
+        "Stage 0": "https://ts.accenture.com/:p:/s/CSO/SCE/EYKENHo0sr1Ggn_4Klk_f7YBFlm4W9FWfKrHYQAUkAbpIQ?e=NXTv6Z"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/sites/CSO/SCE"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_qs356scn"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/s/CSO/SCE/EYKENHo0sr1Ggn_4Klk_f7YBFlm4W9FWfKrHYQAUkAbpIQ?e=NXTv6Z"
+      },
+      "client_stories": [
+        {
+          "client_name": "SCE Financial Service Success Story",
+          "title": "SCE Financial Service Success Story",
+          "description": "Innovating with the power of Azure, showcasing DevOps excellence and IaC mastery, navigating regulatory challenges and ensuring cloud success.",
+          "url": ""
+        },
+        {
+          "client_name": "SCE Healthcare Success Story",
+          "title": "SCE Healthcare Success Story",
+          "description": "Healthier cloud security for a renowned hospital system​",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "leah.hutson@accenture.com",
+        "poc": "bandhna.bedi@accenture.com;john.delmare@accenture.com;justin.greco@accenture.com;silke.t.larson@accenture.com;uduak.sonuyi@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "ESG Reporting & Compliance Accelerators",
+      "uid": "c25f4430-605d-4767-8fc7-382183ccfd02",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Connected Product Strategy"
+      ],
+      "links": {
+        "Asset URL": "https://csrd.preprod.accenture.com/prweb/PRServlet/app/default/uaZR1ANQQ63me6DAxV9KEDKPdvZbQL",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/133d9a69-e5d1-4bac-ada6-10900c8ad235"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "csrd.preprod.accenture.com",
+            "url": "https://csrd.preprod.accenture.com/prweb/PRServlet/app/default/uaZR1ANQQ63me6DAxV9KEDKPdvZbQL-1*/!STANDARD"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/133d9a69-e5d1-4bac-ada6-10900c8ad235",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/f6d8ae69-960f-4bd6-a5b8-a82798ca2df1",
+        "additional_docs": "https://reinventionconsole.accenture.com/explore/asset-details/ZjZjMzZkMmYtYWE0NC00YmYyLWFmZDgtZDVjYzc3MzhiMDgy/bnVsbA%3D%3D"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Construction Company",
+          "title": "Automated IRO Pre-Assessment​",
+          "description": "- Double Materiality Assessment was enhanced with Gen AI to streamline and accelerate the process with quality outputs​._x000D_\n_x000D_\n- The tool generated various reports (e.g., based on stakeholders, case status, etc..), which the project team used to effectively steer and manage the project​.",
+          "url": ""
+        },
+        {
+          "client_name": "Global Education Company",
+          "title": "Data Gap Assessment​",
+          "description": "- The tool facilitated a comprehensive gap assessment for CSRD and IFRS regulations incorporating the overlap between both the regulations​._x000D_\n_x000D_\n- This streamlined approach minimized duplication and achieved significant time savings across over 800 cases.",
+          "url": ""
+        },
+        {
+          "client_name": "UK-based Law FirmClients",
+          "title": "Automated IRO Pre-Assessment​",
+          "description": "- Over 150 IROs were pre-assessed using Gen-AI, significantly reducing time, cost, and effort for the client while ensuring accuracy and traceability​._x000D_\n_x000D_\n- The tool enabled effective stakeholder mobilization across the organization to facilitate Double Materiality Assessment of over 2,800 IRO cases​.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "john.prendergast@accenture.com",
+        "poc": "pavan.d.sharma@accenture.com;shivani.b.batra@accenture.com;sparshita.verma@accenture.com;suparna.havelia@accenture.com;tanishk.a.gupta@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AEMP - Accenture eMobility Platform",
+      "uid": "fa328f54-8050-8432-a1d6-b5787ed563e5",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Platform Engineering Tools & Methodology",
+        "Platform Engineering Organization Design"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/Contribution/8f19ae26-e92a-492a-91cd-9b3f5e2593c9"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/Contribution/8f19ae26-e92a-492a-91cd-9b3f5e2593c9"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrea.regalia@accenture.com",
+        "poc": "alberto.sevega@accenture.com;daniel.gazziero@accenture.com;devyani.pande@accenture.com;michele.vigilante@accenture.com;n.ganta@accenture.com;raffaele.c.cipriano@accenture.com;vidhi.bhalla@accenture.com;vineet.kashyap@accenture.com",
+        "sponsor": "youssef.d.tuma"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Connected Product & Organization Transformation"
+      ],
+      "links": {
+        "Demo Video": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Connected Product Engineering services",
+        "Connected Product & Organization Transformation"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Edge Orchestration Platform",
+      "uid": "894975d0-e0f6-4beb-815e-e3af32790fe9",
+      "category": "Solution Specific Assets",
+      "sub_category": "Tech - Infra Engineering",
+      "is_featured": false,
+      "offerings": [
+        "Connected Product Engineering services"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_7brt6s4q",
+        "Stage 0": "https://collections.accenture.com/collections/bab8fe9b-5bdf-ed11-b148-0a0b3d281f9d"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/accenturetechnology/edge-computing/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_7brt6s4q"
+          }
+        ],
+        "microsite": "https://collections.accenture.com/collection.aspx?b=bab8fe9b-5bdf-ed11-b148-0a0b3d281f9d"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "mili.iyengar@accenture.com",
+        "poc": "alberto.cozer@accenture.com;andrea.smyth@accenture.com;dean.pratt@accenture.com;giovanni.persia@accenture.com;saurabh.bhide@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

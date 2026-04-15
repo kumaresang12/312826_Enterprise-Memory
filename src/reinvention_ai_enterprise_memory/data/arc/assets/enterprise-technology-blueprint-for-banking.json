@@ -1,0 +1,53 @@
+{
+  "name": "Enterprise Technology Blueprint for Banking",
+  "slug": "enterprise-technology-blueprint-for-banking",
+  "em_slug": "enterprise-technology-blueprint-for-banking",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/612f525e-1582-4a69-b475-6689a783423d"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Supports client conversation and helps in demand generation & sales by providing industry/function and technical insights highlighting technology trends impacting the clients and how enterprise architecture approach can support technology transformation",
+    "Enhances sales & delivery team knowledge and support practitioners in building the skills in enterprise architecture which can help in technology transformation within industries and functions",
+    "Enhances delivery quality and certainty through the use of standard frameworks developed and refined with latest research materials and from recent client engagements as practitioners gets a set of information at one place"
+  ],
+  "description": {
+    "description": "The Enterprise Technology Blueprint Assets, developed jointly by Technology Strategy & Advisory and Banking Industry practices, offer Banking clients a comprehensive framework to navigate the complexities of the rapidly evolving technological landscape. This blueprint combines Accenture's enterprise architecture expertise with deep industry knowledge, providing insights into the Banking industry context, key technology trends such as open banking, digital payments, and the adoption of blockchain technology, as well as the integration of Artificial Intelligence (AI) for enhanced customer experience and risk management. As Banks face challenges such as increasing competition from fintech companies, stringent regulatory requirements, cybersecurity threats, and the need for digital transformation to stay competitive, this blueprint is particularly relevant. It includes guiding principles that serve as inputs for developing a future state reference architecture tailored to clients' needs, enabling them to address industry challenges such as improving customer engagement, enhancing operational efficiency, and leveraging data analytics for informed decision-making. This blueprint helps Banking clients leverage technology to drive innovation, enhance operational efficiency, and stay competitive in a market characterized by rapid technological advancements and shifting business models.",
+    "short_description": "Enterprise Technology Blueprint for Banking gives the industry context,  latest challenges and technology trends, enterprise architecture approach with architecture framework, guiding principles with ecosystem partner overlay for Banking industry. ",
+    "use_case": "<ul><li>Define Strategic roadmap for the Banking industry: Banking ETB encompasses technology imperatives, case studies, technology trends, Business capability framework, and architecture principles that help identify growth opportunities and investment roadmap aligned with the growth agenda of a C-Suite.&nbsp;</li><li>Transformation agenda and Investment Plan: Technology Leadership can leverage the latest industry and technology trends provided in the Banking ETB, along with insights into leading technology enablers, to identify investment areas for creating a multi-year IT strategy and digital roadmap aligned with the Bank's business strategy.</li><li>Architecture Framework: The Banking ETB offers a comprehensive architectural framework that covers business, technology, and operational capabilities, enabling the C-suite to pinpoint crucial areas of expertise required to meet business goals.</li><li>Architecture Principles: The Banking ETB contains a repository of architecture principles that can be considered and adopted by Enterprise Architects to drive the architecture modernization agenda and ensure consistency, coherence, and alignment in the design and development of complex systems.</li></ul>"
+  },
+  "contacts": {
+    "owner": "andrew.g.long@accenture.com",
+    "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cloud-strategy-design",
+    "commercial-corporate-banking-transformation",
+    "core-banking-transformation",
+    "customer-engagement-for-financial-services",
+    "payments-transformation",
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Enterprise Technology Blueprints (ETB)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "418bdb0b-92ac-4e34-8e9a-0ee5f635721e"
+  }
+}

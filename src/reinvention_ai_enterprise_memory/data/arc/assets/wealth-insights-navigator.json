@@ -1,0 +1,34 @@
+{
+  "name": "Wealth Insights Navigator",
+  "slug": "wealth-insights-navigator",
+  "em_slug": "wealth-insights-navigator",
+  "catalog_links": {
+    "microsite": "https://app.powerbi.com/reportEmbed?reportId=9018d7ea-868f-4198-9cc0-a383d4c2caef&appId=ea94fa5e-7291-4a87-a117-39a77117cd43&autoAuth=true&ctid=e0793d39-0939-496d-b129-198edd916feb"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Wealth Management database which provides clients with the largest and deepest quantitative insights into the preferences, needs and satisfaction of Affluent, High Net Worth and Ultra High Net Worth investors in APAC (incl. the Middle East), in a user friendly dashboard"
+  ],
+  "description": {
+    "description": "To help Accenture to be better positioned in the Wealth space in Asia, we have developed the largest and deepest quantitative insights into the preferences, needs and satisfaction of Affluent, High Net Worth and Ultra High Net Worth investors in APAC (incl. the Middle East). The data, gathered from our annual research (Accenture Proprietary Data), is a presented on a user-friendly dashboard in Power BI and will enable our clients to access Accenture’s market-leading knowledge, database and benchmarks.",
+    "short_description": "Wealth Management data insights dashboard",
+    "use_case": "<p>Currently clients do not have access to any consolidated external market data relating which provides deep insights into the preferences, needs and satisfaction of Affluent, High Net Worth and Ultra High Net Worth investors in APAC (incl. the Middle East) which they can self-serve and use drive business decisions</p>"
+  },
+  "contacts": {
+    "owner": "david.p.wilson@accenture.com",
+    "poc": "marcus.chew@accenture.com;marcus.yeap@accenture.com",
+    "sponsor": "nicole.bodack"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "1345e9c4-7702-4bb6-8e1c-006d5ea48d72"
+  }
+}

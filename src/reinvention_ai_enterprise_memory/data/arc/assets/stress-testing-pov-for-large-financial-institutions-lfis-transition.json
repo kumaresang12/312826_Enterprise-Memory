@@ -1,0 +1,59 @@
+{
+  "name": "Stress Testing POV for Large Financial Institutions (LFIs) Transition",
+  "slug": "stress-testing-pov-for-large-financial-institutions-lfis-transition",
+  "em_slug": "stress-testing-pov-for-large-financial-institutions-lfis-transition",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:f:/s/FinancialRiskManagement/Erk6CEWUfCBNgFMMpDCE040BxU10JP5cqHb6wbN711VMmg?e=JS4cWP"
+      },
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:p:/s/FinancialRiskManagement/Edd-TvcdmjNLtg64fK4WFLgBhhQ92RrZu0DRslqI1rqqww?e=Dibecj"
+      },
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:p:/s/FinancialRiskManagement/EfUnLQxH50lNsNYJDmMy7YEBD_cPKuZsHTuxtmKryJ4m6Q?e=r3cfSK"
+      },
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:p:/s/FinancialRiskManagement/EfyGcbbteQFPvaF7Z5hv9-QBAnjQcuom0TNq2DP-VS2GNg?e=Y9tnAh"
+      },
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:u:/s/FinancialRiskManagement/EbOna6ogGWdHugK8RRe9HZUBQmGKstPBx8VoPO1Od0rOJA?e=jO5AWe"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Regulatory Compliance",
+    "Metrics Design and Monitoring",
+    "Portfolio assessment and calibration"
+  ],
+  "description": {
+    "description": "\t\t1) LFI and Stress Testing POV Stage 0 with Scenario Design_x000D_\n\t\t2) Behavioral Modelling Framework Design_x000D_\n\t\t3) Geopolitical Risk Playbook_x000D_\n\t\t4) Bank Dashboard Analysis Power BI _x000D_\n\t\t5) Peer Bank Level Analysis - Financial Ratios_x000D_\n_x000D_\nCrossing the $100B threshold and becoming a Category IV Large Financial Institution (LFI) represents one of the most complicated transitions a bank can go through._x000D_\n_x000D_\nOver 20 regulations trigger once a bank reaches LFI status. These regulations demand new levels of governance, business integration, analytics, aggregation, and control. _x000D_\n_x000D_\nMany firms don’t meet the mark on the first attempt, which means that they switch from “capability development” to “regulatory remediation”. Additionally, we see firms solve for the variety of new requirements in tactical ways that limit flexibility and compromise strategic plans._x000D_\n_x000D_\nAccenture, having supported multiple LFI transitions can be a valuable partner in the transition.",
+    "short_description": "Crossing the $100B threshold and becoming a Category IV Large Financial Institution (LFI) represents one of the most complicated transitions a bank can go through.",
+    "use_case": "<p><span style=\"color:#7500C0;\"><strong>Scenario Generation &amp; Analysis</strong></span></p><p><span style=\"color:black;\">Material &amp; Emerging Risk ID</span></p><p><span style=\"color:black;\">Macro-economic variable scenario forecasts</span></p><p><span style=\"color:black;\">Idiosyncratic scenarios</span></p><p><span style=\"color:#7500C0;\"><strong>Model Development &amp; Implementation</strong></span></p><p><span style=\"color:black;\">Deposit &amp; loan balance projections</span></p><p><span style=\"color:black;\">Credit Loss models, RWA projections</span></p><p><span style=\"color:black;\">PPNR (NIR/NIE) projections</span></p><p><span style=\"color:black;\">Model Inventory Mgmt</span></p><p><span style=\"color:#7500C0;\"><strong>Strategic Capital Planning</strong></span></p><p><span style=\"color:black;\">Capital Policies/Procedures</span></p><p><span style=\"color:black;\">Capital Plan review/refresh &amp; action plans</span></p><p><span style=\"color:black;\">RWA optimization</span></p><p><span style=\"color:black;\">Dynamic scenario analysis &amp; adequacy planning</span></p><p><span style=\"color:#7500C0;\"><strong>Modeling cash flows -BAU &amp; stress scenarios</strong></span></p><p><span style=\"color:black;\">Contractual cashflow generation</span></p><p><span style=\"color:black;\">Pre-payment behavior models</span></p><p><span style=\"color:black;\">Non-maturity Deposit models</span></p><p><span style=\"color:#7500C0;\"><strong>ILST Stress Testing</strong></span></p><p><span style=\"color:black;\">Scenario development &amp; assumption setting</span></p><p><span style=\"color:black;\">Minimum Liquidity Buffer</span></p><p><span style=\"color:black;\">Stress cashflow generation</span></p><p><span style=\"color:#7500C0;\"><strong>Intraday Liquidity Stress Testing</strong></span></p><p><span style=\"color:black;\">Time-specific cash/collateral needs</span></p><p><span style=\"color:black;\">Daylight overdraft</span></p><p><span style=\"color:black;\">Accelerated/Delayed cashflows</span></p>"
+  },
+  "contacts": {
+    "owner": "vivudh.bhatia@accenture.com",
+    "poc": "amir.kumar@accenture.com;nickolas.balsamo@accenture.com;peter.cho@accenture.com",
+    "sponsor": "jeffrey.jamison"
+  },
+  "solutions": [
+    "risk-compliance"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "cdeba367-1ec0-4bad-a3b4-e9cf59f6fdb6"
+  }
+}

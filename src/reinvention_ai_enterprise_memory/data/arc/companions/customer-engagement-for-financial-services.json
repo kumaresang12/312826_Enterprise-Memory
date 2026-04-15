@@ -1,0 +1,523 @@
+{
+  "slug": "customer-engagement-for-financial-services",
+  "name": "Customer Engagement for Financial Services",
+  "uid": "abb72a4c-54a6-4842-ad73-d97041d8fc88",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/abb72a4c-54a6-4842-ad73-d97041d8fc88/preview-briefcase?mode=reader",
+  "last_modified": "2025-06-20",
+  "journey_title": "Financial Services Customer Engagement Asset-led Journey",
+  "industries": [
+    "Banking",
+    "Capital Markets",
+    "Cross Industry",
+    "Insurance"
+  ],
+  "services": [
+    "Consulting",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Customer Service Reinvention",
+    "Enhanced Client Value Proposition",
+    "Future of Advisory",
+    "Intelligent & Personalized Mobile Banking",
+    "Intelligent Sales & Marketing",
+    "Reinvented Branch Experience"
+  ],
+  "experts": [
+    "andrew.s.young@accenture.com",
+    "frederic.brunier@accenture.com",
+    "keri.smith@accenture.com",
+    "dilnisin.bayel@accenture.com",
+    "suhail.kapoor@accenture.com",
+    "kim.kim.oon@accenture.com",
+    "david.p.wilson@accenture.com",
+    "paolo.aiello@accenture.com",
+    "giulio.g.sangiorgio@accenture.com",
+    "sanjay.dulepet@accenture.com",
+    "alexander.t.trott@accenture.com",
+    "david.j.levi@accenture.com",
+    "sylvain.weill@accenture.com",
+    "winnie.cheng@accenture.com",
+    "angeline.cheng@accenture.com",
+    "c.jung.gutierrez@accenture.com",
+    "nacho.martin@accenture.com",
+    "rodrigo.alvarez@accenture.com",
+    "yatin.ahuja@accenture.com",
+    "dan.edgar@accenture.com",
+    "scott.m.reddel@accenture.com",
+    "rebecca.bezzina@accenture.com",
+    "benjamin.tueck@accenture.com",
+    "alex.dudley@accenture.com",
+    "martina.vazquez@accenture.com",
+    "peter.sidebottom@accenture.com",
+    "antonio.coppolecchia@accenture.com",
+    "mark.dynes@accenture.com",
+    "kieran.j.white@accenture.com",
+    "marco.magnini@accenture.com",
+    "maria.a.zgheib@accenture.com",
+    "dom.obrien@accenture.com",
+    "ludovic.tran@accenture.com",
+    "auswell.chia@accenture.com",
+    "chris.low@accenture.com",
+    "jillian.a.alberico@accenture.com",
+    "gina.wilson@accenture.com",
+    "shailesh.shetye@accenture.com",
+    "tarinni.khattar@accenture.com",
+    "tyler.w.degenhardt@accenture.com",
+    "allison.shock@accenture.com",
+    "shirley.george@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "nesan.govender@accenture.com",
+    "c.prost@accenture.com",
+    "bridie.fanning@accenture.com",
+    "luke.j.kenny@accenture.com",
+    "chris.r.churchill@accenture.com",
+    "newan.tsang@accenture.com",
+    "rajiv.ramanathan@accenture.com",
+    "pooja.wadhwani@accenture.com",
+    "filippo.galli@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/abb72a4c-54a6-4842-ad73-d97041d8fc88/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "AI\nRefinery Industry Agent Solution Stage 0: TDLC Legacy Modernization for Banking",
+      "url": "https://kxdocuments.accenture.com/contribution/faa098c7-e03f-4b64-ab49-6faa2fe15b14",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "AI\nRefinery - KYC Quality Control Agentic Assist for FS",
+      "url": "https://kxdocuments.accenture.com/contribution/30a7643f-f13f-4d35-b3a4-60d77dd1f97b",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 10,
+    "by_category": {
+      "Foundation Assets": 3,
+      "Solution Specific Assets": 5,
+      "Delivery Platforms": 2
+    },
+    "genai_count": 5,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "Enterprise Technology Blueprint for Banking",
+      "uid": "409f5353-759c-4a5a-8a0b-b5b9de8cdf0d",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Sales & Marketing",
+        "Intelligent & Personalized Mobile Banking",
+        "Reinvented Branch Experience",
+        "Enhanced Client Value Proposition",
+        "Future of Advisory",
+        "Customer Service Reinvention"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/612f525e-1582-4a69-b475-6689a783423d"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Insurance",
+      "uid": "7e946cbd-ac91-427a-880f-5a2bb12ca096",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Sales & Marketing",
+        "Intelligent & Personalized Mobile Banking",
+        "Reinvented Branch Experience",
+        "Enhanced Client Value Proposition",
+        "Future of Advisory",
+        "Customer Service Reinvention"
+      ],
+      "links": {
+        "Enterprise Technology Blueprint Program Overview": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0",
+        "Life Insurance Digital Enterprise Technology Bluep": "https://kxdocuments.accenture.com/contribution/12e73a43-558d-4026-a48e-d5d3eb3125bd"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/12e73a43-558d-4026-a48e-d5d3eb3125bd"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/80757c23-7228-41fe-b8f0-d48bc9500ec4"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Capital Markets",
+      "uid": "ad342de1-0c17-47b8-bea1-0c0b800644b8",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Sales & Marketing",
+        "Intelligent & Personalized Mobile Banking",
+        "Reinvented Branch Experience",
+        "Enhanced Client Value Proposition",
+        "Future of Advisory",
+        "Customer Service Reinvention"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/44f81f62-ea7a-485e-a274-a7efc89a5841"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AI Refinery",
+      "uid": "16ab21d5-7be5-44d7-8e0d-6b1d6ccccf52",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Sales & Marketing",
+        "Intelligent & Personalized Mobile Banking",
+        "Reinvented Branch Experience",
+        "Enhanced Client Value Proposition",
+        "Future of Advisory",
+        "Customer Service Reinvention"
+      ],
+      "links": {
+        "AI Refinery - Stage 0, contacts, and client letter": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5",
+        "Shaping Banking Industry with Agentic AI": "https://kxdocuments.accenture.com/contribution/cf333c6d-7414-4e0a-be09-cfcda1db48d6"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "airefinery.accenture.com",
+            "url": "https://airefinery.accenture.com/#/home"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/be7db381-164f-453a-9045-7ba6ecd6479a",
+        "additional_docs": "https://collections.accenture.com/collections/4924b239-78e0-46d5-b6f0-6907c60fed7d"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "radhai.sivaraman@accenture.com",
+        "poc": "betty.n.yu@accenture.com;donna.lewin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Banking Personalized Experiences on Salesforce (Previously known as Bloom)",
+      "uid": "9ed195b7-99da-449e-9ae4-bb236efec81e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Enterprise Platforms",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Sales & Marketing",
+        "Intelligent & Personalized Mobile Banking",
+        "Reinvented Branch Experience",
+        "Enhanced Client Value Proposition",
+        "Future of Advisory",
+        "Customer Service Reinvention"
+      ],
+      "links": {
+        "Demo URL": "https://share.vidyard.com/watch/AjNv5Pj5B979me9oCgQN1F",
+        "Stage 0": "https://ts.accenture.com/sites/DDEx2.0/_layouts/15/AccessDenied.aspx?Source=https%3A%2F%2Fts%2Eaccenture%2Ecom%2Fsites%2FDDEx2%2E0%2FSitePages%2FFinancial%2DServices%2DIndustry%2Easpx&correlation=180edfa1%2D2083%2Da000%2Dcfdd%2Dc7ee3ed31aab&Type=item&name=2b0d500d%2D8b91%2D4576%2Db0d8%2D3cbb9d8ab55f&listItemId=36&listItemUniqueId=b9faabe4%2Ddcfb%2D4ea6%2D9b5a%2D5cccee1934b1"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "myaccenture.my.salesforce-sites.com",
+            "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Industry Solutions&assetName=Bloom"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "share.vidyard.com",
+            "url": "https://share.vidyard.com/watch/AjNv5Pj5B979me9oCgQN1F"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:u:/r/sites/DDEx2.0/SitePages/Financial-Services-Industry.aspx?csf=1&web=1&share=IQDkq_q5-9ymTptaXMzuGTSxAeNgogbF7syUt8SIfp5pBUs&e=JbZwBO"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "chad.lieberman@accenture.com",
+        "poc": "ailie.miller@accenture.com;akhilesh.sks@accenture.com;ashish.k.arora@accenture.com;sharad.deshpande@accenture.com;swamy.a.v.s@accenture.com",
+        "sponsor": "ryan.o.powell"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Customer Experience Platform ( ACEP ) for FSI",
+      "uid": "2207ca43-87b7-44ce-b9dc-36086e22ca22",
+      "category": "Solution Specific Assets",
+      "sub_category": "Financial Services",
+      "is_featured": true,
+      "offerings": [
+        "Intelligent & Personalized Mobile Banking",
+        "Customer Service Reinvention"
+      ],
+      "links": {
+        "Human Centered Digital Banking": "https://myconcerto.accenture.com/portals/core/Pages/IESIndustryReferenceTemplate.aspx?segmentId=20030&techId=10005",
+        "Wealth Insights Navigator": "https://reinventionconsole.accenture.com/explore/asset-details/ZTI1MTQ3YWUtZjljMy00OTRjLTgwMmUtNzIwNTFkNDgyNzZi/bnVsbA%3D%3D"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "myConcerto Portal",
+            "url": "https://myconcerto.accenture.com/portals/core/Pages/IESIndustryReferenceTemplate.aspx?segmentId=20030&techId=10005"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/r/sites/BigTBanking-ABP/Shared%20Documents/General/Banking_HCDB_FY25/01_GTM%20%26%20Presales/FSI%20Industry%20Studio_Offering%20Pack_V0.2.pptx?d=w4bd05fbd98d24466b1dabecc5d68c7d9&csf=1&web=1&e=rXIYRC",
+        "product_roadmap": "https://ts.accenture.com/:p:/r/sites/BigTBanking-ABP/Shared%20Documents/General/Banking_HCDB_FY25/01_GTM%20%26%20Presales/ACEP%20Roadmap.pptx?d=w6a8f73fafa154ccfa6c03f4d75040dd7&csf=1&web=1&e=cchpnH"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "paolo.aiello@accenture.com",
+        "poc": "b.s.priya@accenture.com;d.mallaiah@accenture.com;l.balasubramanyan@accenture.com;shikha.a.malviya@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Conversation Analytics & Language Modelling (CALM)",
+      "uid": "8bbd04ef-5803-4fc0-905a-6c900dc1de86",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": true,
+      "offerings": [
+        "Intelligent & Personalized Mobile Banking",
+        "Customer Service Reinvention"
+      ],
+      "links": {
+        "Identify the root causes of customer service inter": "https://www.youtube.com/watch?v=pyORBT40kYU",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/9520e980-1a4d-4034-8c16-2efdc4004bc3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/accentureproductsplatforms/customerengagement-CALM/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/4987378e-6c5a-413e-be86-dbf53c4c2faa"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/9520e980-1a4d-4034-8c16-2efdc4004bc3"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_369oqlgz/1_ckatxnp6"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/245677152/1_zmg4why6/1_kcdrvd2w"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kcdrvd2w"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/61235a34-38ca-4b00-8d2d-07af9eb86e98",
+        "additional_docs": "https://www.accenture.com/za-en/services/data-ai/conversation-analytics-language-modeling"
+      },
+      "client_stories": [
+        {
+          "client_name": "Large European Telco Company",
+          "title": "Virgin Media O2",
+          "description": "Virgin Media O2 leverages Accenture intent discovery platform to drive customer care transformation",
+          "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=20314"
+        },
+        {
+          "client_name": "North American Health Insurance & Medical Care Company",
+          "title": "Kaiser Permanente",
+          "description": "Kaiser Permanente leverages Accenture’s GenAI call analytics platform to illuminate employee HR Service Operations",
+          "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=20519"
+        },
+        {
+          "client_name": "US Govt State Department",
+          "title": "Georgia Department of Revenue (DOR)",
+          "description": "Georgia Department of Revenue accelerates its customer service operations with CALM",
+          "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=19210"
+        }
+      ],
+      "contacts": {
+        "owner": "shalini.hollingum@accenture.com",
+        "poc": "darleen.svatek@accenture.com;jonathan.m.hamilton@accenture.com;ken.concagh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Sales & Marketing",
+        "Intelligent & Personalized Mobile Banking",
+        "Reinvented Branch Experience",
+        "Enhanced Client Value Proposition",
+        "Future of Advisory",
+        "Customer Service Reinvention"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Marketing Operations",
+      "uid": "09d5cf80-ccd9-4081-85ba-cf6831e4afb9",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": true,
+      "offerings": [
+        "Intelligent Sales & Marketing"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_3i27xe0z"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "go.accenture.com",
+            "url": "https://go.accenture.com/S4MOverviewVideo"
+          }
+        ],
+        "microsite": "https://go.accenture.com/understandingS4M",
+        "product_roadmap": "https://ts.accenture.com/:p:/r/sites/AIAIOSynOpsProcessMgmtPilot/Shared%20Documents/4.1%20Shared%20Materials/Shared%20Materials/Roadmap/~SynOps%20for%20Marketing%20%26%20Commerce%20Evolution%20%20-%20Slides%20-%20Copy.pptx?d=w586d9685137840c9891627327274d8b5&csf=1&web=1&e=ytksDH",
+        "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/EfDmZZklHI1FjG359I-gTSMBDkKcW0QPUvZoPiBspXqWOw?e=ITKG3x&CID=8C8D8413-3821-4490-A2AF-286354128FE7&wdLOR=cF87C1D0E-BF52-4E77-951A-90ED30C0B09C"
+      },
+      "client_stories": [
+        {
+          "client_name": "S4M Our Creds – Blinded Client Stories",
+          "title": "S4M Our Creds",
+          "description": "S4M Our Creds – Blinded Client Stories",
+          "url": "https://go.accenture.com/understandingS4M"
+        }
+      ],
+      "contacts": {
+        "owner": "kamlesh.chaudhari@accenture.com",
+        "poc": "elizabeth.eckard@accenture.com;subodh.kumar.sarangi@accenture.com;tushar.abhay.pandey@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Automation",
+      "uid": "ba1ced48-210e-41ab-90a0-b13f9bb4a7cf",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Sales & Marketing",
+        "Customer Service Reinvention"
+      ],
+      "links": {
+        "Technology for Operations (TfO)": "https://in.accenture.com/technologyforoperations/delivery-team/tfo-automation-team/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/technologyforoperations/delivery-team/tfo-automation-team/"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "prakash.ghatage@accenture.com",
+        "poc": "rbsanthosh.kumar@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

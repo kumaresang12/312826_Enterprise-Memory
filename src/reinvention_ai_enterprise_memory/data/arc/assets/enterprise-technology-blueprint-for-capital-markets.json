@@ -1,0 +1,51 @@
+{
+  "name": "Enterprise Technology Blueprint for Capital Markets",
+  "slug": "enterprise-technology-blueprint-for-capital-markets",
+  "em_slug": "enterprise-technology-blueprint-for-capital-markets",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/44f81f62-ea7a-485e-a274-a7efc89a5841"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhances sales & delivery team knowledge and support practitioners in building the skills in enterprise architecture which can help in technology transformation within industries and functions",
+    "Enhances delivery quality and certainty through the use of standard frameworks developed and refined with latest research materials and from recent client engagements as practitioners gets a set of information at one place",
+    "Supports client conversation and helps in demand generation & sales by providing industry/function and technical insights highlighting technology trends impacting the clients and how enterprise architecture approach can support technology transformation"
+  ],
+  "description": {
+    "description": "The Enterprise Technology Blueprint Assets, developed jointly by Technology Strategy & Advisory and Capital Markets Industry practices, offer clients a comprehensive framework to navigate the complexities of the rapidly evolving technological landscape. The Capital Markets industry is undergoing a significant transformation driven by the adoption of digital technologies, such as blockchain and cloud computing, as well as the need for enhanced risk management and regulatory compliance. This blueprint provides valuable insights into the Capital Markets industry context, technology trends, architectural capabilities, and application landscapes, along with guiding principles that serve as inputs for a future state reference architecture. By leveraging this blueprint, Capital Markets clients can overcome challenges such as managing complex trading systems, ensuring regulatory compliance, and enhancing customer experience. The Enterprise Technology Blueprint can help address these challenges by providing a roadmap for technology adoption, enabling clients to stay competitive in a rapidly evolving market and capitalize on emerging opportunities in areas such as digital transformation, data analytics, and fintech innovation. This, in turn, drives business growth, improves operational efficiency, and enhances overall industry resilience.",
+    "short_description": "Enterprise Tech Blueprint for Capital Markets provides industry context, key challenges, tech trends, EA approach with L1–L3 capabilities and guiding principles for Capital Markets. Stay tuned for the upcoming ecosystem partner overlay.",
+    "use_case": "Enhances delivery quality and certainty through the use of standard frameworks developed and refined from Accenture experience._x000D_\n"
+  },
+  "contacts": {
+    "owner": "andrew.g.long@accenture.com",
+    "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "capital-markets-trading-technology-modernization",
+    "cloud-strategy-design",
+    "customer-engagement-for-financial-services",
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Enterprise Technology Blueprints (ETB)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "a5ab169d-e838-43b4-a627-f746a63711c2"
+  }
+}

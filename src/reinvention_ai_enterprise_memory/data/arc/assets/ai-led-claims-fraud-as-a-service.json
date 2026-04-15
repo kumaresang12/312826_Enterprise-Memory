@@ -1,0 +1,36 @@
+{
+  "name": "AI-led Claims Fraud as a Service",
+  "slug": "ai-led-claims-fraud-as-a-service",
+  "em_slug": "ai-led-claims-fraud-as-a-service",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/677bb70a-e827-425e-a7af-ebd4a1b3544e"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Significant optimization of investigator workload",
+    "Increased percentage of actual fraud cases detected",
+    "Significant fraud detection cost reduction due to focus on high risk claims"
+  ],
+  "description": {
+    "description": "The solution helps insurers in addressing the claims fraud detection challenges leveraging an e2e, specialized managed service. It provides business, data science and operational support with the objective to continuously maintain the defined KPIs. The Accenture team and the client special investigation unit will be supported by the claims fraud detection application. The Accenture asset has been developed to support this specific vertical context leveraging advanced analytics features._x000D_\nIt provides special investigation units a case management tool powered by Analytics Insights in order to manage and eventually block the settlements of the fraudulent claims identified. Finally it calculates and track fraud savings to achieve the expected targets.",
+    "short_description": "Simplify the adoption & secure the evolution of AI-led claims fraud solution & services, effectively reducing loss ratio.",
+    "use_case": "Claims Fraud detection use case where claims data (internal and external) are used to evaluate the fraud risk score. Once the risk score is evaluated, the fraud investigator is able to take better decision on classify if the claim is a fraud or not. "
+  },
+  "contacts": {
+    "owner": "luca.scandellari@accenture.com",
+    "poc": "daniele.leli@accenture.com;giancarlo.losito@accenture.com;tommaso.pesante@accenture.com",
+    "sponsor": "andrea.lorenzoni"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Applied Intelligence Platform",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified",
+    "version_uid": "9e4aa50a-6c61-4e15-9a47-89ce610a942c"
+  }
+}

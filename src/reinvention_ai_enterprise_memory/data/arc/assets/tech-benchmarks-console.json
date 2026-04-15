@@ -1,0 +1,44 @@
+{
+  "name": "Tech Benchmarks Console",
+  "slug": "tech-benchmarks-console",
+  "em_slug": "tech-benchmarks-console",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/tech-benchmarks/#/home"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Targeted Performance Improvement: Identify specific gaps in IT spend, organization design, and operational efficiency, enabling focused interventions that drive measurable value.",
+    "Industry and Region-Specific Insights: Leverage benchmarks across 19 industries and multiple geographies (NA, EMEA, GM) to ensure recommendations are contextually relevant and tailored to the client’s market landscape.",
+    "Strategic Decision Support: Provide actionable insights to empower strategic decision-making, streamlined investments, fostering growth, operational efficiency, and a competitive edge within the competition.",
+    "Comprehensive Assessment: Evaluate key business aspects against industry benchmarks, spanning Enterprise Architecture, Agile Operating Model, Cloud, and Data & AI."
+  ],
+  "description": {
+    "description": "Tech benchmark console empowers Technology Strategy & Advisory (TSA) professionals to evaluate a client’s IT performance across critical areas such as IT spend, operational efficiency, organization design and sizing, sourcing and location strategy, and transformation impact - including Agile operating models, Cloud, and Digital. Powered by 79+ KPIs across all 19 Accenture industries and regions including NA, EMEA, and Growth Markets, the console enables data-driven benchmarking against industry peers. It helps identify gaps, uncover improvement opportunities, and prioritize investments to drive greater value from IT. By delivering deep, actionable insights, the console supports strategic decision-making and helps clients improve efficiency, optimize spend, and accelerate transformation. _x000D_\n_x000D_\nWhat sets it apart is its industry-specific coverage, breadth of metrics, and integration of transformation benchmarks, making it a uniquely powerful tool for guiding conversations with clients and driving high-impact, insight-led engagements.",
+    "short_description": "Tech Benchmarking Console is an intuitive platform that helps to evaluate a client’s performance on IT spend assessment, operational efficiency, IT organization design and sizing, IT sourcing and location strategy, transformation cost, and benefits ",
+    "use_case": "<ol><li><span style=\"color:hsl(0, 0%, 0%);\">Designing and scaling Enterprise Architecture teams for your clients</span></li><li><span style=\"color:hsl(0, 0%, 0%);\">Drive agile operating model transformations for your clients</span></li><li><span style=\"color:hsl(0, 0%, 0%);\">Access industry benchmarks that will help you enable cloud transformations for your clients</span></li><li><span style=\"color:hsl(0, 0%, 0%);\">Access to spend and FTE benchmarks for Data &amp; AI function to optimize your AI investment</span></li></ol>"
+  },
+  "contacts": {
+    "owner": "sumreni.lala@accenture.com",
+    "poc": "abhishek.ch@accenture.com;a.h.chauhan@accenture.com;kedar.chandavarkar@accenture.com;pankja.pankja@accenture.com;ritika.kalra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cloud-for-public-service"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Data & Benchmarks",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "d68c3d52-4e40-4b83-bfef-6a0f5e087af6"
+  }
+}

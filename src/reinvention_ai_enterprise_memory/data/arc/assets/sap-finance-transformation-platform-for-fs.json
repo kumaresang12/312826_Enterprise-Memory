@@ -1,0 +1,51 @@
+{
+  "name": "SAP Finance Transformation Platform for FS",
+  "slug": "sap-finance-transformation-platform-for-fs",
+  "em_slug": "sap-finance-transformation-platform-for-fs",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/79b9f8aa-888f-4e3d-83b9-550f20f7b82b"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_8wzdtsxc"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Solution offering Next Generation UX to Finance departments",
+    "Pre-configured demo environment enabling live demos from Day 1 of the project",
+    "SAP Standard Chart of Accounts enriched with Insurance specific requirements (premiums, claims, reserves, commissions, ..)",
+    "Enhanced Data model to support Insurance Finance processes and Reporting (Regulatory and Management) including best of bread codification principles",
+    "On the shelf documentation to support “Explore” phase of the project"
+  ],
+  "description": {
+    "description": "Pre-configured SAP S/4 HANA Public Cloud covering Insurance Industry Finance processes specifics and associated project documentation to support a Day One project start (live demo environment, “explore” phase workshop templates, master data collection templates, ..). Proven technical solution based on SAP covering Insurance finance processes will NOW be available also for the cloud version of S/4 HANA.  Leveraging Accenture’s know how on Finance Transformation and best practices over the last 10 years._x000D_\n_x000D_\nScope extension to include Banking Industry to come …_x000D_\n_x000D_\n",
+    "short_description": "Accenture Finance Transformation Solution is a preconfigured SAP S/4 HANA Public Cloud platform tailor made for Insurance Industry.",
+    "use_case": "<p><span style=\"color:black;\">Accelerate and Secure SAP S/4 HANA Public Cloud implementation for Insurance Industry on Record to Report processes:</span></p><ul><li><span style=\"color:black;\">Day to Day accounting</span></li><li><span style=\"color:black;\">Closing routines</span></li><li><span style=\"color:black;\">Multi-GAAP management</span></li><li><span style=\"color:black;\">Master Data management</span> &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</li></ul>"
+  },
+  "contacts": {
+    "owner": "jonathan.faria@accenture.com",
+    "poc": "fernand.goncalves@accenture.com;ola.malinowska@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "finance-platform-transformation"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "371d7043-9c83-434f-8d4e-e6640dfc7005"
+  }
+}
