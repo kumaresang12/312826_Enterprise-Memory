@@ -1,0 +1,67 @@
+{
+  "name": "AI Refinery",
+  "slug": "ai-refinery",
+  "em_slug": "ai-refinery",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "airefinery.accenture.com",
+        "url": "https://airefinery.accenture.com/#/home"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/be7db381-164f-453a-9045-7ba6ecd6479a",
+    "additional_docs": "https://collections.accenture.com/collections/4924b239-78e0-46d5-b6f0-6907c60fed7d"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Structure: You get everything you need to scale AI on one platform to meet common concerns that companies typically face during experimentation, such as rising cost, accuracy, and model risk.",
+    "Faster value realization: Accelerates value realization by embedding prebuilt process knowledge, industry expertise, and AI agent capabilities, enabling faster, more tangible business outcomes. It provides specialization capabilities that off-the-shelf solutions can’t because AI Refinery supports use of company-specific data.",
+    "Flexibility: The AI landscape is evolving rapidly, with constant new models emerging. Organizations need a structured yet flexible platform that allows them to switch models seamlessly instead of waiting for the “perfect” one to come along. Imagine with one line of code you can switch to a new model easily."
+  ],
+  "description": {
+    "description": "The AI Refinery is a 4 component platform that help enterprises drive process reinvention and gain competitive advantage:_x000D_\n_x000D_\n1) Agents help you build your own agents, as well as create a network of autonomous agents that work together to accomplish goals. Additionally, it helps coordinate and orchestrate the actions of the agents created by Accenture and ecosystem partners._x000D_\n2) Knowledge helps you collect and organize all your data and enterprise knowledge to power AI applications and agents._x000D_\n3) Models help you customize prebuilt foundation models using your own proprietary data, flexing between models using a switchboard that selects the right model based on cost, performance, accuracy or other factors; and optimize model inferencing with pre-built accelerators._x000D_\n4) Governance helps you manage all your AI components, across your enterprise, with an eye on cost, accuracy, security, responsible use, and more.",
+    "short_description": "AI Refinery is an AI foundation platform that helps companies turn raw AI technology into useful business solutions.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "radhai.sivaraman@accenture.com",
+    "poc": "betty.n.yu@accenture.com;donna.lewin@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "advanced-ai",
+    "ai-led-insurance-transformation-for-claims",
+    "ai-led-insurance-transformation-for-underwriting",
+    "art-of-reinvention",
+    "autonomous-supply-chain",
+    "capital-markets-trading-technology-modernization",
+    "commerce-media-and-data-monetization",
+    "communications-network-transformation",
+    "customer-engagement-for-financial-services",
+    "customer-experience-reinvention-for-energy-retail",
+    "digital-core-transformation-for-comms",
+    "digital-core-transformation-for-high-tech",
+    "digital-lab-transformation",
+    "energy-enterprise-transformation-on-sap-technologies",
+    "grow-digital-commerce-for-consumer-goods-retail-and-travel",
+    "industrial-ai",
+    "insurance-future-ready-technology-and-operations",
+    "net-zero-infrastructure",
+    "r-d-reinvention-for-chemicals",
+    "reimagine-banking-operations",
+    "risk-compliance",
+    "supply-network-redesign-for-high-tech"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "0fc39e15-ab5c-49aa-807b-0bb2cb491716"
+  }
+}

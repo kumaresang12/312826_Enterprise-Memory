@@ -1,0 +1,120 @@
+{
+  "name": "Process Value Explorer",
+  "slug": "process-value-explorer",
+  "em_slug": "process-value-explorer",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/2793714f-b605-4f69-b54f-a0d2f4f1a2ca"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/99e335d8-9376-4726-b670-ad126d586619"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/a156e63f-f65a-49b5-8206-1c7450c53e70"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/b0cc1d4a-c9ad-4c96-a4c4-4cee2f2acf93"
+      },
+      {
+        "label": "pve.accenture.com",
+        "url": "https://pve.accenture.com"
+      },
+      {
+        "label": "pve.demo.accenture.com",
+        "url": "https://pve.demo.accenture.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_09mlcs3f"
+      }
+    ],
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/d5d6be4a-2aea-4f65-b925-fd4c5086a98d",
+    "additional_docs": "https://in.accenture.com/technologyforoperations/toolsnavigator/caas/process_mining_using_celonis/"
+  },
+  "client_stories": [
+    {
+      "client_name": "Global Communication, Media & Technology Company",
+      "title": "Increase scalability, reduce cost, enhance customer service",
+      "description": "The PVE-led analysis of the supply chain operations found that 18-34% of FTEs were engaged in non-value adding activities that could be eliminated or automated. The study identified root causes for over 250,000 annual customer order cancellations, valued at recurring $60+ million.",
+      "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+    },
+    {
+      "client_name": "Global Confectionary Company",
+      "title": "Unlocking efficiency to complement a platform transformation",
+      "description": "Embedding PVE part of the Discovery approach for a Kinaxis-led blueprint transformation helped to unlock 2X incremental ROI through Intelligent Automation & Managed Services. Over 30 identified opportunities are expected to drive a 5-year benefit of over $60M with an effort of $13M, improving KPIs like forecast accuracy and planner efficiency.",
+      "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+    },
+    {
+      "client_name": "Global Consumer Goods Company",
+      "title": "Digital Process Reimagination of Logistics Operations",
+      "description": "PVE-led discovery of logistics operations identified over 40 opportunities for process improvement and intelligent automation to achieve a superior network, agile operations, and better collaboration with supply chain leaders and partners. Tier 1 opportunities could boost productivity by 5-8% and generate a GOGS impact of $13M - $28M.",
+      "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+    }
+  ],
+  "benefits": [
+    "Innovation and Future Operating Models: Drives innovation by leveraging Gen AI and agentic capabilities, promoting total enterprise reinvention, and developing future operating models.",
+    "Revenue Optimization: Identify new value pools, sales uplift opportunities, and revenue protection strategies.",
+    "Cost Reduction: Aids decrease SG&A expenses through labor productivity improvement, process optimization, and automation.",
+    "Working Capital Optimization: Supports inventory optimization, improvement of payment terms, and waste reduction.",
+    "COGS Improvement: Focuses on reduction of spending, compliance improvement, and waste reduction."
+  ],
+  "description": {
+    "description": "The Process Value Explorer (PVE) is a methodology and tool designed to help organizations unlock maximum value by analyzing the relationships between processes, technology, people, and capabilities. It provides data-driven prioritization, end-to-end process transformation, and real-time insights, enabling organizations to optimize revenue, reduce costs, and drive innovation. PVE addresses client problems such as profitability challenges, lack of visibility, manual processes, strategic misalignments, and operational inefficiencies._x000D_\n_x000D_\nCapabilities:_x000D_\n• Quantification and Prioritization: Quantify the value at stake by analyzing processes, systems, people, and capabilities. It uses data-driven prioritization to identify and focus on high-impact areas._x000D_\n• End-to-end Process Transformation: Provides a holistic view of the entire value chain, enabling end-to-end process transformation using multiple solution levers such as process optimization, automation, and standardization._x000D_\n• Crowdsourcing and Digital Activity Surveys: Engages thousands of workers through digital activity surveys, giving them a voice in the company's future and providing valuable insights into current processes and pain points._x000D_\n• Scenario Modeling and Real-Time Insights: Allows for scenario modeling and real-time insights, enabling organizations to develop and analyze future-state scenarios and make informed decisions dynamically._x000D_\n• Integration with Process Mining: Complements and augments the benefits of process mining by providing a comprehensive analysis of both system-executed and non-system-executed processes._x000D_\n_x000D_\nOverall, the Process Value Explorer is a powerful tool that enables organizations to drive continuous reinvention, achieve their performance goals, and unlock maximum value through comprehensive analysis and data-driven prioritization.",
+    "short_description": "Process Value Explorer is a powerful tool that enables organizations to drive continuous reinvention, achieve their performance goals, and unlock maximum value through comprehensive analysis and data-driven prioritization.",
+    "use_case": "<p>1) S/4HANA implementation at consumer good manufacturer&nbsp;</p><p>2) Vendor Master Data transformation at Global FMCG company aiming at cycle time reduction and improving NPS score&nbsp;</p><p>3) Prime Value chain assessment of the Factory scheduling process of a Global confectionery manufacturer to uncover key issues impacting low Schedule Adherence and Factory service&nbsp;</p><p>4) Global dairy cooperative Procurement operating model blueprint &amp; detailed design&nbsp;</p><p>5) Value leakage reduction and reimagining cross functional operations towards a data-driven and connected ‘Future Factory’ to drive EBIT growth at a Global Defense Manufacturer&nbsp;</p><p>6) Transforming the R&amp;D function from merely “supporting” to become “co-driving” in the future at a Global Steel Wire Manufacturer&nbsp;</p><p>7) Improving efficiency of the global end-to-end service materials order fulfillment process at a Global High-Tech Company 8) Transforming employee experiences to drive increased patient satisfaction and improved clinical team efficiency through reduced administrative burden (reduced inbound call volume, etc.) for a healthcare clients</p>"
+  },
+  "contacts": {
+    "owner": "mark.o.george@accenture.com",
+    "poc": "alana.j.eyster@accenture.com;elise.van.lierde@accenture.com;gandhar.dharashivkar@accenture.com;ken.v.buxton@accenture.com;mark.o.george@accenture.com;sameep.desai@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-led-insurance-transformation-for-claims",
+    "ai-led-insurance-transformation-for-underwriting",
+    "art-of-reinvention",
+    "autonomous-fulfillment",
+    "autonomous-supply-chain",
+    "change-human-experience",
+    "chemicals-enterprise-transformation-on-sap-technologies",
+    "consumer-goods-services-enterprise-transformation-on-sap-technologies",
+    "cost-productivity-reinvention",
+    "customer-centric-supply-chain-ccsc",
+    "energy-enterprise-transformation-on-sap-technologies",
+    "enterprise-performance-management",
+    "enterprise-transformation-on-oracle",
+    "enterprise-transformation-on-sap-technologies",
+    "finance-platform-transformation",
+    "global-capability-center-services",
+    "high-tech-enterprise-transformation-on-sap-technologies",
+    "hr-transformation",
+    "industrial-enterprise-transformation-on-sap-technologies",
+    "infrastructure-capital-projects",
+    "insurance-future-ready-technology-and-operations",
+    "intelligent-finance-operations",
+    "intelligent-process-for-supply-chain",
+    "life-sciences-enterprise-transformation-on-sap-technologies",
+    "marketing-transformation",
+    "mining-enterprise-transformation-on-sap-technologies",
+    "reimagine-banking-operations",
+    "retail-enterprise-transformation-on-sap-technologies",
+    "utilities-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Enterprise Assets",
+    "asset_sub_type": "Enterprise Assets",
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "4ac90bb0-de24-4196-adca-79490b373b15"
+  }
+}

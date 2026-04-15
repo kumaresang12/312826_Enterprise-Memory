@@ -1,0 +1,50 @@
+{
+  "name": "Insurance Benchmarks Console",
+  "slug": "insurance-benchmarks-console",
+  "em_slug": "insurance-benchmarks-console",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/insurancebenchmarks-v2/#/home"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_txruyfg9"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3d4be04a-823d-4cc6-9d6f-602cfa857b1d"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Built on a robust dataset of 200+ insurers, allowing deep, comparative insights across the NA insurance landscape.",
+    "Granular benchmarking at the line-of-business level across financial and operational KPIs, enabling targeted performance assessments.",
+    "Supports strategic decision-making by identifying performance gaps and improvement opportunities across core insurance functions.",
+    "Powerful benchmarks set up to drive sales or project-based client conversations"
+  ],
+  "description": {
+    "description": "Insurance Benchmarks Console is an intuitive platform that helps insurers benchmark their performance against industry peers across key financial and operational KPIs. It provides an outside-in view at the line-of-business (LOB) level, covering P&C and L&A insurers, and spans functions such as Claims, Underwriting, Contact Center, Servicing, and more_x000D_\n_x000D_\nThe console includes 14 financial KPIs for 152 P&C insurers, 7 for 81 L&A insurers, and 16 operational KPIs for P&C insurers in the North America region. It supports both pre-sales and project-based engagements by delivering packaged insights tailored to client needs._x000D_\n_x000D_\nThe tool helps identify performance gaps, highlight areas for improvement, and guide clients in optimizing business strategies. Its ability to power targeted, insight-led conversations makes it a valuable differentiator in insurance consulting.",
+    "short_description": "Insurance Benchmarks Console combines data from various sources to deliver insights and demonstrates benchmarking capabilities to bring in an outside-in data driven view of insurers performance vis a vis competitors.",
+    "use_case": "Helps clients to understand where they stand against competitors and help improve their business functions which are not performing as per the industry standards."
+  },
+  "contacts": {
+    "owner": "stephen.m.murphy@accenture.com",
+    "poc": "abhishek.ch@accenture.com;ritika.kalra@accenture.com;saurabh.d.aggarwal@accenture.com;sivakumar.naganathan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-led-insurance-transformation-for-claims",
+    "ai-led-insurance-transformation-for-underwriting"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Data & Benchmarks",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "2714092f-9fd9-46f0-9042-b7c23567a613"
+  }
+}

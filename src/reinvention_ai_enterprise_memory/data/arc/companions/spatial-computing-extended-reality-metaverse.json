@@ -1,0 +1,340 @@
+{
+  "slug": "spatial-computing-extended-reality-metaverse",
+  "name": "Spatial Computing: Extended Reality & Metaverse",
+  "uid": "05a79721-c487-446b-8eff-bd92238fd77b",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/05a79721-c487-446b-8eff-bd92238fd77b/preview-briefcase?mode=reader",
+  "last_modified": "2024-11-20",
+  "journey_title": "Metaverse Asset Journey",
+  "industries": [
+    "Aerospace & Defense",
+    "Comms & Media",
+    "Cross Industry",
+    "Health",
+    "High Tech",
+    "Insurance",
+    "Public Service",
+    "Software & Platforms",
+    "Travel"
+  ],
+  "services": [
+    "Consulting",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Industrial Metaverse",
+    "Spatial Consumer Engagement",
+    "Spatial Enterprise/ Employee Enablement"
+  ],
+  "experts": [
+    "jaakko.hyvarinen@accenture.com",
+    "james.temple@accenture.com",
+    "john.monos@accenture.com",
+    "john.x.roe@accenture.com",
+    "boo.wong@accenture.com",
+    "michael.a.clouse@accenture.com",
+    "timo.wirtz@accenture.com",
+    "prahlad.rao@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "les.abernethy@accenture.com",
+    "rebecca.j.lee@accenture.com",
+    "nathan.p.king@accenture.com",
+    "moeed.ayaz.butt@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/05a79721-c487-446b-8eff-bd92238fd77b/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 6,
+    "by_category": {
+      "Solution Specific Assets": 6
+    },
+    "genai_count": 4,
+    "featured_count": 1
+  },
+  "assets": [
+    {
+      "name": "Metaverse Trust and Safety Platform PoC",
+      "uid": "5bfe54e1-d611-4928-bfbb-073e76f1c2b5",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": false,
+      "offerings": [
+        "Spatial Enterprise/ Employee Enablement",
+        "Spatial Consumer Engagement"
+      ],
+      "links": {
+        "Trust and Safety Platform portal": "https://platform-integrity-dev.accenture.com/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "platform-integrity-dev.accenture.com",
+            "url": "https://platform-integrity-dev.accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_mnee8txy"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/r/sites/SoftwareandPlatform-ResponsibleMetaverse-TrustAndSafety/Shared%20Documents/Responsible%20Metaverse%20-%20Trust%20And%20Safety/T%26S_ResponsibleMetaverse_SlideMASTERS.pptx?d=wea49f4f1ca0e47ccb416747b2a1eea91&csf=1&web=1&e=Cky9j1"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "matt.price@accenture.com",
+        "poc": "colin.connors@accenture.com;e.munguia.tapia@accenture.com",
+        "sponsor": "michael.w.klein"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AVENUES",
+      "uid": "b7d83246-e3b4-41d2-b9c6-f7045e86941a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Health and Public Services",
+      "is_featured": false,
+      "offerings": [
+        "Industrial Metaverse",
+        "Spatial Enterprise/ Employee Enablement",
+        "Spatial Consumer Engagement"
+      ],
+      "links": {
+        "Demo Video": "https://www.youtube.com/watch?v=odQbp8RFDO8"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "www.accenture.com",
+            "url": "https://www.accenture.com/avenues"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://youtu.be/XB_dc5VDK4I?si=y98i1xSIKdjDbIRz"
+          }
+        ],
+        "microsite": "https://www.accenture.com/avenues",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b60899b2-96da-4a86-b052-3341629ccec3"
+      },
+      "client_stories": [
+        {
+          "client_name": "AVENUES",
+          "title": "AVENUES VRL",
+          "description": "Making the unknown familiar in human services",
+          "url": "https://app.powerbi.com/groups/me/reports/ccecc606-1a16-43ca-9602-74e5c0ba3774/ReportSection888c159d82746c5672e6?experience=power-bi&filter=SubmissionDetails%2FStoryID%20eq%20%271723%27"
+        },
+        {
+          "client_name": "Georgia: AVENUES VR Learning",
+          "title": "AVENUES VRL",
+          "description": "Using Immersive Learning to prepare employees for the field",
+          "url": "https://app.powerbi.com/groups/64c64621-efa1-4a46-8867-c9ae7cdde7aa/reports/ccecc606-1a16-43ca-9602-74e5c0ba3774/ReportSection888c159d82746c5672e6?filter=SubmissionDetails%2FStoryID+eq+%277598%27"
+        },
+        {
+          "client_name": "Indiana: AVENUES VR Learning",
+          "title": "AVENUES VRL",
+          "description": "Using immersive learning to reduce worker turnover",
+          "url": "https://app.powerbi.com/groups/me/reports/ccecc606-1a16-43ca-9602-74e5c0ba3774/ReportSection888c159d82746c5672e6?experience=power-bi&filter=SubmissionDetails%2FStoryID%20eq%20%277634%27"
+        },
+        {
+          "client_name": "North Carolina: AVENUES VR Learning",
+          "title": "AVENUES VRL",
+          "description": "Using immersive learning to prepare front line staff for the field",
+          "url": "https://app.powerbi.com/groups/me/reports/ccecc606-1a16-43ca-9602-74e5c0ba3774/ReportSection888c159d82746c5672e6?experience=power-bi&filter=SubmissionDetails%2FStoryID%20eq%20%277565%27"
+        },
+        {
+          "client_name": "OHIO: AVENUES VR Learning",
+          "title": "AVENUES VRL",
+          "description": "Using immersive learning to bring HHS skills to scale",
+          "url": "https://app.powerbi.com/groups/64c64621-efa1-4a46-8867-c9ae7cdde7aa/reports/ccecc606-1a16-43ca-9602-74e5c0ba3774/ReportSection888c159d82746c5672e6?filter=SubmissionDetails%2FStoryID+eq+%277635%27"
+        }
+      ],
+      "contacts": {
+        "owner": "molly.tierney@accenture.com",
+        "poc": "kevin.j.ellenwood@accenture.com;molly.tierney@accenture.com;travis.heath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Spatial Consumer Engagement"
+      ],
+      "links": {
+        "TGPS Demo": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Transformation GPS Stage 0": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Spatial Consumer Engagement"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "STAR - Scalable Toolkit for Alternate Realities",
+      "uid": "0797ef3b-b747-4f47-8bc2-4e8961925d96",
+      "category": "Solution Specific Assets",
+      "sub_category": "Metaverse",
+      "is_featured": false,
+      "offerings": [
+        "Spatial Consumer Engagement"
+      ],
+      "links": {
+        "VSF Portal": "https://virtualshowfloor.cloud/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "scalabletoolkit.accenture.com",
+            "url": "https://scalabletoolkit.accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/d345b131-7845-4934-a8e3-1c6c6a1430fc"
+          }
+        ],
+        "microsite": "https://collections.accenture.com/collections/d345b131-7845-4934-a8e3-1c6c6a1430fc"
+      },
+      "client_stories": [
+        {
+          "client_name": "ABB Formula E",
+          "title": "Virtual Worlds",
+          "description": "ABB envisioned hosting a digital panel discussion during the Formula E Race in Shanghai to spotlight their new technologies pioneer spirit and their innovative approach to audience engagement.",
+          "url": "https://sun.starplatform.cloud/auth/login?event=ABB_EngineeredtoOutrun"
+        },
+        {
+          "client_name": "Kieler Woche",
+          "title": "Agentic AI",
+          "description": "Agentic AI for the largest sailing regatta in the world. Kieler Woche ‘SailBot’ connects users to critical sailing information, racing status, regatta results, weather, Kieler Woche program & activities all at their fingertips with a mobile app or in person with a conversational AI agent in Kiel!",
+          "url": "https://de.newsroom.ibm.com/Die-Kieler-Woche-ist-das-weltweit-erste-Segelevent,-bei-dem-ein-sprachgesteuerter-KI-Assistent-von-Accenture-und-IBM-fur-die-teilnehmenden-Athletinnen-und-Athleten-zum-Einsatz-kommt"
+        },
+        {
+          "client_name": "NRF 2025",
+          "title": "Agentic AI",
+          "description": "During the National Retail Federation NRF ’25: Retail’s Big Show, we introduced an Agentic AI-driven digital shop that transforms the luxury digital retail experience by enhancing customer engagement, simplifying product discovery and elevating the shopping journey.",
+          "url": "https://www.kaltura.com/index.php/extwidget/preview/partner_id/2970251/uiconf_id/55441302/entry_id/1_oa6z63bs/embed/dynamic"
+        },
+        {
+          "client_name": "Sky Deutschland",
+          "title": "Agentic AI",
+          "description": "Conversational AI assistant designed for Sky Deutschland that provides personalized customer support through natural language interactions. This AI-powered avatar helps users navigate Sky's entertainment offerings, troubleshoot technical issues, and manage their subscriptions.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "arnaud.dolignon@accenture.com",
+        "poc": "leoni.mehlhorn@accenture.com;tobias.werneburg@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Common Synthetic Environment",
+      "uid": "1aeb8599-c922-4750-bdc5-a2a996448f9a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Metaverse",
+      "is_featured": true,
+      "offerings": [
+        "Industrial Metaverse"
+      ],
+      "links": {
+        "CSE Solution Components Overview": "https://kxdocuments.accenture.com/Contribution/1ba50c26-eb85-45da-a784-254394aad89b",
+        "Defense Simulation Stage 0": "https://kxdocuments.accenture.com/Contribution/ceaa7e8c-9d9e-41cf-89d5-19aed6c6a99f"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/1ba50c26-eb85-45da-a784-254394aad89b"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:v:/r/sites/DefenseMetaverse/Shared%20Documents/Assets/CSE/06.%20Project%20Deliverables/videos/vehicle_demontrator-redacted.mp4?csf=1&web=1&e=AJ4tiT"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/ceaa7e8c-9d9e-41cf-89d5-19aed6c6a99f"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "oliver.belfrage@accenture.com",
+        "poc": "jaakko.hyvarinen@accenture.com",
+        "sponsor": "jaakko.hyvarinen"
+      },
+      "is_demo": false
+    }
+  ]
+}

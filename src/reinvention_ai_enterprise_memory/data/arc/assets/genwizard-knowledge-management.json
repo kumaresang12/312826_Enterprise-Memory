@@ -1,0 +1,77 @@
+{
+  "name": "GenWizard - Knowledge Management",
+  "slug": "genwizard-knowledge-management",
+  "em_slug": "genwizard-knowledge-management",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard.accenture.com",
+        "url": "https://genwizard.accenture.com/genwizardai/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_0o5x44p8"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+    "product_roadmap": "https://ts.accenture.com/sites/GenWizard_AppStore/AppStore/Forms/AllItems.aspx?sortField=Modified&isAscending=false&id=%2Fsites%2FGenWizard%5FAppStore%2FAppStore%2FRoadmap%2FKM%20FY25%20GenWizard%20Roadmap%2Epdf&viewid=b8c1903f%2D5de9%2D4c40%2D95c4%2D8383fb8c96ad&parent=%2Fsites%2FGenWizard%5FAppStore%2FAppStore%2FRoadmap",
+    "additional_docs": "https://genwizardsd.accenture.com/appstore/"
+  },
+  "client_stories": [
+    {
+      "client_name": "American Multi-national Conglomerate",
+      "title": "94% KT done in 5.5 months—GenWizard UTKM powered fast, scalable AI-led knowledge transfer success",
+      "description": "GenWizard UTKM suite enabled seamless large-scale knowledge transfer (KT), achieving 94% of transitions completed to date in 5.5 months by rapidly deploying scalable solutions for high-volume video handling and user continuity.",
+      "url": "https://genwizardsd.accenture.com/american-multinational-conglomerate-success-story/"
+    },
+    {
+      "client_name": "Leading Energy, Chemical and Infrastructure Solutions company",
+      "title": "GenWizard KLEWER cut SUD creation time by 75%—6 hours saved per doc across 114 KT apps",
+      "description": "GenWizard KLEWER automation tool increased SUD creation efficiency by 75%, cutting SUD creation time by 6 hours per document. With 114 Application SUDs needed for Knowledge Transfer, it drastically reduced effort, ensuring timely, accurate transition documentation.",
+      "url": "https://genwizardsd.accenture.com/chandra-asri-success-story/"
+    }
+  ],
+  "benefits": [
+    "60–70% improvement in SUD quality and accuracy: Gen AI-driven content structuring, multilingual support, and AI-assisted editing produce comprehensive, error-free documents aligned with knowledge transfer best practices.",
+    "35–50% reduction in time for manual consolidations and documentation: The platform streamlines the creation of transcripts, SOPs, and process flows, eliminating redundant effort and enabling quick capture of tacit knowledge from sessions.",
+    "35–70% efficiency gain in System Understanding Document (SUD) generation: Gen AI-powered transcription, summarization, and topic structuring automate SUD creation, significantly reducing manual work and improving speed.",
+    "Faster Onboarding and Smarter Search: Context-aware search across documents enables quick access to relevant knowledge, accelerating onboarding and supporting informed decision-making.",
+    "Secure, Centralized Knowledge Access: Role-based access and data virtualization ensure secure, compliant access to a centralized, always up-to-date knowledge base—reducing search time and safeguarding sensitive information.",
+    "50% reduction in manual tracking and reporting of fragmented data: The Knowledge Transfer (KT) Overview Dashboard centralizes insights, automates reporting, and ensures integrated data management- reducing manual tasks and enhancing decision-making."
+  ],
+  "description": {
+    "description": "Knowledge Transition Management accelerates work and knowledge transfer, mitigates risks from attrition, and supports ongoing knowledge enhancement._x000D_\n _x000D_\nThe module offers three core features:_x000D_\n- Application Analysis - Uses reverse engineering to document and understand existing applications._x000D_\n- Gen AI-enabled Knowledge Assistant - Automates KT planning, generates workflows for SOPs, creates video transcripts and System Understanding Documents (SUDs), and provides personalized learning paths based on evaluation results._x000D_\n- AI-powered Knowledge Management - Builds a dynamic knowledge base with support for multiple repositories and file formats. It offers fast, accurate query resolution through a conversational interface and organizes knowledge for easy access._x000D_\nTogether, these features streamline transitions, reduce manual effort, and preserve critical organizational knowledge.",
+    "short_description": "GenWizard's Knowledge Transition Management module leverages a combination of predictive and generative AI to streamline knowledge transfer and management.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sanjay.mittal@accenture.com",
+    "poc": "asha.a.krishna@accenture.com;sonalina.majumder@accenture.com;sriram.l.krishna@accenture.com;tina.mathai@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-led-insurance-transformation-for-claims",
+    "ai-led-insurance-transformation-for-underwriting",
+    "application-transformation",
+    "global-capability-center-services",
+    "health-clinical-platforms-provider",
+    "insurance-future-ready-technology-and-operations",
+    "integrated-eligibility",
+    "managed-services-for-applications-run-to-new",
+    "manufacturing-reinvention-for-chemicals",
+    "payments-transformation"
+  ],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "536520d1-fcd5-4d21-be06-23e50725e6a4"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Life and Annuity Analytics",
+  "slug": "life-and-annuity-analytics",
+  "em_slug": "life-and-annuity-analytics",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/us-en/services/insurance/software-life-annuity-platform-digital-innovations"
+      },
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/us-en/services/insurance/software-life-annuity-platform-overview"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/s/ALIPMasterSalesDecks/EdqRQwAc4qBEr0oFJQ5yZ_EBCRlkMQRB4jG95sGE_9z4AQ?e=oBd9YU&CID=E398D6CD-E822-4A52-A6FD-724DC8E29C8B&wdLOR=c9E6BFD4E-54FD-4635-9781-234C2A560F53",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/e8a3f617-2d5a-4111-a9ae-f4302ab9bf10"
+  },
+  "client_stories": [],
+  "benefits": [
+    "No costly development time or resources are required as analytics is developed via Saas. License only the dashboards that are relevant to the business",
+    "Reduce the traditionally long turnaround times for policy issue by Identifying vendors that take longer than needed to order requirements and giving them quick solutions",
+    "Generate insights of sales by data modelling and compares it to current industry standard",
+    "Selecting the right markets and pairing the right products to the best opportunities can help in boosting revenue and profits",
+    "Highly configurable solution with prebuilt dashboards",
+    "Developed using SaaS, analytics has advantage of future ready technology and innovative technical capabilities"
+  ],
+  "description": {
+    "description": "Accenture Life & Annuity Analytics extracts and transforms data from sources like Accenture Life Insurance & Annuity Platform (ALIP), other internal systems or third parties — into ALIP’s denormalized data model. Then insurance-specific dashboards produce advanced reporting in addition to 9 predictive and forecasting models and 150+ actionable insights._x000D_\nIt combines Accenture’s extensive data science capabilities with its life and annuity industry expertise to bring the specific insights are needed to run the business more profitably and competitively. The insights are analyzed and acted upon in order to grow business, enhance the user exchange, boost agent performance and increase profit._x000D_\nThe insights supported include:_x000D_\n• New business and underwriting _x000D_\n• Operational performance_x000D_\n • Customer and agent behavior _x000D_\n• Product and marketing _x000D_\n• Risk and fraud",
+    "short_description": "Accenture Life & Annuity Analytics is a turnkey, Software as a Service solution with prebuilt insights and dashboards from predictive and forecasting models based on use cases across specific life and annuity domains.",
+    "use_case": "A link to a deck for use cases:_x000D_\nhttps://www.slideshare.net/accenture/accenture-life-annuity-analyticsuse-cases_x000D_\n"
+  },
+  "contacts": {
+    "owner": "mohini.parekh@accenture.com",
+    "poc": "dyan.watkins@accenture.com;marcel.raybaud@accenture.com;margaret.p.b.burns@accenture.com;shay.alon@accenture.com;shilpa.shailendra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "insurance-future-ready-technology-and-operations"
+  ],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "f713b3e9-4e64-4b6e-8a92-53e367d7b2ea"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "name": "STAR - Scalable Toolkit for Alternate Realities",
+  "slug": "star-scalable-toolkit-for-alternate-realities",
+  "em_slug": "star-scalable-toolkit-for-alternate-realities",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "scalabletoolkit.accenture.com",
+        "url": "https://scalabletoolkit.accenture.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/collections/d345b131-7845-4934-a8e3-1c6c6a1430fc"
+      }
+    ],
+    "microsite": "https://collections.accenture.com/collections/d345b131-7845-4934-a8e3-1c6c6a1430fc"
+  },
+  "client_stories": [
+    {
+      "client_name": "ABB Formula E",
+      "title": "Virtual Worlds",
+      "description": "ABB envisioned hosting a digital panel discussion during the Formula E Race in Shanghai to spotlight their new technologies pioneer spirit and their innovative approach to audience engagement.",
+      "url": "https://sun.starplatform.cloud/auth/login?event=ABB_EngineeredtoOutrun"
+    },
+    {
+      "client_name": "Kieler Woche",
+      "title": "Agentic AI",
+      "description": "Agentic AI for the largest sailing regatta in the world. Kieler Woche ‘SailBot’ connects users to critical sailing information, racing status, regatta results, weather, Kieler Woche program & activities all at their fingertips with a mobile app or in person with a conversational AI agent in Kiel!",
+      "url": "https://de.newsroom.ibm.com/Die-Kieler-Woche-ist-das-weltweit-erste-Segelevent,-bei-dem-ein-sprachgesteuerter-KI-Assistent-von-Accenture-und-IBM-fur-die-teilnehmenden-Athletinnen-und-Athleten-zum-Einsatz-kommt"
+    },
+    {
+      "client_name": "NRF 2025",
+      "title": "Agentic AI",
+      "description": "During the National Retail Federation NRF ’25: Retail’s Big Show, we introduced an Agentic AI-driven digital shop that transforms the luxury digital retail experience by enhancing customer engagement, simplifying product discovery and elevating the shopping journey.",
+      "url": "https://www.kaltura.com/index.php/extwidget/preview/partner_id/2970251/uiconf_id/55441302/entry_id/1_oa6z63bs/embed/dynamic"
+    },
+    {
+      "client_name": "Sky Deutschland",
+      "title": "Agentic AI",
+      "description": "Conversational AI assistant designed for Sky Deutschland that provides personalized customer support through natural language interactions. This AI-powered avatar helps users navigate Sky's entertainment offerings, troubleshoot technical issues, and manage their subscriptions.",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Accessible and secure​​_x000D_\nEasy to access via any web browser and on all devices through a secure web connection backed by Accenture.",
+    "Modular​_x000D_\nSecure, stable, and scalable environment, hosted on either Accenture servers or the client’s infrastructure.",
+    "Multiple cloud & vendor-agnostic_x000D_\nEnsuring seamless deployment into each client’s unique IT landscape.",
+    "With just a few simple steps, you can configure your own AI Agents",
+    "Interactive and immersive experience by leveraging GenAI capabilities",
+    "STAR empowers clients to explore and evaluate cutting-edge AI technologies, seamlessly transforming test cases into scalable enterprise AI systems.",
+    "Scalable and customizable​_x000D_\nAdaptable to your unique business needs – whether it’s HR, customer service, or sales enablement.​",
+    "Tools​_x000D_\nAmplify the agent's ability to act, decide, and achieve outcomes effectively.",
+    "Compliance-first design​_x000D_\nEnsuring data privacy, GDPR compliance and internal policy alignment."
+  ],
+  "description": {
+    "description": "Introducing the Scalable Toolkit for Alternate Realities – a user-friendly, browser-based solution that simplifies implementing cutting-edge technology use cases. Fully adaptable and compliant, it helps businesses scale from experimentation to execution. At its core are two key offerings: _x000D_\nAgentic Accelerator: An agentic AI builder that enables rapid, no-code use case development in a secure, scalable environment, hosted on either Accenture or client infrastructure. _x000D_\nVirtual Worlds: A browser-based 3D world builder simplifying the creation of customized virtual experiences for branding, events, training, and more.",
+    "short_description": "Scalable Toolkit for Alternate Realities (STAR) –a user-friendly, browser-based solution that simplifies implementing cutting-edge technology use cases. Fully adaptable and compliant, it helps businesses scale from experimentation to execution",
+    "use_case": "- Recruiting & Onboarding_x000D_\n- Training & Education_x000D_\n- Live Events & Fairs_x000D_\n- Collaboration & Networking_x000D_\n- Commerce & Customer Support"
+  },
+  "contacts": {
+    "owner": "arnaud.dolignon@accenture.com",
+    "poc": "leoni.mehlhorn@accenture.com;tobias.werneburg@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "spatial-computing-extended-reality-metaverse"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "aebd1e63-cd3a-48f3-aedb-5d7ca72c4a1e"
+  }
+}

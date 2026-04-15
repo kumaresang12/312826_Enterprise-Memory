@@ -1,0 +1,50 @@
+{
+  "name": "Intelligent Fleet Management",
+  "slug": "intelligent-fleet-management",
+  "em_slug": "intelligent-fleet-management",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_o09bgnj2"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/5fd11e27-5098-45a9-9d28-71155580c9bf"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Driver management_x000D_\nMonitor driver behavior and improve safety through real-time data – geofence based alerts for safety, enable performance-based payments, and engage drivers through gamification and rewards-based system",
+    "Sustainability_x000D_\nImplement sustainable practices by fuel economy optimization, Battery utilization & lifecycle management, Intelligent EV routing & EV prioritization to achieve overall reduction in carbon footprint against organization’s sustainability goal",
+    "Vehicle management_x000D_\nEnable visibility through seamless and automated track & trace of vehicles in real-time with rich set of data generated from vehicles to improve fuel efficiency, increase utilization, reduce downtime and TCO"
+  ],
+  "description": {
+    "description": "An intelligent fleet management solution for both conventional _x000B_and electric vehicles that enables fleet owners and fleet users _x000B_alike to capture and analyse vehicle data in real time to help _x000B_make smarter decisions about their business by translating _x000B_data into insights and actions._x000D_\n_x000D_\nFrom trucks to cars to electric vehicles, through integration _x000B_of IoT devices and analytics, the solution enables real-time operational visibility, planning and management of vehicle charging, upkeep of battery, improvement in fuel efficiency, preventing breakdowns through predictive analytics, increased safety and productivity through driver performance metrics, _x000B_and capabilities to integrate with external systems such as charging point operators for a holistic and seamless view of the spectrum of fleet operations.",
+    "short_description": "An intelligent fleet management solution for both conventional _x000B_and electric vehicles that enables fleet owners and fleet users alike to capture and analyse vehicle data in real time to help _x000B_make smarter decisions about their business.",
+    "use_case": "Managing hybrid fleets_x000D_\nSeamless onboarding & provisioning of new vehicles (EV & ICEs)_x000D_\nManaging different maintenance & trip plans _x000B_for EVs & ICEs _x000D_\nOptimizing vehicle utilization _x000D_\nIncreasing number of EVs within the Fleet_x000D_\nFunctional challenges_x000D_\nManaging & monitoring geographically separated fleets_x000D_\nAvoid information overload_x000D_\nReducing time spent on administrative tasks_x000D_\nAdhering to compliance requirements_x000D_\nFuel & charging management_x000D_\nMaintaining & managing records of Fuel & _x000B_Charging expenses_x000D_\nStriving to reduce cost of fleet operations_x000D_\nBooking Charging Slots, availability of Charging points, to ensure last mile delivery _x000B_by EVs_x000D_\nVehicle maintenance_x000D_\nScheduling & ensuring adherence to maintenance activities_x000D_\nAvoiding unplanned downtimes_x000D_\nBattery Maintenance for EV’s_x000D_\nHealth, safety & insurance _x000D_\nEnsuring compliance with health & safety measures required to manage Fleet _x000B_& drivers. _x000D_\nFollowing insurance reporting procedures_x000D_\nOrder & trip management_x000D_\nTo assign incoming orders to respective fleet as per capacity & boundaries_x000D_\nEnsuring last mile delivery_x000D_\nMeeting order SLAs_x000D_\nDriver management_x000D_\nTo mitigate & manifest ideal measures to avoid over speeding, Harsh braking, Rapid acceleration & excessive idling of vehicles_x000D_\nTo ensure attendance to order assignments & vehicles as per requirement"
+  },
+  "contacts": {
+    "owner": "raffaele.menolascino@accenture.com",
+    "poc": "gener.neil.i.t.aviso@accenture.com;krishnan.sn@accenture.com;mhervin.j.v.agcaoili@accenture.com",
+    "sponsor": "raffaele.menolascino"
+  },
+  "solutions": [
+    "critical-public-infrastructure-solutions",
+    "insurance-future-ready-technology-and-operations",
+    "net-zero-transition",
+    "operational-technology-reinvention-for-mining",
+    "smart-connected-products-services",
+    "sustainability-for-h-ps",
+    "traveler-experience"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "a0f67729-3556-4532-be23-ed6d48b64a0d"
+  }
+}

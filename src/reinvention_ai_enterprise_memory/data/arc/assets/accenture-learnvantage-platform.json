@@ -1,0 +1,91 @@
+{
+  "name": "Accenture LearnVantage Platform",
+  "slug": "accenture-learnvantage-platform",
+  "em_slug": "accenture-learnvantage-platform",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "learnvantage-demo.accenture.com",
+        "url": "https://learnvantage-demo.accenture.com/landing/main"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_i0vvrkrp"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/07d8e97b-cb0e-45b9-acb2-19c8afe8dea3",
+    "press_release": "https://reinventionconsole.accenture.com/ter/overview?indSegmentID=MDliZWI2YzMtMmYzMy00ZDRjLWFkZDctYWE0MjI0M2U0N2U3&Source=S25vd2xlZGdlIEdyYXBo"
+  },
+  "client_stories": [
+    {
+      "client_name": "Generali Insurance",
+      "title": "Generali Insures a Future-Ready Workforce with Today’s Learning",
+      "description": "Accenture LearnVantage helped global insurer Generali, overcome reactive talent development and urgent training needs . We built a Digital Learning Factory and deployed a new platform/app . This fostered continuous learning, achieving 100% participation and 32.7 training hours per employee in 2024, filling skill gaps and unlocking career growth.",
+      "url": "https://kxdocuments.accenture.com/contribution/6f6cdac9-dec9-4861-b836-199ee029c2fd"
+    },
+    {
+      "client_name": "Global Energy Leader",
+      "title": "How A Global Energy Leader is Unlocking Data Potential with Talent-led Reinvention",
+      "description": "A global energy leader upskilled its workforce in data analytics through a Accenture LearnVantage (Udacity). This program improved skill proficiency, saving graduates 2.5 hours daily and enabling strategic work. The initiative doubled investment, boosted efficiency, and plans future integration of generative AI for continued learning.",
+      "url": "https://kxdocuments.accenture.com/contribution/d25d5f67-7798-4c8c-b140-d045ebe358b1"
+    },
+    {
+      "client_name": "HP Inc",
+      "title": "Inside HP’s Global Sales University: How we reinvented training to gear a future-ready sales force",
+      "description": "HP launched HP University (HPU) to upskill sales teams and partners. Working with Accenture LearnVantage, HP developed consistent, customized learning content, moving away from generic models . This collaboration led to a 33% increase in trained reps, 198% more trained partners , a 7% rise in quota attainment , and 25% cost savings .",
+      "url": "https://kxdocuments.accenture.com/contribution/0e983dd1-f72d-47c5-84e2-8a1b30231d4e"
+    }
+  ],
+  "benefits": [
+    "Data-driven skill gap assessment: Leverages advanced analytics and AI-enabled skills profiling to identify workforce skill gaps, benchmark against industry standards, and inform targeted learning strategies.",
+    "Renowned accreditation and certification: Learners can earn industry-recognized certifications, nanodegrees, and credentials, demonstrating progress and delivering measurable business impact.",
+    "Live sandbox environments and immersive learning: Hands-on practice is enabled through live sandboxes, capstone projects, and immersive labs, allowing learners to apply new skills in real-world scenarios.",
+    "Access to Accenture’s industry expertise: Learners benefit from Accenture’s deep industry knowledge and thought leadership, with curated courses and contextualized learning experiences relevant to their roles and business goals.",
+    "AI-orchestrated curriculum: Personalized learning journeys are powered by AI, delivering smart recommendations and tailored content to ensure learners acquire the right skills at the right time.",
+    "Learner pathways and role-specific content design: The platform offers role-based learning journeys and pathways, ensuring content is aligned to individual career goals and organizational needs."
+  ],
+  "description": {
+    "description": "Accenture LearnVantage is designed to accelerate workforce transformation by blending human ingenuity with AI-powered learning. LearnVantage delivers comprehensive, personalized, and scalable training services—spanning strategy, design, managed services, and certifications. The platform connects people to industry-leading content, immersive experiences, and a rich ecosystem of partners, enabling rapid upskilling and reskilling at speed and scale. By putting people at the heart of skilling, LearnVantage empowers organizations to reinvent learning, close skill gaps, and drive breakthrough business results in the AI economy._x000D_\n_x000D_\nOur specialized LearnVantage offerings are designed to elevate maturity across key digital domains:_x000D_\n_x000D_\n1) Data & Analytics : Foster a data-driven mindset crucial for informed decision_x000D_\n2) AI (incl. Gen AI): Demystify intelligent technologies and deploy responsible AI._x000D_\n3) Cloud: Activate Cloud solutions for scalability, flexibility, and efficiency._x000D_\n4) Cyber Security: Infuse security into your strategy and ecosystem to protect value._x000D_\n5) Full Stack: Master the art and skills to navigate between front-end and back-end technologies._x000D_\n6) Supply Chain: Reimagine, build and operate your supply chain network to make positive business and societal impact._x000D_\n7) Aerospace: Soar to new height with  first-hand insights into the latest developments and innovations in the aerospace industry._x000D_\n8) Software-defined Vehicle: Unlock the potential of connected, autonomous, and electric vehicles._x000D_\n9) Software Engineering: Empower engineers with role-based skills assessment, learning and certifications._x000D_\n10) Semiconductors: Unlock a comprehensive program on semiconductor technology - from design & manufacturing to testing.",
+    "short_description": "LearnVantage is a comprehensive, personalized, scalable learning solution that enables learners in modern, technology-driven ways.",
+    "use_case": "<ul><li>Developing AI-powered customer service chatbots for improved customer experience</li><li>Implementing AI algorithms for predictive maintenance in manufacturing industries</li><li>Creating AI-driven recommendation systems for personalized marketing campaigns</li><li>Utilizing AI techniques for fraud detection and prevention in financial services</li><li>Applying AI algorithms for image recognition and object detection in healthcare</li></ul>"
+  },
+  "contacts": {
+    "owner": "swati.c.sharma@accenture.com",
+    "poc": "samantha.t.kirkland@accenture.com;umananda.hegde@accenture.com;victoria.papalian@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "advanced-ai",
+    "ai-academy",
+    "ai-led-insurance-transformation-for-claims",
+    "autonomous-supply-chain",
+    "change-human-experience",
+    "data-services",
+    "digital-core-transformation-for-high-tech",
+    "global-capability-center-services",
+    "grow-smb",
+    "grow-smb-for-software-platforms",
+    "high-tech-enterprise-transformation-on-sap-technologies",
+    "infrastructure-capital-projects",
+    "intelligent-process-for-supply-chain",
+    "silicon-design-and-engineering-services",
+    "supply-network-redesign-for-high-tech",
+    "talent-transformation",
+    "talent-transformation-for-public-services",
+    "talent-transformation-for-technology",
+    "workforce-transformation-for-public-service"
+  ],
+  "metadata": {
+    "platform": "AI Navigator",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "1c84650f-e92c-42c8-983d-41407099eb1c"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "Regulatory Change Platform",
+  "slug": "regulatory-change-platform",
+  "em_slug": "regulatory-change-platform",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_5amddeup"
+      }
+    ],
+    "microsite": "https://accentureoperations.storied.co/regulatory-change-platform/"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Impact Assessment: Ability to see a holistic impact to risks, policies, and controls when a regulatory change is issued. Allows resources to use machine-learning and artificial intelligence to reduce labor-intensive manual processes",
+    "Horizon Scanning: Automation and noise reduction will reduce the risk of missing new regulations, regulatory changes, and compliance dates. Achieves regulatory compliance with lower costs and higher productivity for the firm.",
+    "Workflow: Reduces redundant work in departments and regions to each address a regulatory change. The workflow allows for a consolidated and centralized process. Provides transparency across departments, regions, and levels of management where the firm stands with regulatory change and compliance"
+  ],
+  "description": {
+    "description": "The Regulatory Change Management platform integrates with client libraries and systems to map regulatory change requirements to firm obligations. A common taxonomy and AI capabilities ensure impacts are efficiently identified and traceable to the regulation._x000D_\nKey Industry Leading Features:_x000D_\nHorizon Tracking for Regulatory, Rules and Law for multiple jurisdiction_x000D_\nAuto-generation of regulatory obligation from underlying final regulation _x000D_\nAuto-assignment of critical metadata data elements – Risk Taxonomy, Legal Entities, Assessment Unit etc._x000D_\nAuto mapping obligations to controls, policies, risk etc._x000D_\nSuggest controls to mitigate compliance risk of obligations based on GRC_x000D_\nTraceability of each risk, policies, controls obligation back to published regulation_x000D_\nCapabilities to handle regulatory publications across multiple jurisdictions across variety of languages _x000D_\nFaster processing, better accuracy and minimal manual intervention. ",
+    "short_description": "Accenture’s reg change management solution leverages an end-to-end workflow to manage applicable regulatory changes, determine scope, and link regs to impacted business processes, associated controls, policies, and risks.",
+    "use_case": "<p><span style=\"color:#004DFF;\"><strong>Large US Bank</strong></span></p><p><span style=\"color:black;\"><strong>Regulatory Obligations Proof of Concept</strong></span></p><p><span style=\"color:black;\">Client’s Retail Risk office with a high population of </span><span style=\"color:#004DFF;\"><strong>uncovered regulatory gaps </strong></span><span style=\"color:black;\">within a stringent timeline, while dealing with a limited SME bandwidth &amp; lack of strong governance process</span></p><p><span style=\"color:black;\">Engaged to </span><span style=\"color:#004DFF;\"><strong>expedite control mapping </strong></span><span style=\"color:black;\">for Regulatory obligations and to enable </span><span style=\"color:#004DFF;\"><strong>effective Reg Change Management process</strong></span><span style=\"color:black;\"> on a sustainable basis by minimizing manual effort</span></p><p><span style=\"color:#004DFF;\"><strong>1400 Regulatory requirements </strong></span><span style=\"color:black;\">run in the tool against a control inventory of ~1500 controls to generate control mapping recommendations</span></p><p><span style=\"color:#004DFF;\"><strong>AI algorithm </strong></span><span style=\"color:black;\">trained through: continuous feedback loop across 3 iterations ; use of Golden Examples (existing Regulatory requirement-control mappings)</span></p><p><span style=\"color:black;\">Validated </span><span style=\"color:#004DFF;\"><strong>10% sample population </strong></span><span style=\"color:black;\">in each iteration to ascertain match rate accuracy</span></p><p><span style=\"color:black;\">Developed </span><span style=\"color:#004DFF;\"><strong>training deck </strong></span><span style=\"color:black;\">for guiding client workforce on using tool functionality</span></p>"
+  },
+  "contacts": {
+    "owner": "vanessa.duffy@accenture.com",
+    "poc": "aisha.kafati@accenture.com;amol.deodhar@accenture.com;ananya.brahma@accenture.com;navin.garg@accenture.com;upendra.maganti@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "risk-compliance"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "8e848a85-a615-4a7a-b2c8-5027e5370ca7"
+  }
+}
