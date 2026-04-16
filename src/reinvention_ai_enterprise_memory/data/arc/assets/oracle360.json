@@ -1,0 +1,49 @@
+{
+  "name": "Oracle360",
+  "slug": "oracle360",
+  "em_slug": "oracle360",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "demoapac.mywizard360.com",
+        "url": "https://demoapac.mywizard360.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_84368q4k"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Quicker triage and resolution of DB issues resulting in saving 90% of time otherwise spent in troubleshooting",
+    "Optimises team utilisation through analytics and resolution functionality, boosting productivity by 40%",
+    "Minimises adverse customer impact by 45% through expedited troubleshooting via proactive monitoring",
+    "Simplified and clear visualisation of prioritised system updates with minimal need for user-end customisation",
+    "Reduced need for highly skilled support teams, reducing in OPEX and Total Cost of Ownership by 18%"
+  ],
+  "description": {
+    "description": "To provide end-to-end visibility and alerting for Oracle applications hosted on IaaS and PaaS and improve the efficiency and performance of support teams with reduced cost to service._x000D_\n_x000D_\n",
+    "short_description": "To provide end-to-end visibility and alerting for Oracle applications hosted on IaaS and PaaS ",
+    "use_case": "Business View :Business views provide a graphical representation of the status of various business processes using Machine Learning techniques on various data_x000D_\n_x000D_\nExecutive Summary : Single pane of glass monitoring; simplified and optimised for users_x000D_\n_x000D_\nDetailed View : Investigate root causes and trends in real-time through a detailed and filterable visualisation dashboard_x000D_\n_x000D_\nSelf Healing : Proactively alerted when a database breaches its thresholds, such as tablespace utilisation, and automates an increase in space_x000D_\n"
+  },
+  "contacts": {
+    "owner": "vaibhav.suneja@accenture.com",
+    "poc": "asha.a.krishna@accenture.com;ravisha.khurana@accenture.com;renita.magdalene@accenture.com;suddhosatta.banerjee@accenture.com",
+    "sponsor": "luke.higgins"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "ea12986d-8668-4a8c-8ae2-81724b00ae61"
+  }
+}

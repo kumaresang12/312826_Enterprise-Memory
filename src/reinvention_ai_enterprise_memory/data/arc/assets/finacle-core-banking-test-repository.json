@@ -1,0 +1,36 @@
+{
+  "name": "Finacle Core Banking Test repository",
+  "slug": "finacle-core-banking-test-repository",
+  "em_slug": "finacle-core-banking-test-repository",
+  "catalog_links": {
+    "microsite": "https://myindustry.accenture.com/Industries/Banking/RetailBanking/EcoSystemPartners/Finacle?sc=lob&filter="
+  },
+  "client_stories": [],
+  "benefits": [
+    "1. Reduce Time to Market_x000D_\n2. Futuristic Agile Compliant Integrations_x000D_\n3. Superior Test Data management_x000D_\n4.Reusability and Maintainability_x000D_\n5.Scalability & Portability_x000D_"
+  ],
+  "description": {
+    "description": "DevOps ready test suite of 4400+ scenarios across 46 modules for Retail and Private Banking adhered to High Performance Banking model. 30% of the suite are automated as a regression test pack using a Java-Maven project build on Page Object Model framework using tools like Selenium, Apache API and TestNG_x000D_\n",
+    "short_description": "Finacle Core Banking Test repository",
+    "use_case": "The asset has been referred to build the test cases in the Finacle engagements like RBL, AXIS, BOFA and Discover Financial Services."
+  },
+  "contacts": {
+    "owner": "varun.h.singh@accenture.com",
+    "poc": "koushik.goswami@accenture.com",
+    "sponsor": "rajeev.d.nair"
+  },
+  "solutions": [
+    "core-banking-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "bd59eb00-e1c1-40d7-8c94-3854e7958160"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Benchmarking Analytics Tool (BAT)",
+  "slug": "benchmarking-analytics-tool-bat",
+  "em_slug": "benchmarking-analytics-tool-bat",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "benchmarking.accenture.com",
+        "url": "https://benchmarking.accenture.com"
+      },
+      {
+        "label": "synops.accenture.com",
+        "url": "https://synops.accenture.com/bat"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/0_g7anzppo"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/30d2a5aa-9360-419e-ac90-2b5d3661cca8",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/43965480-920c-458b-a026-91cab2e78ffc"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enables Accenture teams with a data-driven reference point to deliver expert guidance to clients, facilitating the translation of insights into actionable initiatives.",
+    "Centralized visibility into benchmarks, providing access to a comprehensive and unified set of performance metrics from both internal and external sources.",
+    "Improves the efficiency and effectiveness of Customer Experience (CX), Sales & Solutions, and Offering teams by providing seamless access to data at scale."
+  ],
+  "description": {
+    "description": "Benchmarking Analytics Tool (BAT) is a powerful platform that enables:_x000D_\n• The gathering, analysis, and presentation of essential performance metrics from Operations delivery accounts._x000D_\n• Comprehensive visibility into a client’s business outcomes and Key Performance Indicators (KPIs) compared to industry and Accenture internal benchmarks, providing valuable insights into performance relative to peers, competitors and industry standards._x000D_\n• Helps businesses to identify gaps, uncover opportunities for improvement, and highlight areas of competitive advantage._x000D_\n• Facilitates data-driven discussions with clients._x000D_\n_x000D_\nAccess to BAT and its data is strictly regulated and is granted only for specific use cases directly tied to the delivery of services by Accenture Operations.",
+    "short_description": "A web-based performance benchmarking tool that aggregates BOI and KPI across offerings and industries, driving SynOps and enabling data-driven operations for optimized performance and decision-making.",
+    "use_case": "<ol><li><span style=\"background-color:white;color:black;\">Establishes BOIs and KPIs performance benchmarks (internal+ external) across enterprise offerings and multiple industries.</span></li><li><span style=\"background-color:white;color:black;\">Enables build of data-driven and focused business transformation journey</span></li><li><span style=\"background-color:white;color:black;\">Uncovers opportunities for client performance improvement</span></li></ol>"
+  },
+  "contacts": {
+    "owner": "mehul.kamath@accenture.com",
+    "poc": "nitin.suresh.mistry@accenture.com;nitya.dubey@accenture.com;tabish.siddique@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "28876de0-f404-4395-a0d1-8b7cb8e57f19"
+  }
+}

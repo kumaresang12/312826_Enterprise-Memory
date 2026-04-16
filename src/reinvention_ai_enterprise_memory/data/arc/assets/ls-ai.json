@@ -1,0 +1,32 @@
+{
+  "name": "LS.AI",
+  "slug": "ls-ai",
+  "em_slug": "ls-ai",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [
+    "The ability to deliver human-like understanding to applications using advanced semantics (ontologies, terminologies) instantiated in a knowledge graph.  The end-user experience then becomes google-like: ask a question in natural language, get an answer based on all data it's directed to see - internal/external and structured/unstructured."
+  ],
+  "description": {
+    "description": "This asset group starts with the powerful capabilities of Harmoni and its advanced semantics features exposed for use by agentic frameworks via Knowledge APIs.  These are leveraged with the addition of industry and domain ontologies and supporting terminologies, all delivered in a knowledge graph.",
+    "short_description": "Life Sciences Industry cloud-based products that include advanced semantics, AI and GenAI. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "eric.little@accenture.com",
+    "poc": "david.wiggin@accenture.com;kevin.p.nikitczuk@accenture.com;margaret.p.b.burns@accenture.com;praveen.viswanathan@accenture.com;robert.c.lauer@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "76e33d50-9850-4fca-9b35-98b7bd11dcd6"
+  }
+}

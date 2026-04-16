@@ -1,0 +1,48 @@
+{
+  "name": "D3-in-a-Box (Mainframe Data Digital Decoupling)",
+  "slug": "d3-in-a-box-mainframe-data-digital-decoupling",
+  "em_slug": "d3-in-a-box-mainframe-data-digital-decoupling",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/112ca614-0095-4ef5-b62a-d16ae3b8e7de"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_oo1n3cu6"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/112ca614-0095-4ef5-b62a-d16ae3b8e7de"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Up to 3x faster delivery with our assets & accelerators",
+    "Reduction in data decoupling effort",
+    "Reduction in cycle time"
+  ],
+  "description": {
+    "description": "D3-in-a-Box will help build new solutions on cloud with decoupled data, improving time to market & reducing TCO. Following are the modules of D3-In-a-Box:_x000D_\na) Discover - Auto discovery of mainframe data stores, questionnaire based input on existing data landscape, read & write access pattern identification and discovery of high CPU utilization queries & associated objects._x000D_\nb) Design - Knowledge corpus of target options & adoption patterns, recommendations for best-fit adoption pattern based on discovery outcomes, offloading (to target) & retention (on mainframe) candidate advisory, CDE (critical data elements) identification, validation method advisory post offloading, and client approval on recommendations._x000D_\nc) Deliver - Automated schema conversion & DDL creation in target environment, cartridges to install & provision CDC tool (e.g. IBM IIDR, Qlik Replicate, etc.) & pub-sub broker (e.g. Kafka) instances, CDC mappings configuration & pub-sub topics creation, initial & incremental data load with validation and cartridges to provision data consumption pipelines.",
+    "short_description": "D3-In-a-Box provides Mainframe data digital decoupling capabilities out of the box (across discover, design, & deliver) using new technologies, development methodologies and migration methods to build modern data & analytical systems.",
+    "use_case": "Large Multinational Investment and Financial Services Company_x000D_\n_x000D_\nChallenge:_x000D_\nNeed to modernize client’s mainframe systems by decoupling data to off-load read-only data from the mainframe to modern data stores for advanced analytics. _x000D_\n_x000D_\nOur Solution_x000D_\nAccenture’s D3-in-a-Box offering used for accelerated assessment of client’s current state of mainframe Db2 database by auto-discovery scripts, pre-written SQL queries running on system tables, and pre-defined insights dashboards. Out of Box data offload framework to be for data decoupling implementation_x000D_\n_x000D_\nOur Differentiator_x000D_\n•\tIntegration of solution with IBM ADDI_x000D_\n•\tPluggable assets & accelerators for a compressed transformation @ speed & scale_x000D_\n_x000D_\nValue Achieved_x000D_\n•\tHigh-speed, low effort discovery and decoupling of Db2 z/OS_x000D_\n•\tFaster & risk-mitigated delivery along with field tested reference architectures_x000D_\n•\tEnable advanced analytics on mainframe data & reduce analytics cycle time_x000D_\n"
+  },
+  "contacts": {
+    "owner": "pragya.c.sharma@accenture.com",
+    "poc": "ritu.dalmia@accenture.com;soubhagya.mishra@accenture.com",
+    "sponsor": "kaushik.dasgupta"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myNav",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "273c8fa3-6b7f-4ab9-8603-ca51be1854ad"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Social Landscape Analyzer",
+  "slug": "social-landscape-analyzer",
+  "em_slug": "social-landscape-analyzer",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace//products/insight-details/a21e396f-8cd9-4808-8f5c-804a6306c147"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/9ab5b4f5-398a-4198-92c7-4c23dee01aa5"
+  },
+  "client_stories": [],
+  "benefits": [
+    "1. Brand Social Profile_x000D_\n2. Social Deep Dive_x000D_\n3. Brand Theme_x000D_\n4. Brand Sentiment_x000D_\n5. Brand Comparison_x000D_\n6. Brand Association_x000D_\n7. Auto Specific Interest_x000D_\n8. Engagement Segments_x000D_\n9. Industry Agnostic Interests"
+  ],
+  "description": {
+    "description": "Social Landscape Analyzer provides a 360° view of brand’s social presence, with a wholistic social media analysis to understand emerging trends in automotive, key themes and user sentiments, reviews and feedback and competitor intelligence, generating actionable insights, helping brands to uncover growth opportunities, improve brand engagement and implement effective business strategies._x000D_\n_x000D_\n_x000D_\n",
+    "short_description": "Holistic brand & competition analysis through Social lenses to understand key topics, sentiment & perception related to auto brands, also building customer personas and actionable marketing profiles._x000D_\n",
+    "use_case": "N/A                                                                                                    "
+  },
+  "contacts": {
+    "owner": "ramkishore.mellam@accenture.com",
+    "poc": "abhishek.ch@accenture.com;mradul.saraswat@accenture.com;nandini.sachdev@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "brand-creative",
+    "marketing-transformation"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "e2a93275-a9fd-4692-8ec8-57e5c2caa7d0"
+  }
+}

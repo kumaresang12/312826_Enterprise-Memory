@@ -1,0 +1,57 @@
+{
+  "name": "LS.AI.Clinical",
+  "slug": "ls-ai-clinical",
+  "em_slug": "ls-ai-clinical",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/e80831e7-f204-4000-9520-90e7c85b9452",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/7d5621fd-679d-4f31-8580-5c623ee1009b"
+  },
+  "client_stories": [
+    {
+      "client_name": "Bayer",
+      "title": "Spectrum",
+      "description": "Uses INTIENT Clinical to seamlessly integrate Rave EDC data into DMW to aggregate and cleanse clinical data for key strategic programs.",
+      "url": ""
+    },
+    {
+      "client_name": "Merck",
+      "title": "PDAMNG",
+      "description": "INTIENT Clinical's Data Ingestion Utility and Snapshot Utility significantly streamline getting external data into DWM and preparing snapshots of data for regulatory submissions.",
+      "url": ""
+    },
+    {
+      "client_name": "Novo Nordisk",
+      "title": "Mustang",
+      "description": "Uses the Data Access Utility and Data Compare reports to verify data and support inspection requests.",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Lower drug development costs through faster clinical trial completion",
+    "Reduce cost associated with data preparation, analysis & submission"
+  ],
+  "description": {
+    "description": "INTIENT Clinical provides a suite of tools integrated with Oracle's DMW product to provide simplified collection, cleansing, and management of clinical data coupled with faster, improved data access.  The solution includes capabilities to simplify data ingestion, enable data snapshots, provide data access APIs, and generate comparison reports for data and metadata within DMW.  INTIENT Clinical and DMW are managed on a secure cloud computing environment that ensures regulatory compliance and inspection readiness.",
+    "short_description": "INTIENT Clinical delivers a configurable clinical trial data and analytics solution that easily ingests data, supports trial submissions, and reliably delivers up-to-date operational insights to trial leadership.",
+    "use_case": "Study Evidence Repository_x000D_\n-Enables data acquisition specialists to set up data ingestion from files or a source system, creating an efficient clinical data flow_x000D_\n-Enables data management to browse, query, and freeze clinical data for reporting purposes, with a clear source of truth established for regulatory submissions_x000D_\n-Enables statistical programmers to extract metadata and clinical data for downstream purposes, streamlining access to data_x000D_\n_x000D_\nStudy Data Engine_x000D_\n-Enables data management and stats programmers to prepare clinical data sets in SDTM format, improving cycle times, reducing effort and maximizing first time quality_x000D_\n_x000D_\nManaged Analytics Environment_x000D_\n-Enables stats programmers to prepare SDTM and analysis datasets/artifacts (ADaM and TFL) within a cloud native Statistical Computing Environment, which provides them optionality between multiple programming languages like SAS, R and Python_x000D_\n_x000D_\nClinical Control Tower_x000D_\n-Enables a Portfolio Manager to have a bird's eye view of progress of all clinical trials under their remit_x000D_\n-Enables a Study Manager to assess how a study is performing against the plan, and to drill down to individual countries and sites to identify patterns_x000D_\n-Enables a Site Oversight Lead to compare forecast and actual information at the individual site level to identify actions needed to safeguard patients and trial data"
+  },
+  "contacts": {
+    "owner": "jill.h.schulte@accenture.com",
+    "poc": "ashley.lee@accenture.com;david.wiggin@accenture.com;eric.little@accenture.com;lee.humphreys@accenture.com;margaret.p.b.burns@accenture.com;m.j.christopher@accenture.com;shobha.b.puttanna@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "accelerate-clinical-solution"
+  ],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "32d90172-c68f-4ee6-b735-ca309e658776"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "THOR (Salesforce)",
+  "slug": "thor-salesforce",
+  "em_slug": "thor-salesforce",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myaccenture.my.salesforce-sites.com",
+        "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Innovation for CIO&assetName=THOR"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_sle1tnld"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Continuous Monitoring and Tech Debt Check​ Vlocity/Omnistudio Elements​",
+    "Dynamic ORG Assessment report for Vlocity​/Omnistudio",
+    "Graphical report and analysis for all Vlocity/Omnistudio Elements​"
+  ],
+  "description": {
+    "description": "Currently assessing best practices around Vlocity digital interaction platform tools is a manual effort which consumes lot of time and resources. The Vlocity org assessment is being offered as a paid service. Creation of Vlocity Order decomposition relationships and mapping using out of the box features is also a tedious process. _x000D_\n_x000D_\nKeeping these challenges in mind THOR tool was developed. Developed by leveraging the Salesforce platform capabilities, the tool gives the total statistics and details of the Vlocity digital interaction tools to maintain and keep the org clean. The tool also brings out the technical debt created in the org and helps get rid of the unused versions of the Vlocity elements.  ",
+    "short_description": "THOR is a Vlocity optimizer tool that helps in assessing various Vlocity digital interaction platform tools and calculates the tech debt in the Org. ",
+    "use_case": "<p>Client can run <span style=\"background-color:rgba(0,0,0,0);color:rgb(0,0,0);\">assessment best practices around Vlocity/Omnistudio digital interaction platform tools in real/near-real time.</span><br>Client can check on technical debt created by Vlocity/Omnistudio elements in the org &amp; get rid off unused versions.</p><p><br>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "a.c.gupt@accenture.com",
+    "poc": "akhilesh.sks@accenture.com;ramesh.peetha@accenture.com;swamy.a.v.s@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "291add15-5416-4a40-b9df-2f6380b7871f"
+  }
+}

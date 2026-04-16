@@ -1,0 +1,55 @@
+{
+  "name": "Optima",
+  "slug": "optima",
+  "em_slug": "optima",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "optima.accenture.com",
+        "url": "https://optima.accenture.com"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_gnleoq70"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/7d4dfc84-368a-43aa-a592-58b01e47ecb2"
+  },
+  "client_stories": [
+    {
+      "client_name": "Dynamic Workflow",
+      "title": "Optimized and Standardized workflow solution",
+      "description": "A modern dynamic workflow to efficiently allocate, optimize, manage and report day to day tasks",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Real-time reports enabling quicker business decisions",
+    "Increased productivity for users and team-leads",
+    "Standard data and metrics across engagements. Eliminate excel trackers with real-time workflow and queue-based workflows"
+  ],
+  "description": {
+    "description": "Optima, a dynamic workflow application that be easily setup through configurations. Increased productivity through automated task allocation, Realtime measurement of Utilization, productivity, efficiency and resource availability. Inbuilt analytics and custom reporting._x000D_\n_x000D_\nFeatures include,_x000D_\nAUTOMATIC TASK ALLOCATION​_x000D_\nFlexibility to set up a dynamic rule system to decide the priority of the tasks at process level thus the tasks can be allocated automatically to the users. ​_x000D_\n_x000D_\nCLOUD BASED APPLICATION​_x000D_\nCloud based architecture makes OPTIMA flexible as the users can scale services to fit their needs and access cloud services from anywhere with an internet connection​._x000D_\n_x000D_\nRESPONSIVE USER INTERFACE​_x000D_\nAccessible seamlessly on desktop computer, Android phone or tablet any device with consistent user experience​_x000D_\n_x000D_\nREALTIME DASHBOARD & REPORTS​_x000D_\nDashboards that tracks, analyzes, monitors, and visually displays key business metrics while allowing users to interact with data, enabling them to make well-informed, ​data-driven, and increase productivity level.​",
+    "short_description": "A web based configurable workflow app which helps in tasks allocation, rule-based allocation, execution of workflow with inbuilt quality framework, ensures timely completion & consists of visualizations for various key metrics & standardizes business",
+    "use_case": "Client and Accenture connected workflow. If required the Clients can add the tasks within Optima and also view real-time SLA and KPI reports"
+  },
+  "contacts": {
+    "owner": "shobhit.shrotriya@accenture.com",
+    "poc": "manoj.kumar.mandal@accenture.com;masthankhan.md.gouse@accenture.com;raghavendra.m.pattar@accenture.com;vinod.g.kumar@accenture.com",
+    "sponsor": "warren.gavin"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c828f064-aeb5-44d9-8a5a-b5256d4ca758"
+  }
+}

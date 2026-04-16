@@ -1,0 +1,40 @@
+{
+  "name": "Mining GenAI Point Solutions",
+  "slug": "mining-genai-point-solutions",
+  "em_slug": "mining-genai-point-solutions",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_8ion8t7h"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/4bb38823-984f-4af4-97ce-2f71b73d6840"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Below are the benefits of Intelligent Compliance Management (CompIQ) - _x000D_\n - Reduction in lead time for approval process​_x000D_\n - ​Reduction in non-compliance and violation​​_x000D_\n - Improved productivity of the Compliance Team​​_x000D_\n - Ease of compliance​​_x000D_\n - Cost saving for Compliance Management"
+  ],
+  "description": {
+    "description": "Assets are readily demo-able to the customers. Customization can be done based on the customer needs.",
+    "short_description": "This is an Initial version.",
+    "use_case": "<p><span class=\"text-small\">Client use case for -</span></p><p><span class=\"text-small\">1<strong>. Intelligent Compliance Management (CompIQ)</strong></span><br><span class=\"text-small\">- Mining Industry operates under tight regulations across the globe. It takes ~ 5-6 days to compile and understand the multiple revisions/amendments of the regulation acts and implications for the companies. ​</span><br><span class=\"text-small\">- Regulatory requirements are complex to understand and difficult to interpret leading to ​missing deadline for report submission, ​non-compliance/penalty, schedule overrun, delay in consent/permission​, etc.</span></p><p>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "jeyakumar.devarajulu@accenture.com",
+    "poc": "r.jayant.joshi@accenture.com;shridevi.bale@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "e818716f-c60b-40c3-ada7-58818d57113d"
+  }
+}

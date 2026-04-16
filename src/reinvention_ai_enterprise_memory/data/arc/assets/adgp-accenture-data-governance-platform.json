@@ -1,0 +1,38 @@
+{
+  "name": "ADGP - Accenture Data Governance Platform",
+  "slug": "adgp-accenture-data-governance-platform",
+  "em_slug": "adgp-accenture-data-governance-platform",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/Contribution/dbbfe5b8-7301-4ba5-bbee-b15dae7fc645",
+    "product_roadmap": "https://ts.accenture.com/:p:/r/sites/Accentureinternaldiagnostic/Shared%20Documents/General/Phase%201%20(Execution)%20phase%20-%20Documents/06.%20DG%20Platform/PRODUCT%20ROADMAP/ADGP_PRODUCT_ROADMAP_FY25_V1.1.pptx?d=wd520f1d9d991492ba92186752beabd3b&csf=1&web=1&e=1cnyI9"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhances compliance, accountability, and transparency across the data lifecycle with the ability to credentialize and find Trusted Data Products (TDP)",
+    "Streamlines governance, risk, and value management through centralized tools and workflows",
+    "Designed for internal Accenture teams which need standardized tools to manage use cases, data products and value realization across the enterprise.",
+    "Connects business use cases to governed, trackable data products for measurable value realization"
+  ],
+  "description": {
+    "description": "The Accenture Data Governance Platform (ADGP) is a groundbreaking initiative designed to revolutionize how Accenture leverages data, transforming our approach from fragmented, siloed data assets to fully governed, high-impact data products. By establishing a unified platform that seamlessly integrates data across all industries and clients, ADGP reduces redundancies, eliminates data silos, and unlocks cross-functional insights that drive business growth and innovation. This platform standardizes and packages data into reusable, high-value data products, making it easier for teams to access and utilize reliable data._x000D_\nOne of the key benefits of ADGP is its ability to provide intuitive, self-service access to data, empowering Accenture and client teams to easily find, use, and leverage data to inform their decisions. By automating data governance policies, ADGP ensures the security, compliance, and proper usage of data, thereby minimizing risks and ensuring regulatory adherence. This automation also enables the platform to drive productivity and compliance through self-service data tools, streamlined workflows, and clear controls over data access and usage rights._x000D_\nMoreover, ADGP is designed to enable scalability by creating a sustainable data infrastructure that supports rapid deployment of new data products and services. This infrastructure allows Accenture to quickly respond to changing market conditions, capitalize on new opportunities, and deliver innovative solutions to clients. By transforming Accenture's data product management capabilities, ADGP unlocks the full potential of our data assets, empowering data-driven decision-making, driving business growth, and delivering exceptional client value. Ultimately, ADGP positions Accenture for long-term success in a rapidly evolving digital landscape._x000D_\n",
+    "short_description": "Accenture's ADGP revolutionizes our data landscape, transforming fragmented, siloed assets into integrated, governed, and high-impact data products. This strategic shift unlocks significant benefits, including enhanced productivity, robust compliance",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "p.peres-da-silva@accenture.com",
+    "poc": "amardeep.c.singh@accenture.com;george.issac@accenture.com;krishnaprasad.a.rao@accenture.com;sam.sinnott@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "faccb509-3db6-416f-a752-89ed93cc93da"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "AI Voice Solution - Noise Cancellation",
+  "slug": "ai-voice-solution-noise-cancellation",
+  "em_slug": "ai-voice-solution-noise-cancellation",
+  "catalog_links": {
+    "product_roadmap": "krisp.ai"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Removes background noise and distractions in real time, ensuring clear communication during calls. This improves call quality, enhances customer experience, and helps agents maintain productivity regardless of their working environment."
+  ],
+  "description": {
+    "description": "Operate in real time on live voice interactions to enhance clarity and comprehension. The solution instantly filters background noise and integrates seamlessly with existing telephony, softphones, and contact center platforms without requiring any changes to customer behavior or underlying infrastructure._x000D_\n",
+    "short_description": "A real-time voice enhancement solution that removes background noise during live calls without altering meaning ensuring clear, natural, and consistent communication between agents and customers across all environments.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "venugopal.prabhu@accenture.com",
+    "poc": "suman.pr@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "58716f60-f49c-4799-bd0f-778a0e9bd48d"
+  }
+}

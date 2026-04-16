@@ -1,0 +1,573 @@
+{
+  "slug": "transaction-advisory",
+  "name": "Transaction Advisory",
+  "uid": "422cbbba-8532-4cd4-bfb6-4fffd26a715a",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/422cbbba-8532-4cd4-bfb6-4fffd26a715a/preview-briefcase?mode=reader",
+  "last_modified": "2025-02-18",
+  "journey_title": "Mergers & Acquisitions Asset-led Journey",
+  "industries": [
+    "Cross Industry"
+  ],
+  "services": [
+    "Consulting",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Divestiture and Carve-out Strategy, Planning, Transition Execution",
+    "Due Diligence",
+    "Joint Ventures and Strategic Alliances Setup",
+    "Mergers/Acquisitions Value Planning and Execution",
+    "Portfolio Strategy (Buy, Ally, Build, Divest)",
+    "Transaction Management Capability Development"
+  ],
+  "experts": [
+    "saumil.n.shah@accenture.com",
+    "thomas.c.gowing@accenture.com",
+    "romain.le.guen@accenture.com",
+    "gregg.albert@accenture.com",
+    "jay.barrymore@accenture.com",
+    "marie.georges@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/422cbbba-8532-4cd4-bfb6-4fffd26a715a/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 11,
+    "by_category": {
+      "Foundation Assets": 3,
+      "Solution Specific Assets": 7,
+      "Delivery Platforms": 1
+    },
+    "genai_count": 3,
+    "featured_count": 4
+  },
+  "assets": [
+    {
+      "name": "Technology Operating Model (TOM) Capability Assessment",
+      "uid": "0d758bb9-b8b3-433b-8836-9d9633cf1ba4",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Divestiture and Carve-out Strategy, Planning, Transition Execution",
+        "Mergers/Acquisitions Value Planning and Execution"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/bbfb8c0d-bc14-4913-bbbe-e07395040dbf"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaakJrdElUakJhOVF1UXhUMnJVSDE5MUFjRW1RS3lEM3hFUUM%3D"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/e713bb61-4d85-495a-b1e8-dd37427398e6 "
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "michael.j.mcnulty@accenture.com",
+        "poc": "alison.edmonds@accenture.com;david.fabish@accenture.com;yiannos.theodoridis@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Technology Due Diligence Assessment",
+      "uid": "d7e5f765-aaab-466a-aa8e-5320b5ca3b86",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": true,
+      "offerings": [
+        "Due Diligence"
+      ],
+      "links": {
+        "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_j9mrz1rz",
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaakJreDQzbEE2Y2x1UXhrSUNHQUFrMGVIcFZqVEcyTE5QamM%3D"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaakJreDQzbEE2Y2x1UXhrSUNHQUFrMGVIcFZqVEcyTE5QamM="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_j9mrz1rz"
+          }
+        ],
+        "microsite": "https://collections.accenture.com/fileviewer/18928b7d-273b-4092-865c-6e744be6df27?pinid=1810b908-66df-ed11-b148-0a0b3d281f9d"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andre.prince@accenture.com",
+        "poc": "akshata.vasant.nayak@accenture.com;g.a.manikumar@accenture.com;jeffson.dsouza@accenture.com;sudhanshu.bhatnagar@accenture.com;tushar.shukla@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "EVT Benchmarking Tool",
+      "uid": "ed6cafb3-5adf-42eb-a6b3-d83d5de48a77",
+      "category": "Foundation Assets",
+      "sub_category": "Data & Benchmarks",
+      "is_featured": false,
+      "offerings": [
+        "Divestiture and Carve-out Strategy, Planning, Transition Execution",
+        "Due Diligence",
+        "Mergers/Acquisitions Value Planning and Execution",
+        "Portfolio Strategy (Buy, Ally, Build, Divest)"
+      ],
+      "links": {
+        "Demo": "https://mediaexchange.accenture.com/media/t/1_3x6yjbu3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "analyticappsevt.accenture.com",
+            "url": "https://analyticappsevt.accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_44h3v9b7"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/09ac1bf7-4e94-44c5-bd5b-cb3b793e0f25",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/350612d2-22c7-431f-bdc9-130f625f1944",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/09ac1bf7-4e94-44c5-bd5b-cb3b793e0f25"
+      },
+      "client_stories": [
+        {
+          "client_name": "Large Private CMT Client",
+          "title": "Multi-function benchmarking",
+          "description": "A leading private CMT client utilized the self-service benchmarking tool to create a comprehensive value proposition across nine functions, identifying over $500 million in potential savings. This actionable insight was then integrated into their proposal, showcasing substantial cost-saving opportunities.",
+          "url": "https://kxdocuments.accenture.com/contribution/2f3741d2-8ca1-46ad-a48a-0bcfa453c2b6"
+        },
+        {
+          "client_name": "North America Financial and Retail Technology Client",
+          "title": "Revamping the organizational model",
+          "description": "A North American financial and retail technology client leveraged the Advanced Self-Service App to model the value proposition for a new organizational model proposal. The tool provided detailed insights, helping shape a data-driven approach to the client’s transformation strategy.",
+          "url": "https://kxdocuments.accenture.com/contribution/115afa6a-31a6-4020-be08-15a1361d37ce"
+        }
+      ],
+      "contacts": {
+        "owner": "sabrina.a.chou@accenture.com",
+        "poc": "lubos.rabcan@accenture.com;rushil.bhutani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AIP+ Rapid Application Workbench",
+      "uid": "ffcfa943-31d4-46f1-929e-0f83de8cd4ba",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Mergers/Acquisitions Value Planning and Execution"
+      ],
+      "links": {
+        "Demo Video (M&A Analytics powered by AIP)": "https://www.youtube.com/watch?v=ERDGY0NrmCM",
+        "M&A Analytics on AIP Overview": "https://kxdocuments.accenture.com/contribution/d9bea775-0a6e-4027-a879-060efeec9523"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "dswiki.digital.accenture.com",
+            "url": "https://dswiki.digital.accenture.com/dls/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_hr50nt9s"
+          }
+        ],
+        "microsite": "https://in.accenture.com/appliedintelligenceplatform/engagement/"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "tommaso.pesante@accenture.com",
+        "poc": "elisabetta.simoni@accenture.com;gabriele.gattari@accenture.com;milad.bourhani@accenture.com",
+        "sponsor": "raffaella.campana"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transaction Advisory Tools",
+      "uid": "00100020-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Strategy",
+      "is_featured": true,
+      "offerings": [
+        "Divestiture and Carve-out Strategy, Planning, Transition Execution",
+        "Transaction Management Capability Development",
+        "Mergers/Acquisitions Value Planning and Execution",
+        "Joint Ventures and Strategic Alliances Setup"
+      ],
+      "links": {
+        "Aviator - Demo Video": "https://www.youtube.com/watch?v=MmouPGmIxf0",
+        "Aviator Fact Pack": "https://kxdocuments.accenture.com/contribution/bdbd9bf5-c282-496c-9c4c-1112b50384f8"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "app.powerbi.com",
+            "url": "https://app.powerbi.com/groups/me/reports/528a33d5-f802-49b9-805c-f7ac825a2d9a/ReportSectiona694c63fb88d79b1d58c?ctid=e0793d39-0939-496d-b129-198edd916feb&experience=power-bi"
+          },
+          {
+            "label": "app.powerbi.com",
+            "url": "https://app.powerbi.com/groups/me/reports/a7509e58-9fb4-454c-bd08-99892262cd37/ReportSectionfc43c4fba751e228213f?experience=power-bi"
+          },
+          {
+            "label": "ics.accenture.com",
+            "url": "https://ics.accenture.com/portal/tool/aviator"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/046d9298-7926-49af-87df-2708ab986ae9"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/0da5c2ed-66cb-42a1-b625-f80b3bfcaeb2"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/7d9fe9c9-aad0-4e2d-8f17-8bd3c072b438"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/bdbd9bf5-c282-496c-9c4c-1112b50384f8"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_0zkrpm6v"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_8ccudzdf"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_97vror73"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_t8hr6z5f"
+          },
+          {
+            "label": "targetscreening.accenture.com",
+            "url": "https://targetscreening.accenture.com/login/"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/sites/MASynergyDatabase/_layouts/15/stream.aspx?id=%2Fsites%2FMASynergyDatabase%2FShared%20Documents%2FGeneral%2FInvestment%20Case%20%26%20Product%20Management%2FDemo%20Video%2FSynergy%20Estimator%20Demo%208%2E4%2E22%2Emp4&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E6531c337%2D8d82%2D438e%2Da835%2D5c19ab1533a9"
+          }
+        ]
+      },
+      "client_stories": [
+        {
+          "client_name": "American Insurance Group",
+          "title": "Crafted Go-To-Market strategies",
+          "description": "American insurance group has elected Accenture to _x000D_\nexplore opportunities to grow inorganically _x000D_\nin the Non-Standard Auto Insurance market.  The Accenture team performed a ~5-week assessment and identified 6 go-to-market strategies, including 4 inorganic acquisition paths, for the NSA NewCo.",
+          "url": ""
+        },
+        {
+          "client_name": "Global Agribusiness and Food Company",
+          "title": "Transformation Management with Aviator",
+          "description": "Client embarked on a post-merger cost transformation program focused on reducing expenses globally to remain competitive in a low-margin and consolidating industry. They were also looking for a program management tool to be used during the transformation and future programs with the capability to manage 5 pillars of work with multiple workstreams.",
+          "url": "https://kxdocuments.accenture.com/contribution/bdbd9bf5-c282-496c-9c4c-1112b50384f8"
+        },
+        {
+          "client_name": "Global Life Sciences Company",
+          "title": "Global Life Sciences IT Integration",
+          "description": "Client engaged Accenture as the primary integration partner to combine the two companies.  As part of supporting the integration of both companies’ IT function, Accenture deployed e4 to assist in synergy/value capture tracking along with program level integration management​.",
+          "url": ""
+        },
+        {
+          "client_name": "Global Professional Services Firm",
+          "title": "Integration Management with Aviator",
+          "description": "Client engaged Accenture to deliver a structured, global plan to integrate the TargetCo’s legal entities across 44 countries, 3 operating companies - minimizing business disruption to customers, employees, and partners while increasing efficiency of legal entities to achieve targeted cost synergies and expand operational scale.",
+          "url": "https://kxdocuments.accenture.com/contribution/bdbd9bf5-c282-496c-9c4c-1112b50384f8"
+        },
+        {
+          "client_name": "Multinational Media Conglomerate",
+          "title": "Strengthen core capabilities through acquisition / alliance",
+          "description": "Multinational Media Conglomerate requested Accenture to segment its core capabilities and identify acquisition or alliance candidates that would strengthen them.",
+          "url": ""
+        },
+        {
+          "client_name": "US Healthcare Company",
+          "title": "US Healthcare Analytics Integration",
+          "description": "Client engaged Accenture to integrate the Target’s products and technology landscape.  Utilizing the existing e4 M&A integration management, Accenture developed the client’s go-forward integration management tools and methodologies to provide visibility to the integration roadmap, status, risks/issues, and dependencies.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "dwight.fontilla@accenture.com",
+        "poc": "jacob.o.jackson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Value Capture Office Suite - Abacus",
+      "uid": "0d57857c-6f25-4449-b6cc-22f13a77bfc0",
+      "category": "Solution Specific Assets",
+      "sub_category": "Strategy",
+      "is_featured": true,
+      "offerings": [
+        "Mergers/Acquisitions Value Planning and Execution"
+      ],
+      "links": {
+        "Value Capture Office Suite – Abacus (Stage 0)": "https://kxdocuments.accenture.com/contribution/0da5c2ed-66cb-42a1-b625-f80b3bfcaeb2"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/0da5c2ed-66cb-42a1-b625-f80b3bfcaeb2"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "matthew.mcclelland@accenture.com",
+        "poc": "andrew.r.moreno@accenture.com;arun.anantharaman@accenture.com;maciej.maliszewski@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Deal Navigator",
+      "uid": "6a386c94-f2fa-4cfa-a28f-12d9dc677d15",
+      "category": "Solution Specific Assets",
+      "sub_category": "Strategy",
+      "is_featured": true,
+      "offerings": [
+        "Divestiture and Carve-out Strategy, Planning, Transition Execution",
+        "Mergers/Acquisitions Value Planning and Execution"
+      ],
+      "links": {
+        "Deal Navigator Demo Video (Internal Use Only)": "https://mediaexchange.accenture.com/media/t/1_9hygd3sy",
+        "IT Due Diligence Module Demo (YouTube Version)": "https://www.youtube.com/watch?v=qVPZvHepdqo"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/dnassistant"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_9hygd3sy"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e24b2ba0-d233-4080-a22c-afeeccd3892b?referrer=https://search.accenture.com/search?aid=all&k=deal%20navigator%20assistant&page=1",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/2ccab815-3f96-4a97-b775-813351370794"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "austin.j.corbett@accenture.com",
+        "poc": "dwight.fontilla@accenture.com;eshita.a.gupta@accenture.com;sebastien.galtier@accenture.com;vidisha.mohapatra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Divestiture and Carve-out Strategy, Planning, Transition Execution",
+        "Mergers/Acquisitions Value Planning and Execution"
+      ],
+      "links": {
+        "Demo Video (Divestitures)": "https://www.youtube.com/watch?v=GQaFbIz9pok",
+        "Demo Video (Merger Integration)": "https://www.youtube.com/watch?v=opPXW8iUANc"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Mergers/Acquisitions Value Planning and Execution"
+      ],
+      "links": {
+        "Transformation GPS": "https://kxdocuments.accenture.com/contribution/b7decb9e-d988-4daa-ae26-885ef4479f9a"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Culture MRI",
+      "uid": "5547780d-ab1d-4c21-a527-9282d0eb0c9d",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Divestiture and Carve-out Strategy, Planning, Transition Execution",
+        "Mergers/Acquisitions Value Planning and Execution"
+      ],
+      "links": {
+        "Culture MRI": "https://kxdocuments.accenture.com/contribution/8463999a-8ded-4a1b-80c3-79b637e98ef5"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/8463999a-8ded-4a1b-80c3-79b637e98ef5"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "s.mohan.udagani@accenture.com",
+        "poc": "deepika.neb@accenture.com;harshdeep.banga@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps Client Cockpit",
+      "uid": "ff041b96-be55-494b-8e12-1a9c93cea186",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Divestiture and Carve-out Strategy, Planning, Transition Execution"
+      ],
+      "links": {
+        "Asset": "https://clientcockpit.accenture.com/",
+        "Demo": "https://connectedlearning.accenture.com/learningboard/1102800-synops-cockpits?check_logged_in=1"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "clientcockpit.accenture.com",
+            "url": "https://clientcockpit.accenture.com"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "connectedlearning.accenture.com",
+            "url": "https://connectedlearning.accenture.com/learningboard/1102800-synops-cockpits"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/12803dce-80dd-4382-8874-fcaaeac7145d",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/11cb1c58-2751-42b9-a320-0696b9b884dc"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "n.l.agrawal@accenture.com",
+        "poc": "komal.a.saini@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

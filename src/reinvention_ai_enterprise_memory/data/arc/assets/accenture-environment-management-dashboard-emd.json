@@ -1,0 +1,51 @@
+{
+  "name": "Accenture Environment Management Dashboard (EMD)",
+  "slug": "accenture-environment-management-dashboard-emd",
+  "em_slug": "accenture-environment-management-dashboard-emd",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/content/dam/accenture/final/a-com-migration/additional-pages-1/pdf/pdf-174/accenture-murex-mx3-to-aws.pdf"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_9i4xr3mr"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/dcd7e3b6-7028-4f07-abd9-62485e3bda6c"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Ability to make better budgeting decisions",
+    "Productivity gains",
+    "Supports a cost/benefit way of working",
+    "Increases overall cloud cost awareness",
+    "Oversight of the entire Trading Platform Cloud platform ecosystem, from both a technical and a cost perspective",
+    "Accelerated time-to-production"
+  ],
+  "description": {
+    "description": "The Accenture Environment Management Dashboard is an end-to-end environment management system for Trading Platforms, in a self-service portal. Developers simply input their requirements in a user-friendly form to automatically spin up new, fully functional Trading Platform environments in the cloud, typically in around 30 minutes. The tool acts as a single point of access for managing multiple environments, and  supports infrastructure provisioning, data import and application deployment. It also includes cloud infrastructure cost tracking and budgeting functionality, with alerts and budget checks.",
+    "short_description": "A self-service portal for creating and managing Murex and Calypso environments in the cloud, and for tracking and controlling their costs.",
+    "use_case": "<ul><li><span style=\"background-color:white;color:black;\">Get new environments on the fly, using an automated process</span></li><li><span style=\"background-color:white;color:black;\">Made to measure enviroinments, sized according to need</span></li><li><span style=\"background-color:white;color:black;\">Get an idea of cost impact before you create the new environment</span></li><li><span style=\"background-color:white;color:black;\">Prevent overallocation of infrastructure</span></li><li><span style=\"background-color:white;color:black;\">Track the live cloud costs by Team, Project or Environment</span></li><li><span style=\"background-color:white;color:black;\">Trigger a cloud DevOps pipeline that will load in a chosen DB snapshot and e.g. run a regression test</span></li><li><span style=\"background-color:white;color:black;\">Automatically connect new environments to related systems, e.g. config management and monitoring</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "alistair.milne@accenture.com",
+    "poc": "wei.yuan.cho@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "cd0826bc-61cc-4664-aca4-138517158ec2"
+  }
+}

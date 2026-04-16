@@ -1,0 +1,231 @@
+{
+  "slug": "generative-ai-greater-china",
+  "name": "Generative AI (Greater China)",
+  "uid": "bf7dd4f2-f73b-4cf4-82b8-29e1eb08e76f",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/bf7dd4f2-f73b-4cf4-82b8-29e1eb08e76f/preview-briefcase?mode=reader",
+  "last_modified": "2024-05-22",
+  "journey_title": "Greater China Generative AI Asset-led Journey",
+  "industries": [
+    "Cross Industry"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "å®žéªŒåˆ°è½¬åž‹",
+    "åŸºç¡€æ¨¡åž‹æœåŠ¡"
+  ],
+  "experts": [
+    "tzeh.chyi.chan@accenture.com",
+    "jeff.luo@accenture.com",
+    "hilda.lu@accenture.com",
+    "akanksha.aj.jain@accenture.com",
+    "malcolm.c.hsiao@accenture.com",
+    "dingyu.hu@accenture.com",
+    "yan.hao@accenture.com",
+    "brian.t.tseng@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/bf7dd4f2-f73b-4cf4-82b8-29e1eb08e76f/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 4,
+    "by_category": {
+      "Foundation Assets": 1,
+      "Solution Specific Assets": 3
+    },
+    "genai_count": 2,
+    "featured_count": 0
+  },
+  "assets": [
+    {
+      "name": "Generative AI Readiness Assessment",
+      "uid": "e400fabd-d6b0-4c0c-8c8b-d87f4c088891",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "å®žéªŒåˆ°è½¬åž‹",
+        "åŸºç¡€æ¨¡åž‹æœåŠ¡"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0ZtdW9HVkE2Wlh0allxTHBoNXE3NkVCSXJBcWNUYmhuRStlb283ZUE9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1poeHZPUUJLdFd0allxTHBoNU9TN2lITXd2RFpDMmRtOElPV3hrcFE9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1VXc1lIaGNhcFd0allxTHBoNVc0MHlNZ0Y2REpwMWlnTUlxQkh2WkE9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1ZoeHZlV2NxWXF0allxTHBoNTdUblpvbE0vUEp6bDRqZk9ZNmlJU2c9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajRRdElLU2M2d3J0allxTHBoNXhEZG04QTBKUVZoY1N1eDVVT3czTmc9PQ=="
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "ilangovan.sivakumar@accenture.com",
+        "poc": "g.a.manikumar@accenture.com;vivek.krishnan-cdc@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AABG LaunchPad",
+      "uid": "620f48b0-945c-4e30-82b9-d350d85cc7fa",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "å®žéªŒåˆ°è½¬åž‹",
+        "åŸºç¡€æ¨¡åž‹æœåŠ¡"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "go.accenture.com",
+            "url": "https://go.accenture.com/awslaunchpad"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/0c910a91-f1a2-40fe-9a6e-fc9e432dc2bc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/18cd7d22-3775-48dc-9c14-519d1938639c"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/4bc06d3d-d1a0-4fb5-adfe-6c61a1ef9686"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/5521e447-c18e-4574-aca0-21566cbf2b94"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/64d4ec93-4be9-4ab8-9adb-a5280a067965"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/7fc5748b-d872-4f4a-a125-86da16bf4df1"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/921111a3-8307-4173-b0ac-8727e8e0f2ec"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/95092e14-d239-4f93-92f1-bcf6ade694af"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/cac56d82-d455-4e36-9f2b-ec369ae86af8"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/f0c75225-566d-41da-bfd7-84f9901ece1e"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/f839801d-3307-4a35-beac-f4a8083da165"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collection.aspx?b=d6901594-40cf-e911-8183-0a360102099e"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/a3f06b8a-4aac-4b42-86e4-cc0b97911cc2",
+        "product_roadmap": "https://collections.accenture.com/collections/25d49e4b-6f0a-e911-817b-0a360102099e"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "nicolas.j.vargas@accenture.com",
+        "poc": "sreeharsha.bg@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "AI Product Expert",
+      "uid": "2529e495-8e2e-4abc-aa9a-d49370808393",
+      "category": "Solution Specific Assets",
+      "sub_category": "Strategy & Consulting at Large",
+      "is_featured": false,
+      "offerings": [
+        "å®žéªŒåˆ°è½¬åž‹",
+        "åŸºç¡€æ¨¡åž‹æœåŠ¡"
+      ],
+      "links": {},
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/contribution/951846c9-2c78-4d82-91e3-20e2183b09d4"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bo.i.zhang@accenture.com",
+        "poc": "akshay.tutika@accenture.com;amarendar.r.andhe@accenture.com;brandon.simmons@accenture.com;dhruv.bajpai@accenture.com;paul.bruffett@accenture.com;stephen.bistline@accenture.com",
+        "sponsor": "lan.guan"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "å®žéªŒåˆ°è½¬åž‹",
+        "åŸºç¡€æ¨¡åž‹æœåŠ¡"
+      ],
+      "links": {},
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "Agentic Knowledge Assistant",
+  "slug": "agentic-knowledge-assistant",
+  "em_slug": "agentic-knowledge-assistant",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/zwwNtyjDLjgcagZlGboGfC/BHE-Solutions?page-id=0%3A1&node-id=1-2633&viewport=-223%2C-428%2C0.21&t=ZJzh9GcM2lfVFCJu-1&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A3176"
+      }
+    ],
+    "additional_docs": "https://collections.accenture.com/fileViewer/0eb665d7-64ea-44e7-a643-4cc9bab91f56"
+  },
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Generative-AI powered agentic chat assistant that can understand specific user questions and generate human-like, accurate and contextually relevant responses leveraging various documents in it’s knowledgebase with citations.",
+    "short_description": "Generative-AI powered agentic chat assistant that can understand specific user questions and generate human-like, accurate and contextually relevant responses leveraging various documents in it’s knowledgebase with citations.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "gwen.oconnor@accenture.com",
+    "poc": "laureen.luo@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "d9599d0c-fccf-4d6b-a436-fd03decf5158"
+  }
+}

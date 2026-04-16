@@ -1,0 +1,43 @@
+{
+  "name": "Controls Test Planner & Tracker",
+  "slug": "controls-test-planner-tracker",
+  "em_slug": "controls-test-planner-tracker",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_zrhpo46u"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/2f103c31-20a2-4c49-ba21-ca42690a1922"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Efficiency Gain by 50%_x000D_\nStreamlines control testing processes by automating planning and tracking, significantly reducing manual effort and increasing testing throughput, leading to a 50% improvement in efficiency.",
+    "Governance: Ensures 100% Regulatory Compliance_x000D_\nProvides continuous tracking of compliance with regulatory testing requirements, ensuring all control testing activities meet legal standards and mitigating the risk of non-compliance or penalties.",
+    "Cost Savings: Gain by 10-15%_x000D_\nOptimizes resource allocation based on capacity utilization, reducing under or overstaffing. This ensures more efficient use of resources, leading to 10-15% savings in operational costs.",
+    "Improved SLA Adherence_x000D_\nReal-time tracking of control testing progress and resource capacity ensures timely completion of tests, leading to improved SLA adherence and more consistent delivery of testing outcomes leading to 100% SLA adherence."
+  ],
+  "description": {
+    "description": "A Tableau-based automated planner that helps:_x000D_\nResource planning/capacity utilization for control testing teams/processes across business units to identity over/under utilization of resources_x000D_\nThe tracker can help track progress of testing activities & flag those that are at a risk of delay in start/completion",
+    "short_description": "Residual risk-based scheduler and planner for controls testing–resource planning (using forecasting) and monitoring to drive on-time compliance testing & reduction in non-compliance risk",
+    "use_case": "<p><span style=\"color:#A100FF;\">CLIENT CHALLENGE</span></p><p><span style=\"color:black;\">Resource planning &amp; status tracking for controls testing is often an excel-aided and manual-intensive process. The manual planning process is also prone to errors and inefficient.</span></p><p>&nbsp;</p><p><span style=\"color:#A100FF;\">IDEAL SOLUTION</span></p><p><span style=\"color:black;\">An automated solution that can collate data across business units and projects to ensure seamless resource planning for testing and bring about traceability. It would inform business owners of upcoming compliance tests based on assessment unit and risk category combinations to ensure better preparedness.</span></p>"
+  },
+  "contacts": {
+    "owner": "lalitha.satheesh@accenture.com",
+    "poc": "ankita.a.sachan@accenture.com;jhilam.dutta@accenture.com;sajitha.mc@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "0c19a3f6-69ed-4803-9ae1-b75b797fa726"
+  }
+}

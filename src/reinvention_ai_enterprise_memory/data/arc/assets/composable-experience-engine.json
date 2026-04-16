@@ -1,0 +1,53 @@
+{
+  "name": "Composable Experience Engine",
+  "slug": "composable-experience-engine",
+  "em_slug": "composable-experience-engine",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_o4v8z961"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Higher conversion rates",
+    "Improved Return on Ad Spend",
+    "Reduced Marketing Cost",
+    "Increase sales revenue",
+    "Improve CSAT/NPS",
+    "More personalize customer care"
+  ],
+  "description": {
+    "description": "The Composable Experience Engine brings our Salesforce Data Driven Experiences to life by connecting and integrating Salesforce Commerce, Service, and Data Clouds, along with Salesforce Marketing Cloud Engagement, Personalization and Intelligence. The video link provided shows all of these platforms in action by taking you through key use cases experienced every day by marketers, sellers, service reps, and, most importantly, customers. ",
+    "short_description": "The CEE is Accenture's Salesforce Data Driven Experiences (DDEx) accelerator that brings together Salesforce Commerce, Marketing, Sales, Service, and Data Clouds to unify and drive customer and user experiences to achieve sustainable growth.",
+    "use_case": "<p>Key use cases across the asset include:</p><figure class=\"table\"><table><tbody><tr><td><strong>Commerce</strong></td><td><strong>Marketing</strong></td><td><strong>Service</strong></td><td><strong>Data/C360</strong></td><td><strong>Analytics</strong></td></tr><tr><td><ul><li>Unified Commerce</li><li>Order Management</li><li>Personalization</li><li>Omnichannel Support</li><li>Real-time Personalization</li></ul></td><td><ul><li>Email Marketing</li><li>Journey Orchestration</li><li>Audience Activation</li><li>Paid Social Advertising</li><li>Mobile Messaging</li><li>Personalization</li></ul></td><td><ul><li>Case Management</li><li>Email Response</li><li>Knowledge Base</li><li>Live Chat</li><li>Self-Service</li></ul></td><td><ul><li>Collection/Unification</li><li>360-Degree View</li><li>Segmentation</li><li>Privacy and Compliance</li><li>Data Activation</li></ul></td><td><ul><li>Marketing Analytics</li><li>Dashboard Creation</li><li>Automated Reporting</li><li>Campaign Tracking</li><li>Attribution Modeling</li></ul></td></tr></tbody></table></figure><p>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "michael.j.odonnell@accenture.com",
+    "poc": "c.a.beckworth@accenture.com;inderjit.b.singh@accenture.com;neha.a.mahajan@accenture.com;parikshit.maniar@accenture.com",
+    "sponsor": "c.a.beckworth"
+  },
+  "solutions": [
+    "commerce-execution",
+    "commerce-media-and-data-monetization",
+    "commerce-platform-design",
+    "grow-digital-commerce",
+    "grow-digital-commerce-for-consumer-goods-retail-and-travel",
+    "intelligent-marketing-performance",
+    "marketing-transformation",
+    "personalized-experiences-on-salesforce"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "44700106-3243-46ae-9f0e-9c4adf6e38f0"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "GDC",
+  "slug": "gdc",
+  "em_slug": "gdc",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/1aacdb10-d575-4251-acf3-121e7d07f68c"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/1aacdb10-d575-4251-acf3-121e7d07f68c"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Ready-to-deploy IaC accelerators designed specifically for Google Distributed Cloud, aligned with best practices._x000D_\nFocused innovation enablement, supporting AI/LLM use cases with practical, tested blueprints._x000D_\nEnd-to-end support — from infrastructure provisioning_x000D_\nModular, reusable assets that scale across hybrid and edge environments"
+  ],
+  "description": {
+    "description": "Version 1.0 covers _x000D_\nIaC scripts for secure, scalable provisioning of infrastructure and Kubernetes clusters._x000D_\nProofs of Concept (PoC) and Proofs of Value (PoV) to help clients explore and realize the potential of AI, LLMs, and other emerging workloads at the edge",
+    "short_description": "A comprehensive toolkit to simplify and speed up Google Distributed Cloud adoption. This includes_x000D_\nIaC scripts for secure, scalable provisioning of infrastructure and Kubernetes clusters and application of GDC on selected industry use cases.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "prateek.kakkar@accenture.com",
+    "poc": "muktesh.baldev.arya@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "17fceee2-8c6c-4493-9b40-4d38b9de539c"
+  }
+}

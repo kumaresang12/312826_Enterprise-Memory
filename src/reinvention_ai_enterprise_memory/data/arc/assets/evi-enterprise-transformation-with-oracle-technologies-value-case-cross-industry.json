@@ -1,0 +1,49 @@
+{
+  "name": "EVI - Enterprise Transformation with Oracle Technologies - Value Case | Cross Industry",
+  "slug": "evi-enterprise-transformation-with-oracle-technologies-value-case-cross-industry",
+  "em_slug": "evi-enterprise-transformation-with-oracle-technologies-value-case-cross-industry",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/links/i-TdjveMfs?ctid=e0793d39-0939-496d-b129-198edd916feb&pbi_source=linkShare"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/2a048815-4dc4-4fe5-82f2-f91e013fbfdf"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_s81v0xh2"
+      }
+    ],
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/1b002a29-f4de-485a-8c8c-d0c40b16bee1"
+  },
+  "client_stories": [],
+  "benefits": [
+    "EVI asset for Cross Industry enables structured deep dive into client challenges by linking pain points to Oracle solutions, with detailed bifurcation along E2E and business processes offering high granularity in accordance with Accenture's 360 degree value framework.",
+    "EVI asset for Cross Industry accelerates business case development, using a library of proven opportunities and value drivers drawn from real Accenture engagements, enabling teams to deliver faster without starting from scratch."
+  ],
+  "description": {
+    "description": "Enterprise Value Identification (EVI) asset for Cross Industry is a strategic asset designed to accelerate value discovery and business case development for cross industry Oracle transformations. It provides insights into potential value outcomes based on Accenture’s deep experience in delivering Oracle-enabled transformations. The asset is used in both sales and delivery contexts to help clients quickly understand the business impact of Oracle transformation._x000D_\n_x000D_\nEVI asset for Cross Industry translates benchmarks, known pain points, and functional transformation opportunities into business benefits. It maps these opportunities to Oracle capabilities, delivering a structured, client-relevant value case aligned to business outcomes such as cost optimization, process efficiency, and revenue uplift._x000D_\n_x000D_\nEVI asset delivers a comprehensive view of - _x000D_\n_x000D_\n1) Industry challenges and opportunities_x000D_\n_x000D_\n2) Impacted value levers and drivers_x000D_\n_x000D_\n3) Potential impacted KPIs_x000D_\n_x000D_\n4) Potential sources of values and business process_x000D_\n_x000D_\nEVI asset differentiates itself from other generic estimators by enabling Accenture teams to bring a pre-built value framework to the table early in the client journey. It provides tailored, experience-backed benefits grounded in actual cross industry client engagements. This accelerates alignment, reduces effort, and elevates Accenture’s position as a trusted transformation partner with a track record of driving value through Oracle.",
+    "short_description": "The Enterprise Value Identification (EVI) asset for Cross Industry accelerates the Discover and Envision phase by showcasing the potential value that can be realized through an Oracle transformation, tailored to the client's specific scope.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "mark.broski@accenture.com",
+    "poc": "a.m.jha@accenture.com;arun.mano@accenture.com;kapil.kukreja@accenture.com;s.d.suryawanshi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "ec58ec7d-2a12-44e6-9a95-d3e0533b788f"
+  }
+}

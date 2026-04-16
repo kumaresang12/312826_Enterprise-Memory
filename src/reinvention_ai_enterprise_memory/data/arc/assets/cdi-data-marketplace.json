@@ -1,0 +1,51 @@
+{
+  "name": "CDI Data Marketplace",
+  "slug": "cdi-data-marketplace",
+  "em_slug": "cdi-data-marketplace",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace/home"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace/home"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "More valuable context, consumption of all asset types, automated provisioning, and recommendation based on search history",
+    "Feedback loop between producers and consumers that increases data platform business value and speed to value",
+    "Tailored data consumption journey with streamlined processes, integrated governance, and reduced manual effort",
+    "Flexible back end that connects to existing data landscape, scales with platform and allows for changes to backend data stores"
+  ],
+  "description": {
+    "description": "The asset currently leverages 2000+ data sets for consumption and utilizes Accenture's Unified Data Model. It serves as a feedback loop between consumers and producers, thus increasing data platform business value and speed to value. Lastly, the marketplace's flexible back end connects to an existing data landscape that scales with the platform to allow for changes to backend data stores.",
+    "short_description": "CDI Marketplace enables a seamless experience for consumers to search for data & insights, view context, provision assets, and provide feedback, functioning as a one-stop shop for data consumers. ",
+    "use_case": "Global pharma major: Contextualized the Beacon framework through a POC for rapid insights "
+  },
+  "contacts": {
+    "owner": "rastogi.ashish@accenture.com",
+    "poc": "abhishek.ch@accenture.com;amardeep.a.singh@accenture.com;kapil.barve@accenture.com;ritika.kalra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "data-services",
+    "traveler-experience"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Enterprise Assets",
+    "asset_sub_type": "Enterprise Assets",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "2a4bf793-fa24-4c8b-95f0-429b18a76389"
+  }
+}

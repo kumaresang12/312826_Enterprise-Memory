@@ -1,0 +1,30 @@
+{
+  "name": "Sustainability Research Analysis",
+  "slug": "sustainability-research-analysis",
+  "em_slug": "sustainability-research-analysis",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "The Tool allows clients to build a custom database with a combination of unstructured data sources to perform key sustainability analysis. The database is queried using GenAI capabilities to help automate the analysis required for 5000+ suppliers. Today, this in-depth sustainability analysis is performed only on the top 50-100 suppliers, and this requires significant amount of effort that doesn’t scale. With Generative AI, we’ve automated the existing process and increased the scale. _x000D_\nBased on collected documents in the database PIE application enables five main sustainability analyses: _x000D_\nRetrievalQ&A - addresses the challenge of extracting specific information from lengthy, unstructured reports. Furthermore, it enables users to pose customised queries and promptly receive accurate answers without the need for manual verification. _x000D_\nPeer Comparison - The user can easily compare decarbonisation process for selected companies in one sector. _x000D_\nEmission Timeseries - the user can gain valuable information about a company’s emissions performance through time. Additionally, he/she can compare the emissions to industry standards and assess if the given vendor is on track meeting the interim and the ultimate net-zero target set._x000D_\nTransition Plan Analysis - the user can evaluate the maturity of the company's decarbonisation plan by examining financials (Capital Expenditure and Operating Expenditure), implementation of policies (such as linking Board/C-suite remuneration to emission reduction goals), constraints affecting the committed Net Zero plan, etc., in order to grasp the underlying assumptions of the plan. _x000D_\nInitiatives Identification - the user can identify the company’s initiatives and opportunities based on CDP report. _x000D_\nThe application enables also web scraping functionality, it means that the user can find valuable documents by providing only company name.",
+    "short_description": "Gen AI Sustainability Lab has developed a solution that automates the tracking of your top 5000+ suppliers, assessing their progress toward meeting their Net Zero targets.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "ben.naylor@accenture.com",
+    "poc": "dimitrios.bakalis@accenture.com;jurek.michniewicz@accenture.com;malgorzata.fijalka@accenture.com;yichen.zhu@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "b20dfce4-b386-4978-adf0-06965608ba2e"
+  }
+}

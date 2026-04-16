@@ -1,0 +1,43 @@
+{
+  "name": "SAP IBP X Industry Scenarios",
+  "slug": "sap-ibp-x-industry-scenarios",
+  "em_slug": "sap-ibp-x-industry-scenarios",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/Scenario.aspx?segmentId=226&techId=10003&type=1&mod=0&tabmodulename=SAP%20IBP%20-%20Integrated%20Business%20Planning"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Realistic Planning results",
+    "Improved Forecast Accuracy",
+    "Better Inventory management",
+    "Flexibility and Accessibility and Reduced Costs",
+    "Improved Collaboration"
+  ],
+  "description": {
+    "description": "SAP IBP X Industry Scenarios is comprehensive set pre-configured ready-to-run IBP scenarios across different IBP modules - S&OP, Demand, Response & Supply, Inventory and Control Tower. These are couple with various accelerators & artifacts such as Business process design, Config Guide, Test scripts, and Training Guides to jumpstart & accelerate SAP IBP Implementation projects for clients.",
+    "short_description": "SAP IBP system is on version 2502",
+    "use_case": "<p>SAP IBP assets can be used for Clients who are looking for Planning capabilities. Demo ready solutions can be used for sales pitch, client demo, kick starting implementations and internal trainings.</p>"
+  },
+  "contacts": {
+    "owner": "bharath.abhishek@accenture.com",
+    "poc": "ayush.somani@accenture.com;p.geethika@accenture.com;shweta.b.yadav@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "e15b0273-6ec9-45a6-8f48-bb3d95b36ef7"
+  }
+}

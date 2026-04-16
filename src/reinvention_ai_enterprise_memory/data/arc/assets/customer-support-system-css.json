@@ -1,0 +1,52 @@
+{
+  "name": "Customer Support System (CSS)",
+  "slug": "customer-support-system-css",
+  "em_slug": "customer-support-system-css",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "accentureplcuk.service-now.com",
+        "url": "https://accentureplcuk.service-now.com"
+      },
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/intelligentfinanceoperations/customer-support-system/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/0_4p4j9ea6"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/58de1c8c-a8ba-4b3b-8e1f-46ecab30b9ea"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Robust standardized reporting available from day one",
+    "Rapid deployment (due to highly configurable multi-tenant environment)",
+    "A single UI, with standard processes and standard reports enables agent proficiency and cross training, which maximizes our efficient use of resources and lowers cost for clients"
+  ],
+  "description": {
+    "description": "Transforms and streamlines the customer service experience through intelligent features optimized to support all Accenture Operations business processes. Used by Support Centers to track and measure customer interactions and support requests",
+    "short_description": "Intelligent request management workflow solution",
+    "use_case": "Typically used by iSS support teams as a central place to manage their client delivery request-based work"
+  },
+  "contacts": {
+    "owner": "steven.r.anderson@accenture.com",
+    "poc": "anantha.krishna@accenture.com;manoj.kumar.mandal@accenture.com;rajdeep.deb@accenture.com;vishwas.murthy@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "6b464eef-dee9-4bd3-8cc9-8b1c5fdb6a2d"
+  }
+}

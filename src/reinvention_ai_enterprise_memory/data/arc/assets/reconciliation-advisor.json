@@ -1,0 +1,61 @@
+{
+  "name": "Reconciliation Advisor",
+  "slug": "reconciliation-advisor",
+  "em_slug": "reconciliation-advisor",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ai.ops.accenture.com",
+        "url": "https://ai.ops.accenture.com/RTR_Demo/#/RolePage"
+      },
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/artificialintelligence/advisor-showcase/advisors/rtr-reconciliation-advisor-new/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_bsdpkoe7"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/f084bcb0-df39-4c96-8cdf-68c1a1472043",
+    "product_roadmap": "https://ts.accenture.com/:p:/s/IITeam/EWuXlmvBucZNnOvSJG6xVMEBO3jOXnaHVpywAg2J92pchg?e=S8bhWP"
+  },
+  "client_stories": [
+    {
+      "client_name": "Baker Hughes",
+      "title": "Leading Global Oil and Gas Company",
+      "description": "Deployed Reconciliations Advisor and helped the client improve Auto Match Rate > 80%.",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Reduces aging items (greater than 60 days) by 5 to 10 percent",
+    "Improvement in Reconciliation timelines by 10-15%",
+    "Improvement in auto matching of transactions - auto-match rate in 75-90%",
+    "Helps organizations move towards continuous accounting thereby improving productivity by 30%-40%"
+  ],
+  "description": {
+    "description": "The Reconciliation Advisor processes financial data from multiple sources and leverages smart matching to augment an organization’s record-to-report (RTR) process. Powered by AI and RPA, this highly customizable tool helps analyze reconciliations and performs simple one-to-one and complex one-to-many, many-to-one or many-to-many reconciliations in cash, bank or general ledger accounts._x000D_\n _x000D_\nIts user-friendly and intuitive interface allows users to quickly configure and adapt the tool for addressing multiple kind of reconciliations at an end user level itself. Users can also customize Classification rules per the verbiage applicable to their industry. The advisor supports reconciliation processing at a faster pace for all possible frequencies applicable per the client specific reconciliations policy it can support daily, weekly, monthly, and quarterly and annual reconciliations, reducing peak load effort and time to close. It helps minimize accounting errors and improve productivity.  It prepares recon summary and supports touchless ingestion of source data._x000D_\n _x000D_\nIt provides full audit trail of matched records. Data integrity checks are also built into solution.",
+    "short_description": "Recon Advisor streamlines reconciliation processing through continuous settlement and smart matching. It reconciles two or more data sets representing ledgers, sub-ledgers, 3rd party reports & working files.",
+    "use_case": "<ol><li>Cash and Bank Reconciliations - Reconciliation between Bank statement and General Ledger&nbsp;</li><li>Intercompany Reconciliations - Reconciliation between different Trading partners</li><li>Clearing Account Reconciliations - Reconciliation for Control/Clearing accounts such as GRIR/ In Transit accounts etc&nbsp;</li><li>Major American Hospitality Company - Deployed Reconciliations Advisor for Bank reconciliations for 800+ properties. Helped Improve Auto Match &gt;80%&nbsp;</li><li>Leading Global Oil and Gas Company - Deployed Reconciliations Advisor and helped the client improved Auto Match Rate &gt; 85%.&nbsp;</li></ol>"
+  },
+  "contacts": {
+    "owner": "rohit.choudary@accenture.com",
+    "poc": "abhishek.gunjan@accenture.com;priyankar.bhowal@accenture.com;vaibhav.arun.zaveri@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "53c7c040-15cc-4b88-8e8d-2188e47ec8ac"
+  }
+}

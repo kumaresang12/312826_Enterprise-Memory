@@ -1,0 +1,368 @@
+{
+  "slug": "accelerate-clinical-solution",
+  "name": "Accelerate Clinical Solution",
+  "uid": "ff1c5d03-4807-4cdb-b2a8-19942860a828",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/ff1c5d03-4807-4cdb-b2a8-19942860a828/preview-briefcase?mode=reader",
+  "last_modified": "2025-01-28",
+  "journey_title": "Accelerate Clinical Development Asset-led Journey",
+  "industries": [
+    "Cross Industry",
+    "Health",
+    "Life Sciences"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Clinical Data Flow and Data Science",
+    "Experience-Led Program, Protocol Design",
+    "Patient and Site Experience and Retention",
+    "Productivity Reinvention",
+    "Submission Excellence"
+  ],
+  "experts": [
+    "shishir.lohmror@accenture.com",
+    "amanda.banks@accenture.com",
+    "petra.jantzer@accenture.com",
+    "tracy.ring@accenture.com",
+    "kailash.swarna@accenture.com",
+    "shobhit.shrotriya@accenture.com",
+    "sascha.thiery@accenture.com",
+    "floren.robinson@accenture.com",
+    "david.hole@accenture.com",
+    "anthony.r.romito@accenture.com",
+    "medb.corcoran@accenture.com",
+    "tina.h.beaumont@accenture.com",
+    "heather.e.mcintire@accenture.com",
+    "corrinne.macias@accenture.com",
+    "neha.sobti@accenture.com",
+    "sanjay.s.jaiswal@accenture.com",
+    "nicole.a.paraggio@accenture.com",
+    "manesseh.philip@accenture.com",
+    "tanay.vora@accenture.com",
+    "sarthak.dube@accenture.com",
+    "ishan.vyas@accenture.com",
+    "nidhi.bhalla@accenture.com",
+    "ritin.p.baboor@accenture.com",
+    "katie.miinch@accenture.com",
+    "ollie.bujko@accenture.com",
+    "stas.verberkt@accenture.com",
+    "bogdan.e.sacaleanu@accenture.com",
+    "shobhit.x.sinha@accenture.com",
+    "shoba.vijayaraghavan@accenture.com",
+    "rahul.kabra@accenture.com",
+    "purnendu.sekhar.das@accenture.com",
+    "atishay.a.verma@accenture.com",
+    "ross.a.wooddisse@accenture.com",
+    "srinivasu.sampeta@accenture.com",
+    "prasun.a.basu@accenture.com",
+    "a.balakumar@accenture.com",
+    "srinivasa.smani@accenture.com",
+    "aran.bahl@accenture.com",
+    "akash.trivedi@accenture.com",
+    "christina.gunther@accenture.com",
+    "luke.h.forster@accenture.com",
+    "twanna.a.scoon@accenture.com",
+    "srivastava.anurag@accenture.com",
+    "kevin.p.johns@accenture.com",
+    "bruce.novick@accenture.com",
+    "lindsey.n.loughman@accenture.com",
+    "thomas.m.philipose@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/ff1c5d03-4807-4cdb-b2a8-19942860a828/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "SAP\non Google Cloud",
+      "url": "https://kxdocuments.accenture.com/contribution/ff05d642-a4a4-42cd-8bf1-ebdd4733ff4c",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 7,
+    "by_category": {
+      "Solution Specific Assets": 6,
+      "Delivery Platforms": 1
+    },
+    "genai_count": 2,
+    "featured_count": 2
+  },
+  "assets": [
+    {
+      "name": "INTIENT",
+      "uid": "38066675-dfe7-4ebb-9200-d8cd46e455cd",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Patient and Site Experience and Retention",
+        "Clinical Data Flow and Data Science"
+      ],
+      "links": {},
+      "catalog_links": {
+        "microsite": "https://www.accenture.com/ae-en/services/life-sciences/intient-cell-gene-therapy-unify",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/2ac973ce-2ac8-4eee-b588-c38ceae39e11"
+      },
+      "client_stories": [
+        {
+          "client_name": "Roche",
+          "title": "ELEVIDYS",
+          "description": "They have used Unify Cell & Gene to manage logistics for the treatment called ELEVIDYS.",
+          "url": "https://www.elevidys.com/?utm_medium=cpc&utm_source=google&utm_campaign=Elevidys+Patient+-+Branded+GSP&utm_term=elevidys_phrase&utm_content=Branded+-+Only&gclsrc=aw.ds&&gclid=Cj0KCQjw2ZfABhDBARIsAHFTxGygPFLAT1UX9NyDLPoPgC_tjxrsp2i21NVxhiH3muPC5R5IJIOIlfQaAoq4EALw_wcB&gad_source=1&gbraid=0AAAAAqbAPg2GewEcUeKNG0h2Ii7VyDEAt"
+        }
+      ],
+      "contacts": {
+        "owner": "jill.h.schulte@accenture.com",
+        "poc": "ashley.lee@accenture.com;david.wiggin@accenture.com;lee.humphreys@accenture.com;margaret.p.b.burns@accenture.com;robert.c.lauer@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Patient DCT",
+      "uid": "6e4d41a1-5478-4ed8-8b03-62978a0adc91",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": true,
+      "offerings": [
+        "Patient and Site Experience and Retention"
+      ],
+      "links": {
+        "Patient DCT": "https://reinventionconsole.accenture.com/explore/asset-details/NmU0ZDQxYTEtNTQ3OC00ZWQ4LThiMDMtNjI5NzhhMGFkYzkx/YzYyM2Y5MWYtOWVkMy00OTZhLWE5N2QtOTA3NDJiNTZhMTk5/N2ViMzRjODYtMDg3Ny00ZjEyLWFiNDItMWRhODVjYmZmNGU4/c29sdXRpb250YWJsZXQ"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "www.accenture.com",
+            "url": "https://www.accenture.com/us-en/services/life-sciences/intient-patient-platform"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/bbe0d0f4-04d2-4099-b400-aa29984a8abd",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/345c5ca7-d753-4f84-8bd7-24ac662443d3"
+      },
+      "client_stories": [
+        {
+          "client_name": "Roche",
+          "title": "DCT",
+          "description": "Connected Care Program - Connecting the patient to their care team by enabling end-to-end platform for a digital diabetes ecosystem.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "john.nguyen@accenture.com",
+        "poc": "ashley.lee@accenture.com;david.wiggin@accenture.com;divya.parambath@accenture.com;lee.humphreys@accenture.com;margaret.p.b.burns@accenture.com;shilpa.shailendra@accenture.com;thomas.g.honahan@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Harmoni",
+      "uid": "84ec93bc-1c51-49a4-99d4-ca594c776901",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Productivity Reinvention",
+        "Submission Excellence",
+        "Patient and Site Experience and Retention",
+        "Experience-Led Program, Protocol Design",
+        "Clinical Data Flow and Data Science"
+      ],
+      "links": {
+        "Harmoni": "https://reinventionconsole.accenture.com/explore/asset-details/ODRlYzkzYmMtMWM1MS00OWE0LTk5ZDQtY2E1OTRjNzc2OTAx/NWY0MjJjMTMtNWM5ZC00MmU4LWFmY2EtOTFhZTc4NWZkNzFk/N2ViMzRjODYtMDg3Ny00ZjEyLWFiNDItMWRhODVjYmZmNGU4/c29sdXRpb250YWJsZXQ"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileViewer/8d4877d3-d1b3-4bf1-9d9c-71b2b66bb4f0"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_dr73k0di"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_hn8nsly3"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_q85pwq36"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=3MBuPQda2Go"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=4-hz_U-HQd8"
+          }
+        ],
+        "microsite": "https://collections.accenture.com/fileViewer/1d3752de-391c-4950-9aa3-6ee86f780ac5",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/96d0ab13-5817-44f0-bac3-63cd9617d57d"
+      },
+      "client_stories": [
+        {
+          "client_name": "TransCelerate",
+          "title": "Cognitive Search",
+          "description": "TransCelerate is a 3rd party curator of pre-clinical and clinical studies from the top-20 life sciences companies.  This project enhances their keyword search to expand to semantic search",
+          "url": "https://www.transceleratebiopharmainc.com/"
+        }
+      ],
+      "contacts": {
+        "owner": "eric.little@accenture.com",
+        "poc": "david.wiggin@accenture.com;jemima.ashley@accenture.com;kevin.p.nikitczuk@accenture.com;margaret.p.b.burns@accenture.com;robert.c.lauer@accenture.com;soumya.ganuga@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "LS.AI.Clinical",
+      "uid": "a9280483-f7ca-458f-86de-cced9d9233ab",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Clinical Data Flow and Data Science"
+      ],
+      "links": {
+        "LS.AI.Clinical": "https://reinventionconsole.accenture.com/console/explore/asset-details/YTkyODA0ODMtZjdjYS00NThmLTg2ZGUtY2NlZDlkOTIzM2Fi/bnVsbA%3D%3D"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/contribution/e80831e7-f204-4000-9520-90e7c85b9452",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/7d5621fd-679d-4f31-8580-5c623ee1009b"
+      },
+      "client_stories": [
+        {
+          "client_name": "Bayer",
+          "title": "Spectrum",
+          "description": "Uses INTIENT Clinical to seamlessly integrate Rave EDC data into DMW to aggregate and cleanse clinical data for key strategic programs.",
+          "url": ""
+        },
+        {
+          "client_name": "Merck",
+          "title": "PDAMNG",
+          "description": "INTIENT Clinical's Data Ingestion Utility and Snapshot Utility significantly streamline getting external data into DWM and preparing snapshots of data for regulatory submissions.",
+          "url": ""
+        },
+        {
+          "client_name": "Novo Nordisk",
+          "title": "Mustang",
+          "description": "Uses the Data Access Utility and Data Compare reports to verify data and support inspection requests.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "jill.h.schulte@accenture.com",
+        "poc": "ashley.lee@accenture.com;david.wiggin@accenture.com;eric.little@accenture.com;lee.humphreys@accenture.com;margaret.p.b.burns@accenture.com;m.j.christopher@accenture.com;shobha.b.puttanna@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "LS.AI.Unify Cell & Gene",
+      "uid": "d9fc8541-b77c-4ce6-84cd-93b3f6de6cad",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Patient and Site Experience and Retention"
+      ],
+      "links": {
+        "LS.AI.Unify Cell & Gene": "https://reinventionconsole.accenture.com/console/explore/asset-details/ZDlmYzg1NDEtYjc3Yy00Y2U2LTg0Y2QtOTNiM2Y2ZGU2Y2Fk/bnVsbA%3D%3D"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "www.accenture.com",
+            "url": "https://www.accenture.com/us-en/industries/life-sciences/advanced-therapies/unify-cell-gene-therapy"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/s/TraceLinkWorkshop-CommercialSales/EUF4bl4RTVNMvEhpuUzeiCEBeBYyrCcDbIS2wwC4_bNOBw",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/2ac973ce-2ac8-4eee-b588-c38ceae39e11"
+      },
+      "client_stories": [
+        {
+          "client_name": "Roche",
+          "title": "ELEVIDYS",
+          "description": "They have used Unify Cell & Gene to manage logistics for the treatment called ELEVIDYS.",
+          "url": "https://www.elevidys.com/?utm_medium=cpc&utm_source=google&utm_campaign=Elevidys+Patient+-+Branded+GSP&utm_term=elevidys_phrase&utm_content=Branded+-+Only&gclsrc=aw.ds&&gclid=Cj0KCQjw2ZfABhDBARIsAHFTxGygPFLAT1UX9NyDLPoPgC_tjxrsp2i21NVxhiH3muPC5R5IJIOIlfQaAoq4EALw_wcB&gad_source=1&gbraid=0AAAAAqbAPg2GewEcUeKNG0h2Ii7VyDEAt"
+        }
+      ],
+      "contacts": {
+        "owner": "shreya.sen@accenture.com",
+        "poc": "david.wiggin@accenture.com;divya.parambath@accenture.com;lee.humphreys@accenture.com;margaret.p.b.burns@accenture.com;neethu.bhaskaran@accenture.com;shilpa.shailendra@accenture.com;thomas.g.honahan@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Clinical Data Flow and Data Science"
+      ],
+      "links": {
+        "Transformation GPS": "https://reinventionconsole.accenture.com/explore/asset-details/MDAxMDAwNzAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAw/MDAxMDAwNzAtMDAxMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAw/N2ViMzRjODYtMDg3Ny00ZjEyLWFiNDItMWRhODVjYmZmNGU4/c29sdXRpb250YWJsZXQ"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Life Sciences",
+      "uid": "82ff6084-fe8b-4997-9c9a-bcab2de52e0a",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": true,
+      "offerings": [
+        "Productivity Reinvention"
+      ],
+      "links": {},
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/channel/channelid/371800872"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/7b3f2d1b-338e-4f19-a39d-d5f213d99f40",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/a9daedd3-2fac-47c1-ace5-3a99fc38b668"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "shobhit.shrotriya@accenture.com",
+        "poc": "kirupa.ramakrishnan@accenture.com;prathap.radhakrishna@accenture.com;tabish.siddique@accenture.com;vinod.g.kumar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

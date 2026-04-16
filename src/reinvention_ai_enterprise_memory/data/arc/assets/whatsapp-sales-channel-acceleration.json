@@ -1,0 +1,43 @@
+{
+  "name": "WhatsApp Sales Channel Acceleration",
+  "slug": "whatsapp-sales-channel-acceleration",
+  "em_slug": "whatsapp-sales-channel-acceleration",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/4480ac5d-d339-47aa-81df-5265fec9c20d"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increase NPS",
+    "Increase sales",
+    "Reduce churn"
+  ],
+  "description": {
+    "description": "The project aims to enhance sales through the WhatsApp channel by utilizing a sales chat-bot and empowering desktop agents. The sales chat-bot will assist customers with queries and offer product recommendations, handling conversation a closing sales E2E for those cases that apply , while desktop agents will handle more complex inquiries and assist in closing sales. Our team will provide agents with AI empowered recommendations to provide exceptional customer service, while also monitoring customer data to optimize chat-bot and agent performance. Our goal is to provide customers with a seamless shopping experience and increase sales through the use of technology and expert customer service.",
+    "short_description": "The project aims to increase sales through the WhatsApp by deploying a chat-bot, empowering agents, and creating personalized campaigns. We will analyze customer behavior to tailor marketing messages and offers, and optimize user experience",
+    "use_case": "Telco industry: _x000D_\nCustomer care: Solver user complaints, manage user preferences up request, solve client queries_x000D_\nSales: Device renovation, Added value services, Contract update, Service upsell/xsell_x000D_\n"
+  },
+  "contacts": {
+    "owner": "alfonso.g.imbroda@accenture.com",
+    "poc": "alvaro.oliveros@accenture.com",
+    "sponsor": "alfonso.g.imbroda"
+  },
+  "solutions": [
+    "ai-powered-marketing-sales-and-service-for-communications"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "75f3de8a-3ac7-42f7-af1e-1f1e49d2f2bd"
+  }
+}

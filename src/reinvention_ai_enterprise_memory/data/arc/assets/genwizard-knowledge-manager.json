@@ -1,0 +1,49 @@
+{
+  "name": "GenWizard Knowledge Manager",
+  "slug": "genwizard-knowledge-manager",
+  "em_slug": "genwizard-knowledge-manager",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "dh-qppdemoquasar.mywizard-aiops.com",
+        "url": "https://dh-qppdemoquasar.mywizard-aiops.com/"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/796c6f45-9315-4171-9827-25c4da5a8d61"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Multi language support",
+    "Incident resolution recommendations",
+    "Summarizing large documents",
+    "Answering questions from Knowledge Base articles and Help Sheets",
+    "Generating test cases from user stories",
+    "Generating test data for test cases",
+    "Understanding diagrams in architecture documents"
+  ],
+  "description": {
+    "description": "A large number of knowledge base documents, standard operating procedures, financial operational documents, etc are created by the organizations for multiple purposes. The usage of those documents becomes harder when the volume of the documents is increased. People start creating duplicate documents if they don’t find the information looking for in the first place. It becomes difficult to search by exact keywords when the users are new or do not know what exactly they are looking for. _x000D_\nThere are several repetitive problems we face day to day in IT industry which are executed by humans. These tasks require analysis of high volume of data, correlating them and take some automation action after the analysis. With the help of machine learning we were able to solve these problems partially._x000D_\nHowever with the recent fast progress of Artificial Intelligence (AI), it is time to improve the way traditional searches work, with the power of Large Language Models (LLMs)._x000D_\nThere are a few common difficulties that exist in organizations which can be solved with proper patterns in place. These include duplication of code, following best practices, tackling security issues, and ensuring speed of development._x000D_\nTo address these common use cases in IT projects, patterns help us by providing standardized solutions within the organization. _x000D_\nQuasar++ implements the backend API services for these patterns.",
+    "short_description": "To implement the the generic Generative AI patterns a set of APIs are implemented that helps various other myWizard assets like GenWizard, ATR Workflow Manager, Chatbot, myConcerto, AINavigator to quickly integrate and get the use cases implemented. ",
+    "use_case": "<p>The patterns can be divided into below high-level categories:</p><p><strong>Generation: </strong>The ability to create new content e.g., code creation.</p><p><strong>Summarization: </strong>The ability to consolidate a variety of information sources e.g., summarizing a P1 service desk call.</p><p><strong>Translation: </strong>The ability to translate language e.g., translating a ticket or conversation from Japanese to English.&nbsp;</p><p><strong>Completion: </strong>The ability to populate information e.g., form completion.</p><p><strong>Sentiment Analysis: </strong>The ability to gain an understanding into the sentiment of customer interactions e.g., understanding the health of a customer journey.</p><p><strong>Q and A: </strong>The ability to answer private and general knowledge-based user queries e.g., Answer General knowledge + Private KB type use cases.</p><p><strong>Synthesis: </strong>The ability to integrate capability e.g., Automating SDLC in SI delivery.</p><p><strong>Remediation: </strong>Provide a next best action e.g., Completing incident RCA and resolution recommendation.</p><p><strong>Classification: </strong>Route information to the correct location e.g., From the initial short description on a ticket predict the correct team assignment.</p><p><strong>Analysis: </strong>The ability to gain an understanding from data e.g., identifying ticket diagnostic outcomes like ticket automation opportunities or system capacity limits.</p><p><strong>Segmentation:</strong> The ability to organize and extract entities from unstructured documents e.g., key value pairs from a contract.</p>"
+  },
+  "contacts": {
+    "owner": "dipankar.raybarman@accenture.com",
+    "poc": "asha.a.krishna@accenture.com;renita.magdalene@accenture.com;sanjay.mittal@accenture.com;sekkappan.ramasamy@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "abe3a9fd-8635-42d8-af09-7c1e15362edc"
+  }
+}

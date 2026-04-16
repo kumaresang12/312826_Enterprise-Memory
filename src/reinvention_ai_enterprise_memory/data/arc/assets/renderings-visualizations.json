@@ -1,0 +1,41 @@
+{
+  "name": "Renderings & Visualizations",
+  "slug": "renderings-visualizations",
+  "em_slug": "renderings-visualizations",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "myoffice.accenture.com",
+        "url": "https://myoffice.accenture.com/:v:/g/personal/carla_velasco_accenture_com/Eev4WZL8dkxHkgrrpUIAR44BNQozaKL3RvWrOiMiE_xUkQ?e=vaX5TD"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "More effective communication through visual language",
+    "Translating interactive experience (from AR and VR) into shareable and accessible video sequences",
+    "Making complex concepts more engaging and understandable"
+  ],
+  "description": {
+    "description": "The videos are used to showcase digital reconstructions of manufacturing environments and efficiently encapsulate various aspects of a factory’s design, layout, and operations within a concise timeframe to serve as powerful assets for representing a company’s capabilities. Their ability to condense intricate details into a visually engaging format makes them invaluable tools for marketing, presentation, education and immersive storytelling.",
+    "short_description": "Renderings & Visualizations are high-quality edited video sequences and pictures including interactive experience like AR or VR environments. _x000D_\n",
+    "use_case": "<ul><li>It has interactive sound feature</li><li>It also provides with animations which can be vey useful to the user</li></ul>"
+  },
+  "contacts": {
+    "owner": "lucas.kempe@accenture.com",
+    "poc": "aarti.shesh@accenture.com;anja.delfabbro@accenture.com;jana.roerup@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "21222e59-8642-4921-983d-57d35a85d33a"
+  }
+}

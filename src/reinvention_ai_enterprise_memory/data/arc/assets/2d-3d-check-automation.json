@@ -1,0 +1,43 @@
+{
+  "name": "2D & 3D Check Automation",
+  "slug": "2d-3d-check-automation",
+  "em_slug": "2d-3d-check-automation",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "myoffice.accenture.com",
+        "url": "https://myoffice.accenture.com/:v:/g/personal/aarti_shesh_accenture_com/EQyRYFHkF5RNnAHCDQ_LLXcBbwDQ4hKiLbGefL3kR7Tilg?e=xN8ZXL"
+      }
+    ],
+    "microsite": "https://myoffice.accenture.com/:v:/g/personal/aarti_shesh_accenture_com/EQisDX9Gx41Mkie9fRVjZgIBai51XXdQhDTDVaefO47qRQ?e=h518ry"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Up to 50% increased quality of design processes through automation",
+    "Decreasing number of non-conformities on aircraft during the production phase",
+    "Increased usability as can be implemented on different projects with a few changes in template, provided digital data is available",
+    "Significant effort, lead time and cost reduction for 3D checks - up to 50% effort and cost reduction"
+  ],
+  "description": {
+    "description": "Assistant solution that supports the checking process of checking and updating existing 2D Drawings. _x000D_\nStandardize and streamline the 2D drawing checks._x000D_\n",
+    "short_description": "Assistant solution that supports the checking process of checking and updating existing 2D Drawings. _x000D_\nStandardize and streamline the 2D drawing checks._x000D_\n",
+    "use_case": "<ul><li>Auto correction of the detected design errors is possible for limited number of checks</li></ul>"
+  },
+  "contacts": {
+    "owner": "lucas.kempe@accenture.com",
+    "poc": "aarti.shesh@accenture.com;anja.delfabbro@accenture.com;jana.roerup@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "dbdf0001-2979-4aa6-8577-0921c0414a93"
+  }
+}

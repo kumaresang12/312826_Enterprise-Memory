@@ -1,0 +1,40 @@
+{
+  "name": "Cognitive Factory",
+  "slug": "cognitive-factory",
+  "em_slug": "cognitive-factory",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_c6oedku0"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/8c5ad9ca-e212-4f3d-abed-ffa68abce866"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Agentic AI solutions for manufacturing focusing on the integration of GenAI with AI and business process to boost data access to support decision making and reinvent the way humans interact with the factory, on the way to autonomous operation. The demos under the Cognitive Factory (CF) moniker are examples of the application of this concept"
+  ],
+  "description": {
+    "description": "Version of Cognitive Factory Maintenance Assistant as of 1st July 2025._x000D_\nThis version is referring to the portal with access to all individual assets on the Cognitive Factory, not the Maintenance demo, which has a different ARC entry.",
+    "short_description": "Cognitive Factory - Agentic AI for manufacturing Portal",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "pablo.f.hidalgo@accenture.com",
+    "poc": "c.vaquero.gutierrez@accenture.com;j.castroviejo.mora@accenture.com;m.sanchez.romero@accenture.com;r.ruperez.illescas@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "b6548859-a7d2-41c9-98ac-833c0387777d"
+  }
+}

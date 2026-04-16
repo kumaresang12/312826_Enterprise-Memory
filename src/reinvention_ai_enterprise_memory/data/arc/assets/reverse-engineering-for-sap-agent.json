@@ -1,0 +1,40 @@
+{
+  "name": "Reverse Engineering for SAP Agent",
+  "slug": "reverse-engineering-for-sap-agent",
+  "em_slug": "reverse-engineering-for-sap-agent",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard.accenture.com",
+        "url": "https://genwizard.accenture.com/marketplace/agent/ea056400-8702-4c65-ba97-8f7ec0c1a5e2"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "1.Code analysis-Reverse engineers classical SAP ABAP code for reports, interfaces, forms for generating Technical design and functional design through multiple agents_x000D_\n2.Functional design document-Uses additional documentation to enhance the accuracy of the functional design documentation_x000D_\n3.Document customization-Customizes the documentation and sec",
+    "4.Flexible deployment options_x000D_\nProvides deployment options for single and multi-file input"
+  ],
+  "description": {
+    "description": "The Reverse engineering for SAP agent analyzes the code customizations applied to SAP systems and reverse-engineers them into technical and functional design documents.The present version caters to the TD and FD generation of Reports,Interfaces and ADOBE forms",
+    "short_description": "The Reverse engineering for SAP agent analyzes the code customizations applied to SAP systems and reverse-engineers them into technical and functional design documents.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "vijeth.s.hegde@accenture.com",
+    "poc": "krishnakumar.eledath@accenture.com;s.premkumar.reetha@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "9489b7c1-0432-483e-b500-926fe977ebda"
+  }
+}

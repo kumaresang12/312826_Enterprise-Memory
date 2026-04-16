@@ -1,0 +1,39 @@
+{
+  "name": "EMaP Tool",
+  "slug": "emap-tool",
+  "em_slug": "emap-tool",
+  "catalog_links": {
+    "microsite": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/d6eb35bd-b11d-4648-baa8-10aeee2bdc64/preview-what/solution-narrative?mode=reader"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Create a single-source of truth for business case development to support energy efficiency initiatives.",
+    "Establish business KPIs for energy management, allowing for baseline analysis and industry benchmarking.",
+    "Facilitate the identification of energy efficiency obstacles, opportunities and initiatives.",
+    "Generate an unified and traceable understanding of energy consumption."
+  ],
+  "description": {
+    "description": "The Energy Mapping & Performance (EMaP) Tool is designed to support energy mapping efforts, improving visibility of consumption and providing insights into potential savings initiatives to facilitate the development of energy management strategies. The tool is industry-agnostic, developed with the flexibility necessary to accommodate for a user-defined business segmentation and assessment needs. In a step-by-step approach within the tool, the user will provide information ranging from general organization performance to specific energy consumption points, enabling specific KPI calculation and visualization of energy flow:_x000D_\n1. General Input: Used to define assessment scope and business operations segmentation._x000D_\n2. Energy Sourcing: Used to detail energy sourcing across operations._x000D_\n3. Energy Consumption: Used to inform available consumption information from equipment and operations, allowing for the estimation of consumption in case measured values are not available._x000D_\n4. KPI & Performance Visualization: Processing the data set in previous tabs, the visualizations provide an overview and mapping of energy performance across operations.",
+    "short_description": "The Energy Mapping & Performance (EMaP) Tool is a cross-industry, one-stop-shop to process energy data and evaluate energy management performance.",
+    "use_case": "<p>Use cases for this tool include company-wide or process/facility specific:</p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Mapping and benchmarking of energy consumption to understand performance.</p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Identification and prioritization of energy savings opportunities.</p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Energy management system evaluation.</p><p>-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Energy management strategy / roadmap development.</p>"
+  },
+  "contacts": {
+    "owner": "pedro.beltramino@accenture.com",
+    "poc": "nicolas.ruiz.moreno@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "energy-efficiency-and-transition"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "627c44c1-1637-4499-9a05-55ff016cc99f"
+  }
+}

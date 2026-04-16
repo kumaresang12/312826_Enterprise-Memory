@@ -1,0 +1,55 @@
+{
+  "name": "AIP+ Rapid Application Workbench",
+  "slug": "aip-rapid-application-workbench",
+  "em_slug": "aip-rapid-application-workbench",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "dswiki.digital.accenture.com",
+        "url": "https://dswiki.digital.accenture.com/dls/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_hr50nt9s"
+      }
+    ],
+    "microsite": "https://in.accenture.com/appliedintelligenceplatform/engagement/"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Leverage pre-built framework and pre-built components to avoid implementing everything from scratch (no boilerplate code)",
+    "Build actionable apps defining users flows and business logic bases on your client's need, instead of displaying static BI reports",
+    "Easily leverage analytics models",
+    "Leverage React technology without the need of font-end skills",
+    "Low-code approach to data connection: seamless integration between data and components",
+    "Easily build responsive and localizable apps",
+    "Extensible and easily upgradable components library",
+    "Fast app design and developement"
+  ],
+  "description": {
+    "description": "AIP+ Rapid Application Workbench is an accelerator that enables you to build AI applications around analytical models, that will empower your clients to make better business decisions instead of just displaying them static reports. As a low-code application development environment, Rapid is a ready-to-use framework that offers a number of tools to reduce app design and development complexity and speeds up time-to-market, while allowing your team to focus on what matters the most: how the application solves a business problem by leveraging AI and turning data into actionable insights. Instead of building static business intelligence reports and dashboards, Rapid enables you to define and develop specific business logic and user flows around your client needs._x000D_\nOn one side application development is faster compared to the implementation of custom applications from scratch, thanks to accelerators, such as:_x000D_\n- A framework based on React that is configurable without any React or front-end skills_x000D_\n- Pre-built components and re-usable UI configurations to avoid replicating code_x000D_\n- Extensible and easily upgradable component library_x000D_\n- Support for responsive layouts and localization_x000D_\n- Java or Python SDKs to develop business logic, completely separated from presentation logic_x000D_\n- Seamless integration between data and components, via low-code connections_x000D_\n- Flexible, scalable and hot deployment (on prem, on cloud or on K8s)_x000D_\n- Horizontal and vertical scalability_x000D_\n- Data Management: JDBC Connections and integration with analytical engines_x000D_\n- SSO, Security standards compliance_x000D_\nOn the other side Rapid Design Language enables designers to quickly design consistent interfaces and top-notch experiences, offering:_x000D_\n- A set of principles, guidelines, best practices, patterns, components and charts shared with developers, which reduces customization needs_x000D_\n- Sketch libraries including all components, available in two themes (Light and Dark) as well as libraries including layouts and grids.",
+    "short_description": "An accelerator to create industry relevant applications: an application development environment with its Design Language and page definition framework that makes it easy to create applications around predictive and forecasting analytical models.",
+    "use_case": "<p><span class=\"text-small\">End-to-End (E2E) process provides a comprehensive view of the new age capabilities (usually Level 3 processes) to make a logical flow of the linked processes wherein insight to actions-based tools will drive the decisions and report based on predictions. For example: Order to Cash, Procure to Pay, Record to Report, etc.</span></p><p><span class=\"text-small\">Differentiators are based on specific user requirement which covers the customization such as SAC Dashboards that are best in class SaaS solution that combines all analytics functionalities (Planning, predictive, business intelligence) in one intuitive user interface, saving time and effort while making better decisions. These are role based designed dashboards specifically designed for Top and middle management eg.CFO,COO dashboard for top management and Maintenance Manager dashboard for middle management. Apart from this we have other RICEWFs to bridge gap between standard functionality and industry leading practices.</span></p>"
+  },
+  "contacts": {
+    "owner": "tommaso.pesante@accenture.com",
+    "poc": "elisabetta.simoni@accenture.com;gabriele.gattari@accenture.com;milad.bourhani@accenture.com",
+    "sponsor": "raffaella.campana"
+  },
+  "solutions": [
+    "transaction-advisory"
+  ],
+  "metadata": {
+    "platform": "Applied Intelligence Platform",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "c81e1ac5-48d1-4782-9c6f-2d5f735128a2"
+  }
+}

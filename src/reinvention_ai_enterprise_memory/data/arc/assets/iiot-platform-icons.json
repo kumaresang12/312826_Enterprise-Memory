@@ -1,0 +1,38 @@
+{
+  "name": "IIoT Platform ICONS",
+  "slug": "iiot-platform-icons",
+  "em_slug": "iiot-platform-icons",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [
+    "Performance comparison of locations, plants and production lines",
+    "Efficient use of resources and productivity gains",
+    "Real-time monitoring of current order and machine status",
+    "Informed, data-driven decisions (e.g. investment decisions)",
+    "Transparent and paperless mapping of manufacturing process",
+    "Precise cost accounting through recording of processing times",
+    "Interface and data transparency along with real-time data exchange through harmonized interfaces."
+  ],
+  "description": {
+    "description": "Acquiring digital production data is essential for guiding individual workers and achieving a paperless factory environment. By recording real-time manufacturing costs for SAP, businesses can ensure accurate cost calculations, enhance shop floor performance, and make informed, data-driven decisions._x000D_\nReal-time manufacturing metrics such as OEE are essential for increasing transparency and evaluate losses and progress, as well as improving the productivity of manufacturing equipment. _x000D_\nSmart Manufacturing revolutionizes production by seamlessly integrating operational technology (OT) data and optimizing processes. This integration is achieved through a middleware layer that not only decouples and harmonizes interfaces between SAP and non-SAP systems but also resolves interdependencies, facilitating smooth integration with data lakes.",
+    "short_description": "The toolbox for integration of IT and OT processes allows businesses to connect their systems seamlessly, while the orchestration of data flow ensures near-real-time processing, enabling provision of services to support digital supply chain.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "florian.stolz@accenture.com",
+    "poc": "michael.hornung@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "b183c9c3-5762-453a-806c-6831640979fa"
+  }
+}

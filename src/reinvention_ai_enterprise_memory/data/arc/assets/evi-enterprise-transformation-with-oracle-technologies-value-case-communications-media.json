@@ -1,0 +1,56 @@
+{
+  "name": "EVI - Enterprise Transformation with Oracle Technologies - Value Case | Communications & Media",
+  "slug": "evi-enterprise-transformation-with-oracle-technologies-value-case-communications-media",
+  "em_slug": "evi-enterprise-transformation-with-oracle-technologies-value-case-communications-media",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/groups/88ab7abe-1657-40e8-b634-fabcbc378c91/reports/8cb3eeae-0df3-4722-a79d-79c26bf7ed35/ReportSection?experience=power-bi"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/2a048815-4dc4-4fe5-82f2-f91e013fbfdf"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_s81v0xh2"
+      },
+      {
+        "label": "Presentation",
+        "url": "https://wspresentations.reinventionconsole.accenture.com/portals/clientportal/Pages/ClientPortalScenario.aspx?segmentId=101687&techId=10003&serviceofferingId=47111&projectId=28493"
+      }
+    ],
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/1b002a29-f4de-485a-8c8c-d0c40b16bee1"
+  },
+  "client_stories": [],
+  "benefits": [
+    "EVI asset for Comms & Media enables structured deep dive into client challenges by linking comms & media pain points to Oracle solutions, with detailed bifurcation along E2E and business processes offering high granularity in accordance with Accenture's 360 degree value framework.",
+    "EVI asset for Comms & Media accelerates business case development, using a library of proven opportunities, value drivers and potential benefit ranges drawn from real Accenture engagements, enabling teams to deliver faster without starting from scratch."
+  ],
+  "description": {
+    "description": "Enterprise Value Identification (EVI) asset for Comms & Media is a strategic asset designed to accelerate value discovery and business case development for Oracle transformations. It provides comms & media-specific insights into potential value outcomes based on Accenture’s deep experience in delivering Oracle-enabled transformations._x000D_\n_x000D_\nThe asset is used in both sales and delivery contexts to help clients quickly understand the business impact of Oracle transformation. Users input client-specific parameters such as revenue size, sub-industry, and functional scope to tailor value estimates that reflect the client’s operating environment and transformation goals._x000D_\n_x000D_\nEVI asset for Comms & Media translates industry benchmarks, known pain points, and functional transformation opportunities into quantifiable business benefits. It maps these opportunities to Oracle capabilities, delivering a structured, client-relevant value case aligned to business outcomes such as cost optimization, process efficiency, and revenue uplift._x000D_\n_x000D_\nEVI asset delivers a comprehensive view of - _x000D_\n_x000D_\n1) Industry challenges and opportunities_x000D_\n_x000D_\n2) Impacted value levers and drivers_x000D_\n_x000D_\n3) Potential impacted KPIs_x000D_\n_x000D_\n4) Potential sources of values and business process_x000D_\n_x000D_\nThe Comms & Media narrative connects Oracle transformation to real-world challenges and business priorities, driving strategic value while enabling outcome-focused discussions with C-suite stakeholders centered on business impact rather than requirements and technology features._x000D_\n_x000D_\nEVI asset differentiates itself from other generic estimators by enabling Accenture teams to bring a pre-built, data-driven value framework to the table early in the client journey. It provides tailored, experience-backed benefit ranges grounded in actual comms & media client engagements. This accelerates alignment, reduces effort, and elevates Accenture’s position as a trusted transformation partner with a track record of delivering measurable value through Oracle.",
+    "short_description": "The Enterprise Value Identification (EVI) asset for Comms & Media accelerates the Discover and Envision phase by showcasing the potential value range that can be realized through an Oracle transformation, tailored to the client's specific scope.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "somanshu.mallan@accenture.com",
+    "poc": "a.m.jha@accenture.com;arun.mano@accenture.com;julie.c.martin@accenture.com;kapil.kukreja@accenture.com;mark.broski@accenture.com;sanskriti.sanskriti@accenture.com;s.d.suryawanshi@accenture.com;sujay.chatterjee@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "digital-core-transformation-for-comms",
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "093a9c81-91c7-4583-b2f6-73ca85b2d3b4"
+  }
+}

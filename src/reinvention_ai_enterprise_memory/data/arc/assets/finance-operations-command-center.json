@@ -1,0 +1,56 @@
+{
+  "name": "Finance Operations Command Center",
+  "slug": "finance-operations-command-center",
+  "em_slug": "finance-operations-command-center",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "tableau-self-service-gas.power.ge.com",
+        "url": "https://tableau-self-service-gas.power.ge.com/#/views/OperationsInsights/OperationsInsights?:display_count=n&:iid=1&:origin=viz_share_link&:showAppBanner=false&:showVizHome=n"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/PrepforTransformation/_layouts/15/stream.aspx?id=%2Fsites%2FPrepforTransformation%2FShared%20Documents%2FGeneral%2F2%2E%20Eagles%20Operations%20Command%20Center%5Fv4%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E9de04f40%2D3db5%2D4a38%2D8db2%2Dda6c5ff519bc"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/380e7a7d-f577-499c-9a9c-1940a58035ad"
+  },
+  "client_stories": [
+    {
+      "client_name": "Client overview: A Major Energy Client",
+      "title": "Functions-based insights driving improved finance operations performance",
+      "description": "The project converts manual reporting to a Tableau dashboard, consolidating data from 16+ ERPs. It covers all finance processes like Reconciliations, Journals, Cash & Bank, FP&A, Transformation & Governance, and Utilization Analytics improving decision-making, efficiency, and cost savings",
+      "url": "https://kxdocuments.accenture.com/contribution/4efe0eb4-fe88-4c68-b9d7-ce3ed9db4e9a"
+    }
+  ],
+  "benefits": [
+    "Reduction in Intercompany Reject & holds",
+    "Reduction in % of Manual Journal Entries",
+    "% of Automated Reports",
+    "Aged Cash Open Items greater than 30 days"
+  ],
+  "description": {
+    "description": "This project transforms manual reporting into an interactive Tableau-based dashboard, enabling data-driven decision-making. The dashboard consolidates data from over 16 ERPs via the client's Finance Data Lake, providing a unified, real-time view of financial operations. It answers key business questions using various analytics:_x000D_\n_x000D_\n1.Descriptive Analytics – What is happening in the process?_x000D_\n2.Diagnostic Analytics – Why are these issues occurring?_x000D_\n3.Prescriptive Analytics – What actions should be taken?_x000D_\n4.Predictive Analytics – How can we anticipate and prevent future issues?_x000D_\n_x000D_\nThe dashboard impacts the following key Business Operational Indicators (BOIs):_x000D_\n1.Intercompany rejects/holds dollar amount_x000D_\n2.Interco rejects & holds 60 days & above_x000D_\n3.Unreconciled reconciliations_x000D_\n4.Aged cash open items greater than 30 days_x000D_\n5.% of manual journals_x000D_\n6.% of automated reports_x000D_\n_x000D_\nBy converting these reports to Tableau, significant improvements in the outcomes of all BOIs have been achieved. This tool streamlines reporting, enhancing visibility and enabling faster interventions with lesser dependency on manual follow ups. It provides a consolidated view across both Accenture’s and the client’s retained scope, ensuring comprehensive oversight of financial processes._x000D_\n_x000D_\nClient Benefits:_x000D_\n1.Improved Decision-Making: Real-time insights support faster, more informed decisions._x000D_\n2.Increased Efficiency: Automation reduces manual effort, saving time and reducing errors._x000D_\n3.Greater Visibility: A single, unified dashboard enhances understanding of financial health and performance._x000D_\n4.Proactive Action: Predictive analytics identify potential issues early, enabling preventative measures._x000D_\n5.Cost Savings: Reduction in manual reporting leads to cost savings and better resource allocation.",
+    "short_description": "The project converts manual reporting to a Tableau dashboard, consolidating data from ERPs. It covers—Recon, MJEs, Cash & Bank, FP&A, Transformation & Governance, and Utilization Analytics—improving decision-making, efficiency & cost-savings",
+    "use_case": "<ul><li>Deployed for Reconciliations already. Client has started using the dashboard and stopped all manual reporting &amp; emails.&nbsp;</li><li>Deployed for intercompany &amp;treasury payments where meaningful insights are generated using the dashboard.</li><li>Have converted Manual month-end reporting to Self-Service Reporting with on demand availability of data to the client</li></ul>"
+  },
+  "contacts": {
+    "owner": "anil.al.kumar@accenture.com",
+    "poc": "anitha.k.joy@accenture.com;samanyu.das@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "2ed648b9-9eea-4b7c-865e-ff50150b77af"
+  }
+}

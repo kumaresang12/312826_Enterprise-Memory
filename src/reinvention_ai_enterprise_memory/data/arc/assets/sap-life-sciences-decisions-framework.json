@@ -1,0 +1,45 @@
+{
+  "name": "SAP Life Sciences Decisions Framework",
+  "slug": "sap-life-sciences-decisions-framework",
+  "em_slug": "sap-life-sciences-decisions-framework",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/CrossIndustry/Pages/decisionframework.aspx?tab=Overview&Tech=5;67&Ind=15;29"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/CrossIndustry/Pages/decisionframework.aspx?tab=Overview&Tech=5;67&Ind=15;30"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Focusing conversations on the set of decisions needed for each stage increases stakeholder engagement, drives to early identification of impacts and minimizes re-work during the implementation.",
+    "And bringing them to life, with pre-configured solution demonstrations, drives to strong alignment across stakeholders and increases business adoption.",
+    "Our decisions bring embedded leading practices and foster the adoption of standard SAP S/4HANA capabilities."
+  ],
+  "description": {
+    "description": "We follow a decision driven design approach to drive alignment across the stakeholders on the most relevant topics for each step in the journey. We bring an inventory of decisions to enable this approach. These decisions bring embedded leading practices and are prioritized across four different categories (strategic, scoping, foundational, and solution) to inform when decisions should be taken.",
+    "short_description": "The way we drive SAP S/4HANA transformations shifts from traditional requirements gathering to decision-driven conversations through the use of Decisions Driven Framework.",
+    "use_case": "<p>This asset has been used for multiple client demos. Please reach us for a comprehensive list of client credentials.</p>"
+  },
+  "contacts": {
+    "owner": "soumya.shalini@accenture.com",
+    "poc": "rupak.udayanan@accenture.com;s.b.hazra@accenture.com",
+    "sponsor": "giuliano.pregaglia"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "7584f315-9c1d-4840-9228-ab1e09ae7515"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Oracle Config Agent",
+  "slug": "oracle-config-agent",
+  "em_slug": "oracle-config-agent",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard.accenture.com",
+        "url": "https://genwizard.accenture.com/marketplace/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_1fr7xbft"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Faster Implementation Cycles - Automates requirement interpretation, template preparation, and setup loading, reducing weeks of manual work to hours.",
+    "Reduced Dependency on Experts - Allows even junior consultants or BAs to prepare system-ready configurations without deep FSM or template knowledge.",
+    "Higher Configuration Accuracy - Eliminates human errors in mapping, formatting, and data entry by relying on rule-based, validated automation.",
+    "Improved Requirement-to-Setup Traceability - Maintains a clear linkage between workshop discussions, user inputs, generated templates, and final configurations."
+  ],
+  "description": {
+    "description": "Automates Oracle Fusion application setups, converting workshop discussions into deployment-ready configurations. Identifies and validates data from transcripts, maps it to Oracle CSV templates and manages the full export/import workflow, to improve accuracy and accelerating implementations.",
+    "short_description": "Automates Oracle Cloud setup from workshop inputs",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "deepa.yendigeri@accenture.com",
+    "poc": "mani.r.yechuri@accenture.com;manisha.divekar@accenture.com;saipriya.mangalore@accenture.com;varsha.x.verma@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "2d65f942-8a5b-446e-857c-5410b4e504c3"
+  }
+}

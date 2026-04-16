@@ -1,0 +1,54 @@
+{
+  "name": "Enterprise Technology Blueprint for High Tech",
+  "slug": "enterprise-technology-blueprint-for-high-tech",
+  "em_slug": "enterprise-technology-blueprint-for-high-tech",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/301a975b-76b9-49a7-be2e-015263cfa143"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/bb1d047c-508e-40fb-b8e2-984ae00158a9"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhances delivery quality and certainty through the use of standard frameworks developed and refined with latest research materials and from recent client engagements as practitioners gets a set of information at one place",
+    "Supports client conversation and helps in demand generation & sales by providing industry/function and technical insights highlighting technology trends impacting the clients and how enterprise architecture approach can support technology transformation",
+    "Enhances sales & delivery team knowledge and support practitioners in building the skills in enterprise architecture which can help in technology transformation within industries and functions"
+  ],
+  "description": {
+    "description": "The Enterprise Technology Blueprint Assets, developed jointly by Technology Strategy & Advisory and High Tech Industry practices, offer Enterprise Tech and Semiconductor clients a comprehensive framework to navigate the complexities of the rapidly evolving technological landscape. This blueprint combines Accenture's enterprise architecture expertise with deep industry knowledge, providing insights into the High Tech industry context, key technology trends (such as 5G, Edge Computing, Metaverse, AI & Automation, Data Generation, and Cloud & Everything As a Service), and their impact on business operations. As high-tech companies face challenges such as increasing complexity in supply chains, the need for real-time data analytics, and the integration of emerging technologies like quantum computing, this blueprint is particularly relevant. It includes guiding principles that serve as inputs for developing a future state reference architecture tailored to clients' needs, enabling them to address industry challenges such as cybersecurity threats, talent acquisition, and digital transformation. By focusing on the Enterprise Tech sub-segment, this blueprint helps clients leverage technology to drive innovation, enhance operational efficiency, and stay competitive in a market characterized by rapid technological advancements and shifting business models.",
+    "short_description": "Enterprise Tech Blueprint for High-tech outlines industry context, key challenges, tech trends, EA approach with frameworks, guiding principles, and ecosystem overlay for Enterprise Tech & Semiconductor subsegments.",
+    "use_case": "Enhances delivery quality and certainty through the use of standard frameworks developed and refined from accenture experience."
+  },
+  "contacts": {
+    "owner": "andrew.g.long@accenture.com",
+    "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cloud-strategy-design",
+    "grow-smb",
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Enterprise Technology Blueprints (ETB)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "16bc4eb7-2f50-458b-a8ed-ce49580ee75d"
+  }
+}

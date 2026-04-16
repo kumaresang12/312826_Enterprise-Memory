@@ -1,0 +1,69 @@
+{
+  "name": "Cash Application Advisor",
+  "slug": "cash-application-advisor",
+  "em_slug": "cash-application-advisor",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "cashappadvisoraz.accenture.com",
+        "url": "https://cashappadvisoraz.accenture.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/qkT18pk4rNga2fwspde692/Cash-Apps-Demo-M?page-id=1%3A15248&node-id=3-67281&viewport=180%2C680%2C0.12&t=TfHXtXM1epBUZpQK-1&scaling=min-zoom&starting-point-node-id=3%3A67281"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/94b5c71e-3491-47de-8cc2-bd3740d6543e",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/979a245e-7141-4b9d-806b-e6825a371c53"
+  },
+  "client_stories": [
+    {
+      "client_name": "Equipment major",
+      "title": "Enabling Automated Cash Application for an Equipment Major",
+      "description": "Cash Apps Advisor enabled a standardized matching process across multiple ERPs and improved efficiency by 30%",
+      "url": "https://kxdocuments.accenture.com/contribution/515b207c-add9-4f59-aa99-2d2677039ac8"
+    },
+    {
+      "client_name": "Global Technology Major",
+      "title": "Boosting Auto-Match Rates for a Technology Major",
+      "description": "Cash Apps Advisor helped achieve an additional 12% Auto Application Rate through AI-based extraction and matching",
+      "url": "https://kxdocuments.accenture.com/contribution/515b207c-add9-4f59-aa99-2d2677039ac8"
+    },
+    {
+      "client_name": "Hospitality Major",
+      "title": "Streamlining Cash Application for a Hospitality Major",
+      "description": "Cash Apps Advisor helped the client achieve 50-60% minimal touch/touchless post auto-match and increased capacity worth 12 FTEs",
+      "url": "https://kxdocuments.accenture.com/contribution/bd4db139-8410-4e62-bc64-44fca4c2337e"
+    }
+  ],
+  "benefits": [
+    "30-40% FTE Savings from Reduced Time to Apply Payments",
+    "50%+ Touchless Processing",
+    "50-80% Auto-Match Rates",
+    "30-40% Average Handling Time Reduction"
+  ],
+  "description": {
+    "description": "Cash Apps Advisor automatically extracts structured and unstructured payment information, improves match rates and drives reduction of unapplied cash. _x000D_\nStep 1 : Cash Apps Advisor ingests _x000D_\n(1) Incoming Check and Remittance transactions, _x000D_\n(2) Unapplied Cash Reports/Bank Statement from Banks and _x000D_\n(3) Invoice Details . _x000D_\nStep 2: Extract entities like Invoice, Customer Name etc., from Bank Statement and Remittance Advices, performs contextual augmentation with customer master data etc. and links the incoming bank transactions with remittances advices. _x000D_\nStep 3: Performs Direct Matching (1:1) and Fuzzy Matching (1:N) and matches the payments with open invoices and credit notes in the ERP, and using RPA or API posts the results back to the ERP.",
+    "short_description": "Cash Apps Advisor is an AI solution built leveraging AI/ML and RPA to augment human effort to validate payments and to clear them at a customer/invoice level in the ERP, helping clients improve their cash auto-match rates.",
+    "use_case": "<p>Tool covers below business case scenario for different clients and provide benefits</p><ul><li>More than 80% fall out from the existing auto match tool; Existing complex process of posting on customer account necessitating extensive manual research and analysis</li><li>Remittance information came in varied patterns, structures and languages across customers making it difficult for standard OCR solution to capture information. This resulted in large effort and time spent during period ends</li><li>This resulted in higher AHT for applying cash and the books not being up to date. It also affected the collections efficiency and cash forecasting ability</li><li>Reduce manual effort in analyzing data across multiple sources, formats and provide productivity and capacity creation gains</li><li>Reduce effort in posting of transaction in multiple ERP systems ( MOFS, WorldPort, JDE) with ability to handle &nbsp;complex scenarios like – misdirect, foreign currency, etc.</li><li>Reduce manual effort in analyzing data across multiple sources, formats and provide productivity and capacity creation gains<br><br>&nbsp;</li></ul>"
+  },
+  "contacts": {
+    "owner": "sriganesh.murthi@accenture.com",
+    "poc": "animesh.d.roy@accenture.com;p.d.kumar.singh@accenture.com;rakesh.bz.kumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "08415b74-8047-42ce-b769-6ffe0edc2bea"
+  }
+}

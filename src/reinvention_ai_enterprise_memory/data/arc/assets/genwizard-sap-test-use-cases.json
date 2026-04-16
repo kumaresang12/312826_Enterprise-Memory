@@ -1,0 +1,30 @@
+{
+  "name": "GenWizard SAP Test Use Cases",
+  "slug": "genwizard-sap-test-use-cases",
+  "em_slug": "genwizard-sap-test-use-cases",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "",
+    "short_description": "",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "prakash.ghorakavi@accenture.com",
+    "poc": "v.bajaj@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "3792f72a-41d4-43f1-b48b-3ba309d87564"
+  }
+}

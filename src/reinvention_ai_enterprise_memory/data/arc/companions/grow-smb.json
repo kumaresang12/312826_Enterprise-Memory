@@ -1,0 +1,614 @@
+{
+  "slug": "grow-smb",
+  "name": "Grow SMB",
+  "uid": "ddf646d6-d5e5-41e4-a0e4-6d5d007ecfad",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/ddf646d6-d5e5-41e4-a0e4-6d5d007ecfad/preview-briefcase?mode=reader",
+  "last_modified": "2025-02-20",
+  "journey_title": "Grow SMB for Cross Industry Asset-led Journey",
+  "industries": [
+    "Automotive",
+    "Chemicals",
+    "Comms & Media",
+    "Con Goods & Services",
+    "Cross Industry",
+    "High Tech",
+    "Industrial",
+    "Life Sciences",
+    "Retail",
+    "Software & Platforms"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Accelerators",
+    "Acquire",
+    "Engage",
+    "Onboard",
+    "Retain",
+    "Success"
+  ],
+  "experts": [
+    "swati.khatri@accenture.com",
+    "jessica.van.singel@accenture.com",
+    "andrew.s.young@accenture.com",
+    "siobhan.m.gallagher@accenture.com",
+    "stephanie.m.gorski@accenture.com",
+    "nancy.l.peng@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/ddf646d6-d5e5-41e4-a0e4-6d5d007ecfad/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Stage 0 of Cross Industry",
+      "url": "https://kxdocuments.accenture.com/contribution/40e26c21-4914-44c9-b493-b091cc252c8b",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "(Accenture Proprietary Research: SMB-Enterprise Dynamics Survey)",
+      "url": "https://kxdocuments.accenture.com/contribution/06e10b20-09b1-450c-9c4a-8b1a06d8ff60?",
+      "source": "STCSuite"
+    }
+  ],
+  "asset_summary": {
+    "total": 10,
+    "by_category": {
+      "Foundation Assets": 3,
+      "Solution Specific Assets": 5,
+      "Delivery Platforms": 2
+    },
+    "genai_count": 4,
+    "featured_count": 1
+  },
+  "assets": [
+    {
+      "name": "Enterprise Technology Blueprint for High Tech",
+      "uid": "253b054c-8974-48f3-b76c-ea5384dcb533",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Retain",
+        "Success",
+        "Engage",
+        "Acquire",
+        "Onboard",
+        "Accelerators"
+      ],
+      "links": {
+        "Enterprise Technology Bluprint for High eTech": "https://kxdocuments.accenture.com/contribution/bb1d047c-508e-40fb-b8e2-984ae00158a9"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/301a975b-76b9-49a7-be2e-015263cfa143"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/bb1d047c-508e-40fb-b8e2-984ae00158a9"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "BPM Assets for High Tech",
+      "uid": "3c8bce25-49d9-4ca8-b341-ceb758d7f5d8",
+      "category": "Foundation Assets",
+      "sub_category": "Business Process Models (BPM)",
+      "is_featured": false,
+      "offerings": [
+        "Retain",
+        "Success",
+        "Engage",
+        "Acquire",
+        "Onboard",
+        "Accelerators"
+      ],
+      "links": {
+        "Logical Operating Model & Process Hierarchy": "https://bpmnavigator.accenture.com/pages/industryhome.aspx?SegmentID=280"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/cams.aspx?SegmentId=280"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/cams.aspx?SegmentId=281"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/industryhome.aspx?SegmentID=280"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/industryhome.aspx?SegmentID=281"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/industryhome.aspx?Segmentid=285"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/processflows.aspx?Segmentid=281"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=High%20Tech&fatype=Canvas&segmentname=Semi%20Equipment%20Manufacturing&entityid=2605e227-3af1-44c6-a7c1-b957c67e35bd&lomoverlay=yes"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "aditi.a.handa@accenture.com;divya.balasa.shankar@accenture.com;rahul.ahuja@accenture.com;shikha.kachru@accenture.com;smruthi.srinivasa@accenture.com;surbhi.b.kalra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Value Tree and KPIs for High Tech",
+      "uid": "b7c63d9a-041c-40d6-9029-26b1faa011e4",
+      "category": "Foundation Assets",
+      "sub_category": "Value Cases (Value Trees, KPIs, EVI)",
+      "is_featured": false,
+      "offerings": [
+        "Retain",
+        "Success",
+        "Engage",
+        "Acquire",
+        "Onboard",
+        "Accelerators"
+      ],
+      "links": {
+        "Value Trees - High Tech": "https://collections.accenture.com/collections/80080f40-1ad9-442c-95e2-d2a7cd59a75d"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=280"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=281"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/0Q9Qyo0B4wnDl-x3qrup"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/1g9Qyo0B4wnDl-x38bvo"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/21VOyo0BixWRxFEXbvHF"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/3lVOyo0BixWRxFEX5fHg"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/71VRyo0BixWRxFEXqfER"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/71WhsI0BixWRxFEXC-pa"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/81WhsI0BixWRxFEXj-rM"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/8lVSyo0BixWRxFEXmfE6"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/9FVSyo0BixWRxFEX5PHu"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/AAyisI0B4wnDl-x3J1jE"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/cNNPyo0BfTFO044n7Rg9"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/hNOisI0BfTFO044nwhGc"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/htNTyo0BfTFO044nwRhZ"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/idNUyo0BfTFO044nFBgm"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/OA9Tyo0B4wnDl-x3RbxH"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/uw9Pyo0B4wnDl-x3d7vU"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/YtNNyo0BfTFO044nqRhw"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/searchResult/3LsThYsBZ_gyP8QFZS7l/bm"
+          },
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/80080f40-1ad9-442c-95e2-d2a7cd59a75d"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "david.m.pugmire@accenture.com",
+        "poc": "aditi.be.sharma@accenture.com;k.peshin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "B2B Sales Accelerator and Co-Pilot",
+      "uid": "294315d4-035d-485f-a4ca-c27b117f9c67",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": false,
+      "offerings": [
+        "Acquire"
+      ],
+      "links": {
+        "Asset demo": "https://mediaexchange.accenture.com/media/t/1_y5f6mrhm",
+        "Stage 0 Deck": "https://ts.accenture.com/sites/CN-SWPOfferingDevelopment/_layouts/15/AccessDenied.aspx?Source=https%3a%2f%2fts.accenture.com%2f%3ap%3a%2fr%2fsites%2fCN-SWPOfferingDevelopment%2f_layouts%2f15%2fDoc.aspx%3fsourcedoc%3d%257BB9FC6DF0-0BFA-42E0-B3CD-9ADAAA03CE4B%257D%26file%3dB2B%2520Sales%2520Accelerator%2520%2520Co-Pilot%2520Stage0%2520-%2520Final%2520-%2520ph1.pptx%26action%3dedit%26mobileredirect%3dtrue&correlation=0f1aada1-f06e-9000-6d9f-b26bf8ebc754&Type=item&name=d24368eb-1e2c-481c-abe1-a90e879bd02c&listItemId=58158&listItemUniqueId=b9fc6df0-0bfa-42e0-b3cd-9adaaa03ce4b"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "cmt-dev.accenture.com",
+            "url": "https://cmt-dev.accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_y5f6mrhm"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/r/sites/CN-SWPOfferingDevelopment/Shared%20Documents/General/Industry%20Days%20FY25/B2B%20Sales%20Accelerator%20%20Co-Pilot%20Stage0%20-%20Final%20-%20ph1.pptx?d=wb9fc6df00bfa42e0b3cd9adaaa03ce4b&csf=1&web=1&e=MgHq3b"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "heather.m.murphy@accenture.com",
+        "poc": "anurag.c.jaiswal@accenture.com;bhanupriya.malluru@accenture.com;nivedita.samal@accenture.com;sapana.chhetri@accenture.com;veda.annayappa@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Accenture LearnVantage Platform",
+      "uid": "b8cc36b0-3c6d-489a-b2f6-5f698290659e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Retain",
+        "Success",
+        "Engage",
+        "Acquire",
+        "Onboard",
+        "Accelerators"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "learnvantage-demo.accenture.com",
+            "url": "https://learnvantage-demo.accenture.com/landing/main"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_i0vvrkrp"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/07d8e97b-cb0e-45b9-acb2-19c8afe8dea3",
+        "press_release": "https://reinventionconsole.accenture.com/ter/overview?indSegmentID=MDliZWI2YzMtMmYzMy00ZDRjLWFkZDctYWE0MjI0M2U0N2U3&Source=S25vd2xlZGdlIEdyYXBo"
+      },
+      "client_stories": [
+        {
+          "client_name": "Generali Insurance",
+          "title": "Generali Insures a Future-Ready Workforce with Today’s Learning",
+          "description": "Accenture LearnVantage helped global insurer Generali, overcome reactive talent development and urgent training needs . We built a Digital Learning Factory and deployed a new platform/app . This fostered continuous learning, achieving 100% participation and 32.7 training hours per employee in 2024, filling skill gaps and unlocking career growth.",
+          "url": "https://kxdocuments.accenture.com/contribution/6f6cdac9-dec9-4861-b836-199ee029c2fd"
+        },
+        {
+          "client_name": "Global Energy Leader",
+          "title": "How A Global Energy Leader is Unlocking Data Potential with Talent-led Reinvention",
+          "description": "A global energy leader upskilled its workforce in data analytics through a Accenture LearnVantage (Udacity). This program improved skill proficiency, saving graduates 2.5 hours daily and enabling strategic work. The initiative doubled investment, boosted efficiency, and plans future integration of generative AI for continued learning.",
+          "url": "https://kxdocuments.accenture.com/contribution/d25d5f67-7798-4c8c-b140-d045ebe358b1"
+        },
+        {
+          "client_name": "HP Inc",
+          "title": "Inside HP’s Global Sales University: How we reinvented training to gear a future-ready sales force",
+          "description": "HP launched HP University (HPU) to upskill sales teams and partners. Working with Accenture LearnVantage, HP developed consistent, customized learning content, moving away from generic models . This collaboration led to a 33% increase in trained reps, 198% more trained partners , a 7% rise in quota attainment , and 25% cost savings .",
+          "url": "https://kxdocuments.accenture.com/contribution/0e983dd1-f72d-47c5-84e2-8a1b30231d4e"
+        }
+      ],
+      "contacts": {
+        "owner": "swati.c.sharma@accenture.com",
+        "poc": "samantha.t.kirkland@accenture.com;umananda.hegde@accenture.com;victoria.papalian@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Agentic B2B Sales Reinvention",
+      "uid": "791648b5-b7db-43cd-8b4a-0abcb88f82a7",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Enterprise Platforms",
+      "is_featured": true,
+      "offerings": [
+        "Retain",
+        "Success",
+        "Engage",
+        "Acquire",
+        "Onboard",
+        "Accelerators"
+      ],
+      "links": {
+        "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_b86r1y16"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "myaccenture.my.salesforce-sites.com",
+            "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Functional Plays&assetName=B2B Sales"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_n7k7xzzm/1_j5fjznzq"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/414106b8-ebf6-42f2-859a-52724c16696c",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/76a959e0-5040-4d6e-8f21-02fcb3008b2b",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/1bc623ae-1d53-4392-9577-dbeea4be65cd"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sharad.deshpande@accenture.com",
+        "poc": "andrei.razov@accenture.com;bhaskar.reddy.pota@accenture.com;brice.rey-herme@accenture.com;carly.hughes@accenture.com;hannah.mcgroder@accenture.com;manoj.b.kumar.mishra@accenture.com;michael.d.buckles@accenture.com;simanta.chakladar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Accelerators"
+      ],
+      "links": {
+        "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_rh4mn7iy"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Success"
+      ],
+      "links": {
+        "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_uymsz249"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Marketing Operations",
+      "uid": "09d5cf80-ccd9-4081-85ba-cf6831e4afb9",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Acquire"
+      ],
+      "links": {
+        "Asset Demo": "https://go.accenture.com/S4MOverviewVideo"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "go.accenture.com",
+            "url": "https://go.accenture.com/S4MOverviewVideo"
+          }
+        ],
+        "microsite": "https://go.accenture.com/understandingS4M",
+        "product_roadmap": "https://ts.accenture.com/:p:/r/sites/AIAIOSynOpsProcessMgmtPilot/Shared%20Documents/4.1%20Shared%20Materials/Shared%20Materials/Roadmap/~SynOps%20for%20Marketing%20%26%20Commerce%20Evolution%20%20-%20Slides%20-%20Copy.pptx?d=w586d9685137840c9891627327274d8b5&csf=1&web=1&e=ytksDH",
+        "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/EfDmZZklHI1FjG359I-gTSMBDkKcW0QPUvZoPiBspXqWOw?e=ITKG3x&CID=8C8D8413-3821-4490-A2AF-286354128FE7&wdLOR=cF87C1D0E-BF52-4E77-951A-90ED30C0B09C"
+      },
+      "client_stories": [
+        {
+          "client_name": "S4M Our Creds – Blinded Client Stories",
+          "title": "S4M Our Creds",
+          "description": "S4M Our Creds – Blinded Client Stories",
+          "url": "https://go.accenture.com/understandingS4M"
+        }
+      ],
+      "contacts": {
+        "owner": "kamlesh.chaudhari@accenture.com",
+        "poc": "elizabeth.eckard@accenture.com;subodh.kumar.sarangi@accenture.com;tushar.abhay.pandey@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Sales Services and Operations",
+      "uid": "9aa66172-9ceb-4732-b82a-11bece680ffd",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Engage"
+      ],
+      "links": {
+        "Asset Demo": "https://www.figma.com/proto/HOXfcWGya2E3XAjJ3lDo2A/SS-Inside-Sales?page-id=0%3A1&type=design&node-id=0-24362&viewport=11952%2C8086%2C0.38&t=0WRQXodL0ms3E4xW-8&scaling=scale-down-width&starting-point-node-id=0%3A40702&hide-ui=1"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/fTGFBGX5UrglZVfZ5MMGOc/Synops-Sales-Operations?page-id=1%3A12456&node-id=2316-53110&viewport=3464%2C8755%2C0.59&t=V7bsUWAcmbK6KWYn-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A12458&hide-ui=1"
+          },
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/HOXfcWGya2E3XAjJ3lDo2A/SS-Inside-Sales?page-id=0%3A1&type=design&node-id=0-40702&viewport=11952%2C8086%2C0.38&t=0WRQXodL0ms3E4xW-8&scaling=scale-down-width&starting-point-node-id=0%3A40702&hide-ui=1"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/fTGFBGX5UrglZVfZ5MMGOc/Synops-Sales-Operations?page-id=1%3A12456&node-id=1-12494&viewport=3464%2C8755%2C0.59&t=V7bsUWAcmbK6KWYn-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A12458&hide-ui=1"
+          }
+        ],
+        "microsite": "https://in.accenture.com/accentureoperations/old-sell-deliver/salesserviceoperations/",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/c337eb35-4123-4e67-9db4-152df1280257"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "venugopal.prabhu@accenture.com",
+        "poc": "rakesh.ganesh@accenture.com;srikanth.narayanan@accenture.com;suman.pr@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

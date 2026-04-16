@@ -1,0 +1,41 @@
+{
+  "name": "SAP Mining Process Repository",
+  "slug": "sap-mining-process-repository",
+  "em_slug": "sap-mining-process-repository",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/HierarchyV2.aspx?segmentId=68&techId=10003"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Users can leverage the repository to model processes accurately within SAP, ensuring alignment with business requirements.",
+    "It provides predefined business processes based on mining industry best practices, which can significantly speed up the implementation of SAP solutions.",
+    "It includes processes tailored to mining industries, allowing organizations to adopt industry standards quickly and effectively."
+  ],
+  "description": {
+    "description": "Mining process repository refers business processes, configurations, and best practices artifacts to accelerate the implementation of SAP. These solutions are tailored to mining industries business scenarios, allowing companies to quickly adopt SAP._x000D_\n",
+    "short_description": "Mining Process Repository",
+    "use_case": "<p>Mining Process Repository provides predefined business processes based on mining industry best practices, which can significantly speed up the implementation of SAP solutions ensuring standardization and consistency across the organization.&nbsp;<br>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "gourav.soni@accenture.com",
+    "poc": "pallavi.g.sharma@accenture.com;sheetal.rathore@accenture.com;singh.garima@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "77fa138c-5f30-4b51-9c03-7a8417628555"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Safety Signal Detection Tool",
+  "slug": "safety-signal-detection-tool",
+  "em_slug": "safety-signal-detection-tool",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace//products/insight-details/53d8c9f1-5212-44ea-ac48-0d016668d398"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "• Run statistical algorithms to detect safety signals_x000D_\n• Identify drug-event pairs with high significance_x000D_\n• Validation of identified safety signals"
+  ],
+  "description": {
+    "description": "PV and Safety organizations within global pharma companies are putting a lot of effort to be on top of new potential signals. The challenge is to detect novel drug-event pairs through continuous monitoring of spontaneous reporting data from different sources (RWE). We have developed a statistical algorithm based on Artificial Intelligence/Machine Learning using reporting data from FDA to detect potential safety signals. The detected signals are then validated based on evidences discovered from real world data by means of Natural Language Processing (NLP)._x000D_\n",
+    "short_description": "A solution which performs descriptive analysis and provides statistical insights on potential safety signals originating in pre and post marketing surveillance trials or adverse events dataset._x000D_\n",
+    "use_case": "<p><span style=\"color:black;\">Safety signal detection tools are used to identify potential safety concerns associated with medical products, such as drugs, devices, and biologics. These tools can be used to analyze a variety of data sources, including spontaneous reporting systems, clinical trial data, and electronic health records.</span></p><p>&nbsp;</p><p><span style=\"color:black;\">Safety signal detection tools can be used for a variety of purposes, including:</span></p><p>&nbsp;1. <span style=\"color:black;\">Identifying new safety concerns: Safety signal detection tools can be used to identify new safety concerns that may not have been previously detected. This can be done by analyzing large datasets of safety data for patterns that suggest a potential association between a medical product and an adverse event.</span></p><p>&nbsp;2. <span style=\"color:black;\">Evaluating the safety of medical products in different populations: Safety signal detection tools can be used to evaluate the safety of medical products in different populations, such as pregnant women, children, and older adults. This can be done by comparing the rates of adverse events in different populations to identify any groups that may be at increased risk.</span></p><p>&nbsp;3. <span style=\"color:black;\">Monitoring the safety of medical products after they have been marketed: Safety signal detection tools can be used to monitor the safety of medical products after they have been marketed. This can be done by analyzing spontaneous reporting data and other safety data sources to identify any new or emerging safety concerns.</span></p>"
+  },
+  "contacts": {
+    "owner": "amit.d.patil@accenture.com",
+    "poc": "abhishek.ch@accenture.com;mradul.saraswat@accenture.com;nandini.sachdev@accenture.com;sarthak.dube@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "ee7359e1-9f74-45ba-90a6-23c00daa05cf"
+  }
+}

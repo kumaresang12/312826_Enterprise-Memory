@@ -1,0 +1,43 @@
+{
+  "name": "Immersive Configurator",
+  "slug": "immersive-configurator",
+  "em_slug": "immersive-configurator",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "myoffice.accenture.com",
+        "url": "https://myoffice.accenture.com/:v:/g/personal/carla_velasco_accenture_com/EWrAAnO18xZMjoHcCHMXYxYBi8zPLKJr6PADMl96DMsUuw?e=PJG3SY"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Impact awareness of design changes",
+    "Improved design reviews & _x000B_prototyping",
+    "Interactive & immersive presentation and client journey",
+    "Realistic visualization",
+    "Enhanced customer engagement"
+  ],
+  "description": {
+    "description": "The main purpose is to empower customers to customize products according to their preferences and see how they would look in their physical surroundings. Overall, the configurator offers customized and immersive shopping experiences, increases customer engagement, and ultimately drives sales. By enabling customers to virtually interact with the products in their actual scale in a real-world setting you can create a long-lasting client experie",
+    "short_description": "The Immersive Configurator is an application (for AR & VR) that empowers users to personalize and visualize products in real-world settings using extended reality technology. ",
+    "use_case": "<ul><li>Source connection</li><li>Scalable and shareable</li><li>Mock-up overlay</li><li>Immersive client experience</li></ul>"
+  },
+  "contacts": {
+    "owner": "lucas.kempe@accenture.com",
+    "poc": "aarti.shesh@accenture.com;anja.delfabbro@accenture.com;jana.roerup@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "7a08e0be-0e6e-426a-96fe-e57e882ea654"
+  }
+}

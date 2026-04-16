@@ -1,0 +1,43 @@
+{
+  "name": "Data and AI - Enterprise Platform Transformation",
+  "slug": "data-and-ai-enterprise-platform-transformation",
+  "em_slug": "data-and-ai-enterprise-platform-transformation",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/eOYwgpnsoqH1I2cDTDMRtT/Platform.ai-%5BCFO-EV%5D-%23benchmarks-%23new?page-id=7730%3A17337&type=design&node-id=10933-44518&viewport=-1722%2C130%2C0.3&scaling=min-zoom&starting-point-node-id=10933%3A44518&show-proto-sidebar=1  Platform.ai [CFO EV] #benchmarks #new  Created with Figma"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:b:/s/AI-CFOEVDataLedIPS/Ee-xjhHBGz1Mno9voDgI-acBzWgI6TVIsuGMwtGZETcdgQ?e=Niltpv"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Addressing data models and KPI decisions at the start of a holistic transformation is crucial. Designing the data model and chart of accounts is a foundational, one-time exercise that must be completed first. Since data is critical for decision-making, the data model should be designed with reporting needs and KPIs in mind.",
+    "Organizations can experience the benefits of an ERP transformation when they improve visibility into their critical KPIs."
+  ],
+  "description": {
+    "description": "Industry data models provide pre-defined data structures, relationships, and definitions that align with industry best practices. By leveraging these models during an ERP transformation, organizations can streamline the implementation process and reduce the time and effort required for data modeling. This leads to faster deployment and improved efficiency.  Defining and aligning KPIs with the industry data model and specific objectives of the ERP transformation ensures that performance measurement is directly linked to business goals. By leveraging industry-specific KPIs, organizations can effectively monitor and track progress towards desired outcomes. This enables better decision-making, timely interventions, and continuous improvement throughout the ERP transformation journey.  Visualization facilitates a clear understanding of how each objective contributes to the overall strategic goals. It helps organizations align their efforts, prioritize initiatives, and focus on areas that drive the most value, resulting in better strategic alignment and value realization from the ERP transformation.",
+    "short_description": "Standardized and efficient platform implementation with industry data models aligned to KPIs and performance measurement with strategic alignment and value realization leveraging Data and AI.",
+    "use_case": "<p><span style=\"color:hsl(0, 0%, 0%);\">Build a data foundation with the outcome in mind. Start with business outcomes. Understand the key questions business leaders ask as they make decisions and the metrics they impact. Focus on building a structural data foundation. Prepare the necessary infrastructure, architecture, and critical data elements to allow reporting at speed and scale. Only after the outcomes and data needed have been identified, build the analytics models to test hypotheses and determine decision pathways. Test the models' predictions with business partners and iterate.</span></p>"
+  },
+  "contacts": {
+    "owner": "charles.dora@accenture.com",
+    "poc": "mona.kshirsagar@accenture.com;paul.d.prendergast@accenture.com",
+    "sponsor": "paul.d.prendergast"
+  },
+  "solutions": [
+    "finance-platform-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "f1ab4039-08a4-4a3a-9149-4f3bd5c9cf18"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "Smart Data Validator (SDV)",
+  "slug": "smart-data-validator-sdv",
+  "em_slug": "smart-data-validator-sdv",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ngnle0t2"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ngnle0t2"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "File to File Spark",
+    "Db to Db - Spark",
+    "Db to Db - Python"
+  ],
+  "description": {
+    "description": "Smart Data Transition Toolkit_x000D_\nEstablishes the entire data transition chain through modular approach catered by custom built accelerators. They are_x000D_\nPulse – Data Discovery_x000D_\nPerform discovery of the source database prior to migration _x000D_\nSmart Query Convertor – Code Conversion_x000D_\nAutomate conversion of source native queries to target format_x000D_\nSmart Schema Optimizer – Schema migration_x000D_\nAutomate your schema optimization prior to data migration_x000D_\nSmart Datawarehouse Mover – Movement of data warehouse_x000D_\nMigrate your DwH easily to your preferred cloud storage_x000D_\nSmart Data Lake Mover – Movement of big data_x000D_\nMigrate your On Prem Data Lake to Cloud native Data Lake_x000D_\nSmart Data Validator – Data reconciliation_x000D_\nValidate data of any two systems with ease",
+    "short_description": "Automated tool that accelerates post migration data reconciliation & validation process._x000D_\nSDV is cloud agnostic , light weight standalone accelerator that automates data validation post migration for database and file for  different source and target.",
+    "use_case": "This tool/utility has been running in production for two Tire1 Insurers. The biggest problem is solved for the operations team that it allows to view production logs using GW XCenter application UI. Provides the right set of pointers to find out the root cause of long running jobs. Helps to triage messaging issues."
+  },
+  "contacts": {
+    "owner": "rajeev.john@accenture.com",
+    "poc": "archana.a.premkumar@accenture.com;nitu.c.sharma@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "1ab6d279-5b02-442d-a90f-80ebf6b2c3bf"
+  }
+}

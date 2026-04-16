@@ -1,0 +1,48 @@
+{
+  "name": "mySecurity Diagnostic for Data",
+  "slug": "mysecurity-diagnostic-for-data",
+  "em_slug": "mysecurity-diagnostic-for-data",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_97v4a7jy"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/f5981e16-1d81-4da5-9ccd-a0cc7461e695"
+  },
+  "client_stories": [],
+  "benefits": [
+    "No cost option for clients to quickly mobilize the capability to achieve a quick and valuable outcome.",
+    "Identify sensitive data within a key data system to help enable any downstream security controls for proper protection.",
+    "Identify client data stores within client's cloud service provider environment to provide awareness of the client's data landscape.",
+    "Highlight risks within the data stores identified within the client's cloud service provider to enable remediation efforts to close security gaps."
+  ],
+  "description": {
+    "description": "The mySecurity Diagnostic for Data provides a no-cost option to the client that is powered by our ecosystem partner Securiti.ai. This capability can help identify data stores within the cloud environment, highlight potential risks that are tied to the identified data stores, and highlight where sensitive data is stored within a key data system. The diagnostic is meant to be a quick turnaround that can be enabled and completed within 10 days after the initial access is granted._x000D_\n_x000D_\nThe goal of the diagnostic is to quickly provide the client with a solution to help address these initial data challenges. Ideally, this will enable thoughtful discussion with the client that could lead to future transformation and run services.",
+    "short_description": "The mySecurity Diagnostic for Data provides a no-cost option to the client that is powered by our ecosystem partner Securiti.ai that can help catalog data stores within the cloud environment, highlight potential risks, and more.",
+    "use_case": "<p>Identifying data assets within client's cloud service provider that enables awareness of client's data landscape.</p><p>Identifying sensitive data within a key client system that can enable security controls for proper protection.</p><p>Identifying data assets that are publicly exposed to highlight the risk and enable remediation efforts to reduce data risk.</p><p>Identifying which security vulnerabilities to prioritize and close security gaps.</p><p>Understanding which compliance gaps should be addressed.</p>"
+  },
+  "contacts": {
+    "owner": "daniel.kendzior@accenture.com",
+    "poc": "anthony.russo@accenture.com;austin.n.browne@accenture.com;silke.t.larson@accenture.com;taylor.e.roth@accenture.com",
+    "sponsor": "daniel.kendzior"
+  },
+  "solutions": [
+    "cybersecurity",
+    "data-services",
+    "utilities-clean-energy-generation",
+    "utilities-smart-grid-of-the-future"
+  ],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified",
+    "version_uid": "9804a2e3-2142-4bd1-ba36-55d5e3cc7f74"
+  }
+}

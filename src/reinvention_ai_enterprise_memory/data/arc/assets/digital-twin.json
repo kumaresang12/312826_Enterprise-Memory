@@ -1,0 +1,30 @@
+{
+  "name": "Digital-twin",
+  "slug": "digital-twin",
+  "em_slug": "digital-twin",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Version 1.0 of the Digital Twin Project is a key milestone in core banking modernization. It creates a real-time digital replica of customer financial data, including detailed liabilities and assets, synchronized directly from the core banking system._x000D_\nThis version introduces decoupled domain data, enabling seamless and flexible customer journeys across digital channels. At its core, the system leverages a decoupler layer that delivers industry-standard, ready-to-use atomic APIs, ensuring faster integration, improved scalability, and a future-ready architecture.",
+    "short_description": "This version marks the beginning of core banking modernization, focusing on real-time digital replication of customer data. It includes detailed visibility into both liability and asset information, with live updates from the core banking system to e",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "srinivas.vadali@accenture.com",
+    "poc": "ankit.suneja@accenture.com;prantik.pancholi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "2ab5f5f8-7c92-43f7-a655-b81ab9635ca8"
+  }
+}

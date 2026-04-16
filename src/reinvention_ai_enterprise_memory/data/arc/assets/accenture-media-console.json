@@ -1,0 +1,52 @@
+{
+  "name": "Accenture Media Console",
+  "slug": "accenture-media-console",
+  "em_slug": "accenture-media-console",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "synopsformarketing-stage.accenture.com",
+        "url": "https://synopsformarketing-stage.accenture.com/apps/paid-media-hub/welcome"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "synops.accenture.com",
+        "url": "https://synops.accenture.com/HomePage"
+      }
+    ],
+    "microsite": "https://go.accenture.com/understandingS4M",
+    "additional_docs": "https://go.accenture.com/S4MInfoRequest"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Collaborative Workflow: AMC facilitates seamless collaboration among team members, enabling them to share insights, collaborate on strategies, and track progress in real-time. With centralized data and communication channels, AMC streamlines workflows and enhances team productivity.​",
+    "Data-Driven Insights: Harnesses the power of big data analytics to uncover valuable insights from millions of data points. By analyzing user behavior, market trends, and performance metrics, AMC identifies untapped opportunities and areas for improvement.",
+    "Personalized Recommendations: Through AI and machine learning algorithms, AMC provides personalized recommendations tailored to your specific objectives and target audience. Whether it's optimizing ad spend, refining audience targeting, or adjusting campaign messaging, AMC guides your decision-making process with actionable insights.​",
+    "Increases QA, performance and optimization on campaign management by reducing costs.",
+    "Continuous Innovation: Backed by Accenture's expertise in technology and digital transformation, AMC is constantly evolving with the latest advancements in AI, machine learning, and data analytics. With regular updates and enhancements, AMC stays ahead of the curve, helping you stay competitive in a rapidly changing digital landscape.​",
+    "Performance Tracking and Reporting: AMC offers robust performance tracking and reporting tools, providing visibility into the effectiveness of your media campaigns. With customizable dashboards and detailed analytics reports, AMC enables you to measure ROI, identify trends, and make informed decisions for future campaigns.​"
+  ],
+  "description": {
+    "description": "Accenture Media Console (AMC)  is an all-in-one planning, strategy, buying, and optimization platform for digital paid and ecommerce media. AMC is the software that connects human talent with cutting edge technology, using technology to push users to take action where their time will be most impactful.​_x000D_\n_x000D_\nUnderlying technology works behind the scenes analyzing millions of data points to identify opportunities to improve KPI performance at every touch point. Creating an intuitive experience for our users to leverage actionable AI/Gen-AI capabilities",
+    "short_description": "Accenture Media Console (AMC)  is an optimization and performance dashboard platform for budgeting, QA, bidding and metrics so we can automate all paid social, search, programmatic, and commerce campaigns in a single place.",
+    "use_case": "Enable client users to place work requests in to the Accenture team and track progress on these requests and collaborate on them in a single place. Work management of these requests using standard project templates and workflows in the backend by the Accenture team"
+  },
+  "contacts": {
+    "owner": "john.p.jablonski@accenture.com",
+    "poc": "bode.lee@accenture.com;elizabeth.eckard@accenture.com;marco.hernandez.a@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "83d19b38-eed4-433b-a231-49fad4ae5345"
+  }
+}

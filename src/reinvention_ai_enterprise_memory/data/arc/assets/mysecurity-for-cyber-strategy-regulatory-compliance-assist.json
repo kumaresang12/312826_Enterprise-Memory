@@ -1,0 +1,54 @@
+{
+  "name": "mySecurity for Cyber Strategy: Regulatory & Compliance Assist",
+  "slug": "mysecurity-for-cyber-strategy-regulatory-compliance-assist",
+  "em_slug": "mysecurity-for-cyber-strategy-regulatory-compliance-assist",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/a2e47e14-ef84-4803-90e3-c60176f53a39"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/c69b0635-30c6-4253-95e1-e44b06527995"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_d87a62no"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/1ad60b9a-3e93-4c73-8cab-23cc684b3c75"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Leverage horizon scanning to gain insights into control gaps, focus remediation activities  and ensure continuous compliance with regulatory obligations.",
+    "Develop a governance methodology based on the technology domain that enables the design of controls for both short-term and long-term benefits..",
+    "Ensure security controls are in sync with regulatory requirement through automated alignment with security frameworks and industry best practice.",
+    "Improve risk management through compliance automation, eliminating duplicated effort, control weakness and legal exposure.",
+    "Reduce the burden of regulatory overload, rising control-maintenance costs and likelihood of fines by unifying all regulatory obligations into one harmonized view."
+  ],
+  "description": {
+    "description": "Accenture's Cyber Regulatory AI Asset enables identification of applicable regulations, and maps them to existing frameworks for instant alignment. _x000D_\n_x000D_\nCompliance Automation:_x000D_\nHarness an AI engine to continuously ingest and harmonize hundreds of related standards,  regulations and laws such as HIPAA, GDPR, ISO 27001 and NIST CSF 2.0., simplifying the regulatory universe the client must adhere to and integrates it into the security assessment/landscape._x000D_\n_x000D_\nAI Driven Risk Framework:_x000D_\nGenerates tailored risk and control matrix with prioritized controls based on risk and asset categories, ensuring control adequacy & effectiveness across applications & infrastructure to identify and manage actual and hidden risks in control processes._x000D_\n_x000D_\nRegulatory Intelligence & Reporting:_x000D_\nCompiles regulatory gap analysis reports on controls misalignment with regulatory obligations, providing insights into the consequences of control failures. Develop a governance methodology based on the technology domain that enables the design of controls for both short-term and long-term benefits. ",
+    "short_description": "An AI solution that enables the alignment of multiple regulations, frameworks and standards such as HIPAA, GDPR, DORA, NIST CSF 2.0. Unifies compliance, cybersecurity, privacy, AI and data regulation, focusing on proactive risk management.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "gina.dollard@accenture.com",
+    "poc": "deepanker.a.mathur@accenture.com;devendra.awasthi@accenture.com;kerstin.daberkow@accenture.com;malu.septien.milan@accenture.com;sahil.mamgain@accenture.com;silke.t.larson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "94c47559-66cf-408e-b780-ab5c3aa1d4b7"
+  }
+}

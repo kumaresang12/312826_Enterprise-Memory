@@ -1,0 +1,52 @@
+{
+  "name": "Manufacturing Performance Assessment (MPA)",
+  "slug": "manufacturing-performance-assessment-mpa",
+  "em_slug": "manufacturing-performance-assessment-mpa",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa29DdzVmYXQ0TUFGbThiSmozemxtZGxkZ1BlMFE9PQ=="
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/0b069ed7-48cf-4452-be71-8f5038115703"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Develop a standardized set of processes and metrics across organization",
+    "Enable a mindset and culture of continuous improvement",
+    "Understanding facilities performance relative to close competitors",
+    "Compare performance between product lines/business units in organization",
+    "Drill down into performance gaps to identify areas for improvement"
+  ],
+  "description": {
+    "description": "Accenture’s Manufacturing Performance Assessment (MPA) is part of the Industry X suite of assessments and is focused on capturing a comprehensive view of a manufacturer’s operations, assessing current operational and digital performance, and serving as a key input to help clients identify improvements and achieve their strategic objectives. The assessment produces beneficial insights into several core manufacturing categories, allowing Accenture to provide clients with sound recommendations for future improvements and guidance on their digital and operational journeys. ",
+    "short_description": "Accenture's MPA tool assesses facility performance via an online survey, supporting informed decisions, achieving performance metrics & recognizing employee contributions. It covers safety, asset effectiveness, quality, efficiency, cost & delivery.",
+    "use_case": "<p>Intelligent Production Control, Reliable Operations, Digital Quality, Worker Productivity, Inventory Tracking and Management, Supply Chain Control Tower, Energy Management and Predictive Maintenance.</p>"
+  },
+  "contacts": {
+    "owner": "randy.perez@accenture.com",
+    "poc": "coty.nash@accenture.com;mario.f.diaz@accenture.com;satyavathi.narni@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "autonomous-supply-chain",
+    "connect-and-optimize-operations-for-energy",
+    "consumer-centric-supply-chain-ccsc-for-cg-s",
+    "customer-centric-supply-chain-ccsc",
+    "digital-production-and-operations",
+    "intelligent-asset-management",
+    "manufacturing-reinvention-for-industrials"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "e0c10a98-8dad-47b3-b015-113518007955"
+  }
+}

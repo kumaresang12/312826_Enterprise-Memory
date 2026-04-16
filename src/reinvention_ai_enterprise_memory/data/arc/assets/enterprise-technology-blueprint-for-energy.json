@@ -1,0 +1,50 @@
+{
+  "name": "Enterprise Technology Blueprint for Energy",
+  "slug": "enterprise-technology-blueprint-for-energy",
+  "em_slug": "enterprise-technology-blueprint-for-energy",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/3da4d6d2-3b14-40bf-b906-ecbd47378b2d"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhances sales & delivery team knowledge and support practitioners in building the skills in enterprise architecture which can help in technology transformation within industries and functions",
+    "Supports client conversation and helps in demand generation & sales by providing industry/function and technical insights highlighting technology trends impacting the clients and how enterprise architecture approach can support technology transformation",
+    "Enhances delivery quality and certainty through the use of standard frameworks developed and refined with latest research materials and from recent client engagements as practitioners gets a set of information at one place"
+  ],
+  "description": {
+    "description": "The Enterprise Technology Blueprint Assets, developed jointly by Technology Strategy & Advisory and Energy Industry practices, offer Oil & Gas (Upstream, Midstream, downstream, OFES), BioFuel, Hydrogen, and Geothermal energy clients a comprehensive framework to navigate the complexities of the rapidly evolving technological landscape. This blueprint combines Accenture's enterprise architecture expertise with deep industry knowledge, providing insights into the Energy industry context, key technology trends such as the adoption of digital twins, the integration of Artificial Intelligence (AI) and Internet of Things (IoT) for predictive maintenance, and the shift towards renewable energy sources and energy storage solutions. As Energy clients face challenges such as decarbonization and reducing carbon footprint, managing volatile commodity prices, ensuring operational safety and security, and navigating complex regulatory environments, this blueprint is particularly relevant. It includes guiding principles that serve as inputs for developing a future state reference architecture tailored to clients' needs, enabling them to address industry challenges such as optimizing asset performance, improving supply chain resilience, and leveraging data analytics for informed decision-making. This blueprint helps clients leverage technology to drive innovation, enhance operational efficiency, and stay competitive in a market characterized by rapid technological advancements and shifting business models.",
+    "short_description": "Enterprise Technology Blueprint for Energy gives the industry context,  latest challenges and technology trends, enterprise architecture approach with architecture framework & guiding principles with ecosystem partner overlay for the Energy industry.",
+    "use_case": "Enhances delivery quality and certainty through the use of standard frameworks developed and refined from Accenture experience."
+  },
+  "contacts": {
+    "owner": "andrew.g.long@accenture.com",
+    "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cloud-strategy-design",
+    "energy-enterprise-transformation-on-sap-technologies",
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Enterprise Technology Blueprints (ETB)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "59a51843-c06d-487a-bb83-ddd54b22c14c"
+  }
+}

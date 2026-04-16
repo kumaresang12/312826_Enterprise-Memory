@@ -1,0 +1,39 @@
+{
+  "name": "Health Provider's Bill Only Process",
+  "slug": "health-provider-s-bill-only-process",
+  "em_slug": "health-provider-s-bill-only-process",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/hierarchyv2.aspx?segmentid=235&techid=10004"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Bill-only requisitions can be used for items that are not procured through the usual process, with the flexibility to account for missed transactions._x000D_"
+  ],
+  "description": {
+    "description": "Bill-only requisitions can be used for items that are not procured through the usual process, with the flexibility to account for missed transactions._x000D_\n",
+    "short_description": "Bill-only requisitions can be used for items that are not procured through the usual process, with the flexibility to account for missed transactions._x000D_\n",
+    "use_case": "<figure class=\"table\"><table><tbody><tr><td>Bill-only requisitions can be used for items that are not procured through the usual process, with the flexibility to account for missed transactions.</td></tr></tbody></table></figure>"
+  },
+  "contacts": {
+    "owner": "himank.joshi@accenture.com",
+    "poc": "aman.patni@accenture.com;prachi.u.singh@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "9e981ca6-169f-47e9-821b-ecd38d4179db"
+  }
+}

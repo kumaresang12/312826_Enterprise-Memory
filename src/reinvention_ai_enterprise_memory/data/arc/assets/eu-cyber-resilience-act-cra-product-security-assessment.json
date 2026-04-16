@@ -1,0 +1,39 @@
+{
+  "name": "EU Cyber Resilience Act (CRA) Product Security Assessment",
+  "slug": "eu-cyber-resilience-act-cra-product-security-assessment",
+  "em_slug": "eu-cyber-resilience-act-cra-product-security-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaaklRdXZhVmRhOGx1UXd5Y3o4WXVwRjJod0pMQjRLOXYrU2U="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Rapid assessment of client product development process to determine program gaps and deficiencies to address that are necessary to fulfill CRA 1.0 requirements for self-attestation or  third-party conformity"
+  ],
+  "description": {
+    "description": "Version 1.0.0 of this diagnostic enables authorized Accenture Product Security delivery teams to evaluate the alignment and maturity of a client’s product security program, connected product, and those required practices necessary to fulfill the 2024 European Union (EU) Cyber Resilience Act (CRA) requirements.  This rapid approach analyzes key aspects of the client’s current product security program executed processes as part of their product development lifecycle for completeness, quality, and efficacy.  This tool is developed using Accenture-specific product security frameworks and maturity scoring model that operate in concert with CRA’s documented vendor requirements as applied to product vendors and connected products within scope of the CRA.  The assessment report output summarizes overall results, including relevant CRA-gaps and deficiencies, as alignment or maturity scores, enabling the ACN assessor to deliver consultative guidance to the client for how to fulfill the CRA.",
+    "short_description": "Version 1.0.0 of this diagnostic enables ACN Product Security delivery teams to evaluate alignment and maturity of a client’s product security program, connected product, and SDL processes to the 2024 European Union (EU) Cyber Resilience Act (CRA).",
+    "use_case": "<p>This product security program diagnostic is typically initiated by Product Security Officers and their shared product security services staff who seek a rapid determination of their company’s product security program alignment or readiness to fulfill the EU CRA requirements as imposed onto connected product vendors. &nbsp;This includes product categorization as a Default product to which the client can self-assess to CRA requirements, and Cateogry I, II&lt; Highly Critical product categories that will require clients to obtain third-party recognition for CRA conformity. &nbsp;This diagnostic can be executed by authorized Accenture Product Security delivery teams to address client requests for evaluation of CRA alignment, or the company’s readiness to pursue CRA conformity certification from an authorized third party.&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "amber.burke@accenture.com",
+    "poc": "bradford.hegrat@accenture.com;douglas.r.wylie@accenture.com;g.a.manikumar@accenture.com;gonzalo.e.onorati@accenture.com;jens.siecke@accenture.com;lucas.nicolussi@accenture.com;p.marin.fernandes@accenture.com;tushar.shukla@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "b2fd9cb4-c30c-4baf-ad01-4ef2ffd7093c"
+  }
+}

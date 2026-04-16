@@ -1,0 +1,48 @@
+{
+  "name": "Data Quality Accelerator (DQA)",
+  "slug": "data-quality-accelerator-dqa",
+  "em_slug": "data-quality-accelerator-dqa",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "g648bde09e4e1ce-idmadbdeploy.adb.us-ashburn-1.oraclecloudapps.com",
+        "url": "https://g648bde09e4e1ce-idmadbdeploy.adb.us-ashburn-1.oraclecloudapps.com/ords/r/cc_conversion/dqa08292025"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/c5e8d61b-3fb6-45a6-8d76-218595f9c2f9"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/25824590-14eb-4f3b-a6d3-f4026aa07e0e"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Improved Data Quality: Tools can detect anomalies, errors, or inconsistencies within datasets",
+    "Cost Efficiency:  Reduced manual effort by automating the process of data analysis and profiling",
+    "Data Optimization and Enrichment: Profiling tools can identify gaps in data and help in enhancing it by suggesting external data sources for enrichment"
+  ],
+  "description": {
+    "description": "A cloud-based tool that discovers data quality issues with the help of built-in data profiling capabilities, assisting clients in preparing their data for cloud transformation. It helps generating raw data quality output for further analysis.",
+    "short_description": "A cloud-based tool that discovers data quality issues with the help of built-in data profiling capabilities, assisting clients in preparing their data for cloud transformation.",
+    "use_case": "<p>Intelligent Data Platform tool accelerates the process of identifying what the existing data landscape looks like, identifies actions that can be taken to improve the quality of data and lay a strong foundation that is required for successful transformational cloud programs.<br>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "irister.javel@accenture.com",
+    "poc": "jose.l.ngo.jr@accenture.com;patrick.n.s.foronda@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "db1b0a5e-f978-43cf-b9bf-70e52588630d"
+  }
+}

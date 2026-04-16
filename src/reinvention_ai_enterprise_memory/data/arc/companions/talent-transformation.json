@@ -1,0 +1,431 @@
+{
+  "slug": "talent-transformation",
+  "name": "Talent Transformation",
+  "uid": "0e12297b-1de0-4f44-b948-b59afcbb6c36",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/0e12297b-1de0-4f44-b948-b59afcbb6c36/preview-briefcase?mode=reader",
+  "last_modified": "2025-02-17",
+  "journey_title": "Talent Transformation",
+  "industries": [
+    "Cross Industry"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy"
+  ],
+  "offerings": [
+    "Talent Transformation"
+  ],
+  "experts": [
+    "emily.woollaston@accenture.com",
+    "rebecca.g.jones@accenture.com",
+    "dannetta.bland@accenture.com",
+    "ian.r.renner@accenture.com",
+    "shameek.a.bose@accenture.com",
+    "jessica.lipman@accenture.com",
+    "chris.r.churchill@accenture.com",
+    "kayzeen.kepadia@accenture.com",
+    "richard.p.bogusz@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/0e12297b-1de0-4f44-b948-b59afcbb6c36/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Accenture&nbsp;Pulse Survey Analysis 2024",
+      "url": "https://kxdocuments.accenture.com/contribution/cb207cd3-eca0-4177-89d7-3cdec4ea9356",
+      "source": "STCSuite"
+    },
+    {
+      "title": "Future Tech Workforce Roles",
+      "url": "https://kxdocuments.accenture.com/contribution/e5dfa813-9f55-42f7-971f-12e24840e0a2",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Accenture\nNamed a leader in The Forrester Wave: WORKDAY Services, Q2 2024",
+      "url": "https://kxdocuments.accenture.com/contribution/08409649-e185-45e6-b062-6d675059052b",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Accenture Skills Accelerator, Powered by Workday",
+      "url": "https://kxdocuments.accenture.com/contribution/66a27f69-d938-45f2-b46a-e9d43340528a",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 8,
+    "by_category": {
+      "Foundation Assets": 1,
+      "Solution Specific Assets": 7
+    },
+    "genai_count": 5,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "Talent Acquisition Maturity Assessment",
+      "uid": "05df12ae-6405-4900-bb44-6aac17c9cfa6",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Talent Transformation"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/Gallery?group=27&item=FA49738E-B4C5-48EF-B7BF-AAA954B99467",
+        "Stage O Deck": "https://kxdocuments.accenture.com/contribution/a1625b5e-4482-41a9-8862-e8f22dd0796f"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa05sdy9IbWRLNGx1UXhnL1Jkc29SNjZKZDk1V0tSbXRJMjg="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/a1625b5e-4482-41a9-8862-e8f22dd0796f"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bianca.wruck@accenture.com",
+        "poc": "alexis.mulcahy@accenture.com;g.a.manikumar@accenture.com;jada.a.green@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AI Navigator",
+      "uid": "48136e57-1874-4003-be05-02e921c522f9",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": true,
+      "offerings": [
+        "Talent Transformation"
+      ],
+      "links": {
+        "Asset URL": "https://ainavigator.accenture.com/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "ainavigator.accenture.com",
+            "url": "https://ainavigator.accenture.com"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "amar.bafna@accenture.com",
+        "poc": "abhijith.y.k@accenture.com;dharmesh.r.patel@accenture.com;manas.s.shah@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture LearnVantage Platform",
+      "uid": "b8cc36b0-3c6d-489a-b2f6-5f698290659e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": true,
+      "offerings": [
+        "Talent Transformation"
+      ],
+      "links": {
+        "AI Academy": "https://ainavigator.accenture.com/chat-interface/aiacademy"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "learnvantage-demo.accenture.com",
+            "url": "https://learnvantage-demo.accenture.com/landing/main"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_i0vvrkrp"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/07d8e97b-cb0e-45b9-acb2-19c8afe8dea3",
+        "press_release": "https://reinventionconsole.accenture.com/ter/overview?indSegmentID=MDliZWI2YzMtMmYzMy00ZDRjLWFkZDctYWE0MjI0M2U0N2U3&Source=S25vd2xlZGdlIEdyYXBo"
+      },
+      "client_stories": [
+        {
+          "client_name": "Generali Insurance",
+          "title": "Generali Insures a Future-Ready Workforce with Today’s Learning",
+          "description": "Accenture LearnVantage helped global insurer Generali, overcome reactive talent development and urgent training needs . We built a Digital Learning Factory and deployed a new platform/app . This fostered continuous learning, achieving 100% participation and 32.7 training hours per employee in 2024, filling skill gaps and unlocking career growth.",
+          "url": "https://kxdocuments.accenture.com/contribution/6f6cdac9-dec9-4861-b836-199ee029c2fd"
+        },
+        {
+          "client_name": "Global Energy Leader",
+          "title": "How A Global Energy Leader is Unlocking Data Potential with Talent-led Reinvention",
+          "description": "A global energy leader upskilled its workforce in data analytics through a Accenture LearnVantage (Udacity). This program improved skill proficiency, saving graduates 2.5 hours daily and enabling strategic work. The initiative doubled investment, boosted efficiency, and plans future integration of generative AI for continued learning.",
+          "url": "https://kxdocuments.accenture.com/contribution/d25d5f67-7798-4c8c-b140-d045ebe358b1"
+        },
+        {
+          "client_name": "HP Inc",
+          "title": "Inside HP’s Global Sales University: How we reinvented training to gear a future-ready sales force",
+          "description": "HP launched HP University (HPU) to upskill sales teams and partners. Working with Accenture LearnVantage, HP developed consistent, customized learning content, moving away from generic models . This collaboration led to a 33% increase in trained reps, 198% more trained partners , a 7% rise in quota attainment , and 25% cost savings .",
+          "url": "https://kxdocuments.accenture.com/contribution/0e983dd1-f72d-47c5-84e2-8a1b30231d4e"
+        }
+      ],
+      "contacts": {
+        "owner": "swati.c.sharma@accenture.com",
+        "poc": "samantha.t.kirkland@accenture.com;umananda.hegde@accenture.com;victoria.papalian@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Talent Transformation"
+      ],
+      "links": {
+        "Demo Url": "https://mediaexchange.accenture.com/media/t/1_rh4mn7iy",
+        "Stage O Deck": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Talent Transformation"
+      ],
+      "links": {
+        "Demo Url": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Stage O Deck": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Reinvention Navigator",
+      "uid": "0ee04441-b9fb-4b92-8a16-8a45336a639e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Talent Transformation"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/b1e307c8-ee90-4483-abb3-65e2ef0f749e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/1fc77061-8e8d-4372-a639-e55e87debdbc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/f9eaf107-5fea-4879-8c14-10c5c187de4d"
+          },
+          {
+            "label": "reinvention-navigator-demo.accenture.com",
+            "url": "https://reinvention-navigator-demo.accenture.com/insights-dashboard"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_82jkzytv"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/31e0336a-f62c-4293-b393-745e35f85900",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/cfc555e5-2e78-42c2-b41a-83d32340e3d2",
+        "additional_docs": "https://collections.accenture.com/collections/025866cd-cb4e-4047-aaf4-18084085b372?tagText=Training"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "jeffson.dsouza@accenture.com",
+        "poc": "alexander.schaper@accenture.com;dipak.prasad@accenture.com;kathy.h.krumpe@accenture.com;veronica.giuliani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": true,
+      "offerings": [
+        "Talent Transformation"
+      ],
+      "links": {
+        "Demo Url": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage O Deck": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "People & Culture Navigator (YSCQ)",
+      "uid": "bb4f828e-d5d0-4122-87cf-57e5755f4802",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Talent Transformation"
+      ],
+      "links": {
+        "YSCQ Login": "https://kxdocuments.accenture.com/contribution/0e67e52f-eb78-4f89-84f9-60bdc8daeca6"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_g4i0z7dv"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/sites/YSCQ/SitePages/WelcomeKnowledge-Network.aspx"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/0e67e52f-eb78-4f89-84f9-60bdc8daeca6",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/10eafcf4-40c4-4ae4-8f16-674c4f87d2d9"
+      },
+      "client_stories": [
+        {
+          "client_name": "Driving Impact",
+          "title": "Client Stories",
+          "description": "We have collated a range of client examples.  Follow the link below to access these in our knowledge network.",
+          "url": "https://ts.accenture.com/sites/YSCQ/SitePages/Client-Value.aspx"
+        }
+      ],
+      "contacts": {
+        "owner": "tom.gibbs@accenture.com",
+        "poc": "l.butterworth@accenture.com;lucy.cade@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

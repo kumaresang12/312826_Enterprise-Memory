@@ -1,0 +1,30 @@
+{
+  "name": "Aseet test",
+  "slug": "aseet-test",
+  "em_slug": "aseet-test",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "For testtetetreetewrtewtwttuoiupof;wej;j;oi;oikfwe;ofkopwekfopwerkfo;wefko;wejfwo;ejfw;oefjwo;efjkw;o",
+    "short_description": "For testtetetreetewrtewtwttuoiupof;wej;j;oi;oikfwe;ofkopwekfopwerkfo;wefko;wejfwo;ejfw;oefjwo;efjkw;o",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "s.p.bhattacharya@accenture.com",
+    "poc": null,
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Intelligent Engineering and Manufacturing Platform",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "af7d5eae-99d5-4b83-ba26-01f07b59b408"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Customer Data Maturity Assessment",
+  "slug": "customer-data-maturity-assessment",
+  "em_slug": "customer-data-maturity-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajlsdFBPV0Fkd3F1UXc1UGJaaUFQcWszWjBMSDZZeEsrdEM="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "WHEN IS IT USED?_x000D_\nDuring the feasibility and readiness assessment phase - to assess the 'as-is' stage of client and plan the course of action for data-led transformation and offer recommendations for next steps._x000D_\n_x000D_\nWHO IS IT MEANT FOR?_x000D_\nClient account leads Song account Leads Clients"
+  ],
+  "description": {
+    "description": "Customer Data Maturity assessment accelerator evaluates the as-is state of organizations w.r.t. usable data signals and corresponding attributes, that drive the data monetization journey. The assessment rests on 5 key enablers that set the foundation for data maturity: Data Collection, Consent Management, Data Storage, Data Fields, Data Attributes and Customer Identification. Based on the input scores for each assessment question, a final score is calculated, which categorizes the client in Bronze, Silver, Gold, Diamond, and Platinum categories",
+    "short_description": "Customer Data Maturity assessment accelerator evaluates the as-is state of organizations w.r.t. usable data signals and corresponding attributes, that drive the data monetization journey. ",
+    "use_case": "<p>WHEN IS IT USED?</p><p>During the feasibility and readiness assessment phase - to assess the 'as-is' stage of client and plan the course of action for data-led transformation and offer recommendations for next steps.</p><p>WHO IS IT MEANT FOR?</p><p><span style=\"background-color:rgba(191,191,191,0.2);\">Client account leads</span> <span style=\"background-color:rgba(191,191,191,0.2);\">Song account Leads</span> <span style=\"background-color:rgba(191,191,191,0.2);\">Clients</span></p>"
+  },
+  "contacts": {
+    "owner": "neeraj.a.singhal@accenture.com",
+    "poc": "anusha.azees@accenture.com;g.a.manikumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "56849404-e2f3-452b-95c8-9e7f270a0fce"
+  }
+}

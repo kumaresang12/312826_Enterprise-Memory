@@ -1,0 +1,60 @@
+{
+  "name": "Controllers Cockpit",
+  "slug": "controllers-cockpit",
+  "em_slug": "controllers-cockpit",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "analyticsapps.accenture.com",
+        "url": "https://analyticsapps.accenture.com/Pages/appdetails.aspx?Name=Controllers%20Cockpit"
+      },
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/groups/me/reports/24e60cce-8a40-4b05-8fad-af05cf326a4c/ReportSection?ctid=e0793d39-0939-496d-b129-198edd916feb&experience=power-bi&bookmarkGuid=a15db1dd-dbab-475f-acfc-15f0a3218eaa"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_vuc8mlah"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/430e2bf5-5396-4ccd-bbe5-0cbca972ddd4"
+  },
+  "client_stories": [
+    {
+      "client_name": "Close Status Module",
+      "title": "Improved on time Close",
+      "description": "Automated Centralized Consolidated view of Month End Close Activities",
+      "url": "https://kxdocuments.accenture.com/contribution/02f6c0fa-485c-4a3b-b51a-244f3e67dd65"
+    }
+  ],
+  "benefits": [
+    "Bringing standardization & flexibility in Variance analysis reporting by  85-90%",
+    "On Time Close by 85-90%",
+    "On Time Reconciliations by  90-95%",
+    "Improvement in Journal Entries processed during peak Close period by 85- 90%"
+  ],
+  "description": {
+    "description": "Controller Cockpit is an Integrated platform built on top of diverse systemsto provide structure to huge amount of data to enable faster decision making_x000D_\n_x000D_\nMajor Modules in the for Controllership Teams - Month End Close(MEC), Flux  Analysis for Balance Sheet and Profit and Loss _x000D_\n_x000D_\nClose Module pulls data from Task Management module and gives us real time of MEC status at a given point of time and thus helping teams to take decisions on tasks that are delayed_x000D_\n_x000D_\nFlux Analysis module helps Controllers perform Real time analysis of P&L to capture missing entries and monitor accoutns with highest Variance_x000D_\n_x000D_\nReconciliation module helps Controllers track reconciliations, predict High Risk Accounts, Track Open Items and thus reduce exposure ",
+    "short_description": "Controller Cockpit tool helps Finance Teams manage the entire Month End close process starting from Month Close, Performing Flux Analysis for Balance Sheet/ P&L and  tracking Reconciliations and KPI's ",
+    "use_case": "<p><span style=\"color:black;\"><strong>1.&nbsp;&nbsp;</strong> <strong>Close Management</strong> Module pulls data from Task Management module and gives us a view of what’s the overall completion % , where the bottlenecks are in the process and where are we in terms of overall milestones perspective</span></p><p><span style=\"color:black;\"><strong>2. &nbsp; Flux Analysis</strong> module enables continuous monitoring to understand account balance movements for different periods, regions, business lines. It automates variance calculation which </span>helps to identify unusual fluctuations. Team is able to manage by exception rather than wasting time and effort on non-value adding tasks</p><p><strong>3.</strong>&nbsp;<span style=\"color:black;\"><strong> &nbsp;Balance Sheet Analyzer module - </strong>Standard list of indicators to identify accounts with highest risk in Balance Sheet embedded in the solution. This helps in proactively identifying accounts which can cause exposure on the Balance Sheet</span></p>"
+  },
+  "contacts": {
+    "owner": "kapil.birla@accenture.com",
+    "poc": "mayank.ac.jain@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "433ed514-6912-49e2-a6e8-a0e664dab6bb"
+  }
+}

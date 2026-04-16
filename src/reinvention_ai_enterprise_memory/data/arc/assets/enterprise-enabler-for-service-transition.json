@@ -1,0 +1,52 @@
+{
+  "name": "eNterprise Enabler for Service Transition",
+  "slug": "enterprise-enabler-for-service-transition",
+  "em_slug": "enterprise-enabler-for-service-transition",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_7wl3ssu2"
+      },
+      {
+        "label": "synops-nest.accenture.com",
+        "url": "https://synops-nest.accenture.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_7wl3ssu2"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/08e3ec50-a77b-4f81-b10a-d75635196720"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Automated Process",
+    "Process Effectiveness",
+    "User Experience"
+  ],
+  "description": {
+    "description": "Client delight: Best in class methodology, with robust and outcome- oriented processes_x000D_\n_x000D_\nAutomation: Structured user forms, seamless integration, loaded with features & functionalities, and data analytics_x000D_\n_x000D_\nCloud computing: To better scale and manage multiple clients and enhance collaboration with other teams and clients_x000D_\n_x000D_\nPersona-based reporting: Simplification, consolidation, tracking, monitoring and reporting_x000D_\n_x000D_\nEnhanced UI: User friendly UI, to eliminate repetitive work and to improve user experience & navigability",
+    "short_description": "NEST (eNterprise Enabler for Service Transition) is an intelligent automation platform that integrates Transition assets, methods, and tools to enable highly productive transition programs. For BPS Transition, we will be utilizing the major component",
+    "use_case": "<ul><li>Integrates all workstreams through common platform</li><li>Connects proven industry standard assets and tools</li><li>Promotes higher productivity and quality - eliminates repetitive work and improve decision making through action driven dashboards</li><li>Provides Transparent execution. Easy to use internal and external status reporting with analytics</li><li>Adds Client value creation (ability to produce deep insights into patterns &amp; trends)</li><li>Seamless execution of transition from sales thru to delivery</li></ul>"
+  },
+  "contacts": {
+    "owner": "anirban.b.mukherjee@accenture.com",
+    "poc": "anantha.krishna@accenture.com;samrat.a.mandal@accenture.com;s.gururaj.ghatge@accenture.com;shubankar.dutta@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "970486b9-960a-4235-8952-65e72828320f"
+  }
+}

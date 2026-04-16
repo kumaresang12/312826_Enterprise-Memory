@@ -1,0 +1,39 @@
+{
+  "name": "Retail Cost Analyzer",
+  "slug": "retail-cost-analyzer",
+  "em_slug": "retail-cost-analyzer",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0Zud2ZhVGNONG11UXdPS2Y5c0VxU3NvQ3BNMjNSQVFmd2I="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Use the assessment to capture a view of the client's performance across COGS and SG&A metrics and suggest value realization areas. This questionnaire-based tool helps clients identify improvement opportunities and compare performance against industry benchmarks. Typical engagements are X weeks and $Y value."
+  ],
+  "description": {
+    "description": "View the performance of Accenture clients with respect to industry benchmarks to identify value opportunities in Cost and Productivity improvement. Results are available across COGS and SG&A metrics at level of Geography, Retailer type and Revenue band.",
+    "short_description": "View the performance of Accenture clients with respect to industry benchmarks to identify value opportunities in Cost and Productivity improvement.",
+    "use_case": "<p><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">View the performance of Accenture clients with respect to industry benchmarks to identify value opportunities in Cost and Productivity improvement. Results are available across COGS and SG&amp;A metrics at level of Geography, Retailer type and Revenue band. Use the assessment to capture a view of client’s performance across COGS and SG&amp;A metrics and suggest appropriate value realization areas for the client. The assessment is a questionnaire-based evaluation tool that helps clients to identify opportunities for improvement and view the performance against industry benchmarks. Typical engagements are X weeks and $Y value.</span></p>"
+  },
+  "contacts": {
+    "owner": "kapil.c.goyal@accenture.com",
+    "poc": "g.a.manikumar@accenture.com;satish.rammoorthi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "8f8308eb-41ca-4451-a305-6dffde9cd65d"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Intelligent Cloud Configurator",
+  "slug": "intelligent-cloud-configurator",
+  "em_slug": "intelligent-cloud-configurator",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_o06nbl15"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduces the configurations timeline when compared to manual efforts",
+    "Increased accuracy- Avoids manual errors"
+  ],
+  "description": {
+    "description": "With this version, ICC would demonstrate end to end flow: Upload AP322 configuration workbook from ICC UI, BOT will trigger and complete the configuration. Modules covered as part of this release: General Ledger, Cash Management and Accounts Receivable.",
+    "short_description": "With this version, ICC would demonstrate end to end flow: Upload AP322 configuration workbook from ICC UI, BOT will trigger and complete the configuration. ",
+    "use_case": "<p>Automated tool for an end-to-end Oracle Cloud configuration with limited human intervention</p>"
+  },
+  "contacts": {
+    "owner": "varsha.x.verma@accenture.com",
+    "poc": "camille.v.reyes@accenture.com;madhuri.chinta@accenture.com;mauwi.villar@accenture.com;shailesh.shashi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "0adb0acd-391f-4b44-994c-3f4d1cd5eb68"
+  }
+}

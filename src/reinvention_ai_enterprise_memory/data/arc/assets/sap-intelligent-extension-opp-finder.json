@@ -1,0 +1,45 @@
+{
+  "name": "SAP Intelligent Extension Opp Finder",
+  "slug": "sap-intelligent-extension-opp-finder",
+  "em_slug": "sap-intelligent-extension-opp-finder",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/ed61f0c6-06b3-4bbb-954b-8a9d7e9e67b7"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_a21e4ws3"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Leverage IEOF tool to understand digital decoupling candidates based on existing technical debt of ABAP based custom code RICEFW"
+  ],
+  "description": {
+    "description": "IEOF leverage engine to scan custom code and identify RICEFW based on scan , propose extensibility options (side by side, In-App or classical) based on decoupling factors of scan custom code.",
+    "short_description": "SAP Intelligent Extension Opp Finder- An new innovation to analyze existing custom developments and assess which ones are candidates for transposition to BTP and candidates for digital decoupling.",
+    "use_case": "<p>As SAP push for \"clean core\", clients want to understand current opportunities and explore existing system custom code &nbsp;that can be moved to side by side on BTP.&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "baljit.malhotra@accenture.com",
+    "poc": "a.shar@accenture.com;jignasa.desai@accenture.com;mani.gupta@accenture.com",
+    "sponsor": "baljit.malhotra"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "e988c498-e7a8-44a7-8b3a-fa6cbfe52631"
+  }
+}

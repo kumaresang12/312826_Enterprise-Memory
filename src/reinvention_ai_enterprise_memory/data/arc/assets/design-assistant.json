@@ -1,0 +1,42 @@
+{
+  "name": "Design Assistant",
+  "slug": "design-assistant",
+  "em_slug": "design-assistant",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "myoffice.accenture.com",
+        "url": "https://myoffice.accenture.com/:v:/g/personal/aarti_shesh_accenture_com/EUIu_tcONkJOkKISpzbdgXEB-t68-7lQ8koxwt9gnroozw?e=dYWsnQ"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Decreasing number of non-conformities on aircraft during the production phase.",
+    "Significant effort, lead time and cost reduction for routine activities during 3D design.",
+    "Up to 30% increased quality of design processes through automation",
+    "Increased usability as can be implemented on different projects with few changes in template, provided digital data is available."
+  ],
+  "description": {
+    "description": "The Design Assistant is an innovative model-based engineering solution that harnesses the power of AI technology and text analytics algorithms to deliver an Assistant solution which supports designers during routine design activities._x000D_\n",
+    "short_description": "The Design Assistant is an innovative model-based engineering solution that harnesses the power of AI technology and text analytics algorithms to deliver an Assistant solution which supports designers during routine design activities._x000D_\n",
+    "use_case": "<ul><li>Supports activities of the structural design solution</li><li>eg. features design, fasteners, standard parts etc.</li></ul>"
+  },
+  "contacts": {
+    "owner": "lucas.kempe@accenture.com",
+    "poc": "aarti.shesh@accenture.com;anja.delfabbro@accenture.com;jana.roerup@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "b275b00f-d3c8-4413-8613-e55b297a386e"
+  }
+}

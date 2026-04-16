@@ -1,0 +1,40 @@
+{
+  "name": "ZCFIRE AIF Error Tracking Tool",
+  "slug": "zcfire-aif-error-tracking-tool",
+  "em_slug": "zcfire-aif-error-tracking-tool",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:f:/r/sites/InternationalFlavorsandFrangrances/Shared%20Documents/AO%20IFF/18%20CFIN%20AMS%20Contract/ZCFIRE?csf=1&web=1&e=2ckbeR"
+      }
+    ],
+    "product_roadmap": "https://ts.accenture.com/:f:/r/sites/InternationalFlavorsandFrangrances/Shared%20Documents/AO%20IFF/18%20CFIN%20AMS%20Contract/ZCFIRE?csf=1&web=1&e=2ckbeR"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Key Deliverables – ZCFIRE Automation_x000D_\nAutomated AIF Error Extraction:_x000D_\nImplementation of ZCFIRE program to automatically extract AIF error logs from LP1, PR1, and Oracle systems._x000D_\nALV-Based Output Generation:_x000D_\nConsolidated error data presented in ALV report format with filtering, sorting, and export capabilities for user-friendly analysis._x000D_\nReduced Manu"
+  ],
+  "description": {
+    "description": "ZCFIRE is an automation tool developed to streamline the extraction, monitoring, and management of AIF errors across ECC source systems and Oracle environments._x000D_\nPreviously, this process required over three hours of manual effort daily to execute reports, classify errors, and distribute updates._x000D_\nWith ZCFIRE, the process is now fully automated:_x000D_\nThe tool extracts AIF errors in ALV format, enabling users to easily filter, sort, and analyze data._x000D_\nExtracted information is stored in SAP table CFIN_RPT_DATA, supporting Weekly Status Reports (WSR) and Monthly Service Reports (MSR)._x000D_\nThe tool automatically assigns errors to respective AMS teams for review, ensuring faster visibility and response._x000D_\nIt also triggers automated email notifications to AMS users whenever new errors are generated, improving overall responsiveness and accountability._x000D_\nBy automating this workflow, ZCFIRE has significantly reduced manual intervention, improved accuracy, and accelerated error tracking and resolution cycles across systems.",
+    "short_description": "ZCFIRE automates AIF error extraction from LP1, PR1, and Oracle systems in ALV format, reducing manual effort, improving accuracy, and enabling faster error tracking, reporting, and resolution.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "vikas.khurana@accenture.com",
+    "poc": "anwar.babu.dudekula@accenture.com;s.bindela@accenture.com;s.ramanujam.nanduri@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "bccc2411-ffa3-4dfb-8552-c130e18f7092"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "name": "SynOps Intelligent Technical Repair Assistance Platform",
+  "slug": "synops-intelligent-technical-repair-assistance-platform",
+  "em_slug": "synops-intelligent-technical-repair-assistance-platform",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ixrepairassist-uat.accenture.com",
+        "url": "https://ixrepairassist-uat.accenture.com/"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/83c8c39d-e5c8-4805-95e9-4b136130babc"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/94691b19-f804-4799-8d4d-0349f28b5200"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_jfddjiu4"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/83c8c39d-e5c8-4805-95e9-4b136130babc"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Virtual Agent prevents ticket opening by guiding the technician",
+    "Effort and cost saving to operate Level 1 technical support",
+    "Automates resolution of complex repair assistance requests",
+    "Reduces Level-2 support ticket resolution timing"
+  ],
+  "description": {
+    "description": "SynOps for Technical Repair Assistance re-invents the L1 support for technicians facing complex product repair or maintenance, by transforming from «resolving a repair assistance request» to «providing automated & proactive repair solutions»._x000D_\n_x000D_\nIt operates 3 levels of acceleration:_x000D_\n1-\tTicket similarity: leverage similar closed tickets to speed-up and automate 40% of the technician requests_x000D_\n2-\tTicket enrichment: correlate relevant information to speed-up the ticket resolution by Level-2 support and reduce back & forth exchanges between Level-2 support and the technician by 50%_x000D_\n3-\tVirtual Assistant to guide the dealer in new problem resolution path and avoid 30% of the technician tickets_x000D_\n_x000D_\nThe main modules are :_x000D_\n1- Keyword-based search on “structured” document and on closed tickets_x000D_\n2- Centralization of tickets with a structured language agnostics database _x000D_\n3- Automated data correlation to suggest repair solutions: Service news/Service Bulletins integration and Claim data integration _x000D_\n4- A Fault–Diagnosis–Solution linkage:  Explosion of cluster leverage full diagnosis database; ML approach to manage correlation and continuous improvements_x000D_\n5- Automated digital assistance to automate 40%+ of the requests_x000D_\n6- Digital job cards creation: Real time vehicle instruction to Dealer and auto-claim creation (automatic paid)",
+    "short_description": "When a Technician needs to maintain or repair a product, in 5 to 10% of the cases the issue is complex and he/she needs to ask support to the product OEM._x000D_\nThis assets re-invents the product L1-support process with AI and ML.",
+    "use_case": "In 5 to 10% of the repair and maintenance operations, the technician is facing a complex operation and needs to ask support to the OEM. At global scale for an automotive OEM, this can represent more than 3,000 support requests for complex repair every day, in multiple languages, across multiple product platforms, and requires hundreds of specialists to process the level 1 support associated. _x000D_\nSynOps for Technical Repair Assistance re-invents this process, combining the power of AI/ML and human specialists to capitalize knowledge across the company, assist and automate operations, reduce the time-to-find a solution and significantly reduce the human effort required._x000D_\n_x000D_\n"
+  },
+  "contacts": {
+    "owner": "robert.pavkovic@accenture.com",
+    "poc": "alberto.cornelio@accenture.com;arun.viswanath@accenture.com;milind.p.kharat@accenture.com;rajesh.c.murugesan@accenture.com;sowmya.puttaiah@accenture.com;tushar.abhay.pandey@accenture.com;vinod.babu.perika@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "6234b04f-b892-45f9-a8a8-c7beb6398874"
+  }
+}

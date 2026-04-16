@@ -1,0 +1,43 @@
+{
+  "name": "AEMP - Accenture eMobility Platform",
+  "slug": "aemp-accenture-emobility-platform",
+  "em_slug": "aemp-accenture-emobility-platform",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/Contribution/8f19ae26-e92a-492a-91cd-9b3f5e2593c9"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Modular Platform",
+    "Multi-Cloud-native",
+    "Certified (OCA, Hubject, Girève)",
+    "Ready-to-reuse (AWS flavor)",
+    "Based on Open Standards"
+  ],
+  "description": {
+    "description": "As it’s expected that the number of EVs will skyrocket in the coming years, driven by growing demand, increased affordability and government incentives, the mobility market needs to prepare itself for this electrification wave considerably fast. Automotive, Energy and Utilities are converging to address this market demand. Charge Point Operators across Europe want to roll out in no time charging systems that enables the charging experience for their stakeholders. eMobility Service Providers too are rapidly answering the growing demand of their audience on charging opportunities. Providing a 360 charging experience to the client wherever, whenever has become the standard. The Accenture eMobility Platform (AEMP) can enable this shift to eMobility in a 100% customized and controllable context without losing cost and time to market out of sight. The Accenture eMobility Platform is a modular platform based on an AWS eMobility architecture framework, easily to be pivoted to any cloud platform. It provide an inhouse built white label app and eMSP & CPMS operations platform covering the needs of EV drivers & EV operation managers.",
+    "short_description": "Mobility X (MX) mission is to support mobility clients in the design and operation of new business models, agile service development and engineering services for software-defined vehicles. ",
+    "use_case": "Mature Use Cases - Private Charging (B2C), Public Charging (B2C), Corporate Charging (B2B2C), Control Tower (B2B)"
+  },
+  "contacts": {
+    "owner": "andrea.regalia@accenture.com",
+    "poc": "alberto.sevega@accenture.com;daniel.gazziero@accenture.com;devyani.pande@accenture.com;michele.vigilante@accenture.com;n.ganta@accenture.com;raffaele.c.cipriano@accenture.com;vidhi.bhalla@accenture.com;vineet.kashyap@accenture.com",
+    "sponsor": "youssef.d.tuma"
+  },
+  "solutions": [
+    "critical-public-infrastructure-solutions",
+    "net-zero-transition",
+    "smart-connected-products-services",
+    "utilities-connected-energy-services"
+  ],
+  "metadata": {
+    "platform": "Intelligent Engineering and Manufacturing Platform",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "7395f6bd-f863-45c7-b35d-fd0014d04c5d"
+  }
+}

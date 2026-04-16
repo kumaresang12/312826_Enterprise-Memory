@@ -1,0 +1,53 @@
+{
+  "name": "Oracle Public Sector Back Office Transformation Accelerator",
+  "slug": "oracle-public-sector-back-office-transformation-accelerator",
+  "em_slug": "oracle-public-sector-back-office-transformation-accelerator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Reinvention Console",
+        "url": "https://reinventionconsole.accenture.com/assetsubmission/assetonboard"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/id/1_l203k3h8"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduction of sourcing and procurement costs by moving to intelligent procurement",
+    "Drive agile innovation on top of intelligent enterprise via digital decoupling of flexible modular micro-services",
+    "Increased revenue and operational excellence from digital mission processes",
+    "Increased productivity by enabling a truly digital workforce and the ability to attract the workforce of the future",
+    "Reduced cost of transactions and compliance achieved via standardization and automation",
+    "Reduced total cost of ownership (TCO) through the elimination of legacy enterprise platforms by hybrid cloud platforms"
+  ],
+  "description": {
+    "description": "The Accenture Oracle Public Sector Back Office Transformation Accelerator is fully configured for Finance, Procurement and HCM business functionalities based on Accenture BPM model to Level 5 processes. Together Accenture and Oracle has a large customer base; 24 PeopleSoft/ Oracle Customers, Accenture has implemented 16 of these. This initiative is focused on defending and expanding our public sector footprint while transforming our client base to a modern ERP platform allowing our clients to realize significant hard and soft dollar savings. Accenture brings a pre-configured Public Sector Solution with over 400+ assets to address Public Sector functionality and to close pending gaps within Oracle back office. Some of the IP we created addresses specific areas such as: Cash Basis Accounting, Modified Accrual Accounting, Funds Allocation (DOT), Public Sector specific Chart of Accounts, Smart Hire, Time and Labor, Position Management and Civil Service Hiring. The preconfigured platform industry template includes:_x000D_\n- Fit/Gap of Oracle Cloud to Public Sector Requirements to drive the solution_x000D_\n- Relevant Process and Sub-Process artifacts to support the business process and Public Sector requirements for Finance, Procurement, Inventory, and Human Resources_x000D_\n- Public Sector relevant reporting, AI based conversational UIs, PaaS solutions _x000D_\n",
+    "short_description": "The Accenture Oracle Public Sector Back Office Transformation Accelerator is fully configured for Finance, Procurement and HCM business functionalities based on Accenture BPM model to Level 5 processes.",
+    "use_case": "<p>Finance Use Cases&nbsp;</p><ul><li><span style=\"color:#0E101A;\">Preconfigured Public Sector Chart of Accounts (COA)&nbsp;</span></li><li><span style=\"color:#0E101A;\">Accounting and Statutory reporting requirements by leveraging the flexibility of Sub Ledger Accounting (SLA)</span></li></ul><p>Accounting methods:&nbsp;</p><ul><li><span style=\"color:#0E101A;\">Modified Accrual Basis of Accounting</span></li><li><span style=\"color:#0E101A;\">Government Accounting Standards Board standards (GASB)</span></li><li><span style=\"color:#0E101A;\">Cash Basis of Accounting (the asset would support the capability to track cash at the cost center level and similar types of needs that are unique to government)</span></li></ul><p>HCM Use Cases</p><ul><li>Civil Servant, Testing and Recruiting</li><li><span style=\"color:black;\">Preconfigured modules addressing core Human Resources (Job Codes/Positions, Job Families, Grades and Grade rates, Multi-Level Approval Process Flows)</span></li><li><span style=\"color:black;\">Diversity and Inclusion (AWARE)</span></li></ul><p><span style=\"color:black;\">SCM Use Cases</span></p><ul><li><span style=\"color:black;\">Purchase Requisition Approvals</span></li><li><span style=\"color:black;\">Purchase Document Approvals (Includes approval rules for PO, CPA, BPA, and change orders)</span></li><li><span style=\"color:black;\">Negotiation Approvals (Approval Rules for Publishing an RFQ)</span></li><li><span style=\"color:black;\">Supplier Registration Approval</span></li><li><span style=\"color:black;\">Supplier Promotion Approval</span></li><li><span style=\"color:black;\">Enterprise Contracts Approval (Procurement and Sales Contract approval rules)</span></li><li><span style=\"color:black;\">Terms Library Approval (Approval for contract clauses and templates)</span></li><li><span style=\"color:black;\">State and local government procurement portal</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "ryan.m.metcalf@accenture.com",
+    "poc": "christian.c.quijano@accenture.com;holly.e.enders@accenture.com;maria.e.c.zurbano@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "back-office-transformation-for-public-service",
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c66205c3-adf7-4637-84a8-d361ca900a92"
+  }
+}

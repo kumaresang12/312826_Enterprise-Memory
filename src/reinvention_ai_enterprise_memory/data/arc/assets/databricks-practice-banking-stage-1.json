@@ -1,0 +1,39 @@
+{
+  "name": "Databricks Practice Banking Stage 1",
+  "slug": "databricks-practice-banking-stage-1",
+  "em_slug": "databricks-practice-banking-stage-1",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/fileviewer/0e7300d8-bf06-4334-a09e-186be403e3e0?pinid=c9869541-b100-42fb-b194-10d799ab0493"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Databricks Practice Banking Stage 1 provides high-performance, scalable, and intelligent data and AI solutions for the banking sector."
+  ],
+  "description": {
+    "description": "Version 1.0 of the Databricks Practice Banking Stage 1 introduces foundational capabilities, including multi cloud support, comprehensive data management, and advanced analytics for SQL BI, AI ML, and Generative AI. This version focuses on delivering high performance at scale with intelligent and automated processes.",
+    "short_description": "Version 1.0 Initial release of Databricks Practice Banking Stage 1.",
+    "use_case": "<p><span class=\"text-big\" style=\"color:hsl(0,0%,0%);\"><strong>Accenture + Databricks’ mission is to empower banks to do more with Data &amp; AI. Win more business with hyper-personalized experiences, AI-augmented financial products, and real-time risk management.</strong></span></p><p>&nbsp;</p><p><span class=\"text-big\" style=\"color:hsl(0,0%,0%);\"><strong>Solution Differentiator</strong></span></p><p><span class=\"text-big\" style=\"color:hsl(0,0%,0%);\">The Databricks Lakehouse provides banks the ability to transform their customer experience, and modernize their risk and compliance environments, by bringing their data and people together in one collaborative governed data platform. Databricks is the only cloud-native vendor to be recognized as a Leader in both Cloud Database Management Systems and Data Science/Machine Learning Platforms by Gartner.</span></p><p>&nbsp;</p><p><span class=\"text-big\" style=\"color:hsl(0,0%,0%);\"><strong>Accenture + Partner Shared Value</strong></span></p><p><span class=\"text-big\" style=\"color:hsl(0,0%,0%);\">Harnessing Databricks’ end-to-end Lakehouse Platform, the Accenture Databricks partnership gives banking clients the ability to develop Data Products, with the best-in-class governance, engineering, and machine learning tools.</span></p>"
+  },
+  "contacts": {
+    "owner": "paul.a.barrett@accenture.com",
+    "poc": "jay.arvin.ricaros@accenture.com;michaela.m.loveres@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "e13b6875-d58a-43d8-ad05-c0157cd1c908"
+  }
+}

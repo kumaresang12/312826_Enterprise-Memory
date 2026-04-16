@@ -1,0 +1,42 @@
+{
+  "name": "Autonomous Manufacturing Maturity Assessment",
+  "slug": "autonomous-manufacturing-maturity-assessment",
+  "em_slug": "autonomous-manufacturing-maturity-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa05yc2ZhVmRhaFF1UXhKeGFQQU8vNERIL050RXNjVHlGK2s="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "To implement autonomous manufacturing a maturity assessment is done to understand its readiness for automation and identify areas that need improvement"
+  ],
+  "description": {
+    "description": "A comprehensive and questionnaire for realization of Autonomous Operation for manufacturing where real time data captured across the manufacturing process is used to drive autonomy in production control/supervision and real time decision making",
+    "short_description": "A comprehensive and questionnaire for realization of Autonomous Operation for manufacturing where real time data captured across the manufacturing process is used to drive autonomy in production control/supervision and real time decision making",
+    "use_case": "<p><span style=\"background-color:rgba(191,191,191,0.2);color:rgb(0,0,0);\">Plant Manager,</span><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\"> </span><span style=\"background-color:rgba(191,191,191,0.2);color:rgb(0,0,0);\">HSE Team,</span><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\"> </span><span style=\"background-color:rgba(191,191,191,0.2);color:rgb(0,0,0);\">Operations Lead,</span><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\"> </span><span style=\"background-color:rgba(191,191,191,0.2);color:rgb(0,0,0);\">Maintenance Lead,</span><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\"> </span><span style=\"background-color:rgba(191,191,191,0.2);color:rgb(0,0,0);\">IT Lead,</span><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\"> </span><span style=\"background-color:rgba(191,191,191,0.2);color:rgb(0,0,0);\">OT Lead,</span><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\"> </span><span style=\"background-color:rgba(191,191,191,0.2);color:rgb(0,0,0);\">Quality leads,</span><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\"> </span><span style=\"background-color:rgba(191,191,191,0.2);color:rgb(0,0,0);\">PS&amp;OR Lead</span></p>"
+  },
+  "contacts": {
+    "owner": "shubham.ak.gupta@accenture.com",
+    "poc": "amshini.thana.balan@accenture.com;g.a.manikumar@accenture.com;vivek.j.srivastava@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "intelligent-asset-management",
+    "manufacturing-reinvention-for-chemicals"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "e36bbb08-8992-4e57-94ee-0723c89e0856"
+  }
+}

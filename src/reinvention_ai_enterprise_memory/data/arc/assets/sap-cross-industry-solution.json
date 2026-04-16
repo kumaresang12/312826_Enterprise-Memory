@@ -1,0 +1,43 @@
+{
+  "name": "SAP Cross Industry solution",
+  "slug": "sap-cross-industry-solution",
+  "em_slug": "sap-cross-industry-solution",
+  "catalog_links": {
+    "microsite": "https://myconcerto.accenture.com/portals/core/Pages/Home.aspx"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accenture’s decisions for platform transformations bring recommendations in line with leading practices and standard capabilities."
+  ],
+  "description": {
+    "description": "The various offerings under SAP Cross Industry solution are (and are not limited to):_x000D_\n1. End to end scenarios_x000D_\n2. SAP Standard functionalities_x000D_\n3. SAP Technical Repository_x000D_\n4. SAP BTP Intelligent Tech including SAC_x000D_\n5. SAP Innovation portfolio_x000D_\n",
+    "short_description": "SAP Cross Industry solution encompasses various offering across the project lifecycle. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "ameya.khanvilkar@accenture.com",
+    "poc": "aditya.narayan@accenture.com;devdutta.r.kekatpure@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "chemicals-enterprise-transformation-on-sap-technologies",
+    "consumer-goods-services-enterprise-transformation-on-sap-technologies",
+    "energy-enterprise-transformation-on-sap-technologies",
+    "enterprise-transformation-on-sap-technologies",
+    "life-sciences-enterprise-transformation-on-sap-technologies",
+    "mining-enterprise-transformation-on-sap-technologies",
+    "retail-enterprise-transformation-on-sap-technologies",
+    "utilities-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "c793189d-c0f9-470a-a083-4d84c0a12b0f"
+  }
+}

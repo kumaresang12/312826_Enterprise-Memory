@@ -1,0 +1,40 @@
+{
+  "name": "Capacity Plan Suites",
+  "slug": "capacity-plan-suites",
+  "em_slug": "capacity-plan-suites",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ccsuite-capacityplan.accenture.com",
+        "url": "https://ccsuite-capacityplan.accenture.com/"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/a8eb4ab7-3020-4097-9954-a622cee1b87e"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Capacity release from Y2 onwards"
+  ],
+  "description": {
+    "description": "Headcount & FTE projections: This tool uses intelligent algorithms to process and accurately calculate headcount and FTE staffing outlook._x000D_\n_x000D_\nRoster Management System: manages roster of the project such as JML (Joiners, Movers, Leavers) and updating (agents’ status, agent roles, team structure). Attritions, Off Roster, Shrinkages, New hires, and Transfer Planning are vital features of the tool. These processes will project and accurately calculate staffing outlook based on the plan/inputs provided._x000D_\n_x000D_\nStaffing requirements calculations: It can process creation of capacity plan that can calculate multiple types of industry standard staffing requirement._x000D_\n_x000D_\nCalculations Capabilities:_x000D_\n1. Erlang C_x000D_\n2. Straight Workload_x000D_\n3. Billable FTE_x000D_\n4. Headcount_x000D_\n5. Production Hours",
+    "short_description": "A web-based Capacity Planning tool with flexible models of staffing requirement calculations capable of effective roster management, Adaptive New Hire Plan and staffing outlook simulations.",
+    "use_case": "<ul><li>Leading electric power distributing company</li><li>Leading Telecom Company</li></ul><p>&nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p><p>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "monisha.baby@accenture.com",
+    "poc": "ruptapash.roy@accenture.com;sajeev.r.b@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "8d21e6bb-5407-41aa-a96e-4890b4bc5e43"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "ESG Specialized Language Model",
+  "slug": "esg-specialized-language-model",
+  "em_slug": "esg-specialized-language-model",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_at9auxqs"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/37e3f7dc-17a4-4d7a-8625-a4c5d8c3746b",
+    "product_roadmap": "https://ts.accenture.com/:b:/r/sites/ESGSLMGovernance/Shared%20Documents/ESG%20SLM%20Governance/4.%20Comms/ARC%20Files%20-%20Dont%20Move/ESG%20SLM%20Roadmap_ARC.pdf?csf=1&web=1&e=II22Tq"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accuracy - Data Retrieval & Hallucinations",
+    "Accelerates preparation of the final ESG report by"
+  ],
+  "description": {
+    "description": "ESG SLM's 2025 refresh to generate CSRD/ESRS sustainability compliance reports with 5x fewer errors than the next leading model.",
+    "short_description": "ESG SLM's 2025 refresh, focused on CSRD reporting.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "r.rozga@accenture.com",
+    "poc": "ankit.mehta@accenture.com;dhruv.a.malik@accenture.com;jens.laue@accenture.com;sukryool.kang@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "sustainability-for-h-ps"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "a770c46b-fa9b-4c86-b835-29358986efa8"
+  }
+}

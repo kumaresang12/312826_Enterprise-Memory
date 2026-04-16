@@ -1,0 +1,44 @@
+{
+  "name": "Product Change Report",
+  "slug": "product-change-report",
+  "em_slug": "product-change-report",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_89tn3lg6"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "EFFICIENT PRODUCT PLACEMENT",
+    "Increased Sales",
+    "SHELF SPACE ALLOCATION",
+    "Improved Customer Experience",
+    "REDUCING MANUAL EFFORT",
+    "BETTER DECISION MAKING"
+  ],
+  "description": {
+    "description": "During the planogram lifecycle, space planner have to determine number of changes for pending planogram with live planogram with respect to product. There is no standard function to calculate these changes which require a rework and building a customization for almost every retailer.",
+    "short_description": "This asset has the ability to automatically capture changes (Add, Drop and Facings Changes) for Product and provide changes to downstream systems to incorporate the same on the floor.  ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "rajesh.l.gupta@accenture.com",
+    "poc": "m.s.srinivasan@accenture.com;sandesh.a.s@accenture.com;savitha.anand@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "944e37c9-add2-4169-92f5-c7e93c9978b5"
+  }
+}

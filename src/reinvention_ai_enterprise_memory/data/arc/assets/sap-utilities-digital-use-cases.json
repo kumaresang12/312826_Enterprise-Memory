@@ -1,0 +1,49 @@
+{
+  "name": "SAP Utilities Digital Use Cases",
+  "slug": "sap-utilities-digital-use-cases",
+  "em_slug": "sap-utilities-digital-use-cases",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/usecases/Pages/usecases.aspx?query=xXU50Yxg5X4="
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/embed/secure/iframe/entryId/1_fvhtyudw/uiConfId/27188232/pbc/89259421"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Optimize pricing to base on a segmented customer strategy in real time.",
+    "Deliver faster since you know where everything is",
+    "Optimize pricing to base on a segmented customer strategy in real time",
+    "Integrate a new acquisition in as little as 30 days",
+    "Get the right talent to the right place at the right time"
+  ],
+  "description": {
+    "description": "Our solutions are mapped to a strategic goal, making it easier for you to pick and choose a solution architecture based on your client’s business challenges and goals._x000D_\n_x000D_\nOur digitally enabled enterprise systems help in multiple ways:_x000D_\nDeliver faster, since you know where everything is_x000D_\nIntegrate a new acquisition in as little as 30 days_x000D_\nOptimize pricing to base on a segmented customer strategy in real time_x000D_\nGet the right talent to the right place at the right time_x000D_\nPredict with accuracy when your assets are at risk of failing_x000D_\nUse cases are available for all industries, functions and types of projects such as capital projects that are common in specific industries.",
+    "short_description": "Digital Use Cases is a repository of industry specific use cases that combine ERP, emerging technology and Digital that are targeted towards achieving a business value proposition._x000D_\n",
+    "use_case": "<p>Organization Monitoring- Monitor and react to changes in internal and external environments to keep pace with the constantly changing landscape, understanding the competition, harvest client data to update benchmark and provide a \"Live\" view of the industry.&nbsp;</p><p>Optimizing Opportunities- Identify opportunities, set target and track benefits for transformation programs to improve the performance. &nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "hiral.m.dedhia@accenture.com",
+    "poc": "nishi.b.sharma@accenture.com;soumajit.dey@accenture.com",
+    "sponsor": "hiral.m.dedhia"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "46b70558-351d-4f74-9a7b-defbbb4a8cf8"
+  }
+}

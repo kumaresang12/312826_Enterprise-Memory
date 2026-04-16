@@ -1,0 +1,50 @@
+{
+  "name": "SAP Test Automation Suite",
+  "slug": "sap-test-automation-suite",
+  "em_slug": "sap-test-automation-suite",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_vpcxuhj7"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/Hierarchyv2.aspx?segmentId=97&techId=10003&view=Non-PH&nodeno=14"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_tsxh7rjc"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Benefits of Tricentis Tosca _x000D_\n\t• Deliver fast feedback for Agile and DevOps_x000D_\n\t• Reduce regression testing time to minutes_x000D_\n\t• Maximize reuse and maintainability_x000D_\n\t• Gain clear insight into business risk_x000D_\n\t• Integrate and extend existing test assets (HPE UFT, Selenium, SoapUI…)",
+    "Benefits of Worksoft Certify _x000D_\n\t• Easy to Record for new modules/tools_x000D_\n\t• Lesser Effort needed to achieve automation _x000D_\n\t• Reusable testcases can be built _x000D_\n\t• Lights out testing may be implemented_x000D_\n\t• Easy to skill up resources_x000D_\n\t• Reduced time and effort by as much as 50% for Future enhancements and System Upgrades_x000D_\n\t• High client Satisfaction"
+  ],
+  "description": {
+    "description": "SAP Test Automation Suite with 200+ WorkSoft Certify Automated scenarios and 100+ Tricentis Tosca Automated scenarios for SAP S/4 HANA and ECC.",
+    "short_description": "SAP Test Automation Suite",
+    "use_case": "<p>Worksoft Certify and Tricentis Tosca automated scenarios can be used as a jumpstart for test automation for the clients. Instead of creating test scripts from scratch these automated scenarios can be exported from myConcerto and imported into client environments. Once imported, the test scripts can be customized as per the client's requirements.&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "prakash.ghorakavi@accenture.com",
+    "poc": "akshaya.gurumoorthy@accenture.com;jagriti.b.srivastava@accenture.com;k.pramod.guduguntla@accenture.com",
+    "sponsor": "anil.vohra"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "ca0edc04-cae3-445c-99d6-fce2af5a0193"
+  }
+}

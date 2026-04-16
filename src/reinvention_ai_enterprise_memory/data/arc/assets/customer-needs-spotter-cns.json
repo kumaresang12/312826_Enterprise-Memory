@@ -1,0 +1,45 @@
+{
+  "name": "Customer Needs Spotter CNS",
+  "slug": "customer-needs-spotter-cns",
+  "em_slug": "customer-needs-spotter-cns",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/3f8f1308-c47a-447c-86ea-2c5cb39d2b94"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_iril7wvy"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "The benefits of using CNS are:_x000D_\n•Empowers organizations to make informed decisions based on a well-structured starting point, reducing reliance on guesswork and intuition_x000D_\n•By understanding customer segments and their needs better, brands can engage customers with more personalized and relevant products, services, and marketing campaigns, leading to higher customer satisfaction and loyalty._x000D_\n•Allocate resources more effectively by focusing on strategies and initiatives that are likely to yield the highest returns based on data-driven insights._x000D_\n•Increases overall customer centricity beginning from product research itself"
+  ],
+  "description": {
+    "description": "CNS establishes a solid, data-driven foundation for exploring opportunities to engage customers with innovative products, compelling promotions, and value-added services. It empowers organizations to make informed decisions based on a well-structured starting point, reducing reliance on guesswork and intuition. By understanding customer segments and their needs better, brands can engage customers with more personalized and relevant products, services, and marketing campaigns, leading to higher customer satisfaction and loyalty. Allocate resources more effectively by focusing on strategies and initiatives that are likely to yield the highest returns based on data-driven insights. It Increases overall customer centricity beginning from product research itself._x000D_\n",
+    "short_description": "Customer Needs Spotter seamlessly synthesizes data from diverse sources, from market drivers to customer insights and trending forces, to deliver a comprehensive understanding of potential customer segments and their unmet needs.",
+    "use_case": "<p>The use cases supported by CNS are:</p><ul><li>Identify distinct customer segments based on their unique needs, preferences, and behaviors.</li><li>Gain deep insights into unmet or underserved customer needs and preferences.</li><li>Lays down foundation for targeted marketing efforts and personalized customer experiences</li></ul>"
+  },
+  "contacts": {
+    "owner": "neha.wadhwa@accenture.com",
+    "poc": "anjana.sudhi@accenture.com;asmita.khaneja@accenture.com;heemanshu.dave@accenture.com;ranga.subramanian@accenture.com;vijay.w.singh@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "0922bad9-04dd-41ad-9ca9-936b445fc86f"
+  }
+}

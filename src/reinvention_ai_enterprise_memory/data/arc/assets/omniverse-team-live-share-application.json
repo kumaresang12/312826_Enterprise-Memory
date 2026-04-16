@@ -1,0 +1,43 @@
+{
+  "name": "Omniverse Team Live Share Application",
+  "slug": "omniverse-team-live-share-application",
+  "em_slug": "omniverse-team-live-share-application",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://youtu.be/-6xfKI5Y0PM?si=ailpjtvyNp-i0Sh5"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/0822fc2c-c1a8-4cb0-9a6a-2e5d84644b09"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Operate - Improve collaboration internally and with clients and vendors",
+    "Planning . Shorten the industrial planning phase",
+    "Sales and marketing - Shorten the industrial sales cycle",
+    "Build . Shorten the industrial building phase"
+  ],
+  "description": {
+    "description": "This Omniverse Teams application allows you to access Omniverse through normal Microsoft Teams client. It's possible to pre-schedule and send Outlook invites for collaboration sessions. User can join to real-time collaboration in Omniverse and make comments and annotations to the Omniverse scene. It's also possible to access the Omniverse Composer through the application to do real Omniverse design through the Teams client.",
+    "short_description": "Microsoft Teams Live Share extension for Nvidia Omniverse platform.",
+    "use_case": "<ul><li>Design and build digital twins</li><li>Access Omniverse with light weight user equipment, like office laptop</li><li>Arrange virtual gemba walks and design reviews</li><li>Provide clients and third party vendors access to the Omniverse design for real-time collaboration</li><li>Allow client to access the design for independent reviews, commenting and annotations</li></ul>"
+  },
+  "contacts": {
+    "owner": "teemu.nordman@accenture.com",
+    "poc": "jason.panayotou@accenture.com;juho.vatanen@accenture.com;moeed.ayaz.butt@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "0296de94-8604-4a2c-b49b-61c690787cd0"
+  }
+}

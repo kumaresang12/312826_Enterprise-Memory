@@ -1,0 +1,323 @@
+{
+  "slug": "r-d-reinvention-for-chemicals",
+  "name": "R&D Reinvention for Chemicals",
+  "uid": "1856e5a6-0931-4d3f-a3ae-dd2512f8211d",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/1856e5a6-0931-4d3f-a3ae-dd2512f8211d/preview-briefcase?mode=reader",
+  "last_modified": "2025-12-02",
+  "journey_title": "AI & GenAI transformation in R&D for Chemicals Asset-led Journey",
+  "industries": [
+    "Aerospace & Defense",
+    "Automotive",
+    "Chemicals",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Energy",
+    "Industrial",
+    "Life Sciences",
+    "Natural Resources",
+    "Software & Platforms"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Experiment Automation",
+    "Intelligent Research and Analytics",
+    "R&D Strategy and Operating Model"
+  ],
+  "experts": [
+    "karin.walczyk@accenture.com",
+    "a.b.garcia.garcia@accenture.com",
+    "paola.tomasoni@accenture.com",
+    "hassan.naseri@accenture.com",
+    "donna.e.killian@accenture.com",
+    "jessica.van.singel@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "les.abernethy@accenture.com",
+    "j.sourav.priyadarshi@accenture.com",
+    "paul.boehm@accenture.com",
+    "bernd.elser@accenture.com",
+    "marcin.bodziak@accenture.com",
+    "philip.kyte@accenture.com",
+    "serge.lhoste@accenture.com",
+    "hiroki.ichikawa@accenture.com",
+    "shunichiro.imai@accenture.com",
+    "matthew.david@accenture.com",
+    "yoshiaki.matsuoka@accenture.com",
+    "adam.borenstein@accenture.com",
+    "toun.lawal@accenture.com",
+    "m.henkel@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/1856e5a6-0931-4d3f-a3ae-dd2512f8211d/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 6,
+    "by_category": {
+      "Foundation Assets": 1,
+      "Solution Specific Assets": 5
+    },
+    "genai_count": 4,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "Chemical Industry Reference Architecture",
+      "uid": "46dc0f9c-9809-4083-a5cc-c4e2f21e60bf",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": true,
+      "offerings": [
+        "R&D Strategy and Operating Model"
+      ],
+      "links": {
+        "Asset Link": "https://app.powerbi.com/groups/me/reports/c08cf602-a0f5-46db-8d7d-f2f062135122/ReportSectiond492c21d32bb9e408a3f?experience=power-bi"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "app.powerbi.com",
+            "url": "https://app.powerbi.com/groups/me/reports/c08cf602-a0f5-46db-8d7d-f2f062135122/ReportSectiond492c21d32bb9e408a3f?experience=power-bi"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_myxzrylh"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "deepak.soman@accenture.com",
+        "poc": "p.iyengar@accenture.com",
+        "sponsor": "jason.b.gillis"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AI Refinery",
+      "uid": "16ab21d5-7be5-44d7-8e0d-6b1d6ccccf52",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": true,
+      "offerings": [
+        "Intelligent Research and Analytics"
+      ],
+      "links": {
+        "AI Refinery": "https://airefinery.accenture.com/#/home",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "airefinery.accenture.com",
+            "url": "https://airefinery.accenture.com/#/home"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/be7db381-164f-453a-9045-7ba6ecd6479a",
+        "additional_docs": "https://collections.accenture.com/collections/4924b239-78e0-46d5-b6f0-6907c60fed7d"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "radhai.sivaraman@accenture.com",
+        "poc": "betty.n.yu@accenture.com;donna.lewin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Velocity Labs",
+      "uid": "79dc4f77-e5d4-4b56-9e8a-fab93af54b59",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Research and Analytics",
+        "Experiment Automation"
+      ],
+      "links": {
+        "Demo URL": "https://ts.accenture.com/sites/AABGLS/_layouts/15/stream.aspx?id=%2Fsites%2FAABGLS%2FShared%20Documents%2FVelocity%20Labs%2FVideo%2FVelocity%20Labs%20Video%2Em4v&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Ec32d5fc5%2D5e7c%2D4d8c%2Db99a%2De6c9255180e3",
+        "Velocity Labs Stage 0": "https://kxdocuments.accenture.com/contribution/e01b4e2f-d88f-407d-a91f-8d080883288b"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "www.accenture.com",
+            "url": "https://www.accenture.com/us-en/services/life-sciences/scientific-informatics-services"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:v:/s/AABGLS/EYw5T_dC0mVAhtIKeXFJuW8Bw4O8HIugkC0KOp2m3KW8sA?e=9VpYhi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e01b4e2f-d88f-407d-a91f-8d080883288b"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "jens.c.hoefkens@accenture.com",
+        "poc": "deepak.agarwal@accenture.com;guy.r.talbot@accenture.com;noori.ali@accenture.com",
+        "sponsor": "guy.r.talbot"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "PRONTO (Prototype for R&D ON TechnoChemical Origination)",
+      "uid": "2c2db360-1c69-4dda-a64b-6f7b0117b7a2",
+      "category": "Solution Specific Assets",
+      "sub_category": "Resources",
+      "is_featured": true,
+      "offerings": [
+        "Intelligent Research and Analytics"
+      ],
+      "links": {
+        "Pronto Research Assistant AI": "https://kxdocuments.accenture.com/contribution/790c7421-121c-4aab-a3de-1c74e1188c4c"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_xoxkhx3w"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/790c7421-121c-4aab-a3de-1c74e1188c4c"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "abhishek.a.seth@accenture.com",
+        "poc": "p.iyengar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "R&D Strategy and Operating Model"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_rh4mn7iy",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Research and Analytics",
+        "R&D Strategy and Operating Model"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3",
+        "Transformation GPS Overview": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fbhttps://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

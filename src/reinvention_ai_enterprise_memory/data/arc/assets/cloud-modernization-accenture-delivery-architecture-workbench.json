@@ -1,0 +1,54 @@
+{
+  "name": "Cloud Modernization - Accenture Delivery Architecture Workbench",
+  "slug": "cloud-modernization-accenture-delivery-architecture-workbench",
+  "em_slug": "cloud-modernization-accenture-delivery-architecture-workbench",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ada.accenture.com",
+        "url": "https://ada.accenture.com"
+      },
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/architecture/ada-workbench/"
+      },
+      {
+        "label": "myarchitecture.accenture.com",
+        "url": "https://myArchitecture.accenture.com"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Faster, More Efficient Deliverables: AI-driven automation (e.g., diagram generation, document templates) reduces repetitive tasks and accelerates solution design. Architects can spend more time on strategic decisions instead of low-value busywork.",
+    "Higher Quality through Collaboration and Governance: Shared repositories, reference models, and integrated governance ensure consistency and compliance. Real-time co-editing and decision records (ADRs) cut rework, reduce errors, and maintain alignment to business objectives.",
+    "Improved Project Success Rate | ADA Workbench’s structured approach and integrated tools streamline processes, enhance collaboration, and reduce risks—boosting project success",
+    "Future-Ready Skills and Adaptability: myArchitecture’s advanced features (e.g., AI-based recommendations, DevOps integration) prepare architects for evolving client demands. Teams can quickly adopt modern frameworks and technologies with minimal ramp-up time."
+  ],
+  "description": {
+    "description": "myArchitecture  is an innovative platform that transforms the way Accenture delivers technology solutions by integrating all aspects of architecture management into a single, cohesive environment. It consists of five key components: an architecture framework, a solutioning and diagramming tools, the Architecture Professional community, reference materials, and an assessment tools._x000D_\n_x000D_\nThe architecture framework (Accenture Delivery Architecture - ADA) provides a standardized, structured approach to designing and implementing technology solutions. It is based on established industry standards and best practices, ensuring that Accenture's solutions are consistent, scalable, and adaptable to clients' needs._x000D_\n_x000D_\nSolutioning and diagramming tools enable consultants to create, visualize, and communicate complex architecture designs. These tools streamline the design process and facilitate collaboration among teams, enhancing the overall efficiency and effectiveness of Accenture's delivery process._x000D_\n_x000D_\nThe architecture professional community fosters knowledge sharing and collaboration among consultants. This collaborative environment promotes the sharing of best practices, lessons learned, and innovative ideas, contributing to continuous improvement and professional growth._x000D_\n_x000D_\nmyArchitecture  provides a wealth of reference materials and deliverables, including templates, guidelines, case studies, and examples. These resources empower consultants to leverage best practices and proven methodologies, expediting project delivery and reducing project risks._x000D_\n_x000D_\nLastly, the platform's architecture assessment tools enable consultants to evaluate the quality and effectiveness of their solutions. This helps ensure that Accenture's solutions are aligned with clients' objectives and meet the highest quality standards.",
+    "short_description": "myArchitecture is an integrated platform for architecture management, offering a framework, solutioning, diagramming, community resources, reference materials, and assessment tools to streamline and improve Accenture's delivery process.",
+    "use_case": "<p>Accenture's ADA Workbench can be used in a variety of scenarios to support the needs of its clients, particularly where technology and enterprise architecture are concerned. Here are a few use cases:</p><p><strong>Enterprise (Technology) Architecture&nbsp;</strong></p><p><strong>Cloud Migration Strategy</strong>: ADA Workbench can help design a cloud migration strategy, including selection of cloud providers, planning the migration of applications and data, and defining the new cloud architecture.</p><p><strong>Technology Roadmap Development</strong>: For clients needing a long-term technology strategy, ADA Workbench can be used to develop a comprehensive technology roadmap, outlining the evolution of the client's technology landscape over time.</p><p><strong>End-to-End</strong></p><p><strong>Digital Transformation Projects</strong>: For clients embarking on digital transformation initiatives, the ADA Workbench can provide a structured approach to designing new technology architectures. This can include the integration of cloud services, the implementation of new software systems, or the redesign of IT infrastructure.</p><p><strong>IT Modernization</strong>: For clients looking to modernize their IT infrastructure, the ADA Workbench can provide a roadmap for transitioning from legacy systems to modern technologies. This can include the adoption of microservices, containerization, or other modern architectural patterns.</p><p>ADA and A4 have been used in the context of <strong>Mergers and Acquisitions</strong>: When a client is merging with or acquiring another company, the ADA Workbench can be used to perform due diligence or to perform architecture review of the application landscpae.</p>"
+  },
+  "contacts": {
+    "owner": "olivier.fortin@accenture.com",
+    "poc": "armand.a.serenio@accenture.com;ezio.armando@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "application-transformation",
+    "cloud-strategy-design",
+    "managed-services-for-applications-run-to-new"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "9ab04ce9-46ce-406a-9246-901e06b449c0"
+  }
+}

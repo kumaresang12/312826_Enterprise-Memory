@@ -1,0 +1,63 @@
+{
+  "name": "Attribution Platform",
+  "slug": "attribution-platform",
+  "em_slug": "attribution-platform",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "relevanceengine.demo.accenture.com",
+        "url": "https://relevanceengine.demo.accenture.com/#/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_gm9ccp9k"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/53628fb3-3684-4e33-9ee4-f6c3d5e09a10",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/d31c4ef3-85db-4d89-8b63-5c6cca598654",
+    "additional_docs": "https://mediaexchange.accenture.com/media/t/1_sirixrev"
+  },
+  "client_stories": [
+    {
+      "client_name": "Client Stories",
+      "title": "Client Stories",
+      "description": "Selection of MMM and MTA client stories featuring Attribution Platform.",
+      "url": "https://kxdocuments.accenture.com/contribution/429de612-18a6-45fb-a6b9-072928bb7af6"
+    }
+  ],
+  "benefits": [
+    "Increase ROI 10-15% by leveraging  advanced analytical methods to identify opportunities for reallocation of investment",
+    "Improve efficiency 3-9% with savings in marketing spends",
+    "Increase speed to insights with daily data feeds transformed into visual, customisable dashboards",
+    "Make high value evidence-based marketing decisions using qualitative data and connection to $ spent",
+    "Optimise in-flight campaigns using real-time insights"
+  ],
+  "description": {
+    "description": "Attribution Platform uses proprietary marketing accountability technology to deliver strategic insights that drive consistent optimization and brand growth. At its core, the platform brings data, intelligence, and automation together to provide a single source of truth that enables businesses to clearly understand the impact of their marketing activities as well as how different channels work together to drive sales and revenue.  _x000D_\n_x000D_\nHighlights include: _x000D_\n_x000D_\nMarketing mix modeling (MMM) capabilities that can analyze how different media and sales channels contribute to overall sales and revenue, helping paint a holistic picture of how all marking efforts are working together to achieve a common goal. Uses Bayesian Belief Network modeling.  _x000D_\n_x000D_\nMulti-touch attribution (MTA) that uses a Markov Model to figure out how each digital touchpoint affects sales so that businesses can understand which channels are most effective in driving Return on Ad Spend (ROAS).  _x000D_\n_x000D_\nTailored solutions that use persona-based views and client-specific insights to customize marketing strategies. _x000D_\n_x000D_\nSelf-service, always-on scenario planning tool that improves campaign performance through near real-time insights and high-frequency data refreshes for accurate trend analysis, dynamic reporting, and more confident decision making. _x000D_\n_x000D_\nTo access \"Asset URL\" listed below, please reach out to apsupport@accenture.com. ",
+    "short_description": "Attribution Platform helps businesses understand and optimize their marketing ROI. Marketing mix modeling and multi-touch attribution create a single source of truth to show both “what-if” modeling and real impact of specific activities & touchpoints",
+    "use_case": "Enhanced Focus: Align customer, product and channel priorities to develop actionable data-driven use-cases, powered through 1-1 experiences_x000D_\n_x000D_\nScaled Personalization: Utilize AI-enhanced solutions to harmonize disparate data records to most effectively leverage omni-channel targeting and generate best offers_x000D_\n_x000D_\nAccountability Focus: Using real-time data architecture to generate shift investment allocation across customized digital activation platforms_x000D_\n_x000D_\nBusiness Outcomes: ML models designed to drive up CLTV/ lower CPAs, growing time spent with brands and enhancing true business value_x000D_\n"
+  },
+  "contacts": {
+    "owner": "paul.j.fernon@accenture.com",
+    "poc": "annu.singh@accenture.com;dana.a.morrison@accenture.com;jemima.ashley@accenture.com;melissa.currier@accenture.com;neelima.ratra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "advertising-attention-monetization",
+    "automotive-omnichannel-experience",
+    "intelligent-marketing-performance"
+  ],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "3fefc556-c564-4ba1-a3b3-0b8b20653059"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "name": "Contract Visibility Portal",
+  "slug": "contract-visibility-portal",
+  "em_slug": "contract-visibility-portal",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "contract-visibility-dev-dot-acn-direct-materials.uc.r.appspot.com",
+        "url": "https://contract-visibility-dev-dot-acn-direct-materials.uc.r.appspot.com/"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "One stop platform for sourcing leaders to gathers all insights around firm spend",
+    "Ability to track and monitor key commodities and cost drivers having maximum exposure",
+    "E2E visibility across full organizational spend covering all categories",
+    "Use visibility dashboard as an input to create the overall commodity price risk management strategy"
+  ],
+  "description": {
+    "description": "Contract Visibility Platform transforms the strategic sourcing decision making process by having E2E visibility across the organizational spend and tracks the key commodities and cost drivers to effectively manage impacts of market uncertainties and inflation._x000D_\nUsing Gen AI and Big query the tool will extract relevant contract information like type of contract, pricing formula etc. and populate then in a structured template stored in client’s personal cloud space._x000D_\nThis template will be fed into a visibility dashboard creation tool which will use machine learning algorithms to generate various spend views and insights._x000D_\nThis provides clear visibility into contract details and commodity drivers, which will assist procurement in making effective commodity price risk management strategy. _x000D_\nDashboard assistant powered by conversational AI and NLP will help in extracting useful insights in real time through user prompts._x000D_\nThis tool helps clients to reduce impact of volatility and market uncertainties and acts as a one stop platform for sourcing leaders to gathers all insights around firm spend.",
+    "short_description": "Contract Visibility Platform provided an end-to-end visibility for all contract details of raw materials and packaging materials across the organization. Using the dashboard procurement team can track and trace high value contracts.",
+    "use_case": "<p><strong>Dow CPRM:</strong> Assisted client in managing commodity price volatility impact on the spend better. Identified key materials and linked commodities using the contract visibility dashboard having highest exposure to spend and high forecasted inflation. Using insights on index price movements of these commodities, provided real time recommendations on strategies to hedge price risks.</p><p><br><strong>Dow Contract Visibility: </strong>Using Gen AI and Big query the tool extracted relevant contract information from 300+ contracts (Covering Spend base of $8Bn) like type of contract, pricing formula etc. and populated them in a structured template stored in client’s personal cloud space. This template was fed into a visibility dashboard creation tool which used machine learning algorithms to generate various spend views and insights.</p>"
+  },
+  "contacts": {
+    "owner": "p.y.kumar.srivastava@accenture.com",
+    "poc": "anirban.d.sinha@accenture.com;komal.mehra@accenture.com;mehak.c.bhatia@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "409e9768-4781-40f9-b35a-d344bff73333"
+  }
+}

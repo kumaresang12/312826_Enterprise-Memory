@@ -1,0 +1,46 @@
+{
+  "name": "SAP Industry Solution for Retail",
+  "slug": "sap-industry-solution-for-retail",
+  "em_slug": "sap-industry-solution-for-retail",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/13165186-95b6-4744-88dd-3dc29231640c"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Our approach for driving SAP S/4HANA Retail transformations shifts from traditional requirements gathering to decision-driven conversations_x000D_\nOur set of decisions with embedded leading practices will drive alignment across the stakeholders through each step in the journey",
+    "Helps in running weekly follow-up sessions may occur from weeks three to five to refine and prepare content for Capability Workshops_x000D_\nConsists of one session for each function and associated level 1-2 processes_x000D_\nHelps in conducting vision workshops early (weeks two and three)",
+    "Target architecture translates the business strategic plan into architecture planning which is vital to the overall enterprise IT direction_x000D_\nHelps to break the solution architecture into manageable segments based on the business performance needs to address the weak spot or new business direction of the enterprise business",
+    "Our template documentation will accelerate the preparation of the core template definition workshops._x000D_\nOur configuration designs and test scripts will also require minimal changes for Enterprise first's core processes._x000D_\nOther phases of the project will also leverage our process repository in the same way._x000D_\nFor the processes to be standardized, we will",
+    "Use pre-configured myConcerto environment, as inputs to process design workshops_x000D_\nUsers focus on key design topics rather than general application functionality_x000D_\nValidate the assumptions on extent of adoption from myConcerto_x000D_\nDe risk Solution: Already Preconfigured system tested and proven solution built in this reference template de risk the solution",
+    "Our template documentation will accelerate the preparation of the core template definition workshops._x000D_\nOur configuration designs and test scripts will also require minimal changes for Enterprise first's core processes._x000D_\nFor the processes to be standardized, we will use our existing documentation with minimal or no changes, along with demos of the S/4"
+  ],
+  "description": {
+    "description": "In the dynamic Retail industry, the digital core is crucial for transformative change, acting as the foundation for agility, innovation and resilience. With increasingly complex supply chains and intensifying competition, it supports companies in optimizing operations, enhancing customer satisfaction, driving innovation, and maintaining competitive advantage in a rapidly evolving market landscape. Implementing SAP S/4HANA in the Retail industry means harnessing the power of the digital core. This process is not merely about adopting software, it involves embracing a paradigm shift towards agility and innovation which is vital for thriving in today's dynamic marketplace",
+    "short_description": "SAP Industry Solution for Retail delivers an industry-differentiated, E2E SAP solution. It provides an extensive suite of assets as a jump start, tailored for every stage of the Retail client's SAP S/4HANA transformation journey from discover",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "amaya.sanchez@accenture.com",
+    "poc": "amaya.sanchez@accenture.com;annu.asthana@accenture.com;mani.r.yechuri@accenture.com;narasimha.n.thota@accenture.com;rajul.agarwal@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "retail-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "6604ef6a-649f-4abb-adc9-dcb7fa46a1f7"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "PR Management",
+  "slug": "pr-management",
+  "em_slug": "pr-management",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_pifimydi"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/79976f45-95eb-4f42-8e2a-685a61fdb49f",
+    "product_roadmap": "https://ts.accenture.com/:f:/s/P2PProductPortfolio-PROJECTS/EhMj4KtpScJImCkfAF-EFdUBD4wwx_DC77PVI92DMmG9Nw?e=FjKTCd",
+    "additional_docs": "https://kxdocuments.accenture.com/contribution/15f9a805-d7a1-4fe7-bda0-c6f40d6010ea"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increased productivity through rules efficiently distributing the workload",
+    "Collection of metrics, including compliance, savings and SLA reporting.",
+    "Integrated buying content driving correct procurement decisions and driving compliance",
+    "Unlocking of the RPA potential for standardized processes",
+    "Enablement platform for AI, GenAI and AI Agentic deployment for P2O accounts"
+  ],
+  "description": {
+    "description": "PRM is an Accenture owned internal workflow management tool with process standardization. Accenture users process workload inside the tool and reflect updates back to the client`s system upon completion._x000D_\nVersion 2.0, has GenAI feature embedded, and these are the main features:_x000D_\n- ICV (Intelligent Compliance Validator) which helps to retrieve PR documents from client ERP systems, extracts key fields/attributes from Quotations , automatically validates PR as per the compliance checklist (including quotes) enabled rule engine and preforms Buying Channel Compliance check like Catalog compliance, Contract compliance, MRP etc.​_x000D_\n- Spot buy negotiation(SBN)- utilizes Generative AI to review purchase requests and quotations, craft and interpret communications with suppliers, and produce negotiation summaries—empowering buyers during the Spot Buy process while ensuring they maintain full control over subsequent negotiation steps.",
+    "short_description": "SynOps P2O Intelligent platform for PR Management [PRM]",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "radu.marisac@accenture.com",
+    "poc": "fouad.chahine@accenture.com;lee.m.geller@accenture.com;mohammad.a.hashmi@accenture.com;oana.e.cozianu@accenture.com;radu.marisac@accenture.com;tabish.siddique@accenture.com;tushar.abhay.pandey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "6b1cd3f2-d135-4bf9-bb6c-88d2a699eb88"
+  }
+}

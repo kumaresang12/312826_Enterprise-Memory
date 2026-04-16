@@ -1,0 +1,48 @@
+{
+  "name": "Bill Compare Tool",
+  "slug": "bill-compare-tool",
+  "em_slug": "bill-compare-tool",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/groups/me/reports/3f2d64f7-4b97-42ee-a34b-7e616f5cd478/ReportSection18114f57dc660d9e9b03?ctid=e0793d39-0939-496d-b129-198edd916feb&experience=power-bi"
+      }
+    ]
+  },
+  "client_stories": [
+    {
+      "client_name": "SoCo",
+      "title": "Southern Company",
+      "description": "Southern Company (SoCo), a leading U.S. utility, partnered with us to implement Oracle C2M. To ensure billing accuracy amid SoCo’s complex rate structures, we deployed our in-house Bill Compare Tool during ORT. The tool enabled automated comparisons between legacy and C2M bills at segment and charge line levels. It laid the foundation for ARC.",
+      "url": "https://www.southerncompany.com/"
+    }
+  ],
+  "benefits": [
+    "Improved Decision Making: Real-time insights using Power BI dashboards on billing completion, mismatch trends, and root cause analytics. Enables faster, data-driven decisions during ORT (Operational Readiness Testing).",
+    "Enhance Billing Accuracy: Automatically detects mismatches and discrepancies in billing amounts (bill segments and charge lines). Helps maintain accurate and reliable financial records, reducing billing errors.",
+    "Streamlined Processes: Eliminates manual comparisons and audits. Saves time and effort with automated comparison logic across C2M and legacy billing systems."
+  ],
+  "description": {
+    "description": "The Bill Compare Tool is a robust solution designed to automate and streamline the process of comparing billing data between legacy and modern systems, such as Oracle CCS and older utility billing platforms. It performs granular comparisons at multiple levels—including Bill, Bill Segment, and Calculation Line—ensuring that billing migration or transformation projects maintain a high standard of Bill accuracy._x000D_\n_x000D_\nThe tool identifies matched and unmatched segments, highlights discrepancies, and categorizes mismatches based on variance thresholds. A key feature is its ability to trace differences down to specific charge lines, helping teams pinpoint root causes. This reduces manual effort and significantly accelerates defect resolution._x000D_\n_x000D_\nEquipped with configurable logic and dynamic dashboards built using Power BI, the tool offers end-users intuitive visibility into billing performance. Users can drill from summarized overviews into bill-level or charge-level details with ease. Integration with Power Automate ensures that data refreshes are seamless and automated, with email notifications and dashboard links shared directly with users._x000D_\n_x000D_\nBuilt with flexibility in mind, the tool can be extended beyond utility billing—it is capable of comparing any billing datasets where reference data exists. Whether used in ORT phases, parallel billing validation, or production defect triage, the Bill Compare Tool supports stakeholders by improving accuracy, building confidence in system migration, and enhancing audit readiness._x000D_\n_x000D_\nOverall, it bridges gaps between technical and business teams, enabling more informed decisions and reducing post-go-live billing risks through efficient and automated comparisons.",
+    "short_description": "The Bill Compare Tool automates multi-level bill comparisons, ensuring accuracy and root cause detection. Though built for utility billing, it is flexible and can compare any type of billing data across systems using configurable logic.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "puja.goel@accenture.com",
+    "poc": "jay.romel.lawas@accenture.com;j.muguntha.babu@accenture.com;puja.goel@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "82e8c1d9-7f8b-4a86-a22f-1baf13886cd4"
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "name": "OPTIMUS Field Service Assistant",
+  "slug": "optimus-field-service-assistant",
+  "em_slug": "optimus-field-service-assistant",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/Industry_Function_GenAIUseCases/SitePages/GenAIUseCases.aspx#/UseCase/23/Industry/6/High%20Tech"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_5xatwzkz"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/12c618d9-da98-450d-9cbd-4c9599c7d382"
+  },
+  "client_stories": [],
+  "benefits": [
+    "On-time issue fixing with higher first-time fix rate, monitoring adherence to regulations and standards with automating documentation processes to meet desired overall service quality",
+    "Comprehensive view of knowledge base and consolidated real-time service data enables cost-effective repair, higher efficiency and productivity.",
+    "Optimus Field Service Assistant uses Generative AI to empower technicians and service agents with real-time guidance, intelligent troubleshooting, and predictive insights.",
+    "Quick turn- around time for higher volume of inquires contributes to more accurate solutions and high operational efficiency",
+    "Increased reliability and transparency improve customer satisfaction. Positive experiences foster brand loyalty and long-term relationships.",
+    "seamless integrates with your organization’s current SAP, Microsoft, Oracle, and other enterprise systems, ensuring smooth operation without disruption."
+  ],
+  "description": {
+    "description": "Field service organizations play a critical role in ensuring the reliability and uptime of complex equipment across industries. However, service assistants and technicians often face significant challenges in diagnosing issues, troubleshooting failures, managing spare parts, and meeting compliance requirements. To address these challenges, the proposed solution leverages the power of Generative AI to fundamentally reimagine how field service operations are conducted. Instead of relying heavily on manual diagnostics and static technical documentation, field technicians are empowered with intelligent, real-time, and highly contextual support. Businesses not only benefit from operational efficiencies but also unlock new opportunities for customer loyalty, brand differentiation, and long-term growth.",
+    "short_description": "This solution leverages Generative AI to enhance maintenance and repair efficiency through predictive insights, guided troubleshooting, and intelligent automation.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "navneet.d.singh@accenture.com",
+    "poc": "prashanth.pundalik@accenture.com;vikash.a.choudhary@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "b024a7c3-5dce-49cf-b837-f4eb4bbe1b1e"
+  }
+}

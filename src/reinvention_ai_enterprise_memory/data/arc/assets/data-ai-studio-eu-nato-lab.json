@@ -1,0 +1,34 @@
+{
+  "name": "Data & AI Studio (EU Nato Lab)",
+  "slug": "data-ai-studio-eu-nato-lab",
+  "em_slug": "data-ai-studio-eu-nato-lab",
+  "catalog_links": {
+    "microsite": "https://ts.accenture.com/:b:/s/AIP4Defense/ETRFExT-VzRJs2umoe4dDzcB4TvYlXsbB_fIyg0Q2g127A?e=nxFAgB"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Provide Critical AI/Data/Cloud expertise to improve PWin on our Platform and Data & AI deals currently a pipeline of +/- $450M, Invest in solving hard problems with global team including research scientists  in the H&PS space, Dynamic capacity to support delivery on specialized AI/Cloud/ML services"
+  ],
+  "description": {
+    "description": "The EU NATO Lab initiative accelerates AI-powered data-driven insights for PS deals in the EU & NATO markets spanning ESG, Energy, Border, Space, Food, Transport, Defense & Tech Strategy services via quick prototyping of cross-opportunity use cases to existing & potential clients_x000D_\nOperational assets include:_x000D_\nEU/NATO Defense – Border & port security, Cyber Intel, Immigration_x000D_\nEnterprise – Cloud, Chat/IVR, Cloud Data & AI Services_x000D_\nSpace – Earth observation, satellite Analytics_x000D_\nESG – Food security, energy security, Resilience",
+    "short_description": "The EU NATO Lab initiative accelerates AI-powered data-driven insights for PS deals in the EU & NATO markets spanning ESG, Energy, Border, Space, Food, Transport, Defense & Tech Strategy services via quick prototyping of cross-opportunity use cases",
+    "use_case": "<p>Chat/IVR, Co-Pilots, Back-office automation &amp; Ops, Data, and AI Services, Food Security, Energy Security, Transportation, Agriculture, Critical Infrastructure, Disaster Relief</p>"
+  },
+  "contacts": {
+    "owner": "carolina.aguilar@accenture.com",
+    "poc": "r.kumbhar@accenture.com;roxana.haytova@accenture.com;sofia.galligani@accenture.com;viveca.pavon-harr@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "2b355eed-c0c5-414c-a5af-a7c794ec613d"
+  }
+}

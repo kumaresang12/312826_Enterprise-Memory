@@ -1,0 +1,62 @@
+{
+  "name": "Enterprise Technology Blueprint for Industrial",
+  "slug": "enterprise-technology-blueprint-for-industrial",
+  "em_slug": "enterprise-technology-blueprint-for-industrial",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/2d4cdac8-9b6a-4aed-a799-f05760dd1f66"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/34c42873-29c8-4dea-8af8-56e27d767198"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/a866bb8d-910c-464a-8a81-c25319d7def0"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/b43a10f1-3320-423c-834b-182155e6a9e3"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhances delivery quality and certainty through the use of standard frameworks developed and refined with latest research materials and from recent client engagements as practitioners gets a set of information at one place",
+    "Enhances sales & delivery team knowledge and support practitioners in building the skills in enterprise architecture which can help in technology transformation within industries and functions",
+    "Supports client conversation and helps in demand generation & sales by providing industry/function and technical insights highlighting technology trends impacting the clients and how enterprise architecture approach can support technology transformation"
+  ],
+  "description": {
+    "description": "The Enterprise Technology Blueprint Assets, developed jointly by Technology Strategy & Advisory and Industrial Industry practices, offer Legal (Real Estate & Business Services), Freight & Logistics, and Engineering & Construction clients a comprehensive framework to navigate the complexities of the rapidly evolving technological landscape. This blueprint combines Accenture's enterprise architecture expertise with deep industry knowledge, providing insights into key technology trends such as digitalization, AI-driven process optimization, and the adoption of emerging technologies like blockchain and IoT. As Legal, Freight & Logistics, and Engineering & Construction companies face challenges such as managing complex contracts, optimizing supply chains, and ensuring regulatory compliance, this blueprint is particularly relevant. It includes guiding principles that serve as inputs for developing a future state reference architecture tailored to clients' needs, enabling them to address industry challenges such as improving operational efficiency, enhancing customer experience, and leveraging data analytics for informed decision-making. This blueprint helps Industrial clients leverage technology to drive innovation, enhance operational efficiency, and stay competitive in a market characterized by rapid technological advancements and shifting business models.",
+    "short_description": "Enterprise Tech Blueprint for Industrial gives industry context, challenges, tech trends, EA approach, guiding principles for Industrial and subsegments Legal (Real Estate & Business Services), Freight & Logistics, plus ecosystem overlay.",
+    "use_case": "<p>Enhances delivery quality and certainty through the use of standard frameworks developed and refined from Accenture experience.</p>"
+  },
+  "contacts": {
+    "owner": "andrew.g.long@accenture.com",
+    "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cloud-strategy-design",
+    "manufacturing-reinvention-for-industrials",
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Enterprise Technology Blueprints (ETB)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "1712b189-d6cc-4ee9-a46e-53bf00f137b9"
+  }
+}

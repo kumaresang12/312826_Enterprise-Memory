@@ -1,0 +1,50 @@
+{
+  "name": "Chemical Industry Reference Architecture",
+  "slug": "chemical-industry-reference-architecture",
+  "em_slug": "chemical-industry-reference-architecture",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/groups/me/reports/c08cf602-a0f5-46db-8d7d-f2f062135122/ReportSectiond492c21d32bb9e408a3f?experience=power-bi"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_myxzrylh"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Helps the Client to identify various business capability required for a Chemical Company",
+    "Lists down the various applications available in the market for Client to consider",
+    "Provide the modular technical architecture view for the Client to enable business capabilities"
+  ],
+  "description": {
+    "description": "The Chemical Industry Reference Architecture is an Industry PoV on the technical architecture for a typical chemical company and various application available in the market for enabling the business capabilities. The asset is developed in a live and interactive PowerBI environment to showcase :_x000D_\n1. the business capabilities for a Chemical Organization up to Level 4 _x000D_\n2. detailed description of each of these capabilities_x000D_\n3. the key platforms and niche applications that could be considered for enabling Level 4 capabilities_x000D_\n4. the Gartner rating of these applications (where available).",
+    "short_description": "A client conversation application that showcases typical technical architecture of Chemical Industry. Tool depicts business capabilities (up to L4) required by an organization & typical digital tools used by industry to enable business capabilities",
+    "use_case": "<ol><li>Industry Point of View on the key business capabilities a Chemical company must have</li><li>What are the digital applications available in the market to enable various L1 to L4 business capabilities</li><li>A view of applications that are considered as platform applications and niche applications</li></ol>"
+  },
+  "contacts": {
+    "owner": "deepak.soman@accenture.com",
+    "poc": "p.iyengar@accenture.com",
+    "sponsor": "jason.b.gillis"
+  },
+  "solutions": [
+    "chemicals-enterprise-transformation-on-sap-technologies",
+    "r-d-reinvention-for-chemicals"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "2fd1f63d-1b57-4bc4-a12d-5afd14bf1b79"
+  }
+}

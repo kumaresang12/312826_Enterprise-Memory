@@ -1,0 +1,32 @@
+{
+  "name": "Formulation Optimizer",
+  "slug": "formulation-optimizer",
+  "em_slug": "formulation-optimizer",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/7e73e3f3-bbfd-4c48-b3b1-20bda4fbaad6"
+  },
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "This advanced computational tool enables scientists to accelerate innovation by leveraging predictive modeling and AI-driven simulations. Researchers can input desired target properties (e.g., stability, solubility, efficacy) to generate optimized formulation recommendations, eliminating the need for extensive trial-and-error lab testing. Alternatively, users can input specific ingredient compositions to predict key material properties, enabling rapid evaluation of new formulations before physical prototyping._x000D_\n_x000D_\nKey Benefits:_x000D_\nReduces R&D Costs & Time – Minimizes reliance on expensive, time-consuming lab experiments by providing accurate digital simulations._x000D_\nEnables Data-Driven Formulation – Empowers scientists to explore a wider design space and uncover high-performing formulations faster._x000D_\nImproves Accuracy & Scalability – Machine learning models continuously improve predictions based on historical data, enhancing reliability for complex formulations._x000D_\nSupports Sustainable Innovation – Reduces material waste and lab resource consumption, aligning with green chemistry principles._x000D_\nBy integrating physics-based modeling with AI, this platform transforms traditional formulation development into a streamlined, knowledge-driven process.",
+    "short_description": "In- silico experimentation tool that allows scientists to develop new formulations based on defined target properties or predict properties of new formulations based on given compositions.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "paul.boehm@accenture.com",
+    "poc": "a.b.garcia.garcia@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "6fd48525-a210-40d8-80cc-63f5bf7ae455"
+  }
+}

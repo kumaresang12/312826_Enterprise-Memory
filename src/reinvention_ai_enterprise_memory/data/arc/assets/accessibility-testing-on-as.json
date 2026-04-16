@@ -1,0 +1,30 @@
+{
+  "name": "Accessibility testing on AS",
+  "slug": "accessibility-testing-on-as",
+  "em_slug": "accessibility-testing-on-as",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Accessibility testing on AS Accessibility testing on AS Accessibility testing on AS ",
+    "short_description": "Accessibility testing on AS Accessibility testing on AS ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "s.l.kuppusamy@accenture.com",
+    "poc": null,
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "1e767d61-39ea-49dc-a5a1-5fa5a4357fc1"
+  }
+}

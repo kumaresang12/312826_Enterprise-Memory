@@ -1,0 +1,30 @@
+{
+  "name": "TEST",
+  "slug": "test",
+  "em_slug": "test",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Version 1 to test how this functions instead of our local teams site. Will remove at a later date if required.",
+    "short_description": "Test flow to understand how this works",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "miles.nixon@accenture.com",
+    "poc": null,
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "AI Navigator",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "bfb8cd33-57ce-4214-8abc-c585fcd86d77"
+  }
+}

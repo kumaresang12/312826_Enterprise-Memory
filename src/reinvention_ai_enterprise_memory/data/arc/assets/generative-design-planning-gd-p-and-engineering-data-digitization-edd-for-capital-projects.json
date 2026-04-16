@@ -1,0 +1,58 @@
+{
+  "name": "Generative Design & Planning (GD&P) and Engineering Data Digitization (EDD) for Capital Projects",
+  "slug": "generative-design-planning-gd-p-and-engineering-data-digitization-edd-for-capital-projects",
+  "em_slug": "generative-design-planning-gd-p-and-engineering-data-digitization-edd-for-capital-projects",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/fcd8af87-1d49-49a8-9a8f-5146ff4bb6e4"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/0_t72clz1x"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/c6e1994b-15cb-40a3-974e-6769fbeaa6f2"
+  },
+  "client_stories": [],
+  "benefits": [
+    "GD&P - Design for O&M",
+    "EDD - Improved productivity of data extraction with quality",
+    "GD&P - Predict material availability",
+    "GD&P - Reduce risks and construction delays",
+    "GD&P - Optimize resource",
+    "EDD - High quality of data extraction and reduction on overall error",
+    "EDD - Reuse the Data Standards across multiple asset data sources",
+    "EDD - Quick turn around time for higher volume data extraction",
+    "GD&P - Optimize decisions",
+    "GD&P - Reduce timeline & costs"
+  ],
+  "description": {
+    "description": "Generative Design & Planning (GD&P) leverage automation and AI/ML powered by cloud computing to reduce tedious design and planning activities, unlocking an interactive experience generating and exploring millions of decision alternatives across constraints to identify the optimal design. This asset is also relevant for capital projects._x000D_\nEngineering Data Digitization (EDD) is an AI-based automated process of digitizing engineering documents and integrating them to create a knowledge graph. This achieves digital orchestration between assets, processes and systems, creating the foundation for Digital Twin. This asset is also relevant for capital projects.",
+    "short_description": "GD&P - Collection of TLs to Innovate & Automate engineering process & solutions to build out a generative engineering environment._x000D_\nEDD - AI-based automated process of digitizing engineering documents & integrating them to create a knowledge graph._x000D_\n",
+    "use_case": "Mature - Resource Productivity Management; RPA/ Automation for engineering works; Advanced Project Control Analytics;_x000D_\nPoV - AI Assisted Generative Design; Project Benchmarking Capabilities; Analytics in Engineering design; HAZID / HAZOP Optimization; Line sizing optimization; Equipment sizing optimization; Automated P&ID Generation; Plant Layout Optimization; Pump Selection Optimization; Pipe Stress Optimization; Generative Bill of Materials; Automated PFD generation"
+  },
+  "contacts": {
+    "owner": "stephen.l.pester@accenture.com",
+    "poc": "kathleen.m.gomez@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "connect-and-optimize-operations-for-energy",
+    "industrial-ai",
+    "infrastructure-capital-projects",
+    "net-zero-infrastructure"
+  ],
+  "metadata": {
+    "platform": "Intelligent Engineering and Manufacturing Platform",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "8a6b4340-4d0b-4b61-9110-1783734b298c"
+  }
+}

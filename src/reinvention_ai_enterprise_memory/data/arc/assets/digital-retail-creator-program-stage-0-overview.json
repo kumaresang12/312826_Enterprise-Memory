@@ -1,0 +1,30 @@
+{
+  "name": "Digital Retail - Creator Program Stage 0 Overview",
+  "slug": "digital-retail-creator-program-stage-0-overview",
+  "em_slug": "digital-retail-creator-program-stage-0-overview",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Version 1.0 introduces key elements of the Creator Program, including strategies for optimizing social commerce. It covers platform readiness, market attractiveness, and tools for brands to effectively drive growth using influencers and creators. Additionally, it presents a P&L simulator for profitability assessments and benchmarks for measuring campaign success, with case studies highlighting implementation outcomes across key markets.",
+    "short_description": "Version 1.0 of the Creator Program overview focusing on enabling brands to leverage social commerce through influencers and platform assessments.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "harshad.a.deshpande@accenture.com",
+    "poc": "avani.e.jain@accenture.com;naman.r.garg@accenture.com;o.shrirang.kumbhar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "7c723e6f-ce19-4c03-a412-bb67baa18fc7"
+  }
+}

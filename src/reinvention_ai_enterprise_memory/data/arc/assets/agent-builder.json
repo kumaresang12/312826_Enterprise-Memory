@@ -1,0 +1,55 @@
+{
+  "name": "Agent Builder",
+  "slug": "agent-builder",
+  "em_slug": "agent-builder",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_lakxbhut"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/986da127-6307-4df1-9f8a-5e0066347d30",
+    "press_release": "https://www.accenture.com/us-en/case-studies/automotive/bmw-puts-generative-ai-in-the-drivers-seat?c=acn_glb_semreinventedwigoogle_14187858&n=psgs_0824&&&&&gad_source=1&gclid=Cj0KCQiA7se8BhCAARIsAKnF3rz0P693LRAXBVYJU_g2LE1RrHzCsNPnrHlMPDuntCAT8JL0E6BFeXAaAunzEALw_wcB&gclsrc=aw.ds",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/986da127-6307-4df1-9f8a-5e0066347d30",
+    "additional_docs": "https://www.accenture.com/us-en/insights/data-ai/hive-mind-harnessing-power-ai-agents?c=acn_glb_demystifyingaisleader_14213734&n=smc_1124"
+  },
+  "client_stories": [
+    {
+      "client_name": "Internal Facing Client Stories",
+      "title": "Internal Facing Client Stories",
+      "description": "https://ts.accenture.com/:p:/s/AccentureAgenticArchitectureTeam/EZvpCfTqcdZJoPq2mx0aOYEBWpdNZVbkEbUcopopxzpxIA?e=vQsY3V",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "End-to-End AI Expertise: AI RefineryTM combines global industry expertise with leading AI models, translating the latest technology into business solutions.",
+    "Modular Assets increase speed-to-value: AI RefineryTM platform featuring pre-built AI assets developed in partnership with Nvidia, ensuring solutions are customizable and scalable.",
+    "Flexible AI Agent engagement models offer clients with the option to build AI Agents in their environment, Or simply plug-into a PaaS to create value without the overhead hassle.",
+    "Top Gen AI Agent Talent: The team is world-class, driving the edges of AI agent innovation.",
+    "Agentic AI Framework: The enable \"Super agents\" that focus on business-oriented tasks and goals, and \"Utility agents\" that are data-led specialists in particular areas, creating a cooperative ecosystem rather than just isolated automations.",
+    "Prebuilt Agents: A library of prebuilt agents accelerates development, boosting speed-to-value for the client."
+  ],
+  "description": {
+    "description": "Agent builder methodology:_x000D_\n_x000D_\nAgentic Strategy Advisory: Understand the client’s business goals and challenges to identify priority use cases where agentic AI can create impact. This goes beyond simple automation, focusing instead on intelligent, adaptable agents managing complex processes. We also assess tech readiness and create a reinvention roadmap._x000D_\n_x000D_\nActivation: In this phase, we build and launch agentic AI pilots for the client. These are dynamic agents capable of adapting and making decisions—going beyond RPA or single-agent flows to deliver genuine problem-solving capabilities across functions/capabilities_x000D_\n_x000D_\nScale: Successful pilots are scaled across the client's processes, workforce, and data, enabling a deep, transformative impact on their operations._x000D_\n_x000D_\nFrameworks and Accelerators:_x000D_\nAgentic AI Framework: The enable \"Super agents\" that focus on business-oriented tasks and goals, and \"Utility agents\" that are data-led specialists in particular areas, creating a cooperative ecosystem rather than just isolated automations._x000D_\nIndustry Agent Solutions: Productized agentic solutions, such as marketing campaign management, personalized beauty services, and travel _x000D_\nAgent Builder: Enable clients to build multi-agent solutions through an interactive assembly line experience. The process begins with identifying relevant agents by mapping workflows, pinpointing AI agents for specific stages, and locating knowledge sources. Next, individual agents are configured by setting their parameters, APIs, memory, and goals. The third stage focuses on configuring agent communications and teams, enabling coordination and orchestration to drive workflows seamlessly. Finally, the process concludes with QA, packaging, and the final product launch, where the system is tested and refined in a sandbox environment before being deployed to production. ",
+    "short_description": "The purpose of this asset is to help our clients rapidly build multi-agent solutions. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "bo.i.zhang@accenture.com",
+    "poc": "asit.agarwal@accenture.com;donna.lewin@accenture.com;justice.kwak@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "ec0deb19-6d28-4cb4-8934-37aaf810d03b"
+  }
+}

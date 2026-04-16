@@ -1,0 +1,1152 @@
+{
+  "slug": "net-zero-infrastructure",
+  "name": "Net Zero Infrastructure",
+  "uid": "055ffca4-b418-4fac-8525-2d7345d9befe",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/055ffca4-b418-4fac-8525-2d7345d9befe/preview-briefcase?mode=reader",
+  "last_modified": "2025-07-29",
+  "journey_title": "Net Zero Infrastructure for Utilities Asset-led Journey",
+  "industries": [
+    "Aerospace & Defense",
+    "Automotive",
+    "Chemicals",
+    "Comms & Media",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Energy",
+    "Health",
+    "High Tech",
+    "Industrial",
+    "Life Sciences",
+    "Natural Resources",
+    "Public Service",
+    "Retail",
+    "Software & Platforms",
+    "Travel",
+    "Utilities"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Capital Project Strategy & Operating Model",
+    "Digital & AI Enablement",
+    "Intelligent Operations",
+    "Procurement & Supply Chain Management",
+    "Project Management Office (PMO)",
+    "Project and Engineering Services Delivery"
+  ],
+  "experts": [
+    "m.goodman@accenture.com",
+    "christian.hille@accenture.com",
+    "nicholas.r.scott@accenture.com",
+    "frederic.clos@accenture.com",
+    "jonas.kampik@accenture.com",
+    "renu.r.chandel@accenture.com",
+    "sameer.sharda@accenture.com",
+    "antonio.prieto@accenture.com",
+    "julian.n.greenfield@accenture.com",
+    "stephen.goad@accenture.com",
+    "katie.ross@accenture.com",
+    "jonathan.weeden@accenture.com",
+    "declan.reilly@accenture.com",
+    "anna.braun@accenture.com",
+    "magdalena.giers@accenture.com",
+    "k.pakdivong@accenture.com",
+    "harriet.side@accenture.com",
+    "goetz.erhardt@accenture.com",
+    "gavin.moore@accenture.com",
+    "rajiv.p.agarwal@accenture.com",
+    "bjoern.haan@accenture.com",
+    "salvatore.torrisi@accenture.com",
+    "lisa.cousins@accenture.com",
+    "adriano.giudice@accenture.com",
+    "cesar.lucchese@accenture.com",
+    "morad.movassaghi@accenture.com",
+    "raphael.g.pereira@accenture.com",
+    "stephen.l.pester@accenture.com",
+    "j.a.wright@accenture.com",
+    "pierre.j.mawet@accenture.com",
+    "alison.kennedy@accenture.com",
+    "raymond.ng@accenture.com",
+    "vijay.kumar.baliyan@accenture.com",
+    "jeff.mucha@accenture.com",
+    "emeka.anosike@accenture.com",
+    "rosie.mitsina@accenture.com",
+    "wytse.kaastra@accenture.com",
+    "shikha.a.pande@accenture.com",
+    "bernd.elser@accenture.com",
+    "marco.ribas@accenture.com",
+    "ana.herrero@accenture.com",
+    "vijay.l.sharma@accenture.com",
+    "andrew.s.webster@accenture.com",
+    "jessica.van.singel@accenture.com",
+    "rich.mahler@accenture.com",
+    "les.abernethy@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "john.downie@accenture.com",
+    "carlo.castoldi@accenture.com",
+    "arun.ns@accenture.com",
+    "cristian.corbetti@accenture.com",
+    "stephanie.a.jamison@accenture.com",
+    "pim.spierenburg@accenture.com",
+    "william.s.tinkler@accenture.com",
+    "dondi.s.schneider@accenture.com",
+    "gary.boyle@accenture.com",
+    "jacek.rodzen@accenture.com",
+    "s.macphail@accenture.com",
+    "eloise.omara@accenture.com",
+    "peter.utzschneider@accenture.com",
+    "robert.pavkovic@accenture.com",
+    "louise.preedy@accenture.com",
+    "sonja.fink@accenture.com",
+    "david.halliday@accenture.com",
+    "deborah.j.green@accenture.com",
+    "robert.hopkin@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/055ffca4-b418-4fac-8525-2d7345d9befe/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Stage 0 - Accenture Cyber Strategy - Generative AI on ServiceNow GRC/IRM",
+      "url": "https://kxdocuments.accenture.com/contribution/bf88c99b-3ee0-4f4a-9015-931bb5da4e1b",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Easy Permits Solution for Wind",
+      "url": "https://kxdocuments.accenture.com/contribution/43fecacf-a9fc-433b-9f8a-b3ed6f7edb95",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Accenture Foundation Platform for&nbsp;EcoSys (AFP)​",
+      "url": "https://kxdocuments.accenture.com/contribution/860ed140-c61e-4470-ba52-463cc2547c2d?referrer=https://search.accenture.com/search?aid=arc&amp;k=Accenture%20Hexagon%20partnership&amp;page=1",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 20,
+    "by_category": {
+      "Foundation Assets": 6,
+      "Enterprise Assets": 1,
+      "Solution Specific Assets": 11,
+      "Delivery Platforms": 2
+    },
+    "genai_count": 5,
+    "featured_count": 5
+  },
+  "assets": [
+    {
+      "name": "Infra & Capital Projects Consulting Assets",
+      "uid": "24226682-015d-4e2f-a3c8-a8892ff2b242",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": true,
+      "offerings": [
+        "Capital Project Strategy & Operating Model"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/Gallery?group=28&type=1&row=7dc62f63-b1c4-4ec5-9549-9df91c9b0e8b&item=13129091-81D7-4FED-8F76-299990590BE9&industryitem=098f35b4-f377-451b-803c-2cc112c10ac5",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/30e11cf9-e6a4-49a0-9446-d4c49d5c8202"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/30e11cf9-e6a4-49a0-9446-d4c49d5c8202"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/3215aa18-e3be-45d9-86df-46bd82cc5be8"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/323037c3-111e-4865-a1bb-b115c5c0b877"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/9574a316-b674-40be-9b74-9cb59a810d5c"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/9b2dada6-d246-4bed-a341-d41e43bc7a5e"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/a923f707-224f-43aa-aa1b-945841ebc9dc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/fc543056-af14-48cd-a47e-7b56b2daaa67"
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/gallery?group=15&type=1&row=C2AA3188-9718-432D-B81C-2B6644F28F47&item=74392E44-7183-4BD8-8896-D3FCD55887D3&industryitem=8090ED48-A149-4C3A-8580-F9F443ECD40B"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/db823030-0e6f-491c-a0af-fff87f054f09"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "prasanta.kumar.sil@accenture.com",
+        "poc": "prarthana.charkha@accenture.com;prasant.mishra@accenture.com;suresh.b.raman@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "NIST Cyber Security Framework Assessment",
+      "uid": "3dc0ac06-fb92-4798-b890-a010ae001c85",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Digital & AI Enablement"
+      ],
+      "links": {
+        "NIST Cyber Security Framework Assessment": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1Jxc3ZlVGZxeFN1UXp3Rk5iZUcwTkdkT1prVGVMNmVZOTI%3D"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1Jxc3ZlVGZxeFN1UXp3Rk5iZUcwTkdkT1prVGVMNmVZOTI="
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "jinesh.kunnakkattil@accenture.com",
+        "poc": "g.a.manikumar@accenture.com;s.g.krishnan@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Supply Chain Resilience Maturity Assessment",
+      "uid": "9656667a-c1c2-4989-9b47-6928328bf97a",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Procurement & Supply Chain Management"
+      ],
+      "links": {
+        "SC Resilience Maturity Assessment": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajlneHZDV2RLc2h1UXh0MEkxUmlOOURrZVdlWnpLN3YxdEo%3D",
+        "Stage O Deck": "https://kxdocuments.accenture.com/contribution/a376c627-9089-47ba-a53b-baf094ab215e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajlneHZDV2RLc2h1UXh0MEkxUmlOOURrZVdlWnpLN3YxdEo="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/a376c627-9089-47ba-a53b-baf094ab215e"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "stefanos.michopoulos@accenture.com",
+        "poc": "anna.mohapatra@accenture.com;g.a.manikumar@accenture.com;marta.kocowska@accenture.com;thomas-pierre.semaan@accenture.com;tushar.shukla@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Capital Projects Operational Readiness Assessment",
+      "uid": "cb74142b-7e59-45bf-a020-08ad729c6e5c",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Capital Project Strategy & Operating Model",
+        "Intelligent Operations"
+      ],
+      "links": {
+        "Capital Projects Operational Readiness Assessment": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa05udFlMakJhd251UXgzR3o5RjQ1WFVMMWNQeEIwaEU5TVM%3D",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/80a84261-2194-4cd8-8dec-7e304d19da40"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa05udFlMakJhd251UXgzR3o5RjQ1WFVMMWNQeEIwaEU5TVM="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/80a84261-2194-4cd8-8dec-7e304d19da40"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/80a84261-2194-4cd8-8dec-7e304d19da40"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "ankush.gandotra@accenture.com",
+        "poc": "deepti.basappa.patil@accenture.com;dhaval.j.shah@accenture.com;harshil.sarwala@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "BPM assets for Utilities (HPUM)",
+      "uid": "60d8e76b-8b3a-4dfa-85a5-55555cd3c7bd",
+      "category": "Foundation Assets",
+      "sub_category": "Business Process Models (BPM)",
+      "is_featured": false,
+      "offerings": [
+        "Capital Project Strategy & Operating Model",
+        "Digital & AI Enablement"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/e05dd34f-7f6f-4d0f-acf4-7c4445c43841"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenturebpm1.mavimcloud.com",
+            "url": "https://accenturebpm1.mavimcloud.com/"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=241"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=242"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=93"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=94"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/e2e.aspx?SegmentId=93"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/e2e.aspx?SegmentId=94"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Utilities&fatype=Canvas&segmentname=Energy%20Retail&entityid=6ee071f5-9050-4140-bc95-167ff63f4e10&lomoverlay=yes"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Utilities&fatype=Canvas&segmentname=Power%20Generation%20%28Conventional%29&entityid=dc27ba53-2a2b-4c7b-91fb-3fe18a0449b4&lomoverlay=yes"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Utilities&fatype=Canvas&segmentname=Power%20Generation%20%28Renewables%29&entityid=d5727a38-b0c4-408b-8675-597448f57c85&lomoverlay=yes"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Utilities&fatype=Canvas&segmentname=Transmission%20%26%20Distribution&entityid=d9a68da3-64f8-42b1-a4e1-c32f34de8d9a&lomoverlay=yes"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/ter/overview?indSegmentID=NmQ4M2RlNjAtNjNiYi01MGZhLTljYjEtMzk0OTZkYTIwZTk1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e05dd34f-7f6f-4d0f-acf4-7c4445c43841"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "meenakshi.kumar@accenture.com",
+        "poc": "dheeraj.gangadharan@accenture.com;dondi.s.schneider@accenture.com;d.ramakant.singh@accenture.com;gary.boyle@accenture.com;gopal.d.sharma@accenture.com;i.ramos@accenture.com;r.s.shetty@accenture.com;s.macphail@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "BPM Assets for Energy",
+      "uid": "a66b3a6f-5996-4807-9f71-5c3d401c8f52",
+      "category": "Foundation Assets",
+      "sub_category": "Business Process Models (BPM)",
+      "is_featured": false,
+      "offerings": [
+        "Capital Project Strategy & Operating Model",
+        "Digital & AI Enablement"
+      ],
+      "links": {
+        "Asset Roadmap (Energy)": "https://accenturebpmassets.mavimcloud.com/Portal/Topic?webdcv=w377d3174144c22687v195013&view=Chart&source=d3174144c2492075v195013&page=0&maximize=true&latest=true&focus=false"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/e2e.aspx?SegmentId=179"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/e2e.aspx?SegmentId=189"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/PIM.aspx?SegmentId=179"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/PIM.aspx?SegmentId=189"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/PIM.aspx?SegmentId=223"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/processflows.aspx?Segmentid=179"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/processflows.aspx?Segmentid=189"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/processflows.aspx?Segmentid=223"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/processflows.aspx?Segmentid=235"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/processflows.aspx?Segmentid=266"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Energy&fatype=Canvas&segmentname=Downstream&entityid=8d7990eb-8f80-46f5-9de8-01e871216bdd&lomoverlay=yes"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Energy&fatype=Canvas&segmentname=Midstream&entityid=39bccb8e-cdef-4454-a514-c133bdf2b43b&lomoverlay=yes"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Energy&fatype=Canvas&segmentname=Oilfield%20Equipment%20Services&entityid=29767d1f-8235-4cc6-b20c-6ce935dac394&lomoverlay=yes"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Energy&fatype=Canvas&segmentname=Upstream&entityid=30efce02-c8dd-4969-994c-dd7ddaa2fbcb&lomoverlay=yes"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Resources&fatype=Canvas&segmentname=Energy&entityid=e3bf536f-f445-4401-8a41-34feefb68bf0&lomoverlay=yes"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "ayushi.f.mittal@accenture.com;gurpreet.singh.bagga@accenture.com;h.singh.grewal@accenture.com;meenakshi.kumar@accenture.com;ruchika.b.arora@accenture.com;u.pankajbhai.patel@accenture.com;ved.prakash.pal@accenture.com;yash.gandhi@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Art Digital Twin",
+      "uid": "2311e068-0746-4267-b930-f9b902b553b8",
+      "category": "Enterprise Assets",
+      "sub_category": null,
+      "is_featured": false,
+      "offerings": [
+        "Digital & AI Enablement"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/2fd6565c-90a2-43b5-af9d-e6e7b4d8c357?preview=1&referrer=https://reinventionconsole.accenture.com/digitalbriefcase"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/86101b06-f9a8-48c3-bb71-ddd54e2c759b"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/a2f735d4-4ca7-4bdc-9294-30db1ffe309f"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_g7rnmu3p"
+          },
+          {
+            "label": "reinventionconsole-demo.accenture.com",
+            "url": "https://reinventionconsole-demo.accenture.com/workbench/selectWB"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_26j7cdaw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/b7e1991a-1fb3-4261-9bca-51af82289afe",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/c1f26c25-b290-47f9-897e-37005709292f",
+        "additional_docs": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/ca814e16-04fa-4902-a761-ebffa2553ae4/preview-briefcase?mode=reader&Source=S25vd2xlZGdlIEdyYXBo"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "navneet.b.gupta@accenture.com",
+        "poc": "arjun.arora@accenture.com;emily.e.cairl@accenture.com;ethan.j.parker@accenture.com;jorge.a.corral@accenture.com;lipi.mehndiratta@accenture.com;mia.zanghetti@accenture.com;p.c.malhotra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AI Refinery",
+      "uid": "16ab21d5-7be5-44d7-8e0d-6b1d6ccccf52",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Digital & AI Enablement"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "airefinery.accenture.com",
+            "url": "https://airefinery.accenture.com/#/home"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/be7db381-164f-453a-9045-7ba6ecd6479a",
+        "additional_docs": "https://collections.accenture.com/collections/4924b239-78e0-46d5-b6f0-6907c60fed7d"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "radhai.sivaraman@accenture.com",
+        "poc": "betty.n.yu@accenture.com;donna.lewin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Processing.AI Image Automation & Video Analytics",
+      "uid": "65c39fa4-be38-4d5c-a9ab-21f3b01167b9",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Operations"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace//products/insight-details/4c0ec51c-eb60-4001-b783-8e839d9f8911"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/9570bd12-155f-45b8-8e2e-2046a2be0070"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "florin.cremenescu@accenture.com",
+        "poc": "bryan.yip@accenture.com;mahesh.dhananjaya@accenture.com;m.sheykhmousa@accenture.com;r.kumbhar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "cPPM",
+      "uid": "74d21cbf-5f77-4b07-be2b-f20ab60370a2",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Enterprise Platforms",
+      "is_featured": true,
+      "offerings": [
+        "Project Management Office (PMO)"
+      ],
+      "links": {
+        "Link to Collections": "https://collections.accenture.com/collections/992f2cc6-80c6-4049-a313-c5c240bc82b8",
+        "Stage O Deck": "https://kxdocuments.accenture.com/contribution/05809781-8189-46de-a7c6-a16a387f407a"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/992f2cc6-80c6-4049-a313-c5c240bc82b8"
+          },
+          {
+            "label": "myConcerto Portal",
+            "url": "https://myconcerto.accenture.com/portals/core/Pages/HierarchyV2.aspx?segmentId=87&techId=10040&view=Non-PH#?nodeno=18"
+          },
+          {
+            "label": "myConcerto Portal",
+            "url": "https://myconcerto.accenture.com/portals/core/Pages/LandingPage.aspx?segmentid=87&techid=10040&fill=2"
+          },
+          {
+            "label": "Asset Detail Page",
+            "url": "https://reinventionconsole.accenture.com/explore/asset-details/NjUzYzhkYzktMGQ2My00MjAzLWI4YzEtMTljYjdkZmU4MjMy/M2U2NWJhMzctMzRhNy00ZjlmLWJmNzktMTA2ZTUxOGUxNDM3/S25vd2xlZGdlIEdyYXBo"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_1yrs8mb7"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/05809781-8189-46de-a7c6-a16a387f407a"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "vernon.c.harley@accenture.com",
+        "poc": "aravindan.bk@accenture.com;aurora.zaganelli@accenture.com;daniele.a.mazzoni@accenture.com;gopala.k.palaniappan@accenture.com;stefano.granzotto@accenture.com",
+        "sponsor": "jennifer.t.holmes"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Capital Projects Control Tower & Connected Construction",
+      "uid": "142ac6b4-b134-4a87-a958-eb99f22af3ef",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": true,
+      "offerings": [
+        "Capital Project Strategy & Operating Model",
+        "Project Management Office (PMO)"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/9aa2cd9c-bdae-49db-bf15-d5277f64a13e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/80580284-c4f1-4fb3-b143-b2aeb41ef279"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/9aa2cd9c-bdae-49db-bf15-d5277f64a13e"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c2532a7e-ac31-47d9-a237-3eb301eb4b28"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_cr5miyn5"
+          },
+          {
+            "label": "webapp-cpct.azurewebsites.net",
+            "url": "https://webapp-cpct.azurewebsites.net/"
+          },
+          {
+            "label": "webapp-dev-cpctlite.azurewebsites.net",
+            "url": "https://webapp-dev-cpctlite.azurewebsites.net/login"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=unvfmeNgZK8&t=33s"
+          }
+        ]
+      },
+      "client_stories": [
+        {
+          "client_name": "Pennsylvania Electric Company",
+          "title": "Capital Projects Control Tower",
+          "description": "PECO is a Utility company based in Pennsylvania working across Gas & Electric sectors. CPCT helped create a centralized management of source systems & track project progress. It increased efficiency in monitoring stage wise progress across phases. Increased visibility into Earned Value KPIs at Program & Project level",
+          "url": "https://app-peco.azurewebsites.net/Project-Layout/Execute/Projects/insight/report"
+        },
+        {
+          "client_name": "Vedanta Balco",
+          "title": "Capital Projects Control Tower",
+          "description": "Digitizing the Project Management Operations for Vedanta Balco spread across their 3 Major Plants - Smelter, Rolling Products & GAP",
+          "url": "https://webapp1-pct-balco-dev-spk-ci.azurewebsites.net/"
+        }
+      ],
+      "contacts": {
+        "owner": "anunay.kumar.prasad@accenture.com",
+        "poc": "adrian.gregory.lobo@accenture.com;amir.hamaoui@accenture.com;aveen.chidananda@accenture.com;david.k.parry@accenture.com;hardeep.s.panesar@accenture.com;prarthana.charkha@accenture.com;suresh.b.raman@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AVEVA System Platform and OMI Accelerator",
+      "uid": "2c0f2a32-ff68-43a1-a40b-e8b7b536ba08",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": false,
+      "offerings": [
+        "Digital & AI Enablement"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/17f2daa6-e721-4859-9b8a-c653baffb3f8"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/17f2daa6-e721-4859-9b8a-c653baffb3f8"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "dario.rossi@accenture.com",
+        "poc": "gregory.macfarlane@accenture.com;patrick.kerigan@accenture.com;satyavathi.narni@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AVEVA Engineering accelerators for Capital Projects",
+      "uid": "68286301-a02e-4f59-8db0-68d5fba13207",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": true,
+      "offerings": [
+        "Digital & AI Enablement"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/c31fb194-ef59-42c0-b077-632ffae7e8b0"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/185a17d7-b3df-4594-b1eb-7b008b885309"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/4958e5bf-0a8e-4070-9ba5-0e35874b97ae"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/86dadf4c-30fb-4b7b-9aed-7f33ea81a202"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c0ef1247-e120-47b8-abcb-6bf70caa91ec"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/dc34d116-9ac2-4bbe-85cf-df1f09888ad7"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/e12d04a7-d8be-4d6d-98ca-b9f6670270fc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/f14ff56f-6335-4eba-af85-96cbe9c0a32d"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_1ek7qj8a"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_6m8o8t2m"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_rlhvb7lq"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_z1yr1pj3"
+          },
+          {
+            "label": "www.aveva.com",
+            "url": "https://www.aveva.com/en/products/unified-engineering/#Customer"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/c31fb194-ef59-42c0-b077-632ffae7e8b0",
+        "additional_docs": "https://collections.accenture.com/collections/b2aeb531-3dee-413c-98f8-6ca5688c30b5?tagText=AVEVA%20Partnership%20Related"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "narendra.ghanta@accenture.com",
+        "poc": "balarama.veeramreddy@accenture.com;nilesh.shrivastava@accenture.com;satrajit.choudhury@accenture.com;shikha.a.pande@accenture.com;stephen.l.pester@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Capital Projects Anser Assets",
+      "uid": "6e65ecf6-8f84-401a-83af-12f6cc361425",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": false,
+      "offerings": [
+        "Capital Project Strategy & Operating Model"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/43a53d3b-3cb9-4462-87af-667728798ae5"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/49e2f365-24bf-4faf-93a7-a596f2f14c2e"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/828967c5-2d82-4b89-a989-ab64016f0a54"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/975d61b8-c1f6-4693-a19c-1f7829c65c06"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/998a9077-03c2-4f67-b206-aebd9f8e3e96"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/b52a2d10-82ab-48f5-9320-483cc9124242"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c973a3e4-3f85-44aa-a65d-48bd7c58841c"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/975d61b8-c1f6-4693-a19c-1f7829c65c06",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/775a058e-8a1e-4725-947f-9f71195e42c6"
+      },
+      "client_stories": [
+        {
+          "client_name": "BIM Standards for Owners",
+          "title": "Construction",
+          "description": "Template documentation for BIM Standards for project Owners, prepared to support our unique composable approach that allows us to mix, match and modify to our clients unique requirements.",
+          "url": "https://kxdocuments.accenture.com/contribution/b52a2d10-82ab-48f5-9320-483cc9124242"
+        },
+        {
+          "client_name": "Construction Management Principles Course",
+          "title": "Training",
+          "description": "CM training for entry-level CM professionals seeking to understand the fundamentals of construction management.",
+          "url": "https://kxdocuments.accenture.com/contribution/975d61b8-c1f6-4693-a19c-1f7829c65c06"
+        },
+        {
+          "client_name": "ICD705+ SCIF Construction Training",
+          "title": "Training",
+          "description": "Understand government requirements and how to apply them.",
+          "url": "https://kxdocuments.accenture.com/contribution/c973a3e4-3f85-44aa-a65d-48bd7c58841c"
+        },
+        {
+          "client_name": "Intelligent One Lines",
+          "title": "Technology",
+          "description": "BIM-enabled solution which automates the extraction of data from schematic one-line diagrams for reuse in simulation, installation, commissioning, and operational processes.",
+          "url": "https://kxdocuments.accenture.com/contribution/43a53d3b-3cb9-4462-87af-667728798ae5"
+        },
+        {
+          "client_name": "Next Level BIM Workshop",
+          "title": "Technology",
+          "description": "This virtual workshop helps building owners extract more value, reduce risk, and realize more predictable outcomes by understanding and leveraging Building Information Management (BIM).  Learn the What and the Why of BIM.",
+          "url": "https://kxdocuments.accenture.com/Contribution/828967c5-2d82-4b89-a989-ab64016f0a54"
+        },
+        {
+          "client_name": "Professional Cosntruction Management Course",
+          "title": "Training",
+          "description": "Professional CM training for construction, project management, and trade professionals seeking to obtain the Construction Management Association of America's CACM or CCM® credentials",
+          "url": "https://kxdocuments.accenture.com/contribution/975d61b8-c1f6-4693-a19c-1f7829c65c06"
+        },
+        {
+          "client_name": "Reality Capture",
+          "title": "Technology",
+          "description": "Template documentation for specification, technology evaluation and integration of Reality Capture Systems for construction projects, facility operations, and capital planning.",
+          "url": "https://kxdocuments.accenture.com/contribution/49e2f365-24bf-4faf-93a7-a596f2f14c2e"
+        },
+        {
+          "client_name": "R-Shield",
+          "title": "Security",
+          "description": "R-Shield combines powerful technology with premier security expertise to provide a customized plan to protect against critical risks.",
+          "url": "https://kxdocuments.accenture.com/contribution/998a9077-03c2-4f67-b206-aebd9f8e3e96"
+        }
+      ],
+      "contacts": {
+        "owner": "sean.olcott@accenture.com",
+        "poc": "brenda.metzger@accenture.com;gary.boyle@accenture.com;leigh.valudes@accenture.com;prarthana.charkha@accenture.com;rachel.hanigan@accenture.com;suresh.b.raman@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AVEVA PI Accelerators for Manufacturing",
+      "uid": "88121dc0-4307-4f72-8d63-313d5da88707",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": false,
+      "offerings": [
+        "Digital & AI Enablement"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/9fd21041-5ef5-4d77-802d-b7b9972b0bc6"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/040c500e-aa5a-46aa-9596-43b3e522c9cb"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/ea2b0a27-0186-4de2-8019-e64b9c10e16f"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/9fd21041-5ef5-4d77-802d-b7b9972b0bc6"
+      },
+      "client_stories": [
+        {
+          "client_name": "Different industries",
+          "title": "All Credentials",
+          "description": "For more credentials, follow this link",
+          "url": "https://kxdocuments.accenture.com/contribution/64738073-143c-420c-945f-56e2fbb82410"
+        },
+        {
+          "client_name": "Energy",
+          "title": "Building a Digital Core for Operational Technology (OT)",
+          "description": "A power generation & transmission company, operating across Nuclear, Coal, Gas, and Hydro energy verticals, sought to standardize on a single platform for Operational Technology (OT) data management.  Their existing historian systems were limited in functionality, ...",
+          "url": "https://kxdocuments.accenture.com/contribution/bf67787e-1e8f-4ca5-87ad-052dd0909ba7"
+        },
+        {
+          "client_name": "Energy",
+          "title": "Energy company improves operations with OT cloud data platform",
+          "description": "The large energy company has been able to collect its operations data at scale to improve operations performance and equipment reliability. _x000D_\nThe new streaming data techniques have allowed significantly more data to be successfully collected into the cloud platform.",
+          "url": "https://kxdocuments.accenture.com/contribution/33f21d98-ff18-4ec0-a741-a98c11155579"
+        },
+        {
+          "client_name": "Energy",
+          "title": "Refinery Steam Network Visualization & Optimization",
+          "description": "American multinational energy company headquartered in the US, is working to reduce emissions by improving energy management across their 10+ refinery sites.",
+          "url": "https://kxdocuments.accenture.com/contribution/323ac8aa-4207-4ab5-ab8f-3c5bfa477935"
+        },
+        {
+          "client_name": "Nutrition & Life Sciences",
+          "title": "Unlocking Data-Driven Transformation for Enterprise Growth",
+          "description": "The client encountered a significant challenge with a fragmented Operational Technology (OT) Architecture, where data was segmented within site historians scattered across various locations. This setup posed obstacles to cross-site collaboration and lacked a centralized OT data store.",
+          "url": "https://kxdocuments.accenture.com/contribution/1960c396-c76b-4f8c-8c4b-cc76eb228066"
+        },
+        {
+          "client_name": "Oil & Gas",
+          "title": "Optimizing pump efficiency for client in oil pipeline industry",
+          "description": "The primary objectives were to collect real-time data to drive operational enhancements, improve data availability and reliability, contextualize the data for better insights, and enhance the visualization of operations data for end users.",
+          "url": "https://kxdocuments.accenture.com/contribution/bd45a915-1ee0-4134-997d-044bc5614d02"
+        }
+      ],
+      "contacts": {
+        "owner": "zev.arnold@accenture.com",
+        "poc": "bart.lorber@accenture.com;camille.coudert@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Generative Design & Planning (GD&P) and Engineering Data Digitization (EDD) for Capital Projects",
+      "uid": "9dcd792c-6062-4035-a228-0c5c29bc3e39",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": true,
+      "offerings": [
+        "Project and Engineering Services Delivery"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/c6e1994b-15cb-40a3-974e-6769fbeaa6f2"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/fcd8af87-1d49-49a8-9a8f-5146ff4bb6e4"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/0_t72clz1x"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/c6e1994b-15cb-40a3-974e-6769fbeaa6f2"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "stephen.l.pester@accenture.com",
+        "poc": "kathleen.m.gomez@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Project and Engineering Services Delivery"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Capital Project Strategy & Operating Model"
+      ],
+      "links": {
+        "Demo Url": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage O Deck": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenWizard - Application & Infrastructure Mgmt",
+      "uid": "f8d7d0e5-b145-4c04-80d6-b0affe0e1252",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Procurement & Supply Chain Management"
+      ],
+      "links": {
+        "Asset URL": "https://genwizard.accenture.com/genwizardai/",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "genwizard.accenture.com",
+            "url": "https://genwizard.accenture.com/genwizardai/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_0o5x44p8"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+        "product_roadmap": "https://ts.accenture.com/sites/GenWizard_AppStore/AppStore/Forms/AllItems.aspx?sortField=Modified&isAscending=false&id=%2Fsites%2FGenWizard%5FAppStore%2FAppStore%2FRoadmap%2FFY25%20GenWizard%20Roadmap%2Epdf&viewid=b8c1903f%2D5de9%2D4c40%2D95c4%2D8383fb8c96ad&parent=%2Fsites%2FGenWizard%5FAppStore%2FAppStore%2FRoadmap",
+        "additional_docs": "https://genwizardsd.accenture.com/"
+      },
+      "client_stories": [
+        {
+          "client_name": "Leading CDMO Firm",
+          "title": "GenWizard Enhances Operations through Automation, Reducing FTE and Delivering Major Savings",
+          "description": "GenWizard monitoring and automation tools have enabled the client to streamline operations by providing comprehensive ticket analysis, alerting for URL breaches, and automating ticket assignment, which reduced 3.25 FTE resulting $165K annual total savings.",
+          "url": "https://kxdocuments.accenture.com/contribution/da8b23eb-4ca6-4ab2-971a-52fc5438b69a"
+        },
+        {
+          "client_name": "Multinational Construction and Real Estate Client Automation",
+          "title": "GenWizard Revolutionizes Sales with GenAI: Reduced Time, Automated Workflows, Boosted Efficiency",
+          "description": "GenWizard leveraged GenAI to automate workflows, including P1/P2 bridge calls and transforming email alerts into actionable events. By forward-engineering PowerBI dashboards and streamlining processes, sales processing time was reduced drastically, driving efficiency and cost savings, including FTE reductions.",
+          "url": "https://kxdocuments.accenture.com/contribution/92edfd63-9fa3-4ef7-a92a-af9e5d260fce"
+        },
+        {
+          "client_name": "Multinational French Luxury Group",
+          "title": "GenWizard Powers Kering with 80% More Knowledge, Boosting Efficiency and Productivity",
+          "description": "GenWizard significantly boosts client's efficiency by increasing available Knowledge Articles by 80%, enhancing ticket resolution and driving greater productivity across the organization.",
+          "url": "https://kxdocuments.accenture.com/contribution/3af9d1c5-12c5-407c-8656-727d2108b239"
+        }
+      ],
+      "contacts": {
+        "owner": "sanjay.mittal@accenture.com",
+        "poc": "asha.a.krishna@accenture.com;sonalina.majumder@accenture.com;sriram.l.krishna@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Sourcing & Procurement",
+      "uid": "fe8d8e5f-570e-4f66-87d5-600ca8468131",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Procurement & Supply Chain Management"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_hyzvq7l7",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/7ccdcc5b-4457-459a-a4b5-fc4448c35006"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/stSvCY8QTAymplpEPdHxuG/Procurement---HA?type=design&node-id=597-29646&t=dCMcqgYRmrTf68PE-1&scaling=scale-down-width&page-id=0%3A1&starting-point-node-id=479%3A26022&hide-ui=1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/7ccdcc5b-4457-459a-a4b5-fc4448c35006",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/5e4e4c0a-1e7b-4b60-a917-1ea7132e35be",
+        "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/Ef6aEZ64pixIgjHHxtK8SxwB876oZiLWqCQsdknX5JfD5g?e=q4bTlS&CID=1C7AFDD2-0E9C-4C4F-9925-E47BDAE52CC1&wdLOR=cD0E51314-A743-4B1D-98F5-79EE669956E6"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "robert.g.korbeck.jr@accenture.com",
+        "poc": "lee.m.geller@accenture.com;oana.e.cozianu@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

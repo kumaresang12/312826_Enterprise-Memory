@@ -1,0 +1,30 @@
+{
+  "name": "PRIME",
+  "slug": "prime",
+  "em_slug": "prime",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Customers are looking to transform their heavily customized ERP landscape to a more futuristic and cloud ready S/4HANA in compliance with clean core principles._x000D_\nTo make any system cloud ready and clean core compliant, it is important to our customers to understand their customization better._x000D_\nPRIME is a powerful tool, which helps our customer for this purpose, supports and accelerate this journey with detailed extensibility recommendations._x000D_\nPRIME is a structured 6-week assessment that helps customers gain deep insights into their current customization, uncover technical debt, and build a roadmap toward a modern, clean core-compliant ERP environment._x000D_\n_x000D_\nPRIME basically categorize each object in 5 category – Provision to standard, Redesign, Intact, Mitigate & Eliminate. _x000D_\n_x000D_\nProvision-to-standard: If any object is a copy of a standard object, then PRIME recommend decommissioning that object and rather use that standard object available for that functionality._x000D_\n_x000D_\nRedesign: If any object needs to be replatform/redesign as per clean core principle. Tool further provides extensibility recommendations, technology recommendations and detailed remarks for such objects._x000D_\n_x000D_\nIntact: If any object is already clean core compliant or cannot be redesigned then it is categorized as intact._x000D_\n_x000D_\nMitigate: Any inconsistent/Inactive or syntactically incorrect objects are recommended to mitigate._x000D_\n_x000D_\nEliminate: Assessment gives detailed information on all redundant objects like cloned objects, unused objects, no-code objects, inconsistent objects etc. These objects are technical debts for the customers and based on this assessment customers can look for the opportunity to decommission these objects._x000D_\n",
+    "short_description": "PRIME is a powerful tool, which helps our customer to assess their existing environment with respect to clean core principles. It gives recommendations to eliminate redundant object and to redesign customizations based on SAP extensibility Model.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "a.shar@accenture.com",
+    "poc": "mani.gupta@accenture.com;nakul.rajurkar@accenture.com;shyam.sunder.goyal@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "6470fa66-c42b-4925-818b-1d1f1a52b43c"
+  }
+}

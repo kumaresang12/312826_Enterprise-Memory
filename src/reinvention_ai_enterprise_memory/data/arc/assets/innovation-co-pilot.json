@@ -1,0 +1,48 @@
+{
+  "name": "INNOVATION CO-PILOT",
+  "slug": "innovation-co-pilot",
+  "em_slug": "innovation-co-pilot",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/4f57b19c-ec52-4e67-8d26-fbf5a052b3b8"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_2wkfrxb8"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/4f57b19c-ec52-4e67-8d26-fbf5a052b3b8"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduce time to market. _x000D_\nEnhanced insights that product, marketing, and other teams can actionize with confidence. _x000D_\nIncreased customer centricity. _x000D_\nImproved efficiency in creating new opportunities."
+  ],
+  "description": {
+    "description": "Innovation co-pilot is a cutting-edge product development tool designed to transform existing user research into actionable insights that drive product innovation and customer relevance. Powered by state-of-the-art Generative AI technology, this tool revolutionizes the way businesses conceptualize and prototype new products. Process existing user research and extract insights that inform product ideas using Generative AI. These product ideas can quickly be turned into prototypes that users can quickly test and iterate on to drive product innovation and customer relevance.",
+    "short_description": "Drive next generation product innovation via customer research and insights. Inform product ideas using Generative AI to enable quick tests and iterate on to drive product innovation and customer relevance.",
+    "use_case": "<p>Below are use cases supported by Innovation Co-Pilot:&nbsp;</p><p>Quickly extract key insights from existing user research interviews and other client data.&nbsp;</p><p>Translate key insights into relevant product ideas for the client’s customer base.&nbsp;</p><p>Rapidly prototype and test product ideas to hone concept refinement protocols in preparation for testing with individuals.&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "neha.wadhwa@accenture.com",
+    "poc": "nikita.rajgopal@accenture.com;ranga.subramanian@accenture.com;sayantan.sanyal@accenture.com;tomoe.kanaya@accenture.com;vijay.w.singh@accenture.com",
+    "sponsor": "raghav.vadlamani"
+  },
+  "solutions": [
+    "utilities-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "10630958-5007-47e8-8a4b-50b0f4b036a7"
+  }
+}

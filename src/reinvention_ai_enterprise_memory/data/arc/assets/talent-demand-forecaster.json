@@ -1,0 +1,42 @@
+{
+  "name": "Talent Demand Forecaster",
+  "slug": "talent-demand-forecaster",
+  "em_slug": "talent-demand-forecaster",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/groups/me/reports/c504d6f4-6361-4ee8-9719-172edec582bd/ReportSection392ed832a09b545b46e8?ctid=e0793d39-0939-496d-b129-198edd916feb&openReportSource=ReportInvitation&experience=power-bi"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/r/sites/THRARCStage0/Shared%20Documents/THR%20ARC%20Stage%200/THR%20Stage%200/Talent%20Demand%20Forecaster%20one%20pager.pptx?d=wc4c72840fdab4a50b627d81266f8154c&csf=1&web=1&e=cIdT8h"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Visibility to plan effort required for recruiting",
+    "Hiring plan met",
+    "Forecast accuracy"
+  ],
+  "description": {
+    "description": "The app takes into account historical talent demand, business plans, internal labour movements as well as external environmental factors to help organizations better prepare for future talent demand. The app can predict talent needs at the organizational level and go down to much granular drill-down unit such as – different roles, skillsets, regions and other organizational & business units._x000D_\nThe app provides:_x000D_\nUsing a robust forecasting engine, the app provides forecasts of talent demand and talent supply at various levels of granularity_x000D_\nIdentifies positions which are harder to fill based on historic patterns_x000D_\nApp does a gap assessment where forecasted supply is lesser that forecasted demand and vice versa_x000D_\nApp helps in planning for fulfillment of supply gap through in-built scenario planning engine _x000D_\n_x000D_\nBenefits: - ~90%- 95% forecast accuracy_x000D_\n- Visibility to plan effort required for recruiting_x000D_\n- 95%-98% Hiring plan met_x000D_\n",
+    "short_description": "Talent Demand Forecaster allows organizations to accurately forecast future demand and supply of talent to ensure timely staffing at all times.",
+    "use_case": "<ul><li>Provides insights to provide accurate hiring forecasts using advanced Machine Learning models.&nbsp;</li><li>Capacity planning for the recruitment organization to meet future talent demand&nbsp;</li><li>Business getting impacted due to delay in hiring required resources Identifying critical roles and proactively preparing for talent supply shortage</li></ul>"
+  },
+  "contacts": {
+    "owner": "amit.pradhan@accenture.com",
+    "poc": "camilla.kenward@accenture.com;mehul.kamath@accenture.com;p.d.ramakrishnan@accenture.com;r.raychaudhuri@accenture.com;satrajit.choudhury@accenture.com;scot.g.schneider@accenture.com;sonia.banerjee@accenture.com;tushar.abhay.pandey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "b88b76da-23fc-4bb0-a551-acd7620173c9"
+  }
+}

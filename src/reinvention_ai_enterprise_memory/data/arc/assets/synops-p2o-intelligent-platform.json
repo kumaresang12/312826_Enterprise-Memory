@@ -1,0 +1,44 @@
+{
+  "name": "SynOps P2O Intelligent Platform",
+  "slug": "synops-p2o-intelligent-platform",
+  "em_slug": "synops-p2o-intelligent-platform",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/FE6mIeUqxv1sTxLbbf8k2m/Procurement---GenAI---SynOps-Asset?page-id=0%3A1&node-id=4086-104986&viewport=17968%2C1741%2C0.46&t=UpAo3N7olQzZfVgR-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=479%3A26022&hide-ui=1"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/s/P2PProductPortfolio-PROJECTS/EU1Rr0t5BQhHnK8OezfkQjQBRfk92npjH5hZw7FBMDn32Q?e=7o3boQ&CID=C6886A60-641F-4222-A475-1559EA2C2E80&wdLOR=c95AA8B28-293A-4792-97AB-784AD0ACA488",
+    "product_roadmap": "https://ts.accenture.com/sites/P2PProductPortfolio-PROJECTS/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FP2PProductPortfolio%2DPROJECTS%2FShared%20Documents%2FProduct%20Management%20Documentation%2F01%5FMy%20Product%2F06%5FRoadmap&p=true&ga=1"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enablement platform for AI, GenAI and AI Agentic deployment for P2O accounts",
+    "Collection of metrics, including compliance, savings and SLA reporting.",
+    "Integrated buying content driving correct procurement decisions and driving compliance",
+    "Increased productivity through several automations"
+  ],
+  "description": {
+    "description": "This is an AI embedded hyper automation platform powering P2P services which_x000D_\nstrengthens client's digital core, automates at scale and generates real time insights. It is a global solution composed of workflow applications/modules:_x000D_\n- PR Management - It is used for automating PR compliance and spot buy processes with high productivity. PR Management automatically validates Purchase requisitions, allocates workload between buyers, consolidates all communications in one place and routes the work between steps that are fully automated and steps that need a human intervention._x000D_\n- PO Management - It is used for automating PO Confirmation and PO Expediting processes through hyper automation._x000D_\n- Supplier Enablement - It is used for automating Supplier, Catalogue, Contract enablement and Data master management processes.  _x000D_\n- Query Management - It is used to support specific procurement help desk functions in tandem with PR Management and PO Management applications._x000D_\n- Invoice Exception Management - Internal Accenture users claim higher productivity by easily deployable and scalable automations atop of standard workflow, fully automating the invoice processing in the ideal scenario, but highlighting what needs to be checked in case manual intervention is required._x000D_\n- Analytics solution- P2P Control Tower - integrates data from Accenture`s intelligent P2P workflow tools into a one-stop dashboard._x000D_\n- Analytics solution- Catalog Insights - The AI Model analyzes Large Volume of PO & Catalog Data at line-item level using Natural Language Processing to identify buying channels leakage, to give recommendations for additional items to be added to the existing Catalog/Contract/MRP based on similarity. If connected with PRM it gives proactive buying channel compliance check.",
+    "short_description": "SynOps P2O Intelligent Platform is a global solution for P2P procurement deals. It is composed of workflow applications and analytics solutions that integrate with clients system to deliver productivity for ACN buyers while delivering client services",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "robert.g.korbeck.jr@accenture.com",
+    "poc": "liana.vlaar@accenture.com;ma.nina.f.yambao@accenture.com;oana.e.cozianu@accenture.com;radu.marisac@accenture.com;tabish.siddique@accenture.com;tushar.abhay.pandey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "cfbe38bc-1384-4fb8-bc3b-6ecc87633543"
+  }
+}

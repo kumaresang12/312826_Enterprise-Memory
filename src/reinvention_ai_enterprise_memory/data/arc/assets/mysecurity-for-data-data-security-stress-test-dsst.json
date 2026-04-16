@@ -1,0 +1,43 @@
+{
+  "name": "mySecurity for Data: Data Security Stress Test (DSST)",
+  "slug": "mysecurity-for-data-data-security-stress-test-dsst",
+  "em_slug": "mysecurity-for-data-data-security-stress-test-dsst",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_e4zu7xur"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/s/DataAISecurityProjectAutoProtect/EWUyAlKUvDRCgGSvh4H5jjIBe88HjS55E4YD-vpuChUOlg?e=ruyQpM"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Sensitive Data Stress Test Results"
+  ],
+  "description": {
+    "description": "This asset helps organizations assess their ability to detect and prevent the loss of sensitive data by simulating various loss scenarios using sample sensitive data across various operating groups (human resources, legal, finance, etc.). The approach helps to answer the following:_x000D_\n_x000D_\n1) What is the extent of technology coverage across industry-relevant loss vectors (cloud, email, web apps) and risks, and how effective are existing security measures?_x000D_\n - Comprehensive Assessment: Conducted a thorough evaluation of technology coverage to address data exfiltration risks._x000D_\n - Identifying Gaps: Analyzed areas where technology coverage may be limited, leaving risks in the organization's security posture._x000D_\n - Proactive Enhancements: Developed actionable recommendations to strengthen data security capabilities and reduce risks._x000D_\n_x000D_\nHow well is sensitive data protected across top categories (finance, HR, marketing), and what are the potential exposure points?_x000D_\n - Sensitive Data Analysis: Assessed the protection of sensitive data sets to prevent unauthorized access and exfiltration._x000D_\n - Safeguarding Assets: Ensured critical data sets are adequately protected, mitigating data security risks proactively._x000D_\n - Enhancing Resilience: Equipped your organization with insights to address data security challenges and strengthen overall resilience._x000D_\n",
+    "short_description": "The data security stress test helps to quickly evaluate an organization's security posture in preventing the loss of sensitive data across various technologies and data use cases. It helps to identify potential gaps in a client's security posture.",
+    "use_case": "<ul><li>Merger and Acquisition Data Security Analysis</li><li>Data Security Strategy (Rapid)</li><li>Sensitive Data Identification and Profiling</li></ul>"
+  },
+  "contacts": {
+    "owner": "daniel.kendzior@accenture.com",
+    "poc": "connor.huntington@accenture.com;robert.heinbach@accenture.com;silke.t.larson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cybersecurity",
+    "data-services"
+  ],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "d9799096-515b-4d14-9e3e-f7cf3c65f4e2"
+  }
+}

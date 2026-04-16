@@ -1,0 +1,51 @@
+{
+  "name": "Gen AI - Financial Variance Analysis",
+  "slug": "gen-ai-financial-variance-analysis",
+  "em_slug": "gen-ai-financial-variance-analysis",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/gen-ai-cfoev/#/home"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_7bhzpl2u"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Real-time reporting enables quick identification of discrepancies and facilitates corrective actions​",
+    "Real time insights and recommendations for root cause analysis based on industry/peers data​",
+    "Virtual assistants provide instant insights tailored to user requests from both structure & unstructured data​"
+  ],
+  "description": {
+    "description": "Real-time financial variance reporting based on large enterprise dataset (sales, inventory, overall financials, etc.), supplemented with conversational capability and smarter insights using Generative AI.​_x000D_\n_x000D_\n​The Financial Variance Analysis provides insights on revenue, volume, and price variances by comparing planned versus actual numbers. It assesses the impact of behavioral factors and identifies potential planning discrepancies, ensuring efficient sales performance across all products and regions.  ​_x000D_\n",
+    "short_description": "Real-time financial variance reporting based on large enterprise dataset (sales, inventory, overall financials, etc.), supplemented with conversational capability and smarter insights using Generative AI.",
+    "use_case": "<p><span style=\"color:rgb(61,61,61);\"><strong>Get insights </strong>on revenue, volume&nbsp; and&nbsp; price&nbsp; variances by&nbsp; comparing&nbsp; planned&nbsp; versus&nbsp; actual&nbsp; numbers.​</span></p><p><span style=\"color:rgb(61,61,61);\"><strong>Drill down </strong>based on geographic regions, month-on-month, product categories, products, SKUs.​</span></p><p><span style=\"color:rgb(61,61,61);\"><strong>Investigate </strong>the financial numbers by conversing with the Gen AI assistant and get the detailed answers in real time.</span></p>"
+  },
+  "contacts": {
+    "owner": "sidd.singh@accenture.com",
+    "poc": "abhay.g.gupta@accenture.com;abhishek.ch@accenture.com;benny.du@accenture.com;nandini.sachdev@accenture.com;parthajit.a.mishra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "enterprise-performance-management",
+    "intelligent-finance-operations",
+    "traveler-experience"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "ce89fce1-0fac-4b5a-aea2-085a71e933c7"
+  }
+}

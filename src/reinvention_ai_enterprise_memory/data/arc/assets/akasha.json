@@ -1,0 +1,40 @@
+{
+  "name": "Akasha",
+  "slug": "akasha",
+  "em_slug": "akasha",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "akasha.acnsec.ai",
+        "url": "https://akasha.acnsec.ai"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/r/sites/Akasha/Shared%20Documents/General/akasha-stage-zero-zak.pptx?d=wd31c7a2c8ae44ae9beed35d22844da35&csf=1&web=1&e=8UlPem"
+  },
+  "client_stories": [],
+  "benefits": [
+    "cost reduction"
+  ],
+  "description": {
+    "description": "Akasha is an innovative AI-powered platform designed to streamline technical analysis of regulatory standards in cloud environments, assist in secure, privacy-focused web research, and conduct thorough assessments without storing credentials. It features advanced tools that access cloud services like Azure, AWS, and GCP using transient user credentials to generate actionable insights and facilitate development tasks, including creating secure infrastructure-as-code templates._x000D_\n_x000D_\nPrioritizing user privacy, Akasha collects minimal personal information and ensures that all user data is shielded from unauthorized harvesting. The tool is built with 'Privacy by Design' at its core, limiting data collection to essential details such as name and email, and excluding any broad Accenture data access._x000D_\n_x000D_\nAccess to Akasha is meticulously controlled through user-based access controls, establishing identity-based data flow rather than relying on network controls alone. This method ensures precise access management, crucial for maintaining compliance in regulated sectors._x000D_\n_x000D_\nAkasha’s responsible AI approach is central to its design. It is intended as an auxiliary tool rather than a comprehensive solution, requiring engineers to validate the AI-generated content, similar to how one would use resources like Google or Stack Overflow. Acknowledging the potential risks associated with AI, all outputs are clearly marked with AI content warnings, prompting users to review and confirm the information's accuracy._x000D_\n_x000D_\nThis tool is strictly internal to Accenture, not available to the public, and is used solely within secured Accenture or client-specific environments. It is deployable software that can be isolated further based on specific user requirements._x000D_\n_x000D_\nIn conclusion, Akasha represents a paradigm of low-risk AI use within Accenture, focusing on content summarization rather than making impactful decisions, all while adhering to the highest standards of legal and security compliance.",
+    "short_description": "Akasha is a low-risk AI tool for regulatory analysis, generic web research, and secure assessments with strict access control, privacy, and responsible use, aimed at aiding cloud engineers without storing sensitive data.",
+    "use_case": "<p><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">Correcting the compliance focus, \"Project Shield\" sees the FinTech company deploying Akasha for targeted security assessments, pinpointing vulnerabilities that could lead to ransomware exploits using its automated scanning tools tailored to NIST standards. The platform's compliance analysis tool actively ensures that cloud infrastructure aligns with relevant NIST controls, fortifying the company's security posture. Supply chain integrity is maintained through Akasha's automated risk assessments of third-party vendors, mitigating supplier-related threats. Akasha's integration with current threat intelligence services ensures prompt updates to the security configuration to protect against APTs and zero-day attacks. Leveraging AI, Akasha's threat detection algorithms are fine-tuned to recognize and alert on anomalous activities indicative of sophisticated cyber threats or potential insider actions. To combat social engineering, Akasha crafts specialized training content based on the latest phishing tactics. Finally, Akasha supports the strategic evaluation of 5G and other emergent technologies' security considerations, ensuring that the company's infrastructure stays ahead of potential risks while adhering solely to NIST frameworks for all compliance-related aspects.</span><br><br>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "jonathan.p.kindberg@accenture.com",
+    "poc": "andrew.winkelmann@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "e2dac4a6-a0ed-4e49-8e94-efcb270c2e65"
+  }
+}

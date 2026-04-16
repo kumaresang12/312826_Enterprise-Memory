@@ -1,0 +1,41 @@
+{
+  "name": "SAP Chemicals Decisions Framework",
+  "slug": "sap-chemicals-decisions-framework",
+  "em_slug": "sap-chemicals-decisions-framework",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/CrossIndustry/Pages/decisionframework.aspx?tab=FoundationalDecisions&Tech=67;5&Ind=15"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Anchoring conversations in the set of decisions to be made helps teams focus on what is truly important and supports a shift from requirements gathering to leading \tpractice driven design",
+    "Early engagement of the right stakeholders for alignment on the most important decisions sets strong guardrails for the transformation",
+    "Accenture’s decisions for platform transformations bring recommendations in line with leading \tpractices and standard capabilities"
+  ],
+  "description": {
+    "description": "The Decision Framework brings the Business Value/Benefit of guiding conversations on the set of decisions needed for each stage, increasing stakeholder engagement, early identification of impacts and minimizing risk during the implementation. Our decisions bring embedded leading practices encapsulating knowledge acquired during multiple transformation programs , to foster the adoption of standard SAP S/4HANA capabilities. The framework coupled with pre-configured solution demonstrations brings to life key decision areas, further drives to strong alignment across stakeholders and increases business adoption.",
+    "short_description": "The decisions framework brings embedded leading practices and are prioritized across three different categories (strategic, foundational, and solution) to support decisions to be taken in engagement lifecycle.",
+    "use_case": " AI Led Claims integrated with Guidewire or Dockcreek to deal with Straight through processing which leads to maximize customer satisfaction and reduce TAT. The solution is 100% cloud agnistic solution and can be deployed in any cloud. The solution is based on micro services architecture so bit and peices can be utilised for customer requirements."
+  },
+  "contacts": {
+    "owner": "p.iyengar@accenture.com",
+    "poc": "undralla.karthik@accenture.com",
+    "sponsor": "deepa.yendigeri"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "3c833db7-7ed9-4e3d-a9f9-cca55c099693"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "Dassault PLM Accelerators for Engineering",
+  "slug": "dassault-plm-accelerators-for-engineering",
+  "em_slug": "dassault-plm-accelerators-for-engineering",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "dsinnovationhub.accenture.com",
+        "url": "https://dsinnovationhub.accenture.com/"
+      }
+    ]
+  },
+  "client_stories": [
+    {
+      "client_name": "Alstom",
+      "title": "Document Hub in PLM4A",
+      "description": "Successful deployment of Document Hub",
+      "url": ""
+    },
+    {
+      "client_name": "Alstom",
+      "title": "Engineering Hub in PLM4A",
+      "description": "Successful deployment of Engineering Hub",
+      "url": ""
+    },
+    {
+      "client_name": "Alstom",
+      "title": "IXAC in PLM4A",
+      "description": "Successful deployment of IXAC",
+      "url": ""
+    },
+    {
+      "client_name": "Safran Aircraft Engines",
+      "title": "Digital Thread Hub in CNUM",
+      "description": "Successful deployment of Digital Thread Hub",
+      "url": ""
+    },
+    {
+      "client_name": "Safran Aircraft Engines",
+      "title": "Engineering Hub in CNUM",
+      "description": "Successful deployment of Engineering Hub",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Industry X-perts Accelerated Development : A comprehensive library of pre-configured components designed to streamline your development process",
+    "LCA Accelerator: Integrating sustainability solutions into PLM with 3DEXPERIENCE Life Cycle Assessment (LCA) module documentation",
+    "Digital Thread Hub :​ Unified BOM visualization and digital thread analysis across all BOM types, with complete integration into the 3DEXPERIENCE ecosystem.​",
+    "Document Hub :​ Delivers comprehensive tracking of document workflows, offering full visibility into route connections, task statuses, and approval progress​",
+    "DSLS License Management :​ Automated license allocation leverages system-driven workflows to provision user access seamlessly, eliminating manual intervention​",
+    "Classification Update Tool : ​Automate and customize classification structures with scripts, enabling seamless attribute creation, updates, and part family integration.​",
+    "Engineering Hub :​ Enables product engineers to streamline the creation of custom templates and physical products directly within the 3DEXPERIENCE platform.​",
+    "Data Migration Accelerator :​ Transfers complex legacy data to the 3DEXPERIENCE platform for reliable integration and enhanced product workflows",
+    "Industry X-Perts Assistance Console : Integrates Generative AI into the 3DEXPERIENCE platform with user-centric process optimization for smarter, faster and more efficient work​"
+  ],
+  "description": {
+    "description": "Whether you're looking for productivity tools, integration enablers, or supporting content, this asset helps you quickly find and leverage the resources that power your work._x000D_\n_x000D_\nBrowse a diverse collection of assets designed to help you accelerate delivery, drive consistency, and unlock innovation. From enablers and accelerators to supporting resources, everything here is built to move your work forward — faster and smarter.",
+    "short_description": "The DS Accelerators Hub is your central gateway to a growing ecosystem of engineering and enterprise assets.",
+    "use_case": "<p><span style=\"color:black;\">The </span><span style=\"color:hsl(270,75%,60%);\"><strong>3DExp Cloud Factory</strong></span><span style=\"color:black;\"><strong> </strong>has been developed to support automated installation of 3DExperience Platform and all its required components. It allows our client to automatically, deploy and test new major or minor releases (aka FP - Fix Pack, or FD - Functional Delivery) of the 3DExperience Platform on a cloud environment.</span><br><span style=\"color:black;\">It has been used in an Aircraft Manufacturer to deploy in less than 3 hours new releases, instead of the 3 weeks required by the existing team (competitor).</span><br><span style=\"color:black;\">It has also been the foundation for 2 clients to support their DevSecOps to deploy and upgrade their environment on Azure and Google.</span></p><p><br><span style=\"color:black;\">The </span><span style=\"color:hsl(270,75%,60%);\"><strong>3DExp Migration Accelerator</strong></span><span style=\"color:black;\"><strong> </strong>has been built to secure Client Data Migration, within 3DExperience Platform (On Prem or On Cloud). It supports client to identify legacy data quality issues, as well as expected migration duration, to help define strategy. It has been used for multiple clients such as Industrial Equipment company, to secure the components to use, depending on the legacy data was coming from, and how to tackle all data not covered by standard Dassault loading tools /API. Thanks to 3DExp Migration Accelerator, the project duration has been decreased, and \"first time right\" helped to ensure the ratio of Data loaded correctly since the begining.</span></p><p><span style=\"color:black;\">The </span><span style=\"color:hsl(270,75%,60%);\"><strong>3DExp Apps Store</strong></span><span style=\"color:black;\"><strong> </strong>has been used for an Aircraft Manufacturer in to containerize and deploy Apps, used as complementary Widgets to their SaaS 3DExperience Environment.</span></p><p>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "taha.debbache@accenture.com",
+    "poc": "amar.tirchi@accenture.com;ashfak.biradar@accenture.com;benoit.wellele@accenture.com;devraj.mukherjee@accenture.com;florian.escourrou@accenture.com;hitesh.bhole@accenture.com;m.islahi@accenture.com;pierre.laforgue@accenture.com;vijay.mukkala@accenture.com;wael.sabra@accenture.com;w.rafei@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "digital-engineering-and-r-d"
+  ],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "45f6866a-9774-44de-8924-fd5eeffc6877"
+  }
+}

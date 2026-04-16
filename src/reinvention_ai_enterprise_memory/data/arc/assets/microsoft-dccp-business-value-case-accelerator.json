@@ -1,0 +1,48 @@
+{
+  "name": "Microsoft DCCP Business Value Case Accelerator",
+  "slug": "microsoft-dccp-business-value-case-accelerator",
+  "em_slug": "microsoft-dccp-business-value-case-accelerator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "valuecase.azurewebsites.net",
+        "url": "https://valuecase.azurewebsites.net/home"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_l9b5ebxr"
+      }
+    ],
+    "microsite": "https://collections.accenture.com/fileviewer/96db6af3-001f-4194-9a23-bdeaa0bf3d30?pinid=28a2ce3b-c889-418b-a826-ba9bd7c64587"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Aid sales & delivery stakeholders with client discussions on the use of the Value Case Tool & the quantitative/qualitative benefits offered by MS DCCP Solution offerings, recommended based on client’s capability maturity & requirements.",
+    "The tool provides potential clients with a limited benefits view to determine the viability & desirability for a larger enterprise-wide transformation using MS DCCP solution on-ramps.",
+    "The call-to-action after using the free-to-use Value Case Tool is to commence conversations on delivering a Discovery/Transformation engagements and further refining the accuracy of the potential benefits for the client’s use cases."
+  ],
+  "description": {
+    "description": "MS DCCP Accelerator tool is a one stop solution for consultants to discover and visualize the power of Microsoft contact center solutions to drive sustainable revenue for their clients",
+    "short_description": "MS DCCP Accelerator tool is a one stop solution for consultants to discover and visualize the power of Microsoft contact center solutions to drive sustainable revenue for their clients",
+    "use_case": "<p>Clients who are looking forward to address the gaps in their contact center can transform through a wide range of customer engagement solutions offered by Accenture (powered by Microsoft). Client through answering questions around current operational capability maturity assessment will be able to figure out the revenue and cost benefit over a period of 5 years.&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "shriram.viswanathan@accenture.com",
+    "poc": "aastha.ramteke@accenture.com;amit.saraswat@accenture.com;deepa.a.krishnan@accenture.com;jyoti.s.chauhan@accenture.com;pearl.vijay.dhabarde@accenture.com;pranoy.b.banerjee@accenture.com;preeti.m.mishra@accenture.com;sanjay.chandra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "613d9df3-0339-487e-b6da-748904ab8e75"
+  }
+}

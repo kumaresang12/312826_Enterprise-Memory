@@ -1,0 +1,203 @@
+{
+  "slug": "digital-ownership-web3-and-blockchain",
+  "name": "Digital Ownership: Web3 and Blockchain",
+  "uid": "f0540b82-e92e-468c-a034-aa00af96bb74",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/f0540b82-e92e-468c-a034-aa00af96bb74/preview-briefcase?mode=reader",
+  "last_modified": "2024-11-20",
+  "journey_title": "Web3, Blockchain & Digital Ownership Asset-led Journey",
+  "industries": [
+    "Cross Industry"
+  ],
+  "services": [
+    "Consulting",
+    "Operations",
+    "Technology"
+  ],
+  "offerings": [
+    "Digital Assets and Currencies",
+    "Digital Supply Chain and Industrial Trust",
+    "Tokenized Services for Individuals"
+  ],
+  "experts": [
+    "justine.freisleben@accenture.com",
+    "matt.price@accenture.com",
+    "k.a.lakshminarayanan@accenture.com",
+    "marie.wallace@accenture.com",
+    "bjoern.obermeier@accenture.com",
+    "ravi.kant.gaur@accenture.com",
+    "teresa.tung@accenture.com",
+    "m.guseva@accenture.com",
+    "matthew.bass@accenture.com",
+    "srikant.yennamandra@accenture.com",
+    "john.hc.lee@accenture.com",
+    "les.abernethy@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "pranav.pathak@accenture.com",
+    "michael.w.klein@accenture.com",
+    "ramadurai.ramalingam@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/f0540b82-e92e-468c-a034-aa00af96bb74/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 4,
+    "by_category": {
+      "Solution Specific Assets": 4
+    },
+    "genai_count": 2,
+    "featured_count": 1
+  },
+  "assets": [
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Tokenized Services for Individuals",
+        "Digital Assets and Currencies",
+        "Digital Supply Chain and Industrial Trust"
+      ],
+      "links": {
+        "TGPS Demo": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Transformation GPS Stage 0": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Tokenized Services for Individuals"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Unique Decentralized Identity Service Platform (UDISP)",
+      "uid": "8d8f3924-ad4f-4d54-86ee-4f31446b21b4",
+      "category": "Solution Specific Assets",
+      "sub_category": "Metaverse",
+      "is_featured": true,
+      "offerings": [
+        "Tokenized Services for Individuals",
+        "Digital Assets and Currencies",
+        "Digital Supply Chain and Industrial Trust"
+      ],
+      "links": {
+        "UDISP Demo": "https://mediaexchange.accenture.com/media/t/1_sheiumlj",
+        "UDISP Stage 0": "https://kxdocuments.accenture.com/contribution/296b4a8c-1c07-4879-8490-76c8c7a6c108"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "ssp.dev.udisp8.di-uisp-accenture.com",
+            "url": "https://ssp.dev.udisp8.di-uisp-accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_sheiumlj"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/296b4a8c-1c07-4879-8490-76c8c7a6c108"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "marie.wallace@accenture.com",
+        "poc": "andrej.zirko@accenture.com;daniel.bachenheimer@accenture.com;emil.nahlik@accenture.com;kotryna.urbanaite@accenture.com;martin.kocan@accenture.com;natalio.a.otayek@accenture.com",
+        "sponsor": "michael.w.klein"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "True Supplier Marketplace",
+      "uid": "dee92673-4b04-4eeb-ac53-3a5fdac11eda",
+      "category": "Solution Specific Assets",
+      "sub_category": "Metaverse",
+      "is_featured": false,
+      "offerings": [
+        "Digital Supply Chain and Industrial Trust"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_ho3isa1y",
+        "True Supplier Marketplace": "https://reinventionconsole.accenture.com/explore/asset-details/ZGVlOTI2NzMtNGIwNC00ZWViLWFjNTMtM2E1ZmRhYzExZWRh/YTYyNTAxODYtNzFmZS00ZjFiLWIxMDktODI0NmZjYzJkZTg0/c29sdXRpb250YWJsZXQ/ZjA1NDBiODItZTkyZS00NjhjLWEwMzQtYWEwMGFmOTZiYjc0/U29sdXRpb25Db21wb25lbnRWaWV3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture-onboarding.appiancloud.com",
+            "url": "https://accenture-onboarding.appiancloud.com/suite/"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "thomas.m.fahey@accenture.com",
+        "poc": "ashok.k.shivarajan@accenture.com;josh.krause@accenture.com",
+        "sponsor": "pooja.sanghvi"
+      },
+      "is_demo": false
+    }
+  ]
+}

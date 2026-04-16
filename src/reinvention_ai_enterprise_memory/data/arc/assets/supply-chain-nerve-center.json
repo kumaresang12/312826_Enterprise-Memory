@@ -1,0 +1,46 @@
+{
+  "name": "Supply Chain Nerve Center",
+  "slug": "supply-chain-nerve-center",
+  "em_slug": "supply-chain-nerve-center",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_64uebntm"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/a4752f13-4d58-48e7-b98e-359ecac9a955"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Improve Forecast Accuracy",
+    "Reduce Revenue losses",
+    "Lower inventory costs",
+    "Increased On-time In Full (OTIF)"
+  ],
+  "description": {
+    "description": "Initial version with SAP BTP, SAP S/4 HANA, SAP IBP, SAP IAM, CosmoTech and Interos",
+    "short_description": "Initial version for Planning and Asset management using GenAI",
+    "use_case": "<ul><li><span style=\"color:black;\">Supply Chain Nerve center - Showcase demo</span></li><li><span style=\"color:black;\">N-Tier supplier visibility/ collaboration</span></li><li><span style=\"color:black;\">End-to-end freight planning, tracking and ordering</span></li><li><span style=\"color:black;\">Generative AI to assist supply chain operations</span></li><li><span style=\"color:black;\">SAP DVH (Digital Vehicle Hub)</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "rahul.s.dwivedi@accenture.com",
+    "poc": "alonso.i.cueva@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "consumer-centric-supply-chain-ccsc-for-cg-s",
+    "customer-centric-supply-chain-ccsc"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "4bc34188-c88f-47d5-aede-aabbe2582792"
+  }
+}

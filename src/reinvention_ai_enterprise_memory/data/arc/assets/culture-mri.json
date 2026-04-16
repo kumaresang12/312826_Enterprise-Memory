@@ -1,0 +1,56 @@
+{
+  "name": "Culture MRI",
+  "slug": "culture-mri",
+  "em_slug": "culture-mri",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/8463999a-8ded-4a1b-80c3-79b637e98ef5"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Ideally used for culture diagnosis without access to internal data inputs, such as acquisition target screening",
+    "Provides an outside-in assessment on cultural footprint of corporate with no/low touch approach and minimal effort",
+    "Has an established “Outside-In Culture” database to offer industry baseline and peer comparison for any given organization",
+    "Leverages diverse set of input data, particularly with external perspectives, to balance the internal employee perspective"
+  ],
+  "description": {
+    "description": "It can be used as a non-invasive approach to understand the present sentiments, cultural strengths, and challenges of the organization in various business contexts. It helps to understand industry/competitor perspective and helps in building a strong organization culture by understanding employee perspective. Additionally, it helps to build an outsider perspective of the organizational dynamics to unlock the roadblocks and improve engagement and overall employee productivity. Culture MRI analysis is based on Accenture Culture DNA (survey based) framework which enables leaders to diagnose their organization’s culture and understand how they can leverage their unique cultural attributes to realize change and business goals",
+    "short_description": "Accenture’s Culture MRI is a validated outside-in assessment, which scans organizational culture in a no-touch way. An AI enabled technique, it uses culture analytics and behavior science to generate in-depth insights of the organization culture",
+    "use_case": "The client requested an outside assessment of their organizational culture in order to gain insight into how they can use their specific cultural characteristics to achieve business objectives and drive change. The analysis also included a comparison with similar organizations to help the client understand their standing in relation to them in terms of overall culture elements. The findings were intended to assist C-suite discussions and provide potential actions to address the gaps that existed with the client’s culture"
+  },
+  "contacts": {
+    "owner": "s.mohan.udagani@accenture.com",
+    "poc": "deepika.neb@accenture.com;harshdeep.banga@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "change-human-experience",
+    "chemicals-enterprise-transformation-on-sap-technologies",
+    "commercial-corporate-banking-transformation",
+    "consumer-goods-services-enterprise-transformation-on-sap-technologies",
+    "employee-experience",
+    "energy-enterprise-transformation-on-sap-technologies",
+    "enterprise-transformation-on-oracle",
+    "enterprise-transformation-on-sap-technologies",
+    "frontline-workforce-management-for-retail",
+    "high-tech-enterprise-transformation-on-sap-technologies",
+    "retail-enterprise-transformation-on-sap-technologies",
+    "talent-transformation-for-technology",
+    "transaction-advisory"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "7fc0edc8-c592-47a6-b0dd-1714dfd5f19a"
+  }
+}

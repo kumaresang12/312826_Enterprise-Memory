@@ -1,0 +1,51 @@
+{
+  "name": "Decentralized Identity Asset & Services Suite",
+  "slug": "decentralized-identity-asset-services-suite",
+  "em_slug": "decentralized-identity-asset-services-suite",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Asset Detail Page",
+        "url": "https://reinventionconsole.accenture.com/explore/asset-details/OGQ4ZjM5MjQtYWQ0Zi00ZDU0LTg2ZWUtNGYzMTQ0NmIyMWI0/NWIxMTBkYzYtZjQ2Yy00MDgyLTg4NDYtMWZjOWFkNWU5ZjUz/S25vd2xlZGdlIEdyYXBo"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_zc6k1zna"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/c56c487e-eae4-4397-8fbe-9366ea9ce462",
+    "press_release": "https://www.accenture.com/_acnmedia/PDF-181/Accenture-How-Governments-Facilitate-Digital-Identity-Ecosystem.pdf",
+    "additional_docs": "https://kxdocuments.accenture.com/Contribution/c56c487e-eae4-4397-8fbe-9366ea9ce462?referrer=email-new-contact"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Privacy-preserving design to ensure compliance with the strictest data protections from around the world, instilling the trust of a distrustful consumer.",
+    "Open standards to provide interoperability & portability, across ecosystems, industries, and geographies, with data exchange through simple wallet APIs instead of a spaghetti of enterprise APIs.",
+    "Biometrics, cryptography, and trust frameworks to ensure the person presenting data is the person to whom it was issued, and the credentials have not been tampered with.",
+    "Peer-to-peer data exchange to ensure robust, low latency, high performance, and web scale, all critical for a burgeoning digital society."
+  ],
+  "description": {
+    "description": "Initial release of the Decentralized Identity asset suite. This is a collection of software assets and service offerings that can be used to assist in RFx responses and accelerate client deliver. ",
+    "short_description": "The transformative power of decentralized identity to enhance security, efficiency, and user empowerment in a rapidly evolving digital world.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "marie.wallace@accenture.com",
+    "poc": "colleen.m.connolly@accenture.com;david.meagher@accenture.com;eoin.griffin@accenture.com;jessica.b.johnson@accenture.com;kotryna.urbanaite@accenture.com;rachel.a.green@accenture.com;stefan.c.casillo@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "59bacdfd-cd27-405b-9298-11759c2e8a1f"
+  }
+}

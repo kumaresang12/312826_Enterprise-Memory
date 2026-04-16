@@ -1,0 +1,40 @@
+{
+  "name": "Delivery Assessment Framework",
+  "slug": "delivery-assessment-framework",
+  "em_slug": "delivery-assessment-framework",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mmddaf.accenture.com",
+        "url": "https://mmddaf.accenture.com"
+      }
+    ],
+    "microsite": "https://mmddaf.accenture.com"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Delivery Risk Assessment (powered by data) to proactively identify the risks associated with contract delivery and take actions to mitigate these risks."
+  ],
+  "description": {
+    "description": "Delivery Risk Assessment (powered by data) to proactively identify the risks associated with contract delivery and take actions to mitigate these risks.",
+    "short_description": "Delivery Risk Assessment (powered by data) to proactively identify the risks associated with contract delivery and take actions to mitigate these risks.",
+    "use_case": "<p>Not Applicable Not Applicable Not Applicable Not Applicable Not Applicable Not Applicable</p>"
+  },
+  "contacts": {
+    "owner": "anindya.kanjilal@accenture.com",
+    "poc": "namrata.chakladar@accenture.com;saravana.kumar.rp@accenture.com;s.gopisundaran.nair@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "9ddb1c7c-a255-416e-9821-f8f55f2c9f36"
+  }
+}

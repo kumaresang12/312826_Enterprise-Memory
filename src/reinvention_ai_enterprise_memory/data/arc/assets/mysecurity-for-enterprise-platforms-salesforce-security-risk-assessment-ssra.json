@@ -1,0 +1,37 @@
+{
+  "name": "mySecurity for Enterprise Platforms: Salesforce Security Risk Assessment (SSRA)",
+  "slug": "mysecurity-for-enterprise-platforms-salesforce-security-risk-assessment-ssra",
+  "em_slug": "mysecurity-for-enterprise-platforms-salesforce-security-risk-assessment-ssra",
+  "catalog_links": {
+    "microsite": "https://collections.accenture.com/collection.aspx?b=117e31c3-a927-ec11-b12e-0a0b3d281f9d"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduction in risk for client cloud environment"
+  ],
+  "description": {
+    "description": "Salesforce Security Risk Assessment (SSRA) rapidly identifies external and internal exposure of over privileged users/administrators through a zero business disruption security assessment process in as little as 3 weeks, utilizing tools, playbooks, and manual reviews.​_x000D_\n​Clients receive a complete security posture and risk exposure analysis with environment configuration insight, security related code quality insights ​and security related systemic issues.",
+    "short_description": "SSRA outputs clear and actionable security posture and risk exposure reports for Salesforce, laying the groundwork for a broader managed service offering for SaaS Security Posture Management across key SaaS platforms.",
+    "use_case": "- IT security team has not been involved in a Salesforce implementation but wants to understand risks_x000D_\n- Accenture is taking over a Salesforce program from a competitor_x000D_\n- Adding broad security scope will make a Salesforce proposal uncompetitive_x000D_\n- IT security is planning investment in SaaS Security Posture Management (SSPM)"
+  },
+  "contacts": {
+    "owner": "andy.ognenoff@accenture.com",
+    "poc": "michael.p.nelson@accenture.com;sebastian.hohmann@accenture.com;silke.t.larson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cybersecurity",
+    "personalized-experiences-on-salesforce"
+  ],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "38e46a12-7162-4fbc-ba01-b1789f7b67cf"
+  }
+}

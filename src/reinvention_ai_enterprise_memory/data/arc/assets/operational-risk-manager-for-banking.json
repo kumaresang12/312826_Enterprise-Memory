@@ -1,0 +1,58 @@
+{
+  "name": "Operational Risk Manager for Banking",
+  "slug": "operational-risk-manager-for-banking",
+  "em_slug": "operational-risk-manager-for-banking",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "atom.service-now.com",
+        "url": "https://atom.service-now.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_unc5ezsz/217683523"
+      }
+    ],
+    "microsite": "https://in.accenture.com/technologyforoperations/?site=1&blog=432&p=70800",
+    "press_release": "https://in.accenture.com/technologyforoperations/?site=1&blog=432&p=70800",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/e92f2888-336e-41f7-ad94-29e075873a5a"
+  },
+  "client_stories": [
+    {
+      "client_name": "Large European Commercial Bank",
+      "title": "Banking on Intelligent Operations to boost productivity by 40 percent",
+      "description": "A European bank gains over 40% in productivity",
+      "url": "https://kxdocuments.accenture.com/Contribution/02a3a75b-9464-44e5-963f-16917816876a?"
+    }
+  ],
+  "benefits": [
+    "Cockpit view : Up to 90% of  time reduction in reporting.  Dynamic reports and dashboards, providing business level insights. Readymade reports for management, clients and analysts.",
+    "Increased Productivity with up to 30% reduction in Staff Efforts towards Risk management,  Tracking and remediation.",
+    "Improved strategic  planning & decision making with up to 40% uplift in staff ability to understand compliance. Provides cross-functional visibility to identify, prioritize, and respond to the risks appropriately.",
+    "Real time risk and compliance computation : 66% increase in accuracy through risk and control automation. Configures the real-time business performance data, defines thresholds as indicators for continuous monitoring of extended enterprise."
+  ],
+  "description": {
+    "description": "The “Operational Risk Manager” is a risk management tool to conduct FMEA analysis.  It also allows  better incident management process using standard recording modules, and enables action planned monitoring.",
+    "short_description": "The new “Operational Risk Manager for Banking”, that has been developed in Accenture Operations ICEG, is focused on operational risk management and reduction, according to FMEA methodology “Failure Mode and Effects Analysis.\"",
+    "use_case": "<ul><li>First, the possibility to have a unique tool for an Integrated Risk Management analysis that includes potential risks as well as true risks already faced by the delivery units; in this way overall process is more efficient and stable.</li><li>Secondly the reduction of potential human mistakes in the analysis in the management of risks and controls.</li><li>Thirdly it provides easy to use, interactive and real time dashboards, custom reporting, and the possibility to download data in different format.</li></ul>"
+  },
+  "contacts": {
+    "owner": "venkatraman.iyer@accenture.com",
+    "poc": "adarsh.mohan@accenture.com;alankar.sain@accenture.com;ankita.a.sachan@accenture.com;sushant.kumaraswamy@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "64044920-e0fe-43b3-860a-b536035ed58d"
+  }
+}

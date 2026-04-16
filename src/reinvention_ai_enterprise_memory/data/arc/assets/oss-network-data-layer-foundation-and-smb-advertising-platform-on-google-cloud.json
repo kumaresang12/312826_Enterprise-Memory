@@ -1,0 +1,43 @@
+{
+  "name": "OSS Network Data Layer Foundation and SMB Advertising Platform on Google Cloud",
+  "slug": "oss-network-data-layer-foundation-and-smb-advertising-platform-on-google-cloud",
+  "em_slug": "oss-network-data-layer-foundation-and-smb-advertising-platform-on-google-cloud",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/AGBGBangaloreInnovationHub/_layouts/15/stream.aspx?id=%2Fsites%2FAGBGBangaloreInnovationHub%2FShared%20Documents%2FGeneral%2FCMT%2FAGBG%20CIC%2FDemo%20%2D%20OSS%20Data%20Lake%2Emp4"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/r/sites/AGBGBangaloreInnovationHub/_layouts/15/Doc.aspx?sourcedoc=%7B3F2C0701-3866-4791-8605-A14672275246%7D&file=Stage%200%20Deck%20-%20OSS%20Data%20Lake.pptx&wdLOR=cBCF864E7-F512-4579-B0FE-FA6DEC1A9244&action=edit&mobileredirect=true"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Advanced Correlation Capabilities:_x000D_\nImproved root cause analysis and faster fault detection.",
+    "Superior product: Simplified and tailored user flow_x000D_\nBetter performance with enriched data_x000D_\nMarketing services for SMBs: GenAI driven creatives",
+    "Unified and Consistent Data Foundation: Enhanced data accessibility and quality across OSS domains.",
+    "Ready for Optimized Analytics Workflows: Greater operational efficiency and decision-making agility."
+  ],
+  "description": {
+    "description": "OSS Network Data Layer Foundation - The Asset will provide a suite of features / modules that provides target unified data model structure to enable multiple use cases (e.g. Pre-Sales, Fullfillment, Assurance, Network Planning,…) an intelligent data analysis models, leveraging analytics, AI/ML powered by Vertex AI ._x000D_\n_x000D_\nSMB Advertising Platform - The Asset will provide a suite of features / modules that provides - Simplified AD mgmt.. front end for SMBs that integrates with the Telco App.",
+    "short_description": "A unified OSS data foundation enabling cross-network use cases with AI/ML-driven insights on Google Vertex AI. An integrated, easy-to-use advertising platform enabling SMBs to manage campaigns directly from the Telco app.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sudhindra.k.ghanathe@accenture.com",
+    "poc": "claudio.de.iacovo@accenture.com;prince.a.kumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "b8e5385e-140e-44a0-a72c-850ebc307b1f"
+  }
+}

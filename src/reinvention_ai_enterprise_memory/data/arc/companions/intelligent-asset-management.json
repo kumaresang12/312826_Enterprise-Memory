@@ -1,0 +1,516 @@
+{
+  "slug": "intelligent-asset-management",
+  "name": "Intelligent Asset Management",
+  "uid": "fc57becf-3a87-46d7-b608-c63e80d38e48",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/fc57becf-3a87-46d7-b608-c63e80d38e48/preview-briefcase?mode=reader",
+  "last_modified": "2025-04-27",
+  "journey_title": "Intelligent Asset Management Asset-led Journey",
+  "industries": [
+    "Aerospace & Defense",
+    "Automotive",
+    "Capital Markets",
+    "Chemicals",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Energy",
+    "High Tech",
+    "Industrial",
+    "Life Sciences",
+    "Natural Resources",
+    "Travel",
+    "Utilities"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Asset Management Strategy & Operating Model",
+    "Asset Management Systems",
+    "Smart Connected Asset Management"
+  ],
+  "experts": [
+    "bernd.zanger@accenture.com",
+    "john.p.holmes@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/fc57becf-3a87-46d7-b608-c63e80d38e48/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Details are in this SAP overall award file:&nbsp;",
+      "url": "https://kxdocuments.accenture.com/contribution/b14dc3eb-6e99-49b9-9acb-edc5729321f7",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Maximo\nWork &amp;&nbsp; Intelligent Asset Management\nPlatform is a Co-Created Asset delivers:&nbsp;",
+      "url": "https://kxdocuments.accenture.com/contribution/4cfbae41-7400-4672-a6a2-1e75d4ec5560",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 11,
+    "by_category": {
+      "Foundation Assets": 5,
+      "Solution Specific Assets": 6
+    },
+    "genai_count": 4,
+    "featured_count": 2
+  },
+  "assets": [
+    {
+      "name": "Remote Reliability Assessment (RRA)",
+      "uid": "194cac36-5025-4461-aa71-68f3edb7a3dc",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Asset Management Strategy & Operating Model"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1Jnd1l6aUJkNVZ4Q005SVpoNU1hYlNtL2wxQ1UzTHVaeGJYRktKMUE9PQ==",
+        "Stage 0 URL": "https://kxdocuments.accenture.com/Contribution/d3999e02-92b5-4c1c-a51d-dc18d5210393"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1Jnd1l6aUJkNVZ4Q005SVpoNU1hYlNtL2wxQ1UzTHVaeGJYRktKMUE9PQ=="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/d3999e02-92b5-4c1c-a51d-dc18d5210393"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "alejandra.ramirez@accenture.com",
+        "poc": "carey.r.repasz@accenture.com;g.a.manikumar@accenture.com;jeffrey.e.edlund@accenture.com;mario.f.diaz@accenture.com;satyavathi.narni@accenture.com;tushar.shukla@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Sustainability Maturity Assessment - Water Management Tool",
+      "uid": "55e2bbe7-8e54-4c4b-bd8d-9e4abdacdc24",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Asset Management Strategy & Operating Model"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabEFmczVmYU9KM3R6N0hDbkEvbUM0ZmwzYmFHQUE9PQ=="
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabEFmczVmYU9KM3R6N0hDbkEvbUM0ZmwzYmFHQUE9PQ=="
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "gopichand.gurada@accenture.com",
+        "poc": "amshini.thana.balan@accenture.com;kashish.bhan@accenture.com;paurush.godhar@accenture.com;praveen.kumar.angadi@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Autonomous Manufacturing Maturity Assessment",
+      "uid": "cd83b5e3-1360-4d56-8d54-7af3056e129e",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Asset Management Strategy & Operating Model"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa05yc2ZhVmRhaFF1UXhKeGFQQU8vNERIL050RXNjVHlGK2s="
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa05yc2ZhVmRhaFF1UXhKeGFQQU8vNERIL050RXNjVHlGK2s="
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "shubham.ak.gupta@accenture.com",
+        "poc": "amshini.thana.balan@accenture.com;g.a.manikumar@accenture.com;vivek.j.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Manufacturing Performance Assessment (MPA)",
+      "uid": "d6c5116c-283f-4bde-abaf-607b90fd0b12",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Asset Management Strategy & Operating Model"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa29DdzVmYXQ0TUFGbThiSmozemxtZGxkZ1BlMFE9PQ==",
+        "Stage 0 URL": "https://kxdocuments.accenture.com/Contribution/0b069ed7-48cf-4452-be71-8f5038115703"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa29DdzVmYXQ0TUFGbThiSmozemxtZGxkZ1BlMFE9PQ=="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/0b069ed7-48cf-4452-be71-8f5038115703"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "randy.perez@accenture.com",
+        "poc": "coty.nash@accenture.com;mario.f.diaz@accenture.com;satyavathi.narni@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Digital Maturity Assessment",
+      "uid": "f6c845b8-478b-4c12-92eb-63276ddac8b4",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Asset Management Strategy & Operating Model"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_xwvp8nzt",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/8ea445a9-a96a-4c5e-8e62-29dea95c2744"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1FRc3ZQa0JLcFZ1UXk3bUF2R2hqSGE5SktQSG8zdk44V0E="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_xwvp8nzt"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8ea445a9-a96a-4c5e-8e62-29dea95c2744"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "gregor.koziol@accenture.com",
+        "poc": "a.predian@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Industrial Intelligence Suite (AIIS)",
+      "uid": "fa0ce905-1d59-4acb-8c8a-1c4419b8e73d",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Smart Connected Asset Management"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0kk14gjz",
+        "Stage 0 URL": "https://kxdocuments.accenture.com/contribution/423b3ee9-6709-4a4e-935f-9b48f5edf692"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "aiis.accenture.com",
+            "url": "https://aiis.accenture.com"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_zgpds1mp/-1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/423b3ee9-6709-4a4e-935f-9b48f5edf692",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/daf5fb6a-eeef-4ce6-9aeb-3bf9aa93df93"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global CG&S Major",
+          "title": "Global Industrial AI rollout for CPG Manufacturing",
+          "description": "Global Industrial AI Rollout program across 100 sites globally, across business groups such as Nutrition, Beauty & Wellness, Personal Care. The AI use cases range from equipment predictive maintenance, process optimization as well as Energy optimization for their factories.",
+          "url": ""
+        },
+        {
+          "client_name": "Leading Drilling Services Provider",
+          "title": "Drilling Rig Maintenance Optimization",
+          "description": "Comprehensive Digital twin solution for a Drilling major, to optimize drilling rig maintenance across its fleet of rigs. The solution involved an AI based Asset health Scoring and Prediction models to prioritize maintenance and scheduling associated with critical drilling equipment at rigs, resulting in ~$6-10Mn annualized savings.",
+          "url": ""
+        },
+        {
+          "client_name": "Leading US based Refiner",
+          "title": "Generative AI powered Agents for Refinery Operations",
+          "description": "The Platform has been leveraged to provide Gen AI agents based solution for Refinery operations. These solutions include Operations Agent for LPO analysis across operations, HSE 360 agent for automated summaries of past incidents, and Methane Emissions agent for real-time visibility into Methane emission hotspots, improving Engineer's productivity.",
+          "url": ""
+        },
+        {
+          "client_name": "Specialty Chemicals Major (Adhesives)",
+          "title": "Quality Optimization solution, scaled across 150+ manufacturing lines",
+          "description": "Accelerated journey towards \"Golden Production\" for an Adhesives manufacturer, to solve a $100Mn worth quality problem across its facilities. The platform was leveraged to categorize quality compliance across all of its product batches, one-click RCA to save 4 weeks of manual RCA time, as well as in-process quality prediction to minimize wastages.",
+          "url": ""
+        },
+        {
+          "client_name": "US based O&G Upstream Major",
+          "title": "Autonomous Field of the Future",
+          "description": "Autonomous Field of the future, for a complex gathering network spanning across 200+ well pads, 30+ large compressor stations with more than 1500+ sensor readings in real-time. The solution helped reduce production deferment, saving $5-8Mn on an annual basis.",
+          "url": ""
+        },
+        {
+          "client_name": "World's largest Energy Company, headquartered in the Middle East",
+          "title": "Predictive Asset Performance Management for a fleet of 450+ equipment",
+          "description": "Predictive asset performance management solution, for a fleet of 450+ rotating equipment like Compressors, Pumps, Turbines. The AI solution led to $7-8Mn savings annually by avoiding unplanned downtime.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "tejas.sanketi@accenture.com",
+        "poc": "arun.ns@accenture.com;a.vijayabalan@accenture.com;derick.jose@accenture.com;jigar.doshi@accenture.com;punnam.divya@accenture.com;rajagopal.venugopal@accenture.com;rajesh.tadepalli@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Operations Twin (AOT)",
+      "uid": "0671136b-bbd1-414f-a863-4a1a7ce09210",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": false,
+      "offerings": [
+        "Smart Connected Asset Management"
+      ],
+      "links": {
+        "Demo URL": "https://aot.accenturedigitalplant.com/login",
+        "Industry X - Operations Twin Collections": "https://collections.accenture.com/collections/78ccca1e-52e5-eb11-b12b-0a0b3d281f9d"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c66656e7-242f-4f89-bf13-f04c257a15de"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_knj0xu4i"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "aot.accenturedigitalplant.com",
+            "url": "https://aot.accenturedigitalplant.com/"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/8dce8c4d-2cb2-4c79-9805-7abc994cf28d",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/8dce8c4d-2cb2-4c79-9805-7abc994cf28d",
+        "additional_docs": "https://in.accenture.com/industryx/accenture-operations-twin/"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "florian.tournier@accenture.com",
+        "poc": "ankur.manchanda@accenture.com;florian.tournier@accenture.com;pascal.brosset@accenture.com;susarla.aditya@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SAP Maximo Hexagon EAM Accelerators for Manufacturing",
+      "uid": "2ae85bd5-4cec-4240-a24c-d4332c7e2fba",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": true,
+      "offerings": [
+        "Asset Management Systems"
+      ],
+      "links": {
+        "SAP EAM": "https://reinventionconsole.accenture.com/console/explore/asset-details/MmFlODViZDUtNGNlYy00MjQwLWEyNGMtZDQzMzJjN2UyZmJh/MTY5YzUwNzUtNmI0MS00YmE3LTg4ZGMtMDZmYTJmYjc3NWZj/ZDQxOThlOTEtNmI3NC00NWFiLTk3MTMtMjVmZTJiNDgzM2Iw/c29sdXRpb250YWJsZXQ"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "forms.office.com",
+            "url": "https://forms.office.com/pages/responsepage.aspx?id=OT154DkJbUmxKRmO3ZFv6wsuunPUqsFHjUp1LX5jUP1UMkNRNFdOSDFVTFgwMzZDMVpCOVRLTE05NC4u&route=shorturl"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/10072399-97b5-47ab-9aea-4c762d05a662"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e64a1a05-b5c2-4b23-9541-27f46372c296"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "s.jahunnathan@accenture.com",
+        "poc": "ameya.khanvilkar@accenture.com;anu.paruchuri@accenture.com;george.kunjukunju@accenture.com;sameer.wad@accenture.com;satyavathi.narni@accenture.com;shardul.s.ghorpade@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Asset Data Analysis Processing Tool (ADAPT) for Manufacturing",
+      "uid": "6a60295b-d66c-4f5f-b1c9-b4cd90b0493a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": true,
+      "offerings": [
+        "Asset Management Systems"
+      ],
+      "links": {
+        "Stage 0 URL": "https://kxdocuments.accenture.com/contribution/b874bcba-3927-4c1e-9ac9-28bd9db1becc"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/contribution/b874bcba-3927-4c1e-9ac9-28bd9db1becc"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "frank-uwe.hess@accenture.com",
+        "poc": "deepa.a.gupta@accenture.com;devyani.pande@accenture.com;gnanasheela.paulraj@accenture.com;n.ganta@accenture.com;rabinarayan.mishra@accenture.com;satyavathi.narni@accenture.com;shantanu.khandelwal@accenture.com;vidhi.bhalla@accenture.com;vineet.kashyap@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Asset Management Strategy & Operating Model"
+      ],
+      "links": {
+        "Demo Video": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Asset Management Strategy & Operating Model"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage 0 URL": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

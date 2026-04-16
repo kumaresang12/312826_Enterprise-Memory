@@ -1,0 +1,42 @@
+{
+  "name": "CDI Benchmark Services",
+  "slug": "cdi-benchmark-services",
+  "em_slug": "cdi-benchmark-services",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace/products/benchmark"
+      }
+    ],
+    "microsite": "https://cdi.accenture.com/datamarketplace/products/benchmark"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Drive consistent performance and sustainable growth",
+    "Gain a perspective on how you stand against the competition",
+    "Improve internal processes and functions"
+  ],
+  "description": {
+    "description": "CDI benchmark is a list of 6000+ KPIs that measure an organization's performance against the performance of its industry peers. It allows the organization to figure out where they stand against their competitors and helps compare our clients' performance against industry peers and address gaps to stay ahead of the competition.",
+    "short_description": "Accenture's benchmarking and value-targeting capability to elevate your client conversations. CDI benchmark is a list of 6000+ KPIs that measure organization's performance against its peers. ",
+    "use_case": "Help your clients compare their performance against industry peers and address gaps to stay ahead of competition."
+  },
+  "contacts": {
+    "owner": "a.h.chauhan@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "9382004c-2787-4407-91f6-5003c379ae6e"
+  }
+}

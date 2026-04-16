@@ -1,0 +1,39 @@
+{
+  "name": "Accenture AI Framework for ESG Investing",
+  "slug": "accenture-ai-framework-for-esg-investing",
+  "em_slug": "accenture-ai-framework-for-esg-investing",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "demo.myindustry-capital.com",
+        "url": "https://demo.myindustry-capital.com/esgai/#/home"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Data-driven Reinvention In Discovering the ESG Value_x000D_\nInnovative Technology Framework  For Co-creation of ESG Ensemble _x000D_\nScale ESG Ensemble With Confidence"
+  ],
+  "description": {
+    "description": "ESG.AI  framework caters to Responsible Asset Managers who are looking to combine traditional investing with ESG  related insights to power better investment decisions for their clients. This seeks to automate ESG Analysis and Insight Generation with Knowledge Graphs  Framework",
+    "short_description": "ESG.AI  framework caters to Responsible Asset Managers who are looking to combine traditional investing with ESG  related insights to power better investment decisions for their clients. This seeks to automate ESG Analysis and Insight Generation with",
+    "use_case": "- Reimagine client interactions & create a seamless experience by using Real-Time insights for contextual decision_x000D_\n- ESG-specific product recommendations fueled by AI, analytics, and alternative data_x000D_\n- Unique insights to power better investment decisions_x000D_\n- Discover implicit ESG risk factors on holdings _x000D_\n"
+  },
+  "contacts": {
+    "owner": "sandip.a.sinha@accenture.com",
+    "poc": "g.r.chandrasekaran@accenture.com;k.kumar.jain@accenture.com;r.patibanda@accenture.com;shakti.naik@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "84583dd3-caa3-4f36-bf05-35d70444dce9"
+  }
+}

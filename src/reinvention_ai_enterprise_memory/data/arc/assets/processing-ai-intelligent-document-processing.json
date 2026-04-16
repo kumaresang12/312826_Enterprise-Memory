@@ -1,0 +1,45 @@
+{
+  "name": "Processing.AI Intelligent Document Processing",
+  "slug": "processing-ai-intelligent-document-processing",
+  "em_slug": "processing-ai-intelligent-document-processing",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace//products/insight-details/e39e3913-1a2e-4224-afa5-ac7b22f5ad6b"
+      },
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/appliedintelligence/document-automation/"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Drives AI-Powered Business Transformation through the automated processing of documents. Across our client portfolio, this offering has unlocked millions in operational savings, with up to 50% improvement in accuracy and 40x increased employee productivity compared to a human alone."
+  ],
+  "description": {
+    "description": "Drives AI-Powered Business Transformation through the automated processing of documents. This offering ingests structured, semi-structured, and un-structured documents, identifies their key data elements by leveraging OCR, Computer Vision, Text Analytics, Natural Language Processing, and Machine Learning models, and determines recommendations which can be confirmed by humans in an interactive user interface._x000D_\n",
+    "short_description": "Drives AI-Powered Business Transformation through the automated processing of documents._x000D_\n",
+    "use_case": "N/A                                                                                                    "
+  },
+  "contacts": {
+    "owner": "florin.cremenescu@accenture.com",
+    "poc": "r.kumbhar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "intelligent-customer-service-enablement-for-public-service"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "0e692636-2c14-45ad-b9b9-04ff9591c008"
+  }
+}

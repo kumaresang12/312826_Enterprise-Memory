@@ -1,0 +1,39 @@
+{
+  "name": "Banking Global TOM and Digital Core Transformation",
+  "slug": "banking-global-tom-and-digital-core-transformation",
+  "em_slug": "banking-global-tom-and-digital-core-transformation",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/137e5225-391a-416f-9af1-e6fd1ec52e6b"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Ready-to-use framework for TOM design in the context of a Digital Core Renewal"
+  ],
+  "description": {
+    "description": "Version 1.0, created in 2024 is the first published version of our Banking Global TOM and Digital Core Transformation asset. ",
+    "short_description": "First published version of this document (version 1.0)",
+    "use_case": "<p>Renewal of Digital Core, Implementation of governance &amp; design board, Business process design &amp; documentation, templates for enterprise architecture assets</p>"
+  },
+  "contacts": {
+    "owner": "rafaelle.laboisse@accenture.com",
+    "poc": "emanuel.staubli@accenture.com;frederic.brunier@accenture.com;kyriakos.voutsas@accenture.com;nicolas.kneller@accenture.com;philipp.nuetzi@accenture.com;thomas.fey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Enterprise Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "18009a07-8f45-45fe-9e5a-5e8b5b95bab0"
+  }
+}

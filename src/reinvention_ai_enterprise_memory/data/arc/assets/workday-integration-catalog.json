@@ -1,0 +1,52 @@
+{
+  "name": "Workday Integration Catalog",
+  "slug": "workday-integration-catalog",
+  "em_slug": "workday-integration-catalog",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/CrossIndustry/SitePages/WorkdayIntegrationRepository.aspx"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/CrossIndustry/SiteAssets/WorkdayIntegrationRepository/Workday_Integration_Repository_Asset_myConcerto_Guide.pdf"
+      }
+    ],
+    "microsite": "https://stg.myconcerto.accenture.com/sites/CrossIndustry/SitePages/WorkdayIntegrationRepository.aspx"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Improved Audit Reporting",
+    "Efficiency discount calculation",
+    "Configurable filters and fields",
+    "Reduction in Integration development effort",
+    "Template based upload capability"
+  ],
+  "description": {
+    "description": "The Workday Integration Catalog consists of more than 6700 integrations built for our customers with various level of complexities, to integrate with more than 1100 vendors/external systems._x000D_\n_x000D_\nIt is used for storing any information, artifacts and code for any and all the integrations developed between Workday and third-party vendors across all our client projects. _x000D_\n_x000D_\nEach integration record is marked with either a Master record with a high-level grouping based on vendor/system/template etc, a Project record if from a specific project or an ABC (Accenture Base Connector) record._x000D_\n_x000D_\nDepending on the role, the consultants have different level of access to various features of this repository._x000D_\n_x000D_\nThere is an automated framework within myConcerto with a 2-level approval process, to harvest and update the integrations data into the repository. This framework would help to provide better governance, data completeness and higher quality to our integration practice.",
+    "short_description": "The Workday Integration Catalog consists of more than 6700 integrations built for our customers with various level of complexities, to integrate with more than 1100 vendors/external systems.",
+    "use_case": "<p>The Asset will be used for storing any information, artifacts and code for any and all the integrations developed between Workday and third-party vendors across all our client projects. Integration team would be able to refer these code sets and artifacts as a starting point to build custom client integrations thereby giving the project team a needed headstart. It will be important that every project team also contributes and upload any custom integrations/artifacts created during the project back into the repository.</p><p>Each integration record would be marked with either a Master record with a high-level grouping based on vendor/system/template etc, a Project record if from a specific project or an ABC (Accenture Base Connector) record. Depending on the role, the consultants will have different level of access to various features of this repository. There will be an automated framework within myConcerto with an approval process, to harvest and update the integrations data into the repository. This framework would help to provide better governance, data completeness and higher quality to our integration practice.</p>"
+  },
+  "contacts": {
+    "owner": "amit.a.agrawal@accenture.com",
+    "poc": "geeta.dahra@accenture.com;manish.trehan@accenture.com;payal.panda@accenture.com;prems.ramani@accenture.com;suresh.kanjur@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "finance-platform-transformation"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "adb0e1ee-3317-48e7-8f5a-a119d9e1ca7b"
+  }
+}

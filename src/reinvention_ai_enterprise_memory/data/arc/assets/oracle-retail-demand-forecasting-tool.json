@@ -1,0 +1,39 @@
+{
+  "name": "Oracle Retail Demand Forecasting Tool",
+  "slug": "oracle-retail-demand-forecasting-tool",
+  "em_slug": "oracle-retail-demand-forecasting-tool",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "innovations.oracle.accenture.com",
+        "url": "https://innovations.oracle.accenture.com/cloud-developer-portal/view-asset?id=13908"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "To present the Oracle Retail Demand Forecasting Cloud Service capabilities around forecasting New Items and New Stores."
+  ],
+  "description": {
+    "description": "Oracle Retail Demand Forecasting Tool Version 1 c/o Arnold Espiritu c/o Sarah Jean Acleta",
+    "short_description": "Oracle Retail Demand Forecasting Tool Version 1",
+    "use_case": "<figure class=\"table\"><table><tbody><tr><td><strong>Workspace</strong></td><td><strong>Steps</strong></td><td><strong>Views</strong></td></tr><tr><td rowspan=\"2\">New Item Maintenance Workspace</td><td>New Item Settings</td><td>New Item Basic Parameters</td></tr><tr><td>Like Item - Select and Approve</td><td><p>New Item Forecast</p><p>New Item Statistics</p><p>Select and Approve</p></td></tr><tr><td>New Store Maintenance Workspace</td><td>Like Store Assignment</td><td>Product Like Store Assignment</td></tr><tr><td rowspan=\"4\">New Item Management Workspace</td><td>Settings</td><td>New Item Basic Parameters</td></tr><tr><td>Manage</td><td><p>New Item Attributes</p><p>New Item Statistics</p><p>Select and Approve</p><p>New Item Forecast</p></td></tr><tr><td rowspan=\"2\">View</td><td>Attribute Value</td></tr><tr><td>Similarity Score</td></tr></tbody></table></figure>"
+  },
+  "contacts": {
+    "owner": "arnold.i.espiritu@accenture.com",
+    "poc": "redemption.e.ablang@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "5fd8f4cd-1ca6-4268-b140-b1cd08f024ea"
+  }
+}

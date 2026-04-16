@@ -1,0 +1,75 @@
+{
+  "name": "Accenture Document Composer",
+  "slug": "accenture-document-composer",
+  "em_slug": "accenture-document-composer",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/us-en/services/technology/service-software-accenture-document-composer"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://www.youtube.com/watch?v=1myGBbNczKs&list=PLNop3ICbZ4AUOwbugp131plhevkXbWOIg&index=2"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/55c9c5a4-96e6-4f40-95ea-f29b594bc2df",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/4a8bc5c7-e59f-43ab-84dd-7d40c0db0292",
+    "additional_docs": "https://www.accenture.com/us-en/services/technology/service-software-accenture-document-composer"
+  },
+  "client_stories": [
+    {
+      "client_name": "Birkenstock",
+      "title": "How our software is helping Birkenstock to walk more than a mile in its shoes",
+      "description": "A combination of a growing workforce and challenges with its legacy software meant that Birkenstock’s HR department wanted to improve its document management process. They turned to Accenture Document Composer.",
+      "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=15780"
+    },
+    {
+      "client_name": "Corning",
+      "title": "High-touch employee experience at Corning with Accenture HCM software",
+      "description": "Accenture Document Composer enabled Corning to deliver personalized communication globally and in multiple languages and within a span of 2.5 weeks.",
+      "url": "https://in.accenture.com/accentureproductsplatforms?site=1&blog=540&p=9753&caturl=aHR0cHM6Ly9pbi5hY2NlbnR1cmUuY29tL2FjY2VudHVyZXByb2R1Y3RzcGxhdGZvcm1zL25ld3Mv"
+    },
+    {
+      "client_name": "Schwarzwaldmilch GmbH",
+      "title": "Schwarzwaldmilch GmbH",
+      "description": "Schwarzwaldmilch GmbH sought a solution to streamline document management—one that could auto-generate documents and provide secure storage for HR files. Document Composer’s employee folder automates this process by linking new or existing documents to specific employee records in SAP SuccessFactors.",
+      "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=20744"
+    },
+    {
+      "client_name": "Volvo",
+      "title": "Volvo chooses software suite to fine tune its HR modernization",
+      "description": "Swedish multinational automotive manufacturer Volvo Group  plans to integrate and digitize all aspects of its recruiting and onboarding processes, while running authentic test data and handling mass data in a more user-friendly and efficient way, with a suite of Accenture Human Capital Management proudcts.",
+      "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=20239"
+    }
+  ],
+  "benefits": [
+    "Easily create documents: Intuitive insertion of data fields from SAP SuccessFactors during design. Optionally add unstructured information at the time of document creation.",
+    "Secure confidentiality: Align with role-based permission from SAP SuccessFactors for data access. Data never leaves SAP’s Business Technology Platform.",
+    "Store documents in the employee folder to share with employees: Retention policies support GDPR compliance. Employees can also provide documents here."
+  ],
+  "description": {
+    "description": "Accenture Document Composer is designed to save time and reduce effort in HR document processes. It automates document generation, including mass generation, and streamlines candidate document creation, enabling employee self-service for quick PDF access. Users can create and refine document templates with intuitive data field insertion from SAP SuccessFactors or SAP ERP HCM, saving document drafts for flexibility and collaborative review. The software enhances document design with headers, images, and tables, and distributes them using SAP SuccessFactors workflows. Documents can also be sent for e-signature, with several e-signature providers linked to ADC, such as DocuSign and Adobe Sign._x000D_\nThe solution provides reliable document storage, supporting GDPR compliance and retention. It allows employees to upload documents. The software respects role-based permissions from SAP SuccessFactors for easier data access and improves the user experience with an intuitive interface. In addition it provides detailed reports on document creation, template usage, and storage statistics to optimize workflow._x000D_\nAccenture Document Composer also offers a comprehensive digital learning platform with single sign-on, curated learning boards, and assessments.",
+    "short_description": "Accenture Document Composer streamlines HR document processes by simplifying and automating document generation, enhancing design, and ensuring compliance. It simplifies the creation, distribution, and storage of employee and candidate correspondence",
+    "use_case": "<ul><li><strong>Handling employee correspondence</strong>: Contracts, employment certificates, promotion letters, confirmation statements, maternity leave, bonus letters, transfer letters, termination, compensation statements, talent profiles and so on.</li><li><strong>Dealing with recruitment correspondence</strong>: Offer letters, employment contract proposals, rejection letters, welcome letters and so on.</li><li><strong>Dealing with onboarding correspondence</strong>: Employment contract, pre-hire verification, onboarding checklist including IT equipment application or orientation steps.</li><li><strong>Undertaking mass correspondence to a business unit, location, or entire workforce</strong>: Handling merit letters, annual shareholder information, anniversary letters.</li><li><strong>Uploading HR documents to a digital archive</strong> and decommissioning paper storage.</li></ul>"
+  },
+  "contacts": {
+    "owner": "franziska.krueger@accenture.com",
+    "poc": "buket.toker@accenture.com;franz.hoellich@accenture.com;jemima.ashley@accenture.com;margaret.p.b.burns@accenture.com;nina.kruschitz@accenture.com;sebastien.cvilic@accenture.com;silvia.struemper@accenture.com;victoria.fellhauer@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "b18b76a2-1765-472e-8a23-e6042104a0c2"
+  }
+}

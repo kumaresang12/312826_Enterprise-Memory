@@ -1,0 +1,48 @@
+{
+  "name": "Oracle Release Management Tool",
+  "slug": "oracle-release-management-tool",
+  "em_slug": "oracle-release-management-tool",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "innovations.oracle.accenture.com",
+        "url": "https://innovations.oracle.accenture.com/ords/r/innovation_apps/release-management-tool/login"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:v:/s/InnovationTools/EfW8xR2SOLtBm5EUrKqIr-wBsA515Y5yjuGpsuVydgs9ag?e=mLjo9P"
+      }
+    ],
+    "additional_docs": "https://ts.accenture.com/:w:/s/InnovationTools/EfOQ6Hp2lQNGvf3aFA-0U7YBk5PpVpkuL5m2-QVFddleNA?e=5SF2T3"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Data is accessible and available anywhere and can be exported via report template._x000D_",
+    "Makes viewing of modules and feature easier",
+    "Makes it easy to manage Oracle releases by allowing users to determine impact analysis of a certain release per SME inputs"
+  ],
+  "description": {
+    "description": "Release Management Tool was built using the Oracle APEX which gathers the oracle updates from the Oracle Readiness site and present the data in a more organized manner so that businesses can better understand the updates from oracle. ",
+    "short_description": "Accenture Oracle Release Management Tool(RMT) - Streamlining Oracle Updates for Better Business Insights",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "jekzel.jhon.leonidas@accenture.com",
+    "poc": "jose.l.ngo.jr@accenture.com;patrick.n.s.foronda@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "93ef04b1-1a34-45f7-b829-221b540d87d0"
+  }
+}

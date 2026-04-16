@@ -1,0 +1,50 @@
+{
+  "name": "OneStream E2E Planning",
+  "slug": "onestream-e2e-planning",
+  "em_slug": "onestream-e2e-planning",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "accenture.onestreamcloud.com",
+        "url": "https://accenture.onestreamcloud.com/OneStreamWeb/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_gab99juo"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/7384a505-c692-44a0-b73f-9e4389240b97"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Ability to train resources in-house and provide a sandbox environment for testing OneStream planning capabilities",
+    "Accelerated project delivery timelines",
+    "Client Demo readiness"
+  ],
+  "description": {
+    "description": "This asset is a demonstration in OneStream which shows predictive planning capabilities, driver based models, table based solutions, allocation calculations and initiative layering features. It also highlights OneStream's reporting & dashboarding capabilities. This asset can be used to prep for client discussions regarding OneStream's capabilities",
+    "short_description": "Client Demo readiness, accelerated project timeline by leveraging newly created Assets and Accelerators, ability to train resources in-house and provide a sandbox environment for testing OneStream planning capabilities.",
+    "use_case": "<ul><li><span style=\"color:#595959;\"><strong>Challenge:</strong> Excel-driven &amp; disconnected. Redundancy and repetitiveness of users' activities</span></li><li><span style=\"color:#595959;\"><strong>Solution:</strong> One Unified Platform for Planning and Consolidation:&nbsp;Serves as a prototype to integrate&nbsp;financial close, Long-range plans, Annual budget and Forecast in one unified solution</span></li><li><span style=\"color:#595959;\"><strong>Challenge:</strong> Data adjustments and assumptions not readily available&nbsp;to stakeholders in time for meetings</span></li><li><span style=\"color:#595959;\"><strong>Solution: </strong>Real-time availability of adjustments&nbsp;</span><br><span style=\"color:#595959;\">leading to&nbsp;analytical decision making</span></li><li><span style=\"color:#595959;\"><strong>Challenge:</strong> Data collection. Lack&nbsp;integration between financial and non-financial metrics&nbsp;</span></li><li><span style=\"color:#595959;\"><strong>Solution: </strong>Relational Blending for non-financial metrics: Power of relational blending to leverage non-financial metrics into financial modelling</span></li><li><span style=\"color:#595959;\"><strong>Challenge:</strong> Lack of strategic planning. Missing opportunities due to lack of scenario modelling&nbsp;</span></li><li><span style=\"color:#595959;\"><strong>Solution:</strong> Impacts Overview and Actions: Based on powerful calculation engine, users can change&nbsp;assumptions, perform simulations by including or excluding an initiative to form best fit AOP</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "b.schaffer@accenture.com",
+    "poc": "harsh.dedhia@accenture.com;swati.maskara@accenture.com",
+    "sponsor": "hitesh.telwala"
+  },
+  "solutions": [
+    "enterprise-performance-management"
+  ],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "594c8bcb-c034-4363-b57a-9012a2d5c65d"
+  }
+}

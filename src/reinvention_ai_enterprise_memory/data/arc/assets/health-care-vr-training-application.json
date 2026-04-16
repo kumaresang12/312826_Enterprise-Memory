@@ -1,0 +1,51 @@
+{
+  "name": "Health Care VR Training Application",
+  "slug": "health-care-vr-training-application",
+  "em_slug": "health-care-vr-training-application",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myoffice.accenture.com",
+        "url": "https://myoffice.accenture.com/personal/szymon_sikora_accenture_com/_layouts/15/stream.aspx?id=%2Fpersonal%2Fszymon%5Fsikora%5Faccenture%5Fcom%2FDocuments%2FKX%20Submissions%2FCBD%20Accenture%20France%20XR%2FSHORT%2DHealth%20Care%20XR%20training%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E8cdb593a%2D7692%2D4ecc%2Daa1f%2D8e5eed3a2100"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "myoffice.accenture.com",
+        "url": "https://myoffice.accenture.com/personal/szymon_sikora_accenture_com/_layouts/15/stream.aspx?id=%2Fpersonal%2Fszymon%5Fsikora%5Faccenture%5Fcom%2FDocuments%2FKX%20Submissions%2FCBD%20Accenture%20France%20XR%2FSHORT%2DHealth%20Care%20XR%20training%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E8cdb593a%2D7692%2D4ecc%2Daa1f%2D8e5eed3a2100"
+      }
+    ],
+    "microsite": "https://myoffice.accenture.com/personal/szymon_sikora_accenture_com/_layouts/15/stream.aspx?id=%2Fpersonal%2Fszymon%5Fsikora%5Faccenture%5Fcom%2FDocuments%2FKX%20Submissions%2FCBD%20Accenture%20France%20XR%2FSHORT%2DHealth%20Care%20XR%20training%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E8cdb593a%2D7692%2D4ecc%2Daa1f%2D8e5eed3a2100"
+  },
+  "client_stories": [],
+  "benefits": [
+    "asses training completed by trainees",
+    "Simulate costly procedures in an virtual safe envronment",
+    "Trainee training",
+    "Follow procedures step-by-step",
+    "Simulate without risk of damaging equipment",
+    "Digital Environment Twin"
+  ],
+  "description": {
+    "description": "2 modules containing various laboratory interaction scenarios. Version contains accurate physics simulations imitating real-life scenarios._x000D_\nApplication has user profile progress tracking, with ability to restart or resume progress. User progress is tracked by customers tracking solution._x000D_\nApplication integrated to a User CRM system from customer.",
+    "short_description": "Complete training modules for 2 laboratory fields. Based on customer requests and project overall collaboration.",
+    "use_case": "<p><strong>Trainee physical manipulations:</strong></p><p><strong>Actor </strong>- trainee</p><p>ex. User wearing a VR headset, using input devices like V controllers as his hands&nbsp;</p><p><strong>Assets </strong>- medical equipment</p><p>ex. all assets refering to imintating medical equiment and surrooundings</p><p><strong>Inputs/outputs</strong> - VR/XR inputs&nbsp;</p><p>ex.&nbsp;</p><ul><li>picking up objects using VR controllers using a grab button, which imitates a hand grab;</li><li>pressing buttons with hand hovering over them and pressing down;</li><li>transfer virtual objects in a virtual space to satisfy specific conditions</li></ul><p><strong>Events </strong>- all training scenarios are guided by an Avatar Robot, giving the user context of procedures and guiding through next steps</p>"
+  },
+  "contacts": {
+    "owner": "szymon.sikora@accenture.com",
+    "poc": "typhaine.lidon@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "ab64764a-249b-431f-a8f0-6e331d64f079"
+  }
+}

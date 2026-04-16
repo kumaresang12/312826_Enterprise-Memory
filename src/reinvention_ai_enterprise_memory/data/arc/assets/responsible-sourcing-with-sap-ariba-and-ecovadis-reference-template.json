@@ -1,0 +1,58 @@
+{
+  "name": "Responsible sourcing with SAP-ARIBA and Ecovadis - reference template",
+  "slug": "responsible-sourcing-with-sap-ariba-and-ecovadis-reference-template",
+  "em_slug": "responsible-sourcing-with-sap-ariba-and-ecovadis-reference-template",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/collections/32a4e894-a5f8-ea11-b11d-0a0b3d281f9d?tagText=Social%20responsibility"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/59aad727-0830-410a-8c16-7f96f8ab8421"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_4a7pooy7"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/ae7778d1-9eac-4e52-96ab-5069c51a3787"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Source responsibly by awarding and partnering sustainable suppliers",
+    "Reduce supplier and engagement risk through risk assessments and issue management functionalities of SAP Ariba Supplier Risk and EcoVadis",
+    "Lower operational expense by ‘outsourcing’ supplier risk assessments to EcoVadis;",
+    "Overcome compounding ESG pressures by sourcing responsibly",
+    "Increase visibility of supplier risk exposure from intelligence brought by SAP Ariba Supplier Risk and EcoVadis"
+  ],
+  "description": {
+    "description": "SAP Ariba Supplier Risk is SAP Ariba’s third-party risk management solution that integrates with EcoVadis, a leading sustainability ratings and intelligence platform. _x000D_\nEcoVadis, a universal sustainability ratings and intelligence solution, provides detailed sustainability information about suppliers: scorecards, audits, corrective action plans, live news, documents, activity history, and CSR initiatives._x000D_\nBy integrating the two solutions, supplier profiles in SAP Ariba are enriched with comprehensive and reliable sustainability information from EcoVadis. Detailed EcoVadis scorecards can be accessed from SAP Ariba, and suppliers from SAP Ariba can be sent to EcoVadis for assessment. _x000D_\nThrough such integration, procurement organizations are enabled to overcome ESG pressures, source responsibly, partner with sustainable businesses, and mitigate and minimize supplier risk while reducing operational expense and total cost of ownership._x000D_\n_x000D_\nThe available pre-configured template includes:_x000D_\n- myConcerto end-to-end Ariba-Ecovadis scenarios _x000D_\n- Accelerators including Bid Evaluation for Sustainability in Ariba and Enabling n-Tier Risk Assessment in Ariba ",
+    "short_description": "SAP Ariba automates procurement process and digitizes their source-to-pay for realizing sustainable savings. Asset integrates SAP Ariba Supplier Risk solution with EcoVadis and maximize value across business, procurement operations and sustainability",
+    "use_case": "<ul><li>Procurement runs engagement risk assessment in SAP Ariba Supplier Risk to gauge inherent risk of a project. Business responds.</li><li>Review environmental and social risk of suppliers through intelligence made available by EcoVadis to guide award decisions. Suppliers participate in assessments if any.</li><li>Awards supplier/s that not only meet commercial and technical requirements of the project but also their sustainability requirements. Business approves.</li><li>Receive risk alerts on suppliers from SAP Ariba Supplier Risk as the engagement goes on.</li></ul>"
+  },
+  "contacts": {
+    "owner": "rosanah.m.camacho@accenture.com",
+    "poc": "carole.a.a.mislang@accenture.com;julie.coutellier@accenture.com;paritosh.rai@accenture.com;tara.mikhael@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "high-tech-enterprise-transformation-on-sap-technologies",
+    "mining-enterprise-transformation-on-sap-technologies",
+    "sustainability-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "e20f7433-425a-4993-95e6-258daa12acdb"
+  }
+}

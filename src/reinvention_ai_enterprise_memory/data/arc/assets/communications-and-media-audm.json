@@ -1,0 +1,49 @@
+{
+  "name": "Communications and Media AUDM",
+  "slug": "communications-and-media-audm",
+  "em_slug": "communications-and-media-audm",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace/products/datamodel-details/_wTKKIsBsUQMYemQiS-Q"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_arekf6ee"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increased insight for better decisions, structures that support clearer predictions, and models leading to quality prescriptive solutions.",
+    "More efficient maintenance and support operations",
+    "Reduced systems maintenance costs since many changes can be accommodated without changing the underlying data structures",
+    "Better forecasting and planning leading to lower costs and increased customer satisfaction",
+    "High quality relationships by virtue of having more clear and holistic information"
+  ],
+  "description": {
+    "description": "Telecommunication industry models cover different types of carriers and providers encompassing complex structure this industry has to offer",
+    "short_description": "Telecommunication industry models cover different types of carriers and providers encompassing complex structure this industry has to offer",
+    "use_case": "<ul><li>Not Effective product placement</li><li>Ways to capture and analyze details of processes to improve efficiencies</li><li>Developing great relationships with all parties including customers, vendors, partners, employees, and stakeholders</li><li>Planning and forecasting models to effectively match supply and demand</li><li>Flexibility to accommodate new business models and methodsavailable</li></ul>"
+  },
+  "contacts": {
+    "owner": "timothy.pickering@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com",
+    "sponsor": "amit.chander.gupta"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Data Models (AUDM)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "0c9dd8a7-8c4d-4c85-830a-cf6e8ff48380"
+  }
+}

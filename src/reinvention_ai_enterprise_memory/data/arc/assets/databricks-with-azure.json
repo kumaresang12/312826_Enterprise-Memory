@@ -1,0 +1,39 @@
+{
+  "name": "Databricks with Azure",
+  "slug": "databricks-with-azure",
+  "em_slug": "databricks-with-azure",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/fileviewer/11ed2881-773a-4080-ba03-1b7329646d5e?pinid=287383fe-fd98-4c16-aeea-8d964c2403a0"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Databricks with Azure Stage 0 simplifies the integration process, enhancing productivity and efficiency."
+  ],
+  "description": {
+    "description": "The first version of Databricks with Azure Stage 0 includes detailed steps for initial setup, configuration guidelines, and best practices for leveraging Databricks within the Azure ecosystem.",
+    "short_description": "Version 1.0 of Databricks with Azure Stage 0.",
+    "use_case": "<p><span class=\"text-big\" style=\"color:hsl(0, 0%, 0%);\"><strong>Financial services company improves customer insight and credit card application retention</strong></span><br>&nbsp;</p><p><span style=\"color:hsl(0, 0%, 0%);\"><strong>Business Situation</strong></span></p><p><span style=\"color:hsl(0, 0%, 0%);\">The client is a credit union, where they needed a member&nbsp;genome, where all the data would be stored&nbsp;ultimately.​</span></p><p>&nbsp;</p><p><span style=\"color:hsl(0, 0%, 0%);\"><strong>Solution</strong></span></p><p><span style=\"color:hsl(0, 0%, 0%);\">•A current state cloud security assessment based on an&nbsp;established Accenture cloud security methodology​</span></p><p><span style=\"color:hsl(0, 0%, 0%);\">•The assessment was conducted on the infrastructure as&nbsp;code (IaC) environment that was developed to support&nbsp;the project and presented the findings to senior&nbsp;leadership​</span></p><p><span style=\"color:hsl(0, 0%, 0%);\">•Client security policies and standards mapped to available&nbsp;Microsoft Azure Policy within the&nbsp;IaC&nbsp;environment​</span></p><p><span style=\"color:hsl(0, 0%, 0%);\">•We set up the appropriate Microsoft Azure Service with&nbsp;the required configuration to meet industry and&nbsp;regulatory compliance requirements​</span></p><p><span style=\"color:hsl(0, 0%, 0%);\">•Setup of standard RBAC roles, internal processes, auditing&nbsp;and logging parameters, and Microsoft&nbsp;AzureDevOps&nbsp;plans​</span></p><p>&nbsp;</p><p><span style=\"color:hsl(0, 0%, 0%);\"><strong>Results</strong></span></p><p><span style=\"color:hsl(0, 0%, 0%);\">The resultant benefits included:​ Establishing a repeatable process for the client to&nbsp;use in subsequent production environments​; Boosting client confidence that the newly created&nbsp;environment would meet or exceed its auditor’s&nbsp;security requirements for the financial services&nbsp;industry audit​.</span></p>"
+  },
+  "contacts": {
+    "owner": "paul.a.barrett@accenture.com",
+    "poc": "jay.arvin.ricaros@accenture.com;michaela.m.loveres@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "79e7e19b-44bf-465d-ba4a-692bef886f2c"
+  }
+}

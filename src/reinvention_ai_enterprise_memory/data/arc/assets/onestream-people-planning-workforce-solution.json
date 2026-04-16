@@ -1,0 +1,50 @@
+{
+  "name": "OneStream People Planning (Workforce) solution",
+  "slug": "onestream-people-planning-workforce-solution",
+  "em_slug": "onestream-people-planning-workforce-solution",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "accenture.onestreamcloud.com",
+        "url": "https://accenture.onestreamcloud.com/OneStreamWeb/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_y8i6v24v"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/7384a505-c692-44a0-b73f-9e4389240b97"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Client Demo readiness",
+    "Accelerated project delivery timelines",
+    "Ability to train resources in-house and provide a sandbox environment for testing OneStream workforce planning capabilities"
+  ],
+  "description": {
+    "description": "The demo application is a blend of OneStream Marketplace solution on People planning and some clever top of the house customization to enhance the overall performance of the codes and functionality of the solution. It covers the addition, deletion, transfer and record keeping of headcount at cost center level. The solution is also capable to copy its final workforce cost by Cost center and GL to the Expense module.",
+    "short_description": "Client Demo readiness, accelerated project timeline by leveraging newly created Assets and Accelerators, ability to train resources in-house and provide a sandbox environment for testing OneStream Workforce planning & forecasting capabilities.",
+    "use_case": "<ul><li><span style=\"color:#595959;\"><strong>Challenge:</strong> Collaboration of Corporate and functional teams to contribute their data as well as enter top-down adjustments</span></li><li><span style=\"color:#595959;\"><strong>Solution: </strong>Top of the house adjustments at employee and cost center level</span></li><li><span style=\"color:#595959;\"><strong>Challenge:</strong> Data collection. Lack&nbsp;integration between financial and non-financial metrics&nbsp;</span></li><li><span style=\"color:#595959;\"><strong>Solution: </strong>Relational Blending for non-financial metrics: Power of relational blending to leverage non-financial metrics into financial modelling</span></li><li><span style=\"color:#595959;\"><strong>Challenge:</strong> Issues with dealing with multiple reporting and adhoc analysis</span></li><li><span style=\"color:#595959;\"><strong>Solution:</strong> Application is a one place shop with all the needed data in the system. There are out of box as well as customized reports. The data is setup in a way to encourage end users to perform adhoc analysis</span><ul><li>&nbsp;</li></ul></li></ul>"
+  },
+  "contacts": {
+    "owner": "b.schaffer@accenture.com",
+    "poc": "harsh.dedhia@accenture.com;swati.maskara@accenture.com",
+    "sponsor": "hitesh.telwala"
+  },
+  "solutions": [
+    "enterprise-performance-management"
+  ],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "289f4ea2-eed1-488e-8610-86d523d1c613"
+  }
+}
