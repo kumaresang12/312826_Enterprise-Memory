@@ -1,0 +1,43 @@
+{
+  "name": "P&C Insurance Operation KPI",
+  "slug": "p-c-insurance-operation-kpi",
+  "em_slug": "p-c-insurance-operation-kpi",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1pudFBQa0F0dFF1UXgyWUF1SUVvTVpEaElDZDA0VURMRis="
+      }
+    ],
+    "microsite": "https://cdi.accenture.com/insurancebenchmarks-v2/#/home"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Identifying key KPIs impacting the business across value chain",
+    "Helps clients to understand where they stand against competitors and help improve their business functions which are not performing as per the industry standards.",
+    "Financial benchmarking with key peers at both LOB level for US & consolidated level globally",
+    "Comparison with industry benchmarks across key functional areas"
+  ],
+  "description": {
+    "description": "P&C Insurance Operation KPI combines data from various sources to deliver insights and demonstrates benchmarking capabilities to bring in an outside-in data driven view of insurers performance vis a vis competitors.",
+    "short_description": "P&C Insurance Operation KPI combines data from various sources to deliver insights and demonstrates benchmarking capabilities to bring in an outside-in data driven view of insurers performance vis a vis competitors.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "ajay.vasal@accenture.com",
+    "poc": "abhishek.ch.kumar@accenture.com;g.a.manikumar@accenture.com;stephen.m.murphy@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "0d545aca-c3e9-45bb-bae3-b8c822774ef4"
+  }
+}

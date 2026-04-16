@@ -1,0 +1,32 @@
+{
+  "name": "SFDR Gen.AI",
+  "slug": "sfdr-gen-ai",
+  "em_slug": "sfdr-gen-ai",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/5995d107-db9e-4071-8250-b4fae2d32da3"
+  },
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "This cutting-edge GenAI backed SFDR Reporting Solution revolutionizes the report-writing process by leveraging existing sustainability disclosures to deliver a comprehensive first draft in mere minutes. Designed to seamlessly integrate human-in-the-loop intervention, it enables collaborative refinement and iterative feedback to ensure exceptional quality and alignment with client needs. By providing dual gap analysis ratings—one powered by advanced AI and the other by human evaluation—the tool identifies key KPIs requiring additional insights, ensuring compliance with SFDR standards while driving impactful sustainability reporting.",
+    "short_description": "Our GenAI backed solution produces an automated first draft of the reports along with a gap analysis by leveraging relevant reports and documents as inputs and providing automated drafts at entity and product disclosures as outputs.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "achal.singhal@accenture.com",
+    "poc": "amogh.sinha@accenture.com;anusha.bathineni@accenture.com;ashish.y.verma@accenture.com;mehr.sawhney@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "76b0a9df-c3ec-49e7-a8e3-7fa26d866b6c"
+  }
+}

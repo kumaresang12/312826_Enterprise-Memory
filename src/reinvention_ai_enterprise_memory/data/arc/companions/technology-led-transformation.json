@@ -1,0 +1,1510 @@
+{
+  "slug": "technology-led-transformation",
+  "name": "Technology-led Transformation",
+  "uid": "7ed7a3cc-2fc4-4894-8f1d-fc7525236712",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/7ed7a3cc-2fc4-4894-8f1d-fc7525236712/preview-briefcase?mode=reader",
+  "last_modified": "2026-02-13",
+  "journey_title": "Tech Driven Growth Strategy Asset-led Journey",
+  "industries": [
+    "Aerospace & Defense",
+    "Automotive",
+    "Banking",
+    "Capital Markets",
+    "Chemicals",
+    "Comms & Media",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Energy",
+    "Health",
+    "High Tech",
+    "Industrial",
+    "Insurance",
+    "Life Sciences",
+    "Natural Resources",
+    "Public Service",
+    "Retail",
+    "Software & Platforms",
+    "Travel",
+    "Utilities"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Enterprise Architecture and Digital Core",
+    "Operating Model and Organization Design for Tech",
+    "Tech Driven Growth Strategy",
+    "Tech Value, Tech Debt and Cost Takeout",
+    "Transformation Office and Value Management"
+  ],
+  "experts": [
+    "jenica.mchugh@accenture.com",
+    "h.keith.boone@accenture.com",
+    "vikrant.wadhwani@accenture.com",
+    "les.abernethy@accenture.com",
+    "christine.b.anderson@accenture.com",
+    "sean.b.crabtree@accenture.com",
+    "anil.chintaparthi@accenture.com",
+    "ashish.vimal@accenture.com",
+    "jason.sain@accenture.com",
+    "cassie.m.walls@accenture.com",
+    "c.zenobi.fabi@accenture.com",
+    "vaibhav.j.parmar@accenture.com",
+    "neeraj.b.arora@accenture.com",
+    "sunil.oberoi@accenture.com",
+    "jasmine.cugini@accenture.com",
+    "lisa.l.caplan@accenture.com",
+    "henryk.tylak@accenture.com",
+    "andrew.g.long@accenture.com",
+    "frederic.brunier@accenture.com",
+    "james.e.burrows@accenture.com",
+    "dominik.krimpmann@accenture.com",
+    "krithiga.thakkar@accenture.com",
+    "vinayaka.kumaraswamy@accenture.com",
+    "jason.byrd@accenture.com",
+    "jacques.de.villiers@accenture.com",
+    "sumreni.lala@accenture.com",
+    "mahima.b.grover@accenture.com",
+    "kent.mcmillan@accenture.com",
+    "pranav.chawla@accenture.com",
+    "tejas.r.patel@accenture.com",
+    "sarabdeep.singh@accenture.com",
+    "koenraad.schelfaut@accenture.com",
+    "jason.novack@accenture.com",
+    "eugene.potemkin@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/7ed7a3cc-2fc4-4894-8f1d-fc7525236712/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 35,
+    "by_category": {
+      "Foundation Assets": 27,
+      "Enterprise Assets": 2,
+      "Solution Specific Assets": 6
+    },
+    "genai_count": 5,
+    "featured_count": 5
+  },
+  "assets": [
+    {
+      "name": "Transformation Office Capability Assessment",
+      "uid": "0677a4c3-9950-482d-a702-019ce33aaf00",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Transformation Office and Value Management"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/Gallery?group=32&item=a9d6715c-e6b5-44ce-8f59-46cd43528a6a",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/0d6eb6b7-79a8-43b8-b035-0671210af631"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabE1kd1lTRk9pK3BCVSs3cjZ1d292c05sMlRaK0s0PQ=="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/0d6eb6b7-79a8-43b8-b035-0671210af631"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/0d6eb6b7-79a8-43b8-b035-0671210af631"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "alex.moore@accenture.com",
+        "poc": "g.a.manikumar@accenture.com;irene.rozman@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Technology Operating Model (TOM) Capability Assessment",
+      "uid": "0d758bb9-b8b3-433b-8836-9d9633cf1ba4",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": true,
+      "offerings": [
+        "Operating Model and Organization Design for Tech"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/Gallery?group=32&item=00d505f8-ea24-45b4-9349-7396b4e99eb3",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/bbfb8c0d-bc14-4913-bbbe-e07395040dbf"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaakJrdElUakJhOVF1UXhUMnJVSDE5MUFjRW1RS3lEM3hFUUM%3D"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/e713bb61-4d85-495a-b1e8-dd37427398e6 "
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "michael.j.mcnulty@accenture.com",
+        "poc": "alison.edmonds@accenture.com;david.fabish@accenture.com;yiannos.theodoridis@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Tech Transformation Rapid Assessment",
+      "uid": "196a41f0-0b13-4035-8043-97fffb093b2c",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Operating Model and Organization Design for Tech",
+        "Tech Driven Growth Strategy",
+        "Tech Value, Tech Debt and Cost Takeout",
+        "Transformation Office and Value Management",
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Demo URL": "https://mydiagnostic-portal.accenture.com/Gallery?group=31&item=68438b9e-cf09-496f-a741-ed9e06363f94",
+        "Stage 0 Deck": "https://mydiagnostic-portal.accenture.com/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabk0zOXNmR01hOG11UXp2VzFuSVpOamxNQ1VmZm1aRVlUZ1c="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/Gallery?group=31&item=68438b9e-cf09-496f-a741-ed9e06363f94"
+          }
+        ],
+        "microsite": "https://mydiagnostic-portal.accenture.com"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "ilangovan.sivakumar@accenture.com",
+        "poc": "anil.kumar.bhardwaj@accenture.com;g.a.manikumar@accenture.com;sahana.srinivasan@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Digital Core Diagnostic",
+      "uid": "36287049-c75f-47e4-a899-403020c9b89a",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": true,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Digital Core Diagnostic - Client Use": "https://mydiagnostic-portal.accenture.com/Gallery?group=32&item=B45CF037-EF8F-4ED5-BA5F-407CDE166357",
+        "Digital Core Diagnostic - Internal Use": "https://mydiagnostic-portal.accenture.com/Gallery?group=32&item=39B82EBD-B0D3-46C2-9A88-547A897540BE"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalpsc3ZmaEJxb2d4RFVzSlBNbUlwNkU4UGVVOVhON003NTI4TmpHMG4wPQ=="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ab6b9f68-671d-4881-af72-3ed9e804e551"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "amy.g.latzke@accenture.com",
+        "poc": "abhishek.bk.kumar@accenture.com;g.a.manikumar@accenture.com;sankaran.viswanathan@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "EA Maturity Assessment",
+      "uid": "5db97da8-c547-4eed-9d82-dadd2ea03f78",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/Gallery?group=2&item=EDA620A9-F065-41DB-9F1D-2D0361148D02"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0lUejVmYUF3MlIxVFFWdGw2bXkvcUJ2bFU0Z2c9PQ=="
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sidharth.khanna@accenture.com",
+        "poc": "deepak.jhunjhunwala@accenture.com;g.a.manikumar@accenture.com;vijit.a.kapoor@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Generative AI Readiness Assessment",
+      "uid": "e400fabd-d6b0-4c0c-8c8b-d87f4c088891",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Operating Model and Organization Design for Tech",
+        "Tech Driven Growth Strategy",
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Generative AI Readiness": "https://mydiagnostic-portal.accenture.com/Gallery?group=8&item=9A1CA260-EB1E-4E08-8A4F-9C760A48911C"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0ZtdW9HVkE2Wlh0allxTHBoNXE3NkVCSXJBcWNUYmhuRStlb283ZUE9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1poeHZPUUJLdFd0allxTHBoNU9TN2lITXd2RFpDMmRtOElPV3hrcFE9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1VXc1lIaGNhcFd0allxTHBoNVc0MHlNZ0Y2REpwMWlnTUlxQkh2WkE9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1ZoeHZlV2NxWXF0allxTHBoNTdUblpvbE0vUEp6bDRqZk9ZNmlJU2c9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajRRdElLU2M2d3J0allxTHBoNXhEZG04QTBKUVZoY1N1eDVVT3czTmc9PQ=="
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "ilangovan.sivakumar@accenture.com",
+        "poc": "g.a.manikumar@accenture.com;vivek.krishnan-cdc@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Natural Resources",
+      "uid": "05439217-5818-468b-8fa0-05bce049ce38",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Metals (Natural Resources) ETB": "https://kxdocuments.accenture.com/Contribution/3e7c4cb1-c615-469c-8ca1-85525a9f724d",
+        "Mining (Natural Resources) ETB": "https://kxdocuments.accenture.com/contribution/e787f438-0f56-4808-8800-0e3f6e900c57"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/3e7c4cb1-c615-469c-8ca1-85525a9f724d"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/e787f438-0f56-4808-8800-0e3f6e900c57"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for High Tech",
+      "uid": "253b054c-8974-48f3-b76c-ea5384dcb533",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "ETB for Enterprise Semiconductor (High Tech)": "https://kxdocuments.accenture.com/Contribution/301a975b-76b9-49a7-be2e-015263cfa143",
+        "ETB for Enterprise Tech (High Tech)": "https://kxdocuments.accenture.com/contribution/bb1d047c-508e-40fb-b8e2-984ae00158a9"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/301a975b-76b9-49a7-be2e-015263cfa143"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/bb1d047c-508e-40fb-b8e2-984ae00158a9"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Consumer Goods and Services",
+      "uid": "388bf44f-15de-4397-84ba-52dde55ac2bf",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Consumer Goods & Services - Agribusiness ETB": "https://kxdocuments.accenture.com/contribution/15d0fa42-e4c6-40c1-b019-087d1e937d36",
+        "Consumer Goods & Services ETB": "https://kxdocuments.accenture.com/contribution/bc5131f9-f4ec-43d1-9230-46b039350fa5"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/15d0fa42-e4c6-40c1-b019-087d1e937d36"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/bc5131f9-f4ec-43d1-9230-46b039350fa5"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Banking",
+      "uid": "409f5353-759c-4a5a-8a0b-b5b9de8cdf0d",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Banking Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/612f525e-1582-4a69-b475-6689a783423d"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/612f525e-1582-4a69-b475-6689a783423d"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Software and Platforms",
+      "uid": "60edcc26-8419-4b90-9549-7feb8be6a1bb",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Software and Platforms ETB": "https://kxdocuments.accenture.com/contribution/bc82625e-2d35-49c1-9340-a587bc197b25"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/bc82625e-2d35-49c1-9340-a587bc197b25"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Life Sciences",
+      "uid": "6704b01c-9714-4de6-bff2-4bbc424369e1",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Life Sciences Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/4ca17db7-774e-4e9b-bc13-ea9580c90164"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/4ca17db7-774e-4e9b-bc13-ea9580c90164"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/da67bc47-6501-4b06-9748-41b540853dbf"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Chemicals",
+      "uid": "73f0938d-c361-43e6-b3d2-df0be882916d",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Chemical Industry Application Landscape": "https://reinventionconsole.accenture.com/explore/asset-details/ZGNiZDYzOWQtOGVhZC00YmY2LWJmNDktNDI4NTIyYmU5NjAx/YWE0YmMxM2QtOWJjZS00ODIyLWI3ZGUtYTdhNWFhMDNiNDJi/MzNlNGExMjgtY2ZkNC00ZTY4LTliYTEtY2YyNzU5MmJiYWEz/U29sdXRpb25UYWJsZXQ",
+        "Chemicals Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/846c5d7e-cfff-4410-9fab-b42073902983"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "app.powerbi.com",
+            "url": "https://app.powerbi.com/groups/me/reports/8620c26d-5726-495a-b061-6daac1167c62/ReportSection?experience=power-bi"
+          },
+          {
+            "label": "app.powerbi.com",
+            "url": "https://app.powerbi.com/groups/me/reports/c08cf602-a0f5-46db-8d7d-f2f062135122/ReportSectiond492c21d32bb9e408a3f?experience=power-bi"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/846c5d7e-cfff-4410-9fab-b42073902983"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_myxzrylh"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Insurance",
+      "uid": "7e946cbd-ac91-427a-880f-5a2bb12ca096",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Life Insurance Digital ETB": "https://kxdocuments.accenture.com/contribution/12e73a43-558d-4026-a48e-d5d3eb3125bd",
+        "P&C Insurance Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/80757c23-7228-41fe-b8f0-d48bc9500ec4"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/12e73a43-558d-4026-a48e-d5d3eb3125bd"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/80757c23-7228-41fe-b8f0-d48bc9500ec4"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Supply Chain & Operations",
+      "uid": "a367c769-90de-49f4-9f14-77ff3ee91487",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Supply Chain & Ops Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/bb3c9abd-d6f1-4799-891a-d094b4b73b02"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/bb3c9abd-d6f1-4799-891a-d094b4b73b02"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Capital Markets",
+      "uid": "ad342de1-0c17-47b8-bea1-0c0b800644b8",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Capital Markets Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/44f81f62-ea7a-485e-a274-a7efc89a5841"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/44f81f62-ea7a-485e-a274-a7efc89a5841"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Travel",
+      "uid": "b35bb2b7-439e-4d62-be60-7d7c8caedabc",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Airlines Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/67158674-07bd-4232-8698-d142b8f06c2f",
+        "Travel Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/6059dd34-5236-41a5-b425-5beb1b17b126"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/67158674-07bd-4232-8698-d142b8f06c2f"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Utilities",
+      "uid": "b39cb6db-df04-4dec-a4fe-680a3fe8c28a",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Renewable Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/d0fe679b-ea1e-45ff-8ed1-1ec187beabac",
+        "Utilities Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/313628ca-5cde-4b47-bf99-e7d1e695ecf8"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/313628ca-5cde-4b47-bf99-e7d1e695ecf8"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d0fe679b-ea1e-45ff-8ed1-1ec187beabac"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Communications Media & Entertainment",
+      "uid": "b4327416-cde1-4886-814c-fce2d3ee90c6",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Communications Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/b6a3f8ed-7854-4336-bfab-deb5536d46f8",
+        "Media and Entertainment Digital ETB": "https://kxdocuments.accenture.com/contribution/3cc251fa-a945-414f-9005-23f20cb9db5e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/3cc251fa-a945-414f-9005-23f20cb9db5e"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/b6a3f8ed-7854-4336-bfab-deb5536d46f8"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Retail",
+      "uid": "b815aa50-4eab-4c73-a5f2-fa690da69998",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Retail Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/9ab879b0-6d03-447c-8e01-da150deb8b6f"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/9ab879b0-6d03-447c-8e01-da150deb8b6f"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Public Services",
+      "uid": "c012b4e9-fb33-423b-98ad-ca1f7e74f334",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Defence Industry Digital ETP": "https://kxdocuments.accenture.com/contribution/f5b9fac7-f2d4-42b6-85fd-d79bd73c9d8c",
+        "Public Safety Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/d5bdbff6-f262-44aa-af21-df8acf1e6807"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/ab7e5298-610e-4c22-a541-72c06526825d"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/bb364684-46cc-4d41-881d-8d37db864e0c"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d5bdbff6-f262-44aa-af21-df8acf1e6807"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/f5b9fac7-f2d4-42b6-85fd-d79bd73c9d8c"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Automotive",
+      "uid": "d1f8a0cf-ce68-497e-810b-364021ff1ca2",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Automotive Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/9804822a-2d7a-4af5-ba34-fb0fed4663e3",
+        "Rail Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/3ab6645c-7450-40dc-b7b5-b5fd9abb33f1"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/3ab6645c-7450-40dc-b7b5-b5fd9abb33f1"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/9804822a-2d7a-4af5-ba34-fb0fed4663e3"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Industry Agnostic Enterprise Technology Blueprint for AI, Cloud, Infrastructure, Integration Digital Foundation and Data Architecture",
+      "uid": "d46f4530-5bce-4e7b-971c-bd8173e2c2e9",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Cloud Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/294e72f4-100a-4117-8e06-3a854c5b5bf8"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/294e72f4-100a-4117-8e06-3a854c5b5bf8"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/51f50545-c590-4caf-9d33-ffd7ceb31ac7"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/a8ad42e1-cbff-46d0-9899-1842dd81e738"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d93ebbf9-f503-47e0-bd7a-29c8041cc680"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/ec5b2edc-cf8f-484a-92e9-8d109b53ce6b"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/fda3801e-756b-443c-b8c5-31f6f97c7096"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_i83l428u"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Industrial",
+      "uid": "e1b3f372-672b-4b19-9c3d-f2956421d5b3",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Engineering & Constructions ETB": "https://kxdocuments.accenture.com/contribution/2d4cdac8-9b6a-4aed-a799-f05760dd1f66",
+        "Industrial Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/b43a10f1-3320-423c-834b-182155e6a9e3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/2d4cdac8-9b6a-4aed-a799-f05760dd1f66"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/34c42873-29c8-4dea-8af8-56e27d767198"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/a866bb8d-910c-464a-8a81-c25319d7def0"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/b43a10f1-3320-423c-834b-182155e6a9e3"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Aerospace & Defence",
+      "uid": "ecdb8f62-277d-4939-921e-0516972bd13e",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Aerospace & Defence ETB": "https://kxdocuments.accenture.com/contribution/8ef066b9-456a-4a81-b62b-7c769f32a4ba"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/8ef066b9-456a-4a81-b62b-7c769f32a4ba"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Energy",
+      "uid": "f1cf2b8a-0dcf-45c4-b994-dc418f685c08",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Energy Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/3da4d6d2-3b14-40bf-b906-ecbd47378b2d"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/3da4d6d2-3b14-40bf-b906-ecbd47378b2d"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Health",
+      "uid": "fe240960-0396-4d23-be51-ca1dbea6ce2a",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Health Payer Digital ETB": "https://kxdocuments.accenture.com/contribution/db291db0-c092-4efc-90f2-af7d24a6e1b5",
+        "Health Provider ETB": "https://kxdocuments.accenture.com/contribution/3ecca329-08a4-41f6-a706-93ffb982b9ca"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/3ecca329-08a4-41f6-a706-93ffb982b9ca"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/db291db0-c092-4efc-90f2-af7d24a6e1b5"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Momentum",
+      "uid": "8295e44d-6cea-4ab3-92fb-d92f1c249f8c",
+      "category": "Enterprise Assets",
+      "sub_category": null,
+      "is_featured": false,
+      "offerings": [
+        "Transformation Office and Value Management"
+      ],
+      "links": {
+        "Asset link & methodology": "https://ics.accenture.com/portal/tool/accenture%20momentum",
+        "Demo video": "https://mediaexchange.accenture.com/media/t/1_leypqn01"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "demo.momentum.accenture.com",
+            "url": "https://demo.momentum.accenture.com/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/22ba9076-d126-41a1-ba74-98437c1bdc8c"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/607ec8f9-289e-4613-9d38-ac2d97a48630"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/78f20446-ee29-4619-a10e-abc348ade931"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_5kajm0e3"
+          },
+          {
+            "label": "www.accenture.com",
+            "url": "https://www.accenture.com/us-en/services/technology-transformation/technology-strategy/accenture-momentum"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_9pb9b98b"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/40fcecc6-40e2-4e6c-984a-2b9f741e729e",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/13800c71-94d3-488a-8b16-a4bd70621920",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/89159931-76ff-4be4-841e-dd4925b8e6cc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Aerospace & Defense Company",
+          "title": "Enterprise Strategic Performance Management Office",
+          "description": "Helped the client with the development of a clear vision and the establishment of tangible value targets. Momentum provided the ability to track and measure the impact of the transformation on IT cost, ROI, service delivery and provided valuable insights into the effectiveness of the initiatives",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Fortune 500 Beauty Retail Company",
+          "title": "Enterprise Transformation for accelerated growth",
+          "description": "Established permanent Enterprise Transformation Office capabilities: Vision/Governance for strategic decisions, EPM for end-to-end process management and VRO for initiative impact and value tracking . Momentum offering clear alignment on value levers, identification, tracking, and reporting insights",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Global Energy Company",
+          "title": "Strategic Acceleration",
+          "description": "Pioneering S/4 Transformation Journey Momentum served as a digital accelerator for setting the direction for program value, establishing long-term value governance, and capturing expected and realized benefits. The Program is expected to generate over $275M by 2029. Momentum will be the single source of truth for Program value realization",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Leading Communications & Media Company in North America",
+          "title": "Swift Technology Modernization",
+          "description": "Partnered with the client to create a technology modernization and transformation plan aligned to business priorities, developed a business case, and created a transformation roadmap. Leveraged Momentum to manage the program, focusing on vision, value, governance and integrated planning",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Leading Utility Company in North America",
+          "title": "Work and Asset Management Program",
+          "description": "Established a Transformation Office, collaborating with the C-Suite for enterprise-wide growth and competency in work and asset management. Momentum reports enabled KPI tracking, visualization, and root cause analysis, while a 360-degree value wheel showcased program impact aligning with the company's vision",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Multinational Consumer Goods & Services Company",
+          "title": "Modernization with Momentum",
+          "description": "Helped the client to setup TO and VRO with Momentum to measure the impact of the migration to S/4HANA.Momentum provided access to real-time data and analytics, supporting data-driven decision-making and enabling the client to make informed choices throughout the transformation costing $50M",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        }
+      ],
+      "contacts": {
+        "owner": "jason.sain@accenture.com",
+        "poc": "abhishek.dgupta@accenture.com;aravindb.krishnan@accenture.com;ayan.kumar.lahiri@accenture.com;darleen.svatek@accenture.com;lee.whitlock@accenture.com;marcelo.b.serigo@accenture.com;richa.b.bhatia@accenture.com;shalini.panwar@accenture.com;swathi.suraj@accenture.com;vishwanathan.krishna@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture - Value Insights Platform",
+      "uid": "c1816ff2-3a11-458b-a540-b6bcebea83e4",
+      "category": "Enterprise Assets",
+      "sub_category": null,
+      "is_featured": false,
+      "offerings": [
+        "Tech Driven Growth Strategy"
+      ],
+      "links": {
+        "Value Insights Platform (VIP)": "https://web.valueinsightsplatform.accentureanalytics.com/home"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "web.valueinsightsplatform.accentureanalytics.com",
+            "url": "https://web.valueinsightsplatform.accentureanalytics.com"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_tbrllx5y/1_x7eeeurm"
+          }
+        ]
+      },
+      "client_stories": [
+        {
+          "client_name": "Cintas, Whirlpool, and Lockheed Martin",
+          "title": "VIP Enables £97 Million in Strategic Engagements Across Cintas, Whirlpool, and Lockheed Martin",
+          "description": "Matthew Savage (Managing Director, Americas Market) employs VIP to prepare for client meetings and presentations by analyzing key financial metrics such as SGA, COGS, and cash flow trends, benchmarked against industry peers. VIP supported him in engagements with Cintas (£12M), Whirlpool (£80M), and Lockheed Martin (£5M).",
+          "url": ""
+        },
+        {
+          "client_name": "GoodYear",
+          "title": "VIP Identifies £56 Million Manufacturing Transformation Opportunity at Goodyear",
+          "description": "Jeffry Rozner (Senior Manager, Americas Market) uses VIP self-service and Opportunity Navigator to assess opportunity size and company expenditure. Using VIP business case tools, he identified a £56M opportunity with Goodyear, including £28M in manufacturing transformation, supporting a total pipeline over £100M.",
+          "url": ""
+        },
+        {
+          "client_name": "ResMed",
+          "title": "VIP Enables Strategic Supply Chain Transformation at ResMed, Securing a £47 Million Engagement",
+          "description": "As a frequent user of VIP, Chris Botha, (Managing Director, North America) leverages the Executive Summary and Potential Mega Opportunities modules for strategic client discussions. By utilizing VIP’s actionable insights, he secured the ResMed engagement valued at £47 million.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "rachael.e.ulizio@accenture.com",
+        "poc": "akhil.ahuja@accenture.com;elaine.p.andrada@accenture.com;franzdion.cruz@accenture.com;p.preksha@accenture.com;rohit.malhotra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Operating Model and Organization Design for Tech"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_rh4mn7iy",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Operating Model and Organization Design for Tech"
+      ],
+      "links": {},
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Tech Value Insight Engine",
+      "uid": "4b7d4250-c2fd-4f9a-8517-83bf2ccdc534",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology Strategy & Advisory",
+      "is_featured": true,
+      "offerings": [
+        "Tech Value, Tech Debt and Cost Takeout"
+      ],
+      "links": {
+        "Collections Resources - TVIE": "https://collections.accenture.com/collections/6a190868-0c58-46bb-9dd0-4b6bc29010df",
+        "Stage 0 Deck": "https://ts.accenture.com/:p:/s/Helix-Go-To-Market2/EYNKK6hJFf9Pl3coXdoE-eUBvtbwj_NWw3-j6X6S5eQBSA?e=1HQ1do"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/6a190868-0c58-46bb-9dd0-4b6bc29010df"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_sv2y6bts"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:b:/s/Helix-Go-To-Market2/EdEraKzQCJtNrOXu63uMQe8BBpwmyu-C8HnYan_r7c-o-A?e=dU9wgP"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/s/Helix-Go-To-Market2/EYNKK6hJFf9Pl3coXdoE-eUBvtbwj_NWw3-j6X6S5eQBSA?e=1HQ1do",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/8c067c21-187f-4f40-8606-24e8b33923ac"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "jim.heuvelman@accenture.com",
+        "poc": "cynthia.flynn@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Technical Debt Estimator & Calculator",
+      "uid": "5d827d98-ddc2-49bd-9b06-3fa3c0c55504",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology Strategy & Advisory",
+      "is_featured": true,
+      "offerings": [
+        "Tech Value, Tech Debt and Cost Takeout"
+      ],
+      "links": {},
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/Contribution/ab0c237c-e800-4cc0-9572-0ef27358c9d8",
+        "press_release": "https://kxdocuments.accenture.com/contribution/c970eb18-66b1-44f7-804c-8550b1ec4266"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "jason.byrd@accenture.com",
+        "poc": "alison.edmonds@accenture.com;robert.sanchez@accenture.com;sandeep.bharihoke@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Next Gen APO:  Application Portfolio Optimization Offering and Assets",
+      "uid": "6c9123df-a980-4383-8317-9b052e0b53af",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology Strategy & Advisory",
+      "is_featured": true,
+      "offerings": [
+        "Enterprise Architecture and Digital Core"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/a6c733d5-1374-4d1d-bb6f-005e98eb5b6b"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "iapm.accenture.com",
+            "url": "https://iapm.accenture.com/portal/landingPage"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/a6c733d5-1374-4d1d-bb6f-005e98eb5b6b",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/d0aabb44-3100-4d71-a2ed-f21441292d47"
+      },
+      "client_stories": [
+        {
+          "client_name": "APO",
+          "title": "Case Studies",
+          "description": "APO Case Studies that Drive Business Value, Position for the Future, Reduce Cost, and Reduce Business Risk",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "thomas.b.bello@accenture.com",
+        "poc": "abigail.lombard@accenture.com;adam.rahim@accenture.com;allison.s.sciotto@accenture.com;gino.piamonte@accenture.com;jamilia.clary@accenture.com;k.e.palaniappan@accenture.com;rahmatullah.zacki@accenture.com;sanjna.a.puri@accenture.com;shayak.dhali@accenture.com;siddharth.purohit@accenture.com;s.kumar.batakala@accenture.com;sonny.kim@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Tech Value Assessment",
+      "uid": "f458f820-8473-4654-8650-3ab07fe5450a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology Strategy & Advisory",
+      "is_featured": false,
+      "offerings": [
+        "Tech Value, Tech Debt and Cost Takeout"
+      ],
+      "links": {
+        "Demo URL": "https://myoffice.accenture.com/personal/jana_liu_accenture_com/_layouts/15/stream.aspx?id=%2Fpersonal%2Fjana%5Fliu%5Faccenture%5Fcom%2FDocuments%2FDocuments%2F03%5FProjects%2F04%5FTVR%2FTVA%20Platform%2FTVA%20Platform%20Demo%2F20230810%2DTVA%2DPlatform%2DDemo%2Dv1%2E2%2Emp4&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E8789c4b9%2Dd61b%2D4f56%2D8338%2Dfb14e84c9005",
+        "Stage 0 Deck": "https://ts.accenture.com/sites/CommonTVAPlatform/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FCommonTVAPlatform%2FShared%20Documents%2FGeneral%2FMD%26I%2F20230828%2DTechnology%20Value%20Assessment%20Summary%5Fv4%2Epdf&parent=%2Fsites%2FCommonTVAPlatform%2FShared%20Documents%2FGeneral%2FMD%26I&p=true&ga=1"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "app.tvrapp.digital.accenture.com",
+            "url": "https://app.tvrapp.digital.accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "myoffice.accenture.com",
+            "url": "https://myoffice.accenture.com/:v:/g/personal/jana_liu_accenture_com/EcBPYktX0I1Dqplziz361L8B9Jatpgjr_XlT0fKrCGMGqg?e=ql7Xw3"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:b:/s/CommonTVAPlatform/EYH7PkTa1-FChqE_VENARVgB-RIdI2NTkUzttWFefmMEig?e=W2F8ie"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "morten.jessen@accenture.com",
+        "poc": "jakob.nawrath@accenture.com;jana.liu@accenture.com;k.e.palaniappan@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

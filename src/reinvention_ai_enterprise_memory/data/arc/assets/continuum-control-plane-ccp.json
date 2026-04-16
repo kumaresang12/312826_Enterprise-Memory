@@ -1,0 +1,59 @@
+{
+  "name": "Continuum Control Plane (CCP)",
+  "slug": "continuum-control-plane-ccp",
+  "em_slug": "continuum-control-plane-ccp",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "eu.demo.azure.ccp.accenture.com",
+        "url": "https://eu.demo.azure.ccp.accenture.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_ngut7jfg/1_dcxl3m61"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/f24c15e8-811b-4052-9721-2366e8c72963",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/dbb320ba-1000-450a-a535-e50b6f2ac5aa",
+    "additional_docs": "https://collections.accenture.com/collections/7272d735-967a-4400-8c5a-717e19efbd00"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increase agility and operational efficiency, increase predictability of project timelines: Streamline IT operations, increase automation and improve resource allocation. Speed cloud application development, deployment and maintenance with flexible and scalable cloud management solution tools.",
+    "Reduce cloud infrastructure costs, unlock business value, increase operational efficiency: Optimize costs, increase efficiency and reduce TCO across IT environments and operational processes.",
+    "Enhance cloud observability and control, decrease mean time to repair: Gain comprehensive observability across the entire cloud ecosystem and enable cross-domain actions with AI agents.",
+    "Enhance cloud security and compliance: Ensure cloud environments are secure and compliant with advanced security and governance features. Reduce security tickets to be managed.",
+    "Increase productivity by transforming the way you work with cloud data and infrastructure: Turn manual tasks into agentic-triggered experiences. AI assistants discover insights, suggest next best actions, and collaborate with users to carry out those actions.",
+    "Uncover tailored insights: Agentic assistants offer integrated views across FinOps, AIOps, SecOps, DevOps, GitOps and BizOps lenses from a conversational AI interface."
+  ],
+  "description": {
+    "description": "Enterprises utilizing single, hybrid and multi-cloud infrastructure often struggle to achieve visibility and governance across their IT estate. Despite investment in tools, their siloed nature can leave value locked within cross-domain seams. This can result in disconnected data, compliance issues, spiraling costs, misconfiguration – and failure to achieve their desired return on investment. _x000D_\n_x000D_\nContinuum Control Plane (CCP) is changing the way enterprises work. With CCP, organizations can go beyond limited domain-specific views and efforts, to boost productivity, optimize costs, achieve stability and unleash agility through AI-powered insights and agentic actions. _x000D_\n_x000D_\nCCP is comprised of two modules, CCP Glass and CCP Cockpit. CCP Glass provides horizontal foundation services that bring together siloed cross-domain data. Pre-built tool integrations and a semantic layer with domain-specific data models combine to generate accurate insights quickly._x000D_\n_x000D_\nCCP Cockpit supplies the foundation for decision support, orchestration and action with agentic AI agents. Pre-defined agents allow users to plan, manage and execute cross-domain tasks faster and more effectively. Personalized dashboards provide centralized insights to each user, focused on their specific area of operations._x000D_\n",
+    "short_description": "Simplify complex multi-cloud IT environments, break down data siloes and enable AI-driven, cross-domain insights and agentic action. CCP Glass creates a data foundation and semantic layer, while CCP Cockpit provides the foundation for AI agents. ",
+    "use_case": "<p>The solution supports the following business needs:</p><ul><li>Increase efficiency and reduce TCO for cloud IT environment and related operational processes.</li><li>Tighter control and governance of cloud resources and security.</li><li>Increase agility for cloud application development, deployment and maintenance.</li><li>Unlock cloud business value.</li></ul>"
+  },
+  "contacts": {
+    "owner": "ravi.krishnaswamy@accenture.com",
+    "poc": "andrea.ruberta@accenture.com;erich.c.hasselmann@accenture.com;ji.yun.lee@accenture.com;margaret.p.b.burns@accenture.com;sudhakar.bhumana@accenture.com;thorsten.maier@accenture.com;tze.min.liew@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cloud-for-public-service",
+    "cloud-strategy-design",
+    "infrastructure-engineering",
+    "insurance-future-ready-technology-and-operations",
+    "managed-services-for-applications-run-to-new"
+  ],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "625b4cdc-6ecd-41ac-8f4a-caf77775f1c6"
+  }
+}

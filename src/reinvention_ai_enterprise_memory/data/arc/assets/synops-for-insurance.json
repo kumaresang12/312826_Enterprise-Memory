@@ -1,0 +1,63 @@
+{
+  "name": "SynOps for Insurance",
+  "slug": "synops-for-insurance",
+  "em_slug": "synops-for-insurance",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/collections/54376af8-f89d-eb11-b126-0a0b3d281f9d?view=thumbnail"
+      },
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/collections/cd8609cd-91dc-ea11-b11c-0a0b3d281f9d"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/9906c790-d22e-46fc-bde9-e7a1b525634d"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/BeLKpApsOldmftGlDmBOZf/SS-Insurance-2024_P%26C?page-id=0%3A1&type=design&node-id=1803-143093&viewport=-271%2C586%2C0.02&t=EQok60DhHXL8ASH0-1&scaling=scale-down-width&starting-point-node-id=54%3A38856&content-scaling=fixed"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/f9a2286d-e481-45c3-8534-015bdccd3ac9",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/29473df2-9d5a-4ece-a93a-af65126d83c0",
+    "additional_docs": "https://mediaexchange.accenture.com/media/t/1_p6lrjyg9"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Over 50% touchless email, 25–30-point NPS improvement and 5-10% improvement in overall quality scores to enhance Customer Experience",
+    "60% reduction in claims average handling time and 50% effort reduction in premium billing to improve operational efficiency",
+    "We enable carriers to review 100% Submissions with 4x faster submission cycle",
+    "50% effort reduction in service level reporting, over 20% Call deflection to digital channel to improve compliance and controls"
+  ],
+  "description": {
+    "description": "Operational transformation enabled by SynOps delivers an array of benefits that go well beyond process efficiency. By drawing on a new set of structured and unstructured data, Insurers can not only reduce the cost of their operations but also derive a set of potential new business advantages._x000D_\n_x000D_\nSynOps interacts with your existing technology and data (digital core) to help you see, analyze and optimize business processes.  _x000D_\n•  It offers access to industry data and benchmarks to help you understand how to compete and where to invest. _x000D_\n•  It shows what processes are underperforming, recommends path to best-in-class process and how to hyper automate and apply Gen AI to achieve efficiency. _x000D_\n•  Using the SynOps Hub, you can monitor your operations and business outcomes in real time to make faster decisions_x000D_\n_x000D_\nSynOps for insurance is designed to empower our clients to Reimagine Future Ready Insurance Operations through:_x000D_\n•  Enhanced speed and quality enabled by optimized Human + Machine workforce_x000D_\n•  Transforming data into business enabler_x000D_\n•  Cutting edge assets to significantly drive-up productivity across insurance business processes_x000D_\n•  Delivering business outcome aligned to the insurance 360 value meter",
+    "short_description": "SynOps for Insurance platform accelerates the journey to digital, data driven, intelligent operations, helping Insurance companies drive end to end transformation to deliver committed business outcomes.",
+    "use_case": "<p><span style=\"color:black;\"><strong>Challenge &amp; Approach</strong></span></p><p><span style=\"color:black;\">European insurance company has relied on Accenture to manage its sales, service, claims, finance &amp; accounting operations.&nbsp;</span></p><p><span style=\"color:black;\">The insurer leveraged advanced analytics, automation &amp; talent to streamline processes &amp; boost operational performance. Cocreating client &amp; Accenture’s experts launched several initiatives focused on <strong>recovering debt</strong>, r<strong>educing revenue leakage</strong> &amp; <strong>improving service quality</strong> and c<strong>ustomer satisfaction</strong>. The insurer is committed to create a culture that is focused on providing fulfilling career paths. &nbsp;Not only does it focus on developing its people, but it also encourages a collaborative environment where everyone works together to better serve customers. The new intelligent operating model frees up talented people from transactional tasks, so they develop skills in other areas &amp; provide the leaders with better information on how the business is performing.</span></p><p><span style=\"color:black;\"><strong>Outcomes&nbsp;</strong></span></p><p><span style=\"color:black;\">By partnering with Accenture insurer has made great strides in<strong> reducing costs</strong> and <strong>improving revenues</strong> &amp; <strong>customer experiences</strong>.</span></p><p>•<span style=\"color:black;\"><strong>Reduced its debt</strong> from more than US$110 million to <strong>US$57.8 million</strong>.</span></p><p>•<span style=\"color:black;\">boosted its <strong>Net Promoter Score® from +32 to +68</strong>.</span></p><p>•<span style=\"color:black;\"><strong>US$1.28 million in additional revenue by implementation of Webchat solution.</strong></span></p><p>•<span style=\"color:black;\"><strong>reduced revenue loss by US$2.5 million</strong> through new controls and processes</span></p>"
+  },
+  "contacts": {
+    "owner": "ramki.raman@accenture.com",
+    "poc": "alankar.sain@accenture.com;rajiv.sen@accenture.com;sadasivuni.amarnadh@accenture.com;tushar.abhay.pandey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-led-insurance-transformation-for-claims",
+    "ai-led-insurance-transformation-for-underwriting",
+    "insurance-future-ready-technology-and-operations"
+  ],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "e845dd1e-8c5a-4496-b275-5307869d4e06"
+  }
+}

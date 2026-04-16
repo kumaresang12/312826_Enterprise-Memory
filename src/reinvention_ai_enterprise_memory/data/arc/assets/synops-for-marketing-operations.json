@@ -1,0 +1,63 @@
+{
+  "name": "SynOps for Marketing Operations",
+  "slug": "synops-for-marketing-operations",
+  "em_slug": "synops-for-marketing-operations",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "go.accenture.com",
+        "url": "https://go.accenture.com/S4MOverviewVideo"
+      }
+    ],
+    "microsite": "https://go.accenture.com/understandingS4M",
+    "product_roadmap": "https://ts.accenture.com/:p:/r/sites/AIAIOSynOpsProcessMgmtPilot/Shared%20Documents/4.1%20Shared%20Materials/Shared%20Materials/Roadmap/~SynOps%20for%20Marketing%20%26%20Commerce%20Evolution%20%20-%20Slides%20-%20Copy.pptx?d=w586d9685137840c9891627327274d8b5&csf=1&web=1&e=ytksDH",
+    "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/EfDmZZklHI1FjG359I-gTSMBDkKcW0QPUvZoPiBspXqWOw?e=ITKG3x&CID=8C8D8413-3821-4490-A2AF-286354128FE7&wdLOR=cF87C1D0E-BF52-4E77-951A-90ED30C0B09C"
+  },
+  "client_stories": [
+    {
+      "client_name": "S4M Our Creds – Blinded Client Stories",
+      "title": "S4M Our Creds",
+      "description": "S4M Our Creds – Blinded Client Stories",
+      "url": "https://go.accenture.com/understandingS4M"
+    }
+  ],
+  "benefits": [
+    "Revenue uplift up to 15%: SynOps for Marketing drives revenue growth through optimized marketing operations",
+    "Campaign throughput increase by 30-40%: SynOps for Marketing streamlines campaign processes, resulting in higher throughput",
+    "Increased customer engagement by 20%+: By leveraging data-driven insights, SynOps for Marketing boosts customer engagement",
+    "Improved customer satisfaction by 10%+: SynOps for Marketing enhances customer experiences, leading to significant improvements in satisfaction"
+  ],
+  "description": {
+    "description": "SynOps for Marketing is designed to revolutionize marketing operations by integrating human creativity with machine intelligence. It aims to modernize and reimagine clients' marketing and content operations to be seamless, consistent, and cost-efficient, delivering faster and contextual experiences_x000D_\n_x000D_\nSynOps for Marketing can be used to enhance marketing operations by bringing together people across geographies and teams, facilitating collaboration, and automating and orchestrating marketing and content operations with agility. It leverages real-time insights and intelligence visualizations with normalized data models across channels, automated transformation and scheduling to merge disparate data structures, and provides seamless integration into clients' systems of record through a proprietary technology suite._x000D_\n_x000D_\nSynOps for Marketing offers a range of capabilities, including AI/ML-driven content production and marketing campaign activation, intelligent audience targeting, automation tools to reduce response times, and tools to enable more intelligent audience targeting for campaigns. It also provides a single, modern, easy-to-use digital experience to activate the Marketing Operations service delivery, offering cost efficiency and faster scalability speed through streamlined collaboration and integration of disparate customer data._x000D_\n_x000D_\nSynOps for Marketing addresses several client problems, such as managing the explosion of customer data, orchestrating content production processes to be faster and more efficient, meeting the exploding demand for content at speed and scale, using data to improve the performance of marketing campaigns, and driving innovation and adopting new technologies. It helps clients manage multiple realities at once, including increasing customer expectations for personalized content, complex regulatory requirements, pressure to reduce costs, and the need for visibility into their content value chain.",
+    "short_description": "SynOps for Marketing revolutionizes marketing operations by integrating human creativity with machine intelligence. It enhances efficiency, reduces costs, & accelerates time-to-market, enabling personalized, impactful customer experiences at scale.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "kamlesh.chaudhari@accenture.com",
+    "poc": "elizabeth.eckard@accenture.com;subodh.kumar.sarangi@accenture.com;tushar.abhay.pandey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "advertising-attention-monetization",
+    "automotive-omnichannel-experience",
+    "brand-creative",
+    "customer-engagement-for-financial-services",
+    "grow-smb",
+    "grow-smb-for-comms",
+    "grow-smb-for-software-platforms",
+    "intelligent-marketing-performance",
+    "marketing-content-activation",
+    "marketing-transformation"
+  ],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "01a274c6-b083-4093-8cb4-8309a66efa3b"
+  }
+}

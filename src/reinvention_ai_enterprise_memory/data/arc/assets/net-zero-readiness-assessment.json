@@ -1,0 +1,46 @@
+{
+  "name": "Net Zero Readiness Assessment",
+  "slug": "net-zero-readiness-assessment",
+  "em_slug": "net-zero-readiness-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1FUd0lhZUJxOGp1UXdoM3pCNkhjMXBNVEN3RTdKRUJuMGo="
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/5472cc13-8a63-44a9-9c22-35e0762c64e0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "1. Assess readiness to tackle Net Zero aspirations_x000D_\n2. Identify gaps in current execution compared to overall Net Zero aspirations_x000D_\n3. Prioritize critical areas along the Net Zero journey that must be addressed to reach aspirations"
+  ],
+  "description": {
+    "description": "An assessment of a company's readiness to tackle Net Zero aspirations, with results used to identify gaps in current execution compared to Net Zero aspirations and to prioritize critical Net Zero areas that must be addressed to reach aspirations. ",
+    "short_description": "An assessment of a company's readiness to tackle Net Zero aspirations, with results used to identify gaps in current execution compared to Net Zero aspirations and to prioritize critical Net Zero areas that must be addressed to reach aspirations. ",
+    "use_case": "<p>Assess Readiness, Identify Gaps, and Prioritize Areas to Address</p><p>Helps CSO and leaders build coalition with evidence-based assessments of actual readiness, and gaps to aspirations.</p>"
+  },
+  "contacts": {
+    "owner": "kareemah.mohamed@accenture.com",
+    "poc": "lauren.rooney@accenture.com;michael.loughlean@accenture.com;nic.wetzler@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-led-insurance-transformation-for-underwriting",
+    "net-zero-transition",
+    "operational-technology-reinvention-for-mining",
+    "utilities-clean-energy-generation",
+    "utilities-smart-grid-of-the-future"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified",
+    "version_uid": "5e7a09d8-cf3e-4949-a2b4-cef75471cc04"
+  }
+}

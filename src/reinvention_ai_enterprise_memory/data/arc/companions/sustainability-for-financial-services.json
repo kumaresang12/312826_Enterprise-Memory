@@ -1,0 +1,328 @@
+{
+  "slug": "sustainability-for-financial-services",
+  "name": "Sustainability for Financial Services",
+  "uid": "5502631b-b93a-43e4-87b5-633049df4697",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/5502631b-b93a-43e4-87b5-633049df4697/preview-briefcase?mode=reader",
+  "last_modified": "2025-02-13",
+  "journey_title": "Sustainable FS Asset-led Journey",
+  "industries": [
+    "Banking",
+    "Capital Markets",
+    "Cross Industry",
+    "Insurance"
+  ],
+  "services": [
+    "Consulting",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "ESG Data, Risk, Measurement & Reporting",
+    "ESG Infused Operations",
+    "Sustainable Culture & Governance",
+    "Sustainable Products & Services",
+    "Sustainable Strategy"
+  ],
+  "experts": [
+    "penelope.l.prett@accenture.com",
+    "shalini.kulshreshtha@accenture.com",
+    "karin.klinkenberg@accenture.com",
+    "jon.williams@accenture.com",
+    "nilesh.ashok.bhosle@accenture.com",
+    "marieke.van.winkelen@accenture.com",
+    "mads.d.lauritzen@accenture.com",
+    "f.soennecken@accenture.com",
+    "alison.kennedy@accenture.com",
+    "caroline.clarke@accenture.com",
+    "sebastian.lundgaard@accenture.com",
+    "aurora.simon@accenture.com",
+    "jennifer.a.bogart@accenture.com",
+    "jay.barrymore@accenture.com",
+    "laure.moaty.richon@accenture.com",
+    "eric.margaria@accenture.com",
+    "i.musina@accenture.com",
+    "a.brunner@accenture.com",
+    "nina.jais@accenture.com",
+    "ilaria.bissacco@accenture.com",
+    "fabrizio.sarrocco@accenture.com",
+    "tasneem.mayet@accenture.com",
+    "wolfram.wendebourg@accenture.com",
+    "robert.clover@accenture.com",
+    "roberta.marracino@accenture.com",
+    "khushboo.acharya@accenture.com",
+    "namit.a.bhargava@accenture.com",
+    "joseph.raphael@accenture.com",
+    "tim.hoying@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/5502631b-b93a-43e4-87b5-633049df4697/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 7,
+    "by_category": {
+      "Foundation Assets": 1,
+      "Solution Specific Assets": 6
+    },
+    "genai_count": 3,
+    "featured_count": 4
+  },
+  "assets": [
+    {
+      "name": "Responsible Procurement Diagnostic",
+      "uid": "17ee01c9-3cf7-41ed-9a44-0e3a648d2837",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "ESG Infused Operations"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_irp7hq53",
+        "Responsible Procurement Diagnostic Stage 0": "https://kxdocuments.accenture.com/contribution/f1289855-d42e-4caa-a083-4950b169c824"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajhXcy9EakFxMVN1UXdwYUhpd2h0NmxxdlR2OGtpUER5NU8="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_irp7hq53"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/f1289855-d42e-4caa-a083-4950b169c824"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "samuel.bailey@accenture.com",
+        "poc": "alice.jin@accenture.com;jenny.bradley@accenture.com;sophie.kelleher@accenture.com;tara.mikhael@accenture.com;torsten.naue@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture AI Accelerator for Investment Management",
+      "uid": "0b5df859-4306-4da5-9d33-b4ad7e983b5a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Financial Services",
+      "is_featured": true,
+      "offerings": [
+        "Sustainable Products & Services"
+      ],
+      "links": {
+        "Accenture AI Accelerator for Investment Management": "https://kxdocuments.accenture.com/contribution/05dec492-d23f-45e6-84e3-2237812f2d38",
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_rcuv2bvh"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/05dec492-d23f-45e6-84e3-2237812f2d38"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_rcuv2bvh"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "r.patibanda@accenture.com",
+        "poc": "g.r.chandrasekaran@accenture.com;shakti.naik@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "ESGen.AI Reporting Accelerator",
+      "uid": "03940a10-0bfa-45da-ad19-853592d30f1a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": true,
+      "offerings": [
+        "ESG Data, Risk, Measurement & Reporting",
+        "ESG Infused Operations"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_at9auxqs",
+        "ESGen.AI - ESG Reporting Accelerator - Stage 0": "https://kxdocuments.accenture.com/contribution/6589f7cf-245a-4750-a75f-ee2f2e83f3c2"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "csrdwebapp03.azurewebsites.net",
+            "url": "https://csrdwebapp03.azurewebsites.net/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_at9auxqs"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6589f7cf-245a-4750-a75f-ee2f2e83f3c2"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sundeep.singh@accenture.com",
+        "poc": "arushi.g.garg@accenture.com;dhruv.a.malik@accenture.com;pranav.purohit@accenture.com;saket.keshav@accenture.com;shreyans.f.jain@accenture.com;somya.k.gupta@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Green Software Suite - Sustainability IT Advisor",
+      "uid": "5064c750-963d-4607-99ce-7342df22f054",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "ESG Infused Operations"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_a8spflg9",
+        "myNav Sustainable IT Advisor Stage 0": "https://kxdocuments.accenture.com/contribution/ae3a1c0e-f29f-4e6b-beb1-8bf77ad0fc23"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalZoc29XVkE2a254RHdXTHR0eWZhdHdGVS9OOGNGUFgwVmpCMjE0SlR1Nw%3D%3D"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_a8spflg9"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae3a1c0e-f29f-4e6b-beb1-8bf77ad0fc23"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "akshay.kasera@accenture.com",
+        "poc": "arpan.r.jaiswal@accenture.com;sanjay.mittal@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "ESG Reporting & Compliance Accelerators",
+      "uid": "c25f4430-605d-4767-8fc7-382183ccfd02",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": true,
+      "offerings": [
+        "Sustainable Strategy"
+      ],
+      "links": {
+        "ESG Reporting & Compliance - Accelerators": "https://kxdocuments.accenture.com/contribution/133d9a69-e5d1-4bac-ada6-10900c8ad235",
+        "Impact, Risk and Opportunities (IRO.ai) - Stage 0": "https://kxdocuments.accenture.com/contribution/ae1848db-d6a6-47ca-9f43-a906858bcaba"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "csrd.preprod.accenture.com",
+            "url": "https://csrd.preprod.accenture.com/prweb/PRServlet/app/default/uaZR1ANQQ63me6DAxV9KEDKPdvZbQL-1*/!STANDARD"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/133d9a69-e5d1-4bac-ada6-10900c8ad235",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/f6d8ae69-960f-4bd6-a5b8-a82798ca2df1",
+        "additional_docs": "https://reinventionconsole.accenture.com/explore/asset-details/ZjZjMzZkMmYtYWE0NC00YmYyLWFmZDgtZDVjYzc3MzhiMDgy/bnVsbA%3D%3D"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Construction Company",
+          "title": "Automated IRO Pre-Assessment​",
+          "description": "- Double Materiality Assessment was enhanced with Gen AI to streamline and accelerate the process with quality outputs​._x000D_\n_x000D_\n- The tool generated various reports (e.g., based on stakeholders, case status, etc..), which the project team used to effectively steer and manage the project​.",
+          "url": ""
+        },
+        {
+          "client_name": "Global Education Company",
+          "title": "Data Gap Assessment​",
+          "description": "- The tool facilitated a comprehensive gap assessment for CSRD and IFRS regulations incorporating the overlap between both the regulations​._x000D_\n_x000D_\n- This streamlined approach minimized duplication and achieved significant time savings across over 800 cases.",
+          "url": ""
+        },
+        {
+          "client_name": "UK-based Law FirmClients",
+          "title": "Automated IRO Pre-Assessment​",
+          "description": "- Over 150 IROs were pre-assessed using Gen-AI, significantly reducing time, cost, and effort for the client while ensuring accuracy and traceability​._x000D_\n_x000D_\n- The tool enabled effective stakeholder mobilization across the organization to facilitate Double Materiality Assessment of over 2,800 IRO cases​.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "john.prendergast@accenture.com",
+        "poc": "pavan.d.sharma@accenture.com;shivani.b.batra@accenture.com;sparshita.verma@accenture.com;suparna.havelia@accenture.com;tanishk.a.gupta@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GreenFInT - Green Financial Institution Tool",
+      "uid": "db9cddd7-9efb-4db5-b6e3-1d6e1512fce3",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": true,
+      "offerings": [
+        "ESG Data, Risk, Measurement & Reporting",
+        "Sustainable Strategy"
+      ],
+      "links": {
+        "Asset Link": "https://reinventionconsole.accenture.com/explore/asset-details/ZGI5Y2RkZDctOWVmYi00ZGI1LWI2ZTMtMWQ2ZTE1MTJmY2Uz/ZGQwOGZkYzMtMWU4NC00NjM5LWIzNTctMmZiNTc3NTVjZThj/c29sdXRpb250YWJsZXQ%3D",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/de710228-96c3-437d-8616-dcfca893a17f"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/contribution/de710228-96c3-437d-8616-dcfca893a17f"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "achal.singhal@accenture.com",
+        "poc": "abhishek.ch@accenture.com;megha.g.agrawal@accenture.com;mohnish.jaiswal@accenture.com;nandini.sachdev@accenture.com;sabrina.vieweg@accenture.com;saket.malpani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Sustainable Culture & Governance"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Transformation GPS Stage 0": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

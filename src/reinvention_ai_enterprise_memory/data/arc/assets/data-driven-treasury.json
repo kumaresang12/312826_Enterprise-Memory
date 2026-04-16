@@ -1,0 +1,50 @@
+{
+  "name": "Data Driven Treasury",
+  "slug": "data-driven-treasury",
+  "em_slug": "data-driven-treasury",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:p:/s/FinancialRiskManagement/EWBX4LE7ejFNmsj2pAy_vhUBHCgu1aQhiToC7kOA8rk1ng?e=aguI7Q"
+      },
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:p:/s/FinancialRiskManagement/EZncYWPcBv1MngwPA0QsjVsBnsPHG3ggkCYjNO1gQVU6gw?e=GSTaxd"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduced Net Interest",
+    "Ecosystem Gains",
+    "Hedge Ratio Optimization",
+    "Avoidable Borrowings",
+    "Cross Functional Gains",
+    "Higher Investment Yield"
+  ],
+  "description": {
+    "description": "A unique combination of proven technologies and analytics to optimize Business and Balance Sheet strategy, enabling clients to make data driven decisions_x000D_\n_x000D_\nThis includes Stage 0 accelerator as well as business case studies for potential data driven treasury clients. ",
+    "short_description": "Data Driven Treasury - Enabling clients to make data driven decisions_x000D_\n",
+    "use_case": "<p>•<span style=\"color:black;\">A single global platform that allows global treasurers to view real-time bank and liquidity data and AI-powered predictions across their entire business, and make superior business decisions powered by technology</span></p><p>•<span style=\"color:black;\">Real business value from the intelligence gained. This may be through real-time credit risk management to release customer goods sooner or drive efficiency from working capital optimizations</span></p>"
+  },
+  "contacts": {
+    "owner": "vivudh.bhatia@accenture.com",
+    "poc": "javier.kuperman@accenture.com;nickolas.balsamo@accenture.com",
+    "sponsor": "jeffrey.jamison"
+  },
+  "solutions": [
+    "risk-compliance"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "00a71c20-d455-4bf0-91ae-1a571daa9706"
+  }
+}

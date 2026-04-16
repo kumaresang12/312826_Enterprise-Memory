@@ -1,0 +1,41 @@
+{
+  "name": "Digital Portfolio Sustainability Analyzer (DPSA)",
+  "slug": "digital-portfolio-sustainability-analyzer-dpsa",
+  "em_slug": "digital-portfolio-sustainability-analyzer-dpsa",
+  "catalog_links": {
+    "microsite": "https://ts.accenture.com/:p:/s/Accenture-SimrekaPOC/EQaMhMxHz5lKveTYNUPbQocBYMF-OAKOHyTr4Ls0aHW55w?e=9ZiId0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Credible communication on sustainability benefits",
+    "Stronger customer and stakeholder relationships",
+    "Higher growth rate of more sustainable solutions",
+    "Reduced Risks, better decisions and robust strategies",
+    "Improved corporate image"
+  ],
+  "description": {
+    "description": "An AI led Sustainability Assessment tool that uses the environment & social lifecycle impact, regulatory compliances, SDGs alignment & sustainable value creation to categorize the portfolio through sustainability scores. The AI-based recommendation engine is used to identify & source eco-alternatives.",
+    "short_description": "AI-based portfolio sustainability assessment tool",
+    "use_case": "1. Portfolio Sustainability Assessment- A web-based sustainability assessment accelerator in accordance with the WBCSD PSA framework to identify & measure portfolio sustainability risk and, bolster product sustainability reporting & disclosures._x000D_\n_x000D_\n2. Accelerated Green Product Design- An AI/ML-based simulation software to accelerate process innovation & new product discovery (profitable, safer & sustainable) with high quality and unique data-driven multi-perspective decision support._x000D_\n_x000D_\n3. Green Sourcing- Product Environmental Lifecycle Assessment (E-LCA) driven sustainable procurement accelerator with AI-based eco-alternatives recommendation, comparison & sourcing decision support."
+  },
+  "contacts": {
+    "owner": "raghav.ravichandran@accenture.com",
+    "poc": "anusri.bhatt@accenture.com;p.iyengar@accenture.com",
+    "sponsor": "avnish.sabharwal"
+  },
+  "solutions": [
+    "ai-led-insurance-transformation-for-underwriting",
+    "net-zero-transition"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "981c9f4c-b5e4-4124-ba1f-4aeadb3a66aa"
+  }
+}

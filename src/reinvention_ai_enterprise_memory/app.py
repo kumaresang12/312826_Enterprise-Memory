@@ -3,6 +3,7 @@ Enterprise Memory ETL System - Main FastAPI Application
 Production-grade ETL system with multi-tenancy support
 """
 
+import hashlib
 import json
 import logging
 import os
@@ -39,6 +40,7 @@ from src.reinvention_ai_enterprise_memory.models.retrieval import (
     RetrievalRequest,
     RetrievalResponse,
 )
+from src.reinvention_ai_enterprise_memory.services.arc.pipeline import run_arc_pipeline
 from src.reinvention_ai_enterprise_memory.services.batch_ingestion_service import (
     BatchIngestionService,
 )
@@ -882,6 +884,86 @@ async def retrieve_documents(
             llm_request_timeout=tenant_config.litellm_llm_request_timeout,
         )
 
+        # ── ARC Enriched Retrieval Pipeline ──
+        if request.arc_retrieval:
+            logger.info("ARC retrieval enabled — routing to ARC pipeline")
+
+            arc_collection_name = resolve_collection_name(
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                source_id=None,
+            )
+
+            # ARC cache key
+            arc_cache_service = get_redis_cache_service()
+            sections_hash = (
+                hashlib.sha256(
+                    ",".join(sorted(request.requested_sections)).encode()
+                ).hexdigest()[:8]
+                if request.requested_sections
+                else "all"
+            )
+            skip_flags = f"QO{int(request.skip_query_optimization)}"
+            arc_cache_key = (
+                f"{tenant_id}:{classification_context}:{language}:"
+                f"{QueryNormalizer.hash_query(normalized_query)}:"
+                f"{retrieval_method}:{request.chunk_limit}:"
+                f"arc:{sections_hash}:{skip_flags}"
+            )
+            logger.info("ARC cache key: %s", arc_cache_key[:100])
+
+            # Cache lookup
+            cached_arc_result = arc_cache_service.get(arc_cache_key)
+            if cached_arc_result is not None:
+                logger.info("ARC cache hit for query: %s", search_query[:50])
+                return RetrievalResponse(**cached_arc_result)
+
+            logger.info("ARC cache miss — running full ARC pipeline")
+
+            arc_result = run_arc_pipeline(
+                search_query=search_query,
+                chunk_limit=request.chunk_limit,
+                similarity_threshold=similarity_threshold,
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                retrieval_method=retrieval_method,
+                llm_model=llm_model,
+                embedding_service=embedding_service,
+                collection_name=arc_collection_name,
+                skip_query_optimization=request.skip_query_optimization,
+                requested_sections=request.requested_sections,
+            )
+
+            arc_response = RetrievalResponse(
+                search_query=search_query,
+                total_results=len(arc_result["chunks"]),
+                chunks=arc_result["chunks"],
+                entities=arc_result["entities"],
+                pipeline_metadata=arc_result["pipeline_metadata"],
+                warnings=arc_result["warnings"],
+                metadata={
+                    "tenant_id": tenant_id,
+                    "classification_context": classification_context,
+                    "language": language,
+                    "collection_name": arc_collection_name,
+                    "retrieval_method": retrieval_method,
+                    "arc_retrieval": True,
+                },
+            )
+
+            # Cache the ARC result
+            try:
+                arc_cache_data = arc_response.model_dump()
+                arc_cache_service.set(arc_cache_key, arc_cache_data)
+                logger.info("ARC result cached successfully")
+            except Exception as cache_err:
+                logger.warning("Failed to cache ARC result: %s", cache_err)
+
+            return arc_response
+
+        # ── Non-ARC Retrieval Flow ──
         logger.info("Generating query embedding using team credentials...")
         query_embedding = embedding_service.generate_embedding(normalized_query)
 

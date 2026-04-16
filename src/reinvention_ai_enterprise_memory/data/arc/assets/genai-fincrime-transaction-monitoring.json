@@ -1,0 +1,65 @@
+{
+  "name": "GenAI FinCrime Transaction Monitoring",
+  "slug": "genai-fincrime-transaction-monitoring",
+  "em_slug": "genai-fincrime-transaction-monitoring",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/4c975a52-8336-4542-a21f-5ef3104b9cca"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_41p5nml2"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_8u5c5yvd"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ofafyumo"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_8u5c5yvd"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/s/HERA-FinCrimeProposition/EUoJucqiG2tMlZ-MjBxHww0B-FwqNC2xskDg-WiA2qjP2Q?e=jpMJiZ"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Decrease operational cost of the investigation",
+    "Multi-lingual capability to support TM investigation and SAR reporting across jurisdictions.",
+    "Enhance investigation content for Regulated and Non-Regulated organisations (e.g., real-estate and telecommunication)",
+    "Estimated reduction in operational time",
+    "Assist TM analysts improve efficiency of their TM investigation / SAR report (both content and the language)",
+    "Improve satisfaction and relationship with FIUs and law enforcement agencies via better SAR filing"
+  ],
+  "description": {
+    "description": "We have developed a Gen AI solution POC to facilitate analysts with their Transaction Monitoring alert investigation. The capability will help analysts write TM investigation narratives and file Suspicious Activity Report (SAR) to local financial intelligence units. In addition, the Gen AI solutions can quality check the investigation, improving the quality of TM narratives / SAR filing._x000D_\n",
+    "short_description": "Gen AI solution POC to facilitate analysts with their Transaction Monitoring alert investigation. The capability will help analysts write TM investigation narratives and file Suspicious Activity Report (SAR) to local financial intelligence units",
+    "use_case": "<p>A transaction monitoring analyst reviewing a TM alert and utilises the GenAI bot to support with analysis and a response to close</p><h4>Typology Detection and Thematic analysis</h4><p>Analysing large free text data sets of publicly available documents and internal SARs can drive trend insights</p><h4>Instant Narrative Generation</h4><p>Ingesting a combination of customer and transactional data (structured and unstructured), Gen AI can deliver an automated TM investigation narrative in local language.</p><h4>Automated QA and QC of investigations</h4><p>Automate the identification of grammatical, process and decision errors and suggest changes. Identify themes of common errors across investigators for targeted training</p><h4>Semantic Analysis of Case Output</h4><p>Ingest thousands of written narratives to identify rationale for case decisions and feed back to model tuning.</p><h4>Investigator coaching and competency</h4><p>Provide an adaptive chat bot service trained on specific TM processes and policy​ to improve and assess the competency of investigators to a desired level.</p>"
+  },
+  "contacts": {
+    "owner": "g.sdraffa@accenture.com",
+    "poc": "annie.y.you@accenture.com;matthew.roderick@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "risk-compliance"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "433419f9-72ee-49d6-9e11-666b2f8546d6"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "Genwizard for Adobe",
+  "slug": "genwizard-for-adobe",
+  "em_slug": "genwizard-for-adobe",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard-demo1.accenture.com",
+        "url": "https://genwizard-demo1.accenture.com/genwizardai/landing"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_km5lfrij"
+      }
+    ],
+    "microsite": "https://mediaexchange.accenture.com/media/t/1_km5lfrij",
+    "product_roadmap": "https://ts.accenture.com/:x:/r/sites/GenWizardSongPOD/_layouts/15/Doc.aspx?sourcedoc=%7B2165A974-0A90-473A-B516-240D24B97505%7D&file=Release%20Notes%20Summary.xlsx&action=default&mobileredirect=true",
+    "additional_docs": "https://mediaexchange.accenture.com/media/t/1_km5lfrij"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Figma to HTML and CSS Code generation. we can achieve 15 to 60% based on the Figma page complexity",
+    "Accuracy in Figma to React JS/Next JS code generation along with RAG approach - we can achieve 15 to 25% Accuracy",
+    "Accuracy in EPIC and User story generation for Figma & MS Visio - 15 to 30% Accuracy can be achieved",
+    "Accuracy in Figma to AEM component code generation (Headful) along with RAG approach. we can achieve 15 to 30% accuracy based on the Figma Page complexity",
+    "Accuracy in Content Migration - 40-70% accuracy achieved based on the page and component complexity"
+  ],
+  "description": {
+    "description": "GenWizard is an advanced automation solution designed to streamline requirements and code generation from Figma and MS Visio. It delivers EPICs, user stories, and production-ready HTML, CSS, React, React Native, and Kotlin code with high accuracy and speed. For Adobe Experience Manager (AEM), GenWizard optimizes content migration using LLM-based processing (GPT-4o), semantic search with vector databases, and rule-based transformations—ensuring precise component mapping, valid XML generation, and accelerated delivery. Performance is further enhanced through bulk processing, caching, and comprehensive logging._x000D_\n_x000D_\nUse Cases Developed for Song and Adobe:_x000D_\n_x000D_\nFigma to EPIC/User Story Generation: Automatically produces features and user stories from Figma designs, enabling seamless progression through the software development life cycle._x000D_\nMS Visio to EPIC/User Story Generation: Transforms Visio diagrams into structured EPICs and user stories with accuracy and efficiency._x000D_\nFigma to HTML/CSS Code Generation: Generates clean, standards-compliant HTML and CSS from a provided Figma URL, expediting UI development._x000D_\nFigma to AEM Headful Code: Converts Figma designs into AEM components with step-by-step guidance, ensuring accuracy while maximizing the tool’s capabilities._x000D_\nFigma to React JS/Next JS Code Generation: Produces React code from Figma designs—leveraging a PG Vector DB–based Retrieval-Augmented Generation (RAG) model for enhanced accuracy when reference files are available._x000D_\nFigma to React Native Code: Generates mobile-ready React Native code directly from the specified Figma URL._x000D_\nFigma to Kotlin Code: Produces Kotlin code for mobile applications from a given Figma URL._x000D_\nContent Migration to AEM: Automates migration from web-based platforms by extracting, transforming, and structuring HTML into AEM-compatible XML. Processes URLs in bulk, extracts content via CSS selectors, classifies components with LLM assistance, and generates deployable XML—reducing manual effort.",
+    "short_description": "GenWizard automates requirements and code generation from Figma and MS Visio, delivering EPICs, user stories, and production-ready code.It streamlines AEM content migration using LLMs, semantic search,and rule-based transformations,ensuring accuracy.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "kunjan.arumugam@accenture.com",
+    "poc": "ramarajan.perumal@accenture.com;shubha.a.prasad@accenture.com;sunil.y.kumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "da32f214-08e6-46a6-aa7e-84d8f60aaee2"
+  }
+}

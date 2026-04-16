@@ -1,0 +1,52 @@
+{
+  "name": "Salesforce Application Monitoring",
+  "slug": "salesforce-application-monitoring",
+  "em_slug": "salesforce-application-monitoring",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myaccenture.my.salesforce-sites.com",
+        "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Innovation for CIO&assetName=Salesforce Application Monitoring"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "web.microsoftstream.com",
+        "url": "https://web.microsoftstream.com/video/b41e88d6-af99-4e1c-86f5-e4b5a7441871"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/0827a8c7-1a78-4714-8438-092eabac13fd"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduce Maintenance Hassles",
+    "Flexibility",
+    "Fast tracks Action",
+    "Configurable",
+    "Enhanced Visibility",
+    "Proactive alerts",
+    "Manual Effort Reduction"
+  ],
+  "description": {
+    "description": "Currently, there is no efficient/user-friendly capability in Salesforce that allows the application security and support team to follow changes on various security parameters and events that have governance limits established by Salesforce and provide a holistic picture to the support team. Because a single application is used by a large number of employees/partners/customers Any illegal alterations to security can result in significant financial/brand/trust damage for the customer. It is preferable to perform proactive system monitoring rather than attempting to identify changes after a breach and loss of business and productivity. This proactive monitoring necessitates a significant amount of physical labor on a daily basis._x000D_\n_x000D_\nOne stop Solution for Monitoring - _x000D_\n•\tHealth Check Event Monitoring – Centralized monitoring application to track events Governance limit, File Storage, data storage, Salesforce Licenses etc. on daily basis or on certain interval(configurable)._x000D_\n•\tSecurity Monitoring - Monitoring application to track specified security changes happen in system on hourly basis (configurable)._x000D_\n•\tBatch Monitoring- Centralized monitoring application to track Scheduled Apex/batches, their status and life can be monitored effectively with this tool._x000D_\n_x000D_\nThis tool also assists in finding issues in three areas: security, scheduled/batch jobs, and important organizational limits. If a possible issue is detected, the tool will send an alert to the appropriate team, allowing them to take appropriate action and eliminate the problem before it occurs. Because the approach is proactive, all monitoring is automated. The technology consolidates monitoring onto a single dashboard, making it easier for monitoring to see everything at once._x000D_\n_x000D_\n",
+    "short_description": "Salesforce Application Monitoring Tool offers a consolidated view of the Org's Health, Security, and Batch Job Status, ensuring improved org availability. It give a holistic dashboard, alerts, and reminders to the team, plus ensuring the availability",
+    "use_case": "<p><span style=\"color:black;\">Salesforce is a cloud-based application, and it comes with Multitenancy&nbsp;environment and due to the nature of multitenancy and the fact we are sharing resources, governor limits are in place to ensure application does not consume all the shared resources allocated. Salesforce Governor Limits are usage caps enforced by Salesforce to ensure efficient processing. If these limits are not monitored and if any limit is exhausted in a day, there are implication on application performance, and this directly impact the application usage.</span></p><p><span style=\"color:black;\">Another most critical aspect of application is security and there are certain parameters which are setup by admin in application to make sure application remain secure and threat free. It is application security team’s responsibility to monitor these setting and make sure there setting not changed due to human error or by any other mean.</span></p><p><span style=\"color:black;\">Scheduled Apex/Batches are another aspect of Salesforce Application which need&nbsp; to be&nbsp; monitored&nbsp; on daily basis, to make sure batches are executed fine.&nbsp; In case of any failure certain action needs to be taken.</span></p><p><span style=\"color:black;\">Currently, in salesforce there is no efficient/user-friendly functionality, which helps the application security and support team to track the changes on different security parameters and events which has governance limit defined by Salesforce.</span></p>"
+  },
+  "contacts": {
+    "owner": "g.a.goyal@accenture.com",
+    "poc": "akhilesh.sks@accenture.com;robin.bhatt@accenture.com;swamy.a.v.s@accenture.com;vaishnavi.jawanjal@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "dbe6323b-34e8-468f-b5d6-121fd82fd56e"
+  }
+}
