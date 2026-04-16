@@ -75,6 +75,9 @@ def build_chunk_result(result: dict[str, Any], score_key: str) -> ChunkResult:
     chunk_id = str(raw_chunk_id) if raw_chunk_id is not None else str(result.get("id", "0"))
 
     ingestion_id_value = result.get("ingestion_id") or result.get("ingested_chunks_id") or ""
+    
+    # Extract embedding if available (for deduplication)
+    embedding = result.get("embedding")
 
     return ChunkResult(
         chunk_id=chunk_id,
@@ -88,6 +91,7 @@ def build_chunk_result(result: dict[str, Any], score_key: str) -> ChunkResult:
         similarity_percentage=score * 100,
         version=int(version) if version is not None else 0,
         ingestion_id=str(ingestion_id_value),
+        embedding=embedding,  # Include embedding for deduplication
     )
 
 
