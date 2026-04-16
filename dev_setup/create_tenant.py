@@ -45,6 +45,7 @@ def create_tenant(
     embedding_request_read_timeout: int = 120,
     embedding_request_timeout_retries: int = 2,
     litellm_llm_request_timeout: int = 60,
+    retrieval_max_ingestion_ids: int = 5,
 ):
     """
     Create a new tenant with LiteLLM team setup
@@ -65,6 +66,7 @@ def create_tenant(
         embedding_request_read_timeout: Embedding request read timeout (seconds)
         embedding_request_timeout_retries: Number of retries on embedding read timeout
         litellm_llm_request_timeout: LLM request timeout (seconds)
+        retrieval_max_ingestion_ids: Maximum ingestion IDs per retrieval request (default: 5)
     """
     try:
         logger.info(f"Creating tenant: {tenant_id}/{classification_context}")
@@ -168,6 +170,7 @@ def create_tenant(
                     embedding_request_timeout_retries
                 )
                 existing_tenant.litellm_llm_request_timeout = litellm_llm_request_timeout
+                existing_tenant.retrieval_max_ingestion_ids = retrieval_max_ingestion_ids
                 existing_tenant.is_active = True
 
                 tenant_repo.update_tenant_config(tenant_id, existing_tenant)
@@ -209,6 +212,7 @@ def create_tenant(
             document_parser="fitz",
             vector_store_type=vector_store_type,
             retrieval_method=retrieval_method,
+            retrieval_max_ingestion_ids=retrieval_max_ingestion_ids,
             is_active=True,
         )
 
@@ -234,6 +238,7 @@ def create_tenant(
         logger.info(f"Emb Read Timeout:       {embedding_request_read_timeout}s")
         logger.info(f"Emb Timeout Retries:    {embedding_request_timeout_retries}")
         logger.info(f"LLM Request Timeout:    {litellm_llm_request_timeout}s")
+        logger.info(f"Retrieval Max IDs:      {retrieval_max_ingestion_ids}")
         logger.info(f"LiteLLM Team ID:        {team_id}")
         logger.info(f"LiteLLM Team Key:       {team_key[:20]}...{team_key[-10:]}")
         logger.info("=" * 60)
@@ -362,6 +367,14 @@ Examples:
         help="LLM request timeout in seconds (default: 60)",
     )
 
+    parser.add_argument(
+        "--max-ingestion-ids",
+        type=int,
+        default=5,
+        help="Maximum ingestion IDs per retrieval request (default: 5)",
+        dest="retrieval_max_ingestion_ids",
+    )
+
     args = parser.parse_args()
 
     try:
@@ -381,6 +394,7 @@ Examples:
             embedding_request_read_timeout=args.embedding_read_timeout,
             embedding_request_timeout_retries=args.embedding_timeout_retries,
             litellm_llm_request_timeout=args.llm_request_timeout,
+            retrieval_max_ingestion_ids=args.retrieval_max_ingestion_ids,
         )
 
         logger.info("\n✓ Tenant setup complete! You can now use the ingestion API.")
