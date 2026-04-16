@@ -62,6 +62,7 @@ class MinIOAdapter:
     
     _instance: Optional['MinIOAdapter'] = None
     _client: Optional[Minio] = None
+    _presign_client: Optional[Minio] = None
     _endpoint: Optional[str] = None
     
     def __new__(cls):
@@ -93,7 +94,26 @@ class MinIOAdapter:
                 
                 # Ensure required buckets exist
                 self._ensure_buckets_exist()
-                
+
+                # Create a separate client for presigned URL generation using the
+                # external endpoint. The region is set explicitly to avoid a
+                # network call for region discovery (the external endpoint is
+                # not reachable from inside the cluster).
+                external_endpoint = os.getenv('MINIO_EXTERNAL_ENDPOINT')
+                if external_endpoint:
+                    external_ssl = os.getenv('MINIO_EXTERNAL_USE_SSL', 'true').lower() == 'true'
+                    self._presign_client = Minio(
+                        external_endpoint,
+                        access_key=access_key,
+                        secret_key=secret_key,
+                        secure=external_ssl,
+                        region=os.getenv('MINIO_REGION')
+                    )
+                    logger.info(f"MinIO presign client configured with external endpoint")
+                else:
+                    self._presign_client = self._client
+                    logger.info("No MINIO_EXTERNAL_ENDPOINT set, presigned URLs will use internal endpoint")
+
             except Exception as e:
                 logger.error(f"Failed to connect to MinIO: {e}")
                 raise
@@ -270,8 +290,8 @@ class MinIOAdapter:
             except S3Error:
                 logger.warning(f"Could not retrieve object stats for {bucket}/{object_name}")
             
-            # Generate pre-signed URL
-            url = self._client.get_presigned_url(
+            # Generate pre-signed URL using the presign client (external endpoint)
+            url = self._presign_client.get_presigned_url(
                 "GET",
                 bucket,
                 object_name,
