@@ -1,21 +1,27 @@
 # MEM-3081: Neo4j vs Milvus+HuggingFace Spike
 
 **Status**: ✅ COMPLETE (April 15, 2026)  
-**Result**: Both approaches validated with clear use cases
+**Result**: Milvus recommended; Neo4j too expensive
 
 Comparative analysis and benchmarking of two approaches for storing and retrieving Context Frames:
-- **Neo4j**: Graph database with relationship-based traversal (33.56 ms avg, 13.8x faster)
-- **Milvus + HuggingFace**: Semantic retrieval with vector similarity (462 ms avg, semantic understanding)
+- **Neo4j**: Graph database with relationship-based traversal (33.56 ms avg, 13.8x faster, **but $12K-$96K+/year**)
+- **Milvus + Bedrock Cohere**: Semantic retrieval with vector similarity (462 ms avg, **$5.4K-$21K/year**)
 
-> **\u26a0\ufe0f Critical Finding**: Mem0 library cannot be used - requires OpenAI API, doesn't support Bedrock/LiteLLM. Implemented direct Milvus + SentenceTransformer integration instead (100% free, fully functional).
+> **🚨 CRITICAL FINDINGS**:  
+> 1. **Neo4j is expensive**: $12,000-$96,000+/year for Enterprise Edition (Community = GPL license, unusable)
+> 2. **Mem0 limitations**: Only supports Amazon Titan on Bedrock (NOT Cohere), no LiteLLM for embeddings ([verified sources](./SPIKE_REPORT.md#-critical-limitations-discovered))
+> 3. **Main project incompatibility**: Uses Cohere embeddings, cannot use Mem0 library
 
 **Quick Summary**: 
-- \u2705 Neo4j wins on speed and structured queries
-- \u2705 Milvus wins on semantic understanding  
-- \u2705 Different use cases, not competitors
-- \u274c Mem0 library has severe limitations
+- ❌ Neo4j: Fast but expensive ($12K-$96K+/year licensing)
+- ✅ Milvus: Semantic search, 3-5x cheaper, matches main project models
+- ❌ Mem0 library: Incompatible with Bedrock Cohere, requires OpenAI
 
-**See**: [SPIKE_REPORT.md](./SPIKE_REPORT.md) for comprehensive findings
+**Recommendation**: **Use Milvus + Bedrock Cohere** for production
+
+**Documentation**:
+- **[SPIKE_REPORT.md](./SPIKE_REPORT.md)** - Comprehensive findings including cost analysis
+- **[MEM0_LIMITATIONS.md](./MEM0_LIMITATIONS.md)** - Detailed Mem0 provider limitations with official sources
 
 ---
 
