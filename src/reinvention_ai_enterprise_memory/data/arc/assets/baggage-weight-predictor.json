@@ -1,0 +1,42 @@
+{
+  "name": "Baggage Weight Predictor",
+  "slug": "baggage-weight-predictor",
+  "em_slug": "baggage-weight-predictor",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_x4dcmvc0"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/s/BWP_Stage0_Video/ERZQCSa5WNhLmOfISOApq3EB2BFTMbE3CU5_85vNU77p5w?e=TdLP5R"
+  },
+  "client_stories": [],
+  "benefits": [
+    "1. Ancillary Revenue: Ancillary revenue from excess baggage fees will be significantly higher from baggage weight predictor_x000D_\n2. Cabin De-congestion: BWP will help crew plan & prepare for crisis situations due to excess baggage_x000D_\n3. Fuel Optimization: Baggage weight prediction can improve fuel optimization and Load & Trim functions of aircraft"
+  ],
+  "description": {
+    "description": "Augment the Check-in and Boarding process of flights with registering the weights of the cabin & check-in baggage and use the recorded weights for predicting patterns for future flights to help the airline improve their operations. These predictions serve as a beneficial input to Ancillary Revenue Management, Embarkation Planning, Fuel Optimization, and Load & Trim Planning.",
+    "short_description": "Augmenting airline operations through Machine Learning and Computer Vision",
+    "use_case": "Module 1 - Real time baggage weight prediction driven by computer vision_x000D_\nModule 2 - Baggage weight prediction for future flights using machine learning"
+  },
+  "contacts": {
+    "owner": "anshul.u.gupta@accenture.com",
+    "poc": "akshay.tutika@accenture.com;ashish.b.singh@accenture.com;meeta.lal.budhrani@accenture.com;rahul.umesh.kumar@accenture.com",
+    "sponsor": "anshul.u.gupta"
+  },
+  "solutions": [
+    "traveler-experience"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "1291e029-e927-4372-ae6c-d779b06611a7"
+  }
+}

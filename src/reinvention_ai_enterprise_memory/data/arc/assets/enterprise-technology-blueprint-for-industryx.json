@@ -1,0 +1,49 @@
+{
+  "name": "Enterprise Technology Blueprint for IndustryX",
+  "slug": "enterprise-technology-blueprint-for-industryx",
+  "em_slug": "enterprise-technology-blueprint-for-industryx",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/96a90264-163a-4472-9bb9-f31b14f8bb51"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/e4bcfb22-85d2-487b-b6fb-5d476aae7a7e"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Supports client conversation and helps in demand generation & sales by providing insights into trends impacting our clients.",
+    "Enhances client team knowledge and skills building about technology within industries and functions",
+    "Enhances delivery quality and certainty through the use of standard frameworks developed and refined from previous project experiences"
+  ],
+  "description": {
+    "description": "This is the first version of the IndustryX Enterprise Technology Blueprint. This version is focusing on Engineering & Smart Manufacturing part of IndustryX.",
+    "short_description": "Enterprise Technology Blueprint for IndustryX gives the industry context, latest challenges and technology trends, with architecture framework and principles with ecosystem partner overlay for the industry.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "andrew.g.long@accenture.com",
+    "poc": "devyani.anil.atkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "af2ec5d0-d9c0-413a-aabf-b0b76f6790c3"
+  }
+}

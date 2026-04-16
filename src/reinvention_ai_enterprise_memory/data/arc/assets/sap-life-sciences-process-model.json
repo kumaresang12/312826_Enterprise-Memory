@@ -1,0 +1,46 @@
+{
+  "name": "SAP Life Sciences Process Model",
+  "slug": "sap-life-sciences-process-model",
+  "em_slug": "sap-life-sciences-process-model",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/HierarchyV2.aspx?segmentId=152&techId=10003"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/HierarchyV2.aspx?segmentId=20068&techId=10003"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Establishes guiding principles around industry ways of working",
+    "Acts as an accelerators in efficiency improvement, transformation projects",
+    "Provides a head start in transformation project",
+    "Connects people, process, technology and data together for a profound enterprise architecture"
+  ],
+  "description": {
+    "description": "Business Process Modelling provides process architecture design services and caters to the ongoing need for process definition and modelling during implementation of BPM roadmaps._x000D_\nTo achieve this our approach is:_x000D_\n_x000D_\nAnalyze as is business process_x000D_\nRedesign business process, org model and technology landscape_x000D_\nDefine KPI’s and monitor performance through benchmarking numbers_x000D_\nAutomate processes",
+    "short_description": "Business Process Modelling provides process architecture design services and caters to the ongoing need for process definition and modelling during implementation of BPM roadmaps.",
+    "use_case": "<p>This asset has been used for multiple client demos. Please reach us for a comprehensive list of client credentials.</p>"
+  },
+  "contacts": {
+    "owner": "soumya.shalini@accenture.com",
+    "poc": "rupak.udayanan@accenture.com;s.b.hazra@accenture.com",
+    "sponsor": "giuliano.pregaglia"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified",
+    "version_uid": "f3c170fb-8e05-40b0-8f3f-1ad99850ebce"
+  }
+}

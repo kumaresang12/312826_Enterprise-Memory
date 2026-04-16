@@ -1,0 +1,50 @@
+{
+  "name": "Content Automation Tool (CAT)",
+  "slug": "content-automation-tool-cat",
+  "em_slug": "content-automation-tool-cat",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "movistares.celtra.io",
+        "url": "https://movistares.celtra.io/#/campaigns"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_f4itlnrm"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/4480ac5d-d339-47aa-81df-5265fec9c20d"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increase speed of production​",
+    "Speed up time-to-market​"
+  ],
+  "description": {
+    "description": "Custom ad generation tool to scale banner production and help in:_x000D_\n- Speed up time-to-market​_x000D_\n- Increase speed of production​_x000D_\n- Increase number of channels and different assets",
+    "short_description": "Personalized Ad Generation Tool to scale production​",
+    "use_case": "Personalized content production for Movistar Spain_x000D_\n_x000D_\nWe are supporting to change the content operating model from a piece-by-piece creation model to a personalized production content model at scale_x000D_\nPersonalization challenge for the Black Friday campaign 2021_x000D_\nCreation of specific, separated messages for existing customers and non-customers_x000D_\n14 different devices rotated across the campaign_x000D_\nMore than 12 different formats and resolutions"
+  },
+  "contacts": {
+    "owner": "borja.lizarraga@accenture.com",
+    "poc": "alfonso.g.imbroda@accenture.com;cesar.iglesias.banos@accenture.com",
+    "sponsor": "borja.lizarraga"
+  },
+  "solutions": [
+    "ai-powered-marketing-sales-and-service-for-communications",
+    "marketing-content-activation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "906c8afa-50a7-44cd-b664-2953cd029d85"
+  }
+}

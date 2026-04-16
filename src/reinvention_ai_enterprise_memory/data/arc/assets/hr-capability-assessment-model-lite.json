@@ -1,0 +1,47 @@
+{
+  "name": "HR Capability Assessment Model Lite",
+  "slug": "hr-capability-assessment-model-lite",
+  "em_slug": "hr-capability-assessment-model-lite",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/f3b7c289-8d3c-4080-a037-2f2d3ca88139"
+      },
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0VUd0lhZUF0c2x1UXhoS1ZNQ1hRS2pmM092T2Y5Um1XM04%3D"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/c4df7014-4c9d-4c43-927b-5f18d2eb40af"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Aligned with HR Process Taxonomy (LOM) thereby providing a consistent framework through process assessment and design.",
+    "Directly feeds into process design taking into account client aspirations and leading market practices",
+    "Provides a comprehensive fact base for identifying and prioritizing process improvement opportunities",
+    "Provides insights into as-is state as well as to-be aspirations"
+  ],
+  "description": {
+    "description": "Assess the maturity of HR processes against a standardized maturity scale by providing insights into the as-is state and to-be aspirations. The assessment is conducted across 14 HR processes aligned to Accenture’s standardized HR Process Taxonomy (LOM).",
+    "short_description": "Assess the maturity of HR processes against a standardized maturity scale by providing insights into the as-is state and to-be aspirations.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "anshul.c.jain@accenture.com",
+    "poc": "bradley.raisleger@accenture.com;emily.e.cairl@accenture.com;g.a.manikumar@accenture.com;himanshu.f.singh@accenture.com;munira.a.arif@accenture.com;tushar.shukla@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "8589cb5f-62aa-4a4d-83c6-ac9c0729754d"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Automation Identification Diagnostic Tool (AIDT)",
+  "slug": "automation-identification-diagnostic-tool-aidt",
+  "em_slug": "automation-identification-diagnostic-tool-aidt",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/automation/aidt/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_x8trr6x4"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/072135fb-21a9-47c8-b468-5c6b6cd794c0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Saves cost of documentation using screen capture, workflow diagram, and document generator",
+    "Provides complete and compelling data for automation potential and process improvement to enable Robotic Process Automation (RPA)",
+    "Maximize FTE needed to forecast and predict team output using process baselines and by automating mundane steps"
+  ],
+  "description": {
+    "description": "As a desktop monitoring tool, AIDT lays the groundwork for improving productivity in operational processes by identifying manual steps that can be automated while providing the required analytics for automation._x000D_\nAIDT creates workflow diagrams to further aid in process gap analysis and transition, as well as simplifies the generation of process documentation or Standard Operating Procedures (SOPs).",
+    "short_description": "Gain valuable process insights and identify potential automation opportunities by leveraging analytics",
+    "use_case": "<ul><li>Discover automatable and non-automatable steps within a process/es&nbsp;</li><li>Understand the as is process and gain valuable insights into process steps and identify improvement areas Capture tacit knowledge of process experts and reduce manual effort in creating process documentation</li><li>Compare and discover patterns from multiple recordings&nbsp;</li><li>Discover process variation&nbsp;</li><li>Identify optimal path for process improvement/automation</li></ul>"
+  },
+  "contacts": {
+    "owner": "barnali.adhikari@accenture.com",
+    "poc": "anantha.krishna@accenture.com;ria.desai@accenture.com;saurabh.modi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "f41ca951-a339-42a8-983d-1344d4fee5c3"
+  }
+}

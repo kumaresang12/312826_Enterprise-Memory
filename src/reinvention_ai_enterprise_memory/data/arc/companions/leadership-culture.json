@@ -1,0 +1,104 @@
+{
+  "slug": "leadership-culture",
+  "name": "Leadership & Culture",
+  "uid": "2e25faa7-3963-48bb-8bdb-e221ffe48583",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/2e25faa7-3963-48bb-8bdb-e221ffe48583/preview-briefcase?mode=reader",
+  "last_modified": "2025-04-23",
+  "journey_title": "Leadership & Culture Asset-led Journey",
+  "industries": [
+    "Cross Industry"
+  ],
+  "services": [
+    "Strategy"
+  ],
+  "offerings": [
+    "Board Effectiveness",
+    "CEO Succession",
+    "Culture Strategy & Activation",
+    "Executive Coaching & Advisory",
+    "Inclusion & Diversity",
+    "Leadership Assessment",
+    "Leadership Development",
+    "Team Effectiveness"
+  ],
+  "experts": [
+    "karalee.close@accenture.com",
+    "nicola.tavender@accenture.com",
+    "amanda.a.martin@accenture.com",
+    "wendy.k.cohen@accenture.com",
+    "susie.kelleher@accenture.com",
+    "felicity.davis@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/2e25faa7-3963-48bb-8bdb-e221ffe48583/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Accenture\n+ Praxis Labs",
+      "url": "https://kxdocuments.accenture.com/Contribution/9ec0e92a-1b9a-49c3-92e4-f656890c98f8",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Cognician – How to Work with the Partner",
+      "url": "https://kxdocuments.accenture.com/contribution/02b95068-9002-4fa6-93c4-ea2cd548c0e8",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 1,
+    "by_category": {
+      "Solution Specific Assets": 1
+    },
+    "genai_count": 0,
+    "featured_count": 1
+  },
+  "assets": [
+    {
+      "name": "People & Culture Navigator (YSCQ)",
+      "uid": "bb4f828e-d5d0-4122-87cf-57e5755f4802",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": true,
+      "offerings": [
+        "CEO Succession",
+        "Leadership Development",
+        "Board Effectiveness",
+        "Inclusion & Diversity",
+        "Leadership Assessment",
+        "Culture Strategy & Activation",
+        "Team Effectiveness",
+        "Executive Coaching & Advisory"
+      ],
+      "links": {
+        "People & Culture Navigator (YSCQ) on Asset Catalog": "https://reinventionconsole.accenture.com/explore/asset-details/YmI0ZjgyOGUtZDVkMC00MTIyLTg3Y2YtNTdlNTc1NWY0ODAy/OGM4NjBhNDktZTNlMi00YmVlLWFiYmEtNjZhODM3ODY2OTMy/c29sdXRpb250YWJsZXQ/MmUyNWZhYTctMzk2My00OGJiLThiZGItZTIyMWZmZTQ4NTgz/TGlmZUN5Y2xlVmlldw",
+        "YSCQ Knowledge Network (REQUEST ACCESS)": "https://ts.accenture.com/sites/YSCQ/SitePages/WelcomeKnowledge-Network.aspx"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_g4i0z7dv"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/sites/YSCQ/SitePages/WelcomeKnowledge-Network.aspx"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/0e67e52f-eb78-4f89-84f9-60bdc8daeca6",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/10eafcf4-40c4-4ae4-8f16-674c4f87d2d9"
+      },
+      "client_stories": [
+        {
+          "client_name": "Driving Impact",
+          "title": "Client Stories",
+          "description": "We have collated a range of client examples.  Follow the link below to access these in our knowledge network.",
+          "url": "https://ts.accenture.com/sites/YSCQ/SitePages/Client-Value.aspx"
+        }
+      ],
+      "contacts": {
+        "owner": "tom.gibbs@accenture.com",
+        "poc": "l.butterworth@accenture.com;lucy.cade@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

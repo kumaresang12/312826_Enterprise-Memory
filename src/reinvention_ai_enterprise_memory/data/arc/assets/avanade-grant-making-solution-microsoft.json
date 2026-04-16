@@ -1,0 +1,44 @@
+{
+  "name": "Avanade Grant Making Solution (Microsoft)",
+  "slug": "avanade-grant-making-solution-microsoft",
+  "em_slug": "avanade-grant-making-solution-microsoft",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "platform.avanade.com",
+        "url": "https://platform.avanade.com/marketplace/grant-management-accelerator"
+      }
+    ],
+    "microsite": "https://platform.avanade.com/marketplace/grant-management-accelerator"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Grantor Application and Report Designers provide flexibility for multiple sections, templating, and question branching.",
+    "Program Officers can utilize request portfolio management with stage workflow configurable by program.",
+    "Grantmakers can utilize a 2-step grant request process including a Pre-Application and a more detailed Application with automated conversion processes from Pre-Application to Application and Application to Award."
+  ],
+  "description": {
+    "description": "Avanade’s Grant Management Accelerator offers a comprehensive end-to-end solution for managing the entire grant lifecycle, encompassing Grant Making, Grant Seeking, and Grant Operations. Built on Dynamics and Microsoft Power Platform, this accelerator enhances efficiency and transparency for all stakeholders involved in the grant process._x000D_\n_x000D_\nThe Grant Making solution offers comprehensive end to end grant management over the entire grant lifecycle allowing Grantmakers and seekers to save time by making processes effective and transparent. Grantmakers can utilize a 2-step grant request process including a Pre-Application and a more detailed Application with automated conversion processes from Pre-Application to Application and Application to Award. Grantor Application and Report Designers provide flexibility for multiple sections, templating, and question branching. Program Officers can utilize request portfolio management with stage workflow configurable by program._x000D_\n_x000D_\nGrant Managers can leverage the requirement and payment schedulers to optimize the grant administration process. Grantee’s will enjoy a user-friendly, intuitive grantee portal experience for submitting applications, tracking application status and due dates for grant requirements, searching for new grant opportunities, and payment tracking. Reviewers can leverage a simplified application review interface with responses on the left panel and the reviewer scoring and comments on the right panel. Grantmaking leadership and funders will appreciate the outcome management functionality to measure and evaluate impact for more strategic decision making. All grantmaking stakeholders will take comfort in knowing that the solution leverages the Common Data Model enabling interoperability._x000D_\n_x000D_\nFor the grant seeking part of the grants management process, the solution includes a customized search interface that expedites the identification of appropriate grants, thereby eliminating the need for manual searches on websites ",
+    "short_description": "Avanade’s Grant Management Accelerator is an end-to-end solution built on Microsoft Dynamics and Power Platform, streamlining Grant Making, Grant Seeking, and Grant Operations. It enhances efficiency, transparency, and impact across the full grant l",
+    "use_case": "<p>Business Situation:</p><p>Most NGO clients have Grant making program which are very complicated and involves dozens of application tracking, reviewer process and payment tracking. There are multiple administrative details that need to be planned, programed, monitored and reported on. Microsoft NGO model gives NGO-specific entities, fields and forms which provides minimal use.</p><p>Solution:</p><p>Avanade Grant Making solution give extensions and best practices.&nbsp;<br>Ease of use, easy to learn and remember with intuitive portal experience. &nbsp;Our solution is intended to be comprehensive solution for grant makers to track grant over the entire lifecycle. Some key features are:</p><ol><li>Requirement scheduler</li><li>Payment Scheduler</li><li>Simplified Approval process</li><li>Grant Application and Report Designer</li></ol>"
+  },
+  "contacts": {
+    "owner": "mohammed.b.zubair@accenture.com",
+    "poc": "gaurav.harish.dalal@accenture.com;hemanth.ramesh@accenture.com;minal.patankar@accenture.com;prakshi.vig@accenture.com;umesh.darbhe@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "back-office-transformation-for-public-service"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "faf55b12-d206-4273-a0be-119ee6329f6e"
+  }
+}

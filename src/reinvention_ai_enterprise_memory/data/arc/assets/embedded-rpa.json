@@ -1,0 +1,42 @@
+{
+  "name": "Embedded RPA",
+  "slug": "embedded-rpa",
+  "em_slug": "embedded-rpa",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "appstore.mywizard-aiops.accenture.com",
+        "url": "https://appstore.mywizard-aiops.accenture.com/portfolio-items/embedded-rpa/"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Time Effective",
+    "Performs Tasks Simultaneously",
+    "Reduces Manual Work",
+    "Eliminates Error"
+  ],
+  "description": {
+    "description": "Embedded RPA is focused on developing RPA bots to help delivery teams identify automation use cases in Application Monitoring (AM), Application Development (AD), Systems Integration (SI) and Business Operations (BO) spaces. This helps to improve efficiency and reduces manual effort for both technical and functional configurations.",
+    "short_description": "Embedded RPA is focused in developing Platform automation using RPA bots ",
+    "use_case": "<p>Salesforce Admin Bots<br>Salesforce Cross Platform Bots<br>Salesforce Intelligent SI Module<br>Salesforce AD Bots<br>Oracle EBS GL configuration bots<br>SAP AM/AD Bots<br>SAP Catalogue<br>SAP Pre and Post Refresh Activities<br>Business Process &amp; Configuration Bots</p>"
+  },
+  "contacts": {
+    "owner": "jagrati.gupta@accenture.com",
+    "poc": "asha.a.krishna@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "c4381f39-fd10-4f49-b759-a23b55384b6f"
+  }
+}

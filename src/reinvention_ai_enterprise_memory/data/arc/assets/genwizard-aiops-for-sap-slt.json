@@ -1,0 +1,41 @@
+{
+  "name": "GenWizard AiOps for SAP SLT",
+  "slug": "genwizard-aiops-for-sap-slt",
+  "em_slug": "genwizard-aiops-for-sap-slt",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "appstore.mywizard-aiops.accenture.com",
+        "url": "https://appstore.mywizard-aiops.accenture.com/portfolio-items/genwizard-for-sap-slt/"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Near-Real Time Insights",
+    "Interactive Dashboards",
+    "Alerting"
+  ],
+  "description": {
+    "description": "The GenWizard for SAP Landscape Transformation (SLT) is an operational monitoring solution application that enables proactive monitoring and alerting for issues that could possibly affect data replication from source systems like ECC and S4HANA towards target systems such as Enterprise HANA and HANA Cloud.",
+    "short_description": "To provide proactive monitoring and alerting capabilities, ensuring seamless data replication from source systems such as ECC and S4HANA towards target systems like Enterprise HANA and HANA Cloud.",
+    "use_case": "<p><span style=\"color:black;\"><strong>Monitoring of the SLT configurations,</strong> Failed replication objects and blocked replication objects</span></p><p><span style=\"color:black;\"><strong>Monitoring of Unprocessed Logging Table </strong>Records &amp; table's<strong> Last Replication Time</strong></span></p><p><span style=\"color:black;\"><strong>Alerting</strong> for 7&nbsp;SLT metrics, 2 SLT Job metrics and&nbsp;2 RFC/DB connection metrics</span></p>"
+  },
+  "contacts": {
+    "owner": "k.gopalakrishna@accenture.com",
+    "poc": "asha.a.krishna@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "466bd917-efdb-46c6-925e-8a96ee511c1c"
+  }
+}

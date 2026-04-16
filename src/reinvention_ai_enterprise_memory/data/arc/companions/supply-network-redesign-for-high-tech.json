@@ -1,0 +1,685 @@
+{
+  "slug": "supply-network-redesign-for-high-tech",
+  "name": "Supply Network Redesign for High Tech",
+  "uid": "bd0d710e-b4d0-4f0e-9691-53ee3a1764c6",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/bd0d710e-b4d0-4f0e-9691-53ee3a1764c6/preview-briefcase?mode=reader",
+  "last_modified": "2025-06-19",
+  "journey_title": "Value Chain Rebuilding and Evolution in CMT Asset-led Journey",
+  "industries": [
+    "Cross Industry",
+    "High Tech",
+    "Natural Resources"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Design of the New Network",
+    "Supply Network Reconfiguration Strategy",
+    "Transition to the New Network"
+  ],
+  "experts": [
+    "paras.mehta@accenture.com",
+    "suraj.nambiar@accenture.com",
+    "nikhil.mann@accenture.com",
+    "guido.dhert@accenture.com",
+    "inge.b.oosterhuis@accenture.com",
+    "siddharth.gudal@accenture.com",
+    "alex.olea@accenture.com",
+    "john.giubileo@accenture.com",
+    "vanessa.l.naik@accenture.com",
+    "kris.timmermans@accenture.com",
+    "steve.craen@accenture.com",
+    "mikayla.hart@accenture.com",
+    "amiya.sinha@accenture.com",
+    "keyra.morales@accenture.com",
+    "sk.sinha@accenture.com",
+    "padampreet.singh@accenture.com",
+    "ghanshyam.devnani@accenture.com",
+    "les.abernethy@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "vinay.avinash.dorle@accenture.com",
+    "max.blanchet@accenture.com",
+    "arun.khurana@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/bd0d710e-b4d0-4f0e-9691-53ee3a1764c6/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 12,
+    "by_category": {
+      "Foundation Assets": 2,
+      "Solution Specific Assets": 8,
+      "Delivery Platforms": 2
+    },
+    "genai_count": 6,
+    "featured_count": 4
+  },
+  "assets": [
+    {
+      "name": "Digital Maturity Assessment",
+      "uid": "f6c845b8-478b-4c12-92eb-63276ddac8b4",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": true,
+      "offerings": [
+        "Supply Network Reconfiguration Strategy"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_xwvp8nzt",
+        "Stage 0 URL": "https://kxdocuments.accenture.com/contribution/8ea445a9-a96a-4c5e-8e62-29dea95c2744"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1FRc3ZQa0JLcFZ1UXk3bUF2R2hqSGE5SktQSG8zdk44V0E="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_xwvp8nzt"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8ea445a9-a96a-4c5e-8e62-29dea95c2744"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "gregor.koziol@accenture.com",
+        "poc": "a.predian@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "EVI - SAP S/4 HANA Value Case | High Tech",
+      "uid": "fd25372a-1b16-4d87-b46f-a5bb351ce8b4",
+      "category": "Foundation Assets",
+      "sub_category": "Value Cases (Value Trees, KPIs, EVI)",
+      "is_featured": true,
+      "offerings": [
+        "Design of the New Network",
+        "Supply Network Reconfiguration Strategy"
+      ],
+      "links": {
+        "Asset URL": "https://app.powerbi.com/groups/me/reports/a1d1c985-b2b0-4cc2-90a5-a7ae0bad89bc/ReportSection?ctid=e0793d39-0939-496d-b129-198edd916feb&experience=power-bi",
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_hf9joz0h"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "app.powerbi.com",
+            "url": "https://app.powerbi.com/links/r5gGvRNcJZ?ctid=e0793d39-0939-496d-b129-198edd916feb&pbi_source=linkShare"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/fe1c46c4-9bb7-4abb-a8be-b9bd06016047"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_92dx8skm"
+          },
+          {
+            "label": "Presentation",
+            "url": "https://wspresentations.reinventionconsole.accenture.com/portals/clientportal/Pages/ClientPortalScenario.aspx?segmentId=101323&techId=10003&serviceofferingId=45749&projectId=27131"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/1b002a29-f4de-485a-8c8c-d0c40b16bee1"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "debopam.roy@accenture.com",
+        "poc": "a.m.jha@accenture.com;arpanpreet.kaur@accenture.com;arun.mano@accenture.com;kapil.kukreja@accenture.com;mark.broski@accenture.com;paul.d.prendergast@accenture.com;s.d.suryawanshi@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AI Refinery",
+      "uid": "16ab21d5-7be5-44d7-8e0d-6b1d6ccccf52",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Transition to the New Network"
+      ],
+      "links": {
+        "AI Refinery - Stage 0": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5",
+        "Solutions on AI Refinery": "https://airefinery.accenture.com/solutions/agentic-supply-network"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "airefinery.accenture.com",
+            "url": "https://airefinery.accenture.com/#/home"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/be7db381-164f-453a-9045-7ba6ecd6479a",
+        "additional_docs": "https://collections.accenture.com/collections/4924b239-78e0-46d5-b6f0-6907c60fed7d"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "radhai.sivaraman@accenture.com",
+        "poc": "betty.n.yu@accenture.com;donna.lewin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture LearnVantage Platform",
+      "uid": "b8cc36b0-3c6d-489a-b2f6-5f698290659e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Supply Network Reconfiguration Strategy"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/df230493-f9d7-4511-b533-82b4a2ac5327"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "learnvantage-demo.accenture.com",
+            "url": "https://learnvantage-demo.accenture.com/landing/main"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_i0vvrkrp"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/07d8e97b-cb0e-45b9-acb2-19c8afe8dea3",
+        "press_release": "https://reinventionconsole.accenture.com/ter/overview?indSegmentID=MDliZWI2YzMtMmYzMy00ZDRjLWFkZDctYWE0MjI0M2U0N2U3&Source=S25vd2xlZGdlIEdyYXBo"
+      },
+      "client_stories": [
+        {
+          "client_name": "Generali Insurance",
+          "title": "Generali Insures a Future-Ready Workforce with Today’s Learning",
+          "description": "Accenture LearnVantage helped global insurer Generali, overcome reactive talent development and urgent training needs . We built a Digital Learning Factory and deployed a new platform/app . This fostered continuous learning, achieving 100% participation and 32.7 training hours per employee in 2024, filling skill gaps and unlocking career growth.",
+          "url": "https://kxdocuments.accenture.com/contribution/6f6cdac9-dec9-4861-b836-199ee029c2fd"
+        },
+        {
+          "client_name": "Global Energy Leader",
+          "title": "How A Global Energy Leader is Unlocking Data Potential with Talent-led Reinvention",
+          "description": "A global energy leader upskilled its workforce in data analytics through a Accenture LearnVantage (Udacity). This program improved skill proficiency, saving graduates 2.5 hours daily and enabling strategic work. The initiative doubled investment, boosted efficiency, and plans future integration of generative AI for continued learning.",
+          "url": "https://kxdocuments.accenture.com/contribution/d25d5f67-7798-4c8c-b140-d045ebe358b1"
+        },
+        {
+          "client_name": "HP Inc",
+          "title": "Inside HP’s Global Sales University: How we reinvented training to gear a future-ready sales force",
+          "description": "HP launched HP University (HPU) to upskill sales teams and partners. Working with Accenture LearnVantage, HP developed consistent, customized learning content, moving away from generic models . This collaboration led to a 33% increase in trained reps, 198% more trained partners , a 7% rise in quota attainment , and 25% cost savings .",
+          "url": "https://kxdocuments.accenture.com/contribution/0e983dd1-f72d-47c5-84e2-8a1b30231d4e"
+        }
+      ],
+      "contacts": {
+        "owner": "swati.c.sharma@accenture.com",
+        "poc": "samantha.t.kirkland@accenture.com;umananda.hegde@accenture.com;victoria.papalian@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Capital Projects Control Tower & Connected Construction",
+      "uid": "142ac6b4-b134-4a87-a958-eb99f22af3ef",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": false,
+      "offerings": [
+        "Design of the New Network"
+      ],
+      "links": {
+        "Demo URL": "https://iemp.accenture.com/asset/2cd7c183-34ee-403e-9424-a976e023629e",
+        "Stage 0 URL": "https://kxdocuments.accenture.com/contribution/9aa2cd9c-bdae-49db-bf15-d5277f64a13e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/80580284-c4f1-4fb3-b143-b2aeb41ef279"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/9aa2cd9c-bdae-49db-bf15-d5277f64a13e"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c2532a7e-ac31-47d9-a237-3eb301eb4b28"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_cr5miyn5"
+          },
+          {
+            "label": "webapp-cpct.azurewebsites.net",
+            "url": "https://webapp-cpct.azurewebsites.net/"
+          },
+          {
+            "label": "webapp-dev-cpctlite.azurewebsites.net",
+            "url": "https://webapp-dev-cpctlite.azurewebsites.net/login"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=unvfmeNgZK8&t=33s"
+          }
+        ]
+      },
+      "client_stories": [
+        {
+          "client_name": "Pennsylvania Electric Company",
+          "title": "Capital Projects Control Tower",
+          "description": "PECO is a Utility company based in Pennsylvania working across Gas & Electric sectors. CPCT helped create a centralized management of source systems & track project progress. It increased efficiency in monitoring stage wise progress across phases. Increased visibility into Earned Value KPIs at Program & Project level",
+          "url": "https://app-peco.azurewebsites.net/Project-Layout/Execute/Projects/insight/report"
+        },
+        {
+          "client_name": "Vedanta Balco",
+          "title": "Capital Projects Control Tower",
+          "description": "Digitizing the Project Management Operations for Vedanta Balco spread across their 3 Major Plants - Smelter, Rolling Products & GAP",
+          "url": "https://webapp1-pct-balco-dev-spk-ci.azurewebsites.net/"
+        }
+      ],
+      "contacts": {
+        "owner": "anunay.kumar.prasad@accenture.com",
+        "poc": "adrian.gregory.lobo@accenture.com;amir.hamaoui@accenture.com;aveen.chidananda@accenture.com;david.k.parry@accenture.com;hardeep.s.panesar@accenture.com;prarthana.charkha@accenture.com;suresh.b.raman@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "N-Tier Supply Chain Resilience",
+      "uid": "23e38b03-8ba2-7135-346f-1acbded85d19",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": true,
+      "offerings": [
+        "Supply Network Reconfiguration Strategy"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_5zsaw5yz",
+        "Stage 0 URL": "https://kxdocuments.accenture.com/contribution/e9d85c4a-b1dd-44d9-99d6-07fde717ed35"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/insight-details/6a88d54c-ecf4-4cf7-ac89-d6f4b1079836"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_5zsaw5yz"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e9d85c4a-b1dd-44d9-99d6-07fde717ed35",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/c1183cdb-1acd-4fcd-b1ac-aa7f5954667c"
+      },
+      "client_stories": [
+        {
+          "client_name": "Auto Major",
+          "title": "Multinational Car Manufacturer - N-Tier SC Visibility and Risk Alert Management",
+          "description": "The Client, like many companies in the automotive industry, was facing severe supply chain disruptions combined with a low level of visibility, impacting the company’s ability to plan and build vehicles.",
+          "url": ""
+        },
+        {
+          "client_name": "High Tech Manufacturer (Automotive)",
+          "title": "High Tech Manufacturer (Automotive) _x000B_- Routing to Resilience",
+          "description": "Tier-1 automotive supplier _x000D_\nSevere shortage of semiconductors_x000D_\nFocus on identifying strategic actions to increase supply chain resilience and help move organization to more pro-active risk management",
+          "url": ""
+        },
+        {
+          "client_name": "Pharma Major",
+          "title": "N-Tier Supplier Discovery with External 3rd  party Data  - pharmaceutical Company",
+          "description": "The Client is one of the worlds largest pharmaceutical company_x000D_\nClient doesn’t have access and visibility across the supplier network beyond T1",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nabuath.ulla.khan@accenture.com",
+        "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;sidd.singh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Design of the New Network"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_rh4mn7iy",
+        "Stage 0 URL": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Transition to the New Network"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Stage 0 URL": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Transition to the New Network"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage 0 URL": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "People & Culture Navigator (YSCQ)",
+      "uid": "bb4f828e-d5d0-4122-87cf-57e5755f4802",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Supply Network Reconfiguration Strategy"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_g4i0z7dv",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/0e67e52f-eb78-4f89-84f9-60bdc8daeca6"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_g4i0z7dv"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/sites/YSCQ/SitePages/WelcomeKnowledge-Network.aspx"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/0e67e52f-eb78-4f89-84f9-60bdc8daeca6",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/10eafcf4-40c4-4ae4-8f16-674c4f87d2d9"
+      },
+      "client_stories": [
+        {
+          "client_name": "Driving Impact",
+          "title": "Client Stories",
+          "description": "We have collated a range of client examples.  Follow the link below to access these in our knowledge network.",
+          "url": "https://ts.accenture.com/sites/YSCQ/SitePages/Client-Value.aspx"
+        }
+      ],
+      "contacts": {
+        "owner": "tom.gibbs@accenture.com",
+        "poc": "l.butterworth@accenture.com;lucy.cade@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenWizard - Platform Implementation",
+      "uid": "67d85747-b69a-44ca-9eca-49c9934939ef",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Design of the New Network"
+      ],
+      "links": {
+        "Demo URL": "https://genwizard-demo1.accenture.com/genwizardai/",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "genwizard.accenture.com",
+            "url": "https://genwizard.accenture.com/genwizardai/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "genwizard-demo1.accenture.com",
+            "url": "https://genwizard-demo1.accenture.com/genwizardai/"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/ba6bcbee-5f10-4aba-9bdb-fb0e0f6d35f9",
+        "additional_docs": "https://apps.powerapps.com/play/e/default-e0793d39-0939-496d-b129-198edd916feb/a/8518b66b-609e-4b57-a837-8120ea1737ea?tenantId=e0793d39-0939-496d-b129-198edd916feb&hint=afde54fe-8015-47d4-bd40-5dcc76c36435&source=sharebutton&sourcetime=1740137104256"
+      },
+      "client_stories": [
+        {
+          "client_name": "Aldi Sud",
+          "title": "Generating Functional and Technical Designs and Functional Test cases",
+          "description": "Developed AI-powered solutions such as tools for generating functional and technical designs, functional unit test cases, and user stories based on process hierarchies to address these. These tools streamline design processes, reduce errors, and accelerate project delivery, reinforcing the retailer's leadership in the industry",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzE0MjE4NjA4NDYzODcyMCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Astellas",
+          "title": "Automating Functional Test Cases",
+          "description": "SAP business users invest considerable time in the testing phase, manually generating functional test cases and identifying test data. Automating these processes has resulted in significant efficiency gains, achieving a 50-70% improvement in functional test case generation and a 75-95% enhancement in identifying test data use cases.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzEzNTA0MTI4Mzg1MDI0MCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "BFS (Builders First Source)",
+          "title": "Automating Documentation and Testing  Processes",
+          "description": "A Generative AI-based Design Deliverable Creator automates functional and technical design creation, achieving 31% efficiency gains. Additionally, the Generate Functional Unit Test Case tool automates test case generation from functional designs, delivering 75% efficiency improvements.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjk4MzY4OTA0NTk1MDQ2NCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Clorox",
+          "title": "Leveraging Generative AI for documentation, testing and code generation",
+          "description": "Powered by Generative AI, SAP use cases automate the generation of functional design and technical document creation. Generate Functional Test Cases and an ABAP Code Generation Tool to accelerate workflows, reduce effort, and enhance delivery efficiency through AI-driven automation.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzEzNjE1NzYwODM0NTYwMCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Hilcorp",
+          "title": "Reducing effort in creating testcase/code generation",
+          "description": "Deployed a generative AI tool to automate ABAP code generation based on technical design inputs, streamlining the development process and accelerating delivery. Additionally, an AI-driven solution was introduced to rapidly transform functional designs into detailed test cases, enhancing efficiency.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzE3MjE2NjI3NTA4ODM4NCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Kubota",
+          "title": "Revolutionizing Test case and Test Data Generation",
+          "description": "A Generative AI-powered solution to automate test cases and data generation. This approach generates functional test cases from design documents, automating diverse test data creation, streamlining processes, improving accuracy, reducing manual effort, and accelerating project timelines.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzE0MDY5MzgxMjQ4NjE0NCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Lipton",
+          "title": "Faster document and code generation with consistent accuracies and validation",
+          "description": "AI-powered tools generated functional designs and ABAP code, improving efficiency by 22%, accelerating project timelines, and enhancing product innovation.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzEzMTYyNzE4MDg4Mzk2OCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "PVM",
+          "title": "Streamlining Design Process creation and increase implementation cycle speed",
+          "description": "A Generative AI-based solution called the Design Deliverable Creator,which takes the business context as input and generates functional and technical designs. This innovative tool streamlines the design process by leveraging AI to rapidly produce detailed & customized design documents, reducing turnaround time with 25% to 30% efficiency improvement",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjkyMDM5NDA4MzQ1MDg4MCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Shiseido",
+          "title": "Significant Jump Start for Design documents creation",
+          "description": "A Generative AI-based reverse engineering solution that inputs source code and quickly generates functional and technical documentation. This solution can analyze all functional modules, classes, methods, their associated functions and logic,code explanations, and other features based on specified prompts with 30 to 45% efficiency improvement",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjkxMTcxNTE1Njg5MzY5NiJ9?trk_copy_link=V2"
+        }
+      ],
+      "contacts": {
+        "owner": "deepa.yendigeri@accenture.com",
+        "poc": "prachi.b.bhardwaj@accenture.com;priya.nayar@accenture.com;sonalina.majumder@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Sourcing & Procurement",
+      "uid": "fe8d8e5f-570e-4f66-87d5-600ca8468131",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": true,
+      "offerings": [
+        "Transition to the New Network"
+      ],
+      "links": {
+        "Asset URL": "https://accentureoperations.invisionapp.com/console/share/CAVUKEP2Z9F",
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_7dan88ee"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/stSvCY8QTAymplpEPdHxuG/Procurement---HA?type=design&node-id=597-29646&t=dCMcqgYRmrTf68PE-1&scaling=scale-down-width&page-id=0%3A1&starting-point-node-id=479%3A26022&hide-ui=1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/7ccdcc5b-4457-459a-a4b5-fc4448c35006",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/5e4e4c0a-1e7b-4b60-a917-1ea7132e35be",
+        "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/Ef6aEZ64pixIgjHHxtK8SxwB876oZiLWqCQsdknX5JfD5g?e=q4bTlS&CID=1C7AFDD2-0E9C-4C4F-9925-E47BDAE52CC1&wdLOR=cD0E51314-A743-4B1D-98F5-79EE669956E6"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "robert.g.korbeck.jr@accenture.com",
+        "poc": "lee.m.geller@accenture.com;oana.e.cozianu@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

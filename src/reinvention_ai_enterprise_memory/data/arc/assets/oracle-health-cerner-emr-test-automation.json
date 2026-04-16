@@ -1,0 +1,55 @@
+{
+  "name": "Oracle Health - Cerner EMR Test Automation",
+  "slug": "oracle-health-cerner-emr-test-automation",
+  "em_slug": "oracle-health-cerner-emr-test-automation",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/01a93889-e5d5-4b0e-8306-1435943e115d"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_6acqd6hc"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_79n7zedk"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Cost Savings: While initial setup might require investment, automated testing can lead to significant long-term client cost savings due to reduced manual testing efforts.",
+    "Regression Testing: Automated tests can easily be rerun whenever there are code changes, ensuring that new updates don't introduce previously fixed bugs.",
+    "Scalability: Automated tests can handle a large number of test cases simultaneously, making them suitable for projects of various sizes.",
+    "Quality Improvement: By catching bugs early and consistently, automated tests contribute to an overall improvement in implementation quality.",
+    "Reusability: Test scripts can be localized, reused across different projects, saving time and effort in creating new test cases.",
+    "Improved Efficiency: Automated tests execute faster and more consistently than manual tests, leading to quicker feedback on the software's quality.",
+    "Increased Test Coverage: Automated tests can cover a wide range of scenarios and edge cases that might be impractical to test manually."
+  ],
+  "description": {
+    "description": "An extensive Oracle Health (Cerner) EMR test script library and Tricentis Tosca application configurations to quickly standup and perform client automated testing (unit, regression, integrated, etc). ",
+    "short_description": "Oracle Health (Cerner) EMR Test Script Library and Tricentis Tosca Configuration for Automated Testing ",
+    "use_case": "<p><span style=\"color:rgb(55,65,81);\">A healthcare organization looking to efficiently test their Oracle Health (Cerner) electronic medical record (EMR) implementation while facing budget constraints and a shortage of skilled testing resources. By adopting Tricentis Tosca, they can achieve remarkable results: accelerated testing cycles by automating test cases, reduced costs associated with manual testing, improved test coverage by simulating diverse patient scenarios, and effectively addressed the shortage of skilled testers through Tosca's scriptless automation, enabling domain experts to actively participate in testing. This strategic implementation empowered the organization to ensure a seamless EMR integration, optimize patient data workflows, and maintain compliance with healthcare standards, all while overcoming resource limitations. To support Cerner EMR upgrades and updates, Tosca can be used to perform regression testing to ensure bugs and issues are resolved prior to release.&nbsp;</span></p>"
+  },
+  "contacts": {
+    "owner": "r.paul.nickel.ii@accenture.com",
+    "poc": "aarti.a.iyer@accenture.com;april.l.truelove@accenture.com;nicholas.yu@accenture.com;pankhudi.jain@accenture.com;rakesh.bg@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "1995ddb5-5b15-4ffd-9b96-6a08f64ed6b1"
+  }
+}

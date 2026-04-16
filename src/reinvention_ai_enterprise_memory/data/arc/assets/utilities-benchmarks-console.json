@@ -1,0 +1,45 @@
+{
+  "name": "Utilities Benchmarks Console",
+  "slug": "utilities-benchmarks-console",
+  "em_slug": "utilities-benchmarks-console",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/utilities-benchmark/#/home"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/715105a1-02f4-4cbf-954c-fbd44ff29a4a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Explore Utilities benchmarks spanning transmission and distribution, including grid resilience, outages, operating expenses and more.",
+    "Assess KPIs aligned to key business pillars and levers, mapped across comprehensive value trees.",
+    "Leverage ready-to-use, industry-backed data to accelerate insight-led client conversations, driving value-based sales engagements and delivery excellence.",
+    "Examine year-over-year trends and quartile placement for utility organizations, supporting in-depth peer analysis."
+  ],
+  "description": {
+    "description": "Utilities Benchmarks console is an industry-leading asset designed to help practitioners deliver data-driven insights across the Utilities value chain. With access to 28 unique Transmission & Distribution (T&D) KPIs for 38 North American Utilities companies, and 46 Customer Experience Management KPIs for NA and EU, the platform offers a robust foundation for benchmarking financial, operational, and customer service performance for Utility industry. _x000D_\nThe platform helps clients benchmark their financial, operational, and customer service performance against industry peers - supporting initiatives to reduce operating costs, enhance grid reliability, and optimize network utilization. It also offers visibility into customer-facing metrics to improve service quality and operational efficiency._x000D_\n_x000D_\nPractitioners can use the tool to drive insight-led conversations, identify performance gaps, and inform strategic decisions during engagements._x000D_\n",
+    "short_description": "Industry leading Utilities benchmarking portal, provides T&D and Customer Experience KPIs and metrics to enable our practitioners to deliver data rich insights and intelligence led narratives for client engagements.",
+    "use_case": "<p><span style=\"color:black;\">Business Case, Value Discovery, Roadmap, Process Value, Capability Assessment, Origination</span></p>"
+  },
+  "contacts": {
+    "owner": "s.macphail@accenture.com",
+    "poc": "abhishek.ch@accenture.com;ganesh.ullal.nayak@accenture.com;krishnaprasad.a.rao@accenture.com;praveen.sammetla@accenture.com;ritika.kalra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "customer-experience-reinvention-for-energy-retail"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Data & Benchmarks",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "75649464-4098-47a2-8507-0a84bf6dc12d"
+  }
+}

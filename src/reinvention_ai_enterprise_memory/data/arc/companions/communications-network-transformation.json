@@ -1,0 +1,592 @@
+{
+  "slug": "communications-network-transformation",
+  "name": "Communications Network Transformation",
+  "uid": "b7584a18-ba48-4f07-b079-8b67862b81ae",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/b7584a18-ba48-4f07-b079-8b67862b81ae/preview-briefcase?mode=reader",
+  "last_modified": "2023-09-11",
+  "journey_title": "5G Cloud Network Transformation Asset-led Journey",
+  "industries": [
+    "Comms & Media",
+    "Cross Industry",
+    "Energy",
+    "High Tech",
+    "Natural Resources",
+    "Public Service",
+    "Software & Platforms",
+    "Utilities"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Network Agility",
+    "Network Efficiency",
+    "Network Monetization"
+  ],
+  "experts": [
+    "ian.storer@accenture.com",
+    "indranil.choudhuri@accenture.com",
+    "michael.wennesheimer@accenture.com",
+    "vincenzo.candido@accenture.com",
+    "darjusch.refghi@accenture.com",
+    "asli.yilmaz@accenture.com",
+    "pedro.simao@accenture.com",
+    "luca.valsecchi@accenture.com",
+    "m.abdelhamid@accenture.com",
+    "andrew.t.costello@accenture.com",
+    "fabio.simone@accenture.com",
+    "sarah.h.hwang@accenture.com",
+    "pedro.a.cunha@accenture.com",
+    "m.schwab@accenture.com",
+    "ilidio.aguia@accenture.com",
+    "kevin.e.kapich@accenture.com",
+    "yacine.atroune@accenture.com",
+    "renan.augusto.campos@accenture.com",
+    "akhil.jhingan@accenture.com",
+    "somanshu.mallan@accenture.com",
+    "marcus.brunner@accenture.com",
+    "hakan.ekmen@accenture.com",
+    "syed.miftahur.rahman@accenture.com",
+    "shailendra.r.kalra@accenture.com",
+    "kunihiro.sakanashi@accenture.com",
+    "sriram.vaithianatha@accenture.com",
+    "stephen.haas@accenture.com",
+    "mukund.r.karegar@accenture.com",
+    "jain.rajeev@accenture.com",
+    "ankit.p.saxena@accenture.com",
+    "behrouz.lotfipour@accenture.com",
+    "luca.moreschini@accenture.com",
+    "f.montanes.gallardo@accenture.com",
+    "wissam.haddad@accenture.com",
+    "takumi.hashimoto@accenture.com",
+    "george.finn@accenture.com",
+    "tim.p.good@accenture.com",
+    "nithyanandan.pd@accenture.com",
+    "guillermo.lozano@accenture.com",
+    "mahmoud.darwish@accenture.com",
+    "chirag.yadav@accenture.com",
+    "allison.m.horn@accenture.com",
+    "t.yorulmaz@accenture.com",
+    "tejas.rao@accenture.com",
+    "caglar.ekmen@accenture.com",
+    "carmelo.cicero@accenture.com",
+    "les.abernethy@accenture.com",
+    "khalid.hanif@accenture.com",
+    "elena.meshkova@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/b7584a18-ba48-4f07-b079-8b67862b81ae/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Intelligent\nNetwork Service Ops – Stage 0 Service Now",
+      "url": "https://kxdocuments.accenture.com/contribution/87466d58-b271-4596-9c25-e912627941d8",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 13,
+    "by_category": {
+      "Foundation Assets": 1,
+      "Solution Specific Assets": 10,
+      "Delivery Platforms": 2
+    },
+    "genai_count": 7,
+    "featured_count": 1
+  },
+  "assets": [
+    {
+      "name": "Comms & Media (C&M) Benchmarks Console",
+      "uid": "e3d18c8a-263c-4c8b-a0ab-e1e18705c898",
+      "category": "Foundation Assets",
+      "sub_category": "Data & Benchmarks",
+      "is_featured": false,
+      "offerings": [
+        "Network Agility"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/d314e8e1-90e4-417a-84a8-8a794bbd55e1"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/comms-and-media-benchmarks/#/home"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/d314e8e1-90e4-417a-84a8-8a794bbd55e1"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "davide.bellini@accenture.com",
+        "poc": "abhishek.ch@accenture.com;akash.pol@accenture.com;rajan.shingari@accenture.com;ritika.kalra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Cloud Native Automation System (CNAS) - Intelligent Network Operations (INO)",
+      "uid": "37f7612a-ce7b-4637-a48c-9da8973419e3",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": false,
+      "offerings": [
+        "Network Efficiency",
+        "Network Monetization"
+      ],
+      "links": {
+        "CNAS Trailer Video": "https://mediaexchange.accenture.com/media/t/1_9bqchv6c"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "cnas-ino-demo.accenture.com",
+            "url": "https://cnas-ino-demo.accenture.com/dashboard"
+          },
+          {
+            "label": "ino-genai-ui.accentureanalytics.com",
+            "url": "https://ino-genai-ui.accentureanalytics.com"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_39mns1i4"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_7maihdcy"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_apsbhykl"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_dxuor7l5"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_hvcq9ev7"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_hvvp0bz8"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tnwd0vx9"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_7ozbnc91"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e1bfe63d-c572-45dd-9e72-c992ebc9dfc6"
+      },
+      "client_stories": [
+        {
+          "client_name": "Multi-tenant QoE management platform for a Telecom Operator",
+          "title": "QoE Management for Mobile Services",
+          "description": "Unify data from network benchmarking and network performance assessment to drive proactive management of the experience of the users with the mobile services and networks around the world. The platform is deployed globally for 20+ countries and 30+ clients",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "luca.valsecchi@accenture.com",
+        "poc": "bojan.rakic@accenture.com;carmelo.cicero@accenture.com;mahmoud.i.habib@accenture.com;nithyanandan.pd@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Network Benchmarking and Engineering Assets (NBE)",
+      "uid": "75ede0da-fc59-4a5c-bce4-94bc0da3f175",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": false,
+      "offerings": [
+        "Network Agility"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_flw2tu9m"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_flw2tu9m"
+          }
+        ],
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/d759e6ca-f110-45a5-a9d1-c46f2ecf32d8"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "aleksandar.miric@accenture.com",
+        "poc": "bojan.rakic@accenture.com;paolo.pasqualucci@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Gen AI-powered 3D Simulator",
+      "uid": "8a162309-d17d-4ca7-8b6a-ba64aa8e0883",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": false,
+      "offerings": [
+        "Network Efficiency"
+      ],
+      "links": {
+        "Demo URL": "https://ts.accenture.com/sites/ThreeUK-GreenNetwork/_layouts/15/stream.aspx?id=%2Fsites%2FThreeUK%2DGreenNetwork%2FShared%20Documents%2FGeneral%2F03%2E%20Deliverables%2FGreen%20Network%2Emov&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E9f3af2d4%2Dfda7%2D4e57%2Dae30%2Ddea0ea7155cf",
+        "GenAI powered 3D Simulator": "https://mediaexchange.accenture.com/media/t/1_tc6vcosd"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_d8j4i2lq"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tc6vcosd"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:b:/r/sites/TelcoImmersiveNetwork/Shared%20Documents/General/Gen%20AI%20powered%203D%20Simulator.pdf?csf=1&web=1&e=jrAiqA"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "aleh.bichel@accenture.com",
+        "poc": "brian.j.smyth@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "TIP Academy upskilling platform",
+      "uid": "c0021fd8-02be-476a-baa2-8fb4a126a413",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": false,
+      "offerings": [
+        "Network Efficiency",
+        "Network Agility"
+      ],
+      "links": {
+        "Demo URL": "https://www.tip.academy/demo",
+        "Stage 0 Deck": "https://www.tip.academy/tip-academy-catalog"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "www.tip.academy",
+            "url": "https://www.tip.academy/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "www.tip.academy",
+            "url": "https://www.tip.academy/demo"
+          }
+        ],
+        "microsite": "https://www.tip.academy/tip-academy-catalog"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "marek.hyla@accenture.com",
+        "poc": "marilena.rivera.luis@accenture.com",
+        "sponsor": "pedro.jeronimo"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Cloud-Native Automation System (CNAS) - Cloud Network Automation and Orchestration (CNAO)",
+      "uid": "d4c9bf06-edd3-4f62-a260-41c333f538d3",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": false,
+      "offerings": [
+        "Network Efficiency",
+        "Network Monetization",
+        "Network Agility"
+      ],
+      "links": {
+        "CNAO Demo": "https://mediaexchange.accenture.com/media/t/1_flw2tu9m",
+        "CNAO Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/ad508df6-b17f-4594-8b07-94a712cdaf87"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "cnao-spirent.devnetopsengineering.com",
+            "url": "https://cnao-spirent.devnetopsengineering.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_flw2tu9m"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/f5fa9831-c588-428d-bc42-87a499bcc116"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "fabio.mammoliti@accenture.com",
+        "poc": "bojan.rakic@accenture.com;nithyanandan.pd@accenture.com;paolo.pasqualucci@accenture.com;veda.annayappa@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Cloud Native Automation System (CNAS)",
+      "uid": "de9b66ad-0402-436a-9e68-a059be6d0419",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": true,
+      "offerings": [
+        "Network Efficiency"
+      ],
+      "links": {
+        "CNAS Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/cc29a05b-a986-4165-a0ab-0543cd0a674e",
+        "Demo Link": "https://mediaexchange.accenture.com/media/t/1_lmrf2jb0"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_lmrf2jb0"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/cc29a05b-a986-4165-a0ab-0543cd0a674e"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bojan.rakic@accenture.com",
+        "poc": "aleksandar.miric@accenture.com;fabio.mammoliti@accenture.com;j.riihijaervi@accenture.com;karim.attia@accenture.com;kumar.k.vikas@accenture.com;luca.valsecchi@accenture.com;mahmoud.i.habib@accenture.com;mojtaba.eshraghi@accenture.com;nithyanandan.pd@accenture.com;paolo.pasqualucci@accenture.com;shiben.das@accenture.com;s.sarita.mishra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Cloud-Native Automation System (CNAS) - Smart Network Planning and Deployment",
+      "uid": "ee67d27a-d3f8-423c-8270-bd659c8db446",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": false,
+      "offerings": [
+        "Network Efficiency",
+        "Network Agility"
+      ],
+      "links": {
+        "CNAS Demo URL": "https://mediaexchange.accenture.com/media/t/1_flw2tu9m",
+        "CNAS Stage 0": "https://kxdocuments.accenture.com/contribution/ad508df6-b17f-4594-8b07-94a712cdaf87"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/565f5fff-a57a-4f16-a397-3067ef7aae16"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/bed77d83-326b-4802-992c-faeb9bafd9fc"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_rezoavlf"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/16d0fe6a-5887-47e9-bb23-42376a481c42"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "karim.attia@accenture.com",
+        "poc": "bojan.rakic@accenture.com;ettore.moroni@accenture.com;nithyanandan.pd@accenture.com;paolo.pasqualucci@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AI Refinery",
+      "uid": "16ab21d5-7be5-44d7-8e0d-6b1d6ccccf52",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Network Efficiency"
+      ],
+      "links": {
+        "NOC Jumpstarter Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/9d5103cb-4a60-418e-8cb5-7d42caac6934",
+        "NOC Workbench Access Link": "https://reinventionconsole-art-demo.accenture.com/digitaltwin/8c382ace-9326-4676-b1fa-524476cf9670"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "airefinery.accenture.com",
+            "url": "https://airefinery.accenture.com/#/home"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/be7db381-164f-453a-9045-7ba6ecd6479a",
+        "additional_docs": "https://collections.accenture.com/collections/4924b239-78e0-46d5-b6f0-6907c60fed7d"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "radhai.sivaraman@accenture.com",
+        "poc": "betty.n.yu@accenture.com;donna.lewin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Green Software Suite",
+      "uid": "00835648-9067-4c40-9652-d821ecf23a74",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Network Efficiency"
+      ],
+      "links": {},
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/contribution/dbe743f5-f153-4d5f-b173-47169d89caee",
+        "press_release": "https://kxdocuments.accenture.com/Contribution/097c97f6-bee7-4c01-9473-b4041c2943f0",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/a92cc42d-1bfe-4e50-bed9-d25b1d92f263"
+      },
+      "client_stories": [
+        {
+          "client_name": "Embedding Green AMS",
+          "title": "Internal",
+          "description": "Embedding Green AMS in one of the largest metal and mining company",
+          "url": "https://kxdocuments.accenture.com/contribution/6892b08f-a131-4245-9e45-bf905e08616b"
+        },
+        {
+          "client_name": "Green User Experience Delivery",
+          "title": "External Restricted",
+          "description": "The necessity of digital presence leads to huge sustainability implications – for instance, annual interactions just with the top 100 websites lead to emissions equal to those produced by half a million gasoline-powered passenger vehicles.",
+          "url": "https://kxdocuments.accenture.com/contribution/c40af414-cf10-4176-93ee-2d6924da164a"
+        }
+      ],
+      "contacts": {
+        "owner": "naveen.balani@accenture.com",
+        "poc": "sunanda.mitra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Network Efficiency"
+      ],
+      "links": {
+        "Transformation GPS Demo URL": "https://mediaexchange.accenture.com/media/t/1_uymsz249"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Governance",
+      "uid": "66b8e51b-c4e4-4202-91a0-f558da296420",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Network Efficiency"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_m905jp6z",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/cc2e6742-bb76-4c9c-8175-62a4bc5ca1b0"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_m905jp6z"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/cc2e6742-bb76-4c9c-8175-62a4bc5ca1b0",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/5ae35941-3c1c-4c1f-86d3-3310769b1cfa"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "komal.a.saini@accenture.com",
+        "poc": "amit.du.singh@accenture.com;subodh.kumar.sarangi@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Network",
+      "uid": "b31c9e77-51a3-482b-bb01-3edd09350394",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Network Efficiency"
+      ],
+      "links": {
+        "Demo URL": "https://www.figma.com/proto/XF1638cEWCZbzZe8Db4lao/Network-demo?node-id=338-57997&node-type=frame&t=XBsE2zoVre9Etjtv-8&scaling=scale-down-width&content-scaling=fixed&page-id=338%3A57996&starting-point-node-id=338%3A57997&hide-ui=1",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/7f017420-5b7e-4c58-b7d7-a2a44ce4597b"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_3590pxuh"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_a3cpip5u"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/XF1638cEWCZbzZe8Db4lao/Network-demo?node-id=338-57997&node-type=frame&t=XBsE2zoVre9Etjtv-8&scaling=scale-down-width&content-scaling=fixed&page-id=338%3A57996&starting-point-node-id=338%3A57997&hide-ui=1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/7f017420-5b7e-4c58-b7d7-a2a44ce4597b",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/765e49af-410d-430f-bd38-318c3b758b62"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bhairab.hazarika@accenture.com",
+        "poc": "gaurav.khohal@accenture.com;mini.sreedhar.nair@accenture.com;shiben.das@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

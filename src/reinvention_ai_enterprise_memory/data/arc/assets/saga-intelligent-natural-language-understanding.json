@@ -1,0 +1,48 @@
+{
+  "name": "SAGA - Intelligent Natural Language Understanding",
+  "slug": "saga-intelligent-natural-language-understanding",
+  "em_slug": "saga-intelligent-natural-language-understanding",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "acn-jirasca.atlassian.net",
+        "url": "https://acn-jirasca.atlassian.net/wiki/spaces/saga131/overview"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ks2m4gzy"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/dffcf338-1b32-423d-8b37-1bee771c9964"
+  },
+  "client_stories": [],
+  "benefits": [
+    "•\tMinimize the cost of NLP pipeline development and its maintenance._x000D_\n•\tNot limited to 1 single model/algorithm, multiple models can work together on the same text._x000D_\n•\tBusinesses can use their business specific language VS using a generic Cloud NLP solution."
+  ],
+  "description": {
+    "description": "Saga is a comprehensive, easy-to-use middleware for maintainable and scalable Natural Language Understanding. It has automated pipeline construction, state-of-the-art handling of language ambiguity, integrated machine learning and business-friendly user interfaces for creating and maintaining language models at a reasonable cost.  Saga acts as an orchestrator of multiple NLP algorithms that come out-of-the-box and custom Python models thanks to its integration with the Python Bridge server.",
+    "short_description": "Saga is a comprehensive, easy-to-use middleware for maintainable and scalable Natural Language Understanding",
+    "use_case": "<p>Saga is used by our customers to implement solutions like:</p><ul><li>Entity (products, domain specific terms, etc.) extraction</li><li>PII (names, credit card, health, geographical information, etc.) detection</li><li>Document classification</li><li>Synonym expansion at query time</li><li>Semantic search support</li><li>Question answering systems.</li><li>Intelligent FAQ implementation</li><li>Analytics on unstructured content</li></ul>"
+  },
+  "contacts": {
+    "owner": "paul.e.nelson@accenture.com",
+    "poc": "david.wiggin@accenture.com;luis.soler.martinez@accenture.com;maynor.alvarado@accenture.com;ronny.ortega.ugalde@accenture.com;tonmoy.kumar.maiti@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "advanced-ai"
+  ],
+  "metadata": {
+    "platform": "Applied Intelligence Platform",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "7f64222c-500a-47cb-b619-be6952c4d6b3"
+  }
+}

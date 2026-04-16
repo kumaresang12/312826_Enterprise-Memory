@@ -1,0 +1,52 @@
+{
+  "name": "New Energy Services For Utilities",
+  "slug": "new-energy-services-for-utilities",
+  "em_slug": "new-energy-services-for-utilities",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "10.178.162.75",
+        "url": "https://10.178.162.75/newEnergyPlatformNew/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/ATCIIndustry/Shared%20Documents/Forms/AllItems.aspx?FolderCTID=0x012000576C0840971838419658D1FFB51435F9&id=%2Fsites%2FATCIIndustry%2FShared%20Documents%2FGeneral%2FTechnology%20Services%20Industry%20Offerings%2FRES%2FNew%20Energy%20Retail%20Platform%2FRES%20portal%20Updates%5FNew%20Energy%20Platform%20Demo%20V4%2Emp4&parent=%2Fsites%2FATCIIndustry%2FShared%20Documents%2FGeneral%2FTechnology%20Services%20Industry%20Offerings%2FRES%2FNew%20Energy%20Retail%20Platform"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:b:/s/ATCIIndustry/EdJ3C-EBKSVMmC4JqHhPsnQBJrb8KUo5VBLUuxUEYQZAcg?e=gLHgNs"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Lower Internal Costs (e.g. administrative, transactional, _x000D_\nfinancial)",
+    "Lower External Transaction Costs (e.g. making markets _x000D_\nmore efficient)",
+    "Increase customer retention & satisfaction by 25-30%",
+    "Improved Working Capital (e.g. quicker settlements for _x000D_\nmarket transactions)",
+    "Faster product launches - from 20 days to 11 days"
+  ],
+  "description": {
+    "description": "A platform to enable Utilities to meet the new age consumers expectations, as well provide them with non-commodity services, thus creating new revenue streams for Utilities. The platform equips a producing customer with relevant insights on her energy profile, allowing her to trade energy using blockchain based energy marketplace and to opt for non-Commodity services such as Smart Home services, Insurance, Loans, Maintenance services for HVAC, Solar Rooftop maintenance and lease etc. ​_x000D_\n",
+    "short_description": "Platform enable Utilities to meet the new age consumers expectations, by providing them with non-commodity services, creating new streams of revenue. It equips customer with insights on energy profile, allowing them to trade energy using Blockchain.",
+    "use_case": "<p>UseCases&nbsp;<br><strong>1. Peer-to-Peer Energy Trading</strong><br>•<span style=\"color:black;\">Provide a market clearinghouse for small DER-related energy transactions resulting from significant DER penetration, allowing users to buy/sell electricity&nbsp;</span></p><p>•<span style=\"color:black;\">Further, it can also allow devices to automatically respond to local conditions on the distribution grid in real time, engaging in two-way price negotiation based on a combination of user preferences and grid needs</span></p><p><br><strong>2. Retail Switching &amp; Retail Market Settlements</strong><br>•<span style=\"color:black;\">Facilitating the process of switching a customer’s retail energy provider (e.g. based on price signals), including validation and fulfillment</span></p><p><strong>3. Payment &amp; Currencies&nbsp;</strong><br>•<span style=\"color:black;\">Utilities and third parties can use cryptographic identities on the blockchain to manage payment processing, meter control, settlement of pre-paid meters, etc. (e.g. Real-Time Billing)</span></p><p>•<span style=\"color:black;\">Renewable cryptocurrencies (e.g. SolarCoin) apply blockchain to incentivize solar electricity generation, like frequent flyer miles</span></p><p><strong>4. DER &amp; Smart Home Management</strong><br>•<span style=\"color:black;\">Allow demand response aggregators (i.e., utilities and third parties) to use secure smart contracts to conduct aggregation, real-time measurement and verification (M&amp;V), settlement, and trading for energy efficiency and demand response programs</span></p><p>•<span style=\"color:black;\">Enable IoT appliances to manage their own consumption, and communicate with other devices &amp; providers to perform maintenance &amp; self-service</span></p><p><strong>5. Electric Vehicle Management</strong><br>•<span style=\"color:black;\">Provides pre booking of charging stations and gives access to&nbsp;other charging services like battery Swapping etc.</span></p>"
+  },
+  "contacts": {
+    "owner": "prashant.karpe@accenture.com",
+    "poc": "akash.dave@accenture.com;kshama.m.joshi@accenture.com;sanjay.rawat@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "utilities-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "Applied Intelligence Platform",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "0389919d-8d87-405b-aaa9-634a53cb8dc0"
+  }
+}

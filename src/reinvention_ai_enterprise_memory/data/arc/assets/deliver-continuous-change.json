@@ -1,0 +1,46 @@
+{
+  "name": "Deliver Continuous Change",
+  "slug": "deliver-continuous-change",
+  "em_slug": "deliver-continuous-change",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/collections/02be6333-98a6-4b07-8e9e-776ec66a0ed9"
+      },
+      {
+        "label": "Reinvention Console",
+        "url": "https://reinventionconsole.accenture.com/change/landing"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Provides multilingual support",
+    "Enables practitioners to stay aligned to Accenture methods, best practices, and templates, driving consistency across teams",
+    "Supports multiple formats types, including customization options, for communications and learning materials.",
+    "Reduces human effort to draft communications, learning materials, change strategies, and summarize stakeholder interview insights"
+  ],
+  "description": {
+    "description": "Deliver Continuous Change leverages user-uploaded context documents and Accenture’s change methods to generate content. _x000D_\n_x000D_\nKey Modules:_x000D_\n_x000D_\nCreate and Translate a Communication:_x000D_\n1. Produces diverse communication formats, including emails, blog posts, and LinkedIn posts_x000D_\n2. Supports user-defined communication format types for customized content creation_x000D_\n3. Facilitates multilingual communication generation_x000D_\n_x000D_\nCreate and Translate Learning:_x000D_\n1. Produces a comprehensive set of learning resources, such as Standard Operating Procedures, learning course outlines, detailed course designs, quizzes, and job aids_x000D_\n2.Enables multilingual learning material generation_x000D_\n_x000D_\nCreate Change Strategy:_x000D_\n1. Produces a change strategy blueprint that ties back to Accenture’s change methods_x000D_\n_x000D_\nSynthesize Interview Insights: _x000D_\n1. Distills common themes, takeaways, and verbatims from up to 30 stakeholder interviews into one comprehensive summary",
+    "short_description": "Deliver Continuous Change on the Reinvention Console is a set of generative AI capabilities, aligned to our change method, that enable practitioners to produce common change deliverables and documents with reduced time and effort. ",
+    "use_case": "<p>Platform Change is used to create&nbsp;</p><ol><li>Communications in multiple formats such as emails, blog posts, LinkedIn posts, as well as custom formats</li><li>Training materials such as Standard Operating Procedures, training course outlines, detailed course designs, quizzes, and job aids&nbsp;</li><li>Change Strategy blueprint</li><li>Synthesized insights and themes from stakeholder interviews</li><li>This tool will also be used for client deliverables and demo purposes.&nbsp;</li></ol>"
+  },
+  "contacts": {
+    "owner": "brian.k.payne@accenture.com",
+    "poc": "brian.j.mcternan@accenture.com;eric.w.taxeras@accenture.com;gunjan.chawla.patel@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "94501a24-dce7-4b50-9bde-bfaa4db8bf2c"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Automotive Assessment",
+  "slug": "automotive-assessment",
+  "em_slug": "automotive-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1luOXRyS0tPdDY3UlJOSFd6V2p2L1BIN0tqNzhuRXhxMHRXMzQ9"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Benchmark automotive clients on their industry capability maturity"
+  ],
+  "description": {
+    "description": "This assessments is targeted at automotive industry clients and helps gauge their level of tech maturity.",
+    "short_description": "Industry capability maturity assessment for the automotive industry",
+    "use_case": "Benchmark automotive clients on their industry capability maturity from a technology perspective."
+  },
+  "contacts": {
+    "owner": "abhishek.venkata@accenture.com",
+    "poc": "n.madangopalan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "39d77fc4-fb6e-4fda-b37a-eca0e760be79"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Design to Margin (DTM) Assessment",
+  "slug": "design-to-margin-dtm-assessment",
+  "em_slug": "design-to-margin-dtm-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa01HejRXV2Q3MXV4Uy9id0FiNGVscHNEYVBzZzR1VGdRPT0="
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/478695f5-2251-4685-9f7a-168fcc843a32"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/478695f5-2251-4685-9f7a-168fcc843a32"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Designed to margin is a mindset and set of capabilities for better decisions at the intersection of innovation, pricing, and operational costs. Many companies excel in these areas individually but struggle to make quick, effective decisions at their intersection. Designed to margin integrates these elements to create sufficient business margin."
+  ],
+  "description": {
+    "description": "Design to Margin (DTM) is an overall strategic mindset at the intersection of Innovation, Pricing and Operations_x000D_\nLeaders are embracing a cross functional mindset and leveraging digital with advanced analytics to make efficient, agile and profitable decisions at the intersection of Innovation, Pricing and Operations…we call this Design to Margin",
+    "short_description": "Design to Margin (DTM) is an overall strategic mindset at the intersection of Innovation, Pricing and Operations.",
+    "use_case": "<p>Who is it meant for: It is meant for Business Leads and Excellence Leads. <span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">Leaders are embracing a cross functional mindset and leveraging digital with advanced analytics to make efficient, agile and profitable decisions at the intersection of Innovation, Pricing and Operations…we call this Design to Margin</span></p>"
+  },
+  "contacts": {
+    "owner": "mark.lander@accenture.com",
+    "poc": "badia.dandana@accenture.com;christian.kohlschein@accenture.com;g.a.manikumar@accenture.com;max.haberstroh@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "accb5501-3ebf-4998-95a5-57ca1e9b251b"
+  }
+}

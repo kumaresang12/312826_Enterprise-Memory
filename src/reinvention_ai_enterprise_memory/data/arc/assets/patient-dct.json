@@ -1,0 +1,52 @@
+{
+  "name": "Patient DCT",
+  "slug": "patient-dct",
+  "em_slug": "patient-dct",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/us-en/services/life-sciences/intient-patient-platform"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/bbe0d0f4-04d2-4099-b400-aa29984a8abd",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/345c5ca7-d753-4f84-8bd7-24ac662443d3"
+  },
+  "client_stories": [
+    {
+      "client_name": "Roche",
+      "title": "DCT",
+      "description": "Connected Care Program - Connecting the patient to their care team by enabling end-to-end platform for a digital diabetes ecosystem.",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Reduce patient dropout from clinical trial due to lack of engagement.",
+    "Patient DCT enables the use of traditional and novel patient data sources, to drive deeper patient insights that can drive interventions for improved care, such as improved risk stratification and increased personalization.",
+    "Patient DCT provides a globally secure, validated, compliant platform to manage patient data and enable enterprise level, regulated digital health solutions to go from pilot to scale at speed"
+  ],
+  "description": {
+    "description": "INTIENT's solution for Patient Engagement in Decentralized Clinical Trials (DCT) and Digital Health integrates multiple vendor solutions into a \"single pane of glass\" for patients, site personnel, manufacturers and sponsors.  INTIENT Patient DCT includes a mobile application for patients/caregivers, a portal for site personnel, and a portal for sponsors - all to streamline the interactions among these stakeholders in a clinical trial or for commercial products.",
+    "short_description": "INTIENT's solution for Patient Engagement in Decentralized Clinical Trials  (DCT) and Digital Health, improving engagement for all stakeholders - patients, site personnel, manufacturers and sponsors.",
+    "use_case": "<p>Patient DCT use cases: Roche, Global Pharma: Connected Care Program (Connecting the patient to their care team by enabling end-to-end platform for a digital diabetes ecosystem.) Quil, Digital Health Provider: Remote Home Care (Providing in-home care for aging patients with remote monitoring and immersive patient digital engagement.) Orexo, Major Pharma - Patient Experience Portal (Launching a patient support website to complement eCommerce for patients to access products.)</p><p>Customers use Patient DCT capabilities to set up a unique experience for patients and caregivers that support their journey through a clinical trial and provide site personnel a streamlined way to manage this engagement. INTIENT has been integrated with several third-party vendors to consolidate patient facing touchpoints such as trial consent documentation and trial participation reimbursement into a single mobile application. This application also enables patients to get a better understanding of what to expect during the trial through educational materials, obtain insight into upcoming visits in order to prepare for them, and to answer surveys being administered by the site or sponsor. All of this combines to provide patients the information that they need at the right time to feel supported in the clinical trial, improving their engagement and likelihood of staying on the trial.</p>"
+  },
+  "contacts": {
+    "owner": "john.nguyen@accenture.com",
+    "poc": "ashley.lee@accenture.com;david.wiggin@accenture.com;divya.parambath@accenture.com;lee.humphreys@accenture.com;margaret.p.b.burns@accenture.com;shilpa.shailendra@accenture.com;thomas.g.honahan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "accelerate-clinical-solution"
+  ],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "c623f91f-9ed3-496a-a97d-90742b56a199"
+  }
+}

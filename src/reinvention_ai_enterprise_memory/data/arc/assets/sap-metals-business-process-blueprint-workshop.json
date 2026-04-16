@@ -1,0 +1,45 @@
+{
+  "name": "SAP Metals Business Process Blueprint Workshop",
+  "slug": "sap-metals-business-process-blueprint-workshop",
+  "em_slug": "sap-metals-business-process-blueprint-workshop",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/Scenario.aspx?segmentid=82&techid=10003&type=2&tabmodulename=Asset%20Management"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_2zh4c9ns"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Helps end users to understands how solution could look like_x000D_\nProvides Project scope _x000D_\nReview and discuss the current business processes_x000D_\nHelps to define all the critical success factors and key performance indicator"
+  ],
+  "description": {
+    "description": "The business blueprinting primarily focuses on understanding, authenticating and documenting project scope, specifications and the future to-be solution in its objective conceptuality and practicality. ",
+    "short_description": "The business blueprinting primarily focuses on understanding, authenticating and documenting project scope, specifications and the future to-be solution in its objective conceptuality and practicality.",
+    "use_case": "Business blueprint workshop documents having client specific requirements discussions and outcomes"
+  },
+  "contacts": {
+    "owner": "setty.srinivas@accenture.com",
+    "poc": "harika.vadrevu@accenture.com;neethi.moncy@accenture.com",
+    "sponsor": "paula.j.clark"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "46626d8a-29ee-4368-baae-7136dae2b016"
+  }
+}

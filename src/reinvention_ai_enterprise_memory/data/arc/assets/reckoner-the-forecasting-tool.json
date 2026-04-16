@@ -1,0 +1,47 @@
+{
+  "name": "Reckoner The Forecasting Tool",
+  "slug": "reckoner-the-forecasting-tool",
+  "em_slug": "reckoner-the-forecasting-tool",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ccsuite-reckoner.accenture.com",
+        "url": "https://ccsuite-reckoner.accenture.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_3xpy0b2d"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/4b8ac462-d4b1-4dc6-aae9-c0b27c4b613c"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Improvement in forecaster efficiency",
+    "Improvement in forecast accuracy"
+  ],
+  "description": {
+    "description": "Tool is also embedded with ensemble approach to deliver forecast for the business needs with greater accuracy. Several models at your disposal with an ease to get extract on forecast numbers with a best fit model output. It’s an adaptive tool where naïve user/newbie can generate forecast reports effectively.",
+    "short_description": "A web-based forecasting tool comprises of many advanced time series forecasting techniques, sophisticated outlier management approach and visualization features",
+    "use_case": "<p><span style=\"color:hsl(240,75%,60%);\"><strong>Profile</strong></span></p><ul><li>One of the leading telecom company in UK with around 47 million customers and support 30 million calls per year and 6.5 million chats per year.</li><li>Supporting Channels – Voice, Chat and email</li><li>No of LOBs supported - 4</li></ul><p><span style=\"color:hsl(240,75%,60%);\"><strong>Challenges</strong></span></p><ul><li>Manual coding for Model building separately for the &nbsp;different time series algorithms</li><li>It’s a Tedious job to customize the parameters for fine tuning the accuracy</li><li>This approach was not stable enough to provide accurate forecast results and accuracy used to be less than 77</li></ul><p><span style=\"color:hsl(240,75%,60%);\"><strong>Solution</strong></span></p><ul><li>Automated tool with 7 advanced time series techniques to generate the forecast</li><li>Model tab gives the accuracy of all the models at once, which helps to choose the best fit model for forecast</li><li>Parameter selection is automated, and user can alter the parameters to fine tune the accuracy</li></ul><p><span style=\"color:hsl(240,75%,60%);\"><strong>Benefits</strong></span></p><ul><li>Automated outlier management helps to normalize the data</li><li>For the past 6 months on an average accuracy is more than 88%.</li></ul><p>&nbsp;</p><p>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "monisha.baby@accenture.com",
+    "poc": "ruptapash.roy@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "e81eb946-460f-4c97-8327-3a6901942f08"
+  }
+}

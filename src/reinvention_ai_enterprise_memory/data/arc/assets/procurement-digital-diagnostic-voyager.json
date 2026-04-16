@@ -1,0 +1,50 @@
+{
+  "name": "Procurement Digital Diagnostic (Voyager)",
+  "slug": "procurement-digital-diagnostic-voyager",
+  "em_slug": "procurement-digital-diagnostic-voyager",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabEU5KzlUQUl1MUQxa0JOSFRiczJoTWx0YzlHZS91dTQvb1M4cTA9"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/bb200fc4-46fa-421b-9eb5-88793bd4cd15"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/bb200fc4-46fa-421b-9eb5-88793bd4cd15"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Help our clients discover, review and assess relevant strategies for enhancing their Digital Procurement maturity as well as any third-party solutions",
+    "Helps clients build digital journeys and roadmaps based on the client’s specific maturity and needs"
+  ],
+  "description": {
+    "description": "The Procurement Voyager Survey allows participants to Self-Assess their Digital Procurement maturity along a continuum of 13 key Procurement Capabilities. The survey’s outputs will act as a guide to help our clients discover, review and assess relevant strategies for enhancing their Digital Procurement maturity as well as any third-party solutions. The survey is ultimately used as one of many inputs to inform a client workshop to build digital journeys and roadmaps based on the client’s specific maturity and needs._x000D_\nThe survey is used as a starting point when evaluating a client’s level of digital Procurement maturity and covers both the Procurement function as well as Business stakeholders. _x000D_\nWho is it meant for?_x000D_\nProcurement Practitioners_x000D_\nBusiness Leads_x000D_\nCapital projects",
+    "short_description": "The Procurement Voyager Survey allows participants to Self-Assess their Digital Procurement maturity across 13 key Procurement Capabilities to help clients discover, review and assess relevant strategies for enhancing Digital Procurement maturity.",
+    "use_case": "The survey is used as a starting point when evaluating a client’s level of digital Procurement maturity and covers both the Procurement function as well as Business stakeholders."
+  },
+  "contacts": {
+    "owner": "steve.m.king@accenture.com",
+    "poc": "erin.j.fogarty@accenture.com;neeraj.bajaj@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "indirect-spend-management",
+    "life-sciences-operations-resilience"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "96871b5b-6ce8-4476-99ef-393c6361b49c"
+  }
+}

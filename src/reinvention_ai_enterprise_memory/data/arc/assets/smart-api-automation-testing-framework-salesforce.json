@@ -1,0 +1,30 @@
+{
+  "name": "Smart API Automation Testing Framework (Salesforce)",
+  "slug": "smart-api-automation-testing-framework-salesforce",
+  "em_slug": "smart-api-automation-testing-framework-salesforce",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Smart API Automation framework is a solution for testing Rest APIs as a part of single or selective run, with user providing input data in an excel sheet.  Based on KARATE framework which is an open source testing tool and follows Gherkin syntax. It allows for parallel execution of test cases enhanced performance. It reduces API testing time by 90% by speeding test suite preparation and execution time to mins. ",
+    "short_description": "Smart API Automation framework is a solution for testing Rest API's as a part of single or selective run.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "raj.s.kamal@accenture.com",
+    "poc": "akhilesh.sks@accenture.com;subhash.vallabhaneni@accenture.com;swamy.a.v.s@accenture.com;tushar.khushal.lakhe@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "0da3da09-d6f0-471d-88b2-2b53cd9fa181"
+  }
+}

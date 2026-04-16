@@ -1,0 +1,36 @@
+{
+  "name": "Connected Mine",
+  "slug": "connected-mine",
+  "em_slug": "connected-mine",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/2ec46936-8196-46a5-b75a-9cc45f13205b"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Improvement in operational performance of the mine",
+    "Reduction in safety incidents",
+    "Real-time holistic view of mining operations, presented in a clear and insightful way"
+  ],
+  "description": {
+    "description": "Cloud-based platform that aggregates data from various types of data sources, runs analytics, distributes alerts, and determine actionable insights and delivers a real-time holistic view of mining operations, presented via mobile devices _x000D_\n",
+    "short_description": "Cloud-based platform that aggregates data from various types of data sources, runs analytics, distributes alerts, and determine actionable insights and delivers a real-time holistic view of mining operations, presented via mobile devices _x000D_\n",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "nasiruddin.mohammad@accenture.com",
+    "poc": "sangeeta.sadhu@accenture.com;sk.md.fazal.elahi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "4b90e56c-4c68-4e45-8316-cab2fd07f1bc"
+  }
+}

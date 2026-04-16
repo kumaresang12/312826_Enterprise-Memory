@@ -1,0 +1,43 @@
+{
+  "name": "Digital Permitting Solution",
+  "slug": "digital-permitting-solution",
+  "em_slug": "digital-permitting-solution",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/33796542-3e45-434c-9d8c-046e37d20df3"
+      },
+      {
+        "label": "windeurope.org",
+        "url": "https://windeurope.org/easypermits/"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increase the administrative efficiency and accelerate the permitting process for renewable energy projects."
+  ],
+  "description": {
+    "description": "An E2E permitting process solution powered by AWS services, which enables officers at the local, regional and national permit granting agencies to efficiently process applications of developing and constructing wind projects increasing transparency, accuracy and efficiency. _x000D_\n- Web-based solution that automates manual tasks, has smart search, and insights to increase productivity and reduce error. _x000D_\n- Digital one-stop-shop to collect, manage, and process all of the permitting documents across different project phases _x000D_\n- Collaboration across stakeholders to generate notifications._x000D_\n",
+    "short_description": "An innovative digital solution to progress an industry-wide problem to permitting with an aim to accelerate the public permitting process._x000D_\n",
+    "use_case": "<p>Most of our utility and T&amp;D clients is frustrated by delays in the permitting process in the EU member states. As of 2021, 81% of the wind project pipeline was stuck in the permitting phase making project economics unsavory and countries missing renewables targets. All due to manual, inefficient processes at understaffed permit-granting authorities.</p><p>Inefficiencies in the administrative process for permitting new projects is the one of most critical and most pressing pain-point preventing the scale-up of wind and other renewables projects across the EU Member States.</p>"
+  },
+  "contacts": {
+    "owner": "gary.boyle@accenture.com",
+    "poc": "b.jyotindra.oza@accenture.com;miriam.busstra@accenture.com;r.s.shetty@accenture.com;shweta.b.jadhav@accenture.com",
+    "sponsor": "kris.x.timmermans"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "cc0bbeed-2688-4fda-ae17-586113ebcd83"
+  }
+}

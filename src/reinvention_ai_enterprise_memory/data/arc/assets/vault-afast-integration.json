@@ -1,0 +1,42 @@
+{
+  "name": "Vault AFAST Integration",
+  "slug": "vault-afast-integration",
+  "em_slug": "vault-afast-integration",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/9f2ce45d-afba-44c5-9b01-c546cc7b505e"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/1082dc80-15d7-4c5e-a512-9c8cba4c3ee2"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduce Risk of Legacy and Next Gen Thin Core Co-Existence"
+  ],
+  "description": {
+    "description": "Accenture Financial Advanced Solutions & Technology (AFAST) is the hub for Financial Services solutions and services at the heart of an open innovation ecosystem. AFAST was developed through integration of an existing bank’s infrastructure on mainframe with the available TM Vault environment and built around a number of use cases. It enables banks to safely modernize their core banking systems by maintaining existing products on the mainframe and developing new products on a modern thin core, like Thought Machine, then migrating in phases to reduce implementation risk. It enables a seamless co-existence by mapping all actions in both environments with proactive error correction.  ",
+    "short_description": "Accenture Financial Advanced Solutions & Technology (AFAST) is the hub for Financial Services solutions and services at the heart of an open innovation ecosystem. AFAST enables banks to safely modernize their core banking systems._x000D_\n",
+    "use_case": "Digital Bank Enrollment; MultiCurrency Current Account Subscription; Transfer and Query of Balance and Movements; Crypto Trading Account Ether Subscription and Negotiation; Application Compensation and Transactionality; Personal Loan; Superwallet"
+  },
+  "contacts": {
+    "owner": "riccardo.desantis@accenture.com",
+    "poc": "diego.alterisi@accenture.com;michelangelo.rinelli@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "core-banking-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified",
+    "version_uid": "7b7e197c-05a8-4fcd-a931-0ec012483820"
+  }
+}

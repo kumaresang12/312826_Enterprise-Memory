@@ -1,0 +1,50 @@
+{
+  "name": "Gen AI - Financial Sensitivity Analysis",
+  "slug": "gen-ai-financial-sensitivity-analysis",
+  "em_slug": "gen-ai-financial-sensitivity-analysis",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/gen-ai-cfoev/#/home"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_he9vqpqd"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Integration of LLM and AI/ML enables real-time organizational tracking, empowering CFOs to perform scenario and sensitivity analyses and gain valuable insights",
+    "Comprehensive audit trails and financial impact assessments support strategic initiatives and business decisions",
+    "Gen AI-driven solutions deliver tailored and actionable insights to CFOs in a conversational context, maximizing their power​"
+  ],
+  "description": {
+    "description": "Empowering CFOs & Finance leaders in strategic decision-making by harnessing the power of Generative AI to run AL/ML advanced financial models, scenario analyses, and sensitivity tests, providing deep insights into the impacts of internal and external factors on future financial outcomes.",
+    "short_description": "Empowering CFOs & Finance leaders in strategic decision-making by harnessing the power of Generative AI to run AL/ML advanced financial models, scenario analyses, and sensitivity tests.",
+    "use_case": "<p><span style=\"color:rgb(61,61,61);\"><strong>Get insights and analyze </strong>the recent macro-economic news articles and get the trends of the macro-economic factors impacting the business.​</span></p><p><span style=\"color:rgb(61,61,61);\"><strong>Get the comprehensive summary </strong>of the financial forecasts&nbsp; of the company, based on the impacts of the current macro-economic parameters and internal financial data.​</span></p><p><span style=\"color:rgb(61,61,61);\"><strong>Run the scenario simulation and get the analysis </strong>to see the impact of change in external factors on the financial forecasts of the company.</span></p>"
+  },
+  "contacts": {
+    "owner": "sidd.singh@accenture.com",
+    "poc": "abhay.g.gupta@accenture.com;abhishek.ch@accenture.com;benny.du@accenture.com;nandini.sachdev@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "enterprise-performance-management",
+    "intelligent-finance-operations"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "6ab6fb70-3e84-49d3-9ee8-c98f17bca606"
+  }
+}

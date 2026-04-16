@@ -1,0 +1,40 @@
+{
+  "name": "GenWizard Development Agent for SAP",
+  "slug": "genwizard-development-agent-for-sap",
+  "em_slug": "genwizard-development-agent-for-sap",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "genwizard.accenture.com",
+        "url": "https://genwizard.accenture.com/chatbot/chat"
+      }
+    ],
+    "product_roadmap": "https://genwizard.accenture.com/chatbot/chat"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accelerated Delivery Cycles: Shorten release timelines enabled by automated TD creation and ABAP code generation with minimal manual intervention._x000D_\nQuality Assurance: Generated code maintains high code quality and accuracy._x000D_\nDownloadable TD and Code: Provides an easy, seamless way to download the generated TD and code for quick reuse across systems"
+  ],
+  "description": {
+    "description": "Analyzes functional design documents to generate technical design documents. Agent creates ABAP code that follows SAP standards & guidelines. It also converts ABAP code to cloud-compliant code. Upcoming versions will include Agent that performs RCA and defect resolution as well.",
+    "short_description": "Analyzes functional design documents to generate technical design documents. Agent creates ABAP code that follows SAP standards & guidelines. It also converts ABAP code to cloud-compliant code. Agent performs RCA and defect resolution as well.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "deepa.yendigeri@accenture.com",
+    "poc": "arati.gaikwad@accenture.com;pratap.bontha@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "044c6c97-df94-406e-83e8-81f214b2a0ee"
+  }
+}

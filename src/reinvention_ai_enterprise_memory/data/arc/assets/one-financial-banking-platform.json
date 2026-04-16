@@ -1,0 +1,52 @@
+{
+  "name": "One Financial Banking Platform",
+  "slug": "one-financial-banking-platform",
+  "em_slug": "one-financial-banking-platform",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "brautodemo.onefinancial.com.br",
+        "url": "https://brautodemo.onefinancial.com.br/originacaolojista/login"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/ebc7d6e1-228a-44e9-a978-6473738ede5d"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_rd3i8e09;kxdocuments.accenture.com/Contribution/c43af3f1-7eb2-42cd-8881-355515c52f4b"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/s/1FIndustrySolutions/EQd9UXW_Ch9MsVFne8lu2qoBGbO20KpFK61zsQbgLVrYPw"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Scale and resilience_x000D_\n- Cost-efficiency gains_x000D_\n- Continuous regulatory compliance_x000D_\n- Best-in-class availability and security",
+    "Speed to market_x000D_\n- New and cost-effective distribution model_x000D_\n- Improved fraud prevention_x000D_\n- Simpler connection with 3rd parties_x000D_\n- Faster product config. and evolution",
+    "Market differentiation_x000D_\n- New revenue streams_x000D_\n- Increased sales growth_x000D_\n- Improved risk-based pricing_x000D_\n- Increased customer loyalty"
+  ],
+  "description": {
+    "description": "One Financial is a set of solutions integrating Software and Services to target sizable FS industry challenges from Credit to Payments, including cross-product business needs. Clients can leverage its scale and resilience to increase their speed building new or modernizing products that differentiate them in the market. From the bottom to the top, all offering layers apply deep industry expertise to enable our focus on business outcomes:_x000D_\n_x000D_\nLayer 1. Platform core (foundational software layer)_x000D_\n- Modern and componentized architecture_x000D_\n- A scalable software platform enables efficiency with use-cases across industries_x000D_\n- Continuous evolution by a one-to-many product team_x000D_\n- Accenture and/or alliance’s IP (depending on the solution)_x000D_\n_x000D_\nLayer 2. Configurable products (business rules software layer)_x000D_\n- Ready-to-use product components targeting relevant industry needs (e.g. Loans origination, Mortgage processing, Digital collections)_x000D_\n- High industry expertise applied to software_x000D_\n- Client’s business rules and process protected from other clients_x000D_\n_x000D_\nLayer 3. Bespoke services (client-specific software and services layer)_x000D_\n- Broad scope to meet client’s specific needs (from S&C and Song, to SI and Operations)_x000D_\n- Professionals with heavy industry expertise_x000D_\n- One-to-one model protects client’s competitive advantages",
+    "short_description": "One Financial platform combines software and services to solve key FS industry challenges, joining scalable and componentized solutions with heavy industry expertise that equip clients with differentiation and speed to market.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "victor.loureiro.lima@accenture.com",
+    "poc": "bruno.ferraz@accenture.com;david.m.parker@accenture.com;denis.de.freitas@accenture.com;guilherme.costa@accenture.com;leandro.g.araes@accenture.com;mauricio.a.barbosa@accenture.com;stephen.m.murphy@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "core-banking-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "5ecb9190-f46e-4fec-9217-1a447d8fc4ad"
+  }
+}

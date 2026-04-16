@@ -1,0 +1,624 @@
+{
+  "slug": "digital-core-transformation-for-comms",
+  "name": "Digital Core Transformation for Comms",
+  "uid": "b105f30c-3610-46ac-aec4-eea300d904e8",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/b105f30c-3610-46ac-aec4-eea300d904e8/preview-briefcase?mode=reader",
+  "last_modified": "2025-11-14",
+  "journey_title": "Cloud Tech Core Transformation for Comms Asset-led Journey",
+  "industries": [
+    "Comms & Media",
+    "Cross Industry",
+    "Software & Platforms"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Digital Core - Digital Decoupling",
+    "Digital Core - Operating Model, Skills & Way-of-Working",
+    "Digital Core - Value Driven Management",
+    "Ecosystem Solution - Modernizing Core-IT BSS",
+    "Ecosystem Solution - Modernizing Core-IT Data/AI",
+    "Ecosystem Solution - Modernizing Core-IT OSS"
+  ],
+  "experts": [],
+  "experts_deep_link": "",
+  "kx_documents": [
+    {
+      "title": "Mobile Network\nEnergy Savings",
+      "url": "https://kxdocuments.accenture.com/contribution/66cb6000-31bb-4620-aa37-a63c408603c3",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "FY23 Google C360\nOverview",
+      "url": "https://kxdocuments.accenture.com/contribution/674cdc21-c02c-4416-8588-3eda33ffe9e2",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 14,
+    "by_category": {
+      "Foundation Assets": 2,
+      "Solution Specific Assets": 7,
+      "Delivery Platforms": 5
+    },
+    "genai_count": 6,
+    "featured_count": 4
+  },
+  "assets": [
+    {
+      "name": "Digital Core Diagnostic",
+      "uid": "36287049-c75f-47e4-a899-403020c9b89a",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": true,
+      "offerings": [
+        "Digital Core - Operating Model, Skills & Way-of-Working"
+      ],
+      "links": {
+        "Asset Page": "https://reinventionconsole.accenture.com/explore/asset-details/MzYyODcwNDktYzc1Zi00N2U0LWE4OTktNDAzMDIwYzliODlh/YjhiYTRhNGUtYjc0MC00YjdjLTkyM2EtNDI5OWJkOGQxZGMy/c29sdXRpb250YWJsZXQ/YjEwNWYzMGMtMzYxMC00NmFjLWFlYzQtZWVhMzAwZDkwNGU4/U29sdXRpb25Db21wb25lbnRWaWV3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalpsc3ZmaEJxb2d4RFVzSlBNbUlwNkU4UGVVOVhON003NTI4TmpHMG4wPQ=="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ab6b9f68-671d-4881-af72-3ed9e804e551"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "amy.g.latzke@accenture.com",
+        "poc": "abhishek.bk.kumar@accenture.com;g.a.manikumar@accenture.com;sankaran.viswanathan@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "EVI - Enterprise Transformation with Oracle Technologies - Value Case | Communications & Media",
+      "uid": "bd679272-7a85-4e97-a754-d9a64e25f791",
+      "category": "Foundation Assets",
+      "sub_category": "Value Cases (Value Trees, KPIs, EVI)",
+      "is_featured": false,
+      "offerings": [
+        "Digital Core - Value Driven Management"
+      ],
+      "links": {
+        "Asset Link": "https://reinventionconsole.accenture.com/explore/asset-details/YmQ2NzkyNzItN2E4NS00ZTk3LWE3NTQtZDlhNjRlMjVmNzkx/MDkzYTljODEtOTFjNy00NTgzLWIyZjYtNzNjYTg1YjJkM2I0/S25vd2xlZGdlIEdyYXBo"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "app.powerbi.com",
+            "url": "https://app.powerbi.com/groups/88ab7abe-1657-40e8-b634-fabcbc378c91/reports/8cb3eeae-0df3-4722-a79d-79c26bf7ed35/ReportSection?experience=power-bi"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/2a048815-4dc4-4fe5-82f2-f91e013fbfdf"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_s81v0xh2"
+          },
+          {
+            "label": "Presentation",
+            "url": "https://wspresentations.reinventionconsole.accenture.com/portals/clientportal/Pages/ClientPortalScenario.aspx?segmentId=101687&techId=10003&serviceofferingId=47111&projectId=28493"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/1b002a29-f4de-485a-8c8c-d0c40b16bee1"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "somanshu.mallan@accenture.com",
+        "poc": "a.m.jha@accenture.com;arun.mano@accenture.com;julie.c.martin@accenture.com;kapil.kukreja@accenture.com;mark.broski@accenture.com;sanskriti.sanskriti@accenture.com;s.d.suryawanshi@accenture.com;sujay.chatterjee@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Digital Omni Channel Platform",
+      "uid": "23cc2422-d32b-43fa-ad37-78febd1d2a48",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": false,
+      "offerings": [
+        "Digital Core - Digital Decoupling"
+      ],
+      "links": {
+        "Asset Page": "https://mediaexchange.accenture.com/media/t/1_jlmj5pn4"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_6ovybq6s"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_b4wzsjby"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ciivkgsf"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_fole2ewz"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_jlmj5pn4"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_s63xqwcx"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_u46qb901"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/97562168-09e6-4e5d-b02c-b6fa84a2a139"
+      },
+      "client_stories": [
+        {
+          "client_name": "Digital omni-channel Transformation",
+          "title": "European Telco",
+          "description": "Digital omni-channel transformation: empowering European Telco to re-imagine Customer Experience",
+          "url": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/459ece82-bfc5-475b-a6bc-a9a14fcb2ccb/client-story-detail-new/6739dd78-53d7-43c6-945b-54ddbbcdd96e/6009cb0f-e176-40b4-867d-f61e19502df1?mode=reader"
+        }
+      ],
+      "contacts": {
+        "owner": "ivano.melegatti@accenture.com",
+        "poc": "alfonso.orlando@accenture.com;debora.checcucci@accenture.com;francesco.brogi@accenture.com;gaetano.biancardi@accenture.com;gioia.bernardinello@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "API/Microservice Generator",
+      "uid": "572e1e7a-156b-4d08-9e7b-803a94b6a36c",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": true,
+      "offerings": [
+        "Digital Core - Digital Decoupling"
+      ],
+      "links": {
+        "API/Microservice Generator Demo": "https://mediaexchange.accenture.com/media/t/1_uw8ju72m"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_uw8ju72m"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/97562168-09e6-4e5d-b02c-b6fa84a2a139"
+      },
+      "client_stories": [
+        {
+          "client_name": "Digital Decoupling  for a European multi Opco Telco",
+          "title": "European Telco",
+          "description": "he client aimed to develop a unified solution for delivering optimal omnichannel customer experiences across multiple countries, such as through a common mobile app, website, and call centers. Concurrently, they sought overall cost reduction and standardization of architecture to significantly decrease IT development and maintenance expenses. This",
+          "url": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/459ece82-bfc5-475b-a6bc-a9a14fcb2ccb/client-story-detail-new/6739dd78-53d7-43c6-945b-54ddbbcdd96e/3d8a4e2f-344e-4a58-a359-2b30566436ff?mode=reader"
+        }
+      ],
+      "contacts": {
+        "owner": "ivano.melegatti@accenture.com",
+        "poc": "alfonso.orlando@accenture.com;debora.checcucci@accenture.com;francesco.brogi@accenture.com;gaetano.biancardi@accenture.com;gioia.bernardinello@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Real Time OSS (RT-OSS)",
+      "uid": "940df6f8-3bf2-4200-9996-9fcf423487e0",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": true,
+      "offerings": [
+        "Ecosystem Solution - Modernizing Core-IT OSS"
+      ],
+      "links": {
+        "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_xlebi6sa"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_xlebi6sa"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/8a91d1be-6b7c-42da-8090-13b6655df078",
+        "product_roadmap": "https://kxdocuments.accenture.com/Contribution/975255bb-b4b8-46eb-8635-05d4f3d36982"
+      },
+      "client_stories": [
+        {
+          "client_name": "A new entrant network operator in Europe",
+          "title": "RT-OSS for Service fulfillment at new 5G telco",
+          "description": "An ultra-modern, nationwide 4G and 5G network built on Open RAN architecture—which is fully virtualized, standardized, and automated—setup on an open-source, cloud-native, scalable, and powerful tool to expand their IT stack for SIM/MSISDN and Service & Order Management features.",
+          "url": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/b105f30c-3610-46ac-aec4-eea300d904e8/client-story-detail-new/83799582-60bd-4ca7-9353-a143a9d01d6c/80524f04-11cb-45e0-a01a-ef7d7aef3d7b/faaaef01-ab9a-4b0a-97b4-24ab270f4b82?mode=reader"
+        },
+        {
+          "client_name": "European Telco",
+          "title": "Modernizing Core-IT with Lean / Open-Source: FiberCo Dynamic OM",
+          "description": "Advanced RT-OSS Dynamic Order Management helped an European FiberCo to evolve the delivery process and the integration with the Creation and Assurance processes, reducing time to market for new services",
+          "url": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/b105f30c-3610-46ac-aec4-eea300d904e8/client-story-detail-new/6739dd78-53d7-43c6-945b-54ddbbcdd96e/3d4f2d34-618c-451c-83db-f442533cd013/faaaef01-ab9a-4b0a-97b4-24ab270f4b82?mode=reader"
+        }
+      ],
+      "contacts": {
+        "owner": "claudio.de.iacovo@accenture.com",
+        "poc": "chiara.cundari@accenture.com;govinda.ramaswamy@accenture.com;janani.kanagaraj@accenture.com;jessica.gobetti@accenture.com;luca.maria.spitaleri@accenture.com;luigi.tripputi@accenture.com;mario.reale@accenture.com;nighat.bazaz@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AI Refinery",
+      "uid": "16ab21d5-7be5-44d7-8e0d-6b1d6ccccf52",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Ecosystem Solution - Modernizing Core-IT Data/AI"
+      ],
+      "links": {
+        "Asset Page": "https://reinventionconsole.accenture.com/explore/asset-details/MTZhYjIxZDUtN2JlNS00NGQ3LThlMGQtNmIxZDZjY2NjZjUy/MGZjMzllMTUtYWI1Yy00OWFhLTgwN2ItMGJiMmNiNDkxNzE2/c29sdXRpb250YWJsZXQ/YjEwNWYzMGMtMzYxMC00NmFjLWFlYzQtZWVhMzAwZDkwNGU4/U29sdXRpb25Db21wb25lbnRWaWV3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "airefinery.accenture.com",
+            "url": "https://airefinery.accenture.com/#/home"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/be7db381-164f-453a-9045-7ba6ecd6479a",
+        "additional_docs": "https://collections.accenture.com/collections/4924b239-78e0-46d5-b6f0-6907c60fed7d"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "radhai.sivaraman@accenture.com",
+        "poc": "betty.n.yu@accenture.com;donna.lewin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Telco Play Lab (Salesforce)",
+      "uid": "46a8b4b8-4275-4828-850b-4576861138d0",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Enterprise Platforms",
+      "is_featured": false,
+      "offerings": [
+        "Ecosystem Solution - Modernizing Core-IT BSS"
+      ],
+      "links": {
+        "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_m0fvyqv6"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "myaccenture.my.salesforce-sites.com",
+            "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Industry Solutions&assetName=Telco Play Lab"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_m0fvyqv6"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "a.a.jhunjhunwala@accenture.com",
+        "poc": "akhilesh.sks@accenture.com;amogha.basappa@accenture.com;l.balasubramanya@accenture.com;mani.r.yechuri@accenture.com;sushant.a.sethi@accenture.com;swamy.a.v.s@accenture.com;tuomas.lotjonen@accenture.com",
+        "sponsor": "thomas.stenius"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": true,
+      "offerings": [
+        "Digital Core - Value Driven Management"
+      ],
+      "links": {
+        "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_uymsz249"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Digital Core - Operating Model, Skills & Way-of-Working"
+      ],
+      "links": {
+        "Asset Demo": "https://reinventionconsole.accenture.com/explore/asset-details/Mzk3YTU3MzktYWEwNy00OTlhLWFiM2YtZGQ2MGJhMzA4MmFl/YmM2YzBmY2QtMjViOS00ZmVmLWJhNWYtZDA0NWQzMjY1YTdk"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenWizard App Modernization",
+      "uid": "65ba76f7-72b5-4c28-96a6-8be74143505e",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Ecosystem Solution - Modernizing Core-IT Data/AI"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "genwizard.accenture.com",
+            "url": "https://genwizard.accenture.com/genwizardai/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/1bb3fe24-613a-4236-9072-1904880c9cd5"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/d3757c72-38e6-49f3-8085-572fe0a86dfe"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "vijeth.s.hegde@accenture.com",
+        "poc": "arun.vidyadharan@accenture.com;madhuri.vishnubhatla@accenture.com;r.nagarajan@accenture.com;sonalina.majumder@accenture.com;sreevidya.gauthaman@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenWizard - Platform Implementation",
+      "uid": "67d85747-b69a-44ca-9eca-49c9934939ef",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Ecosystem Solution - Modernizing Core-IT BSS"
+      ],
+      "links": {
+        "Asset Page": "https://reinventionconsole.accenture.com/explore/asset-details/NjdkODU3NDctYjY5YS00NGNhLTllY2EtNDljOTkzNDkzOWVm/OWVmODE0MDctNjE3YS00OTUzLTkyY2YtYzA1YzdiNGE2ZTIy/c29sdXRpb250YWJsZXQ/YjEwNWYzMGMtMzYxMC00NmFjLWFlYzQtZWVhMzAwZDkwNGU4/U29sdXRpb25Db21wb25lbnRWaWV3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "genwizard.accenture.com",
+            "url": "https://genwizard.accenture.com/genwizardai/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "genwizard-demo1.accenture.com",
+            "url": "https://genwizard-demo1.accenture.com/genwizardai/"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/ba6bcbee-5f10-4aba-9bdb-fb0e0f6d35f9",
+        "additional_docs": "https://apps.powerapps.com/play/e/default-e0793d39-0939-496d-b129-198edd916feb/a/8518b66b-609e-4b57-a837-8120ea1737ea?tenantId=e0793d39-0939-496d-b129-198edd916feb&hint=afde54fe-8015-47d4-bd40-5dcc76c36435&source=sharebutton&sourcetime=1740137104256"
+      },
+      "client_stories": [
+        {
+          "client_name": "Aldi Sud",
+          "title": "Generating Functional and Technical Designs and Functional Test cases",
+          "description": "Developed AI-powered solutions such as tools for generating functional and technical designs, functional unit test cases, and user stories based on process hierarchies to address these. These tools streamline design processes, reduce errors, and accelerate project delivery, reinforcing the retailer's leadership in the industry",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzE0MjE4NjA4NDYzODcyMCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Astellas",
+          "title": "Automating Functional Test Cases",
+          "description": "SAP business users invest considerable time in the testing phase, manually generating functional test cases and identifying test data. Automating these processes has resulted in significant efficiency gains, achieving a 50-70% improvement in functional test case generation and a 75-95% enhancement in identifying test data use cases.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzEzNTA0MTI4Mzg1MDI0MCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "BFS (Builders First Source)",
+          "title": "Automating Documentation and Testing  Processes",
+          "description": "A Generative AI-based Design Deliverable Creator automates functional and technical design creation, achieving 31% efficiency gains. Additionally, the Generate Functional Unit Test Case tool automates test case generation from functional designs, delivering 75% efficiency improvements.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjk4MzY4OTA0NTk1MDQ2NCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Clorox",
+          "title": "Leveraging Generative AI for documentation, testing and code generation",
+          "description": "Powered by Generative AI, SAP use cases automate the generation of functional design and technical document creation. Generate Functional Test Cases and an ABAP Code Generation Tool to accelerate workflows, reduce effort, and enhance delivery efficiency through AI-driven automation.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzEzNjE1NzYwODM0NTYwMCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Hilcorp",
+          "title": "Reducing effort in creating testcase/code generation",
+          "description": "Deployed a generative AI tool to automate ABAP code generation based on technical design inputs, streamlining the development process and accelerating delivery. Additionally, an AI-driven solution was introduced to rapidly transform functional designs into detailed test cases, enhancing efficiency.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzE3MjE2NjI3NTA4ODM4NCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Kubota",
+          "title": "Revolutionizing Test case and Test Data Generation",
+          "description": "A Generative AI-powered solution to automate test cases and data generation. This approach generates functional test cases from design documents, automating diverse test data creation, streamlining processes, improving accuracy, reducing manual effort, and accelerating project timelines.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzE0MDY5MzgxMjQ4NjE0NCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Lipton",
+          "title": "Faster document and code generation with consistent accuracies and validation",
+          "description": "AI-powered tools generated functional designs and ABAP code, improving efficiency by 22%, accelerating project timelines, and enhancing product innovation.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzEzMTYyNzE4MDg4Mzk2OCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "PVM",
+          "title": "Streamlining Design Process creation and increase implementation cycle speed",
+          "description": "A Generative AI-based solution called the Design Deliverable Creator,which takes the business context as input and generates functional and technical designs. This innovative tool streamlines the design process by leveraging AI to rapidly produce detailed & customized design documents, reducing turnaround time with 25% to 30% efficiency improvement",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjkyMDM5NDA4MzQ1MDg4MCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Shiseido",
+          "title": "Significant Jump Start for Design documents creation",
+          "description": "A Generative AI-based reverse engineering solution that inputs source code and quickly generates functional and technical documentation. This solution can analyze all functional modules, classes, methods, their associated functions and logic,code explanations, and other features based on specified prompts with 30 to 45% efficiency improvement",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjkxMTcxNTE1Njg5MzY5NiJ9?trk_copy_link=V2"
+        }
+      ],
+      "contacts": {
+        "owner": "deepa.yendigeri@accenture.com",
+        "poc": "prachi.b.bhardwaj@accenture.com;priya.nayar@accenture.com;sonalina.majumder@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenWizard - Data Modernization",
+      "uid": "98f61092-66eb-4213-8369-d4aafac042ea",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Ecosystem Solution - Modernizing Core-IT Data/AI"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "genwizard.accenture.com",
+            "url": "https://genwizard.accenture.com/genwizardai/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_6idz7zed"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ac86349c-c911-4f85-9d2b-19787a35638e",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/cf041411-4a3b-4082-a7bc-bbba405714c8",
+        "additional_docs": "https://collections.accenture.com/fileViewer/0909dffe-5491-4a2e-997e-6a661b023ae1"
+      },
+      "client_stories": [
+        {
+          "client_name": "FMCG Industry",
+          "title": "Data Management",
+          "description": "We partnered with a leading European beverages company to explore high-value GenAI use cases in Data Management, prioritizing Rule Viewer and Business Terms Generator, driving data-driven transformation through a successful proof of concept.",
+          "url": ""
+        },
+        {
+          "client_name": "Pharmaceutical Industry",
+          "title": "Data Transformations",
+          "description": "For ETL pipeline at Client BMS, we needed an automated solution to streamline complex business rule transformations in our ETL pipeline. GenWizard enabled quick code generation, reducing manual effort and errors. It adapts to rule changes seamlessly, improving scalability, reliability, and operational efficiency.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "r.nagarajan@accenture.com",
+        "poc": "amar.bafna@accenture.com;ishwanku.bhardwaj@accenture.com;jayashri.sridevi@accenture.com;manuja.mahadevan@accenture.com;praneet.pasbola@accenture.com;sonalina.majumder@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "BSS heatmap w. Componentization carve-out - Process Mapper",
+      "uid": "d22008da-35b0-4f74-88b1-d3d2cdaf2ba5",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Ecosystem Solution - Modernizing Core-IT BSS"
+      ],
+      "links": {
+        "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_mi4mde4e"
+      },
+      "catalog_links": {
+        "microsite": "https://collections.accenture.com/FileViewer.aspx?f=caada1c0-41a8-445a-892b-fecfa26e939f"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "gaetano.biancardi@accenture.com",
+        "poc": "debora.checcucci@accenture.com;mohita.vyas@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "GenWizard for Salesforce",
+      "uid": "fa583aea-c291-4ca8-a87e-00599e9cb768",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Ecosystem Solution - Modernizing Core-IT BSS"
+      ],
+      "links": {},
+      "catalog_links": {
+        "microsite": "https://appstore.mywizard-aiops.accenture.com/portfolio-items/mywizard-aiops-for-salesforce/"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "k.gopalakrishna@accenture.com",
+        "poc": "allen.shi@accenture.com;asha.a.krishna@accenture.com;t.b.pandey@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "Supplier Sustainability Insights Platform",
+  "slug": "supplier-sustainability-insights-platform",
+  "em_slug": "supplier-sustainability-insights-platform",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d2513b22-df26-4375-b84a-7453b96bd29e"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/d2513b22-df26-4375-b84a-7453b96bd29e"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Raw material supplier mapping",
+    "Supplier sustainability insights"
+  ],
+  "description": {
+    "description": "Investor expectations, standards and regulations on nature are becoming increasingly complex and rigorous. The lack of reliable data and complexity in supply chain mapping create barriers to raw material traceability and regulatory compliance. AGBG's (Accenture Google Cloud Business Group) Supplier Sustainability Insights (SSI) platform aggregates supplier and geospatial data from multiple sources to support responsible sourcing and compliance with upcoming regulations.",
+    "short_description": "The SSI platform helps clients identify and monitor nature-related risks and impacts from raw material sourcing.",
+    "use_case": "<ul><li>sustainable sourcing of raw materials</li><li>deforestation monitoring and regulatory compliance</li><li>biodiversity and nature conservation</li><li>disaster risk reduction</li><li>sustainable development of infrastructure</li></ul>"
+  },
+  "contacts": {
+    "owner": "t.dudeja@accenture.com",
+    "poc": "barnabas.harrison@accenture.com;elisabeth.brauch@accenture.com;pui.sha.v.ling@accenture.com",
+    "sponsor": "swathi.nandi"
+  },
+  "solutions": [
+    "critical-public-infrastructure-solutions",
+    "nature-biodiversity-solutions",
+    "sustainability-for-h-ps",
+    "sustainable-value-chain"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "9c2ef666-bc54-4729-a403-5b980fac30a9"
+  }
+}

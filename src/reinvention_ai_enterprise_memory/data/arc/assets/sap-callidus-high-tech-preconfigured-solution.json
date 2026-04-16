@@ -1,0 +1,46 @@
+{
+  "name": "SAP Callidus High Tech PreConfigured Solution",
+  "slug": "sap-callidus-high-tech-preconfigured-solution",
+  "em_slug": "sap-callidus-high-tech-preconfigured-solution",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/IESIndustryReferenceTemplate.aspx?segmentid=143&techId=10003&CPQ%20based%20Guided%20Selling"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_v9mii46e"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increase ARR by driving consumption. Ensure sellers are driving consumption beyond the initial sale coupled with consumption based selling incentives for managing aaS based opportunities.",
+    "Improved opportunity to order conversion with lesser iterations on approval workflow"
+  ],
+  "description": {
+    "description": "For every step of sales (new or expansion), the solution provides a guided selling feature to help sales rep configure right bundled offerings which reduces quote to order to cash cycle time",
+    "short_description": "For every step of sales (new or expansion), the solution provides a guided selling feature to help sales rep configure right bundled offerings which reduces quote to order to cash cycle time",
+    "use_case": "Better Revenue - Increase ARR by driving consumption. Ensure sellers are driving consumption beyond the initial sale coupled with consumption based selling incentives for managing aaS based opportunities._x000D_\n_x000D_\nFaster Deal Cycle - Improved opportunity to order conversion with lesser iterations on approval workflow"
+  },
+  "contacts": {
+    "owner": "dhanraj.govindarajan@accenture.com",
+    "poc": "navneet.d.singh@accenture.com;shivam.a.mathur@accenture.com;veena.chandrashekar@accenture.com;vikash.a.choudhary@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "44b103f6-19b9-483f-aeac-e9fb6cfde660"
+  }
+}

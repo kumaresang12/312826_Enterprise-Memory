@@ -1,0 +1,41 @@
+{
+  "name": "Neuron Assets for Manufacturing Automation",
+  "slug": "neuron-assets-for-manufacturing-automation",
+  "em_slug": "neuron-assets-for-manufacturing-automation",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_45i8wmaz/"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Break the silos: Integrate various 3rd party toolsets & data streams in a single, high-fidelity virtual environment to centralize your 3D digital twin solution.​",
+    "Decouple workflows: Enable clients, vendors and 3rd parties to collaborate in real-time using a shared 3D scene to enhance efficiency and reduce time-to-market.​",
+    "Virtual prototyping: Run simulations on the 3D digital twin during the build phase, ensuring continuous improvements to your production-line during operations.​"
+  ],
+  "description": {
+    "description": "Foster industrial innovation through a high-fidelity 3D digital twin solution, with real-time design collaboration, real-world XR application and GenAI powered experiences to streamline workflows, optimize production lines, and accelerate time-to-market.​ Create value driving industrial applications, bringing design collaboration, real-world XR & GenAI use-cases to the Omniverse ecosystem.​",
+    "short_description": "Foster industrial innovation through a high-fidelity 3D digital twin solution, with real-time design collaboration, real-world XR application and GenAI powered experiences to streamline workflows, optimize production lines, and accelerate time-to-mar",
+    "use_case": "<p><span style=\"background-color:rgb(245,245,245);color:rgb(0,0,0);\">Visualize an entire industrial production line directly on the 3D factory floor in AR in context of its final install location, while it’s still in the design phase.</span></p><p><span style=\"background-color:rgb(245,245,245);color:rgb(0,0,0);\">Suggest changes or influence the overall design in real-time by moving and manipulating objects inside an AR powered digital twin.</span></p><p><span style=\"background-color:rgb(245,245,245);color:rgb(0,0,0);\">Capture comments for designers to take action and review the digital twin in AR. Read previous review comments as well. Comments should be saved in Omniverse and reported with respective metadata.</span></p><p><span style=\"background-color:rgb(245,245,245);color:rgb(0,0,0);\">Invite and review the digital twin with senior stakeholders who are not familiar with using Omniverse and similar toolsets.&nbsp;​​</span></p><p><span style=\"background-color:rgb(245,245,245);color:rgb(0,0,0);\">Assist with planning, review, versioning, access, issue tracking processes of creating industrial digital twins</span></p>"
+  },
+  "contacts": {
+    "owner": "moeed.ayaz.butt@accenture.com",
+    "poc": "jaakko.hyvarinen@accenture.com;teemu.nordman@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "a1bd7898-8b65-42fc-8193-d8aa97aa2701"
+  }
+}

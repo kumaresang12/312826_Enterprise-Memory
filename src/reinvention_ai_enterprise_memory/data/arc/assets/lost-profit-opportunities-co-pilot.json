@@ -1,0 +1,34 @@
+{
+  "name": "Lost Profit Opportunities Co-pilot",
+  "slug": "lost-profit-opportunities-co-pilot",
+  "em_slug": "lost-profit-opportunities-co-pilot",
+  "catalog_links": {
+    "microsite": "https://mediaexchange.accenture.com/media/t/1_340wfrcp"
+  },
+  "client_stories": [],
+  "benefits": [
+    "A unified command view of mine performance, including throughput, yield, energy use, and emissions_x000D_\nSimplifies analysis with Gen AI support, auto-generating insights and summaries for faster decisions_x000D_\nBoost productivity by deploying a Gen AI agent that assists engineers in swiftly investigating LPO issues"
+  ],
+  "description": {
+    "description": "GenAI powered agent with digital twin setup streamlines investigation of operational bottlenecks by simplifying analysis, workflow mapping, auto-generating insights, empower user to act faster with greater consistency",
+    "short_description": "GenAI powered agent with digital twin setup streamlines investigation of operational bottlenecks by simplifying analysis, workflow mapping, auto-generating insights, empower user to act faster with greater consistency",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "nasiruddin.mohammad@accenture.com",
+    "poc": "sk.md.fazal.elahi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "e2f72ae7-8be9-42ef-a6d1-1dcd2c0001a2"
+  }
+}

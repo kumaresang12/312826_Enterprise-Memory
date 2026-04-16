@@ -1,0 +1,35 @@
+{
+  "name": "Payments Log Utility",
+  "slug": "payments-log-utility",
+  "em_slug": "payments-log-utility",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/09360d4e-b945-4d68-bb03-6549cd67df59"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Automation or Semi-automation helps to fast-track the overall defect analysis process to identify root cause, fix issue and further proceed with the testing.",
+    "Advanced search functions helps users to search through large volumes of data quickly and efficiently."
+  ],
+  "description": {
+    "description": "Streamlined and automated solution wherein major activities and processes of analysis phases are automated which helps to fast-track the overall analysis phase so helps to fixes the defect as early as possible.",
+    "short_description": "Streamlined and automated solution wherein major activities and processes of analysis phases are automated which helps to fast-track the overall analysis phase so helps to fixes the defect as early as possible.",
+    "use_case": "<ol><li>For Efficient defect analysis of Payment Platforms using multiple payment log files</li><li>Reporting provisions to analyze the performance of the payment applications</li></ol>"
+  },
+  "contacts": {
+    "owner": "sudarshan.mote@accenture.com",
+    "poc": "abhay.jogalekar@accenture.com;ananth.s.subramanian@accenture.com;rajesh.dedhia@accenture.com;seshu.tirunagary@accenture.com;sweta.g.sinha@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "bc5601f1-96d0-4366-8642-dd99a4e443f9"
+  }
+}

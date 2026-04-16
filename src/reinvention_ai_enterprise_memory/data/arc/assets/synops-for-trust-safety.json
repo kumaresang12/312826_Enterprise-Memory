@@ -1,0 +1,55 @@
+{
+  "name": "SynOps for Trust & Safety",
+  "slug": "synops-for-trust-safety",
+  "em_slug": "synops-for-trust-safety",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/trust-and-safety/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/MIPUF7VMYiMkKW6mIm50mN/Invision-to-Figma---Trust-%26-Safety?page-id=0%3A1&node-id=0-2&viewport=65%2C-54%2C0.05&t=5JsCti1WW5QarI5l-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=0%3A2&hide-ui=1"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/18cd9111-82b9-4907-aa76-fe7db067e656",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/4c8300c4-c05a-4eaa-bda3-ecc2e32dfde4"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Technology-Powered Savings -10-15% technology-powered savings via automation & analytics",
+    "Insights-Driven Savings : 10-15% insights-driven savings",
+    "Efficiency Gains : 10% efficiency gains through better work orchestration",
+    "Value Unlocked : 2-3X annual contract value unlocked by reviewing monetized content",
+    "False Rejections Reduced : 7-10% reduction in false rejections",
+    "Additional Capacity : 20-30% additional capacity created with existing workforce"
+  ],
+  "description": {
+    "description": "Our 45,000+ Trust & Safety practitioners are empowered by over 55 advanced technology assets, including intelligent automation, advanced analytics, and AI advisors. These tools optimize the synergy between human expertise and technology, safeguarding millions of 'trust-building moments' on platforms._x000D_\n_x000D_\nBy leveraging these capabilities, we not only enable platform companies to meet their Trust & Safety goals but also elevate their performance._x000D_\n_x000D_\nThis robust suite of solutions supports a wide range of platform clients—from fast-growing unicorns to global giants—and even extends to non-digital companies in the early stages of platform investments. _x000D_\n_x000D_\nWith SynOps for Trust & Safety, powered by Generative AI, we offer platform companies a distinct competitive advantage, positioning integrity as a key differentiator.",
+    "short_description": "SynOps for Trust & Safety deals with combining the best of our people & tools to help platform clients navigate critical Trust & Safety moments in their growth journey",
+    "use_case": "Global Platform Companies use SynOps for Trust & Safety to:_x000D_\n- Leverage Insights & Intelligence, both in automated and manual reviews, for existing and new products & markets_x000D_\n- Build high-performing & agile Trust & Safety teams that keep pace with their growing footprint_x000D_\n- Drive growth through positive engagement with advertisers/ merchants/ partners_x000D_\n- Control excessive rise in the Trust & Safety expenditures"
+  },
+  "contacts": {
+    "owner": "tamal.bhattacharyya@accenture.com",
+    "poc": "rajesh.satyanarayana@accenture.com;subodh.kumar.sarangi@accenture.com;supriya.b.ghanekar@accenture.com;tabish.siddique@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "advertising-attention-monetization",
+    "platform-services"
+  ],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "45e18a9b-7df9-45e0-a5d4-4f902db06362"
+  }
+}

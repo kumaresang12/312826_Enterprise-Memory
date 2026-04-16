@@ -1,0 +1,30 @@
+{
+  "name": "Automating Siebel Services Management in Windows Clusters",
+  "slug": "automating-siebel-services-management-in-windows-clusters",
+  "em_slug": "automating-siebel-services-management-in-windows-clusters",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Specific Problems it will resolve:-_x000D_\n_x000D_\nSiebel does not offer a built-in tool for managing service operations. Without automated solutions, organizations often rely on manual methods to start and stop services, which can be time-consuming and prone to errors. This manual approach increases the risk of inconsistent service states, especially in large or complex environments, potentially leading to downtime and operational disruptions._x000D_\n_x000D_\nSpecific Solution Highlights:-_x000D_\n_x000D_\nUtilizing this asset, we've developed automated scripts for managing the stopping and starting of Siebel Services in Windows Cluster environments. These scripts ensure that all operations follow the necessary sequence, enhancing reliability and reducing the risk of human error. By automating these processes, the solution minimizes downtime, streamlines troubleshooting, and ensures consistent service availability, significantly improving overall operational efficiency._x000D_\n_x000D_\nSpecific Client/User Value and Benefits Expected_x000D_\nThe scripts ensure that services are stopped and started in the correct sequence, reducing the risk of service disruption._x000D_\nBy automating the processes, users can eliminate manual intervention, allowing them to focus on more strategic tasks rather than repetitive service management._x000D_\nAutomation minimizes human errors associated with manual operations, leading to more reliable service states and improved operational integrity._x000D_\nStreamlined stopping and starting of services enables quicker recovery from outages, enhancing overall service availability._x000D_\n_x000D_\n",
+    "short_description": "Utilizing this asset, we've developed automated scripts for managing the stopping and starting of Siebel Services in Windows Cluster environments.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "r.kandimuthu@accenture.com",
+    "poc": "r.kandimuthu@accenture.com;shashank.s.bhardwaj@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myInnovation",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "c37140cd-3844-4195-86c8-85cb6d978051"
+  }
+}

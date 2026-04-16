@@ -1,0 +1,39 @@
+{
+  "name": "Silicon Multi Agentic Spec Tracer",
+  "slug": "silicon-multi-agentic-spec-tracer",
+  "em_slug": "silicon-multi-agentic-spec-tracer",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_n2gjlkug"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accenture Silicon Multi-Agentic Spec Tracer is an Agentic AI driven tool to evaluate RTL code against a register specification and identify deviations in code caused by coding errors or ad hoc changes."
+  ],
+  "description": {
+    "description": "This is the first version of the Silicon Multi Agentic Spec Tracer Asset. Incremental versions will be followed inline with enhancement of Asset features.",
+    "short_description": "This is the first version of the Silicon Multi Agentic Spec Tracer Asset",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "uday.a.joshi@accenture.com",
+    "poc": "dinesh.s.m.kumar@accenture.com;sandeep.saligrama@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "622008a4-8695-4655-8e2c-8d5b5f091ed3"
+  }
+}

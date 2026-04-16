@@ -1,0 +1,94 @@
+{
+  "name": "AVEVA Engineering accelerators for Capital Projects",
+  "slug": "aveva-engineering-accelerators-for-capital-projects",
+  "em_slug": "aveva-engineering-accelerators-for-capital-projects",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/185a17d7-b3df-4594-b1eb-7b008b885309"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/4958e5bf-0a8e-4070-9ba5-0e35874b97ae"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/86dadf4c-30fb-4b7b-9aed-7f33ea81a202"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/c0ef1247-e120-47b8-abcb-6bf70caa91ec"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/dc34d116-9ac2-4bbe-85cf-df1f09888ad7"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/e12d04a7-d8be-4d6d-98ca-b9f6670270fc"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/f14ff56f-6335-4eba-af85-96cbe9c0a32d"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_1ek7qj8a"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_6m8o8t2m"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_rlhvb7lq"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_z1yr1pj3"
+      },
+      {
+        "label": "www.aveva.com",
+        "url": "https://www.aveva.com/en/products/unified-engineering/#Customer"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/c31fb194-ef59-42c0-b077-632ffae7e8b0",
+    "additional_docs": "https://collections.accenture.com/collections/b2aeb531-3dee-413c-98f8-6ca5688c30b5?tagText=AVEVA%20Partnership%20Related"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Expedited ROI",
+    "Flexibility & Scalability",
+    "Improved Quality and Reliability",
+    "Increased Engineering Efficiency",
+    "Streamlined Remote Collaboration",
+    "Rapid, No-touch Deployment",
+    "Reduction in Risks and Costs"
+  ],
+  "description": {
+    "description": "AVEVA Unified Engineering is a platform-based software suite that assists in integrated Engineering, Procurement, Construction, Commissioning and Digital data handover from Design phase to Operation and Maintenance phases of Asset lifecycle. It rests on the foundation of single source of truth enabling cross functional collaboration and incorporates the advantages of cloud and GenAI, ensuring flexibility as well as scalability with security. The centralized approach of real-time 1D / 2D / 3D / Realtime Operations / Asset Strategy data visualization enables engineering and O&M Digital twins improving productivity across the organization.",
+    "short_description": "Initial Release Version 0.0",
+    "use_case": "<p>Below are the high priority use cases that addresses some of the industry key challenges and pain point</p><ul><li>Accelerate Ideation - R&amp;D collaboration &amp; Open Innovation</li><li>Asset Digital Twin</li><li>AVEVA Electrical &amp; Instrument Data Accelerator</li><li>AVEVA Unified Engineering tools led asset information management</li><li>Capital Projects Control Tower</li><li>Connected commissioning</li><li>Design collaboration multidisciplinary 3D Models between AVEVA applications along with 2D and 1D data</li><li>Engineering Process, E&amp;I schematic diagram digitalization into AVEVA</li><li>&nbsp;Integration for HEXAGON SPF to AVEVA AIM</li><li>Platform-driven plant engineering data repository</li><li>Remote creation and visualization of complex 3D design</li></ul>"
+  },
+  "contacts": {
+    "owner": "narendra.ghanta@accenture.com",
+    "poc": "balarama.veeramreddy@accenture.com;nilesh.shrivastava@accenture.com;satrajit.choudhury@accenture.com;shikha.a.pande@accenture.com;stephen.l.pester@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "industrial-ai",
+    "net-zero-infrastructure"
+  ],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "9d789ad0-2c31-4e0e-b49c-6b8ba43b378f"
+  }
+}

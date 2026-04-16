@@ -1,0 +1,164 @@
+{
+  "slug": "intelligent-servitization-for-industrial",
+  "name": "Intelligent Servitization for Industrial",
+  "uid": "6656cd8f-062e-4204-a1b0-ea87e4d49454",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/6656cd8f-062e-4204-a1b0-ea87e4d49454/preview-briefcase?mode=reader",
+  "last_modified": "2025-10-06",
+  "journey_title": "Intelligent Servitization for Industrial Asset Journey",
+  "industries": [
+    "Cross Industry"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service"
+  ],
+  "offerings": [
+    "CAPABILITIES + OUTCOMES",
+    "DIGITAL SERVICES",
+    "SOFTWARE + PLATFORMS"
+  ],
+  "experts": [
+    "christian.wurmdobler@accenture.com",
+    "till.habel@accenture.com",
+    "tadahiro.miyake@accenture.com",
+    "markus.pfeifer@accenture.com",
+    "takayuki.koyama@accenture.com",
+    "jorge.diaz.banos@accenture.com",
+    "erik.daren@accenture.com",
+    "robin.bollmann@accenture.com",
+    "darren.j.lockley@accenture.com",
+    "urban.hofstroem@accenture.com",
+    "eric.mokrenski@accenture.com",
+    "elena.hansen@accenture.com",
+    "saumil.n.shah@accenture.com",
+    "sebastian.honold@accenture.com",
+    "florian.keppler@accenture.com",
+    "roberto.parlanti@accenture.com",
+    "philip.vaillancourt@accenture.com",
+    "mark.schroeder@accenture.com",
+    "oliver.marti@accenture.com",
+    "manuel.nunez.pose@accenture.com",
+    "jean.cabanes@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/6656cd8f-062e-4204-a1b0-ea87e4d49454/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 3,
+    "by_category": {
+      "Foundation Assets": 2,
+      "Solution Specific Assets": 1
+    },
+    "genai_count": 1,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "Service Performance Assessment - Product Service",
+      "uid": "38270ed3-edd2-491b-be00-ce36f82654c8",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": true,
+      "offerings": [
+        "CAPABILITIES + OUTCOMES"
+      ],
+      "links": {
+        "Asset": "https://mydiagnostic-portal.accenture.com/Gallery?group=15&type=1&row=C7C98BA6-A1D9-4528-A47C-86275CE683B0&item=3CF13C6B-83FF-469C-B146-397E9C426EB0&industryitem=599813fd-a833-4f95-8485-18cd81c55f56",
+        "Service Performance Assessment": "https://kxdocuments.accenture.com/contribution/a72c279f-d873-434f-b9c4-5a64154dfb0b"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabFFDdytYMFplS0JMcDEzTWw5WnVlM0NYdEU1NzFZQw=="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/a72c279f-d873-434f-b9c4-5a64154dfb0b"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/a72c279f-d873-434f-b9c4-5a64154dfb0b"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "mario.f.diaz@accenture.com",
+        "poc": "philipp.degenhardt@accenture.com;till.habel@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Smart Connected Product Design and Development Assessment (SCPDD) - Tailoring",
+      "uid": "9f8b6895-4bb4-4261-923d-f4f2fc203f9a",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": true,
+      "offerings": [
+        "DIGITAL SERVICES"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/Gallery?group=15&type=1&row=c7c98ba6-a1d9-4528-a47c-86275ce683b0&item=12FB3413-647E-44D0-9ED8-9573206AEC5D&industryitem=0e1608fb-df5e-4107-8d4d-9704ce212329",
+        "Capability Assessment Model": "https://kxdocuments.accenture.com/contribution/3c7a4f1f-e3dc-42cb-8f11-149c34093f71"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVablF4OHNIR0x2Tjg2Vk1TQnE5WDFzVzZ4UHlPVnhrN3FIbElhZz09"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3c7a4f1f-e3dc-42cb-8f11-149c34093f71"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "padmaja.thakur@accenture.com",
+        "poc": "rishi.chandran@accenture.com;sheetabha.bajpayee@accenture.com;shivali.a.verma@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Operations Twin (AOT)",
+      "uid": "0671136b-bbd1-414f-a863-4a1a7ce09210",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": true,
+      "offerings": [
+        "SOFTWARE + PLATFORMS"
+      ],
+      "links": {
+        "Asset Overview": "https://kxdocuments.accenture.com/Contribution/8dce8c4d-2cb2-4c79-9805-7abc994cf28d",
+        "Demo URL": "https://aot.accenturedigitalplant.com/login"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c66656e7-242f-4f89-bf13-f04c257a15de"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_knj0xu4i"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "aot.accenturedigitalplant.com",
+            "url": "https://aot.accenturedigitalplant.com/"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/8dce8c4d-2cb2-4c79-9805-7abc994cf28d",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/8dce8c4d-2cb2-4c79-9805-7abc994cf28d",
+        "additional_docs": "https://in.accenture.com/industryx/accenture-operations-twin/"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "florian.tournier@accenture.com",
+        "poc": "ankur.manchanda@accenture.com;florian.tournier@accenture.com;pascal.brosset@accenture.com;susarla.aditya@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

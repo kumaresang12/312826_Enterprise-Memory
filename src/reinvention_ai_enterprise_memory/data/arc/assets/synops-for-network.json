@@ -1,0 +1,61 @@
+{
+  "name": "SynOps for Network",
+  "slug": "synops-for-network",
+  "em_slug": "synops-for-network",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_3590pxuh"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_a3cpip5u"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/XF1638cEWCZbzZe8Db4lao/Network-demo?node-id=338-57997&node-type=frame&t=XBsE2zoVre9Etjtv-8&scaling=scale-down-width&content-scaling=fixed&page-id=338%3A57996&starting-point-node-id=338%3A57997&hide-ui=1"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/7f017420-5b7e-4c58-b7d7-a2a44ce4597b",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/765e49af-410d-430f-bd38-318c3b758b62"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduced Time to Market by 20%",
+    "Auto notifications, reminders and follow-up to stakeholders on open tasks",
+    "Opex Optimization",
+    "Configurable sub-process building blocks that can be (re)arranged as per business needs",
+    "Increased Productivity by 15%",
+    "Holistic view of the project journey and its health on a single screen",
+    "Task boards to flag important tasks and fallout triggers for a proactive approach",
+    "In-built checks to track and manage all sub-processes on a single system",
+    "Increase in customer satisfaction rating (NPS) upto 23%"
+  ],
+  "description": {
+    "description": "SynOps for Network Operations focuses on an Asset led Intelligent Operations Journey for our Comms Service Provider Managed Services. Emphasis is on the re-usability of the developed assets across client engagements. Some of our key Assets are Silex, UWON, CNAS-FDT (Enhancements) etc. In addition, we jointly develop assets collaborating with Cloud First Networks function & CMT which are used to differentiate our value proposition and enable efficient deliveries _x000D_\n_x000D_\nIntelligent Operations Journey (IOJ): We transform our Clients Managed Services Operations by assessing the Operational Maturity Stage basis our IOJ  framework and introducing Process Re-engineering and Automation initiatives, which help transition from Foundation to Automated to Insights Driven to Intelligent/ Autonomous Operations_x000D_\n_x000D_\nIn line with our Key Sub Offerings, we have focused on Radio Access Network deployment automation, that manages the complexity of commissioning of multi-vendor radio access networks, with features of automated configuration scripts for deployment and optimization in network elements post deployment. This significantly replaces manual tasks at various stages reducing configuration errors & OPEX in the process._x000D_\n_x000D_\nWe have also focused on end-to-end integrated Work Orchestration solution for managing tasks in Fiber network rollout, that provides a single pane of glass and workflow to orchestrate activities across different systems of records (OSS/BSS/GIS/Inventory Systems) and participating actors—enabling agents to focus on things that matter most. Also enhanced the Fiber Design Tool to simplify and reduce time taken in the Fiber design tasks._x000D_\n_x000D_\nAssets jointly being delivered together with Cloud First Networks:_x000D_\n•  CNAS – Fiber Design Tool (Enhancements)_x000D_\n•  Field Tech Assistant_x000D_\n•  Deployment - Fiber Deployment QA Agent_x000D_\n•  NoC Assistant/ Agentic Automation",
+    "short_description": "SynOps for Network Services Operations focuses on enabling Comms Network Managed Services across the Network Life Cycle Management and Network / Service Operations, leveraging the Foundation tools and Technology Domain specific tools.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "bhairab.hazarika@accenture.com",
+    "poc": "gaurav.khohal@accenture.com;mini.sreedhar.nair@accenture.com;shiben.das@accenture.com;tabish.siddique@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "communications-network-transformation"
+  ],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "fad2fed9-d890-41a8-8a28-fc148db4a50d"
+  }
+}

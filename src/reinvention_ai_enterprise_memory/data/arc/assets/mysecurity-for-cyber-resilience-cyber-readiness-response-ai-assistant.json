@@ -1,0 +1,43 @@
+{
+  "name": "mySecurity for Cyber Resilience: Cyber Readiness & Response AI Assistant",
+  "slug": "mysecurity-for-cyber-resilience-cyber-readiness-response-ai-assistant",
+  "em_slug": "mysecurity-for-cyber-resilience-cyber-readiness-response-ai-assistant",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "cifr-chat.secaiasst.com",
+        "url": "https://cifr-chat.secaiasst.com"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Up to 50-70% time savings on alert monitoring and triage",
+    "Up to 50-75% time savings during categorization and escalation",
+    "Improved accuracy of decision making and reduced rate of false-positives",
+    "Up to 60-80% time savings on incident report generation",
+    "Reduced skills gap for SOC analysts"
+  ],
+  "description": {
+    "description": "The Cyber Readiness & Response team leverages AI-driven solutions to enhance cybersecurity operations. The Report Writing AI streamlines documentation, ensuring high standards of communication, while the Knowledge Base AI Assistant provides instant insights from extensive archives, aiding quick decision-making and continuous learning._x000D_\nFor threat intelligence, AI integrates advanced data into security operations, improving the identification, prioritization, and response to threats. This narrows the skill gap between novice and experienced analysts, strengthening the team's response capabilities._x000D_\nIn threat hunting, the AI Companion offers structured hunt plans based on current intelligence, generating automated hypotheses and search queries to quickly turn ideas into actionable insights._x000D_\nThese AI solutions are designed to integrate with existing systems and major cloud platforms like GCP, AWS, and Azure, boosting operational efficiency, decision accuracy, and strategic focus in cybersecurity tasks.",
+    "short_description": "A Gen AI-powered security solution to support Cyber Readiness & Responses. ",
+    "use_case": "<p>Security Operations Centers (SOCs) experience significant challenges in the ability to effectively manage and respond to evolving security threats. These challenges include:</p><ul><li>High volume of security alerts</li><li>High number of false positives</li><li>Complexity of security tools</li><li>Routine tasks diverting focus from critical issues</li><li>Difficulty in accurately assessing and escalating critical threats</li></ul><p>The SOC AI Assistant can provide greater automation and enhancement of SOC processes and capabilities including increasing operational efficiency, improving accuracy, and allowing L1 analysts to focus on high priority and complex activities and priorities.</p>"
+  },
+  "contacts": {
+    "owner": "ryan.leininger@accenture.com",
+    "poc": "ersan.refaei@accenture.com;jeffrey.beley@accenture.com;jonathan.p.kindberg@accenture.com;silke.t.larson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "80666777-b4ff-4074-a96a-5aca17d17752"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "New Performance Frontier Diagnostic",
+  "slug": "new-performance-frontier-diagnostic",
+  "em_slug": "new-performance-frontier-diagnostic",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0lVdXZEa0E5NVJ4RDgvSnZNbUlwc2hZOGVjVGpZSGZSVVozR3ZvRzlVPQ=="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reinvention is about enabling our clients to succeed in an era where the pace of change is becoming faster and faster. In the past, our work focused heavily on enabling companies to catch up to where the leading companies are today. In the world we are now in, playing catch up will simply not be enough.",
+    "Aggregated results from Client Assessments will only be released when we have a sufficient number of responses collected per Industry. This data will not be used for any other purpose than for research, data analysis and statistical purposes and may be combined with demographic data and previous/future survey responses to produce aggregated reports",
+    "Instead, we believe the companies that will lead in the coming decade choose an ambition beyond current best-in-class, embracing the possibilities we already see by reinventing with people, process and technology. This allows them to establish what we call a New Performance Frontier – for them and their industry."
+  ],
+  "description": {
+    "description": "Reinvention is about enabling our clients to succeed in an era where the pace of change is becoming faster and faster. In the past, our work focused heavily on enabling companies to catch up to where the leading companies are today. In the world we are now in, playing catch up will simply not be enough._x000D_\nInstead, we believe the companies that will lead in the coming decade choose an ambition beyond current best-in-class, embracing the possibilities we already see by reinventing with people, process and technology. This allows them to establish what we call a New Performance Frontier – for them and their industry._x000D_\nThe purpose of this diagnostic is to allow Accenture users to conduct an outside-in assessment of the perceived maturity of their client’s current state and future ambition against new performance frontier industry capabilities. The Industry Reinvention narratives provide detailed information about the New Performance Frontier narrative and can be found on the Accenture Reinvention Console or the Reinvention Collection._x000D_\nThe Accenture insights generated from completing this assessment can help our teams and clients establish an action map of opportunities for establishing New Performance Frontier through Reinvention. Teams may also compare scores against anonymized peer aggregates, where available*.",
+    "short_description": "Reinvention is about enabling our clients to succeed in an era where the pace of change is becoming faster and faster. In the past, our work focused heavily on enabling companies to catch up to where the leading companies are today. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "amy.g.latzke@accenture.com",
+    "poc": "abhishek.bk.kumar@accenture.com;g.a.manikumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "cbb5bf91-c8c9-4d10-ae50-2b496f365b2a"
+  }
+}

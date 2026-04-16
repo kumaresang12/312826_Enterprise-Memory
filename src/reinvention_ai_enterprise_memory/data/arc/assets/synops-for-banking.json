@@ -1,0 +1,51 @@
+{
+  "name": "SynOps for Banking",
+  "slug": "synops-for-banking",
+  "em_slug": "synops-for-banking",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/U758lNp4xiatsMhZBXxXxC/SS-SynOps-for-Banking?page-id=3%3A1787&type=design&node-id=3-44364&viewport=7237%2C12835%2C0.33&t=nDsjb8ZEdE7uknYM-8&scaling=scale-down-width&starting-point-node-id=3%3A44364&hide-ui=1"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/c3d1bb7a-da57-4257-9172-3ef848aa28a6?preview=1",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/e92f2888-336e-41f7-ad94-29e075873a5a",
+    "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/EampXf1EodpItHwYc8_9e8YBLv1z5aJ7hVnPxKmq211FzQ?e=7NeAOD&CID=4509E2C6-F799-4C3D-9330-4BAE06D4317B&wdLOR=c8FB9809E-E700-4835-9AA3-B951B308EE0E"
+  },
+  "client_stories": [],
+  "benefits": [
+    "50-75% improvement in AHT & time to market with GenAI powered Hyper Automation, Vertical and Horizontal Process assets, platform accelerators, work orchestration, case management and automated decisioning capabilities",
+    "25-30 % reduction in operational costs using Data and AI, with focus on key business levers such as accelerated and scaled automation, embedded process intelligence, enabling ops data on cloud, along with standardization, benchmarking and embedded controls",
+    "Improved revenue, with focus on recovery rate, sales effectiveness and revenue leakage, resulting in 30% improved speed to market, 4.5% increase in collections efficiency, 2-3% revenue growth per annum and 30% reduction in revenue leakage",
+    "Reduced risk and 100% SLA Adherence, with minimized legal and regulatory risk, reduced credit and operational risk; Improved compliance and control, leading to 99% internal control operated in line, 99% collateral compliance rate, 100% on time in compliance and control",
+    "Improved Operational Efficiency, with key levers such as Digital adoption, New Money TAT, Reduced Cycle Time, and improved accuracy rate leading to 40% productivity uplift, 5% compression in claims turnaround time, 50% increase in subrogation detection rate, and 80% reduction in data cleansing & workload standardization"
+  ],
+  "description": {
+    "description": "Operational transformation enabled by SynOps delivers an array of benefits that go well beyond process efficiency. By drawing on a new set of structured and unstructured data, banks can not only reduce the cost of their operations but also derive a set of potential new-business advantages._x000D_\n_x000D_\nSynOps for banking is designed to empower our clients to Reimagine Banking Operations, through:_x000D_\n- Enhanced speed and quality enabled by optimized Human + Machine workforce_x000D_\n- Transforming data into business enabler_x000D_\n- Cutting edge assets, to significantly drive-up productivity across banking business processes_x000D_\n- Delivering business outcome aligned to banking 360 value meter",
+    "short_description": "SynOps for Banking platform accelerates the journey to digital, data-driven, intelligent operations—helping financial institutions transform their banking functions from ‘back office’ to ‘business enablers’.",
+    "use_case": "<p>Large North American Bank achieved US$20 million in bottom-line savings, 26% Improvement in Speed to Market and $50+Mn of tangible value.</p><p><strong>Solutions</strong>:</p><p>Leveraging SynOps for Banking, jointly created an intelligent banking operating model that delivers tangible business outcomes:</p><ul><li>New ways of working, enabled insights to improve the speed and quality of decisions.</li><li>Transforming AS-IS commercial lending processes, integrated into SynOps to reduce manual overheads</li><li>Delivered fresh insights into the entire lending process, enabling real-time view of improvement opportunities for key business processes</li><li>Automating transactions and reducing manual touchpoints.</li><li>Delivered analytics solution leveraging SynOps capabilities, that enabled the bank to measure the strength and profitability of the bank’s loan portfolio; prioritize loans, forecast loan volumes; and boost customer retention by predicting loan pre-closure propensity.</li><li>Delivered our AI-based Intelligent Spreading solution, to gather documentation and digitize the processes to speed credit decisions.</li><li>Accelerated Cloud, analytics, intelligent platforms, digital and security deployment</li></ul><p><strong>Outcomes delivered:</strong></p><p><strong>1. Cost and Value</strong>:</p><ul><li>Generated US$20 million in bottom-line savings and added more than US$50 million in overall value</li><li>Predictive analytics helped the bank identify pre-closure loan exposure of US$2 billion.</li></ul><p><strong>2. BOI Improvement</strong>:</p><ul><li>Commercial Lending business Productivity improvement by 48% , and</li><li>End-to-end approval time reduction by 26% (from 53 to 39 days).</li><li>Loans under US$350,000 processed three times faster than before</li></ul><p><strong>3. Quality and Flexibility</strong>:</p><ul><li>Compliance adherence has climbed from 93% to 100%.</li><li>Increased visibility of process gaps and bottlenecks.</li></ul>"
+  },
+  "contacts": {
+    "owner": "venkatraman.iyer@accenture.com",
+    "poc": "adarsh.mohan@accenture.com;alankar.sain@accenture.com;ankita.a.sachan@accenture.com;subodh.kumar.sarangi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "commercial-corporate-banking-transformation",
+    "middle-and-back-office-transformation-for-capital-markets",
+    "payments-transformation",
+    "reimagine-banking-operations"
+  ],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "ab70346b-14d1-4dac-98d1-84bd1a27d50b"
+  }
+}

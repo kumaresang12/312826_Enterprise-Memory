@@ -1,0 +1,53 @@
+{
+  "name": "SDV Asset - Eclipse OpenBSW",
+  "slug": "sdv-asset-eclipse-openbsw",
+  "em_slug": "sdv-asset-eclipse-openbsw",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/Contribution/574bcd62-534c-44eb-a132-d5432b0c64c7",
+    "additional_docs": "https://github.com/eclipse-openbsw/openbsw"
+  },
+  "client_stories": [
+    {
+      "client_name": "German Premium OEM",
+      "title": "on the road",
+      "description": "Description: OpenBSW is on the road for multiple generations of central gateway and body ECUs, with first SOP in 2015. Since then, all of the OEMs vehicles are equipped with the origin of OpenBSW. OpenBSW runs dozens of embedded Autosar and non-Autosar functionality as well as Basic routing and platform level functionality.",
+      "url": ""
+    },
+    {
+      "client_name": "German Volume OEM",
+      "title": "on the road",
+      "description": "Description: OpenBSW is on the road in the central HCP (High Compute Platform). In this project OpenBSW hosts more than 60 based applications for flashing, routing, OTA, charging and many more use cases.",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Open Source: Eclipse OpenBSW is an alternative to traditional classic AUTOSAR as an Eclipse Foundation project. This allows our automotive customers (e.g. OEMs) to collaborate in anti-trust compliant manner and share implementations.",
+    "Flexibility: OpenBSW allows high customization for the project to create a design-to-cost embedded solution which is using the hardware acceleration and special MCU capabilities.",
+    "OpenBSW is configured by text and code. Therefore, it all modern code-workflows on automotive Basic Software. In essence, OpenBSW enables a true SDV software factory.",
+    "Modern language: OpenBSW uses C++ with clear advantages over C (namespaces, strong typing, encapsulation) and an embedded standard library ensures e.g. exceptions and dynamic memory are avoided; Rust is coming as well."
+  ],
+  "description": {
+    "description": "Eclipse OpenBSW is an open source, developer friendly runtime for complex embedded software for Automotive embedded MCUs - distilled from 20 yeas of SOP projects. The origin of OpenBSW is already on the road in Premium and Volume cars. It supports RTOS (Real Time Operating Systems) like FreeRTOS, as well as Linux Foundation zephyr or potentially Eclipse ThreadX. It is written in C++ and allows application development in either C++ or Rust. _x000D_\nAdditional proprietary Accenture Assets on top of Open BSW allow it to be AUTOSAR ICC1 compliant to run AUTOSAR SWCs on top of it. _x000D_\nAdditionally, we provide to tools to deal very efficiently with ARXML._x000D_\n",
+    "short_description": "Runtime for embedded software for Automotive embedded Microcontrollers._x000D_\n",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "thomas.fleischmann@accenture.com",
+    "poc": "alexander.schaal@accenture.com;gerd.schaefer@accenture.com;johannes.glamsch@accenture.com;joris.bauer@accenture.com;krishna.bsharma@accenture.com;liam.friel@accenture.com;martin.thiede@accenture.com;p.a.schmitt@accenture.com;thomas.fleischmann@accenture.com;wolfgang.koecher@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "software-defined-vehicle"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "0217cdab-c25a-450c-8e8e-53fb14c46551"
+  }
+}

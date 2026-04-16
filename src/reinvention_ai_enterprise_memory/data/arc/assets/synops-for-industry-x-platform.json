@@ -1,0 +1,52 @@
+{
+  "name": "SynOps for Industry X Platform",
+  "slug": "synops-for-industry-x-platform",
+  "em_slug": "synops-for-industry-x-platform",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_jjnnkogv"
+      }
+    ],
+    "microsite": "https://myoffice.accenture.com/:p:/r/personal/ritu_chandra_accenture_com/_layouts/15/Doc.aspx?sourcedoc=%7B1DD8865B-7971-4BEF-ADF8-F4D9BA78ADEB%7D&file=09282024%20IX&SC%20Operations%20-%20An%20overview.pptx=&wdLOR=cDFB01D08-3DC0-4988-96A0-E39C6D738BAD&fromShare=true&action=edit&mobileredirect=true"
+  },
+  "client_stories": [],
+  "benefits": [
+    "For Capital Projects Operations, 60 to 80% reduction in efforts for documentation and to digitize engineering drawings",
+    "20% reduction of warranty cost and 30-50% increase in warranty cost recovery from suppliers",
+    "For eMobility Operations, 5-10% increased customer retention and 20-40% reduction in cost to serve",
+    "For Capital Projects Operations, 5-7% of tender value spend optimization",
+    "For Asset Management Operations, 10-15% reduce overall Turnaround (TA) duration & 15-20% reduction in overall Turnaround (TA) cost",
+    "For Capital Projects Operations, Improved control on project budgets & cashflow; more than 95% accuracy of forecasts",
+    "Dealers need OEM technical support for complex issues beyond manuals. Large OEMs typically require 500+ FTEs for Level-1 support across regions and languages to manage technical request. Without this, vehicle repairs can be delayed, leading to customer dissatisfaction.",
+    "For eMobility Operations, 15-20% reduction in maintenance & repair cost",
+    "25-40% reduction in time to detect & solve emerging quality problems",
+    "30% ticket avoidance with GEN-AI and  20-40% reduction in ticket resolution time",
+    "For Asset Management Operations, 5-15% Reduction in asset down time and 15-20% Increase in maintenance productivity",
+    "For eMobility Operations, 5-15% reduction in rollout CAPEX and 15-20% reduction in build time",
+    "For Capital Projects Operations, Additional 5-10% category level savings thru demand aggregation, value engineering and other levers"
+  ],
+  "description": {
+    "description": "SynOps for Industry X connects engineering, aftersales, infrastructure & capital projects and manufacturing operations every step of the way to reimagine how products, infrastructure and services are:_x000D_\n•\tAftersales Services Operations: We help OEMs transform their Aftersales function by making claims processing smarter, reducing warranty cost leakage, predicting and addressing field quality issues, and providing scalable tech-pub solutions. Additionally, we enhance supplier recovery, boost dealer success, and offer complex technical repair support. Using the AI-powered SynOps Platform and expert human-machine collaboration, we deliver measurable business value in short span._x000D_\n•\tIntelligent eMobility Operations: We enable clients to set-up, roll-out, automate and manage their eMobility operations. We bring pre-developed automation, AI/analytics assets, intelligent operations platform- SynOps, and globally distributed specialized talent to achieve speed, scale and business outcomes for our clients._x000D_\n•\tCapital Projects Operations: Facilitate and enable agile execution of capital projects through integrated digital capabilities and platform-based intelligent operations services enabled by SynOps while ensuring schedule & cost excellence._x000D_\n•\tIntelligent Asset Management Operations: We ensure operational excellence by enhancing asset availability and asset performance, while reducing operating cost. E2E managed services led transformation across asset operations life cycle enabled leveraging latest tools & technologies to efficiently manage day-to-day asset management activities such as asset performance management, asset maintenance work management, asset information and engineering data management, etc. _x000D_\n•\tProduction & Operation: We define and optimize manufacturing through industrial process design, benchmarking and digital innovation. We also offer production planning, scheduling and optimization along with workforce and safety management. ",
+    "short_description": "SynOps for Industry X is the digitization of engineering, manufacturing & aftersales. We use data and digital to help our clients reimagine the products and processes. ",
+    "use_case": "<p></p>"
+  },
+  "contacts": {
+    "owner": "milind.p.kharat@accenture.com",
+    "poc": "arun.viswanath@accenture.com;dudam.vijay.deep@accenture.com;litha.dhananjayan@accenture.com;n.das.gupta@accenture.com;sangitha.murthy@accenture.com;shashank.tiwary@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "5449c76e-4a66-4582-8cae-e345a7801311"
+  }
+}

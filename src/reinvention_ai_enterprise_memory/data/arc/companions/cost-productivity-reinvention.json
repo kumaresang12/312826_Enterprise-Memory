@@ -1,0 +1,803 @@
+{
+  "slug": "cost-productivity-reinvention",
+  "name": "Cost & Productivity Reinvention",
+  "uid": "311cdba7-27f5-4958-917d-fac63fe54906",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/311cdba7-27f5-4958-917d-fac63fe54906/preview-briefcase?mode=reader",
+  "last_modified": "2023-08-09",
+  "journey_title": "Asset-led journey for PACT",
+  "industries": [
+    "Cross Industry"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Ongoing Reinvention",
+    "Strategic Assessment",
+    "Transformation Office",
+    "Value Targeting"
+  ],
+  "experts": [
+    "poppy.brewer@accenture.com",
+    "shruti.goel@accenture.com",
+    "lauren.ing@accenture.com",
+    "reef.al.awwad@accenture.com",
+    "jason.byrd@accenture.com",
+    "jeffrey.mitch@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/311cdba7-27f5-4958-917d-fac63fe54906/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Integrated Analytics Engine",
+      "url": "https://kxdocuments.accenture.com/contribution/5fafb1c3-453b-4ac1-9511-506b05854bed",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Value Realization Office",
+      "url": "https://kxdocuments.accenture.com/contribution/e5364fbd-91af-4888-b8c1-8658673fc80e",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Human Centric Change",
+      "url": "https://kxdocuments.accenture.com/contribution/1869966e-d7da-400c-8a06-29c6001a2c1b",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "2. Holistic Value",
+      "url": "https://kxdocuments.accenture.com/contribution/98c24003-e83b-48ad-bb94-6e52d8a3ed90",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Rapid Value Identification",
+      "url": "https://kxdocuments.accenture.com/contribution/326c90cf-a8f1-43cf-9142-acd3f7324132",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "• Complexity Reduction Lever",
+      "url": "https://kxdocuments.accenture.com/contribution/48b69a48-0909-48dd-a549-0e217c18555a?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "• Organization Simplification Lever",
+      "url": "https://kxdocuments.accenture.com/contribution/45274e73-d582-4d9f-9e29-efae703dd9a8?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "• Process Optimization Lever:",
+      "url": "https://kxdocuments.accenture.com/contribution/363e18b4-2511-4ecb-b1ec-fe940deb7746?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "• Third Party Optimization Lever",
+      "url": "https://kxdocuments.accenture.com/contribution/2c614825-ac2a-480b-b719-b118bddcf6ee?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "• Data, AI and Technology Lever:",
+      "url": "https://kxdocuments.accenture.com/contribution/03a66098-7ad9-421e-8e0a-7868b796a726?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "• Sustainability Lever:",
+      "url": "https://kxdocuments.accenture.com/contribution/65b1a9f9-0212-4ffe-b540-152acf5bb40f?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Big Choices:",
+      "url": "https://kxdocuments.accenture.com/contribution/1dfcf52d-5313-4707-ad61-9fd46b50085c",
+      "source": "STSolutionNarrative"
+    }
+  ],
+  "asset_summary": {
+    "total": 14,
+    "by_category": {
+      "Foundation Assets": 3,
+      "Enterprise Assets": 2,
+      "Solution Specific Assets": 9
+    },
+    "genai_count": 8,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "Cost & Productivity Reinvention: Process Management Maturity Assessment",
+      "uid": "6aff61b6-2ef4-4c8c-b8ab-463f22ca46a3",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Strategic Assessment"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1ZpdW9YamRLMGd1UXlRaFFwZVkvaFNVWTlUMHc1N1lHeFM%3D",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/363e18b4-2511-4ecb-b1ec-fe940deb7746"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1ZpdW9YamRLMGd1UXlRaFFwZVkvaFNVWTlUMHc1N1lHeFM="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/363e18b4-2511-4ecb-b1ec-fe940deb7746?preview=1&r%1f%1feferrer=https://reinventionconsole.accenture.com/digitalbriefcase"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "mark.o.george@accenture.com",
+        "poc": "g.a.manikumar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Cost & Productivity Reinvention: Data, AI & Tech Maturity Assessment",
+      "uid": "add04266-b92f-47b6-83b9-d7c22b282687",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Strategic Assessment"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0VXdTR6bUJLMVZ1UXhHUGZ6bWRzS0JHS2ZSU1VzcUtBNFo%3D",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/03a66098-7ad9-421e-8e0a-7868b796a726"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0VXdTR6bUJLMVZ1UXhHUGZ6bWRzS0JHS2ZSU1VzcUtBNFo="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/03a66098-7ad9-421e-8e0a-7868b796a726"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "paul.whitson@accenture.com",
+        "poc": "g.a.manikumar@accenture.com;steven.j.poniatowski@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "EVT Benchmarking Tool",
+      "uid": "ed6cafb3-5adf-42eb-a6b3-d83d5de48a77",
+      "category": "Foundation Assets",
+      "sub_category": "Data & Benchmarks",
+      "is_featured": false,
+      "offerings": [
+        "Strategic Assessment"
+      ],
+      "links": {
+        "EVT Benchmarking Demo": "https://mediaexchange.accenture.com/media/t/1_w8dipk6c"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "analyticappsevt.accenture.com",
+            "url": "https://analyticappsevt.accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_44h3v9b7"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/09ac1bf7-4e94-44c5-bd5b-cb3b793e0f25",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/350612d2-22c7-431f-bdc9-130f625f1944",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/09ac1bf7-4e94-44c5-bd5b-cb3b793e0f25"
+      },
+      "client_stories": [
+        {
+          "client_name": "Large Private CMT Client",
+          "title": "Multi-function benchmarking",
+          "description": "A leading private CMT client utilized the self-service benchmarking tool to create a comprehensive value proposition across nine functions, identifying over $500 million in potential savings. This actionable insight was then integrated into their proposal, showcasing substantial cost-saving opportunities.",
+          "url": "https://kxdocuments.accenture.com/contribution/2f3741d2-8ca1-46ad-a48a-0bcfa453c2b6"
+        },
+        {
+          "client_name": "North America Financial and Retail Technology Client",
+          "title": "Revamping the organizational model",
+          "description": "A North American financial and retail technology client leveraged the Advanced Self-Service App to model the value proposition for a new organizational model proposal. The tool provided detailed insights, helping shape a data-driven approach to the client’s transformation strategy.",
+          "url": "https://kxdocuments.accenture.com/contribution/115afa6a-31a6-4020-be08-15a1361d37ce"
+        }
+      ],
+      "contacts": {
+        "owner": "sabrina.a.chou@accenture.com",
+        "poc": "lubos.rabcan@accenture.com;rushil.bhutani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Process Value Explorer",
+      "uid": "2a249c51-9f7f-4c53-8615-490a2eec4a48",
+      "category": "Enterprise Assets",
+      "sub_category": null,
+      "is_featured": false,
+      "offerings": [
+        "Strategic Assessment",
+        "Value Targeting"
+      ],
+      "links": {
+        "Demo URL": "https://pve.demo.accenture.com/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/2793714f-b605-4f69-b54f-a0d2f4f1a2ca"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/99e335d8-9376-4726-b670-ad126d586619"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/a156e63f-f65a-49b5-8206-1c7450c53e70"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/b0cc1d4a-c9ad-4c96-a4c4-4cee2f2acf93"
+          },
+          {
+            "label": "pve.accenture.com",
+            "url": "https://pve.accenture.com"
+          },
+          {
+            "label": "pve.demo.accenture.com",
+            "url": "https://pve.demo.accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_09mlcs3f"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/d5d6be4a-2aea-4f65-b925-fd4c5086a98d",
+        "additional_docs": "https://in.accenture.com/technologyforoperations/toolsnavigator/caas/process_mining_using_celonis/"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Communication, Media & Technology Company",
+          "title": "Increase scalability, reduce cost, enhance customer service",
+          "description": "The PVE-led analysis of the supply chain operations found that 18-34% of FTEs were engaged in non-value adding activities that could be eliminated or automated. The study identified root causes for over 250,000 annual customer order cancellations, valued at recurring $60+ million.",
+          "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+        },
+        {
+          "client_name": "Global Confectionary Company",
+          "title": "Unlocking efficiency to complement a platform transformation",
+          "description": "Embedding PVE part of the Discovery approach for a Kinaxis-led blueprint transformation helped to unlock 2X incremental ROI through Intelligent Automation & Managed Services. Over 30 identified opportunities are expected to drive a 5-year benefit of over $60M with an effort of $13M, improving KPIs like forecast accuracy and planner efficiency.",
+          "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+        },
+        {
+          "client_name": "Global Consumer Goods Company",
+          "title": "Digital Process Reimagination of Logistics Operations",
+          "description": "PVE-led discovery of logistics operations identified over 40 opportunities for process improvement and intelligent automation to achieve a superior network, agile operations, and better collaboration with supply chain leaders and partners. Tier 1 opportunities could boost productivity by 5-8% and generate a GOGS impact of $13M - $28M.",
+          "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+        }
+      ],
+      "contacts": {
+        "owner": "mark.o.george@accenture.com",
+        "poc": "alana.j.eyster@accenture.com;elise.van.lierde@accenture.com;gandhar.dharashivkar@accenture.com;ken.v.buxton@accenture.com;mark.o.george@accenture.com;sameep.desai@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Momentum",
+      "uid": "8295e44d-6cea-4ab3-92fb-d92f1c249f8c",
+      "category": "Enterprise Assets",
+      "sub_category": null,
+      "is_featured": false,
+      "offerings": [
+        "Transformation Office"
+      ],
+      "links": {
+        "Momentum Demo": "https://mediaexchange.accenture.com/media/t/1_mejxvcpj",
+        "Momentum Stage 0": "https://kxdocuments.accenture.com/contribution/e1c33c99-37cb-4aa2-8104-acbde9c51334"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "demo.momentum.accenture.com",
+            "url": "https://demo.momentum.accenture.com/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/22ba9076-d126-41a1-ba74-98437c1bdc8c"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/607ec8f9-289e-4613-9d38-ac2d97a48630"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/78f20446-ee29-4619-a10e-abc348ade931"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_5kajm0e3"
+          },
+          {
+            "label": "www.accenture.com",
+            "url": "https://www.accenture.com/us-en/services/technology-transformation/technology-strategy/accenture-momentum"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_9pb9b98b"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/40fcecc6-40e2-4e6c-984a-2b9f741e729e",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/13800c71-94d3-488a-8b16-a4bd70621920",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/89159931-76ff-4be4-841e-dd4925b8e6cc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Aerospace & Defense Company",
+          "title": "Enterprise Strategic Performance Management Office",
+          "description": "Helped the client with the development of a clear vision and the establishment of tangible value targets. Momentum provided the ability to track and measure the impact of the transformation on IT cost, ROI, service delivery and provided valuable insights into the effectiveness of the initiatives",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Fortune 500 Beauty Retail Company",
+          "title": "Enterprise Transformation for accelerated growth",
+          "description": "Established permanent Enterprise Transformation Office capabilities: Vision/Governance for strategic decisions, EPM for end-to-end process management and VRO for initiative impact and value tracking . Momentum offering clear alignment on value levers, identification, tracking, and reporting insights",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Global Energy Company",
+          "title": "Strategic Acceleration",
+          "description": "Pioneering S/4 Transformation Journey Momentum served as a digital accelerator for setting the direction for program value, establishing long-term value governance, and capturing expected and realized benefits. The Program is expected to generate over $275M by 2029. Momentum will be the single source of truth for Program value realization",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Leading Communications & Media Company in North America",
+          "title": "Swift Technology Modernization",
+          "description": "Partnered with the client to create a technology modernization and transformation plan aligned to business priorities, developed a business case, and created a transformation roadmap. Leveraged Momentum to manage the program, focusing on vision, value, governance and integrated planning",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Leading Utility Company in North America",
+          "title": "Work and Asset Management Program",
+          "description": "Established a Transformation Office, collaborating with the C-Suite for enterprise-wide growth and competency in work and asset management. Momentum reports enabled KPI tracking, visualization, and root cause analysis, while a 360-degree value wheel showcased program impact aligning with the company's vision",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Multinational Consumer Goods & Services Company",
+          "title": "Modernization with Momentum",
+          "description": "Helped the client to setup TO and VRO with Momentum to measure the impact of the migration to S/4HANA.Momentum provided access to real-time data and analytics, supporting data-driven decision-making and enabling the client to make informed choices throughout the transformation costing $50M",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        }
+      ],
+      "contacts": {
+        "owner": "jason.sain@accenture.com",
+        "poc": "abhishek.dgupta@accenture.com;aravindb.krishnan@accenture.com;ayan.kumar.lahiri@accenture.com;darleen.svatek@accenture.com;lee.whitlock@accenture.com;marcelo.b.serigo@accenture.com;richa.b.bhatia@accenture.com;shalini.panwar@accenture.com;swathi.suraj@accenture.com;vishwanathan.krishna@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Forensics.Ai",
+      "uid": "0516b205-bc2b-4a78-afbd-19cb1199be4d",
+      "category": "Solution Specific Assets",
+      "sub_category": "Strategy",
+      "is_featured": false,
+      "offerings": [
+        "Value Targeting",
+        "Ongoing Reinvention"
+      ],
+      "links": {
+        "Forensics. AI Asset link": "https://cdi.accenture.com/forensics-ai/",
+        "Forensics. AI demo": "https://mediaexchange.accenture.com/media/t/1_lok7s7xs"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/forensics-ai/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_zdfn5wjj"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/3666ba59-350c-40af-bbd3-0bb3c27121aa"
+      },
+      "client_stories": [
+        {
+          "client_name": "Forensics.AI in Action",
+          "title": "Client Stories",
+          "description": "Driving Cost Transformation",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "suyash.sharma@accenture.com",
+        "poc": "neetika.gupta@accenture.com;rohit.ragupal@accenture.com;sri.p.vimjamuri@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Deal Navigator",
+      "uid": "6a386c94-f2fa-4cfa-a28f-12d9dc677d15",
+      "category": "Solution Specific Assets",
+      "sub_category": "Strategy",
+      "is_featured": false,
+      "offerings": [
+        "Value Targeting"
+      ],
+      "links": {
+        "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_9hygd3sy"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/dnassistant"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_9hygd3sy"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e24b2ba0-d233-4080-a22c-afeeccd3892b?referrer=https://search.accenture.com/search?aid=all&k=deal%20navigator%20assistant&page=1",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/2ccab815-3f96-4a97-b775-813351370794"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "austin.j.corbett@accenture.com",
+        "poc": "dwight.fontilla@accenture.com;eshita.a.gupta@accenture.com;sebastien.galtier@accenture.com;vidisha.mohapatra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Supercharged Analytics",
+      "uid": "853f6ab0-0852-44f7-be89-baac86ea224b",
+      "category": "Solution Specific Assets",
+      "sub_category": "Strategy",
+      "is_featured": true,
+      "offerings": [
+        "Strategic Assessment"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_1zirgt7c"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_4lr2i8ok"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_9b5bp9lz"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tb6ke1qe"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ewmxf922"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/2db48d6a-e64b-49bb-a0dc-3e881710b4d3"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "russell.n.warren@accenture.com",
+        "poc": "aaron.sander@accenture.com;anuj.f.garg@accenture.com;dominik.perykasza@accenture.com;gunjan.chawla.patel@accenture.com;k.jankowski@accenture.com;l.a.kumar.sharma@accenture.com;nevis.rodriguez@accenture.com;ramprasadh.venkat@accenture.com;reef.al.awwad@accenture.com;vignesh.savji.vaid@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Cost to Serve Analyzer",
+      "uid": "9b468cde-b9cc-4ff2-bc95-636229d16ece",
+      "category": "Solution Specific Assets",
+      "sub_category": "Strategy",
+      "is_featured": true,
+      "offerings": [
+        "Value Targeting",
+        "Ongoing Reinvention"
+      ],
+      "links": {
+        "Cost to Serve Analyzer Asset Overview": "https://cdi.accenture.com/forensics-ai/#/pre-login",
+        "C&PR Cost To Serve_â€‹Door Opener": "https://kxdocuments.accenture.com/contribution/a1096f5b-469c-485c-9c66-18a99641ea4d"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/forensics-ai/#/visibility/cts/home"
+          }
+        ],
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/cea021ef-92a1-414c-a178-a7b63ccc3d61"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "suyash.sharma@accenture.com",
+        "poc": "anubhav.r.gupta@accenture.com;d.sharadkumar.shah@accenture.com;neetika.gupta@accenture.com;rohit.ragupal@accenture.com;u.e.gupta@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Cost & Productivity Reinvention (C&PR) - Spend Analyzer",
+      "uid": "e54258ff-e58b-4e45-ad99-b552c7b31f8e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Strategy",
+      "is_featured": true,
+      "offerings": [
+        "Strategic Assessment"
+      ],
+      "links": {
+        "C&PR Spend Analyzer Stage 0": "https://kxdocuments.accenture.com/contribution/3cf74470-e5f8-486b-b7b3-6baaa9e4226e",
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_we90x9hs"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/cnpr/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_we90x9hs"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3cf74470-e5f8-486b-b7b3-6baaa9e4226e",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/125c1f9f-bf91-4321-9a6e-15bdee7ccc8f",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_32sljdnz"
+      },
+      "client_stories": [
+        {
+          "client_name": "Client References",
+          "title": "Financial telecommunitcaion network provider",
+          "description": "Standard SG&A category definition book and the tool were used to define the client spend taxonomy_x000D_\nTool was leveraged to accelerate and minimize manual effort in spend classification_x000D_\nSpend mapping is carried out by considering multiple data columns – PO line item, GL description, material group, supplier name with a quick turnaround",
+          "url": "https://kxdocuments.accenture.com/contribution/98090479-f03f-4596-bd17-6c0206ca69db"
+        }
+      ],
+      "contacts": {
+        "owner": "suyash.sharma@accenture.com",
+        "poc": "aditi.behal@accenture.com;divya.poddar@accenture.com;harleen.kaur.sohi@accenture.com;khushboo.p.chovatia@accenture.com;neetika.gupta@accenture.com;rohit.ragupal@accenture.com;sri.p.vimjamuri@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Process Mining & Hierarchy (Celonis & Signavio)",
+      "uid": "4930b018-cec8-421d-a1c2-730250440200",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": false,
+      "offerings": [
+        "Ongoing Reinvention"
+      ],
+      "links": {
+        "Process Mining- Celonis Asset Overview": "https://accenture-global-sandbox-sandbox-dcp.eu-1.celonis.cloud/package-manager/ui/views/ui/spaces/78b8758a-7003-451d-ac69-b88220b31d56/nodes/9ab5bb1b-3875-43d1-8cee-2f56f24656e6",
+        "Process Mining- Celonis Demo and Stage 0": "https://celonisplaybook.accenture.com/Pages/cal.aspx#/Overview"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture-global-sandbox-sandbox-dcp.eu-1.celonis.cloud",
+            "url": "https://accenture-global-sandbox-sandbox-dcp.eu-1.celonis.cloud/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_93866d0f"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/fd13897e-60ba-46b3-a8d0-6e93c7481ab3",
+        "product_roadmap": "https://kxdocuments.accenture.com/Contribution/617212ce-bf9f-4d9c-b01c-35787b3044b2",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/699c2402-4235-474f-a33b-675905606441"
+      },
+      "client_stories": [
+        {
+          "client_name": "DSM",
+          "title": "Process Mining",
+          "description": "The client was interested in enhancing their cashflows by optimizing their processes and also wanted to analyze the automation rate in current P2P and Accounts Payable processes.",
+          "url": "https://kxdocuments.accenture.com/contribution/d9a3af88-0352-4144-b19d-ff78dac6f0b1"
+        }
+      ],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "aniket.dhadambe@accenture.com;pradeep.a.vasudevan@accenture.com;shwetha.s.bhadrappa@accenture.com;soumya.v.kamath@accenture.com;sriharnath.immaneni@accenture.com;vinay.agarkhed@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Strategic Assessment",
+        "Ongoing Reinvention"
+      ],
+      "links": {
+        "Intelligent Org Accelerator Demo": "https://mediaexchange.accenture.com/media/t/1_yxq4vwlm",
+        "Intelligent Org Accelerator Stage 0": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Transformation Office"
+      ],
+      "links": {
+        "Transformation GPS Demo": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Transformation GPS Stage 0": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Strategic Assessment",
+        "Transformation Office"
+      ],
+      "links": {
+        "Skills.AI For Talent & Skilling Demo": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Skills.AI For Talent & Skilling Stage 0": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

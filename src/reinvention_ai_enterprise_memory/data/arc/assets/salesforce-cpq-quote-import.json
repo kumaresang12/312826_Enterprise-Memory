@@ -1,0 +1,30 @@
+{
+  "name": "Salesforce CPQ - Quote Import",
+  "slug": "salesforce-cpq-quote-import",
+  "em_slug": "salesforce-cpq-quote-import",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Salesforce CPQ - Quote Import for bundled products to be further configured to client needs.",
+    "short_description": "Salesforce CPQ - Quote Import for bundled products to be further configured to client needs.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "vishal.raghuwanshi@accenture.com",
+    "poc": "a.kumawat@accenture.com;kedar.kaushik.mohan@accenture.com;omkar.bhuptani@accenture.com;yogeswaran.shanmugam@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "e1f80d5f-c2e0-4c5d-b641-7d30ffebc853"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "name": "Oracle Clinical AI Agent (CAA) Adoption Playbook, Roadmap & Value Tree",
+  "slug": "oracle-clinical-ai-agent-caa-adoption-playbook-roadmap-value-tree",
+  "em_slug": "oracle-clinical-ai-agent-caa-adoption-playbook-roadmap-value-tree",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/624299e4-5e98-433e-882c-5fe6f1e6836c"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/b88f1f0b-62bc-4367-bb15-d69dad058cb5"
+      }
+    ],
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/624299e4-5e98-433e-882c-5fe6f1e6836c"
+  },
+  "client_stories": [],
+  "benefits": [
+    "A playbook that outlines adoption strategies, population segmentation, a roadmap, and a value tree ensures a structured, effective adoption of CAA.  It helps align stakeholders, tailor the tool to specific user needs, and measure the impact across key dimensions like patient outcomes and operational efficiency."
+  ],
+  "description": {
+    "description": "Assessment was completed with provider health system in June 2025. The content will provide segmentation by user type, recommended rollout by specialty, and the metrics and values to track success of program. ",
+    "short_description": "Oracle Clinical AI Agent Change Adoption Playbook for Oracle Clinical AI Agent with KPI Roadmap, Specialty Prioritization, and Value Tree",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "liza.willmore@accenture.com",
+    "poc": "april.l.truelove@accenture.com;liza.willmore@accenture.com;noel.v.ramathal@accenture.com;saoumya.tiwari@accenture.com;tanishq.malhotra@accenture.com;tej.shah@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "ffea7b54-a8dc-4b40-985e-542fe4eb9ee3"
+  }
+}

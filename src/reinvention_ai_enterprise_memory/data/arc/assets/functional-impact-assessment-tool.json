@@ -1,0 +1,36 @@
+{
+  "name": "Functional Impact assessment tool",
+  "slug": "functional-impact-assessment-tool",
+  "em_slug": "functional-impact-assessment-tool",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/ac880812-3b59-4605-a59d-939ac6124bed"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Approximately 20-30% acceleration in planning and analysis of simplification impact due to S/4HANA conversion and jump start to delta design discussions for change"
+  ],
+  "description": {
+    "description": "Accenture FIAT tool helps with below key features:_x000D_\n1. Curated set of relevant simplification items from the overall catalogue released by SAP every version of S/4HANA_x000D_\n2. Volumetric analysis and categorization of impact across various project/ business elements_x000D_\n3. Mapping of simplification to Level 3 processes_x000D_\n4. Details what is changing, value to business and next steps in the adoption_x000D_\n5. This tool significantly decreases the effort (potentially up to 50%) needed to determine which Simplification List Items are applicable to a client’s SAP installation_x000D_\n_x000D_\n",
+    "short_description": "Accenture's Functional Impact assessment tool (FIAT), determines focused Simplification items in S/4HANA relevant for client based on their ERP set up to know the readiness while transitioning to S/4HANA",
+    "use_case": "<p>This tool is suitable for customers wanting to move from SAP ECC to S/4HANA in any of the below scenarios:<br>1. Lift and shift from SAP ECC to S/4HANA using system conversion approach (classic brownfield)<br>2. Clients wanting to move from SAP ECC to S/4HANA preserving most of the current set up but also adopt one or more optional innovations or transformation components (smart()field, empty shell or reduced shell)<br>3. Client wanting to lift and shift using optimized downtime solution in system conversion approach (DOC/DO-DMO)<br>4. Client wanting to start with new install but preserving investments and adopting new in mix of breed deployment (mix and match)</p>"
+  },
+  "contacts": {
+    "owner": "sukanya.padmanabhan@accenture.com",
+    "poc": "amol.deshpande@accenture.com;glenn.e.h.perez@accenture.com;prasanna.a.kulkarni@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "chemicals-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "6910ad68-37ce-4328-bc95-bf9fb724a819"
+  }
+}

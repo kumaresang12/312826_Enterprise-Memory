@@ -1,0 +1,35 @@
+{
+  "name": "Mobility Analytics",
+  "slug": "mobility-analytics",
+  "em_slug": "mobility-analytics",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [
+    "Improve margin realization",
+    "Reduce customer acquisition cost",
+    "Improve cross sell & up sell",
+    "Improve customer footprint"
+  ],
+  "description": {
+    "description": "The industry-relevant solution provides retailers an integrated 360-view of the business ecosystem and insights related to consumer behavior, sales and operations to make near real-time business decisions.",
+    "short_description": "The industry-relevant solution provides retailers an integrated 360-view of the business ecosystem and insights related to consumer behavior, sales and operations to make near real-time business decisions.",
+    "use_case": "<p>argeted promotions, Customer segmentation analysis, Loyalty analysis, Sales analysis, Site operations analysis</p>"
+  },
+  "contacts": {
+    "owner": "sarika.anand@accenture.com",
+    "poc": null,
+    "sponsor": "sacha.b.abinader"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "01441bd8-458d-4fce-b78c-508be7003ed4"
+  }
+}

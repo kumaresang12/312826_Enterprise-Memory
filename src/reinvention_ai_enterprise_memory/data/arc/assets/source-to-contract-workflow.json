@@ -1,0 +1,50 @@
+{
+  "name": "Source-to-Contract Workflow",
+  "slug": "source-to-contract-workflow",
+  "em_slug": "source-to-contract-workflow",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ro.accenture.com",
+        "url": "https://ro.accenture.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_6g9uyai6"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/4a8091a6-16b4-453e-b341-2feb8d94abe1",
+    "product_roadmap": "https://ts.accenture.com/:p:/r/sites/PBPSPlatformProductRun/Shared%20Documents/General/Product%20Management/Roadmaps/S2C%20Roadmap_FY25.pptx?d=w226dd0cf19454c328b6e8ef282a3dc40&csf=1&web=1&e=aews3R"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Visibility into key project information from initiation through completion",
+    "Drives consistency across project execution and reporting",
+    "Easy access to market intelligence improves our ability to drive incremental value",
+    "Improves stakeholder experience through collaboration"
+  ],
+  "description": {
+    "description": "The workflow tool allows for pre-configured project plans to meet each client’s unique needs. These plans guide the project teams through the S2C processes, while providing key insights to make informed decisions. Data gets captured incrementally, leading to a single “source of truth” for all savings-generated and contracting activities.",
+    "short_description": "Comprehensive set of specialized orchestration workflows from project initiation through contracting and savings tracking.  It is Sourcing and Contracting’s “source of truth” for all savings generating and contracting activities.",
+    "use_case": "<ul><li>Stakeholders can manage their pipeline, initiate projects and collaborate with project team through execution</li><li>Project Team can follow the identified project plans to guide through execution ensuring the client's specific process is followed</li><li>Team Leads can easily monitor projects across team and identify areas to focus attention to ensure projects remain on track</li><li>Track key metrics across projects to provide visibility and allow for data driven decisions</li></ul>"
+  },
+  "contacts": {
+    "owner": "elizabeth.miller@accenture.com",
+    "poc": "gaganpreet.f.singh@accenture.com;lee.m.geller@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "3935b97c-591b-4694-8dbe-0cf5515b0b41"
+  }
+}

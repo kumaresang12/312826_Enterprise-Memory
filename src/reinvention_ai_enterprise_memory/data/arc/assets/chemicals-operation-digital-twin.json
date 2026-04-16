@@ -1,0 +1,45 @@
+{
+  "name": "Chemicals Operation Digital Twin",
+  "slug": "chemicals-operation-digital-twin",
+  "em_slug": "chemicals-operation-digital-twin",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_0xwvfy40"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/284b2dac-d8bb-4a16-a59c-7bebdacd403d"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Visualization of failure history alongside equipment performance curves and OEM limits",
+    "Real-time tracking of critical equipment and process parameters",
+    "Early detection of signs on equipment failures",
+    "Performance Analysis Page for OT sensor deep-dive and comparison",
+    "Anomaly Timeline View for understanding key failure modes and failure history",
+    "Autonomous maintenance execution around RCA simulation, spare part monitoring & work order generation"
+  ],
+  "description": {
+    "description": "The solution transforms asset maintenance operations by turning fragmented equipment data into real-time intelligence and actionable insights. It enables continuous monitoring, predictive diagnostics, and AI-driven maintenance planning, helping plants minimize downtime, optimize performance, and embed institutional knowledge into daily operations. _x000D_\n_x000D_\nBy integrating monitoring, diagnostics, and autonomous decision support in one system, it drives efficiency, reliability, and sustainable value across the manufacturing process.",
+    "short_description": "Chemicals Operation Digital Twin is an AI-driven platform that unifies OT data and intelligent analytics to create dynamic digital replica of plant operations to predict anomalies early, optimize processes, and make faster data-led decisions.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "chaitanya.bijur@accenture.com",
+    "poc": "asha.majumder@accenture.com;n.bhalchandra.sawant@accenture.com;p.iyengar@accenture.com;sellam.muruganantham@accenture.com;vineet.a.chandra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "8f43f28a-6fc2-4fcb-8416-0f5a750cde59"
+  }
+}

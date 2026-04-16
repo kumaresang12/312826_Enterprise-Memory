@@ -1,0 +1,49 @@
+{
+  "name": "Enterprise Optimizer for Energy",
+  "slug": "enterprise-optimizer-for-energy",
+  "em_slug": "enterprise-optimizer-for-energy",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ri5ddrjx"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/84ee6837-da71-49a6-9156-0865243b1c3f"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Improved Financial Performance: By focusing on resilient projects with stable cash flow profiles, strong capital efficiency, and favorable payback periods, users can enhance their financial performance and profitability.",
+    "Shareholder Distributions: With improved financial performance and a strong balance sheet, users can enhance shareholder distributions, providing increased value to investors.",
+    "Streamlined Project Scheduling: The application optimizes capital project scheduling, ensuring smooth execution of investment plans, improving operational efficiency, and reducing delays.",
+    "Risk Mitigation: The application assesses the risk profile of each project, ensuring that investments achieve returns above the cost of capital and align with users' expected level of return, reducing the likelihood of unforeseen losses.",
+    "Enhanced Decision-Making: Enterprise Optimizer provides intelligent recommendations and insights, empowering users to make informed decisions based on data-driven analysis and market scenarios.",
+    "Efficient Capital Budgeting: Enterprise Optimizer optimizes capital budgeting and allocation, enabling users to allocate resources efficiently, minimizing waste, and maximizing returns on investment.",
+    "Optimized Investments: Users can achieve optimized investment planning by leveraging the application's advanced features, ensuring the allocation of resources to projects with the highest potential returns.",
+    "Energy Transition Goals: The application helps users balance their investments between traditional oil and gas assets and green assets, facilitating progress towards enterprise energy transition goals and contributing to a sustainable future.",
+    "Strong Balance Sheet: Enterprise Optimizer enables users to maintain a strong balance sheet by optimizing capital allocation, ensuring financial stability and resilience in the face of market fluctuations.",
+    "Sustainable Growth: By transitioning towards green assets and contributing to a low or no carbon energy portfolio, users can foster sustainable growth and align their investments with environmental sustainability goals."
+  ],
+  "description": {
+    "description": "Enterprise Optimizer (EO) is intelligent assistant for optimizing and planning portfolio capital & operational investments, designed to cater to a wide range of energy assets, including oil and gas upstream and downstream assets, as well as green assets like Solar & Wind farms, Hydrogen, EV stations and CCS. At its core, EO focuses on helping users achieve their enterprise energy transition goals by balancing investments between traditional oil and gas assets and green energy alternatives. By optimizing capital proposal costs, capital and operational budgeting and allocation, and capital project scheduling users can seamlessly plan near-term, mid-term, and long-term enterprise targets, aligning them with strategic capital investments. This ensures that investment decisions are in line with the organization's vision and objectives, driving positive environmental impact and sustainability._x000D_\n_x000D_\nBy applying multiple market scenarios, EO aids in the strategic selection of projects that offer stable cash flow profiles, exceptional capital efficiency, reasonable payback periods, and overall high returns. EO doesn't stop at financial optimization. It also considers risk profiles for each project, ensuring that returns exceed the cost of capital and meet expected levels. _x000D_\n_x000D_\nBy leveraging it, organizations can maintain a strong balance sheet, improve shareholder distributions, and deliver higher returns while actively contributing to their carbon targets. It's comprehensive approach to investment planning enables a seamless transition towards greener assets, fostering growth and sustainability simultaneously. Unlock the true potential of your energy asset portfolio by experiencing the intelligence, optimization, and planning capabilities that drive informed decision-making and secure a prosperous and sustainable future. Embrace the power of optimized investments aligned with your enterprise's energy transition goals and propel your organization towards a brighter tomorrow.",
+    "short_description": "Maximize Enterprise level returns by balancing traditional oil & gas assets with green assets investments and meeting energy transition goals. Select resilient projects in various market scenarios. Enhance cash flow, capital efficiency, and returns. ",
+    "use_case": "<p>1. <strong>Capital Proposal Optimization:</strong> Optimizes the allocation of costs across various energy assets, taking into account factors such as return on investment, carbon reduction potential, and market conditions.</p><p>2. <strong>Capital Budgeting and Allocation Optimization: </strong>Optimize the allocation of capital budgets to different energy assets, considering factors like investment returns, risk profiles, and strategic objectives.</p><p>3. <strong>Capital Projects Scheduling Optimization:</strong> Optimizes the scheduling and sequencing of these user approved capital projects, taking into account dependencies, resource availability, and market dynamics.</p><p>4. <strong>Transition Planning:</strong> Assistance in planning and executing their transition from traditional oil and gas assets to green assets, providing insights and recommendations on the optimal timing and sequencing of investments.</p><p>5. <strong>Investment Scenario Analysis:</strong> Explore various market scenarios and assess the impact on their investment portfolio, allowing them to make informed decisions based on different market conditions and potential risks.</p><p>6. <strong>Financial Performance Analysis:</strong> Comprehensive financial analysis, including metrics such as cash flow profiles, capital efficiency, payback periods, and overall return levels, enabling users to evaluate the financial viability of their investment projects.</p><p>7. <strong>Risk Assessment and Mitigation: </strong>Assesses the risk profile of each project and provides risk mitigation strategies, ensuring that investments align with users' desired risk tolerance and deliver returns above the cost of capital.</p><p>8. <strong>Portfolio Optimization:</strong> Optimize their investment portfolio by balancing investments between traditional oil and gas assets and green assets, aligning with their enterprise energy transition goals and maximizing overall portfolio performance.</p>"
+  },
+  "contacts": {
+    "owner": "pallavi.narayan@accenture.com",
+    "poc": "jainik.jain@accenture.com;mudit.e.gupta@accenture.com;omran.basit.shaik@accenture.com",
+    "sponsor": "shridevi.bale"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "e8d7b1e1-c336-43c6-a730-e0026273b2da"
+  }
+}

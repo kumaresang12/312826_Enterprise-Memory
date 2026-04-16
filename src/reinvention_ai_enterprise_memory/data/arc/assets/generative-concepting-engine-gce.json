@@ -1,0 +1,42 @@
+{
+  "name": "Generative Concepting Engine (GCE)",
+  "slug": "generative-concepting-engine-gce",
+  "em_slug": "generative-concepting-engine-gce",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/bd5ec39b-903e-4d77-855b-03eeb5932e08"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accelerates ideation process for products, campaign concepts, events, content ideas, promotions/offers, digital media channels etc. _x000D_\nStreamlines the idea generation process, saving time and effort for strategy teams. _x000D_\nAllows for iterative improvement of concepts based on human input and creative moderation.",
+    "Fosters innovation and creativity in concept development by out-of-the-box thinking.",
+    "Allows for iterative improvement of concepts based on human input and creative moderation.",
+    "Puts customer needs at the forefront, enabling businesses to create solutions that directly address customer pain points."
+  ],
+  "description": {
+    "description": "Generative Concepting Engine is a Growth & Product Innovation GEN AI accelerator. Ideation can be a slow, labor-intensive process that is not always well-informed by customer and market insights. This process can result in both slow responses to constantly shifting customer demands and under-performing products, campaigns, and customer experiences. _x000D_\n_x000D_\nThe Generative Concepting Engine’s purpose is to synthesize customer and market insights to quickly generate and iterate ideas for a broad range of applications - including new product offerings, creative marketing campaigns, communication and content strategy, media placements, and more – all guided by human input and creative moderation in order to rapidly synthesize identified customer pain points and opportunities into ideas that strategy teams can build into mature concepts._x000D_\n_x000D_\nAssuming, we have a company that wants to launch a creative campaign to introduce their new product to a wider audience, generate excitement, and drive sales during the upcoming holiday season. As we provide this information to the tool, it asks a series of follow up questions, including the target audience, additional context on the product or company, what the budget is, and when the campaign should be run. The user can choose which answers to respond to versus skip. Once they have provided all the relevant information, the user hits generate ideas to see what the tool has come up with. The tool uses the inputs from the user to brainstorm an initial list of ideas relevant to the campaign they want to create. As the user scrolls through the ideas, they can bookmark or view more details on any idea they find interesting._x000D_\nThis tool provides a flexible and time efficient approach to generate creative concepts for a variety of use cases from new product ideas to events to promotions. It can help focus ideation sessions by doing some of the upfront brainstorming and help teams better focus their conversations on business strategies.",
+    "short_description": "GCE is a Growth & Product Innovation GEN AI Accelerator. It is intended to help generate thought-starter ideas for new customer experiences by synthesizing customer & market insights and generating ideas to inspire your next product or campaign.",
+    "use_case": "<p><span style=\"color:#2F2A36;\">Discover opportunities for new product offerings.</span></p><p><span style=\"color:#2F2A36;\">Identify potential media marketing channels.</span></p><p><span style=\"color:#2F2A36;\">Develop creative campaign concepts.</span></p><p><span style=\"color:#2F2A36;\">Generate content marketing ideas.</span></p><p><span style=\"color:#2F2A36;\">Develop new communications strategies.</span></p><p><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">Shape brand's positioning and messaging by aligning brand attributes with customer desires and market trends to create a compelling brand identity.&nbsp;</span></p>"
+  },
+  "contacts": {
+    "owner": "neha.wadhwa@accenture.com",
+    "poc": "nikita.rajgopal@accenture.com;raghav.vadlamani@accenture.com;ranga.subramanian@accenture.com;r.wadhwa@accenture.com;sayantan.sanyal@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c13e0e0d-d984-4e76-8365-d039a8693c18"
+  }
+}

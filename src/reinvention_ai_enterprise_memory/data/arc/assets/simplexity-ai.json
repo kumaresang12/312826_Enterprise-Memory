@@ -1,0 +1,66 @@
+{
+  "name": "Simplexity.AI",
+  "slug": "simplexity-ai",
+  "em_slug": "simplexity-ai",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "part-reduction-fe-dot-acn-direct-materials.uc.r.appspot.com",
+        "url": "https://part-reduction-fe-dot-acn-direct-materials.uc.r.appspot.com"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "app.frame.io",
+        "url": "https://app.frame.io/reviews/60f18c94-bf6b-482f-8add-f781ab7e7d0f/70163e78-a4e2-4487-9f74-7058efd85c1b?version=ef3b4067-2afe-4fb9-a29b-cd1b4a45254f"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/4a50d995-9b23-49e7-807d-ea4b0ea13810",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/495b8567-407b-47fa-89ad-b7d396fee78c"
+  },
+  "client_stories": [
+    {
+      "client_name": "Global High Tech Company",
+      "title": "Direct Material Cost Transformation",
+      "description": "Client was undergoing PLM transformation and wanted to fund full PLM transformation by accelerating value realization and establishing design standards across BUs. We leveraged Simplexity tool and helped the client through $50M+ Direct Materials Cost take out to fund its PLM Transformation Journey",
+      "url": "https://kxdocuments.accenture.com/contribution/eb8a9afb-b8f2-4c68-bed8-217bd5e7206a"
+    },
+    {
+      "client_name": "Leading Heavy Engines Manufacturer",
+      "title": "Product Complexity and Cost Reduction",
+      "description": "Client was one of the leading manufacturers of diesel engines. Their operating Income had declined by ~2-3% over the last 3 years and they wanted to reduce their portfolio and design complexity. Simplexity was leveraged to identify 20-30% part rationalization opportunities across engine categories leading to 8-10% cost reduction.",
+      "url": "https://kxdocuments.accenture.com/contribution/466a394c-76bd-4187-9ea0-e5b205e2b389"
+    }
+  ],
+  "benefits": [
+    "3-5% COGS reduction",
+    "3-4% Throughput improvement",
+    "30-40% part reduction",
+    "0.6-0.8% waste reduction based on Finished Stock Value",
+    "8-10% Stock out reduction including reduced obsolescence costs"
+  ],
+  "description": {
+    "description": "High BOM complexity is a challenge across industries like High Tech, FMCG, Automotive and Chemicals. The following modules of the tool help manage this challenge -_x000D_\n1. Database Builder: Technical/Commercial attribute mapping from drawings, spec. sheets, contracts, spend cube etc. leveraging AI/Gen AI. This helps in accelerated data enrichment which is a precursor to complexity management and one of the key challenges observed across clients. _x000D_\n2. BOM Simplification & Change Management: Part/SKU Rationalization for design standardization via clustering analysis. This is followed by BOM change management to track multiple changes across product BOMs and prioritize changes with high savings, minium effort, low complexity etc.  _x000D_\n3. Sustaining Design Standards: Build standard parts library & governance model for part re-use across similar designs",
+    "short_description": "This platform leverages Agentic AI architecture for end-to-end BOM complexity management which can solve problems like part proliferation, design complexity, inventory challenges etc. faced by Procurement, Design, Engg. & Manufacturing teams. ",
+    "use_case": "<p>Part Complexity Reduction leading to lower total part count, increased part re-use, increase in share of business to preferred supplier, etc.</p>"
+  },
+  "contacts": {
+    "owner": "p.y.kumar.srivastava@accenture.com",
+    "poc": "harshit.b.agrawal@accenture.com;sudhindra.k.ghanathe@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "direct-materials-supply-chain"
+  ],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "a6c1dfa7-c019-471c-b1dd-e5d49d41ac55"
+  }
+}

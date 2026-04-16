@@ -1,0 +1,47 @@
+{
+  "name": "Oracle Health Backoffice Solutions",
+  "slug": "oracle-health-backoffice-solutions",
+  "em_slug": "oracle-health-backoffice-solutions",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/b88f1f0b-62bc-4367-bb15-d69dad058cb5"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/hierarchyv2.aspx?segmentid=235&techid=10004"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Oracle Health Backoffice Solutions is a repository consisting of repeatable solutions targeting proven value areas driving reduced solutions complexity.",
+    "Using Delivery excellence with the accelerators to create new methods with enhanced automation and an innovative mindset exploiting new Oracle solutioning concepts.",
+    "Help our clients focus on value realization (not replicating legacy) and the enterprise change required to achieve it."
+  ],
+  "description": {
+    "description": "Oracle Health Backoffice Solutions is a repository of Accelerators that help eliminate manual processes, increase implementation time and reduce implementation costs.",
+    "short_description": "Oracle Health Backoffice Solutions is a repository of Accelerators that aid in System Implementation.",
+    "use_case": "<p>Accenture myConcerto for Health is an end-to-end integrated digital platform, consisting of thought leadership, approaches, methodologies, assets, and accelerators to help clients envision, innovate, solution, deliver and support their transformation to an intelligent enterprise.&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "guru.padmanabhan@accenture.com",
+    "poc": "aman.patni@accenture.com;dirk.foxworthy@accenture.com;rishi.sikri@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "daa64029-4f5e-4835-8dd8-5e30906817e6"
+  }
+}

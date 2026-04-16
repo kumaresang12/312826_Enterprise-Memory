@@ -1,0 +1,39 @@
+{
+  "name": "SME Banking Insights",
+  "slug": "sme-banking-insights",
+  "em_slug": "sme-banking-insights",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "myindustry.accenture.com",
+        "url": "https://myindustry.accenture.com/en/Industries/Banking/CommercialBanking/EcoSystemPartners/Finastra?sc=lob"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accenture and Finastra have designed a business banking app to help sole traders and SMEs save time and money. The SME Banking Insights Dashboard analyzes data and provides strategic insights for managing SMEs. It simplifies operations by offering services that help SMEs and sole traders manage finances, aiming for higher profit margins and ARPU."
+  ],
+  "description": {
+    "description": "Accenture in partnership with Finastra have designed a business banking app to help sole traders and SMEs save time and money. The SME Banking Insights Dashboard is a one-stop shop app to analyze everyday data that is imperative in order to provide strategic insight for managing SMEs. The app is designed to make everyday operations easier by providing a wide range of services that enable SMEs and sole traders to be on top of their finances aiming at higher profit margins and higher ARPU",
+    "short_description": "The SME Banking Insights Dashboard is a one-stop shop app to analyze everyday data that is imperative in order to provide strategic insight for managing SMEs. ",
+    "use_case": "Accenture in partnership with Finastra have designed a business banking app to help sole traders and SMEs save time and money. The SME Banking Insights Dashboard is a one-stop shop app to analyze everyday data that is imperative in order to provide strategic insight for managing SMEs. The app is designed to make everyday operations easier by providing a wide range of services that enable SMEs and sole traders to be on top of their finances aiming at higher profit margins and higher ARPU"
+  },
+  "contacts": {
+    "owner": "varun.h.singh@accenture.com",
+    "poc": "g.r.chandrasekaran@accenture.com;syed.g.farees@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "b0f38e3c-7911-53ed-8744-296fc0278270"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "SAP Intelligent Data Platform",
+  "slug": "sap-intelligent-data-platform",
+  "em_slug": "sap-intelligent-data-platform",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "intelligentdata-qa-acnidpdemo.cfapps.eu10.hana.ondemand.com",
+        "url": "https://intelligentdata-qa-acnidpdemo.cfapps.eu10.hana.ondemand.com/#"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/embed/secure/iframe/entryId/1_505sf2uy/uiConfId/27188232"
+      }
+    ],
+    "microsite": "https://go.accenture.com/S4HANAdatamigration"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Access a single platform for all data migration activities"
+  ],
+  "description": {
+    "description": "The Intelligent Data Platform is formed by three solutions: Data Quality, Data Library and Data Migration._x000D_\n. Data Quality: profile, cleanse & deduplicate data through pre-configured rules and using AI and ML. There are 2 tools under this module: Intelligent Data Quality (IDQ) and Data Deduplication Tool (DDT)_x000D_\n. Data Library: leverage standard S/4HANA data definitions and adapt to any organisation_x000D_\n. Data Migration: tools to build and validate data during the mock conversions and final load in S/4HANA. There are 7 tools under this module: Data Migration Control Board, Data Reporting Dashboard, Field Mapping Document, Data Construction Tool, Product Costing Tool, Intelligent Data Mapping and Rapid Data Loader._x000D_\nIDP is a multi-tenant SaaS application, built on SAP BTP. It can work with any data migration (ETL) tool, such as SAP Data Services, Informatica/IICS, Syniti ADM etc, because we connect IDP with the common staging database shared with the ETL tool, and not directly with the ETL tool.",
+    "short_description": "Intelligent Data Platform is a cloud-based application built on SAP BTP, that works to complement the functionalities of a data migration tool, to deliver automation and increase business engagement during data quality and data migration.",
+    "use_case": "<ul><li>Greenfield S/4HANA transformation: migrate data from one or many sources, in one or many rollouts</li><li>Data discovery/assessment ahead of the S/4HANA transformation journey</li></ul>"
+  },
+  "contacts": {
+    "owner": "sabrina.yamashita@accenture.com",
+    "poc": "subham.chatterjee@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "finance-platform-transformation"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "b4eb053f-8b36-4c10-8ae9-31c79e93f5e3"
+  }
+}

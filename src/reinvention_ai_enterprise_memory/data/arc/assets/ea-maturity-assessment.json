@@ -1,0 +1,43 @@
+{
+  "name": "EA Maturity Assessment",
+  "slug": "ea-maturity-assessment",
+  "em_slug": "ea-maturity-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0lUejVmYUF3MlIxVFFWdGw2bXkvcUJ2bFU0Z2c9PQ=="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "The Enterprise Architecture (EA) Operating Model Maturity Assessment evaluates an organization's EA governance and operations. It determines the alignment of the EA function with business goals and its support for strategic objectives. The assessment reviews the EA team's structure, roles, responsibilities, processes, tools, and technologies.",
+    "The outcome of the assessment is a report that includes a maturity score and recommendations for improvement. The goal is to help the organization understand its strengths and weaknesses and develop a roadmap for advancing the maturity of its EA operating model."
+  ],
+  "description": {
+    "description": "Enterprise Architecture (EA) Operating Model Maturity Assessment is an evaluation of an organization's current state of EA governance and operations. It aims to determine how effectively the EA function is aligned with business goals and processes, and how well it is able to support the organization in achieving its strategic objectives. This assessment involves reviewing the EA team's structure, roles, responsibilities, processes, tools, and technologies. The outcome of the assessment is a report that includes a maturity score and recommendations for improvement. The goal is to help the organization understand its strengths and weaknesses and develop a roadmap for advancing the maturity of its EA operating model.",
+    "short_description": "Enterprise Architecture (EA) Operating Model Maturity Assessment is an evaluation of an organization's current state of EA governance and operations.",
+    "use_case": "<p><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">Enterprise Architecture (EA) Operating Model Maturity Assessment is an evaluation of an organization's current state of EA governance and operations. It aims to determine how effectively the EA function is aligned with business goals and processes, and how well it is able to support the organization in achieving its strategic objectives. This assessment involves reviewing the EA team's structure, roles, responsibilities, processes, tools, and technologies. The outcome of the assessment is a report that includes a maturity score and recommendations for improvement. The goal is to help the organization understand its strengths and weaknesses and develop a roadmap for advancing the maturity of its EA operating model.</span></p>"
+  },
+  "contacts": {
+    "owner": "sidharth.khanna@accenture.com",
+    "poc": "deepak.jhunjhunwala@accenture.com;g.a.manikumar@accenture.com;vijit.a.kapoor@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "intelligent-work-and-asset-management-for-utilities",
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "a8bec946-4ccc-4395-bd26-cd07c79c7052"
+  }
+}

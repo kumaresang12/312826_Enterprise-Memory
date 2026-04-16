@@ -1,0 +1,40 @@
+{
+  "name": "Mobile Wallet and Verifier App - temp",
+  "slug": "mobile-wallet-and-verifier-app-temp",
+  "em_slug": "mobile-wallet-and-verifier-app-temp",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/c56c487e-eae4-4397-8fbe-9366ea9ce462",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/adcd3894-cf5b-4c07-86f8-c7e83bfb5477",
+    "additional_docs": "https://support.accenture.com/air#311223"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Faster TTM for Client Projects",
+    "Enhanced User Experience and Engagement by providing a authentic white label application",
+    "Demonstration of the seamless integration and interoperability of a Digital Wallet ecosystem",
+    "Multiple potential Health and Public Service Use cases such as_x000D_\n- Citizen ID_x000D_\n- Mobile Driving Licence_x000D_\n- Professional License",
+    "Fully integrated workflow with the Decentralized Identity Mobile Wallet"
+  ],
+  "description": {
+    "description": "Initial 1.0.0 versions released in Q3 2025._x000D_\nWallet Application:_x000D_\n- Wallet Holder’s journey in acquiring and sharing credentials with issuers and verifiers. _x000D_\n- Ability for Wallet Holders to manage and navigate the wallet application. _x000D_\n- Wallet account registration, login, and onboarding._x000D_\n_x000D_\nVerifier Application:_x000D_\n- Ability to initiate, complete, and manage verifications._x000D_\n- Ability to manage and complete remote verifications.",
+    "short_description": "White label mobile wallet applications for android and iOS. These applications can be used to store and present verified credentials, and to request and verified the credentials.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "kevin.j.ellenwood@accenture.com",
+    "poc": "colleen.m.connolly@accenture.com;david.meagher@accenture.com;eoin.griffin@accenture.com;gitanjali.maria@accenture.com;marie.wallace@accenture.com;sofia.galligani@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "c590f220-eed2-4f2c-9296-d46195505e9a"
+  }
+}

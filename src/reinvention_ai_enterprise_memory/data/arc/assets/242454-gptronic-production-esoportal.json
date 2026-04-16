@@ -1,0 +1,30 @@
+{
+  "name": "242454 - GPTronic_Production_ESOPortal",
+  "slug": "242454-gptronic-production-esoportal",
+  "em_slug": "242454-gptronic-production-esoportal",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "GPTronic Chat is engineered to enable the use of LLM artificial intelligence models activated in a multi-functional mode, meaning they have the capability to access the Web, external services, process files, and much more. A key feature of GPTronic Chat is the ability to share the same conversation with multiple agents, each with a specific task or each based on a different LLM model. GPTronic Chat v2 is also capable of performing text summarizations, conducting searches on knowledge graphs, and creating collaborative multi-agent scenarios.",
+    "short_description": "GPTronic Chat is an advanced tool using LLM models for web access, service integration, and file processing. It enables multi-agent conversations and supports text summarization and knowledge graph searches.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "lorenzo.toscano@accenture.com",
+    "poc": "maria.c.zaccardi@accenture.com;paolo.minniti@accenture.com;raffaele.cerella@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Enterprise Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "6b1d0458-577d-44a0-a2b8-4f3a9bfa2c57"
+  }
+}

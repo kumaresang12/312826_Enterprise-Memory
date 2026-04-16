@@ -1,0 +1,51 @@
+{
+  "name": "MTM for Retail Banking (Salesforce)",
+  "slug": "mtm-for-retail-banking-salesforce",
+  "em_slug": "mtm-for-retail-banking-salesforce",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myaccenture.my.salesforce-sites.com",
+        "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Industry Solutions&assetName=MTM for Retail Banking"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "solutions.hubs.vidyard.com",
+        "url": "https://solutions.hubs.vidyard.com/watch/WGTWtf9cw7KLM5NrU4jtHH"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/sites/innovationara/Shared%20Documents/Forms/AllItems.aspx?csf=1&e=1DsWju&cid=568f02cc%2D4fe8%2D44e1%2Db930%2D8f6c8fe98e71&RootFolder=%2Fsites%2Finnovationara%2FShared%20Documents%2FMTM%20for%20Retail%20Banking%2FSolution%20Presentation%20Deck&FolderCTID=0x012000DC9D0EB96486D84AA655C654AB013844"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Can be leveraged to run CRP sessions",
+    "Reduction in agency fees",
+    "Can be used a base solution to show what salesforce platform capabilities can be leveraged for Banking use cases",
+    "Improvement in top line revenue",
+    "To explore Salesforce Financial services cloud & platform capabilities for new use cases & business scenarios",
+    "Improvement in Digital Sales"
+  ],
+  "description": {
+    "description": "Moments that Matter in Banking is a highly customized solution that enables banks to get a hold of the vast data coming to them through connected devices to know customers more intimately and give them fast, frictionless and secure experiences they want.",
+    "short_description": "Moments that Matter for Retail Banking asset has been developed to provide an end to end Retail banking experience.",
+    "use_case": "<p>Banking Relationship Manager usecases, Service agent usecases, Customer self service usecases etc</p>"
+  },
+  "contacts": {
+    "owner": "sharad.deshpande@accenture.com",
+    "poc": "akhilesh.sks@accenture.com;amogha.basappa@accenture.com;dipshree.bandekar@accenture.com;swamy.a.v.s@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "c96731e0-e5b5-4fed-a25a-43c2c5631df1"
+  }
+}

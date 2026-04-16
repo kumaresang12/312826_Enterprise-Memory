@@ -1,0 +1,121 @@
+{
+  "name": "GenWizard for SAP",
+  "slug": "genwizard-for-sap",
+  "em_slug": "genwizard-for-sap",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/13165186-95b6-4744-88dd-3dc29231640c"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+    "press_release": "https://collections.accenture.com/collections/7f5283aa-dba4-4dab-9705-11d73ef9c691",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/f0a0cb80-bd75-4cd0-af76-24857d500215",
+    "additional_docs": "https://coe.myconcerto.accenture.com/#/RequestFrm?params=11-5-183"
+  },
+  "client_stories": [
+    {
+      "client_name": "American Energy exploration and production company Exploring the Potential of Emerging Gen AI Tech",
+      "title": "Reducing effort in creating testcase/code generation Energy exploration and production company",
+      "description": "Deployed a generative AI tool to automate ABAP code generation based on technical design inputs, streamlining the development process and accelerating delivery. Additionally, an AI-driven solution was introduced to rapidly transform functional designs into detailed test cases, enhancing efficiency.",
+      "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzE3MjE2NjI3NTA4ODM4NCJ9?trk_copy_link=V2"
+    },
+    {
+      "client_name": "GenWizard@ Building Materials and Construction Supply Company Piloting Emerging Gen AI Tech",
+      "title": "Automating Documentation and Testing  Processes",
+      "description": "A Generative AI-based Design Deliverable Creator automates functional and technical design creation, achieving 31% efficiency gains. Additionally, the Generate Functional Unit Test Case tool automates test case generation from functional designs, delivering 75% efficiency improvements.",
+      "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjk4MzY4OTA0NTk1MDQ2NCJ9?trk_copy_link=V2"
+    },
+    {
+      "client_name": "GenWizard@ Consumer Goods Company Piloting Emerging Gen AI Tech",
+      "title": "Leveraging Generative AI for documentation, testing and code generation",
+      "description": "Powered by Generative AI, SAP use cases automate the generation of functional design and technical document creation. Generate Functional Test Cases and an ABAP Code Generation Tool to accelerate workflows, reduce effort, and enhance delivery efficiency through AI-driven automation.",
+      "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzEzNjE1NzYwODM0NTYwMCJ9?trk_copy_link=V2"
+    },
+    {
+      "client_name": "GenWizard@ Global Confectionery Giant Piloting Emerging Gen AI Tech",
+      "title": "Streamlining Design Process creation and increase implementation cycle speed",
+      "description": "A Generative AI-based solution called the Design Deliverable Creator,which takes the business context as input and generates functional and technical designs. This innovative tool streamlines the design process by leveraging AI to rapidly produce detailed & customized design documents, reducing turnaround time with 25% to 30% efficiency improvement",
+      "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjkyMDM5NDA4MzQ1MDg4MCJ9?trk_copy_link=V2"
+    },
+    {
+      "client_name": "GenWizard@ Global Cosmetic and Beauty Care Company Piloting Emerging Gen AI Tech",
+      "title": "Significant Jump Start for Design documents creation",
+      "description": "A Generative AI-based reverse engineering solution that inputs source code and quickly generates functional and technical documentation. This solution can analyze all functional modules, classes, methods, their associated functions and logic,code explanations, and other features based on specified prompts with 30 to 45% efficiency improvement",
+      "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjkxMTcxNTE1Njg5MzY5NiJ9?trk_copy_link=V2"
+    },
+    {
+      "client_name": "GenWizard@ Global leader in Agricultural and Construction Machinery Company Gen AI Tech",
+      "title": "Revolutionizing Test case and Test Data Generation",
+      "description": "A Generative AI-powered solution to automate test cases and data generation. This approach generates functional test cases from design documents, automating diverse test data creation, streamlining processes, improving accuracy, reducing manual effort, and accelerating project timelines.",
+      "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzE0MDY5MzgxMjQ4NjE0NCJ9?trk_copy_link=V2"
+    },
+    {
+      "client_name": "GenWizard@ Global Tea Brand Exploring the Potential of Emerging Gen AI Technology",
+      "title": "Faster document and code generation with consistent accuracies and validation",
+      "description": "A global brand leveraged SAP Generative AI to streamline design and coding, reducing manual efforts. _x000D_\nAI-powered tools generated functional designs and ABAP code, improving efficiency by 22%, accelerating project timelines, and enhancing product innovation.",
+      "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzEzMTYyNzE4MDg4Mzk2OCJ9?trk_copy_link=V2"
+    },
+    {
+      "client_name": "GenWizard @ Japanese Pharmaceutical Giant",
+      "title": "Automating Functional Test Cases",
+      "description": "SAP business users invest considerable time in the testing phase, manually generating functional test cases and identifying test data. Automating these processes has resulted in significant efficiency gains, achieving a 50-70% improvement in functional test case generation and a 75-95% enhancement in identifying test data use cases.",
+      "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzEzNTA0MTI4Mzg1MDI0MCJ9?trk_copy_link=V2"
+    },
+    {
+      "client_name": "GenWizard@ Leading Retailer Piloting the Potential of Emerging Gen AI Technology",
+      "title": "Generating Functional and Technical Designs and Functional Test cases",
+      "description": "Developed AI-powered solutions such as tools for generating functional and technical designs, functional unit test cases, and user stories based on process hierarchies to address these. These tools streamline design processes, reduce errors, and accelerate project delivery, reinforcing the retailer's leadership in the industry",
+      "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzE0MjE4NjA4NDYzODcyMCJ9?trk_copy_link=V2"
+    }
+  ],
+  "benefits": [
+    "Ensure Speed and Certainty of the transformation with the accelerators",
+    "Gen AI provides our clients new and distinct capabilities to optimize & transform their workforce",
+    "Build new capabilities / enhance functionality using Gen AI and automation to empower business",
+    "Gen AI extends native SAP industry & function solutions_x000B_across client ecosystems to unlock new competitive advantages",
+    "Transform Talent with new ways of working supported by personas tailored insights and automation",
+    "Digital Core powered by Gen AI will enable our clients to explore and achieve new performance frontiers",
+    "Enable Continuous Innovation by providing nimbleness for scaling and developing new integrated offerings",
+    "Facilitates radical transformation _x000B_of both Business & IT to super charge the realization of business value",
+    "Unlock new competitive advantage  with cloud native connected solutions on a clean core and composable architecture",
+    "Enables & empowers the digital core, enhancing user experiences while enabling nimbleness and flexibility for our clients"
+  ],
+  "description": {
+    "description": "GenWizard is our full-suite generative AI platform with software engineering tools, patented assets and contextualized historical knowledge. It is compliant with industry standards as well as principles of Responsible AI and compatible with a multi-LLM model environment. All this, combined with decades of expertise in conceptualizing, planning and delivering complex solutions. _x000D_\nGenWizard for SAP is a platform module on GenWizard that accelerates application development by infusing gen AI-based automation into the end-to-end software development and platform implementation._x000D_\nGenWizard for SAP is designed to enhance and empower our SAP transformations and enable compressed transformation. Our ongoing work for GenWizard for SAP includes a comprehensive set of solutions that leverage the power of Generative AI. These solutions are categorized into two groups: _x000D_\n•\tCompress Transformation - i.e., delivery excellence_x000D_\n•\tEmpower Business - i.e., client value and innovation_x000D_\n",
+    "short_description": "GenWizard for SAP stands as a testament to our commitment to digital excellence and transformative business solutions. From streamlining complex data analytics to automating routine tasks, it opens a new realm of possibilities for SAP practitioners. ",
+    "use_case": "Empower Business Use Cases:Industry & Functions Finance: Flux Analysis (Pre-Close Accelerator) Supply Chain: Assess Supply Chain Logistics Risk Stride Supply Chain: Vision Vision Creation and Optimization Supply Chain: Plan Plan Creation and Optimization Human Resources: Recruit Recruiting and Onboarding Process Streamline Finance: Budgeting and Forecasting"
+  },
+  "contacts": {
+    "owner": "deepa.yendigeri@accenture.com",
+    "poc": "ajitabh.aggarwal@accenture.com;eishvinder.ratra@accenture.com;prachi.b.bhardwaj@accenture.com;priya.nayar@accenture.com;rehana.bijnori@accenture.com;rekha.shukla@accenture.com;shambhavi.kanvinde@accenture.com;sonalina.majumder@accenture.com;sukesh.choubey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "back-office-transformation-for-public-service",
+    "chemicals-enterprise-transformation-on-sap-technologies",
+    "comms-media-enterprise-transformation-on-sap-technologies",
+    "consumer-goods-services-enterprise-transformation-on-sap-technologies",
+    "energy-enterprise-transformation-on-sap-technologies",
+    "enterprise-transformation-on-sap-technologies",
+    "finance-platform-transformation",
+    "industrial-enterprise-transformation-on-sap-technologies",
+    "life-sciences-enterprise-transformation-on-sap-technologies",
+    "mining-enterprise-transformation-on-sap-technologies",
+    "retail-enterprise-transformation-on-sap-technologies",
+    "sustainability-for-h-ps",
+    "utilities-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "262aad65-d688-4369-b4d9-605a27fb8c1c"
+  }
+}

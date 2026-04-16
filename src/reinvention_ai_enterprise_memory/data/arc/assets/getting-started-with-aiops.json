@@ -1,0 +1,34 @@
+{
+  "name": "Getting Started with AIOps",
+  "slug": "getting-started-with-aiops",
+  "em_slug": "getting-started-with-aiops",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [
+    "Increase resource efficiency",
+    "Reduction in ITOps operation expense",
+    "Reduction in MTTI, MTTR"
+  ],
+  "description": {
+    "description": "text text text text text text text text text text text text text text text text ",
+    "short_description": "text text text text text text text text text text text",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "bryan.mccauley@accenture.com",
+    "poc": "oliviero.figus@accenture.com;subin.kim@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "a94d10a3-9e74-45f6-8f35-3f180eebed29"
+  }
+}

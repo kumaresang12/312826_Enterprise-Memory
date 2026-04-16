@@ -1,0 +1,39 @@
+{
+  "name": "Accenture Enterprise Solution for Government",
+  "slug": "accenture-enterprise-solution-for-government",
+  "em_slug": "accenture-enterprise-solution-for-government",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/LandingPage.aspx?segmentid=233&techid=10003&fill=1"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Efforts saving in implementation of SAP S/4 HANA Backoffice solution"
+  ],
+  "description": {
+    "description": "SAP S/4 HANA ERP as a Service that includes SAP SI, AO, IO as a service for Government Backoffice operations.",
+    "short_description": "SAP S/4 HANA ERP as a Service that includes SAP SI, AO, IO as a service for Government Backoffice operations.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "deepak.porwal@accenture.com",
+    "poc": "shoma.pal@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "4ef1d5bf-bacb-4e37-a35d-6512f539cd3b"
+  }
+}

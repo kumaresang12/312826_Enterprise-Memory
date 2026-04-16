@@ -1,0 +1,56 @@
+{
+  "name": "Accenture Transaction Compliance & Analytics Tool (ATCAT)",
+  "slug": "accenture-transaction-compliance-analytics-tool-atcat",
+  "em_slug": "accenture-transaction-compliance-analytics-tool-atcat",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "atcat-dev-eu.accenture.com",
+        "url": "https://atcat-dev-eu.accenture.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_frpozwd3"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3243295e-361c-432d-95e4-97d1d16e6415"
+  },
+  "client_stories": [
+    {
+      "client_name": "Client Success Story",
+      "title": "Client Success Story - ATCAT",
+      "description": "Success Story of a Large UK Based bank",
+      "url": "https://kxdocuments.accenture.com/contribution/d66fc8df-cd9d-4dd9-983c-fb382417963b"
+    }
+  ],
+  "benefits": [
+    "Reduce Operational effort by ~60% in duplicate check",
+    "Prevent P&L leakages through duplicate prevention",
+    "Improve Compliance and Controls though duplicate check",
+    "Cost savings through historic duplicate payment recovery"
+  ],
+  "description": {
+    "description": "Accenture Transaction Compliance and Analytics Tool (ATCAT) is a proactive duplicate prevention tool. ATCAT identifies duplicate invoices, Vendors etc based on various rules and sequences._x000D_\n_x000D_\nATCAT Identifies duplicate invoices by comparing the Open invoices with Unpaid and Paid invoices in ERP._x000D_\n_x000D_\nATCAT has 3 modules as listed below and offered to the Clients based on score and requirement from Clients. ATCAT is implemented in 100+ Clients across the globe._x000D_\n_x000D_\n•\tATCAT Entry - It’s is the liter version, suitable for smaller deals up to 100k invoices_x000D_\n•\tATCAT Standard - It is suitable for deals with multiple ERP system and vol. more than 100k invoices_x000D_\n•\tATCAT X.0 - AI enabled version with Error and Fraud detection feature_x000D_\n_x000D_\nKey Features of ATCAT_x000D_\n_x000D_\n1. Duplicate Payment prevention - Sequence based_x000D_\n2. Historic review_x000D_\n3. Claims Management_x000D_\n4. Vendor Scrub_x000D_\n5. Duplicate detection based on AI and ML_x000D_\n6. Error and Fraud detection_x000D_\n7. Adhoc duplicate check for urgent payments_x000D_\n8. Analytics and reporting_x000D_\n_x000D_\nKey business challenges addressed by ATCAT_x000D_\n_x000D_\n1. Lack of controls in Duplicate Identification and prevention_x000D_\n2. Manual efforts in Duplicate Identification_x000D_\n3. Lack of tracking mechanism and queue for duplicate management",
+    "short_description": "Accenture Transaction Compliance and Analytics Tool (ATCAT) is a proactive duplicate prevention tool. ATCAT identifies duplicate invoices, Vendors etc based on various rules and sequences.",
+    "use_case": "<p><span style=\"color:#7500C0;\">Business Challenge: The bank is deeply committed to rigorous financial oversight and, in keeping with this policy, regularly performs internal reviews to identify invoices that have been underpaid, overpaid or even paid multiple times. Following an internal review, bank executives sought to measure the effectiveness of a new control framework governing payments across the bank’s international subsidiaries.</span></p><p><span style=\"color:#7500C0;\">Accenture Solution: </span><span style=\"color:black;\">To ensure that the engagement was as comprehensive, rapid, accurate and cost-efficient as possible, the team applied its Accenture Transaction Compliance &amp; Analytics Tool. This tool helps resolve and prevent overpayments and under-recoveries, while minimizing the effort associated with post-payment audits.&nbsp;&nbsp; At the client’s request, Accenture extended its analysis to include VAT compliance</span></p><p><span style=\"color:#7500C0;\">High Performance Delivered : </span><span style=\"color:black;\">Since the initiative began, more than $8 million has been recovered—well in excess of the banks expectations. Significant weaknesses in the bank’s control system were found as well, and it is expected that closing these gaps will increase the companies cash flow by another $2 million per year. Approximately $700,000 worth of reductions in subsequent VAT payments were also identified.</span></p>"
+  },
+  "contacts": {
+    "owner": "panish.h.gopalaswamy@accenture.com",
+    "poc": "e.loganathan@accenture.com;harsh.kumar.katiyar@accenture.com;saravanan.mj@accenture.com;venkatareddy.sattaru@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "cc1ab029-4812-4602-aec2-5d54aaabdf14"
+  }
+}

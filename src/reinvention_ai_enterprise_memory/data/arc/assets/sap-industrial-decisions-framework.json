@@ -1,0 +1,45 @@
+{
+  "name": "SAP Industrial Decisions Framework",
+  "slug": "sap-industrial-decisions-framework",
+  "em_slug": "sap-industrial-decisions-framework",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/CrossIndustry/Pages/decisionframework.aspx?tab=FoundationalDecisions&Tech=5&Ind=24"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_s7l7aupo"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accenture’s decisions for platform transformations bring recommendations in line with leading practices and standard capabilities._x000D_\n_x000D_\nAnchoring conversations in the set of decisions to be made helps teams focus on what is truly important and supports a shift from requirements gathering to leading practice driven design._x000D_\n_x000D_\nEarly engagement of the right stakeholders for alignment on the most important decisions sets strong guardrails for the transformation._x000D_"
+  ],
+  "description": {
+    "description": "The Decision Framework brings the Business Value/Benefit of guiding conversations on the set of decisions needed for each stage, increasing stakeholder engagement, early identification of impacts and minimizing risk during the implementation. Our decisions bring embedded leading practices encapsulating knowledge acquired during multiple transformation programs , to foster the adoption of standard SAP S/4HANA capabilities. The framework coupled with pre-configured solution demonstrations brings to life key decision areas, further drives to strong alignment across stakeholders and increases business adoption._x000D_\n",
+    "short_description": "The decisions framework brings embedded leading practices and are prioritized across three different categories (strategic, foundational, and solution) to support decisions to be taken in engagement lifecycle._x000D_\n",
+    "use_case": "<p>Al Led Claims integrated with Guidewire or Dock creek to deal with Straight through processing which leads to maximize customer satisfaction and reduce TAT. The solution is 100% cloud agonistic solution and can be deployed in any cloud. The solution is based on micro services architecture so bit and pieces can be utilized for customer requirements.</p>"
+  },
+  "contacts": {
+    "owner": "muthu.ramakrishnan@accenture.com",
+    "poc": "anushuya.devaraj@accenture.com;mohanraj.a.natarajan@accenture.com;ranjith.k.pandian@accenture.com;sathya.v.jothi@accenture.com;s.chandrabhatla@accenture.com",
+    "sponsor": "david.briand"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c1267da4-4d1e-41f0-b527-c2dbfa1a2aa5"
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "name": "Harmoni",
+  "slug": "harmoni",
+  "em_slug": "harmoni",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/fileViewer/8d4877d3-d1b3-4bf1-9d9c-71b2b66bb4f0"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_dr73k0di"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_hn8nsly3"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_q85pwq36"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://www.youtube.com/watch?v=3MBuPQda2Go"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://www.youtube.com/watch?v=4-hz_U-HQd8"
+      }
+    ],
+    "microsite": "https://collections.accenture.com/fileViewer/1d3752de-391c-4950-9aa3-6ee86f780ac5",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/96d0ab13-5817-44f0-bac3-63cd9617d57d"
+  },
+  "client_stories": [
+    {
+      "client_name": "TransCelerate",
+      "title": "Cognitive Search",
+      "description": "TransCelerate is a 3rd party curator of pre-clinical and clinical studies from the top-20 life sciences companies.  This project enhances their keyword search to expand to semantic search",
+      "url": "https://www.transceleratebiopharmainc.com/"
+    }
+  ],
+  "benefits": [
+    "Enable Agentic GraphRAG solutions by making advanced semantics available via API to agentic frameworks.",
+    "The ability to use all the data, internal and external, structured and unstructured, with semantic understanding, available to you to power Gen AI to create accurate and valuable content / answers."
+  ],
+  "description": {
+    "description": "Raise the IQ of Gen AI with a robust semantically-informed connection to unstructured and structured data sources to drive trusted insight. Gen AI with accurate results! Eliminate the cost and effort of data pipelines by employing a data mesh architecture, accessing the data via secure API without data duplication._x000D_\nHarmoni is an analytics chassis that uses semantic search to return relevant data results based on natural language queries provided by the user. Powered by a knowledge graph and an AI engine, it understands the context of both connected data and search queries, recognizing terms with known/inferred relationships across connected systems and thereby hiding the coding/ontological complexity. This platform also supports data and code collaboration among developers and data scientists for integrated visualization, AI/ML, and analytic tools.​",
+    "short_description": "Harmoni is a purpose-built Gen AI connected analytics chassis that combines the power of AI, semantics & knowledge graphs in a multi-cloud-based data mesh architecture.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "eric.little@accenture.com",
+    "poc": "david.wiggin@accenture.com;jemima.ashley@accenture.com;kevin.p.nikitczuk@accenture.com;margaret.p.b.burns@accenture.com;robert.c.lauer@accenture.com;soumya.ganuga@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "accelerate-clinical-solution"
+  ],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "39e520b7-6e4a-47e8-9542-6ef13e010fa4"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Nuclear decomissioning & dismantling apps",
+  "slug": "nuclear-decomissioning-dismantling-apps",
+  "em_slug": "nuclear-decomissioning-dismantling-apps",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_fg2r9jv8"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/2f7aeccb-c242-4965-9648-d52debbbd771"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accelerate decomissioning projects by reducing the manual work tasks"
+  ],
+  "description": {
+    "description": "Nuclear Decommissioning Projects (NDP) currently still include many analog process steps, this is often a paper based manual system where people complete paper forms, transpose these to digital lists and manually assign tasks based on this. NDP specific application are mostly offered by small vendors that lack the development cycle for agile changes to software._x000D_\n_x000D_\nThe aim of these applicaitons is to digitalise the analogue processes, generate quick wins on targeted data capture, assignment of tasks, tracking of containers, ultimately decreasing costs, and improving efficiency._x000D_\n_x000D_\nThe application are build on Azure PowerApps platform that can easily be integrated into existing IT environments and made available via most mobile devices that can operate within the decomissiong site. The apps are specifically designed to to model the processes of NDP, data captured and transferred directly to databases, capturing a single source of truth, reduction of errors and enable follow on processing and integration to other systems._x000D_\n_x000D_\n",
+    "short_description": "Nuclear Decommissioning Projects (NDP) currently still include many analog process steps; these applications help to digitalise and automate the data capture process.",
+    "use_case": "<p><strong>Inspection protocol app:</strong> The final phase of the dismantling process, prior to the release of the buildings, is to conduct a radiological survey of all buildings. This requires a complete survey of the empty rooms, documenting any remaining equipment, cracks in the walls or exposed metal to help plan the radiological survey requirements. The aim was to develop a tool for capturing this data, including photos, in a centralised repository. This standardised approach speeds up the planning approach whilst taking account of the conditions of individual rooms.</p><p><strong>Site inspection app:</strong> Nuclear facilities have frequent and recurring walk throughs of radiation-controlled areas, to identify obstacles, misplaced objects and identify dangerous or risky situations in the plant. Currently the walkthrough is documented in a paper-based format and transferred to excel for management purposes. Aim was to enable the walk-through teams to capture observations of the walkthrough as they occur, including photos and location specific information to remove the manual work to centralise the data capture. It was the aim to digitalize this process directly at the place where the need occurs, in the controlled area or industrial area and avoid the manual transposing of data.</p><p><strong>Inventory app:</strong> During the dismantling process there is a need for a large volume of boxes &amp; containers to be available where the decommissioning work is being carried out. The manual process for tracking these often results in containers not being available for the work or staff needing to traverse the site in search of materials, often searching multiple storage locations for the right equipment. &nbsp;The objective was to find an easier way to digitalise the process, enable forklift drivers to receive boxes / containers and register these alongside the storage location and to make this visible to the other contractors working on site.</p>"
+  },
+  "contacts": {
+    "owner": "daniel.neike@accenture.com",
+    "poc": "gary.boyle@accenture.com;sunandini.gupta@accenture.com",
+    "sponsor": "kristoffer.leffers"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "a2054e83-99be-4a25-a6e0-970cd316b6d3"
+  }
+}

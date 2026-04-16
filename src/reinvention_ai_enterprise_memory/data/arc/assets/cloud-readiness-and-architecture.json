@@ -1,0 +1,39 @@
+{
+  "name": "Cloud Readiness and Architecture",
+  "slug": "cloud-readiness-and-architecture",
+  "em_slug": "cloud-readiness-and-architecture",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/52f38fff-7aa9-42c4-8921-03cf40fd6ce8"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Identify where gaps are in the application and infrastructure landscape and incorporate the organization’s knowledge (gathered through the questionnaires) into the solution development. Understand and visualize the company’s technical debt and model architectures across the most common providers.",
+    "Establish a set of high level cloud program considerations based on the existing cloud strategy and assessment decisions across applications."
+  ],
+  "description": {
+    "description": "Establish a set of high level cloud program considerations based on the existing cloud strategy to help inform the assessment decisions _x000D_\nrecommend migration strategies (7R dispositions) and strategic cloud providers_x000D_\nguide on the journey to cloud via readiness assessment, cloud cost estimation and optimizing cloud environments",
+    "short_description": "Discover and assess the application and infrastructure landscape and develop a high-level cloud architecture plan.",
+    "use_case": "Cloud Readiness and Architecture uses a third party tool to discover and assess the application & infrastructure landscape and develop a high-level architecture plan based on 6R strategy."
+  },
+  "contacts": {
+    "owner": "rucha.argade@accenture.com",
+    "poc": "raghu.nagaraj.veena@accenture.com;umananda.hegde@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "infrastructure-engineering",
+    "managed-services-for-applications-run-to-new",
+    "payments-transformation"
+  ],
+  "metadata": {
+    "platform": "myNav",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "64a5f6e4-23fa-4575-94a1-b077bd02998c"
+  }
+}

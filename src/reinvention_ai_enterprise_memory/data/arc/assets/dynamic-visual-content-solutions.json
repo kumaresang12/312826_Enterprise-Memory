@@ -1,0 +1,81 @@
+{
+  "name": "Dynamic Visual Content Solutions",
+  "slug": "dynamic-visual-content-solutions",
+  "em_slug": "dynamic-visual-content-solutions",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/id/1_x1lwnir8"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/545d4731-51f0-4588-a4a4-407828c1b4d3"
+  },
+  "client_stories": [
+    {
+      "client_name": "BMW Group",
+      "title": "For over 10 years we have been BMW's partner for data preparation",
+      "description": "For the BMW Group, we are a long-term and established partner for the complete data preparation of all brands for the subsequent data-based visualization. _x000D_\nWe provide the complete value creation from data/information research to the final delivery of 100%/150% models in different LOD levels._x000D_\nOn this basis, the various media productions such as conf",
+      "url": ""
+    },
+    {
+      "client_name": "BMW Group",
+      "title": "Full scale CGI content for multiple brands",
+      "description": "For the BMW Group, we provide not only the complete data preparation but also the creation and implementation of diverse media formats in CGI. In addition, we develop various components to ultimately offer BMW a complete platform for the cross-brand generation of various experience formats. In this example, the application of the \"single source app",
+      "url": ""
+    },
+    {
+      "client_name": "FERRARI",
+      "title": "Single Source _x000B_Configurator Experience",
+      "description": "Our collaboration with Ferrari started in 2017 focusing on the launch of an interactive point of sale configurator based on real-time technology. Today, we are looking at a single source configurator experience ranging from 2D images rendered on-demand for the web configurator up to a streamed virtual sales experience enabling sales activities also",
+      "url": ""
+    },
+    {
+      "client_name": "MASERATI",
+      "title": "Single Source _x000B_Configurator Experience",
+      "description": "With an innovative UX/UI design and the use of gaming engine technology (Unreal 4) the Experience Engine is a new innovative automotive omni-channel experience in the configurator’s world. ​_x000D_\nThe application is available in 2 different configuration set-ups: on-premise and streaming solutions, and it guarantees an elevated experience to the end cust",
+      "url": ""
+    },
+    {
+      "client_name": "Mercedes-Benz",
+      "title": "OneCGI, a Single Source Approach for Mercedes-Benz",
+      "description": "We have been the leading visualization service provider for Mercedes-Benz for many years. For one year now, we have been transferring all models of the product data pool into a new real-time pipeline in order to enable visual variety even more efficiently in the future. _x000D_\nIn this example, we also import all virtual product data into our specially de",
+      "url": ""
+    },
+    {
+      "client_name": "PORSCHE",
+      "title": "A single source production approach",
+      "description": "At Porsche, our long lasting collaboration has begun with the development of a showroom application based on real-time technology. Today, we are at a point where we can deliver a whole variety of media/experience formats based on a central product data pool. The generation of this variance on the basis of one single source leads to considerable eff",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "GenAI powered content creation with endless environments and possibilities, while keeping 100% product correctness.",
+    "We develop, implement and run data-driven, scalable content creation solutions that enable personalized experiences._x000D_\nWe enable dynamic content creation for a data-driven, digital world – no matter if it is 2D or 3D._x000D_\nWe steer complexity, unleash synergies and decrease divergence losses in marketing - and we are obsessed with visual quality.",
+    "This is our modular approach to design, build, communicate and run digital content production systems – to empower our clients to leverage the potential of the digital world. _x000D_\nIn order to make the best possible use of product models in digital applications, an integrated approach from data preparation, data management to visual experience creation",
+    "Our Main Datacenter in Hamburg (Germany) offers a high-performance infrastructure for 3D media production (incl. CPU and GPU render farm) with over 420 high-end workstations and supporting storage and services, all accessible remotely via low-latency PCoIP with Teradici._x000D_\n_x000D_\nWorkstation key specs_x000D_\nNVIDIA A6000 RTX graphics, 128 GB RAM",
+    "To meet the needs of our clients, Accenture operates a global network of CGI studios, hubs and centers of excellence. On the one hand, this allows local access to available talent, and on the other hand, Accenture covers all time zones to synchronize collaboration with clients in the best possible way."
+  ],
+  "description": {
+    "description": "Digital Foundation, Visual Experience Creation and Asset Distribution are the core pillars for content production. Accelerated by GenAI@FusionLab.",
+    "short_description": "CGI platform to accelerate Content Creation and Delivery for the Content Supply Chain. Powered by AI. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "dominic.platz@accenture.com",
+    "poc": null,
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "c50df14c-782f-4a3a-b094-4b8b14d3f6e3"
+  }
+}

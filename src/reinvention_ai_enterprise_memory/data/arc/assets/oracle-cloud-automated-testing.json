@@ -1,0 +1,54 @@
+{
+  "name": "Oracle Cloud - Automated Testing",
+  "slug": "oracle-cloud-automated-testing",
+  "em_slug": "oracle-cloud-automated-testing",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/hierarchyv2.aspx?segmentid=226&techid=10004&view=Non-PH"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/LandingPage.aspx?segmentid=97&techid=10004&fill=2"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_mixkisu5"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/17f8a816-3b83-4d43-b462-73929d27fca4"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduced Disruptions - Allowed functional resources to continue day to day operations, focusing on change management, new features, and integrations and reports",
+    "Increased Coverage - Increased capacity to extend functional testing coverage and unique scenarios",
+    "Time / Cost Savings - Proven to reduce online test execution by over 60%. Test execution velocity is 5X faster when compared to manual testing"
+  ],
+  "description": {
+    "description": "Next Generation test automation offers a user-friendly automation platform that will drive down testing efforts and durations that can be leveraged during the implementation, regression testing, and support. Tosca is a licensed tool.",
+    "short_description": "Automated end-to-end testing for Oracle Cloud powered by Tosca leveraging pre-written core business scenarios.",
+    "use_case": "Global Media Company _x000D_\nBusiness Challenge - Increase the speed of test execution of quarterly updates and reduce overall impact to business._x000D_\nOutcomes - Reduced 67% effort required of quarterly updates_x000D_\n_x000D_\nGlobal Products Company_x000D_\nBusiness Challenge -  Ability to reduce the system test cycle duration and include an all-inclusive coverage in order to deploy to production on time with high quality_x000D_\nOutcomes - Automated 97% of the test scripts for Oracle Cloud ERP/HCM and this allowed additional time to execute complex manual testing of integrations and reports. Reduced the disruption of implementation team by leveraging testing as a service team_x000D_\n_x000D_\n_x000D_\n_x000D_\n"
+  },
+  "contacts": {
+    "owner": "jeannine.l.kovacic@accenture.com",
+    "poc": "aarti.a.iyer@accenture.com;charlotte.wells@accenture.com;ratish.nair@accenture.com;saipriya.mangalore@accenture.com",
+    "sponsor": "jeannine.l.kovacic"
+  },
+  "solutions": [
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "9d82a3b3-5b60-4f5c-8ea2-5d1c30750732"
+  }
+}

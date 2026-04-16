@@ -1,0 +1,41 @@
+{
+  "name": "VAST (Salesforce)",
+  "slug": "vast-salesforce",
+  "em_slug": "vast-salesforce",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/19a7833d-4edf-4014-99f6-e39991ad3141"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/19a7833d-4edf-4014-99f6-e39991ad3141"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduced Risk of Errors:_x000D_\nBy catching errors early in the development lifecycle, the chances of production failures are minimized, improving the reliability of Vlocity solutions.",
+    "Faster Time to Deployment:_x000D_\nThe proactive nature of VAST helps avoid last-minute surprises, reducing the time spent on post-deployment testing and troubleshooting."
+  ],
+  "description": {
+    "description": "VAST is an automated tool designed to proactively detect validation errors and dependencies before the deployment process begins. Deploying large Vlocity components often presents challenges, as validation errors and unforeseen dependencies can lead to deployment delays, extending release windows. In large projects with over 1000 components, errors not identified in time could require the redeployment of many components. With VAST, deployment errors are minimized, significantly shortening release windows. By using VAST, teams can streamline workflows, ensure error-free commits, and experience a notable improvement in development efficiency._x000D_\n_x000D_\nBenefits: _x000D_\n1. Faster Time to Deployment: The proactive nature of VAST helps to avoid last-minute surprises, reducing the time spent on post-deployment testing and troubleshooting._x000D_\n2. Reduced Risk of Errors: By catching errors early in the development lifecycle, the chances of production failures are minimized, improving the reliability of Vlocity solutions.",
+    "short_description": "VAST is an automated tool specifically created to enhance the deployment process for Vlocity solutions. It helps to identify and address potential issues and errors before the actual Vlocity deployment.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "a.c.gupt@accenture.com",
+    "poc": "abarna.abarna@accenture.com;akhilesh.sks@accenture.com;swamy.a.v.s@accenture.com;vishakha.minocha@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "2eaf354f-7750-4e7a-9016-18e72ec26ee1"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "Ticket Resolver Agent",
+  "slug": "ticket-resolver-agent",
+  "em_slug": "ticket-resolver-agent",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [
+    "Faster Ticket Triage & Visibility",
+    "Improved Resolution Accuracy",
+    "End‑to‑End Ticket Handling in One Flow"
+  ],
+  "description": {
+    "description": "The Ticket Resolver Agent streamlines ticket handling by providing clear summaries/statistics of tickets based on priority and identifying any pending items assigned to the user. It allows users to explore each ticket in depth through suggested workflows (that ATR would have assigned to the ticket), available resolution SOPs, and insights from similar past tickets. ",
+    "short_description": "The Ticket Resolver Agent simplifies ticket management by summarizing priority-based tickets, highlighting pending assignments, and enabling deeper resolution through workflows, SOPs, and insights from similar past tickets.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "nitin.harale@accenture.com",
+    "poc": "asha.a.krishna@accenture.com;raghavendra.ashok@accenture.com;renita.magdalene@accenture.com;s.siddappa.dinnimani@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "9a53fa19-76a5-4ebc-b838-028c94be22bb"
+  }
+}

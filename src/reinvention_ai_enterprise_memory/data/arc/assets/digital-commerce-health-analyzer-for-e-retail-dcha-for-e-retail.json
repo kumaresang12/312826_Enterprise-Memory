@@ -1,0 +1,42 @@
+{
+  "name": "Digital Commerce Health Analyzer for E-Retail (DCHA for E-Retail)",
+  "slug": "digital-commerce-health-analyzer-for-e-retail-dcha-for-e-retail",
+  "em_slug": "digital-commerce-health-analyzer-for-e-retail-dcha-for-e-retail",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_6k3rapgb"
+      }
+    ],
+    "microsite": "https://cdi.accenture.com/datamarketplace/products/insight-details/b5ba3368-cfd1-4bc0-89d0-fb15ca0d9894"
+  },
+  "client_stories": [],
+  "benefits": [
+    "32 KPIs across 11 levers for a holistic view of eRetailer performance​",
+    "Insights to action recommendations, by E-Retailer​ and by Segment & Brand​, to leapfrog competition​",
+    "Shopper journey tailored AI/ML driven framework for accelerated insights​"
+  ],
+  "description": {
+    "description": "Digital Commerce Health Analyzer, commonly known as DCHA is now available for retail clients.​ DCHA for E-Retail is an AI powered solution which can help analyze a Retailer's awareness, traffic and search performance off-platform, followed by identifying gaps across overall shopper experience on the Retailer.com relative to competition​.",
+    "short_description": "Digital Commerce Health Analyzer for Retailers is an AI powered solution which helps analyze retailer’s website user experience and benchmarks its digital commerce performance against its competitors.​",
+    "use_case": "1. Evaluate investment decisions based on performance and improvement opportunity on On/ Off platform indices​_x000D_\n2. Identifies root cause of low visibility & social media engagement and does course-correction of strategies​_x000D_\n3. Regularly tests and updates digital content to optimize user experience to drive sales through Retailer.com​_x000D_\n4. Streamline process to maintain on-shelf availability, pricing, images & content and product portfolio to provide a seamless shopping experience​"
+  },
+  "contacts": {
+    "owner": "pallavi.g.bhowmick@accenture.com",
+    "poc": "abhishek.ch@accenture.com;krupa.ajay.popat@accenture.com;nandini.sachdev@accenture.com;raghavendra.shenoy@accenture.com;sanjukta.haside@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "77d7c1c3-9979-4367-848c-aa3c36aa74c6"
+  }
+}

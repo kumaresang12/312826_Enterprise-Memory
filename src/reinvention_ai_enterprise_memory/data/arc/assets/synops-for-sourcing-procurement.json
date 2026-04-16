@@ -1,0 +1,55 @@
+{
+  "name": "SynOps for Sourcing & Procurement",
+  "slug": "synops-for-sourcing-procurement",
+  "em_slug": "synops-for-sourcing-procurement",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/stSvCY8QTAymplpEPdHxuG/Procurement---HA?type=design&node-id=597-29646&t=dCMcqgYRmrTf68PE-1&scaling=scale-down-width&page-id=0%3A1&starting-point-node-id=479%3A26022&hide-ui=1"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/7ccdcc5b-4457-459a-a4b5-fc4448c35006",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/5e4e4c0a-1e7b-4b60-a917-1ea7132e35be",
+    "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/Ef6aEZ64pixIgjHHxtK8SxwB876oZiLWqCQsdknX5JfD5g?e=q4bTlS&CID=1C7AFDD2-0E9C-4C4F-9925-E47BDAE52CC1&wdLOR=cD0E51314-A743-4B1D-98F5-79EE669956E6"
+  },
+  "client_stories": [],
+  "benefits": [
+    "SynOps combines the power of hyperautomation with industry and domain talent—delivering a digital service experience that creates valuable insights and enables better decisions and outcomes.",
+    "Processes are efficiently managed in the SynOps digital environments. Steps are seamlessly coordinated, with many actions completed proactively by the platform itself. The use of AI and analytics further enhances productivity and outcomes.",
+    "Hyperautomation is used to facilitate the flow of information. The transformed information may be used to direct higher complexity automated steps (i.e., feeding AI engines). The intel is integrated and fuels advanced analytics capabilities across our full suite of S2P tools.",
+    "The collection, monitoring, storage, analysis, and reporting of structured and unstructured data is enabled by SynOps. The data serves as the fuel for all SynOps activities and outcomes; both accelerates and improves results."
+  ],
+  "description": {
+    "description": "SynOps for Sourcing & Procurement is the Accenture platform for S2P business process services. Optimized business outcomes are enabled by seamless work orchestration and the integration of Human+Machine talent, insights & intelligence, and diverse data. Relevant market, supplier, and project-specific information is captured, analyzed, and distributed, as needed, to each step of the S2P process. Visibility and control are enabled throughout the end-to-end process._x000D_\n_x000D_\nThe AI-drive platform is the technology backbone of our Sourcing & Procurement BPS services. SynOps leverages proprietary technology developed in-house by Accenture, as well as best-in-class partner technologies. It provides insights that magnify the expertise of Accenture category, contracting, and procurement specialists. It also complements and increases the value that can be derived from an organization’s existing procurement systems and staff.",
+    "short_description": "SynOps for Sourcing & Procurement is the Accenture platform for S2P business process services. Optimized business outcomes are enabled by seamless work orchestration and integration of Human+Machine talent, insights & intelligence, and diverse data.",
+    "use_case": "https://kxdocuments.accenture.com/Contribution/ed743977-1077-4190-af48-048995bdbd9e"
+  },
+  "contacts": {
+    "owner": "robert.g.korbeck.jr@accenture.com",
+    "poc": "lee.m.geller@accenture.com;oana.e.cozianu@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "autonomous-supply-chain",
+    "connect-and-optimize-operations-for-energy",
+    "customer-centric-supply-chain-ccsc",
+    "direct-materials-supply-chain",
+    "indirect-spend-management",
+    "net-zero-infrastructure",
+    "supply-network-redesign-for-high-tech",
+    "utilities-clean-energy-generation",
+    "utilities-smart-grid-of-the-future"
+  ],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c3617fff-5787-4723-b539-5c84de6dd517"
+  }
+}

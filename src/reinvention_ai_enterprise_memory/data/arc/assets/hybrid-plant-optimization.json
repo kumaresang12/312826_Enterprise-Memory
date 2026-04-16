@@ -1,0 +1,46 @@
+{
+  "name": "Hybrid Plant Optimization",
+  "slug": "hybrid-plant-optimization",
+  "em_slug": "hybrid-plant-optimization",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_t4vkw7q7"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/52aea0c7-018d-4c37-8dd7-188e0e850cc0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Data pipeline template for quick integration with Client ecosystem",
+    "Infrastructure as a Code for quick deployment into Client environments",
+    "Forecasted Day Ahead prices with uncertainty quantification",
+    "Long-term Scenario Performance Evalution (over two month simulation period)",
+    "Forecasted Real Time prices with uncertainty quantification"
+  ],
+  "description": {
+    "description": "To advance the energy transition with new revenue streams, it became increasingly important for all participants to act optimally & allocate utility costs efficiently._x000D_\nHybrid Plant Optimization is a decision intelligence framework that allows providers/consumers to participate in multi-party energy networks (power markets) efficiently and facilitate optimal decision-making for profit maximization of DERs (Distributed Energy Resources). _x000D_\nThe solution forecasts pricing, accounts for network constraints, optimizes power flows, and prescribes actions & recommendations on how to effectively distribute the power to allocate utility costs & maximize profits.",
+    "short_description": "The solution provides the decision support for a Microgrid Grid operator to decide on how much power to buy and sell on the power market once per hour to maximize the profit.",
+    "use_case": "<p>We model a microgrid operator that:<br>▪Has solar and storage<br>▪Participates on Day Ahead and Real Time power markets<br>▪PPA with customer to supply them with renewable energy<br>The solution forecasts pricing, accounts for network constraints, optimizes power flows, and prescribes actions &amp; recommendations on how to effectively distribute the power to allocate utility costs &amp; maximize profits.</p>"
+  },
+  "contacts": {
+    "owner": "gary.boyle@accenture.com",
+    "poc": "igor.kiselev@accenture.com;kyle.perline@accenture.com;tatiana.zhdanova@accenture.com",
+    "sponsor": "kris.x.timmermans"
+  },
+  "solutions": [
+    "utilities-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "505b9c70-b5f5-4ec3-9d5b-b358bf2d7047"
+  }
+}

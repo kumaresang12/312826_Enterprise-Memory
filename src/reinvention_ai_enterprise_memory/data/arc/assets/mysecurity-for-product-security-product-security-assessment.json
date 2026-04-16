@@ -1,0 +1,47 @@
+{
+  "name": "mySecurity for Product Security: Product Security Assessment",
+  "slug": "mysecurity-for-product-security-product-security-assessment",
+  "em_slug": "mysecurity-for-product-security-product-security-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/05c92de3-df55-402d-9c22-df09ed4c99e4"
+      },
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/Gallery?group=31&type=1&row=5AD942D9-8088-4C45-A816-EBDE51D1DF30&item=978BE0EE-53F9-4D4E-BBBD-00D47C904D56&industryitem=33B3ECE2-5178-40F8-98D5-B42F77358ADC"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "The Product Security Program Diagnostic can be used by product supplier organizations to assess program effectiveness. Clients often select key products as a proxy for overall product security practice measurement and improvement. Engagements typically cost $400-$500K, take 8-10 weeks, and lead to $5-$7M product security transformations."
+  ],
+  "description": {
+    "description": "The Product Security Program Diagnostic enables product security leaders and product teams to evaluate the maturity of product security practices. The questionnaire evaluates product security program processes and security processes executed as part of product planning, design, engineering, testing, launch, and operation. The diagnostic utilizes a market leading and Accenture specific product supplier security frameworks and a five-level maturity model.",
+    "short_description": "The Product Security Program Diagnostic enables product security leaders and product teams to evaluate the maturity of product security practices. ",
+    "use_case": "<p><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">The diagnostic is typically initiated by Product Security Officers and their shared product security services staff to evaluate their product security program capabilities. Additionally, questionnaire questions are typically directed at product teams for a selected set of products and personas can include: Product Manager, Product Engineering Lead, Product Testing Lead, Product Commercial Lead, Product Field Services Lead, and Product Operations Lead.</span></p>"
+  },
+  "contacts": {
+    "owner": "douglas.r.wylie@accenture.com",
+    "poc": "pablo.andres.vaquero@accenture.com;silke.t.larson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cybersecurity",
+    "digital-core-transformation-for-high-tech",
+    "product-reinvention"
+  ],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "ea6f194e-f00f-4250-bd9a-74d28ad3b92b"
+  }
+}

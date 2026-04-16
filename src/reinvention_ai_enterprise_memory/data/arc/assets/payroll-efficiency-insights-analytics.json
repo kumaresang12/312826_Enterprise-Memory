@@ -1,0 +1,56 @@
+{
+  "name": "Payroll Efficiency Insights & Analytics",
+  "slug": "payroll-efficiency-insights-analytics",
+  "em_slug": "payroll-efficiency-insights-analytics",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/groups/me/reports/9ccb92dd-5da8-48ce-9c9e-15c48548fe22/ReportSectione1e522c4e905e50c4dd5?experience=power-bi"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_yrhsjm6j"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/e4759185-71c2-44f0-a21c-b51ad9e0f5f7",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/d90211a2-50c6-40ab-b815-5494ba51b8a9"
+  },
+  "client_stories": [
+    {
+      "client_name": "Payroll Analytics",
+      "title": "AI Powered Digitized Dashboard for payroll efficiency trends & forecasts",
+      "description": "Higher Speed to Insights , Optimize Payroll Efficiency , Operational efficiency",
+      "url": "https://kxdocuments.accenture.com/contribution/de3e8322-b3ee-43b9-a6a1-0578b7425e3b"
+    }
+  ],
+  "benefits": [
+    "Optimize Payroll Efficiency (Revenue growth vs. Payroll growth) upto approx. $100 M per quarter as Monetized Gap",
+    "Operational efficiency of 20 - 30%",
+    "Higher Speed to Insights from WD +9 to WD +4"
+  ],
+  "description": {
+    "description": "Payroll Analytics Tool is a Digitized dashboard enabling Payroll efficiency metrics and actual trends and detailed breakdown by components like Total Payroll, Deployed Payroll and Headcount._x000D_\nIt helps the following objectives:-_x000D_\n-Compare Revenue Growth % vs % Payroll Growth (Payroll Efficiency)_x000D_\n-Understand Revenue growth vs Payroll growth drivers using appropriate lens of M, MU, S, CC _x000D_\n-Provide a business story line_x000D_\n-Analyse and take corrective actions_x000D_\n_x000D_\nThe benefits of this dashboard is as follows:-_x000D_\n-Automate the reporting and analytics around key cost elements related to Payroll, thus helping to highlight any adverse trends or escalating costs. _x000D_\n-Enables forecasted outlook of Payroll and Headcount with multidimensional (Market, MU, Services) and real time insights.",
+    "short_description": "Payroll Analytics Tool is a Digitized dashboard enabling Payroll efficiency metrics and actual trends and detailed breakdown by components like Total Payroll, Deployed Payroll and Headcount",
+    "use_case": "<p>This solution can be applicable for actuals and outlook payroll, budgeting, cost analysis, and also generating insights based on the actuals and outlook.</p>"
+  },
+  "contacts": {
+    "owner": "priyankar.bhowal@accenture.com",
+    "poc": "govind.lohia@accenture.com;manoj.kumar.mandal@accenture.com;sathish.a.rajan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "b4e93049-0244-454b-995e-febf0a5eb7b4"
+  }
+}

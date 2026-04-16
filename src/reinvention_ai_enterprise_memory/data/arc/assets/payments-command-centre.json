@@ -1,0 +1,42 @@
+{
+  "name": "Payments Command Centre",
+  "slug": "payments-command-centre",
+  "em_slug": "payments-command-centre",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/29777651-b273-4289-971d-83788827dca9"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "reduction in operating cost",
+    "Increase in customer satisfaction"
+  ],
+  "description": {
+    "description": "Payments Command Centre is a Real Time payments dashboard that provides a holistic view on the banks payments landscape",
+    "short_description": "Payments Command Centre is a Real Time payments dashboard that provides a holistic view on the banks payments landscape",
+    "use_case": "The solution provides prescriptive and predictive insights on the overall payments business to move from a reactive to a proactive approach in managing payments. _x000D_\n_x000D_\nThe solution has the capability to perform a post facto analysis on payments and identify trends and patterns on transaction failures and enables tracking upto the last mile details of the payment. This analysis is the key to enhance STP rates._x000D_\n_x000D_\nAlso, has capabilities to provide insights on Payments value and volumes and key KPI Indicators. it can also keep a close watch on intra-day liquidity positions on key customer accounts and own accounts._x000D_\n_x000D_\nThe solution has the ability to have a consolidated view of Clearing and processing cutoffs for various payment methods and a view on the Operational queues."
+  },
+  "contacts": {
+    "owner": "varun.h.singh@accenture.com",
+    "poc": "syed.g.farees@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "payments-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "6b32ef35-aa4e-45cc-97b8-7bc386cf4592"
+  }
+}

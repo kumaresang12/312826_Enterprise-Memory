@@ -1,0 +1,44 @@
+{
+  "name": "Agentic New Product Front End Innovation",
+  "slug": "agentic-new-product-front-end-innovation",
+  "em_slug": "agentic-new-product-front-end-innovation",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:v:/r/sites/AGBGBangaloreInnovationHub/Shared%20Documents/General/CPG%20-%20CG%26S/AGBG%20CIC/Acn_AI%20Product%20Innovation.mov?csf=1&web=1&e=yU3v0M"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/r/sites/AGBGBangaloreInnovationHub/_layouts/15/Doc.aspx?sourcedoc=%7B61220A5B-61B8-4B8B-8254-B89ABAB95521%7D&file=%5BFinal%5D%20IVN%20-%20Product%20Innovation%20Solution%20Pitch%20Deck-Latest.pptx&wdLOR=c118F6A24-23DA-44E9-9BD8-C515501AE2C8&action=edit&mobileredirect=true"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Agentic AI results in more winning concepts and consumer relevance",
+    "Agentic AI accelerates the front-end innovation process",
+    "Agentic AI can inspire humans, generating net new concepts and sparks for winning ideas",
+    "Agentic AI can speed up time to market (if manufacturing and supply chain can keep up)",
+    "Agentic AI can free up human innovators to focus on bigger, bolder innovation"
+  ],
+  "description": {
+    "description": "An Agentic AI driven solution designed to streamline the New Product Development (NPD) process for Consumer-Packaged Goods (CPG) companies.  It helps accelerate the front-end of innovation by automating insights generation, concept development, and design, enabling NPD teams to make faster, data-informed decisions and launch successful products to market faster.​ ",
+    "short_description": "An Agentic AI solution accelerating New Product Development through automated insights, concept design, and faster go-to-market decisions.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sudhindra.k.ghanathe@accenture.com",
+    "poc": "prince.a.kumar@accenture.com;pronob.mukherjee@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "57bde5fd-561d-44a4-8d3e-80f846e4d844"
+  }
+}

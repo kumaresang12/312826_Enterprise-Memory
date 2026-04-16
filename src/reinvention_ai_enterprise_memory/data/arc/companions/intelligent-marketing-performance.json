@@ -1,0 +1,660 @@
+{
+  "slug": "intelligent-marketing-performance",
+  "name": "Intelligent Marketing Performance",
+  "uid": "c0c7dc38-2cb2-4739-b35e-543123fc5fd5",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/c0c7dc38-2cb2-4739-b35e-543123fc5fd5/preview-briefcase?mode=reader",
+  "last_modified": "2025-11-14",
+  "journey_title": "Marketing Asset Journey",
+  "industries": [
+    "Comms & Media",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Retail",
+    "Software & Platforms"
+  ],
+  "services": [
+    "Consulting",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Insights-as-a-Service",
+    "MarTech Strategy",
+    "Orchestration & Delivery"
+  ],
+  "experts": [
+    "sabiha.iqbal@accenture.com",
+    "sonal.h.mehra@accenture.com",
+    "stacey.storm@accenture.com",
+    "lori.b.zumwinkle@accenture.com",
+    "matt.michael@accenture.com",
+    "linda.nicholson@accenture.com",
+    "bill.scott@accenture.com",
+    "lotte.jakobsen@accenture.com",
+    "khurram.hamid@accenture.com",
+    "m.cremonini@accenture.com",
+    "mike.a.russell@accenture.com",
+    "tricia.m.brown@accenture.com",
+    "todd.staehle@accenture.com",
+    "sean.lackey@accenture.com",
+    "yeat.mung.koo@accenture.com",
+    "christian.barth@accenture.com",
+    "amy.p.misheev@accenture.com",
+    "scott.a.alfieri@accenture.com",
+    "m.creighton@accenture.com",
+    "j.a.bhattacharya@accenture.com",
+    "davide.contrini@accenture.com",
+    "tj.lightwala@accenture.com",
+    "stefano.margelli@accenture.com",
+    "dhananjay.parab@accenture.com",
+    "milan.damani@accenture.com",
+    "ami.palan@accenture.com",
+    "vivek.ohri@accenture.com",
+    "karalee.close@accenture.com",
+    "ambrose.shannon@accenture.com",
+    "mark.curtis@accenture.com",
+    "sanjay.podder@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/c0c7dc38-2cb2-4739-b35e-543123fc5fd5/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Accenture Technology Vision (2025",
+      "url": "https://kxdocuments.accenture.com/contribution/3e15bbf1-af42-4175-a7d5-41c154128873",
+      "source": "STCSuite"
+    }
+  ],
+  "asset_summary": {
+    "total": 12,
+    "by_category": {
+      "Enterprise Assets": 1,
+      "Solution Specific Assets": 10,
+      "Delivery Platforms": 1
+    },
+    "genai_count": 5,
+    "featured_count": 2
+  },
+  "assets": [
+    {
+      "name": "Accenture Momentum",
+      "uid": "8295e44d-6cea-4ab3-92fb-d92f1c249f8c",
+      "category": "Enterprise Assets",
+      "sub_category": null,
+      "is_featured": false,
+      "offerings": [
+        "Insights-as-a-Service",
+        "MarTech Strategy",
+        "Orchestration & Delivery"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "demo.momentum.accenture.com",
+            "url": "https://demo.momentum.accenture.com/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/22ba9076-d126-41a1-ba74-98437c1bdc8c"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/607ec8f9-289e-4613-9d38-ac2d97a48630"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/78f20446-ee29-4619-a10e-abc348ade931"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_5kajm0e3"
+          },
+          {
+            "label": "www.accenture.com",
+            "url": "https://www.accenture.com/us-en/services/technology-transformation/technology-strategy/accenture-momentum"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_9pb9b98b"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/40fcecc6-40e2-4e6c-984a-2b9f741e729e",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/13800c71-94d3-488a-8b16-a4bd70621920",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/89159931-76ff-4be4-841e-dd4925b8e6cc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Aerospace & Defense Company",
+          "title": "Enterprise Strategic Performance Management Office",
+          "description": "Helped the client with the development of a clear vision and the establishment of tangible value targets. Momentum provided the ability to track and measure the impact of the transformation on IT cost, ROI, service delivery and provided valuable insights into the effectiveness of the initiatives",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Fortune 500 Beauty Retail Company",
+          "title": "Enterprise Transformation for accelerated growth",
+          "description": "Established permanent Enterprise Transformation Office capabilities: Vision/Governance for strategic decisions, EPM for end-to-end process management and VRO for initiative impact and value tracking . Momentum offering clear alignment on value levers, identification, tracking, and reporting insights",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Global Energy Company",
+          "title": "Strategic Acceleration",
+          "description": "Pioneering S/4 Transformation Journey Momentum served as a digital accelerator for setting the direction for program value, establishing long-term value governance, and capturing expected and realized benefits. The Program is expected to generate over $275M by 2029. Momentum will be the single source of truth for Program value realization",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Leading Communications & Media Company in North America",
+          "title": "Swift Technology Modernization",
+          "description": "Partnered with the client to create a technology modernization and transformation plan aligned to business priorities, developed a business case, and created a transformation roadmap. Leveraged Momentum to manage the program, focusing on vision, value, governance and integrated planning",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Leading Utility Company in North America",
+          "title": "Work and Asset Management Program",
+          "description": "Established a Transformation Office, collaborating with the C-Suite for enterprise-wide growth and competency in work and asset management. Momentum reports enabled KPI tracking, visualization, and root cause analysis, while a 360-degree value wheel showcased program impact aligning with the company's vision",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Multinational Consumer Goods & Services Company",
+          "title": "Modernization with Momentum",
+          "description": "Helped the client to setup TO and VRO with Momentum to measure the impact of the migration to S/4HANA.Momentum provided access to real-time data and analytics, supporting data-driven decision-making and enabling the client to make informed choices throughout the transformation costing $50M",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        }
+      ],
+      "contacts": {
+        "owner": "jason.sain@accenture.com",
+        "poc": "abhishek.dgupta@accenture.com;aravindb.krishnan@accenture.com;ayan.kumar.lahiri@accenture.com;darleen.svatek@accenture.com;lee.whitlock@accenture.com;marcelo.b.serigo@accenture.com;richa.b.bhatia@accenture.com;shalini.panwar@accenture.com;swathi.suraj@accenture.com;vishwanathan.krishna@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Multimedia Advertising Platform (AMAP)",
+      "uid": "91549a4b-4dff-4d76-a76b-309d1c9cb972",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": true,
+      "offerings": [
+        "Orchestration & Delivery"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_fu178m6o"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture.com",
+            "url": "https://accenture.com/us-en/services/communications-media/multimedia-advertising-platform"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_turtwbjb"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/4d1197f9-c90e-4e0c-9122-9a2b7ba9a2f7",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/2b811b78-6306-4d7d-8a7d-7b3155716d75",
+        "additional_docs": "https://collections.accenture.com/collections/dbebad15-f582-ea11-818f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "Foxtel",
+          "title": "Foxtel purusing new goals with AMAP",
+          "description": "Foxtel, one of the largest broadcasters in Australia, has set an ambitious goal to significantly increase digital advertising revenue amidst intense pressure from the market. They chose Accenture and Accenture Multimedia Advertising Platform (AMAP) to help navigate this transformation.",
+          "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=21690"
+        }
+      ],
+      "contacts": {
+        "owner": "carlo.iacoboni@accenture.com",
+        "poc": "anna.c.iaffaldano@accenture.com;beatrice.carovana@accenture.com;dana.a.morrison@accenture.com;jenny.gerbi@accenture.com;kumar.k.vikas@accenture.com;luca.ninivaggi@accenture.com;margaret.p.b.burns@accenture.com;matteo.orsenigo@accenture.com;m.yordanova.decheva@accenture.com;patrizio.pontecorvi@accenture.com;pierluca.de.maria@accenture.com;ramya.venkataraman@accenture.com;s.gudivada@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "ai.Retail",
+      "uid": "9cdcafca-89df-4abf-b96f-4744b8184f4c",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Insights-as-a-Service"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/channel/ai.RETAIL/141476391"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "airetaildemohub.azurewebsites.net",
+            "url": "https://airetaildemohub.azurewebsites.net/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/channel/ai.RETAIL/141476391"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/7a5df37e-deb5-4627-9f21-188c490bc73a",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/69696580-3f58-44e6-97a8-8c704706b009",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_x9jn39j9"
+      },
+      "client_stories": [
+        {
+          "client_name": "Customer Insights Platform and retail media monetization",
+          "title": "CIP & RTD",
+          "description": "Customer insights across loyalty, next best actions, product/price propensity, and brand affinity. Understand customer behavior, needs, and context using internal and external data for personalized real-time experiences. Creates dynamic campaign audiences, activation across AdTech platforms, and detailed analytics.",
+          "url": ""
+        },
+        {
+          "client_name": "Dynamic Merchandizing and Assortment",
+          "title": "DMA",
+          "description": "AI-driven solution optimizes category, assortment, and space management, providing data-driven insights for retail decisions. Assortment optimization considers customer needs, product attributes, and transferability. Macro space optimization adjusts category space based on incremental sales impact.",
+          "url": ""
+        },
+        {
+          "client_name": "Supply Network Analytics and Profitability (SNAP)",
+          "title": "SNAP",
+          "description": "Intelligent Response System offers end-to-end supply chain visibility, identifying and resolving disruptions. The Supply Chain Control Tower anticipates issues, simulates scenarios, and prevents operational impacts. Supply Planning & Forecasting helps forecast demand and assess readiness to meet customer service levels.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "anoop.k.gopinatha@accenture.com",
+        "poc": "abhishek.ch@accenture.com;akshay.tutika@accenture.com;amarendar.r.andhe@accenture.com;andrea.souter@accenture.com;dhruv.bajpai@accenture.com;m.pasrija@accenture.com;nandini.sachdev@accenture.com;tyler.davis@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "CPG.AI",
+      "uid": "a408206e-3b21-4892-b81e-316e654be3c8",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Insights-as-a-Service"
+      ],
+      "links": {
+        "Demo URL": "https://myoffice.accenture.com/personal/antonella_di_tacchio_accenture_com/_layouts/15/stream.aspx?UniqueId=dec5539e%2D3258%2D5154%2De2fb%2D6b42c12a77b5&Translate=false&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E008a1093%2D336a%2D4c78%2D9c5d%2D7c0bcba07d23"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "teams.microsoft.com",
+            "url": "https://teams.microsoft.com/l/channel/19%3af2ccaca25291402da9efead879740c9b%40thread.tacv2/4_Marketing%2520Materials?groupId=cf87101c-2ee0-42cb-a0d9-0d1b3e2e71eb&tenantId=e0793d39-0939-496d-b129-198edd916feb"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "web.microsoftstream.com",
+            "url": "https://web.microsoftstream.com/video/b3f0086a-993d-4450-af6a-43ace83d59a1?list=studio"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "fabio.liuzza@accenture.com",
+        "poc": "a.ag.subramanian@accenture.com;abhishek.ch@accenture.com;akshay.tutika@accenture.com;nandini.sachdev@accenture.com;per.rosen@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Customer Data Architecture (CDA)",
+      "uid": "65779ee5-ecc2-4f8f-ae91-08753fae5abd",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": false,
+      "offerings": [
+        "MarTech Strategy"
+      ],
+      "links": {
+        "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/674cdc21-c02c-4416-8588-3eda33ffe9e2"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_egorr3n1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/674cdc21-c02c-4416-8588-3eda33ffe9e2"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "satish.ramamoorthy@accenture.com",
+        "poc": "lauren.krohn@accenture.com;vinay.kumar.a.singh@accenture.com",
+        "sponsor": "todd.taplin"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Attribution Platform",
+      "uid": "9fce55c9-555b-4eae-a5b4-16b2d4e88330",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": false,
+      "offerings": [
+        "Orchestration & Delivery"
+      ],
+      "links": {
+        "Attribution Platform Asset Demo": "https://mediaexchange.accenture.com/media/t/1_34pcdlud"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "relevanceengine.demo.accenture.com",
+            "url": "https://relevanceengine.demo.accenture.com/#/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_gm9ccp9k"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/53628fb3-3684-4e33-9ee4-f6c3d5e09a10",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/d31c4ef3-85db-4d89-8b63-5c6cca598654",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_sirixrev"
+      },
+      "client_stories": [
+        {
+          "client_name": "Client Stories",
+          "title": "Client Stories",
+          "description": "Selection of MMM and MTA client stories featuring Attribution Platform.",
+          "url": "https://kxdocuments.accenture.com/contribution/429de612-18a6-45fb-a6b9-072928bb7af6"
+        }
+      ],
+      "contacts": {
+        "owner": "paul.j.fernon@accenture.com",
+        "poc": "annu.singh@accenture.com;dana.a.morrison@accenture.com;jemima.ashley@accenture.com;melissa.currier@accenture.com;neelima.ratra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Composable Experience Engine",
+      "uid": "f5bfd535-3211-4a91-9df0-75ebb10d0de3",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": false,
+      "offerings": [
+        "Insights-as-a-Service"
+      ],
+      "links": {
+        "Demo video": "https://mediaexchange.accenture.com/media/t/1_o4v8z961"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_o4v8z961"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "michael.j.odonnell@accenture.com",
+        "poc": "c.a.beckworth@accenture.com;inderjit.b.singh@accenture.com;neha.a.mahajan@accenture.com;parikshit.maniar@accenture.com",
+        "sponsor": "c.a.beckworth"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Cost & Productivity Reinvention (C&PR) - Spend Analyzer",
+      "uid": "e54258ff-e58b-4e45-ad99-b552c7b31f8e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Strategy",
+      "is_featured": false,
+      "offerings": [
+        "Insights-as-a-Service"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_we90x9hs",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/3cf74470-e5f8-486b-b7b3-6baaa9e4226e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/cnpr/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_we90x9hs"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3cf74470-e5f8-486b-b7b3-6baaa9e4226e",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/125c1f9f-bf91-4321-9a6e-15bdee7ccc8f",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_32sljdnz"
+      },
+      "client_stories": [
+        {
+          "client_name": "Client References",
+          "title": "Financial telecommunitcaion network provider",
+          "description": "Standard SG&A category definition book and the tool were used to define the client spend taxonomy_x000D_\nTool was leveraged to accelerate and minimize manual effort in spend classification_x000D_\nSpend mapping is carried out by considering multiple data columns – PO line item, GL description, material group, supplier name with a quick turnaround",
+          "url": "https://kxdocuments.accenture.com/contribution/98090479-f03f-4596-bd17-6c0206ca69db"
+        }
+      ],
+      "contacts": {
+        "owner": "suyash.sharma@accenture.com",
+        "poc": "aditi.behal@accenture.com;divya.poddar@accenture.com;harleen.kaur.sohi@accenture.com;khushboo.p.chovatia@accenture.com;neetika.gupta@accenture.com;rohit.ragupal@accenture.com;sri.p.vimjamuri@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Insights-as-a-Service"
+      ],
+      "links": {
+        "Sales Overview": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81",
+        "Youtube video on Intelligent Org Acclerator": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Insights-as-a-Service"
+      ],
+      "links": {
+        "Asset URL": "https://in.accenture.com/talentandorganizationprocom/organizational-analytics/transformationgps/",
+        "Demo video": "https://mediaexchange.accenture.com/media/t/1_uymsz249"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Orchestration & Delivery"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Marketing Operations",
+      "uid": "09d5cf80-ccd9-4081-85ba-cf6831e4afb9",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": true,
+      "offerings": [
+        "Insights-as-a-Service",
+        "MarTech Strategy",
+        "Orchestration & Delivery"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_3i27xe0z"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "go.accenture.com",
+            "url": "https://go.accenture.com/S4MOverviewVideo"
+          }
+        ],
+        "microsite": "https://go.accenture.com/understandingS4M",
+        "product_roadmap": "https://ts.accenture.com/:p:/r/sites/AIAIOSynOpsProcessMgmtPilot/Shared%20Documents/4.1%20Shared%20Materials/Shared%20Materials/Roadmap/~SynOps%20for%20Marketing%20%26%20Commerce%20Evolution%20%20-%20Slides%20-%20Copy.pptx?d=w586d9685137840c9891627327274d8b5&csf=1&web=1&e=ytksDH",
+        "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/EfDmZZklHI1FjG359I-gTSMBDkKcW0QPUvZoPiBspXqWOw?e=ITKG3x&CID=8C8D8413-3821-4490-A2AF-286354128FE7&wdLOR=cF87C1D0E-BF52-4E77-951A-90ED30C0B09C"
+      },
+      "client_stories": [
+        {
+          "client_name": "S4M Our Creds – Blinded Client Stories",
+          "title": "S4M Our Creds",
+          "description": "S4M Our Creds – Blinded Client Stories",
+          "url": "https://go.accenture.com/understandingS4M"
+        }
+      ],
+      "contacts": {
+        "owner": "kamlesh.chaudhari@accenture.com",
+        "poc": "elizabeth.eckard@accenture.com;subodh.kumar.sarangi@accenture.com;tushar.abhay.pandey@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

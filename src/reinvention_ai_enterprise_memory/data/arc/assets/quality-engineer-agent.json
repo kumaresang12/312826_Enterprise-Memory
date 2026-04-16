@@ -1,0 +1,40 @@
+{
+  "name": "Quality Engineer Agent",
+  "slug": "quality-engineer-agent",
+  "em_slug": "quality-engineer-agent",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizardapi-stagetest.accenture.com",
+        "url": "https://genwizardapi-stagetest.accenture.com/genwizardmcp/atoa/"
+      }
+    ],
+    "product_roadmap": "https://genwizardapi-stagetest.accenture.com/genwizardmcp/atoa/"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accelerates development efficiency and delivery speed._x000D_\nRecommends secure, optimized, and modular alternatives._x000D_\nEnhances overall code quality using modern design principles._x000D_\nImproves maintainability and reduces technical debt._x000D_\nIdentifies insecure or low-quality code before commits."
+  ],
+  "description": {
+    "description": "This Agent enables intelligent, shift-left code reviews early in the development lifecycle and identifies security, compliance, and performance vulnerabilities before deployment and provides the real time recommendation and auto fixes. it reduces last-minute fixes, repetitive release cycles, and delays caused by security scans.",
+    "short_description": "This Agent enables intelligent, shift-left code reviews early in the development lifecycle and identifies security, compliance, and performance vulnerabilities before deployment and provides the real time recommendation and auto fixes. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "jayashri.sridevi@accenture.com",
+    "poc": "gnanambigai.arumugam@accenture.com;sudha.srinivasan@accenture.com;vikas.mukund@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "804aa6a0-4cf9-4cdd-add4-380db30dcd64"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "name": "Evidence Management Platform",
+  "slug": "evidence-management-platform",
+  "em_slug": "evidence-management-platform",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_0vi7fst4"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/73b190bc-10aa-4576-9ec7-a8ad39430acc"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Collect, store, preserve, analyze and review complex and growing data set of evidences in multiple formats and sources.",
+    "Scalable platform for rapid identification, automatic translation and transcription, facial identification, image enrichment.",
+    "Increased productivity, increased speed of investigations and prosecutions, effective use of resources, increased efficiency of trials.",
+    "Secure Storage with Audit Trails and Chain of Custody"
+  ],
+  "description": {
+    "description": "In partnership with Microsoft, Accenture and Avanade have developed a secure, cloud-based Evidence Management Platform, which has already been delivered to a client in the international public safety and justice domain. As part of this Project, three critical applications have been developed and implemented:_x000D_\n1. A web-based application/portal, that enables online and email-based submissions and offers centralized Admin Portal for evidence culling processes enriched with AI._x000D_\n2. eDiscovery Enrichment, a digital evidence enrichment pipeline that utilizes Microsoft Cognitive Services such as facial detection, object identification and voice-to-text transcription to accelerate the processing of information and evidence._x000D_\n3. eVault, a new digital evidence vault that uses Microsoft Azure and provides enhanced storage and access to digital evidence. The eVault, a cloud-based web application, enables the preservation of large volumes and varied types of digital evidence.",
+    "short_description": "This asset aims to modernize analytical and investigative capabilities of law enforcement agencies by delivering an efficient, intelligent and secure Evidence Management Platform. ",
+    "use_case": "<ul><li>Evidence Collection &amp; Registration</li><li>Evidence Analysis to identify and sort potential evidence</li><li>Evidence Analytics</li><li>Secure Storage</li><li>Integration with Case Management Tools</li></ul>"
+  },
+  "contacts": {
+    "owner": "james.w.slessor@accenture.com",
+    "poc": "c.patil.gopalkrishna@accenture.com;deepti.gudup@accenture.com;ramana.gudlavalleti@accenture.com;rohan.tomar@accenture.com;r.raghavendrasc@accenture.com;sreyas.subramaniam.s@accenture.com;srihari.b.poleboina@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "51b82ff0-5d73-4a7b-ac44-09fd7819848e"
+  }
+}

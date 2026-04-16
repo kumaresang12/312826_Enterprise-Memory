@@ -1,0 +1,35 @@
+{
+  "name": "Role Creation Utility",
+  "slug": "role-creation-utility",
+  "em_slug": "role-creation-utility",
+  "catalog_links": {
+    "microsite": "https://ts.accenture.com/:f:/r/sites/SailPointPractice501/Shared%20Documents/Enablement/Stage0%20-%202026/Role%20Creation%20Utility?csf=1&web=1&e=HswsQ7",
+    "product_roadmap": "https://ts.accenture.com/:f:/r/sites/SailPointPractice501/Shared%20Documents/Enablement/Stage0%20-%202026/Role%20Creation%20Utility?csf=1&web=1&e=HswsQ7"
+  },
+  "client_stories": [],
+  "benefits": [
+    "When onboarding 100,000 roles with dynamic assignment logic and entitlement bindings, manual processes are not scalable and lead to delays, errors, and increased compliance risk. This utility automates role creation and management in SailPoint IIQ using CSV input and SailPoint APIs, ensuring scalability, consistency, and governance compliance."
+  ],
+  "description": {
+    "description": "In scenarios where the client must onboard 100,000 roles with dynamic assignment logic and entitlement bindings, a manual approach is not scalable, resulting in extended delivery timelines, increased human error, and elevated audit and compliance exposure. _x000D_\nThe purpose of this utility is to automate the creation and management of roles in SailPoint IIQ. It minimizes manual role administration by leveraging CSV input _x000D_\nand SailPoint APIs to ensure consistency, scalability, and governance compliance._x000D_\n",
+    "short_description": "Role Creation Utility - Bulk Process",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "c.bhushan.singh@accenture.com",
+    "poc": "c.bhushan.singh@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "ed216502-c88e-4450-bb57-8239b5d92ffb"
+  }
+}

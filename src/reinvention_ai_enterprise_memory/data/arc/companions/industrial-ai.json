@@ -1,0 +1,599 @@
+{
+  "slug": "industrial-ai",
+  "name": "Industrial AI",
+  "uid": "a87a1beb-8779-49e4-b369-b02feb27aad4",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/a87a1beb-8779-49e4-b369-b02feb27aad4/preview-briefcase?mode=reader",
+  "last_modified": "2026-01-21",
+  "journey_title": "Industrial AI Asset-led Journey",
+  "industries": [
+    "Aerospace & Defense",
+    "Automotive",
+    "Capital Markets",
+    "Chemicals",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Energy",
+    "Health",
+    "High Tech",
+    "Industrial",
+    "Life Sciences",
+    "Natural Resources",
+    "Public Service",
+    "Software & Platforms",
+    "Travel",
+    "Utilities"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Capital Projects.ai",
+    "Design & Engineering.ai",
+    "HSSR.ai (Health, Safety, Sustainability, Risk)",
+    "Manufacturing Operations.ai",
+    "Reliability.ai",
+    "ValueChainOptimization.ai"
+  ],
+  "experts": [
+    "jigar.doshi@accenture.com",
+    "marco.siciliano@accenture.com",
+    "s.girardello@accenture.com",
+    "abir.habbal@accenture.com",
+    "praveen.kumar.matta@accenture.com",
+    "a.prieto.prieto@accenture.com",
+    "jose.luis.costales@accenture.com",
+    "puneet.s.sawhney@accenture.com",
+    "ioannis.gkekas@accenture.com",
+    "japun.ahluwalia@accenture.com",
+    "martin.tran@accenture.com",
+    "zev.arnold@accenture.com",
+    "f.cranmer@accenture.com",
+    "yohei.ohnishi@accenture.com",
+    "stefan.vos@accenture.com",
+    "amol.thipse@accenture.com",
+    "craig.callan@accenture.com",
+    "christophe.bourdeau@accenture.com",
+    "krishnan.b.raman@accenture.com",
+    "renato.improta@accenture.com",
+    "eusebio.cabral@accenture.com",
+    "carlos.aggio@accenture.com",
+    "gang.yin@accenture.com",
+    "kathrin.schwan@accenture.com",
+    "shirish.a.pandey@accenture.com",
+    "andrea.sulzenbacher@accenture.com",
+    "giancarlo.paccapeli@accenture.com",
+    "olivier.traore@accenture.com",
+    "aurelien.habault@accenture.com",
+    "christian.hille@accenture.com",
+    "pablo.f.hidalgo@accenture.com",
+    "j.ekstrom@accenture.com",
+    "sonya.dabb@accenture.com",
+    "varadharajan.raman@accenture.com",
+    "christophe.mouille@accenture.com",
+    "sachin.yelma@accenture.com",
+    "vijay.l.sharma@accenture.com",
+    "gert.mueller@accenture.com",
+    "srikanth.muralidhara@accenture.com",
+    "cristian.corbetti@accenture.com",
+    "sandeep.c.chandran@accenture.com",
+    "katya.vladislavleva@accenture.com",
+    "steven.j.walsh@accenture.com",
+    "vladislav.larichev@accenture.com",
+    "shridevi.bale@accenture.com",
+    "derick.jose@accenture.com",
+    "arun.ns@accenture.com",
+    "prasad.satyavolu@accenture.com",
+    "andrew.s.webster@accenture.com",
+    "matthew.thomas@accenture.com",
+    "mili.iyengar@accenture.com",
+    "sunil.s.bondga@accenture.com",
+    "rajagopal.venugopal@accenture.com",
+    "harsh.kar@accenture.com",
+    "ankush.manchanda@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/a87a1beb-8779-49e4-b369-b02feb27aad4/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 11,
+    "by_category": {
+      "Solution Specific Assets": 11
+    },
+    "genai_count": 4,
+    "featured_count": 2
+  },
+  "assets": [
+    {
+      "name": "AI Refinery",
+      "uid": "16ab21d5-7be5-44d7-8e0d-6b1d6ccccf52",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": true,
+      "offerings": [
+        "Reliability.ai",
+        "ValueChainOptimization.ai",
+        "Manufacturing Operations.ai",
+        "Capital Projects.ai",
+        "Design & Engineering.ai",
+        "HSSR.ai (Health, Safety, Sustainability, Risk)"
+      ],
+      "links": {
+        "AI Refinery Stage 0": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "airefinery.accenture.com",
+            "url": "https://airefinery.accenture.com/#/home"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/be7db381-164f-453a-9045-7ba6ecd6479a",
+        "additional_docs": "https://collections.accenture.com/collections/4924b239-78e0-46d5-b6f0-6907c60fed7d"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "radhai.sivaraman@accenture.com",
+        "poc": "betty.n.yu@accenture.com;donna.lewin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Industrial Intelligence Suite (AIIS)",
+      "uid": "fa0ce905-1d59-4acb-8c8a-1c4419b8e73d",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": true,
+      "offerings": [
+        "Reliability.ai",
+        "ValueChainOptimization.ai",
+        "Manufacturing Operations.ai",
+        "Capital Projects.ai",
+        "Design & Engineering.ai",
+        "HSSR.ai (Health, Safety, Sustainability, Risk)"
+      ],
+      "links": {
+        "Demo Url": "https://mediaexchange.accenture.com/media/t/1_up1xdms4",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/423b3ee9-6709-4a4e-935f-9b48f5edf692"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "aiis.accenture.com",
+            "url": "https://aiis.accenture.com"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_zgpds1mp/-1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/423b3ee9-6709-4a4e-935f-9b48f5edf692",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/daf5fb6a-eeef-4ce6-9aeb-3bf9aa93df93"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global CG&S Major",
+          "title": "Global Industrial AI rollout for CPG Manufacturing",
+          "description": "Global Industrial AI Rollout program across 100 sites globally, across business groups such as Nutrition, Beauty & Wellness, Personal Care. The AI use cases range from equipment predictive maintenance, process optimization as well as Energy optimization for their factories.",
+          "url": ""
+        },
+        {
+          "client_name": "Leading Drilling Services Provider",
+          "title": "Drilling Rig Maintenance Optimization",
+          "description": "Comprehensive Digital twin solution for a Drilling major, to optimize drilling rig maintenance across its fleet of rigs. The solution involved an AI based Asset health Scoring and Prediction models to prioritize maintenance and scheduling associated with critical drilling equipment at rigs, resulting in ~$6-10Mn annualized savings.",
+          "url": ""
+        },
+        {
+          "client_name": "Leading US based Refiner",
+          "title": "Generative AI powered Agents for Refinery Operations",
+          "description": "The Platform has been leveraged to provide Gen AI agents based solution for Refinery operations. These solutions include Operations Agent for LPO analysis across operations, HSE 360 agent for automated summaries of past incidents, and Methane Emissions agent for real-time visibility into Methane emission hotspots, improving Engineer's productivity.",
+          "url": ""
+        },
+        {
+          "client_name": "Specialty Chemicals Major (Adhesives)",
+          "title": "Quality Optimization solution, scaled across 150+ manufacturing lines",
+          "description": "Accelerated journey towards \"Golden Production\" for an Adhesives manufacturer, to solve a $100Mn worth quality problem across its facilities. The platform was leveraged to categorize quality compliance across all of its product batches, one-click RCA to save 4 weeks of manual RCA time, as well as in-process quality prediction to minimize wastages.",
+          "url": ""
+        },
+        {
+          "client_name": "US based O&G Upstream Major",
+          "title": "Autonomous Field of the Future",
+          "description": "Autonomous Field of the future, for a complex gathering network spanning across 200+ well pads, 30+ large compressor stations with more than 1500+ sensor readings in real-time. The solution helped reduce production deferment, saving $5-8Mn on an annual basis.",
+          "url": ""
+        },
+        {
+          "client_name": "World's largest Energy Company, headquartered in the Middle East",
+          "title": "Predictive Asset Performance Management for a fleet of 450+ equipment",
+          "description": "Predictive asset performance management solution, for a fleet of 450+ rotating equipment like Compressors, Pumps, Turbines. The AI solution led to $7-8Mn savings annually by avoiding unplanned downtime.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "tejas.sanketi@accenture.com",
+        "poc": "arun.ns@accenture.com;a.vijayabalan@accenture.com;derick.jose@accenture.com;jigar.doshi@accenture.com;punnam.divya@accenture.com;rajagopal.venugopal@accenture.com;rajesh.tadepalli@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Industry X Gen AI Agents for Manufacturing",
+      "uid": "06e63b69-0195-4046-a4ff-f34aaebdcd1d",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": false,
+      "offerings": [
+        "Manufacturing Operations.ai"
+      ],
+      "links": {
+        "Demo Url": "https://mediaexchange.accenture.com/media/t/1_6xw9o7a4",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/5fb379a8-1943-4c14-ac6d-a8f3625a5053"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "industryxdevhub.accenture.com",
+            "url": "https://industryxdevhub.accenture.com/assetdetails/110"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_6xw9o7a4"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/5fb379a8-1943-4c14-ac6d-a8f3625a5053",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/322926ef-92be-4296-bc14-e240b46b555a"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "chris.a.miller@accenture.com",
+        "poc": "a.thomas.antony@accenture.com;a.vijayabalan@accenture.com;indrakshi.premkumar@accenture.com;jonathan.l.tipper@accenture.com;jule.l.klapdor@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Capital Projects Control Tower & Connected Construction",
+      "uid": "142ac6b4-b134-4a87-a958-eb99f22af3ef",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": false,
+      "offerings": [
+        "Capital Projects.ai"
+      ],
+      "links": {
+        "Demo Url": "https://www.youtube.com/watch?v=unvfmeNgZK8&t=33s",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/9aa2cd9c-bdae-49db-bf15-d5277f64a13e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/80580284-c4f1-4fb3-b143-b2aeb41ef279"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/9aa2cd9c-bdae-49db-bf15-d5277f64a13e"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c2532a7e-ac31-47d9-a237-3eb301eb4b28"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_cr5miyn5"
+          },
+          {
+            "label": "webapp-cpct.azurewebsites.net",
+            "url": "https://webapp-cpct.azurewebsites.net/"
+          },
+          {
+            "label": "webapp-dev-cpctlite.azurewebsites.net",
+            "url": "https://webapp-dev-cpctlite.azurewebsites.net/login"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=unvfmeNgZK8&t=33s"
+          }
+        ]
+      },
+      "client_stories": [
+        {
+          "client_name": "Pennsylvania Electric Company",
+          "title": "Capital Projects Control Tower",
+          "description": "PECO is a Utility company based in Pennsylvania working across Gas & Electric sectors. CPCT helped create a centralized management of source systems & track project progress. It increased efficiency in monitoring stage wise progress across phases. Increased visibility into Earned Value KPIs at Program & Project level",
+          "url": "https://app-peco.azurewebsites.net/Project-Layout/Execute/Projects/insight/report"
+        },
+        {
+          "client_name": "Vedanta Balco",
+          "title": "Capital Projects Control Tower",
+          "description": "Digitizing the Project Management Operations for Vedanta Balco spread across their 3 Major Plants - Smelter, Rolling Products & GAP",
+          "url": "https://webapp1-pct-balco-dev-spk-ci.azurewebsites.net/"
+        }
+      ],
+      "contacts": {
+        "owner": "anunay.kumar.prasad@accenture.com",
+        "poc": "adrian.gregory.lobo@accenture.com;amir.hamaoui@accenture.com;aveen.chidananda@accenture.com;david.k.parry@accenture.com;hardeep.s.panesar@accenture.com;prarthana.charkha@accenture.com;suresh.b.raman@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AVEVA Engineering accelerators for Capital Projects",
+      "uid": "68286301-a02e-4f59-8db0-68d5fba13207",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": false,
+      "offerings": [
+        "Capital Projects.ai",
+        "Design & Engineering.ai"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/c31fb194-ef59-42c0-b077-632ffae7e8b0"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/185a17d7-b3df-4594-b1eb-7b008b885309"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/4958e5bf-0a8e-4070-9ba5-0e35874b97ae"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/86dadf4c-30fb-4b7b-9aed-7f33ea81a202"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c0ef1247-e120-47b8-abcb-6bf70caa91ec"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/dc34d116-9ac2-4bbe-85cf-df1f09888ad7"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/e12d04a7-d8be-4d6d-98ca-b9f6670270fc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/f14ff56f-6335-4eba-af85-96cbe9c0a32d"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_1ek7qj8a"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_6m8o8t2m"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_rlhvb7lq"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_z1yr1pj3"
+          },
+          {
+            "label": "www.aveva.com",
+            "url": "https://www.aveva.com/en/products/unified-engineering/#Customer"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/c31fb194-ef59-42c0-b077-632ffae7e8b0",
+        "additional_docs": "https://collections.accenture.com/collections/b2aeb531-3dee-413c-98f8-6ca5688c30b5?tagText=AVEVA%20Partnership%20Related"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "narendra.ghanta@accenture.com",
+        "poc": "balarama.veeramreddy@accenture.com;nilesh.shrivastava@accenture.com;satrajit.choudhury@accenture.com;shikha.a.pande@accenture.com;stephen.l.pester@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Generative Design & Planning (GD&P) and Engineering Data Digitization (EDD) for Capital Projects",
+      "uid": "9dcd792c-6062-4035-a228-0c5c29bc3e39",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": false,
+      "offerings": [
+        "Design & Engineering.ai"
+      ],
+      "links": {
+        "Demo Url": "https://mediaexchange.accenture.com/media/t/1_iaoftbel",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/c6e1994b-15cb-40a3-974e-6769fbeaa6f2"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/fcd8af87-1d49-49a8-9a8f-5146ff4bb6e4"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/0_t72clz1x"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/c6e1994b-15cb-40a3-974e-6769fbeaa6f2"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "stephen.l.pester@accenture.com",
+        "poc": "kathleen.m.gomez@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Manufacturing Execution System (MES) Accelerators",
+      "uid": "ddfb78cd-1370-41c0-a179-8e2f52de2ac0",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": false,
+      "offerings": [
+        "Capital Projects.ai"
+      ],
+      "links": {
+        "MBR Factory Demo": "https://kxdocuments.accenture.com/contribution/040c500e-aa5a-46aa-9596-43b3e522c9cb",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/ca232798-3158-4524-86f1-8a9f31b06d6f"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:p:/s/DMO-MESpackageaccelerators/IQAde5Saq9TyR62o6r4XoeQ1Ac2eGP1Lo0K8bZWGu69xybA?e=AKRBqd"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:p:/s/DMO-MESpackageaccelerators/IQD6IUPOE4nwSYzt-3pI4lRBAf62oU5Vkk1t9jYQTgaLLVQ?e=q2kAHg"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:p:/s/DMO-MESpackageaccelerators/IQDgSDEwnjHkRJfxj0m26r7lAZT406CZR_FDIK0FyN5N1fo"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ca232798-3158-4524-86f1-8a9f31b06d6f"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "thiago.b.martins@accenture.com",
+        "poc": "kashish.kathuria@accenture.com;mike.watson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Next Gen Smart Workforce Solutions",
+      "uid": "0f9f2c24-7df2-418b-9fee-440aa6e6e894",
+      "category": "Solution Specific Assets",
+      "sub_category": "Resources",
+      "is_featured": false,
+      "offerings": [
+        "Reliability.ai"
+      ],
+      "links": {
+        "Stage 0": "https://ts.accenture.com/sites/ATCIIndustry/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FATCIIndustry%2FShared%20Documents%2FGeneral%2FTechnology%20Services%20Industry%20Offerings%2FRES%2FNext%20Gen%20Smart%20Workforce%20Solutions%2FStage0%5FNext%20Gen%20SmartWorkfore%2Epdf&parent=%2Fsites%2FATCIIndustry%2FShared%20Documents%2FGeneral%2FTechnology%20Services%20Industry%20Offerings%2FRES%2FNext%20Gen%20Smart%20Workforce%20Solutions&p=true&ga=1"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "10.178.162.75",
+            "url": "https://10.178.162.75/NextGen/"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:b:/s/ATCIIndustry/ERxqZ7OWUpdEky3tGShW8OYBM6T5RLrJpkACdxwsiFuunA?e=866mnF"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sanjay.rawat@accenture.com",
+        "poc": "akash.dave@accenture.com;kshama.m.joshi@accenture.com;prashant.karpe@accenture.com;swati.srinivasan@accenture.com",
+        "sponsor": "paula.j.clark"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "T&D Asset & Investment Planning Application",
+      "uid": "793e7462-39f8-440a-a06e-a2d4fd8dd4a4",
+      "category": "Solution Specific Assets",
+      "sub_category": "Resources",
+      "is_featured": false,
+      "offerings": [
+        "Reliability.ai",
+        "Capital Projects.ai"
+      ],
+      "links": {
+        "Investment Planning Dashboard - DEMO": "https://mediaexchange.accenture.com/media/1_a5xwnkjm",
+        "Maintenance Planning Dashboard - DEMO": "https://mediaexchange.accenture.com/media/1_bc11vn08"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_a5xwnkjm"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_bc11vn08"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "gary.boyle@accenture.com",
+        "poc": "i.ramos@accenture.com;milind.bapu.gaonkar@accenture.com;rajesh.shetty@accenture.com",
+        "sponsor": "pim.spierenburg"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Digital Grid - Asset Health & Investment Optimisation",
+      "uid": "b228f060-9b3d-4467-929f-41b270f39080",
+      "category": "Solution Specific Assets",
+      "sub_category": "Resources",
+      "is_featured": false,
+      "offerings": [
+        "Reliability.ai"
+      ],
+      "links": {
+        "Demo Url": "https://mediaexchange.accenture.com/media/t/1_pv7s5ke8"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_pv7s5ke8"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "gary.boyle@accenture.com",
+        "poc": "i.ramos@accenture.com;milind.bapu.gaonkar@accenture.com;rajesh.shetty@accenture.com",
+        "sponsor": "pim.spierenburg"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "ESGen.AI Reporting Accelerator",
+      "uid": "03940a10-0bfa-45da-ad19-853592d30f1a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "HSSR.ai (Health, Safety, Sustainability, Risk)"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "csrdwebapp03.azurewebsites.net",
+            "url": "https://csrdwebapp03.azurewebsites.net/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_at9auxqs"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6589f7cf-245a-4750-a75f-ee2f2e83f3c2"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sundeep.singh@accenture.com",
+        "poc": "arushi.g.garg@accenture.com;dhruv.a.malik@accenture.com;pranav.purohit@accenture.com;saket.keshav@accenture.com;shreyans.f.jain@accenture.com;somya.k.gupta@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

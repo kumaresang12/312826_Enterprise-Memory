@@ -1,0 +1,39 @@
+{
+  "name": "Project Lightning Security Accelerator for Oracle",
+  "slug": "project-lightning-security-accelerator-for-oracle",
+  "em_slug": "project-lightning-security-accelerator-for-oracle",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/6dcd2345-5b42-43f4-bb30-33367e3e1cbd"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduce cost, time and risk of Oracle transformation with ERP and HCM"
+  ],
+  "description": {
+    "description": "First iteration of the Project Lightning Security Accelerator for Oracle. This will be enhanced on a regular basis.",
+    "short_description": "Project Lightning Security Accelerator for Oracle 1.0",
+    "use_case": "<p>Any client implementing Oracle ERP or HCM Cloud needs to design roles free of segregation of duties issues.</p>"
+  },
+  "contacts": {
+    "owner": "c.l.lesac@accenture.com",
+    "poc": "michael.blackin@accenture.com;tracy.a.tran@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "dd291710-91f8-4691-8a1c-94ecad37a1a2"
+  }
+}

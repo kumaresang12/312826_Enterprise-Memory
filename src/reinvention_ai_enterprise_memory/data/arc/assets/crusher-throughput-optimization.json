@@ -1,0 +1,34 @@
+{
+  "name": "Crusher Throughput Optimization",
+  "slug": "crusher-throughput-optimization",
+  "em_slug": "crusher-throughput-optimization",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/Contribution/a947d069-c6ed-4e53-beea-d62ba2d134dc"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Prediction of process parameters eases the operation of the crusher_x000D_\nImprovement in OEE, throughput leads to cost optimization_x000D_\nLower carbon footprint due to lower energy consumption _x000D_"
+  ],
+  "description": {
+    "description": "A 3D virtual replica of physical crushing operations to monitor operating profile/ settings, model and predict energy consumption, liner wear rate, optimal feed rate and suggest actions to boost productivity and control operating costs. With simulations, mining companies can test different operational settings (speed, CSS, pressure) for different material types and forecast results before applying them in actual crushing circuit._x000D_\n",
+    "short_description": "A 3D virtual replica of physical crushing operations to monitor operating profile/ settings, model and predict energy consumption, liner wear rate, optimal feed rate and suggest actions to boost productivity and control operating costs.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "nasiruddin.mohammad@accenture.com",
+    "poc": "sk.md.fazal.elahi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "c6c56555-e820-4252-b28e-da37ef103ff4"
+  }
+}

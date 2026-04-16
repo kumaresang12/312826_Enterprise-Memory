@@ -1,0 +1,47 @@
+{
+  "name": "Autonomous Maintenance",
+  "slug": "autonomous-maintenance",
+  "em_slug": "autonomous-maintenance",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/a48cae3f-af60-4f92-ad76-6b015b6cf3b8"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_s986dnsg"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/2a21a3cc-f37b-4837-a2ba-2caccee526e3"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Faster, more accurate maintenance scheduling increasing efficiency through automation, reducing manual work",
+    "Increase of first-time-fix-rate"
+  ],
+  "description": {
+    "description": "Showcase powered by ServiceNow for fully automated maintenance planning based on predicted maintenance. In the showcase we integrate all relavant data sources (e.g., ERP, FSM, HR) to identify the best possible maintenance timeslot ensuring material as well as technician availability (with the right skills) in time before the equipment fails.",
+    "short_description": "Showcase powered by ServiceNow for fully automated maintenance planning based on predicted maintenance",
+    "use_case": "<ul><li>Maintenance scheduling optimization / automation</li><li>Maintenance performance management</li></ul>"
+  },
+  "contacts": {
+    "owner": "till.habel@accenture.com",
+    "poc": "gauthamraj.nantharaj@accenture.com;karin.bethmann@accenture.com;m.schollenberger@accenture.com",
+    "sponsor": "till.habel"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "b07dc104-2c68-44c4-a9ae-5641c0eb448a"
+  }
+}

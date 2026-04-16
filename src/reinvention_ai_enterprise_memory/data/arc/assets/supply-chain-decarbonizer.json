@@ -1,0 +1,52 @@
+{
+  "name": "Supply Chain Decarbonizer",
+  "slug": "supply-chain-decarbonizer",
+  "em_slug": "supply-chain-decarbonizer",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/supplychaindecarbonizer/#/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_4h2m00g8"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/639f2207-7898-4c25-adfe-7714ae8ad121"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Conversion of spend to emissions",
+    "Decarbonization target setting in-line with industry established standards",
+    "Inputs for building decarbonization strategy"
+  ],
+  "description": {
+    "description": "SCD is an on-the-go solution that provides a customized game plan to achieve the decarbonization targets, based on user-specific inputs. Given the ‘what’ to achieve, it helps user understand ‘how’ to reach the goal. It translates the decarbonization targets to levers and cost required to achieve the same._x000D_\n- Aligned with established industry standard targets_x000D_\n- Multiple options for user to provide emission related inputs_x000D_\n- Derives potential for emission abatement across levers, and cost for each_x000D_\n- Supports in prioritization of levers",
+    "short_description": "SCD is an on-the-go solution that provides a customized game plan to achieve the decarbonization targets, based on user-specific inputs. Given the ‘what’ to achieve, it helps user understand ‘how’ to reach the goal.",
+    "use_case": "<p>We have many use cases and cases studies available to discuss and share. If you would like to hear more about these, please reach out to: M.Pollmann-Larsen or Poppy.Brewer.&nbsp;</p><p>We have successfully delivered these capabilities for 100+ client engagements contributing.&nbsp;</p><ul><li>$43m+ pipeline revenue</li><li>$7.6m delivered value</li><li>100,000+ suppliers engaged</li><li>20m Mt+ CO2e under management</li></ul><p>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "auri.p.munivelu@accenture.com",
+    "poc": "abhishek.ch@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [
+    "direct-materials-supply-chain",
+    "energy-transition-decarbonization-solutions",
+    "resilient-supply-chain-for-aerospace-defense"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "be67bd10-b19f-4143-a347-2f7eb8dc89dc"
+  }
+}

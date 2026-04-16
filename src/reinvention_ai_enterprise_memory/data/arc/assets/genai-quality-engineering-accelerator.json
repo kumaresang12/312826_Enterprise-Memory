@@ -1,0 +1,52 @@
+{
+  "name": "GenAI Quality Engineering Accelerator",
+  "slug": "genai-quality-engineering-accelerator",
+  "em_slug": "genai-quality-engineering-accelerator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ttid-demo.accenture.com",
+        "url": "https://ttid-demo.accenture.com/genTest_demo/index.html"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_564p9q9p"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Delivering higher DoD at the end of the Sprint with High Quality.",
+    "Improved Coverage through test scenarios generation",
+    "Effort reduction in automation script development for Salesforce using Genie-Q compared to standard automation methodology",
+    "Accuracy in automated test script generation",
+    "Effort Reduction from generation of test scenarios and test cases"
+  ],
+  "description": {
+    "description": "Leverage the power of Generative AI for automated test scenario, test case, test script, and test data generation from requirements, streamlining your testing process. Uncover unexplored territories with AI-driven exploratory testing, gaining valuable insights into coverage analysis and improving test comprehensiveness. Stay ahead of defects with predictive capabilities, as our AI tool identifies root causes and analyzes script failures, enabling you to proactively address issues._x000D_\nGenAI Quality Engineering Accelerator Test Automation is a platform for automation of Cloud-based web applications. It consists of a script designer component for capturing test scenarios and a server component for execution and maintenance of test scripts. It helps for rapid test script development, execution and supports customization for handling user_x0002_defined web actions. _x000D_\nGenAI Quality Engineering Accelerator also incorporates the feature of Generative AI using OpenAI in generating new test scripts. It can generate the new test script using the existing test cases as knowledge repository. There is custom logic built to automatically map the locators from the knowledge repository to the newly generated test scripts, this process will increase the productivity of the script generation.",
+    "short_description": "Leverage the power of Generative AI for automated test scenario, test case, test script, and test data generation from requirements, streamlining your testing process. ",
+    "use_case": "<p>Generative UseCases -&nbsp;</p><p>•<span style=\"color:black;\">Test scenario generation</span></p><p>•<span style=\"color:black;\">Test case generation</span></p><p>•<span style=\"color:black;\">Test script generation</span></p><p>•<span style=\"color:black;\">Test data generation</span></p><p>&nbsp;</p><p><span style=\"color:black;\">Synthesis UseCases :</span></p><p>•<span style=\"color:black;\">Requirement / User Story Evaluation</span></p><p>•<span style=\"color:black;\">E2E Test case creation</span></p><p>•<span style=\"color:black;\">Test coverage analysis</span></p><p>•<span style=\"color:black;\">Execution Report Analysis</span></p><p>&nbsp;</p><p>Predictive Diagnostic</p><p>•<span style=\"color:black;\">Defect root cause analysis</span></p><p>•<span style=\"color:black;\">Test case/script failure analysis</span></p>"
+  },
+  "contacts": {
+    "owner": "mallika.fernandes@accenture.com",
+    "poc": "b.sabarinathan@accenture.com;chinmaya.ranjan.jena@accenture.com;gaurav.c.pandey@accenture.com;manali.ramkisan.teli@accenture.com;neha.d.shrivastava@accenture.com;prashant.gurunathan@accenture.com;rahul.joglekar@accenture.com;r.patwardhan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "application-transformation",
+    "payments-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "8f379bea-52d0-4ce7-a3d9-3ab154dfff46"
+  }
+}

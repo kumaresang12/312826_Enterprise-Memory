@@ -1,0 +1,62 @@
+{
+  "name": "Generative AI Readiness Assessment",
+  "slug": "generative-ai-readiness-assessment",
+  "em_slug": "generative-ai-readiness-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0ZtdW9HVkE2Wlh0allxTHBoNXE3NkVCSXJBcWNUYmhuRStlb283ZUE9PQ=="
+      },
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1poeHZPUUJLdFd0allxTHBoNU9TN2lITXd2RFpDMmRtOElPV3hrcFE9PQ=="
+      },
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1VXc1lIaGNhcFd0allxTHBoNVc0MHlNZ0Y2REpwMWlnTUlxQkh2WkE9PQ=="
+      },
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1ZoeHZlV2NxWXF0allxTHBoNTdUblpvbE0vUEp6bDRqZk9ZNmlJU2c9PQ=="
+      },
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajRRdElLU2M2d3J0allxTHBoNXhEZG04QTBKUVZoY1N1eDVVT3czTmc9PQ=="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Ability to Measure and prioritize a Clients AI Maturity ._x000D_\nIdentify the Priority AI usecases and help build a Roadmap  to achieve the same."
+  ],
+  "description": {
+    "description": "Diagnostics  with identifies the Clients Focus Areas to improve the Generative AI Readiness across 3 AI Functional Area( Generative / Diagnostic /Predictive),",
+    "short_description": "Generative AI Assessment  is a diagnostic for measuring Client's Generative AI Readiness ",
+    "use_case": "This assessment is industry Specific._x000D_\nIt helps to prioritize industry specific Use cases and maps them to an implementation roadmap ._x000D_\n"
+  },
+  "contacts": {
+    "owner": "ilangovan.sivakumar@accenture.com",
+    "poc": "g.a.manikumar@accenture.com;vivek.krishnan-cdc@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "advanced-ai",
+    "generative-ai-greater-china",
+    "health-insurance-transformation",
+    "managed-services-for-applications-run-to-new",
+    "manufacturing-reinvention-for-industrials",
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "70e89a4a-df34-4635-912b-a452691d6fae"
+  }
+}

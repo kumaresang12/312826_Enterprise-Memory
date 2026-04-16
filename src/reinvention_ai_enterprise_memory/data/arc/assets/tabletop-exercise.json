@@ -1,0 +1,32 @@
+{
+  "name": "Tabletop Exercise",
+  "slug": "tabletop-exercise",
+  "em_slug": "tabletop-exercise",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [
+    "Assists in testing security for an enterprise"
+  ],
+  "description": {
+    "description": "Accenture offers custom-crafted tabletpop exercises (TTX),a proactive and efficient way to improve any organization's IR decision-making.  Defined as a scenario (overarching storyline) composed of multiple injects (data points that change the direction, escalation, and complexion of the overall gameplay scenario), a TTX can focus on technical investigative and remediation processes, executive or senior leadership business crisis response, or a combination of both.",
+    "short_description": "A Tabletop Exercises provides the client with a custom interactive experience that test's the clients response skills as well as generall security posture.",
+    "use_case": "A Tabletop Exercises provides the client with a custom interactive experience that test's the clients response skills as well as generall security posture."
+  },
+  "contacts": {
+    "owner": "eric.welling@accenture.com",
+    "poc": "heather.larrieu@accenture.com;rajesh.gunasekhar@accenture.com",
+    "sponsor": "nicole.moore"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "06344d1d-7d5c-4e92-8d29-86b6b8b17581"
+  }
+}

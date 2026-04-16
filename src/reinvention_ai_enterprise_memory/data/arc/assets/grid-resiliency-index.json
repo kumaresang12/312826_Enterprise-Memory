@@ -1,0 +1,34 @@
+{
+  "name": "Grid Resiliency Index",
+  "slug": "grid-resiliency-index",
+  "em_slug": "grid-resiliency-index",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/0487913b-769a-43ff-80fe-f4579814e5a6"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Rapid deployment - achieve results in 8-12 weeks, customizeability, platform and integration agnostic. Ability to help utilities with compliance and regulatory requirements for resiliency."
+  ],
+  "description": {
+    "description": "Grid Resiliency in a Changing Climate Extremes context and especially with a focus on Disadvantaged communities and energy security is a priority area for Utilities. We plan to develop Grid Resiliency Index with Climate Change Extremes focus, Energy burden, Impacts on Grid System.   ",
+    "short_description": "Grid Resiliency in a Changing Climate Extremes context and especially with a focus on Disadvantaged communities and energy security is a priority area for Utilities. ",
+    "use_case": "<ul><li>Development across two main capabilities (Investment Planning and Maintenance Planning) to answer several challenges facing the modern utility company.</li><li>Incorporating climate models and a view of disadvantaged/critical customers to assist with asset investment planning and validation of current asset locations.</li><li>Leveraging future severe weather events to help shape asset investment decisions.</li><li>Project requires collaboration with end-users and respective business units to ensure tool includes capabilities required and relevant for end-user adoption.</li><li>We are using a data driven approach to asset management and asset investment planning where climate change and the impact on disadvantaged communities is incorporated. Data will drive the decision to invest in certain areas of the service territory to harden the system and make it more resilient for future changes in climate</li><li>Clients can incorporate the GRI model in their planning, risk mitigation and regulatory filings. The information obtained from this model can justify spend and upgrades to make the system more resilient towards extreme weather events</li></ul>"
+  },
+  "contacts": {
+    "owner": "gary.boyle@accenture.com",
+    "poc": "ankit.e.agarwal@accenture.com;grant.davies@accenture.com;jonathan.w.rosen@accenture.com;matt.thomas@accenture.com;richard.kelson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "3e65ba37-34a7-4f9f-bf79-106e518e1437"
+  }
+}

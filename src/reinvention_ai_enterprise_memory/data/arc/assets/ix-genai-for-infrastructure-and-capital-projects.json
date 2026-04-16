@@ -1,0 +1,41 @@
+{
+  "name": "IX GenAI for Infrastructure and capital projects",
+  "slug": "ix-genai-for-infrastructure-and-capital-projects",
+  "em_slug": "ix-genai-for-infrastructure-and-capital-projects",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_be4btvk2"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/855ea407-bb51-4ff6-aac1-4d7f04034ff0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Project Readiness Evaluator Key Benefits:_x000D_\nScalable & High-Performance – Supports large teams and fast processing_x000D_\nSeamless & Secure – ERP integration with role-based access_x000D_\nCompliant & Customizable – Audit trails and tailored UI_x000D_\nFuture-Ready & Insight-Driven – Scalable with proactive insights",
+    "Technical Specification Advisor Key Benefits:_x000D_\nEnhanced project delivery and risk mitigation_x000D_\nAutomated standards aggregation and specification validation_x000D_\nStreamlined documentation generation with lifecycle coverage_x000D_\nReal-time actionable insights & collaboration enablement_x000D_\nScalable deployment with personalized user experience"
+  ],
+  "description": {
+    "description": "Technical Specifications and Standards Advisor – The Technical Specification and Standards Advisor is an AI agent that enables fast specification search through a chatbot and generates tailored project specifications, improving accuracy and efficiency._x000D_\nProject Readiness Evaluator – The Project Readiness Evaluator is an AI agent that assesses project readiness by evaluating scope, resources, risks, stakeholder alignment, and operational preparedness, helping identify gaps early to enable smoother project execution._x000D_\n",
+    "short_description": "This MVP release offers two AI agents: one to streamline specification searches and creation, and another to evaluate project readiness by analyzing scope, resources, and risks, ensuring smoother execution.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "chris.a.miller@accenture.com",
+    "poc": "indrakshi.premkumar@accenture.com;jonathan.l.tipper@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "b1936a1b-c572-4546-b32d-a515cb7d1be9"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "Media Content supply chain",
+  "slug": "media-content-supply-chain",
+  "em_slug": "media-content-supply-chain",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "intelligent-csc.com",
+        "url": "http://intelligent-csc.com/#/projects"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_yi15dbt0"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Intelligent Content Supply Chain is a cloud-based centralized media asset management and workflow orchestration that unifies the content chain by managing assets, metadata, workflows, and processes"
+  ],
+  "description": {
+    "description": "A cloud-based centralized media asset management and workflow orchestration that unifies the content chain by managing assets, metadata, workflows, and processes._x000D_\nTailored for media workflows, as a unique technology platform helps to increase productivity for media professionals._x000D_\nProvides operational and business visibility across geographies, departments and businesses with unified operations._x000D_\nScalable to meet demand with lower cost of operations and faster time to market._x000D_\n",
+    "short_description": "A cloud-based centralized media asset management and workflow orchestration that unifies the content chain by managing assets, metadata, workflows, and processes._x000D_\n",
+    "use_case": "Intelligent Content Supply Chain is a cloud-based centralized media asset management and workflow orchestration that unifies the content chain by managing assets, metadata, workflows, and processes"
+  },
+  "contacts": {
+    "owner": "thomas.therkatil@accenture.com",
+    "poc": "anand.vijendra@accenture.com;nitima.singhal@accenture.com;r.sekhar.velagapudi@accenture.com;sri.harsha.gv@accenture.com",
+    "sponsor": "thomas.therkatil"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "edf41df8-bc6d-4f63-ac4a-6572c52f4cb8"
+  }
+}

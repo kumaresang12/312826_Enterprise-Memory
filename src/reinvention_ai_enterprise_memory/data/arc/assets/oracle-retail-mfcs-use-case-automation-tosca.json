@@ -1,0 +1,46 @@
+{
+  "name": "Oracle Retail MFCS Use Case Automation - TOSCA",
+  "slug": "oracle-retail-mfcs-use-case-automation-tosca",
+  "em_slug": "oracle-retail-mfcs-use-case-automation-tosca",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/hierarchyv2.aspx?segmentid=234&techid=10004&view=Non-PH#?nodeno=23.07"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ue27slb4"
+      }
+    ],
+    "microsite": "https://rex.retail.us-ashburn-1.ocs.oraclecloud.com/rgbu-rex-acce-dev2-mfcs/Rms/faces/RmsHome"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Oracle Retail Merchandising Foundation Cloud Services Automation testing by TOSCA scripts results._x000D_\nIt provides the Scripts and evidence of each and every functionality in RMS"
+  ],
+  "description": {
+    "description": "Oracle Retail Merchandising Foundation Cloud Services V 24.0.101 advanced Retail ERP application.",
+    "short_description": "Oracle Retail Merchandising Foundation Cloud Services V 24.0.101 advanced Retail ERP application.",
+    "use_case": "<p>&nbsp;Oracle Retail Merchandising Foundation Cloud Services Automation testing by TOSCA scripts results.<br>It provides the Scripts and evidence of each and every functionality in RMS</p>"
+  },
+  "contacts": {
+    "owner": "vishal.mangrulkar@accenture.com",
+    "poc": "bonthu.hemanth.kumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "d5263a65-2ff8-4c40-84b5-378f8fef3239"
+  }
+}

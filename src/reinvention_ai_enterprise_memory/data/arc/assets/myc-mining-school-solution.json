@@ -1,0 +1,41 @@
+{
+  "name": "myC Mining School Solution",
+  "slug": "myc-mining-school-solution",
+  "em_slug": "myc-mining-school-solution",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/e4635b57-65f4-4387-a821-bd32c6288f72"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Showcase the processes that can be seamlessly executed within SAP, while highlighting those that require integration with external tool.",
+    "Quantifies financial and operational benefits such as lower cost and improve overall productivity.",
+    "It helps client understand where they stand today and provides a roadmap to evolve into a digitally mature mining enterprise."
+  ],
+  "description": {
+    "description": "myC Mining School Solution provides a structured view of mining workstreams, capability maturity, SAP S/4HANA-aligned business processes, standard solution POV & value cases etc. It can be used as a strategic asset to demonstrate transformation readiness and business impact.",
+    "short_description": "myC Mining School Solution",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "gourav.soni@accenture.com",
+    "poc": "anbarasu.g.krishnan@accenture.com;pallavi.g.sharma@accenture.com;sheetal.rathore@accenture.com;singh.garima@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "5956ca43-7d79-4fc5-9e5f-b55ac54e72b9"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "SAP Commerce-Git, Jira and Coding guidelines",
+  "slug": "sap-commerce-git-jira-and-coding-guidelines",
+  "em_slug": "sap-commerce-git-jira-and-coding-guidelines",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Version 1.0 contains basic guidelines for git, jira and SAP commerce code related.",
+    "short_description": "Version 1.0 SAP Commerce-Git, Jira and Coding guidelines",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "a.e.dubey@accenture.com",
+    "poc": null,
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "096f2b74-d19d-4bc4-8c71-f13a06a2fde8"
+  }
+}

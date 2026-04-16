@@ -1,0 +1,42 @@
+{
+  "name": "Loyalty Platform Assessment",
+  "slug": "loyalty-platform-assessment",
+  "em_slug": "loyalty-platform-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa3NDdytPU1plSzdDUXlCd2h4bHVhNGZScXE3MkxyaA=="
+      }
+    ],
+    "microsite": "https://mydiagnostic-uaf-expo.accenture.com/"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Capability assessment of loyalty platform features"
+  ],
+  "description": {
+    "description": "A detailed assessment of a loyalty program's current state and underlying platform capabilities, and industry benchmarking to have an action plan for the future state of the program and the right technology platform to achieve the same. The assessment has been developed based on an industrialized framework & field-tested questionnaire to accelerate the assessment to determine loyalty program/platform capabilities and develop clients' specific loyalty requirements.",
+    "short_description": "A detailed questionnaire to assess client's loyalty platform features and capabilities. It can also be used to compare various loyalty platforms and identify the best fit for the client.",
+    "use_case": "<p>This assessment can be leveraged and utilized in multiple ways -<br>a) Evaluate maturity of functional and technical capabilities of client's loyalty platform<br>b) Evaluate client's loyalty platform against a set of competitor platforms<br>c) Choose the best fit loyalty platform among a set of options</p>"
+  },
+  "contacts": {
+    "owner": "victor.loh@accenture.com",
+    "poc": "arjun.t.singh@accenture.com;sachin.s.srivastava@accenture.com;vivek.ohri@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "go-to-market-reinvention-for-energy-b2b"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified",
+    "version_uid": "277074cd-f397-4691-a936-3a041110469b"
+  }
+}

@@ -1,0 +1,277 @@
+{
+  "slug": "managed-services-for-talent-hr",
+  "name": "Managed Services for Talent & HR",
+  "uid": "7148fb47-70a8-4c1c-824f-a2e9f7e71c72",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/7148fb47-70a8-4c1c-824f-a2e9f7e71c72/preview-briefcase?mode=reader",
+  "last_modified": "2025-04-28",
+  "journey_title": "Talent & HR Services Asset-led Journey",
+  "industries": [
+    "Cross Industry"
+  ],
+  "services": [
+    "Consulting",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Employee & HR Services | Supporting Talent Productivity through Employee Experience",
+    "Talent Services | Acquiring diverse talent and building hot skills"
+  ],
+  "experts": [],
+  "experts_deep_link": "",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 5,
+    "by_category": {
+      "Foundation Assets": 1,
+      "Solution Specific Assets": 3,
+      "Delivery Platforms": 1
+    },
+    "genai_count": 5,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "BPM Assets for HR",
+      "uid": "d43323a5-3b64-4245-ae01-50614d1de041",
+      "category": "Foundation Assets",
+      "sub_category": "Business Process Models (BPM)",
+      "is_featured": true,
+      "offerings": [
+        "Employee & HR Services | Supporting Talent Productivity through Employee Experience",
+        "Talent Services | Acquiring diverse talent and building hot skills"
+      ],
+      "links": {
+        "HR BPM in MAVIM": "https://accenturebpmassets.mavimcloud.com/Portal/Topic?webdcv=w213d3174144c1598549v205004&view=Chart&source=d3174144c1599062v205004&page=0&maximize=true&latest=true&focus=false"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?function=HR&fatype=Canvas&entityid=d0504849-a896-4dcd-b708-c2d3dc544df5&lomoverlay=yes"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?function=HR&fatype=Canvas&entityid=d0504849-a896-4dcd-b708-c2d3dc544df5&lomoverlay=yes&Heatmap=Gen%20AI%20Heatmap"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "emily.e.cairl@accenture.com;richa.c.pandey@accenture.com;sneh.k.srivastava@accenture.com;subhasri.behera@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Employee & HR Services | Supporting Talent Productivity through Employee Experience",
+        "Talent Services | Acquiring diverse talent and building hot skills"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_rh4mn7iy",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Employee & HR Services | Supporting Talent Productivity through Employee Experience",
+        "Talent Services | Acquiring diverse talent and building hot skills"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": true,
+      "offerings": [
+        "Employee & HR Services | Supporting Talent Productivity through Employee Experience",
+        "Talent Services | Acquiring diverse talent and building hot skills"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Talent and HR",
+      "uid": "8a125c13-b68c-41d5-86ac-c16f7d9d35e3",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": true,
+      "offerings": [
+        "Employee & HR Services | Supporting Talent Productivity through Employee Experience",
+        "Talent Services | Acquiring diverse talent and building hot skills"
+      ],
+      "links": {
+        "Link to the Asset Group": "https://reinventionconsole.accenture.com/explore/asset-details/OGExMjVjMTMtYjY4Yy00MWQ1LTg2YWMtYzE2ZjdkOWQzNWUz/bnVsbA"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/vTjRXrGqcRYfoP4CPq6D0N/THR---HA?type=design&node-id=80-15563&t=3lenJBnQMZxamrxj-1&scaling=scale-down-width&page-id=0%3A1&starting-point-node-id=80%3A15563&hide-ui=1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/5f3ec7db-ab3e-4aa5-ae39-08a70087abbc",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/d72a1f30-13aa-4d09-8c1a-2c3b1814c5ef",
+        "additional_docs": "https://in.accenture.com/technologyforoperations/toolsnavigator/talent-hr/smart-scheduling/"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sahana.harish.kamath@accenture.com",
+        "poc": "emily.e.cairl@accenture.com;nagendra.g.p@accenture.com;satrajit.choudhury@accenture.com;soundar.rajan@accenture.com;subodh.kumar.sarangi@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

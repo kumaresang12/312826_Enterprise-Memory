@@ -1,0 +1,47 @@
+{
+  "name": "Gen AI Copilot Management Reporting",
+  "slug": "gen-ai-copilot-management-reporting",
+  "em_slug": "gen-ai-copilot-management-reporting",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/gen-ai-cfoev/#/home"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/1d83d449-fadb-41a3-932c-01c7410cf217"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Automated Report​ Generation process & enables comparative insights against competitors.​",
+    "Enable key findings in a clear and concise manner"
+  ],
+  "description": {
+    "description": "Leverage Gen AI to revolutionize management reporting by automating tasks, providing real-time insights, enhancing accuracy, and offering advanced analytics capabilities. These benefits can lead to more informed decision-making, improved efficiency, and a competitive edge for organizations.",
+    "short_description": "Leverage Gen AI to revolutionize management reporting by automating tasks, providing real-time insights, enhancing accuracy, and offering advanced analytics capabilities. ",
+    "use_case": "<p><strong>Automated Report</strong>​ - Automate management report to streamline process using GenAI's intelligent data extraction and reporting capabilities. ​</p><p><strong>Insight Discovery</strong> ​- Drive strategic decision-making by analyzing data using GenAI to identify emerging patterns, suggest relevant topics, and provide comparative insights against competitors.​</p><p><strong>Value Added Outcome​ </strong>- Gen AI seamlessly identifies the most pertinent information and present key findings in a clear and concise manner. Empower your stakeholders with easily digestible insights that help in decision making. ​</p><p><strong>Adaptability</strong>​ - Gen AI can adapt to changing data inputs and requirements, ensuring that reports remain relevant and up-to-date even as circumstances evolves<span style=\"background-color:rgb(237,235,233);color:rgb(0,0,0);\">​</span></p>"
+  },
+  "contacts": {
+    "owner": "sidd.singh@accenture.com",
+    "poc": "abhay.g.gupta@accenture.com;abhishek.ch@accenture.com;benny.du@accenture.com;nandini.sachdev@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "intelligent-finance-operations",
+    "traveler-experience"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "aaa243ee-9194-4b43-915e-49162fd91c08"
+  }
+}

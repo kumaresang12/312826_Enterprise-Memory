@@ -1,0 +1,42 @@
+{
+  "name": "Circularity Value Modeler",
+  "slug": "circularity-value-modeler",
+  "em_slug": "circularity-value-modeler",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/cvm/#/home"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/b53bb87c-7e2c-425c-894d-4026cd01d7eb"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Inisights into factors affecting the circular flow and to what extent",
+    "Measuring the impact of circular flow",
+    "Visibility of circular flow across the value chain"
+  ],
+  "description": {
+    "description": "A digital solution  to evaluate the circularity targets, simulate the circular flow, and measures its social, economical, environmental, and organizational impact across the ecosystem.​ It helps in discovering initiatives to influence circular flow of economy and hence defining the circular roadmap of an organization._x000D_\n",
+    "short_description": "Circularity Value Modeler enables organizations to simulate circular flow of products, measure the impact and define their circular roadmap",
+    "use_case": "Leading global manufacturer of PET products wanted to increase market share of PET bottles to 50% sustainably._x000D_\nThe client wanted to answer the three questions for their PET packaging segment in growth market: _x000D_\n1. How is my current performance with respect to circularity?_x000D_\n2. How can I achieve my target market share sustainably?_x000D_\n3. Are my circularity targets valid or is there a scope for optimization?_x000D_\n_x000D_\nAccenture leveraged Circularity Value Modeler to:_x000D_\n1. Identify areas of improvement through performance benchmarking with peers and targets_x000D_\n2. Evaluate the validity of market and circular targets_x000D_\n3. Simulate the target circular flow and its impact on ecosystem_x000D_\n4. Analyze the impact on KPIs through changes in targeted circular flow_x000D_\n5. Ascertain the optimal circular flow to achieve the predefined targets_x000D_\n"
+  },
+  "contacts": {
+    "owner": "auri.p.munivelu@accenture.com",
+    "poc": "abhishek.ch@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "8d4755e3-b3f4-4d9e-9f7d-3fcc0b147067"
+  }
+}

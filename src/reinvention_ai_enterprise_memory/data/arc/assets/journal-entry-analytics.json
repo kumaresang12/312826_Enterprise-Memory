@@ -1,0 +1,68 @@
+{
+  "name": "Journal Entry Analytics",
+  "slug": "journal-entry-analytics",
+  "em_slug": "journal-entry-analytics",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "analyticsapps.accenture.com",
+        "url": "https://analyticsapps.accenture.com/Pages/appdetails.aspx?Name=Journal%20Analytics"
+      },
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/WZBuF2lYwbHyjvPno8mCtU/IFO---HA?type=design&node-id=221-30919&t=ToNUm8t0Jvi042Ay-1&scaling=scale-down-width&page-id=0%3A1&starting-point-node-id=52%3A3070&hide-ui=1"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_8qq5k990"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/db30a200-0a89-4315-9404-0da295440a12",
+    "product_roadmap": "https://ts.accenture.com/:p:/s/IITeam/EUt_LI81s8tHq5l5Es0rboIBIPUgbC0DYCwEWbAGztYlMA?e=JEn3RE"
+  },
+  "client_stories": [
+    {
+      "client_name": "American multinational food and beverage conglomerate",
+      "title": "American multinational food and beverage conglomerate",
+      "description": "They provide a full range of food products and brands and aim at becoming global leaders in the market",
+      "url": "https://kxdocuments.accenture.com/contribution/afc71cde-d64b-480f-bb2b-f87b19ac8ce9"
+    },
+    {
+      "client_name": "Leading Oil Field Services Company",
+      "title": "Leading Oil Field Services Company",
+      "description": "Specialized services, equipment, and expertise to oil and gas exploration, drilling, and production companies",
+      "url": "https://kxdocuments.accenture.com/contribution/afc71cde-d64b-480f-bb2b-f87b19ac8ce9"
+    }
+  ],
+  "benefits": [
+    "Elimination: Elimination of unnecessary journals. _x000D_\nAll Manual Allocation journals will be eliminated",
+    "Reduction of manual journals: Identification of projects to reduce the volume of manual journals._x000D_\nAll manual scheduled basis journals like amortization and accrual journals can be reduced",
+    "Workload balancing: Identifying opportunities to re-assign workdays outside month close._x000D_\nLow $ value journals will be restricted through JE policy",
+    "Identification of transformation opportunities for journal reduction.",
+    "Automation: Automation of large volume postings._x000D_\nAll cash & Bank, T&E and Recurring journals can be automated using ERP functionality"
+  ],
+  "description": {
+    "description": "The Journal Analytics app provides insights through descriptive analytics—analyzing patterns, trends and outliers. It examines materiality levels of journals and reduces low-dollar-value journals. The app also enables data mining techniques to transform and integrate various data sources to streamline the current journal processes._x000D_\n_x000D_\nThis app is intended to be used periodically to drive transformation projects. It may take six to eight weeks from data collection to customize and deploy the app. Timelines depend on the volume of activities and the degree of customization required._x000D_\n_x000D_\nThe solution helps the organization to :_x000D_\n_x000D_\nRationalize time taken to perform monthly and quarterly journal entries, driving standardization._x000D_\nOptimize and limit ad hoc journal creation using materiality analysis and workday analytics.",
+    "short_description": "Journal Entry Analytics provides descriptive analytics of manual journals across multiple variables like materiality, Value Variance analysis, line-item analysis and Nature of journals. ",
+    "use_case": "<ul><li>High journal volume processed manually during peak closing days.</li><li>Lack of financial dashboards and measurement controls focused on Manual journal processing.</li><li>Inadequate global policy to control journal processing.</li><li>Long peak month-end stretch with more ad hoc journals being processed.</li><li>Absence of visibility into unusual, high volume and low dollar value journals.&nbsp;</li></ul>"
+  },
+  "contacts": {
+    "owner": "kapil.birla@accenture.com",
+    "poc": "p.kuruba.kristappa@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "8ca8e350-e0c9-4438-8574-2d8a0b545f0e"
+  }
+}

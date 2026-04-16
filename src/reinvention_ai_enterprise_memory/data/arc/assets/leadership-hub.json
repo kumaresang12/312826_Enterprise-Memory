@@ -1,0 +1,53 @@
+{
+  "name": "Leadership Hub",
+  "slug": "leadership-hub",
+  "em_slug": "leadership-hub",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/intelligent-sales-customer-operations/leadership-hub"
+      },
+      {
+        "label": "leadershiphub.accenture.com",
+        "url": "https://leadershiphub.accenture.com"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ohxodjbx"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/27b7724e-792f-42a1-a508-d99f8027858e",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/61fca5ac-8508-49dd-8f03-303e6139f70c"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhanced Visibility & Data-Driven Decision-Making_x000D_\na) Provides a centralized view of staffing, program KPIs, and performance metrics_x000D_\nb) Offers real-time insights into agent activity, call quality, and overall operational efficiency_x000D_\nc) Helps leaders make informed, data-driven decisions to improve business outcomes",
+    "Improved Team Performance & Coaching_x000D_\na) Enables managers to track agent productivity, call scorecards, and feedback in one place_x000D_\nb) Supports coaching and training initiatives by identifying skill gaps and improvement areas_x000D_\nc) Helps enhance individual and team performance through continuous monitoring and insights",
+    "Operational Efficiency & Strategic Planning_x000D_\na) Streamlines staffing and workload management for better resource allocation_x000D_\nb) Identifies trends and patterns to optimize business strategies_x000D_\nc) Reduces manual effort by automating insights and reporting for leadership teams"
+  ],
+  "description": {
+    "description": "A single source of truth for operations and program management. This web-based tool provides access to contracts, actual staffing, program and individual goals & KPIs, and progress against them, as well as access to call recordings, call scorecards, and more.    Individual Goal Achievement as tracked, verified and reported from Leadership Hub is a critical input supporting the Sales Incentive Program (SIP) compensation plan for DIS Agents.",
+    "short_description": "Leadership Hub is a centralized platform designed to provide real-time insights, performance tracking, and decision-making support for leaders and managers. It offers a single source of truth by consolidating key metrics, staffing details, program go",
+    "use_case": "Inside sales campaigns - including prospecting, lead qualification, direct sales and upsell/customer satisfaction campaigns"
+  },
+  "contacts": {
+    "owner": "suman.pr@accenture.com",
+    "poc": "rakesh.ganesh@accenture.com;venugopal.prabhu@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "706c9181-f605-4c08-93e3-85cab2160e61"
+  }
+}

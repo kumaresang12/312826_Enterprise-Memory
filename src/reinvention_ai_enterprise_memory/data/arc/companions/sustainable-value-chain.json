@@ -1,0 +1,685 @@
+{
+  "slug": "sustainable-value-chain",
+  "name": "Sustainable Value Chain",
+  "uid": "a0836e97-75c4-4cd6-a80c-f3fe675f5c81",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/a0836e97-75c4-4cd6-a80c-f3fe675f5c81/preview-briefcase?mode=reader",
+  "last_modified": "2025-12-02",
+  "journey_title": "Sustainable Value Chain Asset Journey",
+  "industries": [
+    "Automotive",
+    "Chemicals",
+    "Comms & Media",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Energy",
+    "High Tech",
+    "Industrial",
+    "Life Sciences",
+    "Retail"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Solution by Domain - Decarbonization",
+    "Solution by Domain â€“ Circularity",
+    "Solution by Domain â€“ Nature and Biodiversity",
+    "Solution by Domain â€“ Trust and Traceability",
+    "Sustainable by Design"
+  ],
+  "experts": [],
+  "experts_deep_link": "",
+  "kx_documents": [
+    {
+      "title": "AGBG e2e Sustainable Value Chain",
+      "url": "https://kxdocuments.accenture.com/contribution/f9d8b2af-0685-4c52-93a6-4bb333caed68?referrer=https://collections.accenture.com/collection.aspx?b=cf4d6191-6b85-eb11-b125-0a0b3d281f9d",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Accenture&nbsp;",
+      "url": "https://kxdocuments.accenture.com/contribution/57562453-8218-427f-92ca-c0a30f61d7b0",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Scope\n3 Emissions modelling and calculation with SAP EHS",
+      "url": "https://kxdocuments.accenture.com/contribution/f9c50f26-cc61-457e-a113-ce5ebf0fbd86",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "SAP\nBTP VAS3 overview",
+      "url": "https://kxdocuments.accenture.com/contribution/991a73ef-2d36-44fd-bb66-772e40b7c4ed",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "myConcerto",
+      "url": "https://kxdocuments.accenture.com/contribution/2d3e57dc-a98b-4dc3-a2b4-3e00667390d3?referrer=https://collections.accenture.com/collection.aspx?b=32a4e894-a5f8-ea11-b11d-0a0b3d281f9d&amp;view=thumbnail",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Fleet Decarbonization Digital Twin",
+      "url": "https://kxdocuments.accenture.com/contribution/ccaa1585-1d85-4059-bdaf-3c3f45c22180",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Mars,\nDiageo, GEA",
+      "url": "https://kxdocuments.accenture.com/contribution/a9490c1b-5879-40f8-936f-2dc746dddb72",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "SAP\nPFM transport overview &amp; demo",
+      "url": "https://kxdocuments.accenture.com/Contribution/0e5a640b-1b42-48dd-9378-0a72fe01c01d",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "SAP\nTM / Carbon tracking for transport system&nbsp;",
+      "url": "https://kxdocuments.accenture.com/contribution/0bc7fe7b-a447-4f89-8d6e-58b04e31845e",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "SAPBG\nSustainability",
+      "url": "https://kxdocuments.accenture.com/contribution/84355cec-ca0a-4b7f-827d-aa0fe82088ea",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Danone&nbsp;",
+      "url": "https://kxdocuments.accenture.com/contribution/95c639c8-8252-47c6-b713-118729a09721",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "ESG\nAccelerators include",
+      "url": "https://kxdocuments.accenture.com/contribution/44e45708-4c9d-4817-8499-f5811e90057a",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Iconic\ndeals:",
+      "url": "https://kxdocuments.accenture.com/contribution/3b1e4ea5-fc13-4d3c-b25b-a9d77ea7095f",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Accenture&nbsp;",
+      "url": "https://kxdocuments.accenture.com/contribution/7457d0aa-e6d2-4a89-93d4-b23354c2e115",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 15,
+    "by_category": {
+      "Foundation Assets": 3,
+      "Solution Specific Assets": 12
+    },
+    "genai_count": 3,
+    "featured_count": 4
+  },
+  "assets": [
+    {
+      "name": "Logistics Sustainability Maturity Assessment",
+      "uid": "08411187-7bef-4548-9f45-32016f09faa1",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/gallery?group=28&type=3&row=684C8706-24FD-4208-8659-99430A6184B2&item=491F9959-0A61-47D9-8F0C-B6CCF8F8E60A&industryitem=D79005A2-8E4D-4EFF-AD1F-4837F6B6A62A",
+        "Logistics Sustainability Maturity Assessment": "https://reinventionconsole.accenture.com/explore/asset-details/MDg0MTExODctN2JlZi00NTQ4LTlmNDUtMzIwMTZmMDlmYWEx/NTkxYmEwMWMtNDU0OC00ZTg3LWExOWItZGUxMjMzODBhN2Rj"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa3NCeHNPVlplS09hZDAvTHUvUmVYM2srd0hndTQxbw=="
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "antonia.stoumpou@accenture.com",
+        "poc": "balkan.cetinkaya@accenture.com;piyush.kant.sahu@accenture.com;sudhir.kolukula@accenture.com;vivek.krishnan-cdc@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Responsible Procurement Diagnostic",
+      "uid": "17ee01c9-3cf7-41ed-9a44-0e3a648d2837",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Solution by Domain - Decarbonization"
+      ],
+      "links": {
+        "Responsible Procurement Diagnostic Demo URL": "https://mediaexchange.accenture.com/media/t/1_irp7hq53",
+        "Responsible Procurement Diagnostic URL": "https://mydiagnostic-portal.accenture.com/Gallery"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajhXcy9EakFxMVN1UXdwYUhpd2h0NmxxdlR2OGtpUER5NU8="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_irp7hq53"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/f1289855-d42e-4caa-a083-4950b169c824"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "samuel.bailey@accenture.com",
+        "poc": "alice.jin@accenture.com;jenny.bradley@accenture.com;sophie.kelleher@accenture.com;tara.mikhael@accenture.com;torsten.naue@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Sustainable Transportation Simulator",
+      "uid": "06bd872d-5886-4941-a81d-c73e57f388d2",
+      "category": "Foundation Assets",
+      "sub_category": "Data & Benchmarks",
+      "is_featured": false,
+      "offerings": [],
+      "links": {
+        "Decarbonizing Transportation": "https://kxdocuments.accenture.com/contribution/81e17791-a200-4f50-b344-2303d7006235"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "cdi-staging.accenture.com",
+            "url": "https://cdi-staging.accenture.com/sts/"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/81e17791-a200-4f50-b344-2303d7006235 ; https://kxdocuments.accenture.com/contribution/21853e0b-944e-4792-a271-40f05f2dfc0b"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "a.pulimootil@accenture.com",
+        "poc": "aarushi.bhargava@accenture.com;abhishek.ch@accenture.com;auri.p.munivelu@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;poppy.brewer@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com;tushar.tulsian@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Carbon Intelligence",
+      "uid": "f7986c09-249f-43af-be4d-04eee371344c",
+      "category": "Solution Specific Assets",
+      "sub_category": "Resources",
+      "is_featured": false,
+      "offerings": [
+        "Solution by Domain â€“ Nature and Biodiversity",
+        "Sustainable by Design"
+      ],
+      "links": {
+        "Carbon Intelligence Demo URL": "https://mediaexchange.accenture.com/media/t/1_hob3ck0q",
+        "Carbon Intelligence": "https://reinventionconsole.accenture.com/explore/asset-details/Zjc5ODZjMDktMjQ5Zi00M2FmLWJlNGQtMDRlZWUzNzEzNDRj/ODFhZDcyZWUtOGEyZS00YTNlLThmYWEtYzhmODk4ZjMwMzc5"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "demo.myindustry-energy.com",
+            "url": "https://demo.myindustry-energy.com/carbonintelligence/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_hob3ck0q"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1879fabc-39b5-46d7-b65d-724dca6b2cbb"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "kavita.yogesh.raut@accenture.com",
+        "poc": "shivaraj.kumar@accenture.com;vishwa.bhatt@accenture.com",
+        "sponsor": "muqsit.ashraf"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Packaging 360",
+      "uid": "12f7d106-f63e-4194-b3b8-fe0e0b1430b7",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": false,
+      "offerings": [
+        "Solution by Domain â€“ Trust and Traceability",
+        "Solution by Domain - Decarbonization",
+        "Sustainable by Design"
+      ],
+      "links": {
+        "Packaging 360 Stage 0": "https://kxdocuments.accenture.com/contribution/dbcc96a2-f423-461a-8c6a-0131c928cab5",
+        "Reinventing Packaging POV": "https://kxdocuments.accenture.com/contribution/ac3d3be7-81a9-4234-972e-55aa45e0000f"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "directmaterial-packaging-v7-dot-acn-direct-materials.uc.r.appspot.com",
+            "url": "https://directmaterial-packaging-v7-dot-acn-direct-materials.uc.r.appspot.com/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tdcrt67e"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/dbcc96a2-f423-461a-8c6a-0131c928cab5",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b3ac8e9c-70d9-442a-9c38-4e3e11774399"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global F&B Leader",
+          "title": "Packaging Design-To-Value",
+          "description": "Global F&B client aimed to implement \"Design to Value\" to improve COGS and productivity but faced challenges like lack of structure, siloed work, and limited capability. Accenture deployed its Packaging 360 tool, ran regional pilots, identified $50M+ cost savings, and achieved sustainability gains",
+          "url": "https://kxdocuments.accenture.com/contribution/bfdc462f-95b3-49d4-81ed-80bcd950c3a8"
+        },
+        {
+          "client_name": "Global Sportswear Brand",
+          "title": "Packaging Complexity Reduction",
+          "description": "A global sportswear brand reduced carton variants from 2,989 to 23, boosting fill rates and automation compliance. This identified $5.2M–$5.9M in annual U.S. savings ($8.8M–$10.5M global), improved operational efficiency, and advanced sustainability by reducing repackaging materials",
+          "url": "https://kxdocuments.accenture.com/contribution/8433f06a-e0bc-4203-9919-07b391df7320"
+        }
+      ],
+      "contacts": {
+        "owner": "p.y.kumar.srivastava@accenture.com",
+        "poc": "mudit.a.verma@accenture.com;sudhindra.k.ghanathe@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "N-Tier Supply Chain Resilience",
+      "uid": "23e38b03-8ba2-7135-346f-1acbded85d19",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": true,
+      "offerings": [
+        "Solution by Domain - Decarbonization",
+        "Sustainable by Design",
+        "Solution by Domain â€“ Circularity"
+      ],
+      "links": {
+        "N-Tier Supply Chain Navigator Demo URL": "https://mediaexchange.accenture.com/media/t/1_5zsaw5yz",
+        "N-Tier Supply Chain Navigator": "https://reinventionconsole.accenture.com/explore/asset-details/MjNlMzhiMDMtOGJhMi03MTM1LTM0NmYtMWFjYmRlZDg1ZDE5/OGY2ZDM0MTItZDc2MS00ZmQxLTg1ZmItMWJmMjBkNmNiOTVk"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/insight-details/6a88d54c-ecf4-4cf7-ac89-d6f4b1079836"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_5zsaw5yz"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e9d85c4a-b1dd-44d9-99d6-07fde717ed35",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/c1183cdb-1acd-4fcd-b1ac-aa7f5954667c"
+      },
+      "client_stories": [
+        {
+          "client_name": "Auto Major",
+          "title": "Multinational Car Manufacturer - N-Tier SC Visibility and Risk Alert Management",
+          "description": "The Client, like many companies in the automotive industry, was facing severe supply chain disruptions combined with a low level of visibility, impacting the company’s ability to plan and build vehicles.",
+          "url": ""
+        },
+        {
+          "client_name": "High Tech Manufacturer (Automotive)",
+          "title": "High Tech Manufacturer (Automotive) _x000B_- Routing to Resilience",
+          "description": "Tier-1 automotive supplier _x000D_\nSevere shortage of semiconductors_x000D_\nFocus on identifying strategic actions to increase supply chain resilience and help move organization to more pro-active risk management",
+          "url": ""
+        },
+        {
+          "client_name": "Pharma Major",
+          "title": "N-Tier Supplier Discovery with External 3rd  party Data  - pharmaceutical Company",
+          "description": "The Client is one of the worlds largest pharmaceutical company_x000D_\nClient doesn’t have access and visibility across the supplier network beyond T1",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nabuath.ulla.khan@accenture.com",
+        "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;sidd.singh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Supply Chain Platform_ISCP",
+      "uid": "d91d3416-ece5-4540-8a53-d5179906086e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": false,
+      "offerings": [
+        "Sustainable by Design"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/playlist/dedicated/123437541/1_139v927g/1_m72o2y81",
+        "Stage 0": "https://kxdocuments.accenture.com/Contribution/939556df-bc73-4780-875e-34fe178b3d0a"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/939556df-bc73-4780-875e-34fe178b3d0a"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/123437541/1_139v927g/1_nctl4mud"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/08b38d1b-9136-456b-bf11-16f0d58cae31"
+      },
+      "client_stories": [
+        {
+          "client_name": "Fulfillment Analytics",
+          "title": "AI-Driven Ship Routing Optimization",
+          "description": "We helped a major oil company optimize vessel routes to offshore rigs using our proprietary Genetic Algorithm. The system accounted for cargo needs, weather, and operational constraints, cutting CO₂ emissions by 16% and reducing vessel idle time. It delivered cost savings, higher efficiency, and supported decarbonization goals.",
+          "url": ""
+        },
+        {
+          "client_name": "Manufacturing Analytics",
+          "title": "Chocolate Quality Analytics",
+          "description": "We helped a top food manufacturer reduce defects in chocolate ice cream production using Machine Learning to predict when batches would go out of spec. A light optimization model then suggested adjustments, leading to 40%+ less scrap, lower waste, and improved consistency.",
+          "url": "https://collections.accenture.com/fileViewer/63ed04b0-4c7f-4b37-9836-7064bad2a997"
+        },
+        {
+          "client_name": "Other Client Stories",
+          "title": "SCO Data&AI",
+          "description": "Explore more Client Stories",
+          "url": "https://collections.accenture.com/collections/8f527c7e-62c3-e511-8148-005056b167e3?tagText=Customer-Centric%20Supply%20Chain"
+        },
+        {
+          "client_name": "Planning Analytics",
+          "title": "Predicting In-Flight meals with Transformers",
+          "description": "We improved over 20% the passengers forecast accuracy of one of the world’s largest airlines, in order to predict in-flight meal demand. The Machine Learning solution supported both short-term and long-term forecasting._x000D_\nThe model leveraged historical data, including passenger bookings, route characteristics, seasonality trends, and special events.",
+          "url": "https://collections.accenture.com/fileViewer/398855f4-362a-401b-af8a-9b9ae47268e6"
+        }
+      ],
+      "contacts": {
+        "owner": "jaime.r.lagunas@accenture.com",
+        "poc": "ana.jusdado.marquez@accenture.com;anna.costa@accenture.com;elsa.m.sans@accenture.com;joan.gomez.arias@accenture.com;monica.alsina@accenture.com;p.galera.pastor@accenture.com;rajesh.a.rangaswamy@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Supplier Sustainability Insights Platform",
+      "uid": "4326fb47-a623-47f6-a4b3-05b0b1da89a6",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Solution by Domain - Decarbonization"
+      ],
+      "links": {
+        "Asset Overview": "https://kxdocuments.accenture.com/Contribution/d2513b22-df26-4375-b84a-7453b96bd29e",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/d2513b22-df26-4375-b84a-7453b96bd29e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d2513b22-df26-4375-b84a-7453b96bd29e"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/d2513b22-df26-4375-b84a-7453b96bd29e"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "t.dudeja@accenture.com",
+        "poc": "barnabas.harrison@accenture.com;elisabeth.brauch@accenture.com;pui.sha.v.ling@accenture.com",
+        "sponsor": "swathi.nandi"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Supply Chain Decarbonisation Suite (SCDS)",
+      "uid": "6858bf92-5218-11ed-200a-d958d6d080bf",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": true,
+      "offerings": [
+        "Solution by Domain - Decarbonization",
+        "Sustainable by Design"
+      ],
+      "links": {
+        "Accenture Supply Chain Decarbonisation Suite (SCDS": "https://reinventionconsole.accenture.com/explore/asset-details/Njg1OGJmOTItNTIxOC0xMWVkLTIwMGEtZDk1OGQ2ZDA4MGJm/MjRhNTJhY2YtOWE3ZS00YWJkLWI3N2ItNDVjNDJmZTlhYWEz",
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_1x48yoev"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace//products/insight-details/ef4782f9-56f9-49e2-ac36-93c569f6dc8e"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/23fb0755-22be-4229-abbd-999430c90906"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/5798f3e5-3912-4ca8-a596-a2cdcf02ca16"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/fa045f40-226c-4590-8865-c50d403bc66c"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_1x48yoev"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/25b3cecb-81e9-49a0-af6c-f8efbe43e4e1"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "auri.p.munivelu@accenture.com",
+        "poc": "abhishek.ch@accenture.com;ben.murray@accenture.com;beth.cohen@accenture.com;devangana.tikku@accenture.com;ghanshyam.devnani@accenture.com;josh.whitney@accenture.com;m.pollmann-larsen@accenture.com;nandini.sachdev@accenture.com;poppy.brewer@accenture.com;rory.mccabe@accenture.com;scott.petersen@accenture.com;shikha.bt.singh@accenture.com;shruti.goel@accenture.com;sidd.singh@accenture.com;wytse.kaastra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Sustainability Data Models & Visualization",
+      "uid": "78e114bd-4573-4bd3-ae96-d73da48d709f",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Sustainable by Design"
+      ],
+      "links": {
+        "Demo URL": "https://ts.accenture.com/sites/GHGIntelligenceScope3DataModelVisualization/_layouts/15/stream.aspx?id=%2Fsites%2FGHGIntelligenceScope3DataModelVisualization%2FShared%20Documents%2FGeneral%2FARC%20Upload%20%2D%20DO%20NOT%20EDIT%20or%20DELETE%2FDemo%20Video%20%2D%20Scope%203%20Data%20Model%20%26%20Visualization%2Emp4&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Eb112f9fa%2Dea63%2D4a92%2D9787%2D85eae5467f90",
+        "Stage 0": "https://ts.accenture.com/:p:/s/GHGIntelligenceScope3DataModelVisualization/Ebt3IMdDBNxMufKEGdVunIIB_2k8c2xbZG37RpSvd-mTdw?e=gj9p0k"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:v:/s/GHGIntelligenceScope3DataModelVisualization/EUjF8I2nxsNPosenZepgu48Bx4_-hKC9A6PhohILIpLYgA?e=4jzzU4"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/s/GHGIntelligenceScope3DataModelVisualization/Ebt3IMdDBNxMufKEGdVunIIB_2k8c2xbZG37RpSvd-mTdw?e=gj9p0k"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "raghav.ravichandran@accenture.com",
+        "poc": "mithilesh.b.kumar@accenture.com;p.iyengar@accenture.com;utkarsh.roy@accenture.com;yuvrajsinh.yadav@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Energy Optimization Scanner",
+      "uid": "87734b4e-6a21-48b8-92e6-648c39addc09",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Solution by Domain â€“ Circularity"
+      ],
+      "links": {
+        "Demo URL": "https://www.figma.com/proto/EWNQR9m7gWbLFq4s6akfVO/Energy-Optimization-Scanner-%2523sustainability-%2523EOS?page-id=110%3A24699&type=design&node-id=118-26349&viewport=-2737%2C-1131%2C0.28&t=wItfee79gxdlmJqL-1&scaling=min-zoom&starting-point-node-id=118%3A26349&fuid=1392062591319027002"
+      },
+      "catalog_links": {
+        "microsite": "https://www.figma.com/proto/EWNQR9m7gWbLFq4s6akfVO/Energy-Optimization-Scanner-%23sustainability-%23EOS?page-id=110%3A24699&type=design&node-id=118-26349&viewport=-2737%2C-1131%2C0.28&t=wItfee79gxdlmJqL-1&scaling=min-zoom&starting-point-node-id=118%3A26349"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "auri.p.munivelu@accenture.com",
+        "poc": "abhishek.ch@accenture.com;baptiste.pecresse@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com;teymour.bourial@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Scope 3 Engage - Supplier Portal (Salesforce)",
+      "uid": "b9c3048b-fa42-4d4b-b12f-46c957812cb8",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Solution by Domain - Decarbonization"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_p60lu8hp",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/14c03605-08f6-4bfd-bcc3-e65c171d6ec7"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "myconcerto-prod.secure.force.com",
+            "url": "https://myconcerto-prod.secure.force.com/ara?urlType=Ara&enterpriseId={userEntId}&type=Functional Plays&assetName=Scope 3 Engage - Supplier Portal"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_p60lu8hp"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/14c03605-08f6-4bfd-bcc3-e65c171d6ec7"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "katelyn.gibson@accenture.com",
+        "poc": "akhilesh.sks@accenture.com;akshaya.gurumoorthy@accenture.com;ashish.k.arora@accenture.com;dylan.vas@accenture.com;harroop.g.kaur@accenture.com;luke.olson@accenture.com;prajakta.r.kharat@accenture.com;sudharshana.rahul@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Circular Business Hub (CBH)",
+      "uid": "cdc27605-2701-4cd9-8d57-7f06f35483f5",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": true,
+      "offerings": [
+        "Sustainable by Design"
+      ],
+      "links": {
+        "Circular Business Hub (CBH) Demo URL": "https://mediaexchange.accenture.com/media/1_wy8g5m7f",
+        "Circular Business Hub (CBH)": "https://reinventionconsole.accenture.com/explore/asset-details/Y2RjMjc2MDUtMjcwMS00Y2Q5LThkNTctN2YwNmYzNTQ4M2Y1/NjQ3ZDZmZjEtZGNlMS00N2FjLTg1OTItNGZlNTUwNWRmNjJj"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/CBH/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_wy8g5m7f"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/cbb57b58-dba3-4205-bcfa-c590161d4ea3"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "auri.p.munivelu@accenture.com",
+        "poc": "abhishek.ch@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com",
+        "sponsor": "ajay.vasal"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Sustainable by Design"
+      ],
+      "links": {
+        "Transformation GPS Demo URL": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Transformation GPS": "https://reinventionconsole.accenture.com/explore/a"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "True Supplier Marketplace",
+      "uid": "dee92673-4b04-4eeb-ac53-3a5fdac11eda",
+      "category": "Solution Specific Assets",
+      "sub_category": "Metaverse",
+      "is_featured": true,
+      "offerings": [
+        "Solution by Domain - Decarbonization"
+      ],
+      "links": {
+        "Asset Overview": "https://reinventionconsole.accenture.com/explore/asset-details/ZGVlOTI2NzMtNGIwNC00ZWViLWFjNTMtM2E1ZmRhYzExZWRh/YTYyNTAxODYtNzFmZS00ZjFiLWIxMDktODI0NmZjYzJkZTg0/S25vd2xlZGdlIEdyYXBo"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture-onboarding.appiancloud.com",
+            "url": "https://accenture-onboarding.appiancloud.com/suite/"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "thomas.m.fahey@accenture.com",
+        "poc": "ashok.k.shivarajan@accenture.com;josh.krause@accenture.com",
+        "sponsor": "pooja.sanghvi"
+      },
+      "is_demo": false
+    }
+  ]
+}

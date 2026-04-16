@@ -1,0 +1,45 @@
+{
+  "name": "SAP Industry Solution for Consumer Goods and Services",
+  "slug": "sap-industry-solution-for-consumer-goods-and-services",
+  "em_slug": "sap-industry-solution-for-consumer-goods-and-services",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/13165186-95b6-4744-88dd-3dc29231640c"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "End-to-end scenarios refer to typical processes adopted across various sub-industries within the Consumer Goods & Services sector namely Tobacco, Home & Personal Care, Food and Non-Alcoholic Beverages, Alcoholic Beverages, & Agribusiness. These scenarios are described through six key artifacts reusable in project delivery with minimal adjustments.",
+    "The Integrated BPM represents an overlay of different segments of detailed Consumer Goods & Services Industry. It gives an overview of the industry’s business domains and sub-domains on a single page which can be used as a client conversation starter. It includes all capabilities and functions required by an organization to function optimally.",
+    "CGS Enterprise Value Identification (EVI) is a tool that provides industry specific insights into the sources & ranges of value for S4 transformations. It expedites SAP S4 value case development in project delivery leveraging a consistent value framework & providing a robust starting point for evaluating client specific sources of value & benefits",
+    "Decision Framework can be leveraged in the value case and roadmap phase or later in the solution confirmation / blueprint phase of SAP S/4HANA transformation programs.",
+    "Business Process Blueprint Workshop helps Consumer Good & Services clients to review the existing end to end business processes and drive standardization with the new CG&S SAP S/4HANA features and also decide the Key Design Decisions bringing the most optimal way of processing and ensuring high value realization."
+  ],
+  "description": {
+    "description": "In the dynamic CG&S Industry, the digital core is crucial for transformative change, acting as the foundation for agility, innovation and resilience. With rapid shifts in consumer preferences, increasingly complex supply chains and intensifying competition, the digital core is not just advantageous but essential for survival. Implementing SAP S/4HANA in the CG&S industry means harnessing the power of the digital core. This process is not merely about adopting software, it involves embracing a paradigm shift towards agility and innovation which is vital for thriving in today's dynamic marketplace._x000D_\n _x000D_\nAccenture's SAP Industry Solution for CG&S provides a comprehensive suite of assets and tools designed for every stage of the client's SAP S/4HANA transformation journey, right from discovery to scaling. This solution accelerates the transformation journey by offering specialized assets tailored to various sub-industries such as Food & Non-Alco Beverages, Alcoholic Beverages, Home & Personal Care, Agri-Business and Tobacco. By leveraging SAP S/4HANA industry-leading technology and Accenture's expertise, we facilitate transformative change that goes beyond traditional boundaries, unlocking new opportunities and delivering unparalleled value across these industries. The SAP Industry Solution for CG&S Industry includes various jump-start assets across all phases of the project lifecycle:_x000D_\n _x000D_\n- CG&S Integrated BPM_x000D_\n- CG&S SAP S/4HANA Business Case_x000D_\n- Key Design Decisions categorized as Strategic, Foundational and Solution_x000D_\n- CG&S E2E SAP S/4HANA Pre-Configured Template with artifacts such as Business Process Flows, Configuration Documents, Blueprint Workshop Documents, Test Documents and Demos_x000D_\n- Composable Solutions_x000D_\n- Tosca Test Scripts_x000D_\n- Reusable Technical Repository_x000D_\n- Localization Requirements_x000D_\n_x000D_\nThrough these tailored solutions and tools, we ensure that businesses in the CG&S industry can accelerate their SAP S/4HANA transformation journey effectively.",
+    "short_description": "SAP Industry Solution for CG&S delivers an industry-differentiated, E2E SAP solution. It provides an extensive suite of assets as a jump start, tailored for every stage of the CG&S client's SAP S/4HANA transformation journey from discovery to scaling",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sree.latha.kollipara@accenture.com",
+    "poc": "i.o.sharma@accenture.com;j.j.chandrasekaran@accenture.com;mani.r.yechuri@accenture.com;s.a.setia@accenture.com;shruti.o.jain@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "consumer-goods-services-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "f0087d83-2b1a-4b6a-9890-c5866facfa4f"
+  }
+}

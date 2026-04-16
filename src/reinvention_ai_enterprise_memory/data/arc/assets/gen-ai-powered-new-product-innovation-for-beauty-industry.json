@@ -1,0 +1,43 @@
+{
+  "name": "Gen AI powered New Product Innovation for Beauty Industry",
+  "slug": "gen-ai-powered-new-product-innovation-for-beauty-industry",
+  "em_slug": "gen-ai-powered-new-product-innovation-for-beauty-industry",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_xmwgmu3f"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increase in Gross Margin",
+    "Decrease in NPI Cycle Time",
+    "Decrease in R&D Costs",
+    "Increase in Product Success Rate",
+    "Increase in Innovation-led Revenue"
+  ],
+  "description": {
+    "description": "Revolutionizing beauty product innovation with the power of Gen AI, enhancing speed to market, driving cost efficiencies, and improving brand portfolios. Accelerate development from 1.5 years to a few months by leveraging AI for rapid market insights and streamlined processes. Generate and refine new product ideas and prototypes with precision. Utilize Gen AI to analyze consumer segments, identify key preferences, and explore ingredient combinations. Optimize packaging options and ensure regulatory compliance efficiently. Transform your R&D process with cutting-edge AI for unmatched creativity and market relevance with the New Product Innovation powered by Centre for Data & Insights.",
+    "short_description": "Revolutionizing industry & consumer-centric product innovation, with the power of Gen AI, for enhancing speed to market, driving cost efficiencies, and improving brand portfolio. Generate new product ideas and prototypes within product categories.",
+    "use_case": "<p>AI has the potential to augment the innovation process with:</p><ul><li>Rapid ideation, innovation &amp; prototyping for faster time-to-market</li><li>Efficient innovation funneling for improved product success rates</li><li>Optimal formulation development for driving cost efficiency</li></ul>"
+  },
+  "contacts": {
+    "owner": "pallavi.g.bhowmick@accenture.com",
+    "poc": "ashish.a.palve@accenture.com;avinash.unni.nair@accenture.com;melita.menezes@accenture.com;sombit.sarkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "1b7b4bd2-7202-45e5-9281-e592950948ec"
+  }
+}

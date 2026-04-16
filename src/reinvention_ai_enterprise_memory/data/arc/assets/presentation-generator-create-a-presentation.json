@@ -1,0 +1,45 @@
+{
+  "name": "Presentation Generator (Create a Presentation)",
+  "slug": "presentation-generator-create-a-presentation",
+  "em_slug": "presentation-generator-create-a-presentation",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "pptgenerator.accenture.com",
+        "url": "https://pptgenerator.accenture.com/"
+      },
+      {
+        "label": "Reinvention Console",
+        "url": "https://reinventionconsole.accenture.com/arc-genai/genarc/createpresentations-list"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Improved productivity and quality of insights by leveraging multiple best in class data sources and pre-defined layouts to generate automated PowerPoints.",
+    "Seamless integration with Generate Insights to create PowerPoints leveraging Accenture and Third-party curated content.",
+    "Create and edit client ready presentations (with an option to export into PowerPoint) faster by generating relevant and compelling content sourced from across the console."
+  ],
+  "description": {
+    "description": "The Gen AI Presentation Generator is both available as a web asset (Create a Presentation) and Powerpoint desktop addin for Accenture users, both of which are integrated into the Reinvention Console, and available as well as an accelerator for client deployments. In the Reinvention Console web version and Powerpoint addin version, this asset uses the rich data available on the console along with curated 3rd party datasets and user uploaded documents to generate visually impactful presentations in Accenture branded layouts and templates. It is also capable of generating standard deliverables such as account planning strategy brief documents and SCQA analysis presentations._x000D_\nIt also has advanced capabilities that allow users to generate slides with graphs, tabular comparisons, images in real time and several other options. It also allows users to review/edit the agenda, modify any content. The Powerpoint plugin version allows full generation and editing capabilities right within Powerpoint._x000D_\nThe generator is also available as an accelerator that can be deployed to clients - in this form, it supports configuration of client branded templates and styles apart from the capability to integrate with the client's RAG APIs for generating presentations using client data repositories with client-specific branding and styles.",
+    "short_description": "Use the Gen AI Presentation Generator for generating presentations based on user provided inputs and data powered by the Reinvention Console and curated 3rd party datasets. The generator supports a wide variety of branded slide layouts and templates.",
+    "use_case": "<p>Applicable for clients who are looking for presentation generation functionality beyond the basic Microsoft copilot.</p><p>Especially relevant for clients who want to make use of their proprietary content to generate presentations</p><p>Also relevant for clients who want automated generation of presentations in their personalised brand and style guidelines.</p>"
+  },
+  "contacts": {
+    "owner": "ashish.pant@accenture.com",
+    "poc": "heerachand.chordiya@accenture.com;miraalfasa.sharma@accenture.com;rachael.e.ulizio@accenture.com;rathnaraj.murugesan@accenture.com;rohit.malhotra@accenture.com;sandeep.bharihoke@accenture.com;shunmugam.ganesan@accenture.com;vivek.krishnan-cdc@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Enterprise Assets",
+    "asset_sub_type": "Enterprise Assets",
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "c2564d1c-d343-4e6c-8e78-2dcf23e6bd6d"
+  }
+}

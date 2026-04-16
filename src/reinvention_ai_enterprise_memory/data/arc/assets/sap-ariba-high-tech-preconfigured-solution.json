@@ -1,0 +1,45 @@
+{
+  "name": "SAP Ariba High Tech PreConfigured Solution",
+  "slug": "sap-ariba-high-tech-preconfigured-solution",
+  "em_slug": "sap-ariba-high-tech-preconfigured-solution",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "service.ariba.com",
+        "url": "https://service.ariba.com/Supplier.aw/125001070/aw?awh=r&awssk=0pAxOjh8&dard=1"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_aqmom0cx"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "It enables greater supplier experience by providing a cloud platform which can be used by suppliers to carry out all the day to day activities with respect to client requirements"
+  ],
+  "description": {
+    "description": "Intelligent Procurement Solution is an accelerator powered by SAP Ariba used as a comprehensive portal for suppliers.",
+    "short_description": "Intelligent Procurement Solution is an accelerator powered by SAP Ariba Platform.",
+    "use_case": "- Efficient Vendor Management for the entire Procure to Pay cycle._x000D_\n - with the use of Ariba Platform, Suppliers can effectively fulfill their requests from clients "
+  },
+  "contacts": {
+    "owner": "anirudh.narasimhan@accenture.com",
+    "poc": "dhanraj.govindarajan@accenture.com;namratha.c.shekar@accenture.com;navneet.d.singh@accenture.com;vikash.a.choudhary@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "3195e3ed-6a1d-4bc5-a5fd-25eaae36bbc3"
+  }
+}

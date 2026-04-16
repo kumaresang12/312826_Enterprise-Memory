@@ -1,0 +1,77 @@
+{
+  "name": "Accenture Care Coach",
+  "slug": "accenture-care-coach",
+  "em_slug": "accenture-care-coach",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/accentureproductsplatforms/accenture-care-coach/"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/14032301-dd26-4154-b7b8-27a0fb022609"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/c66655bd-a42b-4d68-9e73-68c1fce1e7a6"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/playlist/dedicated/245677152/1_2zngtuwz/1_s75707k7"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ioh01egl"
+      }
+    ],
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/585cd69a-e649-49c8-9f85-3c9e6273f19c",
+    "additional_docs": "https://www.accenture.com/us-en/services/data-ai/training-platform-service-professionals"
+  },
+  "client_stories": [
+    {
+      "client_name": "Increasing agent’s speed to  proficiency",
+      "title": "NA Telco",
+      "description": "Accenture’s Care Coach solution boosted agent conversation skills, engagement and preparedness for real-_x000B_world scenarios by leveraging GenAI to create realistic simulations of live complex conversations.",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "A highly flexible Scenario Builder allows managers to create custom scenarios and assign them to their trainees.",
+    "Agent's ability to manage multiple chats can also be assessed",
+    "Simulations can be run to train agents in managing Voice, concurrent Chat or Email interactions.",
+    "Scoring and feedback on a set of configurable parameters including comprehension, ability to engage the customer and open and close the interaction",
+    "The Agent Dashboard features Scores, Feedback and a Leaderboard for comparison with peers. The Manager's Dashboard displays the team's training completion status and overall performance.",
+    "Integration with knowledge base allows agent's responses to be scored for accuracy"
+  ],
+  "description": {
+    "description": "Accenture Care Coach is an industry agnostic GenAI-powered asset for contact center agents and their trainers that delivers real-world training simulations, accurate performance assessments, and personalized coaching insights._x000D_\nThe trainee agents practice their skills through immersive simulated case interactions, mimicking a realistic customer persona, and receive hyper-personalized feedback and skills certification, while the managers can monitor the progress of the teams and individuals under their instruction. _x000D_\n_x000D_\nBeyond initial onboarding and training, Care Coach is a great asset to retrain and upskill a company’s existing workforce. ",
+    "short_description": "Generative AI powered training platform for customer service professionals to practice their soft skills with realistic customer persona and scenarios and get ready to handle live interactions while reducing the time to reach competency for day 1.",
+    "use_case": "<ul><li>Newly recruited agents who need to undertake onboarding and soft skills training.&nbsp;</li><li>Process training for agents to upskill in company's products / services / technologies.</li><li>Tenured agents who need to upskill in new products / services / technologies.</li><li>Agents of any level who are flagged by Quality Auditors as requiring soft skills training.</li></ul>"
+  },
+  "contacts": {
+    "owner": "shalini.hollingum@accenture.com",
+    "poc": "darleen.svatek@accenture.com;jonathan.m.hamilton@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-powered-marketing-sales-and-service-for-communications",
+    "customer-experience-reinvention-for-energy-retail",
+    "customer-service-reinvention",
+    "intelligent-customer-service-enablement-for-public-service",
+    "workforce-transformation-for-public-service"
+  ],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "e5cfb8e0-8a23-4688-9253-b277c51f9430"
+  }
+}

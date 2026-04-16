@@ -1,0 +1,45 @@
+{
+  "name": "Cyber Resilience Management Platform",
+  "slug": "cyber-resilience-management-platform",
+  "em_slug": "cyber-resilience-management-platform",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_393gw7jf"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/8a5b7335-dc29-4f6d-8224-c60c3ab8a2ff"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Provides defensible, contextual recommendations that accelerate triage and remediation conversations with stakeholders.",
+    "Automates key phases of red team operations, with a focus on recon and vulnerability analysis —achieving up to 60% time savings in report generation and translation, 50% in vulnerability triage and documentation, and 30% in overall workflow efficiency.",
+    "Empowers teams to deliver more value with fewer resources, positioning Accenture’s pentest services as smarter, faster, and more adaptive than traditional offerings.",
+    "Delivers just-in-time expert guidance, checklisted procedures and ready-to-run scripts so analysts spend time on decisions, not on routine task."
+  ],
+  "description": {
+    "description": "The Cyber Resilience Management Platform (CRMP) includes a multi-agent architecture with MCP integrations for pre-approved vendor and OSS tooling used to deliver continuous threat exposure management and penetration testing services. The platform will provide our global security teams the ability to deliver exposure management and testing services in a more streamlined manner, enable scaled growth in terms of assessment throughput, and improve the standardization and quality of our services.",
+    "short_description": "Accenture Cybersecurity AI asset used to reinvent our security testing and exposure management services delivered for hundreds of clients globally, providing streamlined and scaled delivery.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "renato.marinho@accenture.com",
+    "poc": "darly.moreno@accenture.com;n.raclawski@accenture.com;ryan.leininger@accenture.com;silke.t.larson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cybersecurity"
+  ],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "9e22b869-be0f-4c2b-aad4-653383e0bd4c"
+  }
+}

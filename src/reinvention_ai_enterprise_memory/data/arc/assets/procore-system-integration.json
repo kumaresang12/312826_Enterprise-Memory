@@ -1,0 +1,30 @@
+{
+  "name": "Procore System Integration",
+  "slug": "procore-system-integration",
+  "em_slug": "procore-system-integration",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "This asset is a collection of documentation and implementation templates for Procore focused on infrastructure and capital project owner requirements.  This can address many of the requirements in ISO19650 standards for a Common Data Environment (CDE).  ",
+    "short_description": "This asset is a collection of documentation and implementation templates for Procore focused on infrastructure and capital project owner requirements. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "john.niles@accenture.com",
+    "poc": "michael.welwood@accenture.com;sean.olcott@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "b63bf465-00d8-41c3-a981-6bf66aeffc91"
+  }
+}

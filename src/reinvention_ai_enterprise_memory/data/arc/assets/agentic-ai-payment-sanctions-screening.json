@@ -1,0 +1,43 @@
+{
+  "name": "Agentic AI Payment Sanctions Screening",
+  "slug": "agentic-ai-payment-sanctions-screening",
+  "em_slug": "agentic-ai-payment-sanctions-screening",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_6jaukmh4"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/58e2f3e3-45eb-49da-9c32-92768fe9cb9d"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Correct outcome produced in cases post tuning",
+    "Contextual-based comments captured in all processed alerts improving alert justification",
+    "Reduction in Time to Touch",
+    "Alert processing time reduction"
+  ],
+  "description": {
+    "description": "The Payments Sanctions Screening solution aims to support Level 1 investigators by monitoring, screening, and resolving alerts raised with minimal manual effort. The AI-driven solution leverages fuzzy matching, contextual reasoning, and agentic decision logic to improve accuracy, reduce false positives, and deliver faster response times.",
+    "short_description": "Agentic AI solutions for payments sanctions screening which reduces false positives, enhancing workflows, and improves compliance with analytics and autonomous agents.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "dhruv.salhotra@accenture.com",
+    "poc": "ankit.suneja@accenture.com;a.shiravadekar@accenture.com;luma.zitani@accenture.com;vishnu.saraswathi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "4bfa707d-e762-4ad6-a74c-a8e2676cefa1"
+  }
+}

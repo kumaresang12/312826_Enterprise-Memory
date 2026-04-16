@@ -1,0 +1,51 @@
+{
+  "name": "Travel AUDM",
+  "slug": "travel-audm",
+  "em_slug": "travel-audm",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace/products/datamodel-details/v4y_KIsBi_qNeook55CO"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_xt7xypa6"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduced systems maintenance costs since many changes can be accommodated without changing the underlying data structures",
+    "More efficient travel operations",
+    "Better forecasting and planning leading to lower costs and increased customer satisfaction",
+    "Increased insight for better decisions, structures that support clearer predictions, and models leading to quality prescriptive solutions",
+    "High quality relationships by virtue of having more clear and holistic information"
+  ],
+  "description": {
+    "description": "Travelling is quite matured model offered by AUDM. These models cover different aspects of travel industry such as ticketing, reservations, sales, travel agreements, experiences, travel discounts and programs etc.",
+    "short_description": "Travelling is quite matured model offered by AUDM. These models cover different aspects of travel industry such as ticketing, reservations, sales, travel agreements, experiences, travel discounts and programs etc.",
+    "use_case": "<ul><li>Effective product merchandising and placement</li><li>Ways to capture and analyse details of processes to improve efficiencies</li><li>Developing great relationships with all parties including customers, vendors, partners, employees, and stakeholders</li><li>Planning and forecasting models to effectively match supply and demand</li><li>Flexibility to accommodate new business models and methods</li></ul>"
+  },
+  "contacts": {
+    "owner": "timothy.pickering@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com",
+    "sponsor": "amit.chander.gupta"
+  },
+  "solutions": [
+    "traveler-experience"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Data Models (AUDM)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "f53ddf58-9cb5-402d-8755-b5b348ef53c5"
+  }
+}

@@ -1,0 +1,627 @@
+{
+  "slug": "after-sales-service-reinvention",
+  "name": "After-Sales Service Reinvention",
+  "uid": "4c4ec96e-6412-43b3-880c-21e61e6ab037",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/4c4ec96e-6412-43b3-880c-21e61e6ab037/preview-briefcase?mode=reader",
+  "last_modified": "2025-12-16",
+  "journey_title": "Service Management Asset-led Journey",
+  "industries": [
+    "Aerospace & Defense",
+    "Automotive",
+    "Capital Markets",
+    "Chemicals",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Energy",
+    "Industrial",
+    "Life Sciences",
+    "Natural Resources",
+    "Utilities"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "After-Sales Service Readiness & Enablement",
+    "After-Sales Service Strategy & Growth",
+    "Industry Perspectives",
+    "Installed Base & Spare Parts Data Management",
+    "Reliability & Quality",
+    "Return & Repair Management",
+    "Service Operations including Field Service",
+    "Service Performance Management",
+    "Spare Parts Management",
+    "Warranty Management"
+  ],
+  "experts": [
+    "christopher.s.ryan@accenture.com",
+    "till.habel@accenture.com",
+    "hyung.s.tae@accenture.com",
+    "lawne.gerhardt@accenture.com",
+    "inge.b.oosterhuis@accenture.com",
+    "les.abernethy@accenture.com",
+    "brandon.o.webber@accenture.com",
+    "oliver.lemanski@accenture.com",
+    "markus.pfeifer@accenture.com",
+    "philipp.degenhardt@accenture.com",
+    "kristine.m.renker@accenture.com",
+    "torsten.naue@accenture.com",
+    "john.oswald@accenture.com",
+    "gregory.v.couch@accenture.com",
+    "jessica.yao.xiong@accenture.com",
+    "antonia.stoumpou@accenture.com",
+    "d.chapman@accenture.com",
+    "ashwin.acharya@accenture.com",
+    "timothy.i.gobran@accenture.com",
+    "christian.weppelmann@accenture.com",
+    "christopher.m.poppy@accenture.com",
+    "wadjikar.ashish@accenture.com",
+    "gianfranco.maniglia@accenture.com",
+    "milind.p.kharat@accenture.com",
+    "bryan.boyd@accenture.com",
+    "abhineet.kumar.sinha@accenture.com",
+    "michael.kerstein@accenture.com",
+    "jeremy.m.hall@accenture.com",
+    "philip.vaillancourt@accenture.com",
+    "joan.gomez.arias@accenture.com",
+    "g.mozzaquattro@accenture.com",
+    "maxence.tilliette@accenture.com",
+    "menno.dros@accenture.com",
+    "henry.greulich@accenture.com",
+    "rajesh.a.rangaswamy@accenture.com",
+    "christopher.rezendes@accenture.com",
+    "rashmi.ramabhadran@accenture.com",
+    "samina.edward.cooper@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/4c4ec96e-6412-43b3-880c-21e61e6ab037/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Service Strategy &amp; Growth Stage 0",
+      "url": "https://kxdocuments.accenture.com/contribution/bb3e31fb-9a78-4555-a12d-3109b5f15e6a?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Service Readiness &amp; Enablement Stage 0",
+      "url": "https://kxdocuments.accenture.com/contribution/f8deabf2-8b11-4ea8-981d-d8e8a4491ec3?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Service Operations including Field Service (Stage 0).",
+      "url": "https://kxdocuments.accenture.com/contribution/e28928f9-3836-4d67-b751-16188252528e?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Spare Parts Planning &amp; Management (Stage 0)",
+      "url": "https://kxdocuments.accenture.com/contribution/0324713e-6d0b-46f1-8856-62feaf2b27e6",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Warranty Management (Stage 0).",
+      "url": "https://kxdocuments.accenture.com/contribution/af932b44-6abf-402b-8f8b-58c29bf39709?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Installed Base-Spare Parts Data Management Stage 0",
+      "url": "https://kxdocuments.accenture.com/Contribution/b4e135a5-54cf-4585-89e8-372bd66043ef?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Service Performance ​Management​-Stage0.pptx",
+      "url": "https://kxdocuments.accenture.com/contribution/7f7448e9-838a-449e-b631-339577425546?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "After-sales Service Strategy &amp; Growth",
+      "url": "https://kxdocuments.accenture.com/contribution/bb3e31fb-9a78-4555-a12d-3109b5f15e6a",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Installed Base &amp; Spare Parts Data Management",
+      "url": "https://kxdocuments.accenture.com/Contribution/b4e135a5-54cf-4585-89e8-372bd66043ef",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Return &amp; Repair Management",
+      "url": "https://kxdocuments.accenture.com/Contribution/fd34288d-f2c3-4d87-a8d8-44af2763d135",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Service Performance Management",
+      "url": "https://kxdocuments.accenture.com/Contribution/7f7448e9-838a-449e-b631-339577425546",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Reliability &amp; Quality",
+      "url": "https://kxdocuments.accenture.com/Contribution/5a95c4fa-e94a-4a83-9e25-4313b0f2fae2",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Return &amp; Repair Management Stage 0",
+      "url": "https://kxdocuments.accenture.com/Contribution/fd34288d-f2c3-4d87-a8d8-44af2763d135?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Global\ngovernance structure",
+      "url": "https://kxdocuments.accenture.com/contribution/2ebe6c9b-0b3a-425c-8445-0874d69404c2",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Digital Integration Hub (DIH)",
+      "url": "https://kxdocuments.accenture.com/contribution/25f0b4c0-b715-4f40-93ae-beeb8d7bebd3",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 10,
+    "by_category": {
+      "Foundation Assets": 2,
+      "Solution Specific Assets": 5,
+      "Delivery Platforms": 3
+    },
+    "genai_count": 5,
+    "featured_count": 2
+  },
+  "assets": [
+    {
+      "name": "Reimagine Aftersales Supply Chain Diagnostic",
+      "uid": "03f9a6b9-810b-491d-a916-ee96293756f7",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Spare Parts Management"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_y5rjiqyj"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabFVCd2VyaEx2Rnk5MU1TTWZ1V1ZIbENPRkdINEh3QldJTEpnQT09"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_y5rjiqyj"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/api/Content/Contribution/797a9391-e43e-4ed0-bc4f-8832162edf79/File/1175067"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "philipp.degenhardt@accenture.com",
+        "poc": "h.ah.singh@accenture.com;kalpesh.gadekar@accenture.com;rujuta.hemal.jhaveri@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Service Performance Assessment - Product Service",
+      "uid": "38270ed3-edd2-491b-be00-ce36f82654c8",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "After-Sales Service Strategy & Growth",
+        "Service Performance Management"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabFFDdytYMFplS0JMcDEzTWw5WnVlM0NYdEU1NzFZQw==",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/a72c279f-d873-434f-b9c4-5a64154dfb0b"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabFFDdytYMFplS0JMcDEzTWw5WnVlM0NYdEU1NzFZQw=="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/a72c279f-d873-434f-b9c4-5a64154dfb0b"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/a72c279f-d873-434f-b9c4-5a64154dfb0b"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "mario.f.diaz@accenture.com",
+        "poc": "philipp.degenhardt@accenture.com;till.habel@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Industrial Intelligence Suite (AIIS)",
+      "uid": "fa0ce905-1d59-4acb-8c8a-1c4419b8e73d",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Installed Base & Spare Parts Data Management"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_up1xdms4",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/423b3ee9-6709-4a4e-935f-9b48f5edf692"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "aiis.accenture.com",
+            "url": "https://aiis.accenture.com"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_zgpds1mp/-1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/423b3ee9-6709-4a4e-935f-9b48f5edf692",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/daf5fb6a-eeef-4ce6-9aeb-3bf9aa93df93"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global CG&S Major",
+          "title": "Global Industrial AI rollout for CPG Manufacturing",
+          "description": "Global Industrial AI Rollout program across 100 sites globally, across business groups such as Nutrition, Beauty & Wellness, Personal Care. The AI use cases range from equipment predictive maintenance, process optimization as well as Energy optimization for their factories.",
+          "url": ""
+        },
+        {
+          "client_name": "Leading Drilling Services Provider",
+          "title": "Drilling Rig Maintenance Optimization",
+          "description": "Comprehensive Digital twin solution for a Drilling major, to optimize drilling rig maintenance across its fleet of rigs. The solution involved an AI based Asset health Scoring and Prediction models to prioritize maintenance and scheduling associated with critical drilling equipment at rigs, resulting in ~$6-10Mn annualized savings.",
+          "url": ""
+        },
+        {
+          "client_name": "Leading US based Refiner",
+          "title": "Generative AI powered Agents for Refinery Operations",
+          "description": "The Platform has been leveraged to provide Gen AI agents based solution for Refinery operations. These solutions include Operations Agent for LPO analysis across operations, HSE 360 agent for automated summaries of past incidents, and Methane Emissions agent for real-time visibility into Methane emission hotspots, improving Engineer's productivity.",
+          "url": ""
+        },
+        {
+          "client_name": "Specialty Chemicals Major (Adhesives)",
+          "title": "Quality Optimization solution, scaled across 150+ manufacturing lines",
+          "description": "Accelerated journey towards \"Golden Production\" for an Adhesives manufacturer, to solve a $100Mn worth quality problem across its facilities. The platform was leveraged to categorize quality compliance across all of its product batches, one-click RCA to save 4 weeks of manual RCA time, as well as in-process quality prediction to minimize wastages.",
+          "url": ""
+        },
+        {
+          "client_name": "US based O&G Upstream Major",
+          "title": "Autonomous Field of the Future",
+          "description": "Autonomous Field of the future, for a complex gathering network spanning across 200+ well pads, 30+ large compressor stations with more than 1500+ sensor readings in real-time. The solution helped reduce production deferment, saving $5-8Mn on an annual basis.",
+          "url": ""
+        },
+        {
+          "client_name": "World's largest Energy Company, headquartered in the Middle East",
+          "title": "Predictive Asset Performance Management for a fleet of 450+ equipment",
+          "description": "Predictive asset performance management solution, for a fleet of 450+ rotating equipment like Compressors, Pumps, Turbines. The AI solution led to $7-8Mn savings annually by avoiding unplanned downtime.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "tejas.sanketi@accenture.com",
+        "poc": "arun.ns@accenture.com;a.vijayabalan@accenture.com;derick.jose@accenture.com;jigar.doshi@accenture.com;punnam.divya@accenture.com;rajagopal.venugopal@accenture.com;rajesh.tadepalli@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Supply Chain Platform_ISCP",
+      "uid": "d91d3416-ece5-4540-8a53-d5179906086e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": false,
+      "offerings": [
+        "Spare Parts Management"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/playlist/dedicated/123437541/1_139v927g/1_nctl4mud",
+        "Stage 0": "https://kxdocuments.accenture.com/Contribution/939556df-bc73-4780-875e-34fe178b3d0a"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/939556df-bc73-4780-875e-34fe178b3d0a"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/123437541/1_139v927g/1_nctl4mud"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/08b38d1b-9136-456b-bf11-16f0d58cae31"
+      },
+      "client_stories": [
+        {
+          "client_name": "Fulfillment Analytics",
+          "title": "AI-Driven Ship Routing Optimization",
+          "description": "We helped a major oil company optimize vessel routes to offshore rigs using our proprietary Genetic Algorithm. The system accounted for cargo needs, weather, and operational constraints, cutting CO₂ emissions by 16% and reducing vessel idle time. It delivered cost savings, higher efficiency, and supported decarbonization goals.",
+          "url": ""
+        },
+        {
+          "client_name": "Manufacturing Analytics",
+          "title": "Chocolate Quality Analytics",
+          "description": "We helped a top food manufacturer reduce defects in chocolate ice cream production using Machine Learning to predict when batches would go out of spec. A light optimization model then suggested adjustments, leading to 40%+ less scrap, lower waste, and improved consistency.",
+          "url": "https://collections.accenture.com/fileViewer/63ed04b0-4c7f-4b37-9836-7064bad2a997"
+        },
+        {
+          "client_name": "Other Client Stories",
+          "title": "SCO Data&AI",
+          "description": "Explore more Client Stories",
+          "url": "https://collections.accenture.com/collections/8f527c7e-62c3-e511-8148-005056b167e3?tagText=Customer-Centric%20Supply%20Chain"
+        },
+        {
+          "client_name": "Planning Analytics",
+          "title": "Predicting In-Flight meals with Transformers",
+          "description": "We improved over 20% the passengers forecast accuracy of one of the world’s largest airlines, in order to predict in-flight meal demand. The Machine Learning solution supported both short-term and long-term forecasting._x000D_\nThe model leveraged historical data, including passenger bookings, route characteristics, seasonality trends, and special events.",
+          "url": "https://collections.accenture.com/fileViewer/398855f4-362a-401b-af8a-9b9ae47268e6"
+        }
+      ],
+      "contacts": {
+        "owner": "jaime.r.lagunas@accenture.com",
+        "poc": "ana.jusdado.marquez@accenture.com;anna.costa@accenture.com;elsa.m.sans@accenture.com;joan.gomez.arias@accenture.com;monica.alsina@accenture.com;p.galera.pastor@accenture.com;rajesh.a.rangaswamy@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Agora Aftersales Platform",
+      "uid": "ee494463-9eae-4d34-8870-4bcaec6110b0",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": true,
+      "offerings": [
+        "Return & Repair Management"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_42tl5enb",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/1bb20130-a97e-4609-bd6a-9516c1f66eeb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_42tl5enb"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/1bb20130-a97e-4609-bd6a-9516c1f66eeb",
+        "press_release": "https://kxdocuments.accenture.com/contribution/33009dcd-f33d-4066-99f4-310ab113c71a",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/71cbc641-3707-49c2-894a-5c98a0766e27"
+      },
+      "client_stories": [
+        {
+          "client_name": "Digital automation and energy management company",
+          "title": "Inventory Cost Savings, Operational Savings, Return of Assets and Reduction of Emissions",
+          "description": "Implementing Agora Aftersales Platform for US and Canadian field services and home business networks units, resulting in supply chain optimization to address inefficiencies. Over 81% of parts are returned within 30 days through automated and agent supported communications and support to facilitate returns.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational IT company",
+          "title": "Reinventing Service Parts Supply Chain",
+          "description": "By automating 87% of the global returns process across all channels, Accenture drove a return rate of 96%, achieved 50% lift in OEM warranty recovery, reducing new inventory and transport spend while improving circularity through material re-use and reduced carbon emissions.",
+          "url": ""
+        },
+        {
+          "client_name": "Network storage",
+          "title": "Level-up Service Supply Chain",
+          "description": "Achieving 9 point total improvement on global returns, 14 point return velocity improvement, and 96% delivery SLA by implementing end-to-end RMA support, high-touch order deck management, self-service returns capabilities, and exception queue global OPS follow-up.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "michael.kerstein@accenture.com",
+        "poc": "marta.marinova@accenture.com;susan.e.smith@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Spare Parts Management",
+        "Return & Repair Management",
+        "After-Sales Service Strategy & Growth",
+        "Reliability & Quality",
+        "Service Operations including Field Service",
+        "Industry Perspectives",
+        "Warranty Management",
+        "Service Performance Management",
+        "After-Sales Service Readiness & Enablement",
+        "Installed Base & Spare Parts Data Management"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Reinvention Navigator",
+      "uid": "0ee04441-b9fb-4b92-8a16-8a45336a639e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Spare Parts Management",
+        "Return & Repair Management",
+        "After-Sales Service Strategy & Growth",
+        "Reliability & Quality",
+        "Service Operations including Field Service",
+        "Industry Perspectives",
+        "Warranty Management",
+        "Service Performance Management",
+        "After-Sales Service Readiness & Enablement",
+        "Installed Base & Spare Parts Data Management"
+      ],
+      "links": {
+        "Reinvention Navigator — Go To Market": "https://collections.accenture.com/collections/1fc77061-8e8d-4372-a639-e55e87debdbc",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/b1e307c8-ee90-4483-abb3-65e2ef0f749e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/1fc77061-8e8d-4372-a639-e55e87debdbc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/f9eaf107-5fea-4879-8c14-10c5c187de4d"
+          },
+          {
+            "label": "reinvention-navigator-demo.accenture.com",
+            "url": "https://reinvention-navigator-demo.accenture.com/insights-dashboard"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_82jkzytv"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/31e0336a-f62c-4293-b393-745e35f85900",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/cfc555e5-2e78-42c2-b41a-83d32340e3d2",
+        "additional_docs": "https://collections.accenture.com/collections/025866cd-cb4e-4047-aaf4-18084085b372?tagText=Training"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "jeffson.dsouza@accenture.com",
+        "poc": "alexander.schaper@accenture.com;dipak.prasad@accenture.com;kathy.h.krumpe@accenture.com;veronica.giuliani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps Future Ready Technical Publications Platform",
+      "uid": "29e5b86b-8ed6-4ce6-b127-c0859219962c",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "After-Sales Service Readiness & Enablement"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_ecy5v32o",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/6c496f50-d9b4-43fd-b7ec-5c5eb5a7f52d"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ecy5v32o"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6c496f50-d9b4-43fd-b7ec-5c5eb5a7f52d"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "ritu.chandra@accenture.com",
+        "poc": "milind.p.kharat@accenture.com;tushar.abhay.pandey@accenture.com;wadjikar.ashish@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Industry X",
+      "uid": "96d42b78-a844-46a6-8587-4cd90054bf4f",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": true,
+      "offerings": [
+        "Spare Parts Management"
+      ],
+      "links": {
+        "Demo URL": "https://www.figma.com/proto/CcYC6iJSZvu5tE9VKn5CjW/IndustryX---HA-(Chevron)?node-id=40-63370&node-type=frame&t=vJGDqmWmGJfBIvda-0&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=40%3A63370&show-proto-sidebar=1&hide-ui=1",
+        "Stage 0 Deck": "https://ts.accenture.com/:p:/r/sites/SCIXOperations/Shared%20Documents/General/06%20Offerings%20Working%20Space/IX%20Operations%20Stage%200/IX%20Operations%20overview.pptx?d=w8c0f53ac2a0a4f369eb23fefff51a535&csf=1&web=1&e=RX60Ln"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/CcYC6iJSZvu5tE9VKn5CjW/IndustryX---HA-(Chevron)?node-id=40-63370&node-type=frame&t=vJGDqmWmGJfBIvda-0&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=40%3A63370&show-proto-sidebar=1&hide-ui=1"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/r/sites/SCIXOperations/Shared Documents/General/06 Offerings Working Space/IX Operations Stage 0/IX Operations overview.pptx?d=w8c0f53ac2a0a4f369eb23fefff51a535&csf=1&web=1&e=RX60Ln",
+        "product_roadmap": "https://ts.accenture.com/:p:/s/SCIXOperations/EWnS-idOXelMjxATMhnfCEcBeQkxkH7h7LF8JqPixtKonA?CID=503D554D-0785-444E-BECC-F9F5811CED7A&wdLOR=c89248522-326F-4EBB-8CE4-090C77FEEEE1"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "ritu.chandra@accenture.com",
+        "poc": "milind.p.kharat@accenture.com;shiben.das@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Warranty Claims Advisor",
+      "uid": "cceaf900-f457-49f0-827d-b55da1fca32e",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Warranty Management"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/1_9yi6a0ri",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/4fa53bbc-9424-4ae3-bc8f-8e53cf7363e7"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/supply-chain/warranty-claims-advisor/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_9yi6a0ri"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/4fa53bbc-9424-4ae3-bc8f-8e53cf7363e7"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "akhilesh.kumar.jain@accenture.com",
+        "poc": "arvind.maheswaran@accenture.com;gauri.h.rawal@accenture.com;milind.p.kharat@accenture.com;tushar.abhay.pandey@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

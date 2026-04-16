@@ -1,0 +1,57 @@
+{
+  "name": "IPC Delivery Control Toolkit",
+  "slug": "ipc-delivery-control-toolkit",
+  "em_slug": "ipc-delivery-control-toolkit",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/deploymentenablement/si-transformation/ipc-landing/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_67z1jlwg"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Implementing iPC DCT enables predictability in delivery of a contract."
+  ],
+  "description": {
+    "description": "The Intelligent Program Control (IPC) Delivery Control Toolkit provides pre-defined processes, metrics and reports for SI contracts.  The toolkit has both a Jira and Azure DevOps version along with Power BI dashboard reports.  The toolkit supports both agile and waterfall delivery, packaged / custom development and can be setup in either the client's or Accenture's environment._x000D_\n_x000D_\nBusiness Value & Benefits_x000D_\nThe IPC Delivery Control Toolkit helps reduce risk of an EAC adjustment by providing best practices to control and monitor delivery, helping Project Managers identify problem areas early and take corrective action_x000D_\n_x000D_\nNote - the toolkit is only for use on Systems Integration contracts where Accenture have Design / Build / Test responsibility",
+    "short_description": "The Intelligent Program Control (IPC) Delivery Control Toolkit provides pre-defined processes, metrics and reports for SI contracts.  The toolkit has both a Jira and Azure DevOps version along with Power BI dashboard reports",
+    "use_case": "More than 80 success stories available on the SI Transformation collection portal where iPC is implemented and has delivered value_x000D_\n_x000D_\nhttps://collections.accenture.com/collection.aspx?b=a98ca5fa-0e1c-ea11-8186-0a360102099e"
+  },
+  "contacts": {
+    "owner": "stephen.preston@accenture.com",
+    "poc": "marielle.rouland@accenture.com;pradnya.raste@accenture.com;richard.j.tweed@accenture.com;sonali.jagtap@accenture.com;soubhik.dey@accenture.com",
+    "sponsor": "john.mawdsley"
+  },
+  "solutions": [
+    "chemicals-enterprise-transformation-on-sap-technologies",
+    "consumer-goods-services-enterprise-transformation-on-sap-technologies",
+    "energy-enterprise-transformation-on-sap-technologies",
+    "enterprise-transformation-on-oracle",
+    "enterprise-transformation-on-sap-technologies",
+    "high-tech-enterprise-transformation-on-sap-technologies",
+    "industrial-enterprise-transformation-on-sap-technologies",
+    "life-sciences-enterprise-transformation-on-sap-technologies",
+    "mining-enterprise-transformation-on-sap-technologies",
+    "retail-enterprise-transformation-on-sap-technologies",
+    "utilities-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "30b309de-4e9d-4aa3-b20b-ca1838cb582c"
+  }
+}

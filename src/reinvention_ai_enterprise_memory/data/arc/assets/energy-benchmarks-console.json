@@ -1,0 +1,42 @@
+{
+  "name": "Energy Benchmarks Console",
+  "slug": "energy-benchmarks-console",
+  "em_slug": "energy-benchmarks-console",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/energy-benchmarks/#/energy"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Explore the ET/Decarb benchmarking console spanning across our decarbonization offerings for energy companies.",
+    "Identify emissions performance gaps and prioritize targeted actions to support clients in meeting sustainability goals and regulatory requirements",
+    "Assess KPIs aligned to key business pillars and levers, mapped across comprehensive value trees.",
+    "Examine year-over-year trends and quartile placement for utility organizations, supporting in-depth peer analysis."
+  ],
+  "description": {
+    "description": "The Energy Benchmark Console helps oil and gas companies track sustainability performance and benchmark emissions against industry peers across NA, EU, and GM regions. Covering 17 key sustainability KPIs, the tool supports clients in identifying gaps, tracking year-over-year trends, and aligning with decarbonization goals._x000D_\n_x000D_\nIt enables deeper analysis through value trees and quartile comparisons, helping energy companies meet regulatory requirements, stakeholder expectations, and long-term emission reduction targets. Its energy-specific focus make it a valuable tool for driving strategic, sustainability-led transformation.",
+    "short_description": "The Energy Benchmark Console offers insights into sustainability metrics, enabling clients in the energy sector to compare their emissions with industry peers and make necessary improvements to achieve their emission reduction goals.",
+    "use_case": "<p>Business Case, Value Discovery, Roadmap, Process Value, Capability Assessment, Origination</p>"
+  },
+  "contacts": {
+    "owner": "john.downie@accenture.com",
+    "poc": "abhishek.ch@accenture.com;a.g.maheshwari@accenture.com;chaitanya.bijur@accenture.com;dibyajit.dutta@accenture.com;jacek.rodzen@accenture.com;ritika.kalra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Data & Benchmarks",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "108e1fda-6385-4aaf-988d-b69b1a4a5d19"
+  }
+}

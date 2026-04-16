@@ -1,0 +1,30 @@
+{
+  "name": "Ecommerce Search Powered by Generative AI",
+  "slug": "ecommerce-search-powered-by-generative-ai",
+  "em_slug": "ecommerce-search-powered-by-generative-ai",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Transform your e-commerce platform with cutting-edge AI-powered search technology designed to elevate every aspect of your customer’s shopping experience. Our advanced search solution leverages the power of generative AI to provide highly intelligent and personalized search results that cater specifically to each user’s needs. This ensures that customers find exactly what they’re looking for faster and with greater accuracy, which in turn boosts satisfaction and drives sales._x000D_\n_x000D_\nOne of the standout features of our AI-powered search is its ability to refine search categories dynamically. As users type in their queries, the system intelligently suggests relevant categories and filters, guiding them effortlessly through your product catalog. This streamlined approach reduces the time customers spend searching and increases the likelihood of conversion by presenting them with the most pertinent options._x000D_\n_x000D_\nAdditionally, our AI technology generates precise and compelling product descriptions based on user queries and product attributes. This ensures that every item in your inventory is presented with clear, detailed information that aligns with what customers are actively seeking. Enhanced product descriptions not only improve search relevance but also help in reducing cart abandonment by addressing potential questions and concerns before they arise._x000D_\n_x000D_\nBy integrating our AI-powered search into your e-commerce site, you’re not just improving functionality—you're also offering a more intuitive and engaging shopping experience. The combination of refined search categories, accurate product descriptions, and personalized results creates a seamless journey from search to purchase. This leads to increased customer satisfaction, higher engagement rates, and ultimately, greater revenue for your business.",
+    "short_description": "Transform your online store with AI-powered search. Deliver intelligent, personalized results, category refining, and accurate product descriptions for a seamless shopping experience.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "andrew.clements@accenture.com",
+    "poc": "dayana.badawy.reyes@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Applied Intelligence Platform",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "222cab28-4ad4-4d02-9ac4-c39ba4457356"
+  }
+}

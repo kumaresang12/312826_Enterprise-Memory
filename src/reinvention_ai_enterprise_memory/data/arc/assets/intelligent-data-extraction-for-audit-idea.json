@@ -1,0 +1,44 @@
+{
+  "name": "Intelligent Data Extraction for Audit (IDEA)",
+  "slug": "intelligent-data-extraction-for-audit-idea",
+  "em_slug": "intelligent-data-extraction-for-audit-idea",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_02et1r8s"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/8aa9bf1d-1b4e-4eb7-bd9a-5b4d2a4b8831",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/e92f2888-336e-41f7-ad94-29e075873a5a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Efficiency improved by 35%",
+    "Manual efforts reduced by 60%",
+    "10% savings passthrough to the client with business rules engine for data validation, processing and calculations.",
+    "Speed to market reduced by 59% (from 7 business days to 3 business days)"
+  ],
+  "description": {
+    "description": "IDEA is a platform created for residential mortgage—new loan set up & audit process and part of servicing scope. This platform is augmented by creating a custom UI that uses Artificial Intelligence (AI) + Machine Learning (ML) to extract complex loan data from scanned loan packages & compare the data in the client’s servicing platform._x000D_\nServicing is the process of administrating the loan on behalf of the investor throughout the life of the loan, until the payment is made.",
+    "short_description": "Enables automation of the new loan setup audit process for residential mortgage loans by validating loan data with documents and updating the client servicing platform",
+    "use_case": "<p>1. Mortgage New Loan Setup Audit&nbsp;</p><p>2. Mortgage Closing Package Audit &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "venkatraman.iyer@accenture.com",
+    "poc": "adarsh.mohan@accenture.com;alankar.sain@accenture.com;ankita.a.sachan@accenture.com;tushar.abhay.pandey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "daff736e-5e94-4500-90de-5489fddf21fe"
+  }
+}

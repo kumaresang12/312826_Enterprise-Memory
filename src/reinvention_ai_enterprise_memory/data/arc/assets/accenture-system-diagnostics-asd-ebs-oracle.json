@@ -1,0 +1,42 @@
+{
+  "name": "Accenture System Diagnostics (ASD) - EBS Oracle",
+  "slug": "accenture-system-diagnostics-asd-ebs-oracle",
+  "em_slug": "accenture-system-diagnostics-asd-ebs-oracle",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/ClientPresentationDecks/Shared%20Documents/General/Asset%20Demo%20Videos/ASD_EBS.mp4"
+      }
+    ],
+    "microsite": "https://asdoracle.accenture.com/EBS/"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Provides a fact-based current state assessment of the client. ASD gives multi-dimensional insights into client’s Application Landscape, Customizations, Process Indicators and Business Volumetric, Configuration to get deeper understanding."
+  ],
+  "description": {
+    "description": "ASD gives a fact-based current state assessment providing multi-dimensional insights into, client’s Application Landscape, Customizations , Process Indicators , Business Volumetric, Configuration to get deeper understanding about the system.",
+    "short_description": "ASD gives a fact-based current state assessment providing multi-dimensional insights into, client’s Application Landscape, Customizations , Process Indicators , Business Volumetric, Configuration to get deeper understanding about the system.",
+    "use_case": "Knowledge Transition _x000D_\n_x000D_\nReduce Transition Costs by up to 25%_x000D_\n_x000D_\nContinuous Improvement  Productivity Gains 30%_x000D_\n_x000D_\nUpgrades/Re-implementations Assessment_x000D_\n_x000D_\nRisk and Compliance Assessment"
+  },
+  "contacts": {
+    "owner": "saikat.saha@accenture.com",
+    "poc": "hemal.shah@accenture.com;lalit.p.shinde@accenture.com;namratha.c.shekar@accenture.com;ramya.venkata.behara@accenture.com;ranjan.p.murali@accenture.com;r.babu.madhavaraj@accenture.com",
+    "sponsor": "surendravikram.singh"
+  },
+  "solutions": [
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "d23bf593-cd75-401e-8f96-e48271207f80"
+  }
+}

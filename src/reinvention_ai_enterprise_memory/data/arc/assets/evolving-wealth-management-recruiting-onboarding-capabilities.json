@@ -1,0 +1,30 @@
+{
+  "name": "Evolving Wealth Management Recruiting & Onboarding Capabilities",
+  "slug": "evolving-wealth-management-recruiting-onboarding-capabilities",
+  "em_slug": "evolving-wealth-management-recruiting-onboarding-capabilities",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Point-of-view presentation on the justification for modernizing recruiting and onboarding platforms for wealth management firms. ",
+    "short_description": "Point-of-view presentation on the justification for modernizing recruiting and onboarding platforms for wealth management firms. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "michael.napoli@accenture.com",
+    "poc": "daryl.trinh@accenture.com;madisen.s.siegel@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "61fe0f52-4a80-49df-95b8-6ff13f0954ab"
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "name": "GAP (Goals Against Performance) Analyzer",
+  "slug": "gap-goals-against-performance-analyzer",
+  "em_slug": "gap-goals-against-performance-analyzer",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/gap-analyzer/#/home"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/a7c62f92-17d8-4598-92f6-247a6243908e"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Help to provide a view how far the company is in the journey to achieve their goals.",
+    "Enable to identify which component or area they should focus in order to achieve goals on time or earlier.",
+    "Prepare in case the goal within timeframe is difficult to achieve or if the company needs to set new target or readjust it.",
+    "Enable to give a view of industry trend and what kind of goals peers are following.",
+    "If the company is moving forward towards their declared goal, whether it is still achievable?"
+  ],
+  "description": {
+    "description": "GAP analyzer is an AI powered insight widget that measures ESG performance of a company against its disclosed goals and then benchmarks them against peers, thus helping generate insights which help in making green decisions for a sustainable future._x000D_\n_x000D_\nGAP Analyzer will generate insights around sustainability will help your client in the following ways:_x000D_\n· Help to provide a view how far the company is in the jpurney to achieve their goals_x000D_\n· If the company is moving forward towards their decalred goal, whether it is still achievable?_x000D_\n· Enable to give a view of industry trend and what kind of goals peers are following_x000D_\n· Enable to identify which component or area they should focus in order to achieve goals on time or earlier_x000D_\n· Prepare in case the goal within timeframe is difficult to achieve or if the company needs to set new target or readjust it._x000D_\n_x000D_\nThe widget allows user to:_x000D_\n- Select a company and peers._x000D_\n- Provides a view of the goals of selected companies within Emissions, Electricity, and Gender Diversity._x000D_\n- Breaks down the components for present values, such as the proportion of Scope 1, 2, 3 offsets for Emissions and the renewable and non-renewable components for Electricity._x000D_\n- Shows how the emissions, renewable electricity, and gender diversity of selected companies are trending from the past few years._x000D_\n- Provides a comparative view of how peers are moving towards their goals, including how many have already achieved them and how strict the goals were in terms of years (comparative view of target year and baseline).",
+    "short_description": "GAP analyzer is an AI powered insight widget that measures ESG performance of a company against its disclosed goals and then benchmarks them against peers, thus helping generate insights which help in making green decisions for a sustainable future.",
+    "use_case": "Climeworks : _x000D_\n_x000D_\nClient Context_x000D_\nIncreasingly global corporates are committing to net zero targets and implementing measures to reduce carbon emissions. Direct air capture technology is a promising technology and is expected to grow exponentially.* _x000D_\nOur client, a carbon capture technology company was looking to identify prospective customers among companies which have declared ambitious emissions reduction targets. _x000D_\nThe challenge was to design effective lead generation and qualification in order to gather, funnel and prioritize leads based on their carbon reduction intent._x000D_\n_x000D_\nValue Potential_x000D_\nAccenture’s Center for Data & Insights helped by: _x000D_\nIdentifying sample 50 companies/leads (in consultation with client) for piloting extraction of carbon emissions related KPIs _x000D_\nExtracting emissions related KPIs for 500 companies (e.g.,) from sustainability reports powered by Accenture’s proprietary AI/NLP algorithms_x000D_\nDeveloping a rule-based prioritization of leads with detected carbon reduction intent signals and optimizing prioritization in consultation with the client_x000D_\nIdentifying tactical measures to improve lead qualification_x000D_\n_x000D_\nOther use cases:_x000D_\n- Self Assessment : Assess current performance on key ESG parameters against the declared goals. Currently, these parameters include - GHG Emissions, Electricity and Gender Diversity _x000D_\n- Peer Comparison : Compare the goals and performance on key ESG parameters with the peers."
+  },
+  "contacts": {
+    "owner": "kapil.a.mahajan@accenture.com",
+    "poc": "abhishek.ch@accenture.com;kenneth.wee@accenture.com;mayank.swaroop@accenture.com;nandini.sachdev@accenture.com;prithika.priyanshi@accenture.com;saket.malpani@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [
+    "consumer-goods-services-enterprise-transformation-on-sap-technologies",
+    "enterprise-transformation-on-sap-technologies",
+    "high-tech-enterprise-transformation-on-sap-technologies",
+    "life-sciences-enterprise-transformation-on-sap-technologies",
+    "sustainability-measurement-analytics-performance"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "69e99cc3-81d3-42f9-9e34-e45f8f195d9e"
+  }
+}

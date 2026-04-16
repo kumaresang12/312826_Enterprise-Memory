@@ -1,0 +1,41 @@
+{
+  "name": "MarTech Capability Assessment",
+  "slug": "martech-capability-assessment",
+  "em_slug": "martech-capability-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajlxeElMaGRkbFZ1UXdub2NFQ3FIQTl1cnNYdE9vTnJiZDM="
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/a86f53f6-f39e-4922-bef3-fd9f3f211137"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Leverage the client's organizational priorities to arrive at final outcome of the assessment",
+    "Enable the client with identification of leading and lagging capabilities in the MarTech stack"
+  ],
+  "description": {
+    "description": "This diagnostic tool aims to collect information and score the Martech capabilities available and their adoption across different L1/L2/L3 categories of a Martech ecosystem through series of questions. It is designed to evaluate them against organization goals. The outcome is maturity & adoption score of an organization's MarTech maturity at overall level and different L1/L2/L3 levels; thus enabling organizations to identify gaps in their Martech stack from high to granular level and address them accordingly.",
+    "short_description": "The assessment is designed to help the business and marketing leadership on the client side for assessment of the current Martech stack across the dimensions of existing capabilities and their current adoption within the organization.",
+    "use_case": "<p><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">The assessment is designed to help the business and marketing leadership on the client side in assessment of the current Martech stack across the dimensions of existing capabilities and their current adoption within the organization.</span><br><br><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">The assessment is used to :</span><br><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">1. Identify Martech stack pitfalls that are currently hindering growth and areas of opportunities to achieve an organization's marketing goals.</span><br><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">2. Evaluate the Martech efforts objectively &amp; highlight the organization's leading &amp; lagging capabilities.</span></p>"
+  },
+  "contacts": {
+    "owner": "praveen.trivedi@accenture.com",
+    "poc": "arjun.t.singh@accenture.com;j.singh.sabarwal@accenture.com;ruchika.saboo@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "91502681-6814-40a4-a4ea-8adc4f7d7415"
+  }
+}

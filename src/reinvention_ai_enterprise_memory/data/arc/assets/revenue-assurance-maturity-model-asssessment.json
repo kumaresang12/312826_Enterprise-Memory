@@ -1,0 +1,34 @@
+{
+  "name": "Revenue Assurance Maturity Model Asssessment",
+  "slug": "revenue-assurance-maturity-model-asssessment",
+  "em_slug": "revenue-assurance-maturity-model-asssessment",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/40e5c14b-087c-4a84-84b4-dfde283fe753"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Measures the Revenue Assurance Maturity score of an organization by using RAMM model. Helps the organization understand its Maturity and its gaps to plug revenue leakage."
+  ],
+  "description": {
+    "description": "This asset is used to measure Maturity in Revenue Assurance for a client organization. The asset is already used in production for client engagements.",
+    "short_description": "This asset is used to measure Maturity in Revenue Assurance for a client organization",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sayantani.biswas@accenture.com",
+    "poc": null,
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myInnovation",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "db248549-828f-4c91-ad90-67acc71ed1d6"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "slug": "ai-academy",
+  "name": "AI Academy",
+  "uid": "1d1d0974-23d9-4e41-8c7c-86379ed54a45",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/1d1d0974-23d9-4e41-8c7c-86379ed54a45/preview-briefcase?mode=reader",
+  "last_modified": "2025-06-09",
+  "journey_title": "AI Academy Asset-led Journey",
+  "industries": [
+    "Cross Industry"
+  ],
+  "services": [
+    "Multi Service"
+  ],
+  "offerings": [
+    "Data & Analytics (AI Fundamentals) Academy",
+    "Gen AI Academy",
+    "RAI Academy"
+  ],
+  "experts": [
+    "naureen.aziz@accenture.com",
+    "smita.k.sarao@accenture.com",
+    "dipika.vaidya@accenture.com",
+    "nina.holdaway@accenture.com",
+    "majd.sakr@accenture.com",
+    "kishore.p.durg@accenture.com",
+    "victoria.papalian@accenture.com",
+    "lan.guan@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/1d1d0974-23d9-4e41-8c7c-86379ed54a45/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 1,
+    "by_category": {
+      "Solution Specific Assets": 1
+    },
+    "genai_count": 0,
+    "featured_count": 1
+  },
+  "assets": [
+    {
+      "name": "Accenture LearnVantage Platform",
+      "uid": "b8cc36b0-3c6d-489a-b2f6-5f698290659e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": true,
+      "offerings": [
+        "Gen AI Academy",
+        "Data & Analytics (AI Fundamentals) Academy",
+        "RAI Academy"
+      ],
+      "links": {
+        "AI Academy": "https://ainavigator.accenture.com/chat-interface/genai/ACADEMY",
+        "AI Academy Stage 0": "https://kxdocuments.accenture.com/contribution/df230493-f9d7-4511-b533-82b4a2ac5327"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "learnvantage-demo.accenture.com",
+            "url": "https://learnvantage-demo.accenture.com/landing/main"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_i0vvrkrp"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/07d8e97b-cb0e-45b9-acb2-19c8afe8dea3",
+        "press_release": "https://reinventionconsole.accenture.com/ter/overview?indSegmentID=MDliZWI2YzMtMmYzMy00ZDRjLWFkZDctYWE0MjI0M2U0N2U3&Source=S25vd2xlZGdlIEdyYXBo"
+      },
+      "client_stories": [
+        {
+          "client_name": "Generali Insurance",
+          "title": "Generali Insures a Future-Ready Workforce with Today’s Learning",
+          "description": "Accenture LearnVantage helped global insurer Generali, overcome reactive talent development and urgent training needs . We built a Digital Learning Factory and deployed a new platform/app . This fostered continuous learning, achieving 100% participation and 32.7 training hours per employee in 2024, filling skill gaps and unlocking career growth.",
+          "url": "https://kxdocuments.accenture.com/contribution/6f6cdac9-dec9-4861-b836-199ee029c2fd"
+        },
+        {
+          "client_name": "Global Energy Leader",
+          "title": "How A Global Energy Leader is Unlocking Data Potential with Talent-led Reinvention",
+          "description": "A global energy leader upskilled its workforce in data analytics through a Accenture LearnVantage (Udacity). This program improved skill proficiency, saving graduates 2.5 hours daily and enabling strategic work. The initiative doubled investment, boosted efficiency, and plans future integration of generative AI for continued learning.",
+          "url": "https://kxdocuments.accenture.com/contribution/d25d5f67-7798-4c8c-b140-d045ebe358b1"
+        },
+        {
+          "client_name": "HP Inc",
+          "title": "Inside HP’s Global Sales University: How we reinvented training to gear a future-ready sales force",
+          "description": "HP launched HP University (HPU) to upskill sales teams and partners. Working with Accenture LearnVantage, HP developed consistent, customized learning content, moving away from generic models . This collaboration led to a 33% increase in trained reps, 198% more trained partners , a 7% rise in quota attainment , and 25% cost savings .",
+          "url": "https://kxdocuments.accenture.com/contribution/0e983dd1-f72d-47c5-84e2-8a1b30231d4e"
+        }
+      ],
+      "contacts": {
+        "owner": "swati.c.sharma@accenture.com",
+        "poc": "samantha.t.kirkland@accenture.com;umananda.hegde@accenture.com;victoria.papalian@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

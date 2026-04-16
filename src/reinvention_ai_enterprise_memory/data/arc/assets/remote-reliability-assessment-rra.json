@@ -1,0 +1,44 @@
+{
+  "name": "Remote Reliability Assessment (RRA)",
+  "slug": "remote-reliability-assessment-rra",
+  "em_slug": "remote-reliability-assessment-rra",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1Jnd1l6aUJkNVZ4Q005SVpoNU1hYlNtL2wxQ1UzTHVaeGJYRktKMUE9PQ=="
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/d3999e02-92b5-4c1c-a51d-dc18d5210393"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Helps clients to identify, qualify and quantify improvements and the respective value agenda and implementation blueprint"
+  ],
+  "description": {
+    "description": "The Remote Reliability Assessment (RRA) is part of the IndustryX suite of assessments and is a cloud-based evaluation of the core maintenance and reliability capabilities within the manufacturing and service functions. The assessment helps clients to identify, qualify and quantify improvements and the respective value agenda and implementation blueprint.",
+    "short_description": "The RRA is a cloud-based evaluation of the core maintenance and reliability capabilities within the manufacturing and service functions.",
+    "use_case": "Use the RRA to capture a comprehensive view of client’s core maintenance and reliability capabilities within the manufacturing and service functions."
+  },
+  "contacts": {
+    "owner": "alejandra.ramirez@accenture.com",
+    "poc": "carey.r.repasz@accenture.com;g.a.manikumar@accenture.com;jeffrey.e.edlund@accenture.com;mario.f.diaz@accenture.com;satyavathi.narni@accenture.com;tushar.shukla@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "intelligent-asset-management",
+    "manufacturing-reinvention-for-chemicals",
+    "operational-technology-reinvention-for-mining"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "85d4e7a4-3d95-4ec4-bec8-72260deb5f31"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Sustainability Accelerator",
+  "slug": "sustainability-accelerator",
+  "em_slug": "sustainability-accelerator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/SustainabilityAccelerator/#/home"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/id/1_1x48yoev"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/8438ef7c-5422-4357-90cf-ba7fbccc06c5"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Align corporate targets to the UN Sustainable Development Goals + industry leading benchmarks.",
+    "Priorities sustainability topics + initiatives based on consumer, investor + industry expectations.",
+    "Take action on sustainability initiatives across value chain functions, engaging your ecosystem."
+  ],
+  "description": {
+    "description": "A platform to simulate, action & deliver Responsible Business at scale. Accenture's sustainability accelerator enables business shapers and actors to effectively simulate and make responsible decisions that realise financial and societal value. The platform, supported by Accenture Sustainability services, powered by advanced analytics that seamlessly enables you to:\t_x000D_\n_x000D_\n1.Align corporate targets to the UN Sustainable Development Goals + industry leading benchmarks\t_x000D_\n2.Prioritise sustainability topics + initiatives based on consumer, investor + industry expectations\t_x000D_\n3.Take action on sustainability initiatives across value chain functions, engaging your ecosystem",
+    "short_description": "A platform to simulate, action & deliver Responsible Business at scale. Accenture's sustainability accelerator enables business shapers and actors to effectively simulate and make responsible decisions that realise financial and societal value.  ",
+    "use_case": "<p><strong>Enabling client strategically align to the UN SDGs using Sustainability Accelerator.</strong></p><p>The Global CPG company has committed to 16 of the 17 UN Sustainable development goals. SA broke down those 16 goals into 19 different sustainability topics. Benchmarking with top industry peers on 19 topics helped in identifying ‘Circular sourcing’ as the topic in which the client is lagging. It also provided insights on &gt;10 initiatives to improve performance in this area of focus</p>"
+  },
+  "contacts": {
+    "owner": "auri.p.munivelu@accenture.com",
+    "poc": "abhishek.ch@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "cb7edebe-ca0a-4e92-81d8-7c6d1b76201f"
+  }
+}

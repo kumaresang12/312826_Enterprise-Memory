@@ -1,0 +1,44 @@
+{
+  "name": "ESG Measurement Capabilities Diagnostics",
+  "slug": "esg-measurement-capabilities-diagnostics",
+  "em_slug": "esg-measurement-capabilities-diagnostics",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0lCeFpmYUErN21iTCtGK2RuYW5IRk5XaFRuVVE9PQ=="
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/708068d1-efdd-4696-8a06-e4117b01b30f"
+  },
+  "client_stories": [],
+  "benefits": [
+    "The assessment is very useful in engaging with our clients, with the objective to lead up to visioning workshops, further analyses and action plans & a roadmap to bridge gaps in certain areas.",
+    "The outcome is a richer, more personalized experience to help our clients better understand opportunities and value.",
+    "As soon as we’ll have enough clients who’ve found value in assessing their ESG framework and organization, it will also become an insightful benchmarking tool."
+  ],
+  "description": {
+    "description": "Companies are progressively increasing their level of understanding and actions towards greater ESG alignment. However, everyone acknowledge a significant capability gap to best support ambitious targets and actions plans defined. Winners will be those seizing the opportunity to use ESG capabilities to differentiate, leverage disruption and build true competitive advantage by looking at their current state, as well as assessing where they see their future capabilities.",
+    "short_description": "Companies are progressively increasing their level of understanding and actions towards greater ESG alignment. However, everyone acknowledge a significant capability gap to best support ambitious targets and actions plans defined. ",
+    "use_case": "<p><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">With 19 detailed questions across those lenses, this tool helps determine the value of the ESG transformation in a fraction of the time as it saves weeks of time conducting interviews on client site.</span></p>"
+  },
+  "contacts": {
+    "owner": "terry.hammond@accenture.com",
+    "poc": "alex.l.littlechild@accenture.com;ben.x.smith@accenture.com;g.a.manikumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "sustainability-measurement-analytics-performance"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "e057bd79-64a8-4afd-9708-6f52259c9153"
+  }
+}

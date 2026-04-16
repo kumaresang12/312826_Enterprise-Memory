@@ -1,0 +1,47 @@
+{
+  "name": "Agile Diagnostic Tool - ADT",
+  "slug": "agile-diagnostic-tool-adt",
+  "em_slug": "agile-diagnostic-tool-adt",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaakZndXZUaUJLaFd1UXcxRkdSdUVrTk9vbGJyMmVhdTdWbm4="
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/Gallery?group=31&item=407526d5-ed21-4a7f-967c-3db2d478d622"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "The assessment helps build a business case and a transformation roadmap for achieving the target maturity state"
+  ],
+  "description": {
+    "description": "The assessment helps:_x000D_\nBenchmark current state assessment of all/specific pillars of Modern Engineering_x000D_\nUnderstand maturity gaps_x000D_\nBuild a business case and a transformation roadmap for achieving the target maturity state",
+    "short_description": "The Agile diagnostic helps assess level of maturity in Agile practices and technology",
+    "use_case": "Benchmark current state assessment of all/specific pillars of Modern Engineering_x000D_\nUnderstand maturity gaps_x000D_\nBuild a business case and a transformation roadmap for achieving the target maturity state"
+  },
+  "contacts": {
+    "owner": "parvinder.bajwa@accenture.com",
+    "poc": "bhushan.pingle@accenture.com;g.a.manikumar@accenture.com;jayesh.bang@accenture.com;tushar.shukla@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "product-reinvention"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "709c8e4d-a3b6-437d-8c93-d9605f2afd3a"
+  }
+}

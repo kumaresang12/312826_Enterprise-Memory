@@ -1,0 +1,51 @@
+{
+  "name": "Utility Tracking System",
+  "slug": "utility-tracking-system",
+  "em_slug": "utility-tracking-system",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "sourcingandprocurement.accenture.com",
+        "url": "https://sourcingandprocurement.accenture.com/uts/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_eafqw1s2"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/30cb9aee-baff-49ce-b16d-f9f1066acbfb",
+    "product_roadmap": "https://ts.accenture.com/:p:/r/sites/ProcurementSynOps/Shared%20Documents/General/09-%20Energy%20UTS/03-Planning%20Documents/Energy%20Tech%20Roadmap%20FY25.pptx?d=w5a8b045ea9ed49b19565de5caa680b49&csf=1&web=1&e=B2uNBd"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Budgeting and accrual: Helps prepare annual and monthly budget at site and portfolio levels for commercial and industrial clients; aids in tracking actual invoices and accruals.",
+    "Risk Management: Enables end-to-end risk management and supports staggered purchases on contracts, balancing the need for budget certainty against opportunity for cost saving.",
+    "Regulated tariff optimization: Emerged as a first-of-its-kind system to track regulated tariffs and flag opportunities; further automation added to support tariff optimization and gainshare billing.",
+    "Account Managers receive notification for Target Hedge and PriceWatch",
+    "Contract and RFP management: Gives a comprehensive overview of all the electricity and gas contracts; provides e-procurement tools to clients and analysts."
+  ],
+  "description": {
+    "description": "Tracks energy usage and cost_x000D_\nAnalyzes market price trends and helps manage risk_x000D_\nTracks sites for open/close requests_x000D_\nFilters relevant rate cases and flags opportunities for saving_x000D_\nIntegrated platform allows RFP, recommendation and contract execution_x000D_\nDynamically updates budget forecast",
+    "short_description": "A comprehensive solution to facilitate smart decision-making when purchasing utilities such as electricity, gas and water",
+    "use_case": "This asset is used to initiate a conversation with CxO level clients on assessing their current level of maturity against the Technology Transformation benchmark. It can be used during the Discover phase to identify potential value creation opportunities."
+  },
+  "contacts": {
+    "owner": "amit.padman@accenture.com",
+    "poc": "lee.m.geller@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "4ee44b32-e7c1-4308-a1dc-392a1bebbd6a"
+  }
+}

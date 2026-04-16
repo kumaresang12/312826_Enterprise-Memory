@@ -1,0 +1,44 @@
+{
+  "name": "Payments Scheme Rules to Requirements using Gen AI",
+  "slug": "payments-scheme-rules-to-requirements-using-gen-ai",
+  "em_slug": "payments-scheme-rules-to-requirements-using-gen-ai",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ku9zmyci"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/4d6dabda-b8a4-4725-87c6-16510a3e5cb1"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduce Operational Costs: Gen AI automates the manual task of documents analysis which reduce the manual work and productivity will get increased",
+    "Compliance: Banks can quickly become regulatory compliant within set fort timelines avoiding penalties.",
+    "Ready to Implement: Gen AI results in faster creation of requirements giving banks more time for implementation work."
+  ],
+  "description": {
+    "description": "The payment processing industry is highly competitive. Banks/FI's quickly need to launch new innovative, differentiated products by adopting latest payments schemes ( SCT Inst etc.). _x000D_\nThis Asset lets payments regulatory analyst upload Payments Scheme Rulebook & Implementation Guide resulting in Gen AI capturing scheme rules across the document and converting that into Requirements, Change in Requirement , Test Scenarios/Test Cases",
+    "short_description": "This Asset lets payments regulatory analyst upload Payments Scheme Rulebook & Implementation Guide resulting in Gen AI capturing scheme rules across the document and converting that into Requirements, Change in Requirement , Test Scenarios/Test Cases",
+    "use_case": "<p><strong>Adhering to Regulatory Requirements</strong>: <span style=\"color:black;\">Our solution can help banks quickly analyze new scheme documents and changes in rules.&nbsp;</span></p><p><span style=\"color:black;\"><strong>Faster Implementation</strong>: Gen AI results in faster creation of Requirements , Test Scenarios and Test Cases.</span></p>"
+  },
+  "contacts": {
+    "owner": "dhruv.salhotra@accenture.com",
+    "poc": "abhay.jogalekar@accenture.com;ananth.s.subramanian@accenture.com;ankit.suneja@accenture.com;dhruvil.jain@accenture.com;robert.langley@accenture.com;s.n.singh@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "payments-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "5e0aaaff-ed4f-4eb6-b1fb-d5f6bb03e0bd"
+  }
+}

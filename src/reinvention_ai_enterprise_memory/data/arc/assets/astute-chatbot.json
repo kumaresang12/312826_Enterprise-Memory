@@ -1,0 +1,32 @@
+{
+  "name": "Astute ChatBOT",
+  "slug": "astute-chatbot",
+  "em_slug": "astute-chatbot",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [
+    "Lower acquisition/ building and training costs _x000D_"
+  ],
+  "description": {
+    "description": "- Multi-Tenant and Micro Service based Architecture_x000D_\n- Multiple Channel Support for each chatbot – Available as Web-based, Teams, Slack, and other popular channels _x000D_\n- Intents mapped to Google ‘DialogFlow’ _x000D_\n- Natural Language Processing, Artificial Intelligence, and Context Engines_x000D_\n- Integration with ServiceNow (tickets, tasks, responses) and other client specific applications with Live Chat Handover_x000D_\n- Customer solutions to address user queries_x000D_\n- Converses with multiple users and supports Multiple conversations in parallel",
+    "short_description": "Astute ChatBOT is a chat channel enabling end users to interact with BOTs using cognitive services platform. The modular solution supports BOTs from Google DialogFlow cognitive solution",
+    "use_case": "Astute ChatBOT is a chat channel enabling end users to interact with BOTs using cognitive services platform. The modular solution supports BOTs from Google DialogFlow cognitive solution"
+  },
+  "contacts": {
+    "owner": "siddesha.swamy@accenture.com",
+    "poc": "m.jahagirdar@accenture.com",
+    "sponsor": "siddesha.swamy"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "239f8f24-2343-4eb8-afae-7585145b7dff"
+  }
+}

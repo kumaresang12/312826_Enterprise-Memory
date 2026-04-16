@@ -1,0 +1,57 @@
+{
+  "name": "OneView Reporting",
+  "slug": "oneview-reporting",
+  "em_slug": "oneview-reporting",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "bpo-tableau.accenture.com",
+        "url": "https://bpo-tableau.accenture.com/#/site/DigiView/views/OneViewDashboardDemo/INDIAOPERATIONALSUMMARY?:iid=1"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/gT4XJICFmb5JXikOeIUoiK/SS-OTC-Project-Perry-OneView--M?page-id=1%3A6630&node-id=1-6632&viewport=476%2C-16%2C0.02&t=IaETx6m5Ageq6eDS-1&scaling=min-zoom&starting-point-node-id=1%3A6632"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/259eecad-dc5b-4a7f-990d-774cb812c8a3",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/dc80ed0b-5ba6-4557-8586-f6bd19360f28"
+  },
+  "client_stories": [
+    {
+      "client_name": "Global F&B major",
+      "title": "Global CG&S major",
+      "description": "OneView was implemented for 4 different personas and enabled insights that helped drive daily operational rigor and reduced annual revenue loss by $3M for the client in just one country",
+      "url": "https://kxdocuments.accenture.com/contribution/542be834-381a-4be6-8a82-c34d1710835f"
+    }
+  ],
+  "benefits": [
+    "3-5% Revenue leakage prevention driven by real-time alerts & insights.",
+    "3x faster time to insight and reduced cost to serve due to automation of reports and effective visualization",
+    "Improved End-to-End visibility & control of Key performance metrics",
+    "Key enabler for AI solutions due to self-serve reporting and seamless access to real-time data"
+  ],
+  "description": {
+    "description": "Reporting is usually done in a very siloed approach with dependencies on multiple teams that rely on offline tracking. OneView is a persona-based dashboard that solves for these challenges by providing one connected view of all KPIs and key data elements across OTC processes enabling faster decision-making. It provides persona-based reports & visualizations on end-to-end KPI integrated with insights from AI solutions. OneView helps improve key metrics such as On-Time In-Full Delivery, reduces revenue loss due to unfulfilled orders or cancellations, etc.",
+    "short_description": "Persona-based dashboard for Order to cash that delivers relevant insights from data sourced from multiple sources and improves real time visibility into performance.",
+    "use_case": "<ul><li>Multinational Pharma &amp; Biotech &nbsp;Company - Implementation in progress for Order to bill and bill to cash personas</li><li>Multinational Food &amp; Beverage Company - Implemented for India business unit</li></ul>"
+  },
+  "contacts": {
+    "owner": "m.kumar.jayashankar@accenture.com",
+    "poc": "alka.katiyar.patel@accenture.com;saurabh.a.bhandari@accenture.com;sriganesh.murthi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "b497e086-cadc-49d0-9030-33a0e2530dd2"
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "name": "Financial Forecast Insights",
+  "slug": "financial-forecast-insights",
+  "em_slug": "financial-forecast-insights",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "fe-projections.accenture.com",
+        "url": "https://fe-projections.accenture.com/"
+      },
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/YKRtRAxyvbZrLa6x2661MI/FE-CFM-Forecasting---M?page-id=1%3A298941&node-id=654-206523&node-type=frame&viewport=40572%2C-26578%2C0.53&t=2lVd1vQU2NSaLtY5-8&scaling=min-zoom&content-scaling=fixed&starting-point-node-id=219%3A248086&hide-ui=1"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/19784679-51c9-41f9-9bc4-026b1b3d9b70",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/34c07617-7912-46e6-828a-c900bca61250",
+    "additional_docs": "https://in.accenture.com/commercialclientservices/ffi/"
+  },
+  "client_stories": [
+    {
+      "client_name": "CFM Reinvention Stories: FFI – Actionable Insights (AI)",
+      "title": "CFM - Global Insurance Client",
+      "description": "The team identified inefficiencies in the reporting process and implemented FFI Backward Looking Insights to reduce manual reporting and emails. This change allowed Delivery Leads to access insights directly, focusing on significant variances. The new system improved data interpretation, decision-making, and contract performance monitoring.",
+      "url": "https://kxdocuments.accenture.com/contribution/2e3226cc-aa3f-4cc2-b5c8-737d0f23ac2f"
+    }
+  ],
+  "benefits": [
+    "Forecast Cycle Time - FFI helps to improve the Forecasting cycle time by making analysis, forecasts available on time to make decisions",
+    "Efficiency - All the modules in FFI generate time savings through faster processing of variance, insights, auto-generated forecast and KPI",
+    "Accuracy - FFI assist in improving backlog accuracy through its Machine Generated Forecast Module as well as Forecast Insights Module_x000D_\n_x000D_\nMAF Module generates forecasts basis the AI Models. Forecast Insights Module highlights possible aberrations in forecast on a near-real time basis",
+    "Speed to Insights - FFI enables availability of Variance Insights by D+4 as soon as the data is available in the data lake"
+  ],
+  "description": {
+    "description": "The Financial Forecast Insights (FFI) will result in improved backlog accuracy, accelerated cycle time, streamlined processes and experience for our people, and actionable insights to drive decisions. The analytics platform allows to generate both backward- and forecast-looking insights that enable better forecasting. It also features Machine Assisted Forecast module that allows Contract Level Forecast by unique ML capability allowing users to choose between current vs machine forecast._x000D_\n_x000D_\nKey Differentiator - Only asset that generates analytics on the entire FP&A Forecast cycle _x000D_\n1. Actual Insights_x000D_\n2. Machine Generated Forecast_x000D_\n3. Forecast Insights_x000D_\n4. Profitability Insights_x000D_\n5. Simulator (Separate linked Module)",
+    "short_description": "The Financial Forecast Insights (FFI) will result in improved backlog accuracy, accelerated cycle time, streamlined processes and experience for our people and actionable insights to drive decisions",
+    "use_case": "<p><span class=\"text-big\" style=\"font-family:Arial, Helvetica, sans-serif;\">Functional Use Case</span></p><ol><li>Manual P&amp;L Variance Analysis&nbsp;</li><li>Lower Forecast Accuracy</li><li>Higher time spent to review Forecast</li><li>High Forecast Cycle Time</li><li>Manual data entry of Forecast</li></ol><h2><span style=\"font-family:Arial, Helvetica, sans-serif;\">Industry Use Cases&nbsp;</span></h2><ol><li>Companies that track P&amp;L Forecasts at <strong>Contract or Client Level</strong>.</li><li><strong>Product Companies</strong> - Organisations where P&amp;L exists at the product level.&nbsp;</li><li><strong>Functional P&amp;L</strong>: Enhancement can be done to apply it across functions monitoring P&amp;L forecast at the Department and, Sub Department Level.&nbsp;</li></ol>"
+  },
+  "contacts": {
+    "owner": "jaykumar.h.dagha@accenture.com",
+    "poc": "priya.c.srivastava@accenture.com;saravana.shivalingam@accenture.com;stewart.de.soto@accenture.com;yuvraj.h.singh@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "3ccf0fb3-50a9-4008-bacf-d788b69568fb"
+  }
+}
