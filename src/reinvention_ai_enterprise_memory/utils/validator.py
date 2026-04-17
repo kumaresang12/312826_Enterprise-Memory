@@ -77,6 +77,7 @@ class InputValidator:
         ".bmp",
         ".gif",
         ".webp",
+        ".bpmn",
     }
     ZIP_CONTENT_TYPES = {
         "application/zip",

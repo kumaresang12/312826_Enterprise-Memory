@@ -40,7 +40,7 @@ class ZipIngestion:
         return rejection
 
     @staticmethod
-    def is_zip_file(filename: str, content_type: str | None, file_bytes: bytes) -> bool:
+    def is_zip_file(filename: str, content_type: str | None) -> bool:
         """Detect upload ZIP payload via extension or zip-specific content-type.
 
         Do not infer ZIP from magic bytes to avoid unpacking ZIP-based document
@@ -107,7 +107,7 @@ class ZipIngestion:
                 )
                 continue
 
-            is_zip_upload = self.is_zip_file(validated_filename, upload.content_type, file_bytes)
+            is_zip_upload = self.is_zip_file(validated_filename, upload.content_type)
 
             if not is_zip_upload:
                 try:
@@ -246,10 +246,41 @@ class ZipIngestion:
                                 total_extracted_files += 1
                                 continue
 
-                            entry_bytes = zip_file.read(entry)
+                            # Pre-decompression size checks to prevent zip bomb attacks
+                            # Use entry.file_size (metadata) to avoid decompressing oversized entries
+                            entry_uncompressed_size = entry.file_size
+                            if entry_uncompressed_size <= 0:
+                                rejected_files.append(
+                                    self._build_rejection(
+                                        filename=safe_name,
+                                        reason="file size must be greater than 0",
+                                        source_zip=validated_filename,
+                                        actual_size_bytes=entry_uncompressed_size,
+                                        allowed_size_bytes=InputValidator.FILE_MAX_SIZE_BYTES,
+                                    )
+                                )
+                                total_extracted_files += 1
+                                continue
 
-                            zip_uncompressed_size += len(entry_bytes)
-                            if zip_uncompressed_size > InputValidator.ZIP_MAX_TOTAL_UNCOMPRESSED_BYTES:
+                            # Reject individual entries exceeding FILE_MAX_SIZE_BYTES before decompression
+                            if entry_uncompressed_size > InputValidator.FILE_MAX_SIZE_BYTES:
+                                rejected_files.append(
+                                    self._build_rejection(
+                                        filename=safe_name,
+                                        reason=(
+                                            f"file '{safe_name}' size ({entry_uncompressed_size / (1024 * 1024):.2f}MB) "
+                                            f"exceeds maximum allowed size ({InputValidator.FILE_MAX_SIZE_BYTES / (1024 * 1024):.0f}MB)"
+                                        ),
+                                        source_zip=validated_filename,
+                                        actual_size_bytes=entry_uncompressed_size,
+                                        allowed_size_bytes=InputValidator.FILE_MAX_SIZE_BYTES,
+                                    )
+                                )
+                                total_extracted_files += 1
+                                continue
+
+                            # Reject if total uncompressed size would exceed limit (before decompression)
+                            if zip_uncompressed_size + entry_uncompressed_size > InputValidator.ZIP_MAX_TOTAL_UNCOMPRESSED_BYTES:
                                 rejected_files.append(
                                     self._build_rejection(
                                         filename=validated_filename,
@@ -262,35 +293,21 @@ class ZipIngestion:
                                 )
                                 break
 
-                            entry_size = len(entry_bytes)
-                            if entry_size <= 0:
-                                rejected_files.append(
-                                    self._build_rejection(
-                                        filename=safe_name,
-                                        reason="file size must be greater than 0",
-                                        source_zip=validated_filename,
-                                        actual_size_bytes=entry_size,
-                                        allowed_size_bytes=InputValidator.FILE_MAX_SIZE_BYTES,
-                                    )
-                                )
-                                total_extracted_files += 1
-                                continue
+                            # Only decompress after all size checks pass
+                            entry_bytes = zip_file.read(entry)
 
-                            if entry_size > InputValidator.FILE_MAX_SIZE_BYTES:
-                                rejected_files.append(
-                                    self._build_rejection(
-                                        filename=safe_name,
-                                        reason=(
-                                            f"file '{safe_name}' size ({entry_size / (1024 * 1024):.2f}MB) "
-                                            f"exceeds maximum allowed size ({InputValidator.FILE_MAX_SIZE_BYTES / (1024 * 1024):.0f}MB)"
-                                        ),
-                                        source_zip=validated_filename,
-                                        actual_size_bytes=entry_size,
-                                        allowed_size_bytes=InputValidator.FILE_MAX_SIZE_BYTES,
-                                    )
+                            # Verify actual decompressed size matches metadata (safety check)
+                            actual_entry_size = len(entry_bytes)
+                            if actual_entry_size != entry_uncompressed_size:
+                                # Log discrepancy but don't reject (could be legitimate)
+                                import logging
+                                logger = logging.getLogger(__name__)
+                                logger.warning(
+                                    f"ZIP entry size mismatch: metadata={entry_uncompressed_size}, "
+                                    f"actual={actual_entry_size} for {safe_name}"
                                 )
-                                total_extracted_files += 1
-                                continue
+
+                            zip_uncompressed_size += actual_entry_size
 
                             InputValidator.validate_file_extension(safe_name)
 
