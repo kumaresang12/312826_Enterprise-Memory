@@ -29,7 +29,10 @@ from src.reinvention_ai_enterprise_memory.core.vectorstores.milvus_bm25_search i
     MilvusBM25SearchAdapter,
 )
 from src.reinvention_ai_enterprise_memory.models.ingestion import (
+    DocumentInfo,
     IngestionResponse,
+    IngestionStatus,
+    calculate_batch_status,
 )
 from src.reinvention_ai_enterprise_memory.models.project import (
     PROJECT_INIT_RESPONSES,
@@ -45,6 +48,7 @@ from src.reinvention_ai_enterprise_memory.services.batch_ingestion_service impor
     BatchIngestionService,
 )
 from src.reinvention_ai_enterprise_memory.services.ingestion_service import IngestionService
+from src.reinvention_ai_enterprise_memory.utils.zip_ingestion import ZipIngestion
 from src.reinvention_ai_enterprise_memory.services.llm_answer_service import LLMAnswerService
 from src.reinvention_ai_enterprise_memory.services.llm_rerank_service import LLMRerankService
 from src.reinvention_ai_enterprise_memory.services.method_one_selection_service import MethodOneSASelectionService
@@ -287,6 +291,76 @@ async def create_ingestion(
         if ingestion_id:
             ingestion_id = InputValidator.validate_ingestion_id(ingestion_id)
 
+        if not files or len(files) == 0:
+            raise HTTPException(status_code=400, detail="At least one file is required")
+
+        zip_ingestion = ZipIngestion()
+        files, rejected_files = await zip_ingestion.expand_and_validate_uploads(files)
+
+        if len(files) > InputValidator.MAX_FILES_PER_REQUEST:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "Maximum files per request exceeded "
+                    f"({InputValidator.MAX_FILES_PER_REQUEST}). "
+                    f"Received {len(files)} valid file(s) after ZIP expansion."
+                ),
+            )
+
+        def _standardize_rejection_reason(rejected: dict) -> str:
+            reason = str(rejected.get("reason", "Rejected during validation"))
+            lower_reason = reason.lower()
+            source_zip = rejected.get("source_zip")
+
+            if source_zip:
+                return f"Zip related issue: {reason}"
+
+            if "file type" in lower_reason or "extension" in lower_reason or "format" in lower_reason:
+                return f"File format issue: {reason}"
+
+            return reason
+
+        rejected_document_entries: list[DocumentInfo] = []
+        if rejected_files:
+            for rejected in rejected_files:
+                rejected_name = str(rejected.get("filename") or rejected.get("source_zip") or "unknown")
+                actual_size = rejected.get("actual_size_bytes")
+                rejected_size = actual_size if isinstance(actual_size, int) else 0
+
+                rejected_document_entries.append(
+                    DocumentInfo(
+                        document_id=str(uuid.uuid4()),
+                        filename=rejected_name,
+                        file_size=rejected_size,
+                        status=IngestionStatus.FAILED,
+                        version=0,
+                        is_latest=False,
+                        minio_path="",
+                        kafka_published=False,
+                        error_message=_standardize_rejection_reason(rejected),
+                    )
+                )
+
+        if not files:
+            generated_ingestion_id = ingestion_id or str(uuid.uuid4())
+            created_at = datetime.utcnow().isoformat()
+            return IngestionResponse(
+                ingestion_id=generated_ingestion_id,
+                ingestion_status=IngestionStatus.FAILED.value,
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                total_documents=len(rejected_document_entries),
+                successful_uploads=0,
+                failed_uploads=len(rejected_document_entries),
+                documents=rejected_document_entries,
+                created_at=created_at,
+                message="No valid files found for ingestion",
+                metadata={
+                    "trace_id": trace_id,
+                },
+            )
+
         # Validate: document_id and document_mapping are mutually exclusive
         if document_id and document_list:
             raise HTTPException(
@@ -395,23 +469,6 @@ async def create_ingestion(
             f"transaction_id: {transaction_id or 'N/A'}"
         )
 
-        if not files or len(files) == 0:
-            raise HTTPException(status_code=400, detail="At least one file is required")
-
-        for file in files:
-            if not file.filename:
-                raise HTTPException(status_code=400, detail="Each file must have a filename")
-
-            validated_filename = InputValidator.validate_filename(file.filename)
-
-            file_extension = InputValidator.validate_file_extension(validated_filename)
-
-            file.file.seek(0, 2)
-            file_size = file.file.tell()
-            file.file.seek(0)
-
-            InputValidator.validate_file_size(file_size)
-
         safe_tenant_id = InputValidator.sanitize_for_logging(tenant_id)
         safe_filenames = [
             InputValidator.sanitize_for_logging(f.filename) for f in files if f.filename
@@ -518,6 +575,12 @@ async def create_ingestion(
                 f"success: {batch_response.successful_uploads}, "
                 f"failed: {batch_response.failed_uploads}"
             )
+
+            if rejected_document_entries:
+                batch_response.documents.extend(rejected_document_entries)
+                batch_response.total_documents += len(rejected_document_entries)
+                batch_response.failed_uploads += len(rejected_document_entries)
+                batch_response.ingestion_status = calculate_batch_status(batch_response.documents)
 
             return batch_response
 

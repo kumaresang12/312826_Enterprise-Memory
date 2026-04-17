@@ -75,3 +75,12 @@ data:
   # Comma-separated list of service client IDs that EM is allowed to exchange tokens for.
   #TOKEN_EXCHANGE_AUDIENCES=hub-backend-core
   #DECISION_API_URL=
+
+  # Zip file ingestion validation limits
+  FILE_MAX_SIZE_MB: '100'
+  ZIP_MAX_ENTRIES: '200'
+  ZIP_MAX_TOTAL_UNCOMPRESSED_MB: '300'
+  ZIP_MAX_COMPRESSION_RATIO: '100.0'
+  MAX_FILES_PER_REQUEST: '10'
+  ZIP_MAX_EXTRACTED_FILES_PER_REQUEST: '10'
+  ZIP_MAX_UPLOADS_PER_REQUEST: '10'

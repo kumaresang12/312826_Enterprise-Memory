@@ -55,6 +55,43 @@ class InputValidator:
         r"(xp_|sp_|0x[0-9a-f]+)",
     ]
 
+    # File validation configuration
+    ALLOWED_FILE_EXTENSIONS = {
+        ".pdf",
+        ".docx",
+        ".doc",
+        ".pptx",
+        ".ppt",
+        ".xlsx",
+        ".xls",
+        ".xlsm",
+        ".txt",
+        ".csv",
+        ".html",
+        ".htm",
+        ".jpeg",
+        ".jpg",
+        ".png",
+        ".tiff",
+        ".tif",
+        ".bmp",
+        ".gif",
+        ".webp",
+    }
+    ZIP_CONTENT_TYPES = {
+        "application/zip",
+        "application/x-zip-compressed",
+        "multipart/x-zip",
+    }
+
+    FILE_MAX_SIZE_BYTES = int(os.getenv("FILE_MAX_SIZE_MB", "100")) * 1024 * 1024
+    ZIP_MAX_ENTRIES = int(os.getenv("ZIP_MAX_ENTRIES", "200"))
+    ZIP_MAX_TOTAL_UNCOMPRESSED_BYTES = int(os.getenv("ZIP_MAX_TOTAL_UNCOMPRESSED_MB", "300")) * 1024 * 1024
+    ZIP_MAX_COMPRESSION_RATIO = float(os.getenv("ZIP_MAX_COMPRESSION_RATIO", "100.0"))
+    MAX_FILES_PER_REQUEST = int(os.getenv("MAX_FILES_PER_REQUEST", "10"))
+    ZIP_MAX_EXTRACTED_FILES_PER_REQUEST = int(os.getenv("ZIP_MAX_EXTRACTED_FILES_PER_REQUEST", "10"))
+    ZIP_MAX_UPLOADS_PER_REQUEST = int(os.getenv("ZIP_MAX_UPLOADS_PER_REQUEST", "10"))
+
     @staticmethod
     def validate_tenant_id(tenant_id: str) -> str:
         """
@@ -452,7 +489,7 @@ class InputValidator:
         return filename
 
     @staticmethod
-    def validate_file_size(file_size: int, max_size: int = 100 * 1024 * 1024) -> None:
+    def validate_file_size(file_size: int, max_size: int = FILE_MAX_SIZE_BYTES) -> None:
         """
         Validate file size
 
@@ -490,29 +527,7 @@ class InputValidator:
             HTTPException: If extension not allowed
         """
         if allowed_extensions is None:
-            allowed_extensions = {
-                ".pdf",
-                ".docx",
-                ".doc",
-                ".pptx",
-                ".ppt",
-                ".xlsx",
-                ".xls",
-                ".xlsm",
-                ".txt",
-                ".csv",
-                ".html",
-                ".htm",
-                ".jpeg",
-                ".jpg",
-                ".png",
-                ".tiff",
-                ".tif",
-                ".bmp",
-                ".gif",
-                ".webp",
-                ".bpmn",
-            }
+            allowed_extensions = InputValidator.ALLOWED_FILE_EXTENSIONS
 
         file_ext = InputValidator._get_file_extension(filename)
 
