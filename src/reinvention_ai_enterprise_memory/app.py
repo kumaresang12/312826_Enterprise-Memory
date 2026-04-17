@@ -1197,16 +1197,21 @@ async def retrieve_documents(
             initial_chunk_results = [build_chunk_result(row, score_key=score_key) for row in candidates_scored]
         
         # Apply hybrid deduplication (exact + semantic) to remove duplicate chunks
-        logger.info(f"Applying hybrid deduplication to {len(initial_chunk_results)} chunks")
+        original_chunk_count = len(initial_chunk_results)
+        logger.info(f"Applying hybrid deduplication to {original_chunk_count} chunks")
         deduplicator = HybridDeduplicator()
         initial_chunk_results, dedup_stats = deduplicator.deduplicate(
             chunks=initial_chunk_results,
             embeddings=None,  # Embeddings extracted from chunks automatically
         )
+        total_removed = (
+            dedup_stats.get('exact_duplicates_removed', 0) + 
+            dedup_stats.get('semantic_duplicates_removed', 0)
+        )
         logger.info(
-            f"Deduplication complete: {dedup_stats['original_count']} → "
-            f"{dedup_stats['final_count']} chunks "
-            f"({dedup_stats['total_duplicates_removed']} total duplicates removed)"
+            f"Deduplication complete: {original_chunk_count} → "
+            f"{len(initial_chunk_results)} chunks "
+            f"({total_removed} total duplicates removed)"
         )
         
         # Record cache miss with latencies

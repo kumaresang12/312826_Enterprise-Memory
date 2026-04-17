@@ -65,8 +65,6 @@ class ExactDeduplicator:
         """
         if not chunks:
             return [], {
-                "original_count": 0,
-                "deduplicated_count": 0,
                 "exact_duplicates_removed": 0,
             }
 
@@ -112,8 +110,6 @@ class ExactDeduplicator:
                     )
 
         stats = {
-            "original_count": original_count,
-            "deduplicated_count": len(deduplicated),
             "exact_duplicates_removed": duplicates_removed,
         }
 
@@ -194,8 +190,6 @@ class SemanticDeduplicator:
         """
         if not chunks:
             return [], {
-                "original_count": 0,
-                "deduplicated_count": 0,
                 "semantic_duplicates_removed": 0,
             }
 
@@ -251,8 +245,6 @@ class SemanticDeduplicator:
         if len(valid_indices) == 0:
             logger.error("No chunks have embeddings - cannot perform semantic deduplication")
             return chunks, {
-                "original_count": original_count,
-                "deduplicated_count": original_count,
                 "semantic_duplicates_removed": 0,
                 "error": "no_embeddings_available",
             }
@@ -329,11 +321,8 @@ class SemanticDeduplicator:
             )
 
         stats = {
-            "original_count": original_count,
-            "deduplicated_count": len(deduplicated),
             "semantic_duplicates_removed": duplicates_removed,
             "similarity_threshold": SemanticDeduplicator.SIMILARITY_THRESHOLD,
-            "chunks_with_embeddings": len(valid_indices),
         }
 
         if duplicates_removed > 0:
@@ -388,22 +377,17 @@ class HybridDeduplicator:
         """
         if not chunks:
             return [], {
-                "original_count": 0,
-                "exact_deduplicated_count": 0,
-                "final_count": 0,
                 "exact_duplicates_removed": 0,
                 "semantic_duplicates_removed": 0,
-                "total_duplicates_removed": 0,
             }
 
         original_count = len(chunks)
-        combined_stats = {"original_count": original_count}
+        combined_stats = {}
 
         # Phase 1: Exact deduplication (always run - it's fast and free)
         logger.debug("Phase 1: Exact deduplication")
         chunks_after_exact, exact_stats = self.exact_deduplicator.deduplicate(chunks)
         combined_stats.update(exact_stats)
-        combined_stats["exact_deduplicated_count"] = len(chunks_after_exact)
 
         # Phase 2: Semantic deduplication
         # Only run if enabled and we still have enough chunks to warrant it (>5 chunks)
@@ -438,9 +422,6 @@ class HybridDeduplicator:
                 "semantic_duplicates_removed", 0
             )
             combined_stats["similarity_threshold"] = semantic_stats.get("similarity_threshold")
-            combined_stats["chunks_with_embeddings"] = semantic_stats.get(
-                "chunks_with_embeddings", 0
-            )
         else:
             if not self.enable_semantic_dedup:
                 logger.info("Phase 2: Semantic deduplication disabled - skipping")
@@ -451,16 +432,15 @@ class HybridDeduplicator:
             final_chunks = chunks_after_exact
             combined_stats["semantic_duplicates_removed"] = 0
 
-        combined_stats["final_count"] = len(final_chunks)
-        combined_stats["total_duplicates_removed"] = (
+        total_removed = (
             combined_stats.get("exact_duplicates_removed", 0)
             + combined_stats.get("semantic_duplicates_removed", 0)
         )
 
-        if combined_stats["total_duplicates_removed"] > 0:
+        if total_removed > 0:
             logger.info(
                 f"Hybrid deduplication complete: {original_count} → {len(final_chunks)} chunks "
-                f"(removed {combined_stats['total_duplicates_removed']} total: "
+                f"(removed {total_removed} total: "
                 f"{combined_stats['exact_duplicates_removed']} exact + "
                 f"{combined_stats['semantic_duplicates_removed']} semantic)"
             )
