@@ -4,6 +4,8 @@ import logging
 import xml.etree.ElementTree as ET
 from typing import Optional
 
+import defusedxml.ElementTree as SafeET
+
 from src.reinvention_ai_enterprise_memory.core.parsers.base_parser import BaseDocumentParser
 
 logger = logging.getLogger(__name__)
@@ -85,7 +87,7 @@ class BPMNDocumentParser(BaseDocumentParser):
 
         try:
             xml_text = file_bytes.decode("utf-8", errors="ignore")
-            root = ET.fromstring(xml_text)
+            root = SafeET.fromstring(xml_text)
         except ET.ParseError as exc:
             raise ValueError(f"Failed to parse BPMN XML in {filename}: {exc}") from exc
 
@@ -127,6 +129,12 @@ class BPMNDocumentParser(BaseDocumentParser):
             for part in collab.iter(f"{{{BPMN_NS}}}participant"):
                 name = part.get("name") or part.get("id", "Unnamed Participant")
                 participants.append(name)
+        if not participants:
+            # Fallback: try without namespace
+            for collab in root.iter("collaboration"):
+                for part in collab.iter("participant"):
+                    name = part.get("name") or part.get("id", "Unnamed Participant")
+                    participants.append(name)
         return participants
 
     def _extract_process(self, proc: ET.Element, root: ET.Element) -> str:
@@ -148,9 +156,10 @@ class BPMNDocumentParser(BaseDocumentParser):
         # Build id→name lookup for flow resolution
         id_name_map: dict[str, str] = {}
 
-        # Flow elements (tasks, gateways, events)
+        # Flow elements (tasks, gateways, events) — use iter() to include
+        # elements nested inside subProcess / callActivity.
         lines.append("  Elements:")
-        for child in proc:
+        for child in proc.iter():
             local = self._local_tag(child)
             label = self._ELEMENT_LABELS.get(local)
             if label:
@@ -186,6 +195,13 @@ class BPMNDocumentParser(BaseDocumentParser):
                 name = lane.get("name") or lane.get("id", "Unnamed Lane")
                 refs = [ref.text for ref in lane.iter(f"{{{BPMN_NS}}}flowNodeRef") if ref.text]
                 lanes[name] = refs
+        if not lanes:
+            # Fallback: try without namespace
+            for lane_set in proc.iter("laneSet"):
+                for lane in lane_set.iter("lane"):
+                    name = lane.get("name") or lane.get("id", "Unnamed Lane")
+                    refs = [ref.text for ref in lane.iter("flowNodeRef") if ref.text]
+                    lanes[name] = refs
         return lanes
 
     @staticmethod
