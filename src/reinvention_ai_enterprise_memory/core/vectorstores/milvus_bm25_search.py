@@ -175,6 +175,7 @@ class MilvusBM25SearchAdapter:
             "tenant_id",
             "version",
             "metadata",
+            dense_field,  # Include dense_vector for semantic deduplication
         ]
         output_fields = [field for field in output_fields if field in available_fields]
 
@@ -188,7 +189,7 @@ class MilvusBM25SearchAdapter:
             "output_fields": output_fields,
         }
 
-    def _normalize_rows(self, results: Any, id_field: str, text_field: str) -> list[dict[str, Any]]:
+    def _normalize_rows(self, results: Any, id_field: str, text_field: str, dense_field: str = "dense_vector") -> list[dict[str, Any]]:
         hits = results[0] if results and len(results) > 0 else []
 
         rows: list[dict[str, Any]] = []
@@ -209,6 +210,7 @@ class MilvusBM25SearchAdapter:
                     "document_id": entity.get("document_id", metadata.get("document_id")),
                     "version": entity.get("version", metadata.get("version", 0)),
                     "score": float(doc.get("distance", 0.0) or 0.0),
+                    "embedding": entity.get(dense_field),  # Include embedding for deduplication
                 }
             )
         return rows
@@ -341,7 +343,7 @@ class MilvusBM25SearchAdapter:
                     **hybrid_kwargs,
                 )
 
-        return self._normalize_rows(results, id_field=id_field, text_field=text_field)
+        return self._normalize_rows(results, id_field=id_field, text_field=text_field, dense_field=dense_field)
 
     def search_bm25(
         self,
