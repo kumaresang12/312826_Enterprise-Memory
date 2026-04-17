@@ -1,0 +1,5 @@
+neo4j>=5.0.0
+# mem0ai>=0.1.0  # Not used - requires OpenAI LLM (see MEM0_LIMITATIONS.md)
+pymilvus>=2.3.7
+python-dotenv>=1.0.0
+sentence-transformers>=2.2.0  # Used directly for embeddings

@@ -1,0 +1,26 @@
+# MEM-3081 Spike: Neo4j vs Mem0+Milvus Comparison
+#
+# NOTE: Milvus runs on the main project (root docker-compose.yml)
+# This compose only runs Neo4j for this spike
+# Connection details:
+#   - Milvus: http://milvus:19530 (main network) or http://localhost:19530
+#   - Neo4j: bolt://localhost:7687 (default ports from MEM-3082)
+
+version: '3.8'
+
+services:
+  neo4j:
+    image: neo4j:5.18
+    container_name: neo4j-mem3081
+    ports:
+      - "7474:7474"  # HTTP Browser
+      - "7687:7687"  # Bolt Driver
+    environment:
+      NEO4J_AUTH: ${NEO4J_USER}/${NEO4J_PASSWORD}
+    volumes:
+      - neo4j_data_3081:/data
+      - neo4j_logs_3081:/logs
+
+volumes:
+  neo4j_data_3081:
+  neo4j_logs_3081:
