@@ -62,6 +62,8 @@ data:
   REDIS_PORT: '6379'
   REDIS_DB: '0'
   REDIS_SSL: 'false'
+  CACHE_ENABLED: 'true'
+  CACHE_TTL_SECONDS: '3600' 
 
   # #Keycloak
   KEYCLOAK_URL: '${KEYCLOAK_URL}'
