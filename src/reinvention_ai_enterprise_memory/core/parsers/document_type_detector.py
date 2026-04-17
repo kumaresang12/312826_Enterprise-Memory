@@ -22,6 +22,7 @@ class DocumentType(Enum):
     HTML = "html"
     IMAGE = "image"
     TEXT = "text"
+    BPMN = "bpmn"
     UNKNOWN = "unknown"
 
 
@@ -68,6 +69,9 @@ class DocumentTypeDetector:
         # Web documents
         'html': DocumentType.HTML,
         'htm': DocumentType.HTML,
+        
+        # Business process diagrams
+        'bpmn': DocumentType.BPMN,
         
         # Images
         'png': DocumentType.IMAGE,
@@ -316,6 +320,10 @@ class DocumentTypeDetector:
         if doc_type == DocumentType.HTML:
             return 'html'
         
+        # BPMN process diagrams
+        if doc_type == DocumentType.BPMN:
+            return 'bpmn'
+        
         # Excel and CSV files
         if doc_type in (DocumentType.XLSX, DocumentType.XLS, DocumentType.CSV):
             return 'excel'
@@ -340,7 +348,7 @@ class DocumentTypeDetector:
             Dictionary mapping categories to supported extensions
         """
         return {
-            'text_documents': ['pdf', 'docx', 'doc', 'txt', 'html', 'htm'],
+            'text_documents': ['pdf', 'docx', 'doc', 'txt', 'html', 'htm', 'bpmn'],
             'presentations': ['pptx', 'ppt'],
             'spreadsheets': ['xlsx', 'xls', 'xlsm', 'xlsb', 'csv'],
             'images': ['png', 'jpg', 'jpeg', 'tiff', 'tif', 'bmp', 'gif', 'webp'],

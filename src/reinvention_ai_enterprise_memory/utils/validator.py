@@ -511,6 +511,7 @@ class InputValidator:
                 ".bmp",
                 ".gif",
                 ".webp",
+                ".bpmn",
             }
 
         file_ext = InputValidator._get_file_extension(filename)
