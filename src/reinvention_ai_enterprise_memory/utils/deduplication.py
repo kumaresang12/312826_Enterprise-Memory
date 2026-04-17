@@ -137,7 +137,7 @@ class SemanticDeduplicator:
     # - 0.90-0.95: Removes paraphrased content (recommended for deduplication)
     # - 0.80-0.90: Removes similar content (moderate - may remove useful variations)
     # - <0.80: Too aggressive - removes topically related but distinct content
-    SIMILARITY_THRESHOLD = 0.70
+    SIMILARITY_THRESHOLD = 0.80
 
     @staticmethod
     def cosine_similarity(vec1: List[float], vec2: List[float]) -> float:
