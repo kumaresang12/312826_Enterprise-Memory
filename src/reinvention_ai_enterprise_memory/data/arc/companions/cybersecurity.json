@@ -1,0 +1,946 @@
+{
+  "slug": "cybersecurity",
+  "name": "Cybersecurity",
+  "uid": "5a55945a-d332-431f-8214-44dd9b853753",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/5a55945a-d332-431f-8214-44dd9b853753/preview-briefcase?mode=reader",
+  "last_modified": "2026-02-13",
+  "journey_title": "Cyber Protection",
+  "industries": [
+    "Aerospace & Defense",
+    "Automotive",
+    "Chemicals",
+    "Comms & Media",
+    "Cross Industry",
+    "Energy",
+    "Health",
+    "High Tech",
+    "Industrial",
+    "Life Sciences",
+    "Natural Resources",
+    "Retail",
+    "Software & Platforms",
+    "Utilities"
+  ],
+  "services": [
+    "Consulting",
+    "Operations",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Cyber Defense",
+    "Cyber Defense: Security Operations Modernization",
+    "Cyber Resiliency Management",
+    "Cyber Resiliency Management: Cyber Intelligence",
+    "Cyber Resiliency Management: Cyber Readiness Response & Recovery: Cyber Recovery Pod",
+    "Cyber Resiliency Management: Cyber Readiness, Response & Recovery",
+    "Cyber Resiliency Management: Security Testing & Exposure Management",
+    "Cyber Resiliency Management: Security Testing & Exposure Management: Continuous Threat Exposure Management (CTEM)",
+    "Cyber Resiliency Management: Security Testing & Exposure Management: Product Testing",
+    "Cyber-Physical Security",
+    "Identity Security",
+    "Secure AI & Agents",
+    "Secure Digital Core",
+    "Secure Digital Core: Cloud & Application Security",
+    "Secure Digital Core: Data & Quantum Security",
+    "Secure Digital Core: Platform Security: Oracle",
+    "Secure Digital Core: Platform Security: SAP",
+    "Secure Digital Core: Platform Security: Salesforce",
+    "Secure Digital Core: Zero Trust, SASE & Infrastructure Security",
+    "Security Risk & Architecture"
+  ],
+  "experts": [],
+  "experts_deep_link": "",
+  "kx_documents": [
+    {
+      "title": "EXTERNAL FACING One Pager",
+      "url": "https://kxdocuments.accenture.com/contribution/8c813aa7-4b8d-4323-8a18-0b3b9a570164",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "EXTERNAL FACING One Pager",
+      "url": "https://kxdocuments.accenture.com/contribution/897956fb-8777-48ae-b1c4-24327b3935d4",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Secure Cloud Foundation",
+      "url": "https://kxdocuments.accenture.com/contribution/1037e15e-0b4b-4984-a242-5dd5bdd78165",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Accenture AWS Global Security Stage 0",
+      "url": "https://kxdocuments.accenture.com/contribution/7a548582-21cb-41c6-9ea9-b668b795f56e",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "EXTERNAL FACING One Pager",
+      "url": "https://kxdocuments.accenture.com/contribution/c8608896-60fe-4279-adf9-30f4483f0b48",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "EXTERNAL FACING One Pager",
+      "url": "https://kxdocuments.accenture.com/contribution/b749f0eb-4b75-4ee1-b24f-aaa9099cab7d",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Stage 0 - Accenture Cyber Strategy - Generative AI on ServiceNow GRC/IRM",
+      "url": "https://kxdocuments.accenture.com/contribution/bf88c99b-3ee0-4f4a-9015-931bb5da4e1b",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "GRC as a Service Stage 0 (Compliance and Risk)",
+      "url": "https://kxdocuments.accenture.com/contribution/a453e264-2be1-4626-a0f7-2d6f537d321f?referrer=https://search.accenture.com&amp;aid=all&amp;k=stage%200%20IT%20GRC&amp;page=1&amp;usersessionid=2023112811110226993&amp;usersearchid=2023112811110695610",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Stage 0",
+      "url": "https://kxdocuments.accenture.com/contribution/86f985f8-12f4-4d50-ba5d-d138d07258f7",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Stage 1",
+      "url": "https://kxdocuments.accenture.com/contribution/7e2cd312-18ce-4aad-9922-51939755d333",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Zero Trust Strategy &amp; Roadmap",
+      "url": "https://kxdocuments.accenture.com/Contribution/52e98788-06cd-4117-9817-13f6b11faf48",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "SASE Diagnostic Calculator​",
+      "url": "https://kxdocuments.accenture.com/contribution/38c10381-fc25-4524-b93e-ce8dc8db9cc2",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 20,
+    "by_category": {
+      "Foundation Assets": 1,
+      "Solution Specific Assets": 19
+    },
+    "genai_count": 5,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "mySecurity for Product Security: Product Security Assessment",
+      "uid": "b9ada117-e146-4303-b710-dffece78770a",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Cyber Resiliency Management: Security Testing & Exposure Management: Product Testing"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/gallery?group=15&type=1&row=5ad942d9-8088-4c45-a816-ebde51d1df30&item=978be0ee-53f9-4d4e-bbbd-00d47c904d56&industryitem=33b3ece2-5178-40f8-98d5-b42f77358adc",
+        "Stage 0": "https://kxdocuments.accenture.com/Contribution/05c92de3-df55-402d-9c22-df09ed4c99e4"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/05c92de3-df55-402d-9c22-df09ed4c99e4"
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/Gallery?group=31&type=1&row=5AD942D9-8088-4C45-A816-EBDE51D1DF30&item=978BE0EE-53F9-4D4E-BBBD-00D47C904D56&industryitem=33B3ECE2-5178-40F8-98D5-B42F77358ADC"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "douglas.r.wylie@accenture.com",
+        "poc": "pablo.andres.vaquero@accenture.com;silke.t.larson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity Diagnostic for Data",
+      "uid": "17af8a59-8ec5-4030-a49d-1dcee284c415",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Secure Digital Core: Data & Quantum Security"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/f5981e16-1d81-4da5-9ccd-a0cc7461e695"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_97v4a7jy"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/f5981e16-1d81-4da5-9ccd-a0cc7461e695"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "daniel.kendzior@accenture.com",
+        "poc": "anthony.russo@accenture.com;austin.n.browne@accenture.com;silke.t.larson@accenture.com;taylor.e.roth@accenture.com",
+        "sponsor": "daniel.kendzior"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Identity & Access Management: Okta Application Onboarding Tool",
+      "uid": "42340192-7703-4de0-a264-b7cde3903dce",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Identity Security"
+      ],
+      "links": {
+        "Demo": "https://mediaexchange.accenture.com/media/t/1_kbjww6mq",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/19a5129a-d4a3-4d5e-9d14-9bfce436c2f4"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/19a5129a-d4a3-4d5e-9d14-9bfce436c2f4"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kbjww6mq"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "lawrence.r.tengan@accenture.com",
+        "poc": "b.periyasamy@accenture.com;lee.a.walsh@accenture.com;silke.t.larson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Cyber Resilience Management Platform",
+      "uid": "468946e7-ed19-4014-8af1-c2290146d157",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Cyber Resiliency Management"
+      ],
+      "links": {
+        "Demo": "https://mediaexchange.accenture.com/media/t/1_vqhnsin5",
+        "Stage 0": "https://kxdocuments.accenture.com/Contribution/8a5b7335-dc29-4f6d-8224-c60c3ab8a2ff"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_393gw7jf"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/8a5b7335-dc29-4f6d-8224-c60c3ab8a2ff"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "renato.marinho@accenture.com",
+        "poc": "darly.moreno@accenture.com;n.raclawski@accenture.com;ryan.leininger@accenture.com;silke.t.larson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Cyber Resilience: Cyber Recovery Pod",
+      "uid": "53a14a63-4b20-42c9-b2a6-430892a275cb",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Cyber Resiliency Management"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_d05zdfth",
+        "Stage 0": "https://kxdocuments.accenture.com/Contribution/017d62ab-8d1c-40b4-8e23-01ae30f1e46b"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/1a5efa02-7afc-4c4a-ae60-a072b188d0fb"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/f71ac12e-e1b2-4d43-a87f-5ecef34d0ce8"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_d05zdfth"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/017d62ab-8d1c-40b4-8e23-01ae30f1e46b"
+      },
+      "client_stories": [
+        {
+          "client_name": "Utilities Company",
+          "title": "Fortifying Grid Security Against Cyber Threats for a Global Utility Services Company",
+          "description": "Accenture enhanced a global utility services company's grid energy management system (EMS) resilience against ransomware attacks by implementing a comprehensive cyber recovery solution. This included a ransomware-resilient architecture, tertiary backups, and a structured change management process",
+          "url": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/9514fdc4-7383-4faf-a3dc-0cc1f0b759a2/client-story-detail-new/6739dd78-53d7-43c6-945b-54ddbbcdd96e/0efa506f-ef65-4013-8e38-918a95be60af/d18ab02b-324f-4afb-a2a0-b2741aa83518?mode=reader"
+        }
+      ],
+      "contacts": {
+        "owner": "rouzbeh.hashemi@accenture.com",
+        "poc": "kathleen.vizzard@accenture.com;madeline.whitaker@accenture.com;silke.t.larson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Managed Detection & Response: Adaptive MxDR",
+      "uid": "5ec208e5-fe15-4157-9df9-aa950433ff97",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": true,
+      "offerings": [
+        "Cyber Defense"
+      ],
+      "links": {
+        "Demo": "https://mediaexchange.accenture.com/media/1_v79cwyiq",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/86f985f8-12f4-4d50-ba5d-d138d07258f7"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture-css.atlassian.net",
+            "url": "https://accenture-css.atlassian.net/helpcenter/DEM/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/61c8c935-5d9f-49ab-9f19-8bd3bf33265d"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/6f877c59-1a5b-4e92-adc4-df1d04a83419"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/7ab04e8b-6f01-4098-b79c-868a2d57d4a9"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/7bb9ba88-b0b4-4ff8-9336-dd722a5dfa5e"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/7e2cd312-18ce-4aad-9922-51939755d333"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/a4eebd4d-3038-414c-8017-411d248c59b0"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/ccbb3cca-3a89-4dbd-b102-870c53333779"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/fba291d8-d6a3-4397-bfb3-fabc4139d377"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_117jzhv5"
+          },
+          {
+            "label": "mxdr.accenture.com",
+            "url": "https://mxdr.accenture.com/"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/sites/Managed_Detection_and_Response_RFx_Database"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/a4eebd4d-3038-414c-8017-411d248c59b0",
+        "press_release": "https://www.accenture.com/us-en/services/security/managed-extended-detection-response",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/ac6d3d12-87b1-42a6-9da9-41ed4a3bd170",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_qzd9fwbf"
+      },
+      "client_stories": [
+        {
+          "client_name": "Case Study: Coca Cola HBC",
+          "title": "Resilience in a bottle",
+          "description": "Coca-Cola HBC partnered with ACN to help develop an adaptable, cost-competitive, proactive security response: an innovative, flexible managed service solution that combines cutting-edge technology with human expertise. With enhanced detection capabilities and generative AI components, it allows for fast and accurate threat detection and response.",
+          "url": "https://kxdocuments.accenture.com/contribution/4211db7e-88a7-465f-872b-1af1bf6f3dd6"
+        }
+      ],
+      "contacts": {
+        "owner": "marco.gandolfi@accenture.com",
+        "poc": "b.periyasamy@accenture.com;matteo.masserini@accenture.com;salvatore.a.sammito@accenture.com;silke.t.larson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Operational Technology: OT Landing Zone",
+      "uid": "66a3c243-72b2-4952-bab1-a880fb5de852",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": true,
+      "offerings": [
+        "Cyber-Physical Security"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/d98"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/05a8162e-3b11-466a-8c4c-1176f1f1e3bb"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/2d0eadea-1aa7-4b81-91d3-b76f644e2463"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/7fc07d37-df42-4e3a-9fb3-1d8f390c5d47"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/bd4649be-71bc-4803-a05f-95eb636c1e57"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_nhapxjd4"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/d9876fa4-750f-4257-8968-d93748f18733"
+      },
+      "client_stories": [
+        {
+          "client_name": "North American Manufacturer",
+          "title": "Centralized OT Security to Accelerate Protection and Reduce Risk",
+          "description": "North American manufacturer sought Accenture's support for centralized OT security, enhancing visibility, operational efficiency, and threat response while reducing staffing costs and deployment time across 35+ sites.",
+          "url": "https://kxdocuments.accenture.com/contribution/58b8824b-1838-44bd-9c89-deef499f813a"
+        }
+      ],
+      "contacts": {
+        "owner": "justin.vierra@accenture.com",
+        "poc": "bjoern.haan@accenture.com;jason.holcomb@accenture.com;masahiro.a.kato@accenture.com;silke.t.larson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Enterprise Platforms: SAP Security Assessment",
+      "uid": "7fbead64-880c-4087-bece-e6d3dac97aaa",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Secure Digital Core: Platform Security: SAP"
+      ],
+      "links": {
+        "CISO Workshop": "https://kxdocuments.accenture.com/Contribution/1b927881-a888-4bcd-a764-99e8ee7e61a2",
+        "SAP Security PoV": "https://kxdocuments.accenture.com/contribution/c7df22ac-9e8f-484c-9077-d087f53c5585"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/0aa13b58-6645-40b6-bc20-565db32c4939"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c7df22ac-9e8f-484c-9077-d087f53c5585"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_xx8pca4y"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "britta.simms@accenture.com",
+        "poc": "andreas.kirchebner@accenture.com;laura.a.gross@accenture.com;sanjay.a.kalra@accenture.com;silke.t.larson@accenture.com;stephan.trautmann@accenture.com;taylor.e.roth@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Identity & Access Management: IAM Modernization Toolkit for Onboarding & Automation",
+      "uid": "81cf9817-3448-4ad3-9c96-e49fae45b722",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Identity Security"
+      ],
+      "links": {
+        "Demo": "https://mediaexchange.accenture.com/media/t/1_01gsm9g4",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/19a5129a-d4a3-4d5e-9d14-9bfce436c2f4"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/45d4ca20-6d5c-4e56-9932-dbad223ae124"
+          },
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/f3c95b39-f74b-4495-ad49-9ff30d3ea621"
+          },
+          {
+            "label": "go.accenture.com",
+            "url": "https://go.accenture.com/cyberarkcollection"
+          },
+          {
+            "label": "go.accenture.com",
+            "url": "https://go.accenture.com/forgerockcollection"
+          },
+          {
+            "label": "go.accenture.com",
+            "url": "https://go.accenture.com/IAM"
+          },
+          {
+            "label": "go.accenture.com",
+            "url": "https://go.accenture.com/saviyntcollection"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_01gsm9g4"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/19a5129a-d4a3-4d5e-9d14-9bfce436c2f4"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "lawrence.r.tengan@accenture.com",
+        "poc": "lee.a.walsh@accenture.com;silke.t.larson@accenture.com;taylor.e.roth@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Cloud: Secure Cloud Foundation",
+      "uid": "917caf83-e559-47ea-ae84-b205f653d84f",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Secure Digital Core: Cloud & Application Security"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/1037e15e-0b4b-4984-a242-5dd5bdd78165"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/1037e15e-0b4b-4984-a242-5dd5bdd78165"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1037e15e-0b4b-4984-a242-5dd5bdd78165"
+      },
+      "client_stories": [
+        {
+          "client_name": "Digital Banking Transformation for Forbright Bank",
+          "title": "Security",
+          "description": "Velocity Secure Cloud Foundation powers digital banking transformation for Forbright",
+          "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=20632"
+        }
+      ],
+      "contacts": {
+        "owner": "j.r.holt@accenture.com",
+        "poc": "aravind.ganji@accenture.com;k.manuprasad@accenture.com;monalisa.kaur@accenture.com;sanjay.a.kalra@accenture.com;silke.t.larson@accenture.com;vahagn.madatyan@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Cloud: Remediation Factory",
+      "uid": "b736afbf-075c-44b3-8402-5737f760172c",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Secure Digital Core: Cloud & Application Security"
+      ],
+      "links": {
+        "Stage 0": "https://ts.accenture.com/:p:/r/sites/CSO/RemediationFactory/_layouts/15/Doc.aspx?sourcedoc=%7BF2644EEC-E852-41DD-8E33-5489CBF16F50%7D&file=Remediation%20Factory%20Stage%200.pptx&action=edit&mobileredirect=true",
+        "Stage 1": "https://ts.accenture.com/:p:/r/sites/CSO/RemediationFactory/_layouts/15/Doc.aspx?sourcedoc=%7B4C476E6D-2B3A-4603-8603-7F1156C0F3CF%7D&file=Remediation%20Factory%20Stage%201.pptx&action=edit&mobileredirect=true"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:p:/r/sites/CSO/RemediationFactory/Shared%20Documents/Remediation%20Factory%20Stage%201.pptx?d=w4c476e6d2b3a460386037f1156c0f3cf&csf=1&web=1&e=08CNVA"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/sites/CSO/RemediationFactory"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/r/sites/CSO/RemediationFactory/Shared%20Documents/Remediation%20Factory%20Stage%200.pptx?d=wf2644eece85241dd8e335489cbf16f50&csf=1&web=1&e=oQZ5GM"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "chase.sylvester@accenture.com",
+        "poc": "parisa.koochack@accenture.com;sahil.mamgain@accenture.com;silke.t.larson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Data: Data Security Stress Test (DSST)",
+      "uid": "b90412e7-4706-4059-93ba-6b6f3544b38a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Secure Digital Core: Data & Quantum Security"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_e4zu7xur",
+        "Stage 0": "https://ts.accenture.com/:p:/s/DataAISecurityProjectAutoProtect/EWUyAlKUvDRCgGSvh4H5jjIBe88HjS55E4YD-vpuChUOlg?e=ruyQpM"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_e4zu7xur"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/s/DataAISecurityProjectAutoProtect/EWUyAlKUvDRCgGSvh4H5jjIBe88HjS55E4YD-vpuChUOlg?e=ruyQpM"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "daniel.kendzior@accenture.com",
+        "poc": "connor.huntington@accenture.com;robert.heinbach@accenture.com;silke.t.larson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Cybersecurity Insights Portal",
+      "uid": "bfc9b3c7-3645-4ba8-9100-1fae6b7dfea4",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Identity Security",
+        "Cyber Resiliency Management: Security Testing & Exposure Management",
+        "Secure Digital Core: Zero Trust, SASE & Infrastructure Security",
+        "Cyber Resiliency Management: Cyber Readiness Response & Recovery: Cyber Recovery Pod",
+        "Secure Digital Core: Data & Quantum Security",
+        "Cyber Resiliency Management",
+        "Cyber Defense",
+        "Cyber Defense: Security Operations Modernization",
+        "Security Risk & Architecture",
+        "Secure Digital Core: Platform Security: SAP",
+        "Cyber-Physical Security",
+        "Cyber Resiliency Management: Cyber Readiness, Response & Recovery",
+        "Secure AI & Agents",
+        "Cyber Resiliency Management: Security Testing & Exposure Management: Product Testing",
+        "Cyber Resiliency Management: Security Testing & Exposure Management: Continuous Threat Exposure Management (CTEM)",
+        "Cyber Resiliency Management: Cyber Intelligence",
+        "Secure Digital Core: Platform Security: Salesforce",
+        "Secure Digital Core: Cloud & Application Security",
+        "Secure Digital Core",
+        "Secure Digital Core: Platform Security: Oracle"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "app.powerbi.com",
+            "url": "https://app.powerbi.com/groups/93db9dce-00e9-4f13-a11d-71aa384f4e0b/reports/6ffda315-d927-455c-bd9c-69f89aad4d7f/8b090ccc380834c83c47?chromeless=1&experience=power-bi&bookmarkGuid=1a414319d366b63d2b49"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1d421f0e-aa2e-416f-9971-ab126b413113"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "aparna.wagle@accenture.com",
+        "poc": "nicholas.j.rasche@accenture.com;prateek.das@accenture.com;silke.t.larson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity CTEM as a Service",
+      "uid": "c0fb1a35-ba59-48d4-9847-ec284fdfd13d",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": true,
+      "offerings": [
+        "Cyber Resiliency Management: Security Testing & Exposure Management: Continuous Threat Exposure Management (CTEM)"
+      ],
+      "links": {
+        "Demo URL": "https://demo-accenture-ctem.armis.com/login",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/e0f1645a-1a66-42fc-a5ee-8287b9925280"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "app.powerbi.com",
+            "url": "https://app.powerbi.com/groups/93db9dce-00e9-4f13-a11d-71aa384f4e0b/reports/86c6edb1-f8f7-48ea-a797-5d3a00f0282a/217a2001da47980d7268?experience=power-bi"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "demo-accenture-ctem.armis.com",
+            "url": "https://demo-accenture-ctem.armis.com/vipr/"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e0f1645a-1a66-42fc-a5ee-8287b9925280"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "somen.d.das@accenture.com",
+        "poc": "amit.gaur@accenture.com;aparna.wagle@accenture.com;herbert.kunzmann@accenture.com;prateek.das@accenture.com;silke.t.larson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity Diagnostic for AI",
+      "uid": "c1d5d691-2785-4d0b-badc-80ada2c6a288",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Secure AI & Agents"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/f9dc0401-6262-4839-b984-5fd23f44de72"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "go.accenture.com",
+            "url": "https://go.accenture.com/secureai"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/daad9fc6-67da-4d7c-967c-2e4c27e05481"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/f5981e16-1d81-4da5-9ccd-a0cc7461e695"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_97v4a7jy"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "daniel.kendzior@accenture.com",
+        "poc": "anthony.russo@accenture.com;austin.n.browne@accenture.com;silke.t.larson@accenture.com;t.sean.kelly@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Enterprise Platforms: Oracle Cloud Security Assessment",
+      "uid": "cc2fc8bd-1f3a-4706-963c-e5b5d8fb8fa7",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Secure Digital Core: Platform Security: Oracle"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_3hybgql3",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/270978a9-4aea-427f-acdb-9533dadf9d1a"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_3hybgql3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/270978a9-4aea-427f-acdb-9533dadf9d1a",
+        "press_release": "https://kxdocuments.accenture.com/contribution/e58cfa35-225c-485a-b2bd-5d8b899b6968",
+        "additional_docs": "https://kxdocuments.accenture.com/Contribution/d8f4c689-625b-4038-bb6a-2e2cd8cbe8e7"
+      },
+      "client_stories": [
+        {
+          "client_name": "Multinational Food Company",
+          "title": "Finding and Remediating Security Flaws in Oracle Cloud Environment",
+          "description": "How Accenture strengthened the security of the client’s existing Oracle cloud environment and provided an initial application assessment focused on the segregation of duty (SOD).",
+          "url": "https://kxdocuments.accenture.com/contribution/c0d7a561-a9d9-40eb-abc2-c5623ab64a92"
+        }
+      ],
+      "contacts": {
+        "owner": "himanshu.d.agrawal@accenture.com",
+        "poc": "c.l.lesac@accenture.com;jose.l.ngo.jr@accenture.com;patrick.n.s.foronda@accenture.com;silke.t.larson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Applications: Intelligent Application Security Platform",
+      "uid": "e87a5302-303e-462b-9e0b-962e07594e36",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Secure Digital Core: Cloud & Application Security"
+      ],
+      "links": {
+        "Asset Collection (Stage 0, Demo, etc.)": "https://collections.accenture.com/collections/f19b1bcb-ad31-ea11-8187-0a360102099e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collection.aspx?b=f19b1bcb-ad31-ea11-8187-0a360102099e"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_eefdzgxr"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/df6a0dff-5ab3-4b01-b7f1-aa7e13ed412e",
+        "product_roadmap": "https://ts.accenture.com/:p:/r/sites/mySecurityStatusandReporting/Shared Documents/Status/Status Reporting/mySecurity Asset Monthly Update- March meeting.pptx?d=w8ce29fa1167242679e77142a9cf5c125&csf=1&web=1&e=kpmrK9"
+      },
+      "client_stories": [
+        {
+          "client_name": "CIO",
+          "title": "Internal",
+          "description": "Accenture CIO manages 700+ apps used daily by 700K+ global employees. Cost Savings $18.4M+ (80+ FTE effort saved).",
+          "url": "https://mediaexchange.accenture.com/media/t/1_1ieu3xkm"
+        }
+      ],
+      "contacts": {
+        "owner": "karel.kohout@accenture.com",
+        "poc": "jyoti.hotte@accenture.com;richard.b.levine@accenture.com;silke.t.larson@accenture.com;sushree.r.behera@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Cloud: Secure Cloud Express",
+      "uid": "f4d0ea33-9dc8-4058-95a7-57f958c7e66a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Secure Digital Core: Cloud & Application Security"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_f8n2ej30",
+        "Secure Cloud Express Home (Stage 0s, Samples)": "https://ts.accenture.com/sites/CSO/SCE"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/sites/CSO/SCE"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_qs356scn"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/s/CSO/SCE/EYKENHo0sr1Ggn_4Klk_f7YBFlm4W9FWfKrHYQAUkAbpIQ?e=NXTv6Z"
+      },
+      "client_stories": [
+        {
+          "client_name": "SCE Financial Service Success Story",
+          "title": "SCE Financial Service Success Story",
+          "description": "Innovating with the power of Azure, showcasing DevOps excellence and IaC mastery, navigating regulatory challenges and ensuring cloud success.",
+          "url": ""
+        },
+        {
+          "client_name": "SCE Healthcare Success Story",
+          "title": "SCE Healthcare Success Story",
+          "description": "Healthier cloud security for a renowned hospital system​",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "leah.hutson@accenture.com",
+        "poc": "bandhna.bedi@accenture.com;john.delmare@accenture.com;justin.greco@accenture.com;silke.t.larson@accenture.com;uduak.sonuyi@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Enterprise Platforms: Salesforce Security Risk Assessment (SSRA)",
+      "uid": "fda2bc5e-afb8-44b3-b41b-cb18d4efce08",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Secure Digital Core: Platform Security: Salesforce"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/25058a33-dce2-42c6-9fcc-ec60e7d9512d"
+      },
+      "catalog_links": {
+        "microsite": "https://collections.accenture.com/collection.aspx?b=117e31c3-a927-ec11-b12e-0a0b3d281f9d"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andy.ognenoff@accenture.com",
+        "poc": "michael.p.nelson@accenture.com;sebastian.hohmann@accenture.com;silke.t.larson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Identity & Access Management: SailPoint Application Onboarding Tool",
+      "uid": "ff2d9d55-8cad-4bc5-8843-24e2eb2e31e0",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Identity Security"
+      ],
+      "links": {
+        "Demo": "https://mediaexchange.accenture.com/media/t/1_6rz950r7"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/f3c95b39-f74b-4495-ad49-9ff30d3ea621"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/19a5129a-d4a3-4d5e-9d14-9bfce436c2f4"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_6rz950r7"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "lawrence.r.tengan@accenture.com",
+        "poc": "b.periyasamy@accenture.com;lee.a.walsh@accenture.com;silke.t.larson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "GenWizard Automatic Ticket Assignment",
+  "slug": "genwizard-automatic-ticket-assignment",
+  "em_slug": "genwizard-automatic-ticket-assignment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizardsd.accenture.com",
+        "url": "https://genwizardsd.accenture.com/appstore/portfolio-items/automatic-ticket-assignment-ata/"
+      }
+    ],
+    "microsite": "https://genwizardsd.accenture.com/appstore/portfolio-items/automatic-ticket-assignment-ata/",
+    "product_roadmap": "https://genwizardsd.accenture.com/appstore/portfolio-items/automatic-ticket-assignment-ata/"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Detailed metrics of ticket assignments and resources are automated and available in real time.",
+    "Automated in ATA through machine learning, against clearly defined assignment criteria.",
+    "UI to centrally plan and manage roster in a single application.",
+    "Goes one step further and reassigns tickets when resolution SLAs cross specified thresholds."
+  ],
+  "description": {
+    "description": "GenWizard Automatic Ticket Assignment (ATA) is a Splunk-powered automation tool designed to eliminate the need for manual processing of ticket assignment for work queues._x000D_\n_x000D_\nTickets can be distributed based on Machine Learning of historical patterns, availability, and geo-location using Assignment methods – round robin, weighted workload, or agent affinity of support team members, as well as SLA and priority of the ticket.",
+    "short_description": "The GenWizard Automatic Ticket Assignment automates the ticket triage process, save effort & time and thereby reduce support costs through Automation, Process Optimization and Analytics.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "prathmesh.palvankar@accenture.com",
+    "poc": "asha.a.krishna@accenture.com;connie.marie.getizo@accenture.com;john.paul.pablo@accenture.com;ronelle.m.ricaborda@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "65dcd247-6009-45e8-a77d-1a6fa97bc893"
+  }
+}

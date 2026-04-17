@@ -1,0 +1,41 @@
+{
+  "name": "SAP Industry Solution for RES-Chemicals",
+  "slug": "sap-industry-solution-for-res-chemicals",
+  "em_slug": "sap-industry-solution-for-res-chemicals",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "chemdsap.enggsap.accenture.com",
+        "url": "https://chemdsap.enggsap.accenture.com/sap/bc/ui5_ui5/ui2/ushell/shells/abap/FioriLaunchpad.html?sap-client=100&sap-language=EN#Shell-home"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Chem Direct helps clients:_x000D_\n1. Stick to standard - Intelligent Industry-specific business processes reduce the uncertainty in complex scenarios_x000D_\n2. Drive efficient decision-making _x000D_\n3. Accelerate business & IT awareness and learning - Ready-to-use accelerators facilitate jump start of Delivery Projects and curtail the project timeline"
+  ],
+  "description": {
+    "description": "This is a suite of multiple Chemicals MyConcerto Assets which are in various stages of updates and refreshes over the past FYs and continue undergoing developments and refreshes",
+    "short_description": "Combined suite of multiple Chemicals MyConcerto Assets",
+    "use_case": "<p>Container Tracking, Self Service Procurement, Situation Handling, Tank Trailer Filling, Advanced Sales Workflow, Flexible Approval Workflows for Purchasing Documents, Batch Determination Strategy, STOs with Stock-In-Transit</p>"
+  },
+  "contacts": {
+    "owner": "vivek.joshi@accenture.com",
+    "poc": "jotiram.lad@accenture.com;mani.r.yechuri@accenture.com;p.iyengar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "chemicals-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "b358097f-1500-4b1f-8ad4-a77cb5854118"
+  }
+}

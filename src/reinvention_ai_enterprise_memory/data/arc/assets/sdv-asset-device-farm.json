@@ -1,0 +1,72 @@
+{
+  "name": "SDV Asset - Device Farm",
+  "slug": "sdv-asset-device-farm",
+  "em_slug": "sdv-asset-device-farm",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "demo.mtk.ix-acn.com",
+        "url": "https://demo.mtk.ix-acn.com/mtk-connect/portal/home"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/5ed9200c-df37-4b3b-a266-1bebc27fc809"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_vrqhjtf1"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_8ytxviwb"
+      }
+    ],
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/4d7faa44-3f4f-4b5d-a30a-15f9eb741bb4"
+  },
+  "client_stories": [
+    {
+      "client_name": "Managed Test Target Farm",
+      "title": "Device Farm",
+      "description": "Building a hardware-as-a-service (HaaS) platform for remote access of electronic control units (ECU) in the automotive sector",
+      "url": "https://kxdocuments.accenture.com/Contribution/ef2e7470-4587-42ea-95b9-5cc3ce899ba5"
+    },
+    {
+      "client_name": "Projected Mode Test Automation and Farm Maintenance",
+      "title": "Automated Device Farm",
+      "description": "Set up of a centralized and scalable system environment for test setups for different head unit variants as well as different iPhone and Android Phone variants.",
+      "url": "https://kxdocuments.accenture.com/contribution/b1693af0-8d32-4a79-8a70-628af4eaa52c"
+    }
+  ],
+  "benefits": [
+    "Key enabler for automation at scale",
+    "Implementation of a 24x5 Testing Approche to save time",
+    "Centralized insights about hardware utilization and distribution",
+    "Better utilization of hardware, therefore cost savings and better scalability"
+  ],
+  "description": {
+    "description": "Remote accessing hardware for developing and testing purposes becomes more and more important in our digital world. To leverage the full potential of remotely available hardware it is useful to centralize the devices in a farm context. In this centralized environment the efficiency of the processes around managing the equipment can be highly increased. From procurement of hardware, the setup of the devices under test to the maintenance and the support of users - all services can be combined in a single place and within a single team. _x000D_\n_x000D_\nLeveraging this service together with the remote connectivity can also extend the usage of the devices under test itself. Sharing the same device between different teams, all over the globe, even in a 24/7 model becomes possible compared to a decentralized approach. It also becomes possible to maintain a high availability of the devices for the purpose of using them in CI/CD environments which are critical for customers success in becoming software driven company._x000D_\n_x000D_\nEven further, the centralized approach drives the desire to gather data about the hardware itself or its usage. The adoption of KPIs and their implementation becomes much easier in a device farm context. And since a stable and reliable farm is in need of automated and optimized processes, it helps to raise the awareness for bottlenecks in the todays development and test processes.",
+    "short_description": "Service and tools to setup, host, maintain and support centralized devices used for development and testing in the automotive industry.",
+    "use_case": "Outsourcing of hardware management _x000D_\n24/7 Testing and development_x000D_\nIntegration in CI/CD environment"
+  },
+  "contacts": {
+    "owner": "marcus.hammes@accenture.com",
+    "poc": "dominic.craciunescu@accenture.com;janos.fichter@accenture.com;martin.mesch@accenture.com;sebastian.schwenk@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "software-defined-vehicle"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "cc424498-9470-4c9f-bfa5-c714f28a0713"
+  }
+}

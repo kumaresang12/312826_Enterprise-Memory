@@ -1,0 +1,47 @@
+{
+  "name": "Chemical Industry Application Landscape",
+  "slug": "chemical-industry-application-landscape",
+  "em_slug": "chemical-industry-application-landscape",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/groups/me/reports/8620c26d-5726-495a-b061-6daac1167c62/ReportSection"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_myxzrylh"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "The BI dashboard will allow the Client Account Team to visualize the leading applications and the infrastructure landscape and engage with the Clients to drive meaningful conversations"
+  ],
+  "description": {
+    "description": "The Chemical Industry Application Landscape is a Power BI application developed for indulging Chemical clients in a live dynamic environment on the technical reference architecture. The assets summarizes the technology landscape findings from ~60 major chemical clients and showcases :_x000D_\n1. the infrastructure landscape of the chemical industry, i.e. where the Chemical Industry hosts the data from SAP, Non-SAP, and OT applications _x000D_\n2. Which are the common infrastructure technologies being used to host this data (AWS. RISE and HEC, Azure etc.)._x000D_\n2. the digital applications used by the chemical industry to Level 3 capabilities and which infrastructures are used to host this data set.",
+    "short_description": "A client conversation application, that showcases the digital application landscape (software applications for various business processes and its hosting infrastructure) for a Chemical Industry. ",
+    "use_case": "1. Data on where Chemical Industry is hosting their SAP, digital applications and OT data _x000D_\n2. What are the most common digital applications used for various L 3 business processes _x000D_\n3. Which is the most common hosting environment for various applications _x000D_\n4. The typical applications available for various L3 business processes "
+  },
+  "contacts": {
+    "owner": "deepak.soman@accenture.com",
+    "poc": "erik.hellemans@accenture.com;koen.broos@accenture.com;matisse.meurs.van@accenture.com;mounir.el.idrissi@accenture.com;nidhi.ashok.shetty@accenture.com;p.iyengar@accenture.com;prathamesh.kurhekar@accenture.com",
+    "sponsor": "jason.b.gillis"
+  },
+  "solutions": [
+    "chemicals-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "aa4bc13d-9bce-4822-b7de-a7a5aa03b42b"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "name": "Value Tree and KPIs for Industry X",
+  "slug": "value-tree-and-kpis-for-industry-x",
+  "em_slug": "value-tree-and-kpis-for-industry-x",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Asset Data Hub",
+        "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?function=Industry%20X&fatype=ValueDriver"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Value trees and KPIs support in identifying challenges for a client.",
+    "Value trees can be used to understand how various Accenture business capabilities influence value drivers and help achieve a client's strategic objective.",
+    "Practitioners can understand which value drivers need to be targeted based on KPIs that are lagging industry benchmarks / client targets. This supports decision making for strategy development and execution."
+  ],
+  "description": {
+    "description": "Value trees document the relationship between the client’s strategic objectives, value drivers, value levers and key metrics through a hierarchical structure. Value trees are used to support business case development by identifying value drivers associated with a client's strategic objectives. The asset also helps in tracking overall value generated through Accenture initiatives by measuring performance of relevant KPIs against industry benchmarks / targets. Key Performance Indicators (KPIs) are types of Metrics which measure progress towards key business goals.",
+    "short_description": "Contains value trees and KPIs consolidated and developed by SMEs",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "david.m.pugmire@accenture.com",
+    "poc": "aditi.be.sharma@accenture.com;k.peshin@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "e0b75a90-184f-409c-9432-d938033f26c9"
+  }
+}

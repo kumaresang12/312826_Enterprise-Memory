@@ -1,0 +1,59 @@
+{
+  "name": "Accenture HR Audit and Compliance Tool",
+  "slug": "accenture-hr-audit-and-compliance-tool",
+  "em_slug": "accenture-hr-audit-and-compliance-tool",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/us-en/services/technology/software-hcm-accenture-audit-compliance-tool"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://www.youtube.com/watch?v=CHig7TT0CVM"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/7590d092-e5b7-408d-8f2d-e2406adcfe4c",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/37986110-4af2-4c5e-8f05-a65dc5b5f2eb",
+    "additional_docs": "https://www.accenture.com/us-en/services/technology/software-hcm-accenture-audit-compliance-tool"
+  },
+  "client_stories": [
+    {
+      "client_name": "PepsiCo",
+      "title": "Why PepsiCo is finding “it’s better” for quality using Accenture Software for HCM solutions",
+      "description": "PepsiCo began using Accenture Software for HCM’s Audit and Compliance Tool 10 years ago and now credits the cloud version with helping to define the dimensions of quality the company uses following its migration to SAP SuccessFactors’ Employee Central.",
+      "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=12631"
+    }
+  ],
+  "benefits": [
+    "Enable HR teams to manage superior audits effortlessly: Plan audits by scheduling configurable data collection runs. Catch missing or incorrect data before it causes issues. Automate audit processes with a job scheduler to free HR teams for other tasks.",
+    "Reduce IT dependency with configurable rules: Create exception rules with standard, configurable options tailored to your business needs. Access a library of more than 750 rules to meet evolving HR requirements with minimal effort.",
+    "Boost productivity and reduce costs: All-in-one software includes a rule library, workbench, exception tracking, powerful analytics and reporting, eliminating the need for multiple solutions. Quality assurance, increased data security and reliability speed up error resolution.",
+    "Adjust audit demands to fit business plans: Maintain flexibility with an audit plan that defines a test period, displayed in a comprehensive dashboard, independent of different payroll periods. Easily manage exceptions for specific data collections and analyze per pay period or type.",
+    "Enhance HR and Payroll efficiencies: Centralize your HR/Payroll exception reporting and resolution with a single, proactive workbench. Gain transparency by checking receipts, verifying travel information and implementing rules to validate cost categories."
+  ],
+  "description": {
+    "description": "The Accenture HR Audit and Compliance Tool helps Human Resources (HR) and HRIT departments to maintain master data for payroll and travel expenses or organization management (OM) structures for HR processes at a consistently high quality. The solution simplifies exception checking, reduces the cost of managing quality assurance and, ultimately, helps organizations to achieve high performance. In addition, built-in analytics increase transparency and streamline processes.",
+    "short_description": "The Accenture HR Audit and Compliance Tool enhances SAP Human Resources or Employee Central Payroll systems by maintaining high-quality for any HR-related data.",
+    "use_case": "<ul><li><strong>Hybrid scenario</strong>: Check compatibility of master and payroll data from multiple source systems.</li><li><strong>Merger or company acquisition </strong>requires many organizational changes. Check for correct data.</li><li><strong>Internal/external audit</strong>: Create a representative random sample to fulfill audit requirements.</li><li><strong>Avoid under/overpayments</strong>: Big companies are typically subject to 1% to 2% overpayments.</li><li><strong>Identify and resolve issues</strong>: With a full-service offering, HR departments can work more independently from internal IT services.</li></ul>"
+  },
+  "contacts": {
+    "owner": "dominik.belle@accenture.com",
+    "poc": "franz.hoellich@accenture.com;jemima.ashley@accenture.com;margaret.p.b.burns@accenture.com;nazerke.nessipbayeva@accenture.com;nina.kruschitz@accenture.com;sebastian.kotsch@accenture.com;silvia.struemper@accenture.com;victoria.fellhauer@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "2c4916eb-8f3b-4e17-8423-a08d3814a26d"
+  }
+}

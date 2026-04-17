@@ -1,0 +1,48 @@
+{
+  "name": "Impact Accelerator",
+  "slug": "impact-accelerator",
+  "em_slug": "impact-accelerator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "dev.impact.accenture.com",
+        "url": "http://dev.impact.accenture.com"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_vv3juhqg"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/eb5a0262-0e50-46ae-87c0-b7e7f584f627"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Drive decision-making with equity at the center, focusing on mitigating climate risk, addressing growth and urban planning, managing energy and transportation infrastructure, and manage grid constraints"
+  ],
+  "description": {
+    "description": "The energy transition investment engine steams ahead while the grid grapples with how to support the increasingly complex deployment of renewables, evolving players, and new emerging technologies poised to reimagine the future of our energy infrastructure. While we can imagine the future vision - a fully orchestrated, safe, reliable and resilient grid - we have yet to clearly imagine and execute on a both inspiring and practical solution to national and global electrification, in a way that addresses today's grid capacity constraints. We believe the answer lies in hidden insights, siloed within private entities, across diverse industries, and lost in forgotten communities. Within these siloes - there is data, there are new insights, and there is the opportunity for even greater and more precise understanding on how to prioritize what's next to drive electrification and manage our constrained grid. _x000D_\n_x000D_\nWith the Impact Accelerator, we've aggregated data outside the traditional systems of today's energy landscape - pulling together new ways to drive decisions and move us faster, together with equity at the core. Let's look at where we are headed.",
+    "short_description": "The Impact Accelerator is digital twin technology aimed as accelerating the energy transition, via equity and climate considerations, with data and artificial intelligence at the forefront.",
+    "use_case": "<ul><li>Climate risk / resiliency</li><li>Utility grid constraints</li><li>Embed equity in decision-making</li><li>Manage utility / energy infrastructure</li><li>Manage transportation infrastructure</li><li>Address development inefficiencies (e.g. land use)</li><li>Protect endangered species and habitats</li></ul>"
+  },
+  "contacts": {
+    "owner": "zachary.russell@accenture.com",
+    "poc": "kelly.wallace@accenture.com",
+    "sponsor": "cheryl.linder"
+  },
+  "solutions": [
+    "net-zero-transition"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "a13f226d-b6a8-4323-b3fb-f797397ed9d0"
+  }
+}

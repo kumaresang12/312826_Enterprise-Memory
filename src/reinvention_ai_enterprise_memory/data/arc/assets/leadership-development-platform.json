@@ -1,0 +1,37 @@
+{
+  "name": "Leadership Development Platform",
+  "slug": "leadership-development-platform",
+  "em_slug": "leadership-development-platform",
+  "catalog_links": {
+    "microsite": "https://ts.accenture.com/:b:/s/Root.UnlockingTalentPOVTeam/EVAkfzSvAHNImtLo0nIjm6oBvzzrFtB_P4pWYzV6Cvj3rw?e=UoJyuE"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Managers gain leadership skills like relationship building, setting clear expectations, coaching, and celebrating to ignite team performance and deliver the right business outcomes.",
+    "Managers gain an understanding the people leader’s role and true purpose.",
+    "Mangers become grounded in the big picture of the business.",
+    "Managers will explore how to engage, inspire, and connect their people to the big picture."
+  ],
+  "description": {
+    "description": "The fastest way to help businesses weather storms and deliver on their vision is through people leaders. The Root Compass® Experience equips mid-level managers with the insights, mindsets, and skills they need to accelerate strategic change for their organization. Our highly acclaimed learning methodologies ensure that no matter what the change is, their managers will be ready to help their teams thrive. The experience is delivered in-person over two full days or virtually over a series of six two-hour sessions. The Leadership Development Platform provides the digital component to the Compass® Leadership Development Experience workshop. Program is off-the-shelf, turn-key, but also allows for personalization of business elements for each client.",
+    "short_description": "High impact leadership development workshop delivered to mid-level managers virtually or in-person.",
+    "use_case": "<p>Strategy executing. Enterprise transformation. Talent development. Culture shift.</p>"
+  },
+  "contacts": {
+    "owner": "jennie.thomas@accenture.com",
+    "poc": "jared.rosenberg@accenture.com;steve.randles@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "81545a5f-ca08-4c3d-b56e-f831ee99fdf3"
+  }
+}

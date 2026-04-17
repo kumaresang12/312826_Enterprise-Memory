@@ -1,0 +1,44 @@
+{
+  "name": "RDF (Rapid Deployment Framework)",
+  "slug": "rdf-rapid-deployment-framework",
+  "em_slug": "rdf-rapid-deployment-framework",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:f:/r/sites/MDMF-AssetsDatabricksADFFabricRDF/Shared%20Documents/MDMF-%20Assets(%20Databricks,%20ADF,%20Fabric,%20RDF)/RDF?csf=1&web=1&e=JlS6kX"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/sites/MDMF-AssetsDatabricksADFFabricRDF/Shared%20Documents/Forms/AllItems.aspx?csf=1&web=1&e=JlS6kX&CID=f88343ee%2D6a49%2D4a69%2Da9b3%2Dd08845dd3386&FolderCTID=0x0120001ED3752F0C3067409670584CEB77DEB3&id=%2Fsites%2FMDMF%2DAssetsDatabricksADFFabricRDF%2FShared%20Documents%2FMDMF%2D%20Assets%28%20Databricks%2C%20ADF%2C%20Fabric%2C%20RDF%29%2FRDF%2FRDF%20%2D%20Stage%2D0%2Epdf&parent=%2Fsites%2FMDMF%2DAssetsDatabricksADFFabricRDF%2FShared%20Documents%2FMDMF%2D%20Assets%28%20Databricks%2C%20ADF%2C%20Fabric%2C%20RDF%29%2FRDF",
+    "product_roadmap": "https://ts.accenture.com/:p:/r/sites/MDMF-AssetsDatabricksADFFabricRDF/_layouts/15/Doc.aspx?sourcedoc=%7BDB421C68-F59E-4DD5-80B5-4DE62DF5321F%7D&file=Asset%20Road%20Map.pptx&action=edit&mobileredirect=true"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Better - Best practices for security and development_x000D_\nStandardized way of working across the business",
+    "Faster - Reduction in infrastructure deployment time_x000D_\nShorter time to market because of reusability_x000D_\nAutomated deployment pipelines in Azure DevOps",
+    "Flexible - Customizable naming and resources_x000D_\nModular setup to extend the platform_x000D_\nBased on industry standard Terraform tool",
+    "Managed Access - Access automatically managed via pre-defined security groups_x000D_\nGovernance via RBAC* administrative roles"
+  ],
+  "description": {
+    "description": "Release 1.0 of RDF consists of enhanced RDF features with 50+ Azure base modules, Yaml Pipelines, Data Platform modernized code, Databrick Unity Catalog, Self hosted integration runtime along with readme, User guide and Execution guide documentation.",
+    "short_description": "Release 1.0 of the RDF consists of Terraform IaC, Pipeline and Documentation.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "suman.sundar@accenture.com",
+    "poc": "kuntal.bhattacharya@accenture.com;sandeep.kumar.v@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "62d5e526-56de-44f8-a963-3d814ef4f4b8"
+  }
+}

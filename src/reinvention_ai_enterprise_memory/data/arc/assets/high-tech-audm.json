@@ -1,0 +1,43 @@
+{
+  "name": "High Tech AUDM",
+  "slug": "high-tech-audm",
+  "em_slug": "high-tech-audm",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace/products/datamodel-details/FM_IKIsB2KMMqpO2mgfy"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increased insight for better decisions, structures that support clearer predictions, and models leading to quality prescriptive solutions",
+    "More efficient manufacturing operations",
+    "High quality relationships by virtue of having more clear and holistic information",
+    "Reduced systems maintenance costs since many changes can be accommodated without changing the underlying data structures",
+    "Better forecasting and planning leading to lower costs and increased customer satisfaction"
+  ],
+  "description": {
+    "description": "High Tech AUDM are well advanced, and yet evolving models. Many common models are applicable for the High Tech industry",
+    "short_description": "High Tech AUDM are well advanced, and yet evolving models. Many common models are applicable for the High Tech industry",
+    "use_case": "<ul><li>Be alerted when an event is generated in NetBackup and monitor the status of different alerts in the Overview dashboard</li><li>Investigate backup issues and failures in services and jobs for the backup server</li><li>Identify the object or instance which is problematic</li><li>When backup fails or if it is incomplete, incident gets created</li></ul>"
+  },
+  "contacts": {
+    "owner": "timothy.pickering@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;shibananda.mishra@accenture.com",
+    "sponsor": "amit.chander.gupta"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Data Models (AUDM)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "d65186d5-9ffb-4646-9f82-4ca8dbecadf5"
+  }
+}

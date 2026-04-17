@@ -1,0 +1,41 @@
+{
+  "name": "Amazon Business - SynOps for Supply Chain",
+  "slug": "amazon-business-synops-for-supply-chain",
+  "em_slug": "amazon-business-synops-for-supply-chain",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_n7u0il4x"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Improved OTIF",
+    "Spot Buy Reduction by",
+    "Improved Supplier Performance"
+  ],
+  "description": {
+    "description": "SynOps for Supply Chain integrated with Amazon Business optimizes the spot buys for indirect purchase enhancing procurement efficiency, cost-effectiveness and resilience. The platform’s advanced features, automation, competitive pricing, automated approval workflows and extensive supplier network offer a complete solution to key procurement challenges, driving supplier operational performance and excellence._x000D_\n",
+    "short_description": "SynOps for Supply Chain and Amazon Business integrated platform boosts procurement by automating spot buys, ensuring competitive pricing, streamlining approvals, and using a broad supplier network for better performance and resilience.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "latika.aggarwal@accenture.com",
+    "poc": "litha.dhananjayan@accenture.com;ujjala.chattopadhyay@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "2e18e6dd-0f39-4227-ae63-8819393ca3bc"
+  }
+}

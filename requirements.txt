@@ -32,6 +32,7 @@ python-pptx>=0.6.23
 beautifulsoup4>=4.12.0
 pdf2image>=1.17.0
 pytesseract>=0.3.10
+defusedxml>=0.7.1
 
 # NLP & ML
 numpy>=2.0.0  # Python 3.13 has pre-built wheels for numpy 2.x

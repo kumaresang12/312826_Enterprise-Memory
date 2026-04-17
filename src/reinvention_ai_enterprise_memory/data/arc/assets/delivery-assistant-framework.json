@@ -1,0 +1,40 @@
+{
+  "name": "Delivery Assistant Framework",
+  "slug": "delivery-assistant-framework",
+  "em_slug": "delivery-assistant-framework",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mmddeliveryassistant.accenture.com",
+        "url": "https://mmddeliveryassistant.accenture.com"
+      }
+    ],
+    "microsite": "https://mmddeliveryassistant.accenture.com"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Delivery Assistant, a multi-channel Gen-AI powered assistant, enhances the efficiency of Delivery Leads by providing an integrated view of tools, reports, and key activities."
+  ],
+  "description": {
+    "description": "Delivery Assistant, a multi-channel Gen-AI powered assistant, enhances the efficiency of Delivery Leads by providing an integrated view of tools, reports, and key activities. Empowering CDLs to seamlessly manage various aspects of their roles, this innovative tool revolutionizes day-to-day delivery processes. It organizes and streamlines key delivery information, offers personalized recommendations, and adapts seamlessly to the specific needs of delivery leads, ushering in a new level of efficiency and productivity.",
+    "short_description": "Delivery Assistant, a multi-channel Gen-AI powered assistant, enhances the efficiency of Delivery Leads by providing an integrated view of tools, reports, and key activities.",
+    "use_case": "<p>&nbsp;Not Applicable Not Applicable Not Applicable Not Applicable Not Applicable Not Applicable</p>"
+  },
+  "contacts": {
+    "owner": "anindya.kanjilal@accenture.com",
+    "poc": "saravana.kumar.rp@accenture.com;s.gopisundaran.nair@accenture.com;yn.r.kumar.yekkelli@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "a28b4934-8e0f-4706-badb-e4394cea7fad"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "SAP Automotive Process Repository",
+  "slug": "sap-automotive-process-repository",
+  "em_slug": "sap-automotive-process-repository",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/hierarchyv2.aspx?segmentid=69&techid=10003&nodeno=02"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "PH is also used to design future (to-be) processes with improvements incorporated_x000D_\n_x000D_\n_x000D_\nProcess hierarchy (PH) is used to map out an organization’s current (as-is) processes to create a baseline for process improvements"
+  ],
+  "description": {
+    "description": "Process Hierarchy follows a parent-child relationship (tree) structure and provides a decomposition of key capabilities in the LOM. It starts from Level 0 and goes up to level 5._x000D_\n",
+    "short_description": "Provides a logical decomposition of capabilities by levels.",
+    "use_case": "<p>Asset can be used for process transformation and operating model design. Asset is also used for Platform Transformation.</p>"
+  },
+  "contacts": {
+    "owner": "muthu.ramakrishnan@accenture.com",
+    "poc": "chaitra.puttaswamy@accenture.com;nalin.kumar.ramkumar@accenture.com;ranjith.k.pandian@accenture.com",
+    "sponsor": "massimo.bailo"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "7dfdb71f-ec90-4c30-a808-daf91fcd30f1"
+  }
+}

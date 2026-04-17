@@ -1,0 +1,47 @@
+{
+  "name": "Automotive Carbon Management Asset ( Salesforce )",
+  "slug": "automotive-carbon-management-asset-salesforce",
+  "em_slug": "automotive-carbon-management-asset-salesforce",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "accenturenzcasset--nzcdev.sandbox.lightning.force.com",
+        "url": "https://accenturenzcasset--nzcdev.sandbox.lightning.force.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_i6u2k7dg"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/0c8febbe-23b6-493c-a662-720d345027f5"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Manage carbon footprint and decarbonization roadmap thanks to forecasting",
+    "Allow to automatize carbon footprint calculation"
+  ],
+  "description": {
+    "description": "The Carbon management Platform allows to : _x000D_\nCalculate carbon footprint through the 3 scopes_x000D_\nCalculate the carbon footprint with _x000D_\nAutomotive dedicated characteristics (scope 3 downstream - Tailpipe/ Fuel type) _x000D_\nTaking into account specific regulation in the calculation (as CAFé rules), _x000D_\nAligning the calculation rules and emission factor through the different geographic sources and norms_x000D_\nProviding details around the 4 main parts of the car which are Gearbox, Battery, Carline and energy type_x000D_\nMonitor the Carbon footprint thanks to dedicated dashboards around the 3 scopes and the vehicle lifecycle_x000D_\nVersion and forecast carbon footprint through the next years (5 or 10 or more depending on the data availability)_x000D_\nBuild its own monitoring thanks to a smart dashboarding ressources ",
+    "short_description": "Asset in Work in Progress This Carbon Management Platform allows to accelerate the transformation of our client, particularly in the automotive sector but not only, from manual carbon reporting to carbon performance management. ",
+    "use_case": "<p>Data collection and validation :&nbsp;<br>Allow each business function to autonomously import its data smoothly<br>Allow data harmonization and correction<br>Multiple yearly/monthly calculation scenarios :&nbsp;<br>Forecast full scope emissions with data created to reflect hypothesis for next years<br>Generate future scenarios for full scope emissions or scope wise emissions</p><p>Scope 1&amp;2 calculation :&nbsp;<br>Perform both location based and market based calculation for all owned assets<br>Automatic emission factors assignment based on business logic</p><p>Scope 3 Upstream calculation :&nbsp;<br>Calculate emissions from supplied components of your product or service.<br>Automatic emission factors assignment based on business logicScope 3 Purchased Goods and Services related emissions based on computation physical data (product can be breakdown in several component) with dedicated emissions factors</p><p>Scope 3 Downstream calculation :&nbsp;<br>Calculate emissions &nbsp;based on sales numbers for each kind of product or service based on its characteristics.<br>Automatic emission factors assignment based on business logic. (Automotive : conversion to WLTP and vehicle lifecycle distance hypothesis)</p><p>Complementary emissions :<br>•Account for Long tail emissions that represent less than a percent of total carbon emissions accounting</p><p>Self-service Dashboard :&nbsp;<br>•Allow a business user to create its own dashboard with custom KPIs (with a 3 days training)<br>•Create a dashboard for a specific scope<br>•Monitor a single specific KPI</p>"
+  },
+  "contacts": {
+    "owner": "caroline.buisset@accenture.com",
+    "poc": "akhilesh.sks@accenture.com;akshaya.gurumoorthy@accenture.com;c.davies-filleur@accenture.com;david.velez@accenture.com;josselin.sagala@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "9e4d7823-e827-4802-88e5-87ad10578b94"
+  }
+}

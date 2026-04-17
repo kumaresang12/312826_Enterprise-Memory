@@ -1,0 +1,51 @@
+{
+  "name": "SAP - ESGenie (LLM Model for ESG  Reporting)",
+  "slug": "sap-esgenie-llm-model-for-esg-reporting",
+  "em_slug": "sap-esgenie-llm-model-for-esg-reporting",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/65c1e701-e03f-4039-937e-9f14ebc39488"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ghc6t9d6"
+      }
+    ],
+    "microsite": "https://collections.accenture.com/collections/32a4e894-a5f8-ea11-b11d-0a0b3d281f9d?tagText=ESG%20reporting"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Automated ESG metrics tracking and reporting",
+    "Generate narrative  for Qualitative and Quantitative ESG KPIs  for ESG Report",
+    "SAP SCT KPIs are integrated with ESGenie allowing 1-click generation of reports"
+  ],
+  "description": {
+    "description": "ESGenie, Accenture's industry first LLM Model for ESG reporting, can help client's leapfrog their ESG capabilities which has been trained using Accenture Proprietary distributed training infrastructure. It features:_x000D_\n- One-click generation of first draft of ESG report for all required KPIs_x000D_\n- Include qualitative and quantitative KPIs that can be tailored basis company specific ESG policies and strategies_x000D_\n- Support for multiple interactive patterns such as generation and Q&A ",
+    "short_description": "Accenture's Industry first and custom trained ESG LLM which augments Sustainability Control Tower (SAP SCT) best in class solution for ESG Reporting allowing seamless generation of qualitative and quantitative KPIs.",
+    "use_case": "<ul><li>Sourcing and analyzing companies' unstructured text data required for ESG Report generation</li><li>Generating a business narrative for qualitative KPI based on data outside the SAP SCT for ESG Reporting</li><li>Tailoring business narrative for ESG reporting aligned with the companies' specific expectation, language and strategic insights&nbsp;</li><li>Monitoring the regulatory landscape and check compliance more quickly</li><li>Gathering and analyzing benchmarking data from diverse resources (beyond corporate data sources)</li><li>Generating personalized insights and decision aids based on sourced and analyzed data</li><li>Assessing company performance against key competitors and identify area if strategic positioning and driving key improvements</li><li>Generating a personalized communication and engagement plan with suppliers and clients to accelerate the sustainability journey&nbsp;</li></ul>"
+  },
+  "contacts": {
+    "owner": "i.musina@accenture.com",
+    "poc": "ankit.b.mehta@accenture.com;carole.a.a.mislang@accenture.com;david.a.sanders@accenture.com;julie.coutellier@accenture.com;nikita.ovsiannikov@accenture.com;paritosh.rai@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "sustainability-measurement-analytics-performance",
+    "sustainability-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "57784d61-088b-4c05-bdd9-d6ed1d5d91a1"
+  }
+}

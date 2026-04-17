@@ -1,0 +1,92 @@
+{
+  "name": "Oracle HT - As a Service Solution",
+  "slug": "oracle-ht-as-a-service-solution",
+  "em_slug": "oracle-ht-as-a-service-solution",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_1bux392x/387368682"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_apd3r5pu/387368682"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_e2sctygk/387368682"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_fv3x5bwl/387368682"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_l9y1n6vr/387368682"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_m7ljx5zq/387368682"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_u0c647qp/387368682"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_w0sbydpq/387368682"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/Hierarchyv2.aspx?segmentid=233&techid=10004#?nodeno=04.01.01.01"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/Hierarchyv2.aspx?segmentid=233&techid=10004#?nodeno=04.01.02.01"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/Hierarchyv2.aspx?segmentid=233&techid=10004#?nodeno=04.01.03.01"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/Hierarchyv2.aspx?segmentid=233&techid=10004#?nodeno=04.01.04.01"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/Hierarchyv2.aspx?segmentid=233&techid=10004#?nodeno=04.01.05.01"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/Hierarchyv2.aspx?segmentid=233&techid=10004#?nodeno=04.01.06.01"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/fa1c779d-042e-457d-a209-f8363c061a3a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Explores Oracle and Accenture''s role in enabling Everything-as-a-Service models, digital transformation, and recurring revenue through cloud technologies and CX expertise"
+  ],
+  "description": {
+    "description": "How Oracle technologies can support the subscription economy and enable recurring revenue monetization",
+    "short_description": "How Oracle technologies can support the subscription economy and enable recurring revenue monetization",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "chris.henry.santiago@accenture.com",
+    "poc": "lorena.s.p.cho@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "4f0085fa-5d08-4250-bfcb-b9c1c52649ed"
+  }
+}

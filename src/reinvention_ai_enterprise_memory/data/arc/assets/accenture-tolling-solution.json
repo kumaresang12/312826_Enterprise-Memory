@@ -1,0 +1,52 @@
+{
+  "name": "Accenture Tolling Solution",
+  "slug": "accenture-tolling-solution",
+  "em_slug": "accenture-tolling-solution",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/productsmobility/tolling/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_3xajjima"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/165e5293-2089-44d0-be00-786454dc144c"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Commercial Off-The-Shelf (COTS) based software (in opposition to the typical proprietary nature of these systems), providing Toll Operators the ownership of the solution, freedom of working with the systems integrator of choice and transparency and ownership of data.",
+    "Industry specific solution, adapted by Accenture, in multiple large and complex operations, offering rich tolling specific functionality, operational efficiencies, accurate processing and potentiating the best customer experience.",
+    "SAP-based solution offering configuration flexibility, global localization, scalability, open architecture, and top-tier financial functionality essential for payments processing. Its SAP foundation ensures a broad pool of skilled professionals worldwide for maintenance, enhancements, and upgrades.",
+    "Proven solution across multiple large-scale implementations, including Illinois Tollway (one of the largest operators in NA) and Ascendi (largest All-Electronic Tolling operator in Europe).",
+    "Risk mitigation and cost reduction - The Accenture industry layer of configuration and extensions improves sales success and reduces project delivery risks and costs."
+  ],
+  "description": {
+    "description": "The Accenture Tolling Solution (ATS) is an accelerator for Toll Collection, Road User Charging and Urban Congestion Charging back-office systems implementation. It has a 16 year history with implementations in our clients Via Verde, Ascendi, Cintra, Illinois Tollway and is being implemented for the Pennsylvania Turnpike Commission._x000D_\nATS is an end-to-end back-office system for toll operators, managing toll collection accounts (e.g. E-ZPass), toll transactions and license plate images processing, billing, payment processing, violation processing, transponder logistics, reporting and integration with the roadside system and external ecosystem (payment processors, DMVs, postal services, collection agencies, etc.). ATS also includes the customer interaction channels, such as Customer Web Portal, Mobile App and Telephony/IVR._x000D_\nATS has two main components:_x000D_\n1.\tOperational Back-Office: Integrates with the roadside system, validates and processes toll transactions, processes vehicle images and reads license plates (OCR, fingerprint and manual image review), builds trips, calculates toll charges and manages customer accounts prepaid balances. It was developed by Accenture from the ground-up on top of the RedHat JBoss suite, leveraging Decision Manager as the rules engine for configuration flexibility. This platform is industry specific and differentiates Accenture in the market. As an example, this platform processes more than 3 million transactions per day at Illinois Tollway._x000D_\n2.\tCommercial Back-Office: This component manages Customer accounts, billing, violation processing, payment processing, transponder logistics, financial management, analytics/reporting and integration. It is based on the SAP BRIM vertical solution with an Accenture layer of extensions and configurations (processes, functionality, integrations, workflows and reports) to adapt the vanilla SAP product to the tolling industry.",
+    "short_description": "Back-Office System to support road pricing, including Tolling, Road User Charging and Congestion Charging. Capabilities include Customer Service, Transaction Processing, Image Processing, Pricing, Payment Processing, Financial and Reporting ",
+    "use_case": "A road user (Customer) wanting to use toll roads registers to open a toll collection account with the road operator or with an interoperable toll operator. The Customer can use multiple customer interaction channels (walk-in center, web portal, mobile app or phone) to register and to get follow-up customer service. The Customer will be required to provide vehicle information (e.g. license plate, vehicle type, etc.) and a payment method to be on record. A transponder for electronic vehicle identification may be requested and it may be handed over if the interaction is in person or mailed to the Customer address._x000D_\nWhile using the toll road, the vehicle will cross toll points where the roadside technology (not part of the Accenture Tolling Solution) will read the transponder installed in the vehicle or will take an image of the vehicle license plates (front and rear). An event is created with the location, date and time, measured vehicle class and transponder identification or vehicle license plate image and sent to the back-office system. The event is processed to validate if the transponder is valid, the image is read to determine the license plate (automatically or manually) and the toll charge is calculated based on the rating criteria. The event is then converted into a business transaction which is posted to the Customer account. If the account is prepaid, the balance will be deducted of the toll charge. If the account is post paid, the business transaction will be included in the invoice generated at the next bill-cycle to be paid by the client. If, for some reason the transaction is not paid, a dunning process is initiated for the accumulated debt which may include mailing violation/debt notices consolidating toll debt, fees and fines. Ultimately, the debt can be sent to collection agencies or court processing._x000D_\nThe Customer can manage its account through multiple interaction channels to access and update account information, and request customer service. "
+  },
+  "contacts": {
+    "owner": "ricardo.g.almeida@accenture.com",
+    "poc": "antonio.r.pinto@accenture.com;jose.p.tome@accenture.com",
+    "sponsor": "juergen.reers"
+  },
+  "solutions": [
+    "critical-public-infrastructure-solutions"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "caacea7a-7f7c-40f8-9b31-1ceeb74c2454"
+  }
+}

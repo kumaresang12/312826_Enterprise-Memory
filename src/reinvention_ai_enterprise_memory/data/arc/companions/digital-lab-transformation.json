@@ -1,0 +1,201 @@
+{
+  "slug": "digital-lab-transformation",
+  "name": "Digital Lab Transformation",
+  "uid": "d8aae8f0-7a2f-48cd-b64c-56632ffcf82b",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/d8aae8f0-7a2f-48cd-b64c-56632ffcf82b/preview-briefcase?mode=reader",
+  "last_modified": "2025-01-28",
+  "journey_title": "Laboratory Transformation Asset-led Journey",
+  "industries": [
+    "Chemicals",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Life Sciences",
+    "Natural Resources"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Technology"
+  ],
+  "offerings": [
+    "Accelerating Discovery & Research Innovation",
+    "Digital Laboratory Planning",
+    "Excellence in Process Development & Clinical Supply",
+    "Quality Control & Manufacturing Transformation",
+    "Scientific Informatics Services"
+  ],
+  "experts": [
+    "cory.wright@accenture.com",
+    "jessica.a.williams@accenture.com",
+    "richard.d.kelsey@accenture.com",
+    "joe.rajarao@accenture.com",
+    "nicole.j.crane@accenture.com",
+    "maria.p.cortez@accenture.com",
+    "david.ciabattoni@accenture.com",
+    "brian.brunner@accenture.com",
+    "r.brian.potter@accenture.com",
+    "jennifer.bouchard@accenture.com",
+    "adam.borenstein@accenture.com",
+    "umeshree.govender@accenture.com",
+    "rahul.kabra@accenture.com",
+    "c.odwyer@accenture.com",
+    "dara.bell@accenture.com",
+    "m.ellis@accenture.com",
+    "jeremy.ward@accenture.com",
+    "donna.e.killian@accenture.com",
+    "christopher.mayhew@accenture.com",
+    "kanta.chatterjee@accenture.com",
+    "hernandez.silvia@accenture.com",
+    "firoozeh.salamat@accenture.com",
+    "imran.khan@accenture.com",
+    "ashni.sedani@accenture.com",
+    "donald.rainville@accenture.com",
+    "jens.c.hoefkens@accenture.com",
+    "scott.a.nepereny@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/d8aae8f0-7a2f-48cd-b64c-56632ffcf82b/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 4,
+    "by_category": {
+      "Solution Specific Assets": 4
+    },
+    "genai_count": 2,
+    "featured_count": 1
+  },
+  "assets": [
+    {
+      "name": "AI Refinery",
+      "uid": "16ab21d5-7be5-44d7-8e0d-6b1d6ccccf52",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Accelerating Discovery & Research Innovation",
+        "Quality Control & Manufacturing Transformation"
+      ],
+      "links": {
+        "Agentic Assistant for Laboratory Research": "https://kxdocuments.accenture.com/contribution/4bda9d40-1330-4f1d-8c5b-a80736b62859"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "airefinery.accenture.com",
+            "url": "https://airefinery.accenture.com/#/home"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/be7db381-164f-453a-9045-7ba6ecd6479a",
+        "additional_docs": "https://collections.accenture.com/collections/4924b239-78e0-46d5-b6f0-6907c60fed7d"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "radhai.sivaraman@accenture.com",
+        "poc": "betty.n.yu@accenture.com;donna.lewin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Digital Thread for Life Sciences in SAP",
+      "uid": "438426ed-f4dc-4401-ac2f-44ac53743e01",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Excellence in Process Development & Clinical Supply",
+        "Quality Control & Manufacturing Transformation",
+        "Digital Laboratory Planning"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/cc9168dd-7bba-49cc-977d-018b319c5545"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/Contribution/cc9168dd-7bba-49cc-977d-018b319c5545"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "david.twohig@accenture.com",
+        "poc": "devyani.pande@accenture.com;laurent.autebert@accenture.com;n.ganta@accenture.com;noori.ali@accenture.com;vidhi.bhalla@accenture.com;vineet.kashyap@accenture.com",
+        "sponsor": "youssef.d.tuma"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Velocity Labs",
+      "uid": "79dc4f77-e5d4-4b56-9e8a-fab93af54b59",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": true,
+      "offerings": [
+        "Accelerating Discovery & Research Innovation",
+        "Excellence in Process Development & Clinical Supply",
+        "Quality Control & Manufacturing Transformation",
+        "Scientific Informatics Services",
+        "Digital Laboratory Planning"
+      ],
+      "links": {
+        "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/e01b4e2f-d88f-407d-a91f-8d080883288b"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "www.accenture.com",
+            "url": "https://www.accenture.com/us-en/services/life-sciences/scientific-informatics-services"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:v:/s/AABGLS/EYw5T_dC0mVAhtIKeXFJuW8Bw4O8HIugkC0KOp2m3KW8sA?e=9VpYhi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e01b4e2f-d88f-407d-a91f-8d080883288b"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "jens.c.hoefkens@accenture.com",
+        "poc": "deepak.agarwal@accenture.com;guy.r.talbot@accenture.com;noori.ali@accenture.com",
+        "sponsor": "guy.r.talbot"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Digital Laboratory Planning"
+      ],
+      "links": {
+        "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

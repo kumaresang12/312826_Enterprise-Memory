@@ -1,0 +1,50 @@
+{
+  "name": "Oracle Banking InterOperability Layer",
+  "slug": "oracle-banking-interoperability-layer",
+  "em_slug": "oracle-banking-interoperability-layer",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "innovations.oracle.accenture.com",
+        "url": "https://innovations.oracle.accenture.com/cloud-developer-portal/view-asset?id=17089"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_w1psu8ft/"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/c7e0d99d-8f7d-462e-9657-c6adf384d2a7",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/c7e0d99d-8f7d-462e-9657-c6adf384d2a7"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Future-ready composability – a unified backbone that supports seamless integration of mergers, new channels, and ecosystem partnerships.",
+    "Accelerated revenue capture – this asset strengthens our proposals by demonstrating pre-built interoperability that’s directly applicable to real-world projects",
+    "Vendor-agnostic flexibility – seamlessly add or replace SaaS/PaaS platforms with minimal re-integration effort, thanks to our support for vendor-specific integration plugins.",
+    "Controlled transformation risk – our interoperability layer enables a phased approach to retiring legacy cores, reducing integration risks across the entire ecosystem architecture."
+  ],
+  "description": {
+    "description": "Oracle Interop Layer – An Accenture Enabler for Composability_x000D_\nA powerful accelerator designed to jumpstart migrations and fast-track modern core transformations. It provides a working chassis with reference architecture and implementation, enabling composable strategies through:_x000D_\n_x000D_\nUse Case Documentation – Key functions, domains, and flow diagrams_x000D_\nArchitecture Principles & Patterns – Including decision records_x000D_\nSolution Blueprints – Detailed for each integration scenario_x000D_\nReusable IaC Foundation – Speeds up chassis deployment_x000D_\nLogging Standards – Tracing, Correlation ID, and OpenTelemetry_x000D_\nCQRS & Caching Strategies – For low latency and resilience_x000D_\nBIAN-Based Data Model – Includes adapters and anticorruption layer_x000D_\nBusiness Dashboards – For metrics and operational insights",
+    "short_description": "A working chassis with reference architecture and implementation, leveraging proven patterns and reusable components to accelerate value delivery, reduce risk, and ensure consistency in composable core banking modernization.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "izabela.castro.lopes@accenture.com",
+    "poc": "angel.g.del.pozo@accenture.com;b.rodrigues.lopes@accenture.com;caio.v.ferreira@accenture.com;fernanda.g.seiffert@accenture.com;jason.e.brown@accenture.com;javier.diaz-maurino@accenture.com;leonardo.piedade@accenture.com;m.a.de.tomas.mures@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "f24cd503-847d-4a76-93e5-551fa949a3b1"
+  }
+}

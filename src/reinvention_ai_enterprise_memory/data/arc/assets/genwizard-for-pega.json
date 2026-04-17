@@ -1,0 +1,41 @@
+{
+  "name": "GenWizard for Pega",
+  "slug": "genwizard-for-pega",
+  "em_slug": "genwizard-for-pega",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_8h7rhn10"
+      }
+    ],
+    "microsite": "https://collections.accenture.com/collections/e718078c-112a-43c3-bfef-1ce9ee1837ee",
+    "product_roadmap": "https://collections.accenture.com/collections/e718078c-112a-43c3-bfef-1ce9ee1837ee"
+  },
+  "client_stories": [],
+  "benefits": [
+    "AI-Enabled App Modernization approach leverages advanced AI technologies to automate and accelerate the analysis of legacy systems. This process helps uncover critical business activities and work processes, which are essential for effective transformations."
+  ],
+  "description": {
+    "description": "The solution automates the discovery phase, minimizing the time and effort needed to identify business requirements and generate essential documentation such as functional descriptions and data entity diagrams. This process is enhanced by Pega GenAI Blueprint, which facilitates the design of new workflows and automations. ",
+    "short_description": "The solution automates the discovery phase, minimizing the time and effort needed to identify business requirements and generate essential documentation such as functional descriptions and data entity diagrams. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "david.h.steuer@accenture.com",
+    "poc": "nidhi.ashok.shetty@accenture.com;shelby.novak@accenture.com;sok-cheng.thea@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "0e16af64-c84f-4176-96c5-bddcf5724a7d"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "name": "End-to-End Scenarios",
+  "slug": "end-to-end-scenarios",
+  "em_slug": "end-to-end-scenarios",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/LandingPage.aspx?type=Acc&l0=Scale&l1=Delivery%20Assets%20&%20Solutions&l2=Process%20Repository"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Confirm end to end processes, solution for localization processes",
+    "Review critical E2E and integrated business scenarios",
+    "Confirm data modeling by understanding the list of data objects and the data flow",
+    "Drive a strong integration across processes and teams.",
+    "Confirm organization design and change measurement"
+  ],
+  "description": {
+    "description": "End to End Scenarios are used as a taxonomy structure to organize Implementation Accelerators (Configuration Guides, Business Sub Process Definitions, Test Scripts etc) while maintaining relationships with Digital Use Cases and  preconfigured solution._x000D_\n_x000D_\nThe scenarios configured in the Reference system are visually depicted via the End-to-End Scenarios and organize the accelerators required to build the solution.",
+    "short_description": "End to End Scenarios are used as a taxonomy structure to organize  Implementation Accelerators (Configuration Guides, Business Sub Process Definitions, Test Scripts etc)_x000D_\n",
+    "use_case": "Showcase bill to cash end to end process detailing each sub-process flow and highlighting decisions which were made during the workshops._x000D_\n_x000D_\nShow Integration application map to confirm cross-workstream alignment on the integration points._x000D_\n"
+  },
+  "contacts": {
+    "owner": "kamal.kant.kapoor@accenture.com",
+    "poc": "archita.sinha@accenture.com;devdutta.r.kekatpure@accenture.com",
+    "sponsor": "deepa.yendigeri"
+  },
+  "solutions": [
+    "industrial-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c5d4a8fa-ddaf-4ad7-a77d-118f5d1bea0c"
+  }
+}

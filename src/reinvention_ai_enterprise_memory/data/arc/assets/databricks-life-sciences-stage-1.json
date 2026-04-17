@@ -1,0 +1,39 @@
+{
+  "name": "Databricks Life Sciences Stage 1",
+  "slug": "databricks-life-sciences-stage-1",
+  "em_slug": "databricks-life-sciences-stage-1",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/fileviewer/53805e69-529a-4b89-a4e4-ac2a44b34b33?pinid=e55d49e8-bb7f-ed11-b142-0a0b3d281f9d"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accelerate research and improve patient outcomes with AI-driven insights."
+  ],
+  "description": {
+    "description": "Version 1.0 marks the debut of Databricks’ comprehensive AI platform tailored for life sciences. This version includes foundational tools and frameworks designed to support data integration, advanced analytics, and AI-driven insights, setting the stage for future enhancements and capabilities.",
+    "short_description": "Version 1.0: The initial launch of Databricks’ AI-driven life sciences platform.",
+    "use_case": "<p><span style=\"color:hsl(0, 0%, 0%);\"><strong>Healthcare – Data and Analytics Platform Build</strong></span></p><p>&nbsp;</p><p><span style=\"color:hsl(0, 0%, 0%);\"><strong>Challenge</strong></span></p><p><span style=\"color:hsl(0, 0%, 0%);\">For a major healthcare provider, all data and analytics needs are not being met by their current enterprise data warehouse platform:</span></p><p><span style=\"color:hsl(0, 0%, 0%);\">• Core (txn) systems have been outsourced to a third party, requiring a new data and analytics platform Differences between the usability and correctness for stakeholders</span></p><p><span style=\"color:hsl(0, 0%, 0%);\">• Lack of understanding of roles and responsibilities between IT and business</span></p><p><span style=\"color:hsl(0, 0%, 0%);\">• Data governance practices and procedures in place are not yielding the expected results</span></p><p>&nbsp;</p><p><span style=\"color:hsl(0, 0%, 0%);\"><strong>Solution</strong></span></p><p><span style=\"color:hsl(0, 0%, 0%);\">Clarity conducted a strategy engagement and recommended a modern data architecture</span></p><p><span style=\"color:hsl(0, 0%, 0%);\">Clarity recommended a phased approach to build out the data lake while enabling the ability to go</span></p><p>&nbsp;</p><p><span style=\"color:hsl(0, 0%, 0%);\"><strong>Outcome</strong></span></p><p><span style=\"color:hsl(0, 0%, 0%);\">The Cloud Architecture and Data Lake Program delivered estimated business benefit at approximately $20MM dollars.vern data before being available through the new data warehouse</span></p>"
+  },
+  "contacts": {
+    "owner": "paul.a.barrett@accenture.com",
+    "poc": "jay.arvin.ricaros@accenture.com;michaela.m.loveres@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "8604ace0-9aab-4ba5-845a-255ba4fcbf10"
+  }
+}

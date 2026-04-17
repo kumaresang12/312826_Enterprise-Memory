@@ -1,0 +1,45 @@
+{
+  "name": "Cutover Activity Plan & Report",
+  "slug": "cutover-activity-plan-report",
+  "em_slug": "cutover-activity-plan-report",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/groups/8794192c-e9ba-47de-9029-d0c0810e1ba8/reports/e34dbc8d-22c9-4d0a-9ceb-d6cc8acedf6e/ReportSection0aba11e91f350221b705?experience=power-bi"
+      },
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:f:/s/CarveOutAssets/EjlKKL1uAWxKggrcY0ErI94BnofbRHy42zuxpuhbHFDO5w?e=vzqeMV"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Synchronized Power BI report with Excel templates for easy connectivity and rapid transition from spreadsheet to collaborative online dashboard",
+    "Robust reporting & tracking capabilities using Power BI throughout the cutover lifecycle",
+    "Accelerated cutover plan preparation with predefined tasks, formatted templates and standardized values"
+  ],
+  "description": {
+    "description": "This Excel template and Power BI report bundle will take your cutover preparation, planning and reporting initiatives to the next level. Designed to expedite the process of constructing & formatting cutover plans, the Excel templates comes with numerous prepopulated activities, formulas, selection lists and formatting rules. Cutover plan creators will only need to populate the most important information, such as planned start/end dates and activity owner(s)/executor(s). Additional columns for more comprehensive descriptions are available and can be utilized in the Power BI report._x000D_\n_x000D_\nThe Power BI report comes prepopulated with pages summarizing key cutover metrics and views, such as activity completion rate vs plan/forecast, overdue activity counts, summaries of activities due to start/end in the next 5 days or next coming weeks. The report is designed to provide not only high-level metrics for senior-management level reporting, but also allows users to drill down into specific areas, workstreams, functions, regions/countries, factories and even individual activity owners/executors. With just a few clicks, users can go from executive level summaries to personalized views. _x000D_\n_x000D_\nThe report makes is easy to identify overdue and/or at-risk activities thanks to a custom RAG status rating algorithm. With a blend of summary visuals and detailed data tables with optional URL links, the report makes it easy to obtain information about cutover activities and provides the means to take immediate action._x000D_\n_x000D_\nTo enable efficient planning, the report provides views of scheduled activities due to start/end in two views: next 5 days and next coming weeks. This allows leadership to identify potential issues and helps prepare for periods of increased workload. The report enables teams to quickly change views from one activity owner/executor to the next to see exactly what has been assigned to each team member.",
+    "short_description": "This asset consists of Excel templates designed to simplify the process of creating a cutover plan and a Power BI report which provides critical insights into cutover execution with metrics such as activity completion, overdue activities, etc.",
+    "use_case": "<p>Carve-out of subsidiary: &nbsp;Use this template to construct applicable cutover plans and enable reporting during the entire carve-out process.&nbsp;</p><p>Major ERP transformations: Monitor the process of transitioning from one ERP system to the next by constructing applicable cutover plans and monitoring progress in the Power BI report.</p>"
+  },
+  "contacts": {
+    "owner": "patryk.ciosmak@accenture.com",
+    "poc": "james.blundell@accenture.com;lauren.samuelson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "e13e2485-7e3a-47cb-a96e-e9b6efa2be22"
+  }
+}

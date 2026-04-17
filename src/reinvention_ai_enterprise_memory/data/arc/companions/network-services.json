@@ -1,0 +1,275 @@
+{
+  "slug": "network-services",
+  "name": "Network Services",
+  "uid": "ca13d35a-36f7-4f68-9597-549ad96e05c1",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/ca13d35a-36f7-4f68-9597-549ad96e05c1/preview-briefcase?mode=reader",
+  "last_modified": "2024-12-10",
+  "journey_title": "Network Asset led Journey",
+  "industries": [
+    "Comms & Media",
+    "Cross Industry"
+  ],
+  "services": [
+    "Consulting",
+    "Technology"
+  ],
+  "offerings": [
+    "Cloud Network Services",
+    "Communications Network Transformation",
+    "Critical Network Services"
+  ],
+  "experts": [
+    "paulo.r.tavares@accenture.com",
+    "andrew.t.costello@accenture.com",
+    "anirudha.joshi@accenture.com",
+    "kevin.e.kapich@accenture.com",
+    "andre.zygielszyper@accenture.com",
+    "gregory.c.reiser@accenture.com",
+    "michele.marrone@accenture.com",
+    "anju.bhagat@accenture.com",
+    "marco.dellarole@accenture.com",
+    "indranil.choudhuri@accenture.com",
+    "marcus.brunner@accenture.com",
+    "hakan.ekmen@accenture.com",
+    "bojan.rakic@accenture.com",
+    "aurelio.nocerino@accenture.com",
+    "adrian.koltermann@accenture.com",
+    "sinan.mandaci@accenture.com",
+    "ian.storer@accenture.com",
+    "sriram.vaithianatha@accenture.com",
+    "nick.a.baird@accenture.com",
+    "christopher.g.seidl@accenture.com",
+    "ivan.tucakovic@accenture.com",
+    "puneet.modi@accenture.com",
+    "aneek.vikram.das@accenture.com",
+    "s.ramamoorthy@accenture.com",
+    "jeffrey.d.burgoon@accenture.com",
+    "ralf.zartenar@accenture.com",
+    "t.yorulmaz@accenture.com",
+    "edward.j.wood@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "timothy.m.hofer@accenture.com",
+    "les.abernethy@accenture.com",
+    "caglar.ekmen@accenture.com",
+    "surendra.ss@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/ca13d35a-36f7-4f68-9597-549ad96e05c1/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Critical Network Services",
+      "url": "https://kxdocuments.accenture.com/contribution/47640374-6b31-423d-bf51-ef1edd28f2ab",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Cloud Network Services",
+      "url": "https://kxdocuments.accenture.com/contribution/47021409-0d9b-4107-994c-13e74dd2bc1e",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Europe 5G and Cloud Networks Studios Stage 0 Deck",
+      "url": "https://kxdocuments.accenture.com/contribution/dd22aa15-4132-4445-9325-126d9fc1db18",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Telco\n5G/ORAN strategy with Accenture Cloud Networks",
+      "url": "https://kxdocuments.accenture.com/contribution/86c21f34-bb61-4b7f-a5ee-bbab2423948b",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "SAP Operational Intelligence",
+      "url": "https://kxdocuments.accenture.com/contribution/0ef097e1-4262-4337-8ea2-6b6bf32df416",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Accenture Innovation Labs powered by Dell Technologies&nbsp;",
+      "url": "https://kxdocuments.accenture.com/contribution/0cdc95ad-00e1-4ebd-86d0-79bbdd6d6795",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Anthos app modernization platform",
+      "url": "https://kxdocuments.accenture.com/contribution/f6dac5ae-a502-46e5-896c-b1d086d5b2f3",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Anthos Hybrid Cloud Solutions Blueprints &amp; Estimators",
+      "url": "https://kxdocuments.accenture.com/contribution/a3a6b45d-fd0f-4f89-85f3-2726cd7a5809",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "AGBG Secure Cloud Foundation",
+      "url": "https://kxdocuments.accenture.com/contribution/58b6286d-1478-40fa-bc04-99ad9f455118",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "ANCON Legacy Data Connector",
+      "url": "https://kxdocuments.accenture.com/contribution/089edc10-beb3-4bb4-88ed-21f63d884c16",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Google workspace estimator Tool",
+      "url": "https://kxdocuments.accenture.com/contribution/bd2910e3-63a1-4549-8326-453562d81eb0",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Zero Trust Strategy &amp; Roadmap",
+      "url": "https://kxdocuments.accenture.com/Contribution/52e98788-06cd-4117-9817-13f6b11faf48",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "User Experience Enterprise Visibility with CISCO ThousandEyes",
+      "url": "https://kxdocuments.accenture.com/contribution/df3729c6-cdf2-4f3e-8b50-b5bb6e17ac1a",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "SASE Diagnostic Calculator",
+      "url": "https://kxdocuments.accenture.com/contribution/38c10381-fc25-4524-b93e-ce8dc8db9cc2",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 4,
+    "by_category": {
+      "Solution Specific Assets": 4
+    },
+    "genai_count": 2,
+    "featured_count": 2
+  },
+  "assets": [
+    {
+      "name": "Cloud Native Automation System (CNAS)",
+      "uid": "de9b66ad-0402-436a-9e68-a059be6d0419",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": true,
+      "offerings": [
+        "Critical Network Services",
+        "Cloud Network Services"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_lmrf2jb0",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/cc29a05b-a986-4165-a0ab-0543cd0a674e"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_lmrf2jb0"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/cc29a05b-a986-4165-a0ab-0543cd0a674e"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bojan.rakic@accenture.com",
+        "poc": "aleksandar.miric@accenture.com;fabio.mammoliti@accenture.com;j.riihijaervi@accenture.com;karim.attia@accenture.com;kumar.k.vikas@accenture.com;luca.valsecchi@accenture.com;mahmoud.i.habib@accenture.com;mojtaba.eshraghi@accenture.com;nithyanandan.pd@accenture.com;paolo.pasqualucci@accenture.com;shiben.das@accenture.com;s.sarita.mishra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Critical Network Services",
+        "Cloud Network Services",
+        "Communications Network Transformation"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_yra6tidi",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "People Value Proposition Outside-In Assessment",
+      "uid": "86af9155-2eb5-4273-8bd3-78f829a7d7c1",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Critical Network Services",
+        "Cloud Network Services",
+        "Communications Network Transformation"
+      ],
+      "links": {
+        "Demo": "https://mediaexchange.accenture.com/media/t/1_yra6tidi",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/contribution/32743d22-42f8-4317-a9b4-f97efb1b2eab"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "lili.duan@accenture.com;s.mohan.udagani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Cloud Network Operator",
+      "uid": "9134f20d-f7e2-4f8b-83eb-7543a1b702c9",
+      "category": "Solution Specific Assets",
+      "sub_category": "Tech - Infra Engineering",
+      "is_featured": true,
+      "offerings": [
+        "Critical Network Services",
+        "Cloud Network Services",
+        "Communications Network Transformation"
+      ],
+      "links": {
+        "Cloud Network Operator Demo": "https://kxdocuments.accenture.com/contribution/d747f728-cd4b-477a-91e2-31808ffc1f9c",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/95db8a00-3164-485f-b817-61c0194fb60e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_abh3ofu6"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/95db8a00-3164-485f-b817-61c0194fb60e"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "vahagn.madatyan@accenture.com",
+        "poc": "phylicia.mcfaddin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

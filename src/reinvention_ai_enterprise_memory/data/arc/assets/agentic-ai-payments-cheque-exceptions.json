@@ -1,0 +1,42 @@
+{
+  "name": "Agentic AI Payments Cheque Exceptions",
+  "slug": "agentic-ai-payments-cheque-exceptions",
+  "em_slug": "agentic-ai-payments-cheque-exceptions",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/Two2/Shared Documents/General/../../../../:p:/r/sites/PaymentsAsset-SanctionsScreeningUsecase/_layouts/15/Doc2.aspx?action=edit&sourcedoc=%7B75ae4abd-319f-4683-9664-3f72ebbf0290%7D&wdOrigin=TEAMS-MAGLEV.teamsSdk_ns.rwc&wdExp=TEAMS-TREATMENT&wdhostclicktime=1756450282867&web=1"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/sites/Two2/Shared Documents/General/../../../../:p:/r/sites/PaymentsAsset-SanctionsScreeningUsecase/_layouts/15/Doc2.aspx?action=edit&sourcedoc=%7B75ae4abd-319f-4683-9664-3f72ebbf0290%7D&wdOrigin=TEAMS-MAGLEV.teamsSdk_ns.rwc&wdExp=TEAMS-TREATMENT&wdhostclicktime=1756450282867&web=1"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Better performance in terms of lower escalation rate and improved accuracy (1% Erroneous Cases | 1% escalation cases )",
+    "Decrease in time taken per case by the Checker user",
+    "Improve time to completion for Cheque exception process (Validation time reduced by 70%)"
+  ],
+  "description": {
+    "description": "The optimized Cheque Exception process leverages Agentic AI bots to automatically access data, screen cheque exceptions, and verify technical accuracy, updating only mismatched details in the system. ",
+    "short_description": "Agentic AI solutions streamline Cheque Exception processes by automating manual verification, data entry, compliance checks, anomaly detection, and secure transactions. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "dhruv.salhotra@accenture.com",
+    "poc": "ankit.suneja@accenture.com;a.shiravadekar@accenture.com;mayur.b.singhal@accenture.com;suman.a.sharma@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "6d00cdb8-1801-425c-a897-788792b38064"
+  }
+}

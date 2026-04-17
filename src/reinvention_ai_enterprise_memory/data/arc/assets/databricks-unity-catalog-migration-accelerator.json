@@ -1,0 +1,41 @@
+{
+  "name": "Databricks Unity Catalog Migration Accelerator",
+  "slug": "databricks-unity-catalog-migration-accelerator",
+  "em_slug": "databricks-unity-catalog-migration-accelerator",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_u3msauwz"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/1647e929-3e06-436b-a7ff-abe6de7365b8",
+    "additional_docs": "https://ts.accenture.com/:f:/r/sites/ATTDatabricksUnityCatalogAdoption/Shared%20Documents/General/AIP%20Team%20Docs/Code_Backup?csf=1&web=1&e=CqeU6g"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Migration and view scripts improve speed by 80%, automated validation ensures accuracy, and workflows are 95% faster. Self-service tools streamline Databricks provisioning, Unity Catalog, and RBAC automation."
+  ],
+  "description": {
+    "description": "This version of the Databricks Unity Catalog Migration Accelerator automates the migration from traditional Databricks workspaces to Unity Catalog, saving time, reducing errors, and ensuring a smooth transition.",
+    "short_description": "This version of the Databricks Unity Catalog Migration Accelerator automates the migration from traditional Databricks workspaces to Unity Catalog, saving time, reducing errors, and ensuring a smooth transition.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "vijay.hiremath@accenture.com",
+    "poc": "daniel.tri.nguyen@accenture.com;jay.arvin.ricaros@accenture.com;s.bx.chakraborty@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "6fc0b919-c910-4bcc-88e0-05a5efb45d39"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Accenture Permission Manager",
+  "slug": "accenture-permission-manager",
+  "em_slug": "accenture-permission-manager",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/Contribution/046eff6b-5635-44b5-91eb-104719ba2cb1",
+    "product_roadmap": "https://kxdocuments.accenture.com/Contribution/19834086-0b63-40c8-b58c-8798469e81bf"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhances system performance: Better management of system performance when introducing new groups and roles.",
+    "Easy to use: RBP admins have the necessary information at their fingertips to effectively troubleshoot RBP-related issues and easily manage RBPs.",
+    "Avoids over-permissioning: Reduce the risk from human errors to ease permission complexity.",
+    "Saves time: Eases the RBP troubleshoot and maintenance process",
+    "Single source: The unified toolset enhances transparency, eliminates manual dependencies and the need to maintain different tools to update RBP’s in multiple places (e.g. RBP workbook and within SAP SuccessFactors)."
+  ],
+  "description": {
+    "description": "Accenture Permission Assistant streamlines SAP SuccessFactors permission management by improving transparency, providing a unified tool set, and simplifying Role-Based Permission (RBP) maintenance. It is built on four core pillars: RBP Visualization, Assistant, Comparison and Monitoring._x000D_\nVisualization provides a clear overview of the current RBP configuration, helping users easily understand and navigate their permission structure. The Permission Assistant enables users to efficiently maintain and correct RBPs. The comparison feature helps to analyze the changes between two RBP workbooks. RBP Monitoring offers a dedicated dashboard for continuous compliance tracking of the permission setup.",
+    "short_description": "Accenture Permission Assistant streamlines SAP SuccessFactors permission management by improving transparency, providing a unified tool set, and simplifying Role-Based Permission (RBP) maintenance. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "silvia.struemper@accenture.com",
+    "poc": "damla.bulut@accenture.com;victoria.fellhauer@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "b441ab60-798c-4fe8-959b-843934221082"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "name": "Functional Twin",
+  "slug": "functional-twin",
+  "em_slug": "functional-twin",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "myoffice.accenture.com",
+        "url": "https://myoffice.accenture.com/:v:/g/personal/carla_velasco_accenture_com/Eev4WZL8dkxHkgrrpUIAR44BNQozaKL3RvWrOiMiE_xUkQ?e=uxtYJD"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhanced time to production",
+    "Accelerated engineering process",
+    "Increased sustainability due to parameter optimization and less waste production",
+    "System integration optimization",
+    "Risk mitigation by design change simulation",
+    "Cost savings",
+    "Increased operational efficiency",
+    "Increased product quality",
+    "Flexibility for product line configuration"
+  ],
+  "description": {
+    "description": "Since the twin can be controlled by the control software of the physical manufacturing line and allows bi-directional communication, the system can be tested and operators can be trained even before the physical system is set-up, which reduces time to production, downtimes, risks and costs significantly._x000D_\n",
+    "short_description": "The twin can be controlled by the control software of the physical manufacturing line and allows bi-directional communication.",
+    "use_case": "<ul><li>AI and ML integration</li><li>Remote collaboration</li><li>Scalable extension (eg. vision/ control alg.)</li></ul>"
+  },
+  "contacts": {
+    "owner": "lucas.kempe@accenture.com",
+    "poc": "aarti.shesh@accenture.com;anja.delfabbro@accenture.com;jana.roerup@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "afb85d43-3503-42ec-9d0f-8a8817e7ed4c"
+  }
+}

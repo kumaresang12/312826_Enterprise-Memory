@@ -28,6 +28,11 @@ data:
   MINIO_USE_SSL: 'false'
   MINIO_BUCKET_DOCUMENTS: 'enterprise-memory-documents'
   MINIO_BUCKET_EMBEDDINGS: 'enterprise-memory-embeddings'
+  # External MinIO endpoint for presigned URLs (accessible outside the cluster)
+  MINIO_EXTERNAL_ENDPOINT: ${MINIO_EXTERNAL_ENDPOINT}
+  MINIO_EXTERNAL_USE_SSL: 'true'
+  # Region must match what MinIO/S3 uses (avoids network call for region discovery)
+  MINIO_REGION: ${MINIO_REGION}
 
   # Milvus
   #MILVUS_URL: ${MILVUS_URL}
@@ -57,6 +62,8 @@ data:
   REDIS_PORT: '6379'
   REDIS_DB: '0'
   REDIS_SSL: 'false'
+  CACHE_ENABLED: 'true'
+  CACHE_TTL_SECONDS: '3600' 
 
   # #Keycloak
   KEYCLOAK_URL: '${KEYCLOAK_URL}'

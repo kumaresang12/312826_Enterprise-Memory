@@ -1,0 +1,37 @@
+{
+  "name": "Apigee - Modernization Accelerators",
+  "slug": "apigee-modernization-accelerators",
+  "em_slug": "apigee-modernization-accelerators",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:p:/r/sites/AGBGIndustrySolutions/Shared%20Documents/AGBG%20Horizontal%20Offerings/Apigee%20-%20Modernization%20Accelerators/GTM%20Deck%20-%20Accenture%20API%20Migration%20Asset_DRAFT%20V2.pptx?d=w15521a5dad3045d79eba55305e40b6d9&csf=1&web=1&e=52rzbJ"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Migrate and modernize the legacy Apigee implementations to the new Apigee X and Apigee Hybrid versions._x000D_\nAccenture API Proxy migration asset is focused on migrating proxies and shared flows from legacy Apigee platforms such as Apigee Edge SaaS and Apigee OPDK to Apigee X or Apigee Hybrid platform. The key objective of the asset is to enable clients migrate proxies and associated resources.",
+    "short_description": "Accenture API Proxy migration asset is focused on modernizing the legacy Apigee Edge and OPKD implementations to modern Apigee X and Apigee Hybrid implementations.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "kaustubh.patil@accenture.com",
+    "poc": "dhaval.bongale@accenture.com;jyoti.biswas@accenture.com;prateek.kakkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "35224b58-3525-431f-9a6c-7d5971fef39b"
+  }
+}

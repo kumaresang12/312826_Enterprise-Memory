@@ -1,0 +1,44 @@
+{
+  "name": "Capital Projects Metaverse Demo",
+  "slug": "capital-projects-metaverse-demo",
+  "em_slug": "capital-projects-metaverse-demo",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_0vvslo0c"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Rehearsal of maintenance activities",
+    "De-risking the schedule of activities by identifying potential blockers and resolving them in advance",
+    "Provides an art-of-the-possible view of potential for visualization of different scenarios",
+    "Simulate and de-risk early project decision making",
+    "Collaboration between contractors ensures that schedule activities are aligned for",
+    "Simplified physical commissioning processes"
+  ],
+  "description": {
+    "description": "Demo featuring art of the possible for build rehearsal for capital projects leveraging the metaverse.",
+    "short_description": "Demo of the Capital Projects Metaverse Demo for build rehearsal.",
+    "use_case": "<p>Displaying art of the possible for potential pain points eg:</p><ul><li><span style=\"color:black;\">Concept design decisions and schedule baseline are prepared with minimal context of a location</span></li><li><span style=\"color:black;\">Many tiers of contractors working in silos. Schedules and logistics plans unaligned</span></li><li><span style=\"color:black;\">Many blockers identified too late and cause construction delays</span></li><li><span style=\"color:black;\">No mechanism to predict which assets may fail during commissioning or maintenance</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "daria.chetverikova@accenture.com",
+    "poc": "rupert.a.dunlop@accenture.com",
+    "sponsor": "pooja.sanghvi"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "67cfc80c-3cd0-4127-9037-3d348029c655"
+  }
+}

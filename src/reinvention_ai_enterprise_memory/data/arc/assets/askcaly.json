@@ -1,0 +1,48 @@
+{
+  "name": "AskCaly",
+  "slug": "askcaly",
+  "em_slug": "askcaly",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "fsplatformsaccenture.symphony.com",
+        "url": "https://fsplatformsaccenture.symphony.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "myindustry.accenture.com",
+        "url": "https://myindustry.accenture.com/Industries/CapitalMarkets/InvestmentBanking/EcoSystemPartners/Calypso?sc=lob"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accenture’s Post trade Settlement - Virtual Agent (AskCaly) is a fully automated, interactive bot solution powered by Symphony chat. Built on top of the secure inter-firm communications platform, it is oriented to solve settlement flow challenges experience by both Business and IT users."
+  ],
+  "description": {
+    "description": "An AI and NPL driven Robot that benifits, new learners in Calypso, Operation users, business users to interact with the Bot through chat and get support during problem solving process.",
+    "short_description": "An AI and NPL driven Robot that benifits, new learners in Calypso, Operation users, business users to interact with the Bot through chat and get support during problem solving process.",
+    "use_case": "Interact with Calypso via the bot rather than native Calypso interface_x000D_\nCreates a virtual “room” for a problem resolution putting all stakeholders “around the table” in a reduced time laps_x000D_\nAdapts “AskCaly” to the CIB or AM Clients which would use the bot for minor issues resolution or information research rather than soliciting BO staff_x000D_\n"
+  },
+  "contacts": {
+    "owner": "g.r.chandrasekaran@accenture.com",
+    "poc": "janani.kanagaraj@accenture.com;k.kumar.jain@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "capital-markets-trading-technology-modernization",
+    "middle-and-back-office-transformation-for-capital-markets"
+  ],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "0c967a40-b69e-4614-8fcf-9e0dac2129b4"
+  }
+}

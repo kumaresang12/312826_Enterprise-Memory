@@ -1,0 +1,58 @@
+{
+  "name": "Connected Ports",
+  "slug": "connected-ports",
+  "em_slug": "connected-ports",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_hx1rmkes/83101961"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/5a6a9422-8524-418e-b80a-c2d722210b41",
+    "additional_docs": "https://mediaexchange.accenture.com/media/t/1_8650oxw1"
+  },
+  "client_stories": [
+    {
+      "client_name": "Tides of Change",
+      "title": "Indonesia Ports Corporation (IPC)",
+      "description": "IPC partnered with Accenture to create a digital port strategy using IoT sensors on tugboats and cranes. The Connected Ports solution integrates real-time data into a unified dashboard, improving efficiency, customer collaboration, and service delivery. It also enabled IPC to launch new services and unlock revenue streams.",
+      "url": "https://kxdocuments.accenture.com/contribution/629236e6-d984-4dd3-a89c-9dff946cf873"
+    }
+  ],
+  "benefits": [
+    "Reduce vessel waiting time - by enabling vessels to spend less time in the port, port operators can benefit from additional capacity",
+    "Enhance operational efficiency - by integrating PLC and sensor data to reduce equipment idle time and energy usage",
+    "Better workforce efficiency - Improve productivity through the dynamic reallocation of work orders through location-based analytics.",
+    "Reduce equipment downtime - by detecting potential issues before causing risks or issues",
+    "Increase Gross Moves Per Hour (GMPH) - through effective planning of the berthing space, status of  equipment and weather conditions.",
+    "Improve inventory optimisation - combine weight/height detection sensors with forecast based analytics to set-up condition based automatic spare part ordering",
+    "Increase TEU moves - understand operations and gain in container movement efficiency.",
+    "Reduce equipment secondary failure - through early detection and condition based maintenance"
+  ],
+  "description": {
+    "description": "Connected Ports is a cloud-based dashboard for clients at marine container ports, including port terminal operators, port authorities and port owners. The platform combines data from existing Ports Terminal operating systems, a broad range of inputs from IoT sensors and analytics capabilities into a integrated command center, accessible anywhere. _x000D_\n_x000D_\nWith Connected Ports, operators can streamline port operations, reduce congestion, improve productivity and increase worker safety; technicians can monitor and track performance of equipment, identify equipment anomalies and provide a faster response time in case of breakdown; terminal operators can identify idle equipment, improve equipment utilisation, reduce unnecessary equipment runtime and track sustainability by monitoring the energy usage of individual equipment and assets._x000D_\n_x000D_\nConnected Ports allows users to measure, monitor and understand operational KPIs, leading to actionable insights and improved port performance.  ",
+    "short_description": "Connected Ports provides container port terminal businesses with single point access to analytics across multiple data sources, enabling optimized operations, improved equipment utilization, dynamic planning and better operational visibility. ",
+    "use_case": "<ul><li>Equipment turnaround management</li><li>In port congestion management</li><li>Dynamic planning</li><li>Worker productivity initiatives</li></ul>"
+  },
+  "contacts": {
+    "owner": "jorien.kerstens@accenture.com",
+    "poc": "daniel.melkin@accenture.com;lisa.stock@accenture.com;prasanna.ellanti@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "autonomous-fulfillment",
+    "critical-public-infrastructure-solutions"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "9ad73bc1-e088-4f5f-b47a-18bb02c5ed24"
+  }
+}

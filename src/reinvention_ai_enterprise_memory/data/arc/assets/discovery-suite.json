@@ -1,0 +1,41 @@
+{
+  "name": "Discovery Suite",
+  "slug": "discovery-suite",
+  "em_slug": "discovery-suite",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ohyd1t68"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Get approach and available paths for successful cloud journey"
+  ],
+  "description": {
+    "description": "Accenture Middleware Discovery Suite helps to Discover, Assess the application landscape and application code of IBM Middleware workloads in an automated and consistent way. It performs L1, L2 assessments by reading Customer’s input data, Source code & provides dispositions and recommendation on Application landscape. It also describes the complexity, different levels of inspection, along with deprecated features & best practices to be followed.",
+    "short_description": "Discovery & Assess the Application Landscape to understand migration Complexity and define Application Modernization path ",
+    "use_case": "Client would like to move to Cloud journey, but  have different types of middleware complex workloads, critical applications, so before migration how can they ensure that their system would not break anything also would like to know,_x000D_\nWhat could be the risk while modernizing the workload?_x000D_\nWhat is the right approach to migrate?_x000D_\nHow can I get the recommendations?_x000D_\nHow do I get the right inventory?_x000D_\nHow would I check whether any code remediations are required?"
+  },
+  "contacts": {
+    "owner": "sanjeev.jaiswal@accenture.com",
+    "poc": "gaurav.vig@accenture.com;maiby.kunjachan@accenture.com",
+    "sponsor": "shylaja.shivaram"
+  },
+  "solutions": [
+    "managed-services-for-applications-run-to-new"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "fc54f653-c3f8-499a-84d9-8a2229dbae0e"
+  }
+}

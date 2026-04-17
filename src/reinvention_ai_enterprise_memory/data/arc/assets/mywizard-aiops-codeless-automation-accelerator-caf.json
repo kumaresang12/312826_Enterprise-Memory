@@ -1,0 +1,50 @@
+{
+  "name": "myWizard AiOps Codeless Automation Accelerator (CAF)",
+  "slug": "mywizard-aiops-codeless-automation-accelerator-caf",
+  "em_slug": "mywizard-aiops-codeless-automation-accelerator-caf",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizardsd.accenture.com",
+        "url": "https://genwizardsd.accenture.com/appstore/portfolio-items/codeless-test-automation-suite-ctas/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "genwizardsd.accenture.com",
+        "url": "https://genwizardsd.accenture.com/appstore/portfolio-items/codeless-test-automation-suite-ctas/"
+      }
+    ],
+    "microsite": "https://www.accenture.com/au-en/services/technology/codeless-automation-accelerator"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Build agility",
+    "Achieve 90% lower core execution effort and costs through DevOps integration",
+    "Go codeless",
+    "Position as a NEW IT testing provider",
+    "Experience the power of insights"
+  ],
+  "description": {
+    "description": "With our Codeless Test Automation Suite, which ensures “automation for everyone, achieved by configuration”.",
+    "short_description": "With our Codeless Test Automation Suite, which ensures “automation for everyone, achieved by configuration”.",
+    "use_case": "Top Government Client – Angular  / Salesforce Automation journey_x000D_\nWhy - _x000D_\nRepeatable, consistent, fast testing underpins responsive, agile delivery._x000D_\nPain points exist relating to inconsistent outcomes in multiple environments driven by non-systematic testing resulting from time constraints and reliance on undocumented knowledge._x000D_\nRepeatable, consistent, fast testing underpins responsive, agile delivery._x000D_\nPain points exist relating to inconsistent outcomes in multiple environments driven by non-systematic testing resulting from time constraints and reliance on undocumented knowledge._x000D_\nWhat -_x000D_\nImplement a low-code automated testing accelerator for MyServices.  _x000D_\nFocus on shakedown testing first (for consistent environments), then on functional regression testing (empower developers to identify regression issues early – shift left)._x000D_\nImprove setup and execution time see metrics at left._x000D_\nAllow testers to focus on additional value adding activities (test coverage of identified risks, root cause analysis, test suite updates, test more often)._x000D_\nHow - _x000D_\nCustomise an Accenture accelerator (called Codeless Automation Accelerator, developed over 3 years and matured across 10 clients) to align to the Services Australia environment._x000D_\nMigrate test scripts to low-code framework (testers can write tests without becoming developers)._x000D_\nAutomated tests delivered from sprint 1 using the accelerator._x000D_\n"
+  },
+  "contacts": {
+    "owner": "dann.mendis@accenture.com",
+    "poc": "akhil.manikandan@accenture.com;asha.a.krishna@accenture.com;pranav.x.chamoli@accenture.com;rumesh.vidanagamage@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "b066b325-fd51-47d0-b9ca-30869d3029a2"
+  }
+}

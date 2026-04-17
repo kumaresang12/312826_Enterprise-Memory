@@ -1,0 +1,47 @@
+{
+  "name": "Connected Solutions - Process to Design Agent",
+  "slug": "connected-solutions-process-to-design-agent",
+  "em_slug": "connected-solutions-process-to-design-agent",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard.accenture.com",
+        "url": "https://genwizard.accenture.com/marketplace/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_x6n7z9qs"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Standardized business process to design deliverables - Agent to define client/business hierarchy and follow moderation to generate corresponding user stories",
+    "Approved/Moderated user stories will further be handed over to deliver seamless functional/technical design documents.",
+    "It also aims at readucing the human in loop as the agent takes care of initial quality assessment before a final deliverable is."
+  ],
+  "description": {
+    "description": "This Process to Design Agent expertly guides users through the structured creation of end-to-end design deliverables within Connected Solutions, strictly following defined workflows and data formats. It orchestrates the generation of Business Process Hierarchies, User Stories, Functional Design Documents, and Technical Design Documents by managing demography inputs, file validations, and sequential use case flows. The agent enforces strict scope limitations, interaction controls, and stepwise confirmations, ensuring only authorized and correctly formatted data is processed. By integrating multiple generation stages with Human-in-the-Loop validation, it delivers a comprehensive, seamless, and accurate business process to design documents lifecycle aligned with organizational standards.",
+    "short_description": "Agent to identify Business processes and proceed forward to generation of user stories, functional/technical design documents",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "deepa.yendigeri@accenture.com",
+    "poc": "mani.r.yechuri@accenture.com;manisha.divekar@accenture.com;r.shanmugasundaram@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "198f9041-2341-4a15-97aa-a39fdb8362b4"
+  }
+}

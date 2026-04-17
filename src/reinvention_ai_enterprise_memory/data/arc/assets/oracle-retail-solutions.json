@@ -1,0 +1,49 @@
+{
+  "name": "Oracle Retail Solutions",
+  "slug": "oracle-retail-solutions",
+  "em_slug": "oracle-retail-solutions",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/hierarchyv2.aspx?segmentid=20098&techid=10004&view=Non-PH&nodeno=08"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_l90vg854"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Overlaid assets to give an edge with customizations and bring out the true nature of omni channel business along with other financial benefits",
+    "Cut short implementation timeline by 40% and increase savings on cost by 25%",
+    "Provides key strategic and competitive advantages by optimizing key finance and retail functions, delivering insightful analysis to drive business forward"
+  ],
+  "description": {
+    "description": "This comprehensive solution, enriched with data, serves as a one-stop-shop for showcasing, designing solutions, and providing demos tailored for retail clients. It brings the retail experience to life through Oracle retail applications, emphasizing intuitiveness with persona-based screens and analytics. These components vividly illustrate end-to-end scenarios within a retail landscape, making it a versatile tool for effective communication, solution development, and client engagement.",
+    "short_description": "An ecosystem, harmonizes various applications, enabling seamless data sharing and transaction execution in alignment with standard retail business processes, helping Accenture demonstrate synergies between their assets and Oracle retail in real-time.",
+    "use_case": "<p>This asset is designed to enhance the efficiency of Oracle Retail application implementation by providing pre-configured data sets, detailed documentation, automated test scripts, and tested integration touch points. The ultimate goal is to minimize manual efforts, accelerate project timelines, and deliver cost savings for retailers.</p><p>1. Data Sets, Data Conversion:&nbsp; Sample data sets catering for different industry retailer (e.g. Grocery, Fashion, Convenience) is readily available for use. Documentation detailing data setup and data migration available to reduce analysis time.</p><p>2. Data Integration:&nbsp; Documentation detailing the Integration touch points between various retail applications (MFCS, XSTORE, XOCS) for various functionality e.g. Foundation, transaction etc.</p><p>3. Use Cases:&nbsp; Test Scripts for various retail application (MFCS, XOCS, XSTORE) is readily available. Test scripts are also automated with TOSCA tool and help to reduce manual testing effort and test cycles effort.</p><p>Key Benefits:&nbsp;</p><p>1. Rapid data setup&nbsp;<br>2. Reusable scripts generate test data for UAT/SIT. Perform automation testing of retail application without manual intervention.<br>3. Tested integration touch points and configuration across various retail applications</p>"
+  },
+  "contacts": {
+    "owner": "aarti.a.iyer@accenture.com",
+    "poc": "bonthu.hemanth.kumar@accenture.com;rishikesh.b.tanpure@accenture.com;vishal.mangrulkar@accenture.com;vishnu.h.kumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "f423ea2b-3ebc-4114-8677-6a069dc5f838"
+  }
+}

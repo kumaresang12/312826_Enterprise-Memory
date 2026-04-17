@@ -1,0 +1,39 @@
+{
+  "name": "Pre-Configured Anaplan Application for Workforce Planning",
+  "slug": "pre-configured-anaplan-application-for-workforce-planning",
+  "em_slug": "pre-configured-anaplan-application-for-workforce-planning",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "us1a.app.anaplan.com",
+        "url": "https://us1a.app.anaplan.com/a/apps/app/b7669a3b-bbca-46e1-a8b1-5df3583a7d4f"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Provide complete transparency into your headcount and costs._x000D_\nAlign workforce planning with business strategy and budget._x000D_\nPerform “what-if” analyses and assess the impact of changes._x000D_\nPivot workforce plans quickly and effectively._x000D_\nProvide early guidance for recruitment and closing skills gaps."
+  ],
+  "description": {
+    "description": "Anaplan for Workforce Planning, HR and business leaders gain an accurate picture of organization’s headcount and workforce gaps. They can leverage cost models and “what-if” scenarios to determine optimal workforce plans that deliver on business strategy.",
+    "short_description": "Workforce Planning Develop a dynamic workforce blueprint that enables Client to successfully align and execute on their business strategies and operations. Drive cross-functional collaboration for improved talent and business decisions.",
+    "use_case": "<p>Provide complete transparency into your headcount and costs.<br>Align workforce planning with business strategy and budget.<br>Perform “what-if” analyses and assess the impact of changes.<br>Pivot workforce plans quickly and effectively.<br>Provide early guidance for recruitment and closing skills gaps.</p>"
+  },
+  "contacts": {
+    "owner": "rohit.narayan.bhanu@accenture.com",
+    "poc": "nirakar.mishra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "aa87e036-09cd-455e-a440-b5f7111ecf4b"
+  }
+}

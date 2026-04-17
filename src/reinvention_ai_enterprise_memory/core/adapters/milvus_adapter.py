@@ -624,6 +624,7 @@ class MilvusAdapter:
                 "text",
                 "metadata",
                 "created_at",
+                "dense_vector",  # Include embeddings for semantic deduplication
             ]
             if has_document_id_field:
                 output_fields.append("document_id")
@@ -697,6 +698,7 @@ class MilvusAdapter:
                         "metadata": entity.get('metadata'),
                         "version": result_version,
                         "project_id": entity.get('project_id') if is_project_collection else None,
+                        "embedding": entity.get('dense_vector'),  # Include embedding for deduplication
                     })
             
             # Filter to latest versions if no specific version requested.

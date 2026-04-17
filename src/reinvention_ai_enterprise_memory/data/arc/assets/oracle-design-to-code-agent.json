@@ -1,0 +1,48 @@
+{
+  "name": "Oracle Design to Code Agent",
+  "slug": "oracle-design-to-code-agent",
+  "em_slug": "oracle-design-to-code-agent",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard.accenture.com",
+        "url": "https://genwizard.accenture.com/marketplace/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_qo91dm9b"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Document Driven Development - Creates code directly from design document",
+    "Automated Code Generation - Reduces manual coding effort",
+    "Improve developer productivity - Aids developer to focus on design and problem solving",
+    "Aids speed up the delivery - Reduces delivery timelines."
+  ],
+  "description": {
+    "description": "The Code Generating Agent transforms technical specifications into source code. It analyzes input artifacts such as design documents and produces optimized, maintainable code. The agent supports basic validation and accelerates development while reducing manual coding effort and errors.",
+    "short_description": "Agent that generates code based on the requirement including technical design document.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "deepa.yendigeri@accenture.com",
+    "poc": "mani.r.yechuri@accenture.com;manisha.divekar@accenture.com;saipriya.mangalore@accenture.com;varsha.x.verma@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "c3d298d1-b3af-40c1-ba41-8dd789fc44d9"
+  }
+}

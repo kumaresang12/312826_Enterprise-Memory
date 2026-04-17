@@ -1,0 +1,44 @@
+{
+  "name": "FinForge - GitHub for FS Engineers",
+  "slug": "finforge-github-for-fs-engineers",
+  "em_slug": "finforge-github-for-fs-engineers",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "finforge-developermarketplace.accenture.com",
+        "url": "https://finforge-developermarketplace.accenture.com/"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhance Security and Compliance: The portal's focus on security and compliance with FS regulations (such as BIAN, PSD2, GDPR) would be a key selling point, ensuring that applications built with FinForge comply with industry standards",
+    "Reduce Development Costs: Market proven modules eliminate the need for financial institutions to build everything from scratch, leading to reduced tech debt and errors",
+    "Improve Quality and Reliability: Standardized reusable packaged business components contribute to higher quality and more reliable applications, mitigating errors and risks",
+    "Faster Time to market: By providing readily available artifacts, FinForge facilitates faster development of new financial applications, reducing time-to-market"
+  ],
+  "description": {
+    "description": "FinForge is an enterprise FS knowledge base designed for scalability, security, and compliance with banking regulations to support efficient and scalable application development while aligning with industry standards such as BIAN, PSD2, ISO 20022. It enables artefact library to harvest our IP software in a modularized way with domain façade to reuse code. It includes platform-compatible libraries aligned with industry standards, code conversion capabilities using GenAI models, real-time recommendations, and a built-in catalog for solution reuse. Engineering automation further enhances developer efficiency, collaboration, thriving culture of innovation with ecosystems, and resilience for hyper-accelerated time to market.",
+    "short_description": "FinForge is a comprehensive business and code library offering an extensive suite of pre-written, thoroughly tested business modules and code tailored for financial services applications.",
+    "use_case": "<p>DevEx Console:</p><ol><li>Saves time and effort by gaining real-time insights into project health and performance through user-friendly dashboards.&nbsp;</li><li>Standardized tools and pipelines streamline deployments, ensuring consistency and security for DevOps and Security engineers.&nbsp;</li><li>Developers gain increased productivity and control with the self-service IDP, reducing infrastructure management burden.&nbsp;</li><li>Secure multi-cloud development leverages generative AI for faster and more secure application development across clouds.&nbsp;</li><li>Flexible deployments and scalable infrastructure are achieved with automated provisioning and IaC templates across diverse cloud environments.&nbsp;</li><li>Pre-built CI/CD pipelines and reusable technology stacks significantly accelerate application time-to-market.&nbsp;</li></ol><p>DevEx Platform:</p><ol><li>Granular role-based access controls and optimized team structures enhance security and collaboration, fostering a productive work environment.</li><li>Integration with open-source tools and custom pipelines helps in tailoring the DevOps adoption strategy, driving operational efficiency.</li><li>The DevXOps platform provides a unified view of pipelines, repositories, and DORA metrics, enabling stakeholders to make informed, data-driven decisions.</li><li>Real-time insights into cloud costs inform resource allocation, leading to significant cost savings.</li><li>Automated Helm chart creation minimizes errors and reduces the developer workload, streamlining application deployment.</li><li>Integration with monitoring tools like Grafana and Weave Scope facilitates comprehensive oversight of pipelines, clusters, infrastructure, and applications, ensuring smooth operations.</li></ol>"
+  },
+  "contacts": {
+    "owner": "rajeev.d.nair@accenture.com",
+    "poc": "ravindra.kabbinale@accenture.com;varun.h.singh@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "commercial-corporate-banking-transformation"
+  ],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "de437429-6f0d-4b8e-9996-9c0db4439fd8"
+  }
+}

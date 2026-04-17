@@ -1,0 +1,43 @@
+{
+  "name": "SAP BTP Intelligent Technologies",
+  "slug": "sap-btp-intelligent-technologies",
+  "em_slug": "sap-btp-intelligent-technologies",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "liquidsap-c9a39d1e5.dispatcher.ap1.hana.ondemand.com",
+        "url": "https://liquidsap-c9a39d1e5.dispatcher.ap1.hana.ondemand.com/index.html"
+      }
+    ],
+    "microsite": "https://myconcerto.accenture.com/portals/core/Pages/LandingPage.aspx?type=Acc&l0=create&l1=Intelligent%20Enterprise%20Solutions&l2=Business%20Technology%20Platform"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Bring Industry, Innovation and Intelligence together and deliver applications that generate actionable insights to amplify business results for organizations",
+    "Clean Core to lower maintenance and accelerate innovation"
+  ],
+  "description": {
+    "description": "Unlock the value in your business applications through Intelligent Technologies, to innovate across industries and business functions including with finance, supply chain, sales and customer service, talent and HR and more. _x000D_\n",
+    "short_description": "Business Technology Platform augment human capital to deliver value with digital solutions, intelligent capabilities and deep industry expertise. It leverage emerging technologies such as AI/ML, blockchain, automation, digital, and cloud that are rea",
+    "use_case": "Chat bot-based SAP BTP application for HR Queries_x000D_\nSAC Dashboard for AP Analytical view and optimization_x000D_\nSAC Dashboard  for Custom Financial closing cockpit_x000D_\nAutomation to process Invoice, treat exceptions and route automatically to different stakeholders_x000D_\nTo monitor iDoc and automate corrective actions_x000D_\nThe app is designed to capture inspection lot results and provide data visualization for point of failure with drill down details for Equipment._x000D_\n_x000D_\n"
+  },
+  "contacts": {
+    "owner": "kamal.kant.kapoor@accenture.com",
+    "poc": "aditya.narayan@accenture.com;ameya.khanvilkar@accenture.com;deepika.bhaskar@accenture.com;p.x.hariharan@accenture.com",
+    "sponsor": "anil.vohra"
+  },
+  "solutions": [
+    "finance-platform-transformation"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "a3592ac0-15ad-4e8e-acfb-85fce3366f59"
+  }
+}

@@ -1,0 +1,520 @@
+{
+  "slug": "frontline-workforce-management-for-retail",
+  "name": "Frontline Workforce Management for Retail",
+  "uid": "d50f4296-7a9c-44ef-a8b0-4de475ea5cde",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/d50f4296-7a9c-44ef-a8b0-4de475ea5cde/preview-briefcase?mode=reader",
+  "last_modified": "2023-12-08",
+  "journey_title": "Distributed Workforce Management Asset-led Journey",
+  "industries": [
+    "Cross Industry",
+    "Retail"
+  ],
+  "services": [
+    "Consulting",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "The Experience",
+    "The Talent",
+    "The Tools",
+    "The Work"
+  ],
+  "experts": [
+    "heather.lee@accenture.com",
+    "meredith.belman@accenture.com",
+    "phil.hamburg@accenture.com",
+    "meg.deedy@accenture.com",
+    "russell.c.mctyre@accenture.com",
+    "madison.cooke@accenture.com",
+    "philippa.trenaman@accenture.com",
+    "sean.stuber@accenture.com",
+    "hernandez.silvia@accenture.com",
+    "darren.y.chong@accenture.com",
+    "julien.fanon@accenture.com",
+    "gaston.carrion@accenture.com",
+    "benjamin.noudelberg@accenture.com",
+    "amanda.b.kranz@accenture.com",
+    "gisela.sender@accenture.com",
+    "daniel.gioia@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "michael.a.butensky@accenture.com",
+    "brooke.ciarrachi@accenture.com",
+    "teena.kroon@accenture.com",
+    "wendy.glass@accenture.com",
+    "paige.prepula@accenture.com",
+    "eileen.m.hanrahan@accenture.com",
+    "michael.j.felien@accenture.com",
+    "lili.duan@accenture.com",
+    "yaarit.silverstone@accenture.com",
+    "allan.h.racey@accenture.com",
+    "nicola.tavender@accenture.com",
+    "paul.e.jeruchimowitz@accenture.com",
+    "gregory.t.bauer@accenture.com",
+    "david.c.shaw@accenture.com",
+    "sarah.marcellin@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/d50f4296-7a9c-44ef-a8b0-4de475ea5cde/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Accenture&nbsp;Pulse Survey Analysis 2024",
+      "url": "https://kxdocuments.accenture.com/contribution/cb207cd3-eca0-4177-89d7-3cdec4ea9356",
+      "source": "STCSuite"
+    },
+    {
+      "title": "Customer Care",
+      "url": "https://kxdocuments.accenture.com/contribution/fdd8c425-804a-4d83-b17b-2a8b18fc4307",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Generative AI",
+      "url": "https://kxdocuments.accenture.com/contribution/0574256d-53c6-49d1-9b65-6917e31e1b4f",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Cloud Foundation",
+      "url": "https://kxdocuments.accenture.com/contribution/6dc2d6af-ec3f-40e1-8de5-cbf91787fbb2",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Workplace Offering",
+      "url": "https://kxdocuments.accenture.com/contribution/c550fdd3-2da7-4b74-adc5-1d7eab247642",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 11,
+    "by_category": {
+      "Solution Specific Assets": 9,
+      "Delivery Platforms": 2
+    },
+    "genai_count": 4,
+    "featured_count": 5
+  },
+  "assets": [
+    {
+      "name": "WorkforceINTEL",
+      "uid": "37c4e809-5647-46c3-b80d-90e1d40e2629",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Enterprise Platforms",
+      "is_featured": true,
+      "offerings": [
+        "The Tools"
+      ],
+      "links": {
+        "Visit Labor Data Snapshot (precursor to WF Intel)": "https://reinventionconsole.accenture.com/console/explore/asset-details/ZDk3YThiZGEtZTJkMC00M2Y1LWI3MjctMmJjMzdkMmY4ZjIz/YzFkM2FhODMtOTk4Yi00NjdlLTgzNmMtOGZjZDM3MWI0MDA0/c29sdXRpb250YWJsZXQ/ZDUwZjQyOTYtN2E5Yy00NGVmLWE4YjAtNGRlNDc1ZWE1Y2Rl/U29sdXRpb25Db21wb25lbnRWaWV3",
+        "WorkforceINTEL Scorecard Demo": "https://app.powerbi.com/groups/me/apps/a6bbfbc3-8ed1-4ad9-946a-588653edc31e/reports/d2d5caf0-7fbb-4761-9ad5-1f39844c8427/ReportSectiond6310a3c0e3b60e548f4?ctid=e0793d39-0939-496d-b129-198edd916feb&experience=power-bi"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "app.powerbi.com",
+            "url": "https://app.powerbi.com/Redirect?action=OpenApp&appId=a6bbfbc3-8ed1-4ad9-946a-588653edc31e&ctid=e0793d39-0939-496d-b129-198edd916feb"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:b:/r/sites/WIFI.AnalyticsPractice-Development/Shared%20Documents/WorkforceINTEL/WorkforceINTEL%20Demo%20UKG.pdf?csf=1&web=1&e=kdaxek"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "russell.c.mctyre@accenture.com",
+        "poc": "eileen.m.hanrahan@accenture.com;sarah.b.brunell@accenture.com;s.r.cannegieter@accenture.com;zachary.voskamp@accenture.com",
+        "sponsor": "michael.j.felien"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Labor Data Snapshot",
+      "uid": "d97a8bda-e2d0-43f5-b727-2bc37d2f8f23",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Enterprise Platforms",
+      "is_featured": true,
+      "offerings": [
+        "The Talent"
+      ],
+      "links": {
+        "Also Visit WorkforceINTEL for Labor KPI Scorecard": "https://reinventionconsole.accenture.com/console/explore/asset-details/MzdjNGU4MDktNTY0Ny00NmMzLWI4MGQtOTBlMWQ0MGUyNjI5/YTgyZDY2ZDgtOGM5Yy00N2MwLTg4YTMtMmFjYjdjYTQ3ODlk/c29sdXRpb250YWJsZXQ/ZDUwZjQyOTYtN2E5Yy00NGVmLWE4YjAtNGRlNDc1ZWE1Y2Rl/U29sdXRpb25Db21wb25lbnRWaWV3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "app.powerbi.com",
+            "url": "https://app.powerbi.com/groups/f1d1cd61-17ac-4af4-a20b-ae9d3c6f03c8/reports/d8d1e0fa-5221-41cd-a376-fc350c33269f/ReportSectionabfcd50cc58443c9514c"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/0dda32b9-b802-459f-806a-e9dfb70ef696"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "eileen.m.hanrahan@accenture.com",
+        "poc": "michael.j.felien@accenture.com;russell.c.mctyre@accenture.com;s.r.cannegieter@accenture.com;tony.santora@accenture.com",
+        "sponsor": "michael.j.felien"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Frontline Workforce HealthCheck",
+      "uid": "8a4e53c9-6867-4cc0-ba6c-e571311b7d91",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": true,
+      "offerings": [
+        "The Experience",
+        "The Work",
+        "The Talent",
+        "The Tools"
+      ],
+      "links": {
+        "Frontline HealthCheck Demo": "https://app.powerbi.com/reportEmbed?reportId=e86ad5ee-4884-4da8-95f5-58f4ee0f0f7f&autoAuth=true&ctid=e0793d39-0939-496d-b129-198edd916feb"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "app.powerbi.com",
+            "url": "https://app.powerbi.com/reportEmbed?reportId=e86ad5ee-4884-4da8-95f5-58f4ee0f0f7f&autoAuth=true&ctid=e0793d39-0939-496d-b129-198edd916feb"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "eileen.m.hanrahan@accenture.com",
+        "poc": "gerarda.e.van.kirk@accenture.com",
+        "sponsor": "gerarda.e.van.kirk"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "ai.Retail",
+      "uid": "9cdcafca-89df-4abf-b96f-4744b8184f4c",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "The Talent"
+      ],
+      "links": {
+        "ai.Retail Demos": "https://mediaexchange.accenture.com/channel/ai.RETAIL/141476391",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/7a5df37e-deb5-4627-9f21-188c490bc73a"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "airetaildemohub.azurewebsites.net",
+            "url": "https://airetaildemohub.azurewebsites.net/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/channel/ai.RETAIL/141476391"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/7a5df37e-deb5-4627-9f21-188c490bc73a",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/69696580-3f58-44e6-97a8-8c704706b009",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_x9jn39j9"
+      },
+      "client_stories": [
+        {
+          "client_name": "Customer Insights Platform and retail media monetization",
+          "title": "CIP & RTD",
+          "description": "Customer insights across loyalty, next best actions, product/price propensity, and brand affinity. Understand customer behavior, needs, and context using internal and external data for personalized real-time experiences. Creates dynamic campaign audiences, activation across AdTech platforms, and detailed analytics.",
+          "url": ""
+        },
+        {
+          "client_name": "Dynamic Merchandizing and Assortment",
+          "title": "DMA",
+          "description": "AI-driven solution optimizes category, assortment, and space management, providing data-driven insights for retail decisions. Assortment optimization considers customer needs, product attributes, and transferability. Macro space optimization adjusts category space based on incremental sales impact.",
+          "url": ""
+        },
+        {
+          "client_name": "Supply Network Analytics and Profitability (SNAP)",
+          "title": "SNAP",
+          "description": "Intelligent Response System offers end-to-end supply chain visibility, identifying and resolving disruptions. The Supply Chain Control Tower anticipates issues, simulates scenarios, and prevents operational impacts. Supply Planning & Forecasting helps forecast demand and assess readiness to meet customer service levels.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "anoop.k.gopinatha@accenture.com",
+        "poc": "abhishek.ch@accenture.com;akshay.tutika@accenture.com;amarendar.r.andhe@accenture.com;andrea.souter@accenture.com;dhruv.bajpai@accenture.com;m.pasrija@accenture.com;nandini.sachdev@accenture.com;tyler.davis@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "The Work"
+      ],
+      "links": {
+        "Intelligent Org Demo": "https://mediaexchange.accenture.com/media/t/1_rh4mn7iy"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "The Tools"
+      ],
+      "links": {
+        "Demo on Transformation GPS": "https://mediaexchange.accenture.com/media/t/1_uymsz249"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": true,
+      "offerings": [
+        "The Talent"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Culture MRI",
+      "uid": "5547780d-ab1d-4c21-a527-9282d0eb0c9d",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "The Experience"
+      ],
+      "links": {
+        "Asset URL": "https://kxdocuments.accenture.com/contribution/8463999a-8ded-4a1b-80c3-79b637e98ef5"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/8463999a-8ded-4a1b-80c3-79b637e98ef5"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "s.mohan.udagani@accenture.com",
+        "poc": "deepika.neb@accenture.com;harshdeep.banga@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "People Value Proposition Outside-In Assessment",
+      "uid": "86af9155-2eb5-4273-8bd3-78f829a7d7c1",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": true,
+      "offerings": [
+        "The Experience"
+      ],
+      "links": {
+        "Stage O Deck": "https://kxdocuments.accenture.com/contribution/32743d22-42f8-4317-a9b4-f97efb1b2eab"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/contribution/32743d22-42f8-4317-a9b4-f97efb1b2eab"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "lili.duan@accenture.com;s.mohan.udagani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Diagnostics",
+      "uid": "3baa96f2-d496-4d28-bb46-3304a67cbbb7",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "The Work"
+      ],
+      "links": {
+        "Sub-asset link - AIDT Tool": "https://reinventionconsole.accenture.com/explore/asset-details/YTNkZjlmZGMtODg3YS00NDQyLWJjYWYtZGM5YjJmM2M1Njdl/bnVsbA"
+      },
+      "catalog_links": {
+        "microsite": "https://in.accenture.com/technologyforoperations/toolsnavigator/foundation-tools/"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "tushar.chothani@accenture.com",
+        "poc": "barnali.adhikari@accenture.com;mehul.kamath@accenture.com;rohit.sunkara@accenture.com;shanthala.n.murthy@accenture.com;subodh.kumar.sarangi@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Talent and HR",
+      "uid": "8a125c13-b68c-41d5-86ac-c16f7d9d35e3",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "The Talent"
+      ],
+      "links": {
+        "Sub-asset Link - Attrition Predictor": "https://reinventionconsole.accenture.com/explore/asset-details/YmNkYmM2NWYtMmEwYi00NzJhLTlhMzctYzU5YWIzMTMzYzc4/bnVsbA"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/vTjRXrGqcRYfoP4CPq6D0N/THR---HA?type=design&node-id=80-15563&t=3lenJBnQMZxamrxj-1&scaling=scale-down-width&page-id=0%3A1&starting-point-node-id=80%3A15563&hide-ui=1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/5f3ec7db-ab3e-4aa5-ae39-08a70087abbc",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/d72a1f30-13aa-4d09-8c1a-2c3b1814c5ef",
+        "additional_docs": "https://in.accenture.com/technologyforoperations/toolsnavigator/talent-hr/smart-scheduling/"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sahana.harish.kamath@accenture.com",
+        "poc": "emily.e.cairl@accenture.com;nagendra.g.p@accenture.com;satrajit.choudhury@accenture.com;soundar.rajan@accenture.com;subodh.kumar.sarangi@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

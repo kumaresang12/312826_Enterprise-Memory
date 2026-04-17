@@ -1,0 +1,47 @@
+{
+  "name": "Intelligent Travel Ancillary Pricing",
+  "slug": "intelligent-travel-ancillary-pricing",
+  "em_slug": "intelligent-travel-ancillary-pricing",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "aeh-ihap.web.app",
+        "url": "https://aeh-ihap.web.app/ihap/index/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "aeh-ihap.web.app",
+        "url": "https://aeh-ihap.web.app/ihap/index/"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Dynamic pricing by ITAP will help hotels, airlines increase revenue from ancillaries _x000D_\nDemand forecasting by ITAP improves budgeting of ancillaries thereby reducing costs _x000D_\nAnalytics from ITAP can be used to cross-sell and upsell  ancillaries across traveler journey"
+  ],
+  "description": {
+    "description": "Intelligent Travel Ancillary Pricing is the first of its kind ancillary pricing solution powered by AI that uses data analysis, demand forecasting, and dynamic price prediction to help revenue managers predict demand accurately and price ancillaries appropriately. This helps improve contribution of ancillaries to revenue, improves guest engagement, and compliments loyalty programs.",
+    "short_description": "The first of its kind ancillary pricing solution powered by AI that uses data analysis, demand forecasting, and dynamic price prediction to help revenue managers predict demand accurately and price ancillaries appropriately",
+    "use_case": "Solution that can cater  - _x000D_\nRevenue contribution from ancillaries is considerably lower in the travel industry_x000D_\nDynamic nature of the industry causes airlines & hotels to incur high costs on ancillaries_x000D_\n"
+  },
+  "contacts": {
+    "owner": "zarina.moosa.juneja@accenture.com",
+    "poc": "akshay.tutika@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "traveler-experience"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c3ab9c8e-2416-4d6d-b07b-e4d2e90c19e8"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "EV 360 - Market Potential Analyzer",
+  "slug": "ev-360-market-potential-analyzer",
+  "em_slug": "ev-360-market-potential-analyzer",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/c838019e-b4c7-4cd3-bd33-57e97c3dd01b"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Data Driven approach to assess the white spots in terms of pent-up EV Demand in under served areas, along with customer deep profiles to discern the EV Customer traits_x000D_"
+  ],
+  "description": {
+    "description": "Potential EV customers identified leveraging a host of data sources and analyzing over 150 features_x000D_\n_x000D_\nCoordinates with High Propensity for  purchase and low penetration of EV established_x000D_\n_x000D_\nIdeal for OEMs looking to switch to Agency model of vehicle distribution to control customer experience_x000D_\n",
+    "short_description": "Data Driven approach to assess the white spots in terms of pent-up EV Demand in under served areas, along with customer deep profiles to discern the EV Customer traits_x000D_\n",
+    "use_case": "<p><span style=\"color:black;\">Potential EV customers identified leveraging a host of data sources and analyzing over 150 features</span></p><p><span style=\"color:black;\">Coordinates with High Propensity for&nbsp; purchase and low penetration of EV established</span></p><p><span style=\"color:black;\">Ideal for OEMs looking to switch to Agency model of vehicle distribution to control customer experience</span></p>"
+  },
+  "contacts": {
+    "owner": "ramkishore.mellam@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;shiva.b.shankar@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "d3251126-12c1-4c4e-8526-328a0c4cf4a2"
+  }
+}

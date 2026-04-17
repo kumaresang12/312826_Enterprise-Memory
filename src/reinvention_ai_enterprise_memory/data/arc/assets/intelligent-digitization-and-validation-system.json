@@ -1,0 +1,54 @@
+{
+  "name": "Intelligent Digitization and Validation System",
+  "slug": "intelligent-digitization-and-validation-system",
+  "em_slug": "intelligent-digitization-and-validation-system",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ai.ops.accenture.com",
+        "url": "https://ai.ops.accenture.com/IDVS_Demo/#/"
+      },
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/data-digitization/intelligent-digitization-validation-system/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_hu7pm2eh"
+      }
+    ],
+    "microsite": "https://in.accenture.com/artificialintelligence/advisor-showcase/advisors/intelligent-digitization-and-validation-system-new/",
+    "product_roadmap": "https://ts.accenture.com/:p:/r/sites/IDVSSolutionPlaybook/Shared%20Documents/General/IDVS%20Roadmap_2025.pptx?d=wc9ddfd6dbad04e0f826328d9890d623b&csf=1&web=1&e=yST6t9"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Integration with existing client systems",
+    "Comprehensive Audit trail",
+    "Saves human efforts upto 50% by classifying, extracting and indexing documents",
+    "Improved Scalability - IDVS is highly scalable, to easily handle large volumes of documents"
+  ],
+  "description": {
+    "description": "IDVS is an end-to-end AI and GenAI powered document processing platform that uses advanced machine learning models to identify, interpret, extract and validate data from a wide variety of documents across industries._x000D_\n- Uses state of the art computer vision technology and industry leading OCR technologies from Omnipage, Google OCR, Azure Computer Vision and AWS Textract. _x000D_\n- Includes a suite of machine learning models to identify a type of document and extract data from the documents to fasten digitization. Online learning is enabled as well._x000D_\n- Delivers a process centric approach to document digitization thereby creating increased end-to-end traceability and accountability _x000D_\n- Supports documents in 120 languages, can be deployed on all cloud platforms and on-premises with 24x5 support.",
+    "short_description": "An AI and GenAI driven platform to process, understand and extract data from documents powered by Accenture’s home-grown models and open-source technology",
+    "use_case": "<ul><li>Finance &amp; Accounting&nbsp;<ol><li>Invoice Processing</li><li>Remittance Processing</li><li>Contracts&nbsp;</li></ol></li><li>Insurance<ol><li>Enrollment</li><li>Claims&nbsp;</li><li>New Business&nbsp;</li></ol></li><li>Financial Services&nbsp;<ol><li>KYC processing&nbsp;</li><li>Lease Agreements</li><li>Loan Underwriting pre-processing&nbsp;</li></ol></li><li>Others&nbsp;<ol><li>Engineering Drawings&nbsp;</li><li>Resumes&nbsp;</li><li>Bill of Lading&nbsp;</li><li>Statement of Accounts</li></ol></li></ul>"
+  },
+  "contacts": {
+    "owner": "prakash.ghatage@accenture.com",
+    "poc": "anantha.krishna@accenture.com;rishikesh.sapar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "e7e464cd-582f-4ffa-89e5-f5dffd8dd73d"
+  }
+}

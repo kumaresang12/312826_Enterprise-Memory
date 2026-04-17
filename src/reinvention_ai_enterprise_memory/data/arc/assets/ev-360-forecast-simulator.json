@@ -1,0 +1,39 @@
+{
+  "name": "EV 360 - Forecast Simulator",
+  "slug": "ev-360-forecast-simulator",
+  "em_slug": "ev-360-forecast-simulator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/47b646d2-043b-408a-93c5-5f1f6e06a71e?referrer=https://search.accenture.com&aid=ikn&k=ev%20360%20forecast&page=1&usersessionid=2023091019115609451&usersearchid=2023091019121368375"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "A highly robust and scalable solution that interactively forecasts the EV Adoption across Geography and NEV Type based on host of Exogenous factors_x000D_"
+  ],
+  "description": {
+    "description": "Interactive Webapp empowering users to obtain EV Sales by leveraging a gamut of Financial, Industrial and Macro-Economic Indicators_x000D_\n_x000D_\nSimulation of the impact of exogenous factors enabled, enabling users to customize predictions as per prevailing business environment_x000D_\n_x000D_\nEndows users with power to generate sales forecast based on multitude of scenarios _x000D_\n",
+    "short_description": "A highly robust and scalable solution that interactively forecasts the EV Adoption across Geography and NEV Type based on host of Exogenous factors_x000D_\n",
+    "use_case": "<p><span style=\"color:black;\">Interactive Webapp empowering users to obtain EV Sales by leveraging a gamut of Financial, Industrial and Macro-Economic Indicators</span></p><p><span style=\"color:black;\">Simulation of the impact of exogenous factors enabled, enabling users to customize predictions as per prevailing business environment</span></p><p><span style=\"color:black;\">Endows users with power to generate sales forecast based on multitude of scenarios</span></p>"
+  },
+  "contacts": {
+    "owner": "ramkishore.mellam@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;shiva.b.shankar@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "725f5e87-b258-458a-aaff-6b260a215a0f"
+  }
+}

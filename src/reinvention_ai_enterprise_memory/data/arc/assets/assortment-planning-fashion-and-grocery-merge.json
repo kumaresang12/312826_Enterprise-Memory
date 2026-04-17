@@ -1,0 +1,40 @@
+{
+  "name": "ASSORTMENT PLANNING_FASHION AND GROCERY MERGE",
+  "slug": "assortment-planning-fashion-and-grocery-merge",
+  "em_slug": "assortment-planning-fashion-and-grocery-merge",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "innovations.oracle.accenture.com",
+        "url": "https://innovations.oracle.accenture.com/cloud-developer-portal/browse-assets?category=&type=&module=&location=Philippines&offering=&saasReleaseVersion=&industryName=&deliverableName=&startDate=&endDate=04-03-2025"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Assortment and Space Optimization (ASO) is used to determine the optimal selection and arrangement of products within stores by optimizing the product assortment and product placement on a planogram.",
+    "ASO uses information about available space in stores, product dimensions, fixture configurations, expected demand and demand transference, replenishment schedules, target service levels, merchandising rules, visual guidelines, and category goals to create VPOGs that optimize total performance."
+  ],
+  "description": {
+    "description": "This is version 1 of the Assortment Planning Cloud Service Fashion and Grocery Merge. ",
+    "short_description": "Version 1 of the APCS Fashion and Grocery Merge.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "mark.madoc.s.fabrero@accenture.com",
+    "poc": "redemption.e.ablang@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "54ebd662-5142-43cf-a12d-4886175737af"
+  }
+}

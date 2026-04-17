@@ -1,0 +1,50 @@
+{
+  "name": "Warranty Claims Advisor",
+  "slug": "warranty-claims-advisor",
+  "em_slug": "warranty-claims-advisor",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/supply-chain/warranty-claims-advisor/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_9yi6a0ri"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/4fa53bbc-9424-4ae3-bc8f-8e53cf7363e7"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Through data accuracy and product quality",
+    "increase in supplier recovery",
+    "warranty cost reduction"
+  ],
+  "description": {
+    "description": "Advanced analytical solutions to reduce the warranty cost with intelligent analytics for claims and to increase the recovery from suppliers with models blended with industrialized statistical models",
+    "short_description": "Optimizes warranty cost, Claim processing capacity, Improved supplier recovery, ​Handling adjudication peculiarities.",
+    "use_case": "<ul><li>Leading Luxury Car Manufacturer Value Signed Off ~£200M (Contract to Date) Intangible benefits (per Client) Changed behaviors of retailers Reduced ambiguity in repair procedures Several data systems aligned Freed up engineer time Avoided costly engineering changes.</li><li>Global Leader in Heavy industrial equipment Analytics enabled advanced centralized solution with core technical team helped the client to achieve the following $ 19.5 million delivered through claim Analytics and validation $ 54.4 million of warranty expense recovered from suppliers.&nbsp;</li><li>Failure cycle time by 3.2 Days Improved the overall reduction of wrong /Non Compliance claims from 25% to 17% Accenture business outcome is directly impacting the client P&amp;L&nbsp;</li><li>Leading Telecom OEM With Our Machine Learning enabled Forecasting &amp; Planning Engine as well as Real time allocation stream has resulted in 75% Forecast Accuracy with Statistical Forecasting Improved DOS for A &amp; B Class Item by 5% Continuously maintaining the agreed inventory levels with Zero Planning related Stock Outs.&nbsp;</li><li>Reduced 20% Overstocking at ASV Location SWAP Cost Reduction by ~ 1%</li></ul>"
+  },
+  "contacts": {
+    "owner": "akhilesh.kumar.jain@accenture.com",
+    "poc": "arvind.maheswaran@accenture.com;gauri.h.rawal@accenture.com;milind.p.kharat@accenture.com;tushar.abhay.pandey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "after-sales-service-reinvention"
+  ],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "3d1355ec-1770-4e6c-ba72-23fbeda849a3"
+  }
+}

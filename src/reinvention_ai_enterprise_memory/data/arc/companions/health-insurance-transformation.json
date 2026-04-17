@@ -1,0 +1,704 @@
+{
+  "slug": "health-insurance-transformation",
+  "name": "Health Insurance Transformation",
+  "uid": "382f1e9b-1999-4353-8500-cbc83fd18e08",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/382f1e9b-1999-4353-8500-cbc83fd18e08/preview-briefcase?mode=reader",
+  "last_modified": "2025-11-14",
+  "journey_title": "Health Insurance Transformation Asset-led Journey",
+  "industries": [
+    "Cross Industry",
+    "Health",
+    "Life Sciences",
+    "Public Service",
+    "Software & Platforms"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Benefits, Enrollment, and Billing",
+    "Claims and Reimbursement",
+    "Payer Operations Platform",
+    "Provider Network"
+  ],
+  "experts": [
+    "travis.l.allen@accenture.com",
+    "patti.s.becton@accenture.com",
+    "amanda.banks@accenture.com",
+    "robert.j.murphy@accenture.com",
+    "natalie.j.sisto@accenture.com",
+    "brieanne.s.gershick@accenture.com",
+    "aaron.s.drunsic@accenture.com",
+    "andrew.j.thompson@accenture.com",
+    "nizar.sajan@accenture.com",
+    "tanya.l.ehler@accenture.com",
+    "michael.e.theis@accenture.com",
+    "sig.shirodkar@accenture.com",
+    "larissa.m.williams@accenture.com",
+    "denise.m.brock@accenture.com",
+    "angela.v.woods@accenture.com",
+    "allison.m.horn@accenture.com",
+    "bradley.artigue@accenture.com",
+    "sean.robbins@accenture.com",
+    "j.m.willihnganz@accenture.com",
+    "daniel.owczarski@accenture.com",
+    "richard.f.birhanzel@accenture.com",
+    "michael.t.kaveney@accenture.com",
+    "joetta.reisz@accenture.com",
+    "ammon.j.bernardi@accenture.com",
+    "christopher.b.dhondt@accenture.com",
+    "terry.w.hemken@accenture.com",
+    "lindsey.j.lizardi@accenture.com",
+    "sonal.kathuria@accenture.com",
+    "stephen.bistline@accenture.com",
+    "shuyu.yang@accenture.com",
+    "bob.fuller@accenture.com",
+    "megan.vesely@accenture.com",
+    "lisa.l.caplan@accenture.com",
+    "jacques.de.villiers@accenture.com",
+    "kevin.w.carley@accenture.com",
+    "jessica.wolff@accenture.com",
+    "kimberly.wolf@accenture.com",
+    "dante.diamente@accenture.com",
+    "smita.deo@accenture.com",
+    "kathy.m.andrews@accenture.com",
+    "clare.a.wefelmeyer@accenture.com",
+    "ruchi.b.aggarwal@accenture.com",
+    "susannah.yule@accenture.com",
+    "nahomie.louis@accenture.com",
+    "jasmine.cugini@accenture.com",
+    "stephanie.fox@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/382f1e9b-1999-4353-8500-cbc83fd18e08/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Future Tech Talent",
+      "url": "https://kxdocuments.accenture.com/contribution/30ea755b-ac32-4af9-a3ff-77d97a57866d?referrer=https://collections.accenture.com/collection.aspx?b=a332bdb5-bc2a-eb11-b11f-0a0b3d281f9d",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Tech Foundations",
+      "url": "https://kxdocuments.accenture.com/contribution/bbcfac34-5ca3-48cd-b923-2ef11deeabb6",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 12,
+    "by_category": {
+      "Foundation Assets": 3,
+      "Solution Specific Assets": 6,
+      "Delivery Platforms": 3
+    },
+    "genai_count": 5,
+    "featured_count": 1
+  },
+  "assets": [
+    {
+      "name": "Generative AI Readiness Assessment",
+      "uid": "e400fabd-d6b0-4c0c-8c8b-d87f4c088891",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Provider Network",
+        "Claims and Reimbursement",
+        "Benefits, Enrollment, and Billing",
+        "Payer Operations Platform"
+      ],
+      "links": {
+        "Asset URL": "https://reinventionconsole.accenture.com/console/explore/asset-details/ZTQwMGZhYmQtZDZiMC00YzBjLThjOGItZDg3ZjRjMDg4ODkx/NzBlODlhNGEtZGYzNC00NjM1LTkxMmItYTQ1MjY5MWQ2ZmFl/c29sdXRpb250YWJsZXQ/MzgyZjFlOWItMTk5OS00MzUzLTg1MDAtY2JjODNmZDE4ZTA4/U29sdXRpb25Db21wb25lbnRWaWV3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0ZtdW9HVkE2Wlh0allxTHBoNXE3NkVCSXJBcWNUYmhuRStlb283ZUE9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1poeHZPUUJLdFd0allxTHBoNU9TN2lITXd2RFpDMmRtOElPV3hrcFE9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1VXc1lIaGNhcFd0allxTHBoNVc0MHlNZ0Y2REpwMWlnTUlxQkh2WkE9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1ZoeHZlV2NxWXF0allxTHBoNTdUblpvbE0vUEp6bDRqZk9ZNmlJU2c9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajRRdElLU2M2d3J0allxTHBoNXhEZG04QTBKUVZoY1N1eDVVT3czTmc9PQ=="
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "ilangovan.sivakumar@accenture.com",
+        "poc": "g.a.manikumar@accenture.com;vivek.krishnan-cdc@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "BPM Assets for Health",
+      "uid": "35f7b279-15ee-49ff-b053-6ddeab8ec330",
+      "category": "Foundation Assets",
+      "sub_category": "Business Process Models (BPM)",
+      "is_featured": false,
+      "offerings": [
+        "Provider Network",
+        "Claims and Reimbursement",
+        "Benefits, Enrollment, and Billing",
+        "Payer Operations Platform"
+      ],
+      "links": {
+        "Health BPM Stage 0": "https://kxdocuments.accenture.com/contribution/bf05a4ed-d4ac-4e34-bf73-a12a312fc638",
+        "Health Logical Operating Models": "https://kxdocuments.accenture.com/contribution/046d0907-2542-448f-a1df-d6bd09ce1194"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=250#"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=251"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=255"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/industryhome.aspx?segmentid=250"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/industryhome.aspx?SegmentID=251"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/industryhome.aspx?SegmentID=255"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/kpi.aspx?SegmentId=250"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/kpi.aspx?SegmentId=251"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/kpi.aspx?SegmentId=255"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/processhierarchy.aspx?segmentID=250&processID=954072"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/processhierarchy.aspx?segmentID=251&processID=969507"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/processhierarchy.aspx?segmentID=255&processID=962135"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/bf05a4ed-d4ac-4e34-bf73-a12a312fc638"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "ankita.jhingta@accenture.com;divya.balasa.shankar@accenture.com;k.kanupriya@accenture.com;mahesh.dayani@accenture.com;rahul.ahuja@accenture.com;smruthi.srinivasa@accenture.com;susmita.e.das@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Value Tree and KPIs for Health",
+      "uid": "29ae63bf-e62b-4c56-b787-bc5faea5a61a",
+      "category": "Foundation Assets",
+      "sub_category": "Value Cases (Value Trees, KPIs, EVI)",
+      "is_featured": false,
+      "offerings": [
+        "Provider Network",
+        "Claims and Reimbursement",
+        "Benefits, Enrollment, and Billing",
+        "Payer Operations Platform"
+      ],
+      "links": {
+        "KPIs - Health Payer": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=250",
+        "KPIs - PBM": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=255"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=250"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=251"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=255"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/kpi.aspx?SegmentId=258"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/benchmark-search/FVULsI0BixWRxFEXb-o4"
+          },
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/0ecce71f-9e97-4173-a6d0-09d078ac5931"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "david.m.pugmire@accenture.com",
+        "poc": "aditi.be.sharma@accenture.com;k.peshin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Processing.ai for Health",
+      "uid": "00ad672a-e391-4f62-a0a7-dfe3a2a77774",
+      "category": "Solution Specific Assets",
+      "sub_category": "Health and Public Services",
+      "is_featured": false,
+      "offerings": [
+        "Provider Network",
+        "Claims and Reimbursement",
+        "Benefits, Enrollment, and Billing",
+        "Payer Operations Platform"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/b6845cd0-aa12-4eea-81a7-cb2e4a203fdb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_2fwjhcdk"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/b6845cd0-aa12-4eea-81a7-cb2e4a203fdb"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "tara.l.ogara@accenture.com",
+        "poc": "jared.dubin@accenture.com;kathy.m.andrews@accenture.com;sarat.gurram@accenture.com;travis.bowers@accenture.com",
+        "sponsor": "james.r.priestas"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Health on Azure/AWS",
+      "uid": "1008aa94-1a0b-4213-8e53-d9f4e05a0eea",
+      "category": "Solution Specific Assets",
+      "sub_category": "Health and Public Services",
+      "is_featured": false,
+      "offerings": [
+        "Provider Network",
+        "Claims and Reimbursement",
+        "Benefits, Enrollment, and Billing",
+        "Payer Operations Platform"
+      ],
+      "links": {
+        "Stage 0 deck": "https://ambgshowcase.accenture.com/assets/YTLOz9fNIpcc/cohort-browser-for-life-sciences-and-medical-research"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "ambgshowcase.accenture.com",
+            "url": "https://ambgshowcase.accenture.com/assets/wwUz7vtM5HkE/cohort-browser-d365-personalized-care"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/xZlz9G49iPDBO5DcukMinR/Provider-UseCase?type=design&node-id=3615-1620&t=J8XyLjhGfSJkcdu3-1&scaling=scale-down&page-id=510%3A1436&starting-point-node-id=3615%3A1620"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/e9ff18aa-1652-4760-9eec-41d01b796082",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/77d914df-c5e7-43d7-bc38-94a48c6c1417"
+      },
+      "client_stories": [
+        {
+          "client_name": "National Health Ministry (Europe)",
+          "title": "Faster & Secure Access to Insights",
+          "description": "Faced with fragmented data locked in disconnected registries due to strict privacy laws, researchers struggled to access insights in time. Using Health on Azure and the Azure Cohort Browser, Accenture & Avanade built a secure analytics platform enabling using anonymized datasets, reducing access time and accelerating research and crisis response",
+          "url": ""
+        },
+        {
+          "client_name": "Regional Healthcare System (US)",
+          "title": "Empowering Data-Driven Care",
+          "description": "A large regional health system needed a simple yet powerful way for clinicians to analyze patient data, from population trends to individual genetics. With Azure Cohort Browser, care teams were enabled to explore conditions & treatment patterns without needing data science skills, enabling faster & precise clinical decisions across hospitals",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "d.a.schultz@accenture.com",
+        "poc": "neha.d.malhotra@accenture.com;ruchi.banga@accenture.com;sahil.singhal@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Human Health Insights",
+      "uid": "6e713af2-f240-48fb-8a18-ae816a6c9d1b",
+      "category": "Solution Specific Assets",
+      "sub_category": "Health and Public Services",
+      "is_featured": true,
+      "offerings": [
+        "Provider Network",
+        "Claims and Reimbursement",
+        "Benefits, Enrollment, and Billing",
+        "Payer Operations Platform"
+      ],
+      "links": {
+        "Human Health Insights - Health & Public Service Ac": "https://kxdocuments.accenture.com/contribution/78e74235-f827-4574-a767-b29323c43d09",
+        "Human Health Insights Industry Key Plays": "https://kxdocuments.accenture.com/contribution/ec531220-b3bf-4b5b-b13f-921a428635eb"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/5394fe24-ee64-400e-b183-edc63cd04d51"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_6pbn6i5c"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_i2oxq3fy"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_wc89sqi0"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_wsur4s2e"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/585ddcf3-6bc1-4a79-aee0-f1de5153c143"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/77d914df-c5e7-43d7-bc38-94a48c6c1417",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/350408ad-9b4a-48da-85a1-4ad496b13cd5"
+      },
+      "client_stories": [
+        {
+          "client_name": "North American Multi-state Blues Plan",
+          "title": "AI-Powered Correspondence Intake",
+          "description": "Intake process at a regional blue plan was leading to huge case backlog, including appeals with missed SLAs & compliance issues. An Azure-based AI solution using NLP was utilized to automate the manual process including case classification, creation and routing to team for further processing. It demonstrated 97% accuracy with 5x faster processing.",
+          "url": ""
+        },
+        {
+          "client_name": "North American Single State Blues Plan",
+          "title": "Streamlining Provider Network Management function",
+          "description": "The health payer’s inefficient provider network management caused provider abrasion, affecting member experience. Provider Experience Analyzer and automation capabilities were deployed to identify root causes, gather key provider insights, and design a high-touch service model to enhance partnerships and improve outcomes.",
+          "url": ""
+        },
+        {
+          "client_name": "State Medicaid Agency",
+          "title": "Managed Care Operations Management",
+          "description": "State Medicaid program needed to monitor MCO performance to ensure quality care outcomes and regulatory compliance. Managed Care Insight (MCI) application was deployed to enable Medicaid agency leadership to monitor member outcomes, contractual compliance and performance comparisons enabled with HIPAA compliance, MFA & role-based access provisions.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "aaron.s.drunsic@accenture.com",
+        "poc": "bradley.artigue@accenture.com;matthew.d.brooks@accenture.com;ruchi.banga@accenture.com;sahil.singhal@accenture.com;varsha.b.gupta@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Provider Network",
+        "Claims and Reimbursement",
+        "Benefits, Enrollment, and Billing",
+        "Payer Operations Platform"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Provider Network",
+        "Claims and Reimbursement",
+        "Benefits, Enrollment, and Billing",
+        "Payer Operations Platform"
+      ],
+      "links": {
+        "Transformation GPS Overview": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Provider Network",
+        "Claims and Reimbursement",
+        "Benefits, Enrollment, and Billing",
+        "Payer Operations Platform"
+      ],
+      "links": {
+        "Skill.ai": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenWizard App Modernization",
+      "uid": "65ba76f7-72b5-4c28-96a6-8be74143505e",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Provider Network",
+        "Claims and Reimbursement",
+        "Benefits, Enrollment, and Billing",
+        "Payer Operations Platform"
+      ],
+      "links": {
+        "Facets to Azure Cloud Migration Playbook": "https://kxdocuments.accenture.com/contribution/44652950-c4b0-48de-87a7-a50cd1031c62",
+        "Optimizing Provider Data, Credentialing and Contr": "https://kxdocuments.accenture.com/Contribution/0ce4181a-aaac-4fe4-b980-3105142fd375"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "genwizard.accenture.com",
+            "url": "https://genwizard.accenture.com/genwizardai/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/1bb3fe24-613a-4236-9072-1904880c9cd5"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/d3757c72-38e6-49f3-8085-572fe0a86dfe"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "vijeth.s.hegde@accenture.com",
+        "poc": "arun.vidyadharan@accenture.com;madhuri.vishnubhatla@accenture.com;r.nagarajan@accenture.com;sonalina.majumder@accenture.com;sreevidya.gauthaman@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Diagnostics",
+      "uid": "3baa96f2-d496-4d28-bb46-3304a67cbbb7",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Provider Network",
+        "Claims and Reimbursement",
+        "Benefits, Enrollment, and Billing",
+        "Payer Operations Platform"
+      ],
+      "links": {},
+      "catalog_links": {
+        "microsite": "https://in.accenture.com/technologyforoperations/toolsnavigator/foundation-tools/"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "tushar.chothani@accenture.com",
+        "poc": "barnali.adhikari@accenture.com;mehul.kamath@accenture.com;rohit.sunkara@accenture.com;shanthala.n.murthy@accenture.com;subodh.kumar.sarangi@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Governance",
+      "uid": "66b8e51b-c4e4-4202-91a0-f558da296420",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Provider Network",
+        "Claims and Reimbursement",
+        "Benefits, Enrollment, and Billing",
+        "Payer Operations Platform"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/38ce734c-3e0a-4c55-8c0a-bbc1bb5e9ee4"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_m905jp6z"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/cc2e6742-bb76-4c9c-8175-62a4bc5ca1b0",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/5ae35941-3c1c-4c1f-86d3-3310769b1cfa"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "komal.a.saini@accenture.com",
+        "poc": "amit.du.singh@accenture.com;subodh.kumar.sarangi@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

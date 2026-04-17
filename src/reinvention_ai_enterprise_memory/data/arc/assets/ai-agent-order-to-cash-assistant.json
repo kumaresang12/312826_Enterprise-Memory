@@ -1,0 +1,34 @@
+{
+  "name": "AI Agent Order-To-Cash Assistant",
+  "slug": "ai-agent-order-to-cash-assistant",
+  "em_slug": "ai-agent-order-to-cash-assistant",
+  "catalog_links": {
+    "microsite": "https://collections.accenture.com/fileViewer/73a4d561-675a-4fa0-8d32-f3bca8cfec48?pinid=ccb1c90a-299b-4f36-a5e0-50b2f7773598"
+  },
+  "client_stories": [],
+  "benefits": [
+    "The Customer Chargeback Assistant transforms merchant dispute operations by prioritizing recoverable chargebacks,  automating manual workflows, offering real-time visibility, and equipping dispute managers with agentic intelligence to boost recovery rates._x000D_\nAI agents orchestrate the end-to-end dispute lifecycle, including case triage, documentation"
+  ],
+  "description": {
+    "description": "Case allocation and prioritization, assigning chargeback cases to agents based on recovery probability, transaction value, and agent availability to optimize team efficiency. _x000D_\n_x000D_\nDocumentation preparation, generating case-specific document checklists, verifying completeness and producing customized rebuttal letters._x000D_\n_x000D_\nResolution insights and tracking, providing case updates, agent performance metrics, and case allocation overview._x000D_\n_x000D_\n_x000D_\nThe Customer Chargeback Assistant transforms merchant dispute operations by prioritizing recoverable chargebacks,  automating manual workflows, offering real-time visibility, and equipping dispute managers with agentic intelligence to boost recovery rates._x000D_\nAI agents orchestrate the end-to-end dispute lifecycle, including case triage, documentation preparation, and insight delivery  enabling faster, more accurate, and scalable chargeback resolution._x000D_\nThis toolkit accelerates the deployment of AI-driven solutions, enhancing operational efficiency with smart workflow automation and data insights helping merchants reduce costs, scale operations, and boost win rates._x000D_\n",
+    "short_description": "Accenture’s enterprise-ready conversational ai platform designed to revolutionize the Order-to-Cash, it automates order validation, invoice reconciliation, and dynamic payment plan generation across functional systems, enhancing business agility",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "thierry.ly.blia.may@accenture.com",
+    "poc": "kamil.kuzniak@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "de578105-9d64-4001-a5ec-97d2e7262cf5"
+  }
+}

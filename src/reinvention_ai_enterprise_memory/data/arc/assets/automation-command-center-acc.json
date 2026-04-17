@@ -1,0 +1,69 @@
+{
+  "name": "Automation Command Center (ACC)",
+  "slug": "automation-command-center-acc",
+  "em_slug": "automation-command-center-acc",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "automationcc.accenture.com",
+        "url": "https://automationcc.accenture.com/"
+      },
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/automation/acc"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/RoboExchange/AssetsAccelerators/lists/Accelerators%20Library/View.aspx?InitialTabID=Ribbon.Read&ID=%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%20%205"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/sites/RoboExchange/AssetsAccelerators/Files/ROC/Automation%20Command%20Centre%20-%20Client%20Introduction%20-Oct%202022.pdf?cid=f727d49a-91a0-4ac2-a45b-54fc1d6e709f",
+    "product_roadmap": "Contact asset owner as roadmap is under discussion for FY25."
+  },
+  "client_stories": [
+    {
+      "client_name": "GSGSKK",
+      "title": "Client Dedicated Support",
+      "description": "Dr Bot - A diagnostic and self healing tool that works in parallel with ACC.",
+      "url": "https://gskrpadrbotdev.gsk.com"
+    },
+    {
+      "client_name": "GSK",
+      "title": "Client Dedicated Support",
+      "description": "Automation Command Center deployment to client infra. This allows the client to monitor Automations, Bot performances and incident reviews.",
+      "url": "https://gskrpaaccprod.gsk.com"
+    }
+  ],
+  "benefits": [
+    "Alerts-Ensures delivery of critical alerts to right personnel",
+    "Communication-Combines automated scripts and IT tasks with remote human decision, enabling seamless communication",
+    "Proactive monitoring, self-healing and management of automations and bots. _x000D_\nReal time monitoring of Bot Infra & Transactions – Success, System Exceptions/ Failures & Exceptions",
+    "Problem management insights & Continuous improvement",
+    "Ownership -Enforces problem ownership using bi-directional/interactive communication.",
+    "Reporting & Analytics: Automation/ Bot Performance Insights, Incident Management, Issue Classification & Analysis - Process metrics (AHT, volumes, utilization)."
+  ],
+  "description": {
+    "description": "ACC assists with Bot monitoring and reporting, includes services such as alerts and reporting, incident management and reporting dashboards with an option to include Bot Infra Monitoring Tool to monitor the underlying infrastructure. By monitoring and reporting on the overall health and effectiveness of our automations and bots, these tools enable process engineering, intelligent reporting and smart data-driven decision making—ultimately increasing our return on automation investments.",
+    "short_description": "An automation monitoring platform for managing virtual workforces",
+    "use_case": "Quality-Improves service quality_x000D_\nAccuracy -Reduces human error_x000D_\nOptimization-Optimizes usage of limited IT resources_x000D_\nEfficiency-Decreases automation downtime"
+  },
+  "contacts": {
+    "owner": "sreejith.g.pillai@accenture.com",
+    "poc": "naiju.elayedath@accenture.com;n.l.agrawal@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c687a288-4156-413f-9190-270a28e5c28d"
+  }
+}

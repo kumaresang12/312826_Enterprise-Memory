@@ -1,0 +1,45 @@
+{
+  "name": "SAP Industry Solution for Utilities",
+  "slug": "sap-industry-solution-for-utilities",
+  "em_slug": "sap-industry-solution-for-utilities",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/13165186-95b6-4744-88dd-3dc29231640c"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "SAP Utilities E2E Scenarios- Confirm data modeling by understanding the list of data objects and the data flow Confirm end to end processes, solution for localization processes Confirm organization design and change measurement Drive a strong integration across processes and teams Review critical E2E and integrated business scenarios.",
+    "SAP Utilities Decisions Framework-Anchoring conversations in the set of decisions to be made helps teams focus on what is truly important and supports a shift from requirements gathering to leading practice driven design.",
+    "SAP Utilities Digital Use Cases- Optimize pricing to base on a segmented customer strategy in real time.",
+    "SAP Utilities Process Repository-Our template documentation will accelerate the preparation of the core template definition workshops. For those processes to be standardized, we will use our existing documentation with minimal or no changes, along with demos of the preconfigured solution when needed.",
+    "Utilities Intelligent Business Case & Roadmap- During the Describe phase, the Business Case & Roadmap tool will help to build a business case by identifying business challenges and gaps in existing business practices when compared to industry leading practices."
+  ],
+  "description": {
+    "description": "In the dynamic Utilities industry, the digital core is essential for transformative change, serving as the foundation for agility, innovation, and resilience. With rapid advancements in technology, evolving regulatory environments, and increasing consumer expectations, the digital core is not just beneficial but crucial for survival. Implementing SAP S/4HANA in the Utilities sector means harnessing the capabilities of the digital core. This transition is not merely about adopting software; it represents a fundamental shift towards agility and innovation, which is vital for thriving in today's ever-changing landscape._x000D_\n_x000D_\nAccenture's SAP Industry Solution for Utilities offers a comprehensive suite of assets and tools designed for every stage of the client's SAP S/4HANA transformation journey, from discovery to scaling. This solution accelerates the transformation process by providing specialized assets tailored to various sub-sectors, such as Electric, Gas, Water, and Waste Management. By leveraging SAP S/4HANA’s industry-leading technology and Accenture's expertise, we facilitate transformative change that transcends traditional boundaries, unlocking new opportunities and delivering exceptional value across the Utilities industry. The SAP Industry Solution for Utilities includes various jump-start assets across all phases of the project lifecycle: 1.SAP Utilities E2E Scenarios 2. Utilities Intelligent Business Case & Roadmap 3. SAP Utilities Decisions Framework 4. SAP Utilities Digital Use Cases 5. SAP Utilities Process Repository. Through these tailored solutions and tools, we ensure that businesses in the Utilities industry can accelerate their SAP S/4HANA transformation journey effectively.",
+    "short_description": "SAP Industry Solution for Utilities delivers a specialized, end-to-end SAP solution. It offers a comprehensive suite of assets designed to accelerate every stage of the Utilities client's SAP S/4HANA transformation journey, from discovery to scaling.",
+    "use_case": "<p>Accenture's SAP Industry Solution for Utilities offers a comprehensive suite of assets and tools designed for every stage of the client's SAP S/4HANA transformation journey, from discovery to scaling. This solution accelerates the transformation process by providing specialized assets tailored to various sub-sectors, such as Electric, Gas, Water, and Waste Management. Key use cases include optimizing the entire lifecycle of grid operations from generation to distribution, streamlining customer service processes, and enhancing customer experience. The solution supports strategic investment planning, regulatory compliance, data-driven decision-making, and risk management. It leverages advanced analytics and predictive models for informed decisions about asset management, maintenance scheduling, and resource allocation. Additional digital use cases include smart metering and IoT integration for real-time monitoring and remote management, as well as demand response and energy efficiency programs. By utilizing standardized processes for operational excellence, workflow automation, and process optimization, businesses in the Utilities industry can effectively accelerate their SAP S/4HANA transformation journey, achieving greater agility, innovation, and resilience. The SAP Industry Solution for Utilities includes various jump-start assets across all phases of the project lifecycle, such as SAP Utilities E2E Scenarios, Utilities Intelligent Business Case &amp; Roadmap, SAP Utilities Decisions Framework, SAP Utilities Digital Use Cases, and SAP Utilities Process Repository, ensuring exceptional value across the Utilities industry.</p>"
+  },
+  "contacts": {
+    "owner": "hiral.m.dedhia@accenture.com",
+    "poc": "harshal.p.nalode@accenture.com;m.k.choudhary@accenture.com;saurabh.deep@accenture.com;sonalini.manohar.rao@accenture.com;vishal.gadkari@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "utilities-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "32251a78-ecc3-4ede-9905-082e946aa415"
+  }
+}

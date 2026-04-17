@@ -1,0 +1,30 @@
+{
+  "name": "Selenium Jira Integration",
+  "slug": "selenium-jira-integration",
+  "em_slug": "selenium-jira-integration",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "This is the foundation module which can be used to integrate Selenium with Jira with minimum required features.",
+    "short_description": "This is the foundation module which can be used to integrate Selenium with Jira",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "vinayak.nadgir@accenture.com",
+    "poc": "fakeeresh.g.hiremath@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Reinvention Navigator",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Business Process Models (BPM)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "eaf84068-d19e-4ad6-af21-afba909f13b4"
+  }
+}

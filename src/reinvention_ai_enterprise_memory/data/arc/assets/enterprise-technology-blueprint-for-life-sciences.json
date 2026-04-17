@@ -1,0 +1,54 @@
+{
+  "name": "Enterprise Technology Blueprint for Life Sciences",
+  "slug": "enterprise-technology-blueprint-for-life-sciences",
+  "em_slug": "enterprise-technology-blueprint-for-life-sciences",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/4ca17db7-774e-4e9b-bc13-ea9580c90164"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/da67bc47-6501-4b06-9748-41b540853dbf"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhances sales & delivery team knowledge and support practitioners in building the skills in enterprise architecture which can help in technology transformation within industries and functions",
+    "Supports client conversation and helps in demand generation & sales by providing industry/function and technical insights highlighting technology trends impacting the clients and how enterprise architecture approach can support technology transformation",
+    "Enhances delivery quality and certainty through the use of standard frameworks developed and refined with latest research materials and from recent client engagements as practitioners gets a set of information at one place"
+  ],
+  "description": {
+    "description": "The Enterprise Technology Blueprint Assets, developed jointly by Technology Strategy & Advisory and Life Science Industry practices, offer Life Sciences and Med-Tech clients a comprehensive framework to navigate the complexities of the rapidly evolving technological landscape. This blueprint combines Accenture's enterprise architecture expertise with deep industry knowledge, providing insights into the Life Sciences industry context, key technology trends such as personalized medicine, digital therapeutics, and the integration of Artificial Intelligence (AI) in drug discovery and development. As Life Sciences companies face challenges such as increasing regulatory scrutiny, managing complex clinical trials, and ensuring data integrity, this blueprint is particularly relevant. It includes guiding principles that serve as inputs for developing a future state reference architecture tailored to clients' needs, enabling them to address industry challenges such as improving research and development efficiency, enhancing patient engagement, and leveraging data analytics for informed decision-making. This blueprint helps Life Sciences clients leverage technology to drive innovation, enhance operational efficiency, and stay competitive in a market characterized by rapid technological advancements and shifting business models.",
+    "short_description": "Enterprise Tech Blueprint for Life Sciences provides industry context, key challenges, tech trends, EA approach with L1–L3 capabilities, guiding principles, and ecosystem partner view across Life Sciences subsegments like Pharmaceuticals and Med-tech",
+    "use_case": "<ol><li><strong>Data Management and Analysis</strong>: Guides the organization in managing, integrating, and analyzing the vast amounts of data generated in life science research, facilitating better decision-making.</li><li><strong>Regulatory Compliance</strong>: Help organization to ensure that technology solutions adhere to strict regulatory standards, particularly important in an industry with stringent data security and privacy requirements.</li><li><strong>Innovation and Research</strong>: This ETB provides insights on adopting emerging technologies like AI, machine learning, and blockchain, fostering innovation in drug discovery and genomics.</li><li><strong>Patient-Centric Solutions</strong>: This blueprint can emphasize patient-centric technology solutions, such as telemedicine, remote monitoring, and personalized treatment options.</li><li><strong>Efficient Clinical Trials</strong>: Improve efficiency and effectiveness in managing and analyzing clinical trial data. This blueprint provides focus areas on technologies that expedite patient recruitment, data collection, and real-time monitoring, reducing trial durations and costs.</li><li><strong>Supply Chain Optimization</strong>: Support for optimizing entire supply chain management through cutting-edge technologies.&nbsp;</li></ol>"
+  },
+  "contacts": {
+    "owner": "andrew.g.long@accenture.com",
+    "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cloud-strategy-design",
+    "life-sciences-enterprise-transformation-on-sap-technologies",
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Enterprise Technology Blueprints (ETB)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "f6b57677-9e38-4230-9c62-5283710bae21"
+  }
+}

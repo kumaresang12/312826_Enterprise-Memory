@@ -1,0 +1,43 @@
+{
+  "name": "EV Charger Placement Optimizer",
+  "slug": "ev-charger-placement-optimizer",
+  "em_slug": "ev-charger-placement-optimizer",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace/products/insight-details/8582b0fd-a0ab-4d4b-92d6-899c94aaa9ce"
+      },
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi-insights.accenture.com/views/Utilities_EVChargerPlacementOptimizer/Landing?%3Aembed=y&%3Atabs=n&%3Atoolbar=n#2"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Helps the clients with Demand prediction for the EV chargers, white space opportunity identification, strategic partnerships and also enables the companies with personas of the high probability consumers and catchment area profiling"
+  ],
+  "description": {
+    "description": "Changing climate trends, rising fuel costs, and increased awareness among individuals to make the planet cleaner and greener have resulted in the adoption of Electric Vehicles. In the near future, we will see an exponential demand for Electric Vehicles, and Utilities want to ensure that they are prepared to take care of this demand. This widget would enable Utility companies to understand where the demand is likely to increase in the near future and help them plan on installing Charging stations accordingly. It also help understand the businesses that Utilities can partner with in order to lay down the charging infrastructure.",
+    "short_description": "Helps prioritizing the post codes where EV adoption is high/forecasted to be high and identify the businesses likely to be partnered with for installation of EV station_x000D_\n",
+    "use_case": "EV Charger Placement Optimizer helps the clients by_x000D_\n- White space opportunity identification by pinpointing the locations where the EV chargers can be placed. _x000D_\n- Predicting the demand for EV charger in a specific area for the near future_x000D_\n- Persona identification of the high probable group and_x000D_\n- Catchment area profiling"
+  },
+  "contacts": {
+    "owner": "krishnaprasad.a.rao@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;pratisha.das@accenture.com;vani.gari.kummetha@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "577a4c5d-d1d6-4060-b9eb-8a794c31f130"
+  }
+}

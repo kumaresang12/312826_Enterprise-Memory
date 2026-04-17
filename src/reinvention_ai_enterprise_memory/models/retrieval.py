@@ -119,15 +119,18 @@ class ChunkResult(BaseModel):
     cosine_similarity: float
     similarity_percentage: float
     ingestion_id: str
+    embedding: list[float] | None = None  # Optional embedding for deduplication (not serialized in response)
 
     @model_serializer(mode="wrap")
     def _serialize(self, handler):
-        """Omit source_id and topic_name from the response when they are None."""
+        """Omit source_id, topic_name, and embedding from the response when they are None."""
         data = handler(self)
         if data.get("source_id") is None:
             data.pop("source_id", None)
         if data.get("topic_name") is None:
             data.pop("topic_name", None)
+        # Always omit embedding from API response (internal use only)
+        data.pop("embedding", None)
         return data
 
 

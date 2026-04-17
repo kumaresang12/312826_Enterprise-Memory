@@ -1,0 +1,52 @@
+{
+  "name": "CPG.AI",
+  "slug": "cpg-ai",
+  "em_slug": "cpg-ai",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "teams.microsoft.com",
+        "url": "https://teams.microsoft.com/l/channel/19%3af2ccaca25291402da9efead879740c9b%40thread.tacv2/4_Marketing%2520Materials?groupId=cf87101c-2ee0-42cb-a0d9-0d1b3e2e71eb&tenantId=e0793d39-0939-496d-b129-198edd916feb"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "web.microsoftstream.com",
+        "url": "https://web.microsoftstream.com/video/b3f0086a-993d-4450-af6a-43ace83d59a1?list=studio"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "CPG companies which are mastering the Data & AI domain can achieving double digit benefits after 3-5 years of data driven transformation: EBITDA impact 15-30%",
+    "CPG companies which are mastering the Data & AI domain can achieving double digit benefits after 3-5 years of data driven transformation: Revenue Uplift 10-20%",
+    "CPG companies which are mastering the Data & AI domain can achieving double digit benefits after 3-5 years of data driven transformation: Cost Reduction 5-10%"
+  ],
+  "description": {
+    "description": "CPG.ai includes a set of industrialized and repeatable data and analytics accelerators aiming to address recurrent CG&S challenges in the data and AI domain . CPG.ai accelerators are available for all the typical application layers of a modern data and analytics architecture with the result to have end to end analytics products leveraging reusable components in the area of data foundation , data ingestion and harmonization, common industry data models, industry algorithms, visualization dashboards , simulation and optimization capabilities._x000D_\nCPG.AI accelerators have been used to build a set of pre-configured CPG.AI use cases across multiple functional areas ( sales, marketing, supply chains, finance...) with associated ready-to-go live demo solution which can be used to support pre-sales and sales activities but also accelerate client delivery with lower risks",
+    "short_description": "CPG.ai is set of proven industry analytics products -largely build on MSTF platform- that helps our customers to support their digital business transformations and accelerate the value realization of their data & AI investment more quickly, at scale",
+    "use_case": "<p>MARS is a recent case study example of client successfully using CPG.AI Accelerator mainly in the area of data foundation</p><p>More than 600 different data source have been ingested , harmonized and automate in the first 4 months of implementations with MARS &nbsp; &nbsp; &nbsp; declaring more than 150M$ benefits after 1,5 year of project implementation&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "fabio.liuzza@accenture.com",
+    "poc": "a.ag.subramanian@accenture.com;abhishek.ch@accenture.com;akshay.tutika@accenture.com;nandini.sachdev@accenture.com;per.rosen@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "digital-engineering-and-r-d",
+    "grow-digital-commerce-for-consumer-goods-retail-and-travel",
+    "intelligent-marketing-performance",
+    "marketing-content-activation"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c7386ed1-84ac-4b1d-ae5d-01b0c83a69f1"
+  }
+}

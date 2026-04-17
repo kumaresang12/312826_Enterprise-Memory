@@ -1,0 +1,44 @@
+{
+  "name": "Health Operations Platform",
+  "slug": "health-operations-platform",
+  "em_slug": "health-operations-platform",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "bet-ion-78716505.figma.site",
+        "url": "https://bet-ion-78716505.figma.site"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/CEE3A609-7337-4321-8831-B8AACE51E9FF",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/6ae7c5a5-7024-4369-8cd6-d4b2c6bd242d"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Scalable Operations and Cost savings: Adapts quickly to fluctuating volumes (claims, enrollments, appeals)",
+    "Decrease average handling time and improve productivity: Streamlines repetitive tasks end-to-end, freeing skilled resources to focus on higher-value activities.",
+    "Improved Accuracy and Compliance: Accurate data capture through automated extraction, validation, and standardized summaries, reducing errors and ensuring consistency and adherence to payer-specific regulations and policies through AI-driven checks.",
+    "Reduce Turnaround time (TAT) and Accelerated Decision-Making: Automates complex workflows and augments human judgment, reducing turnaround times significantly."
+  ],
+  "description": {
+    "description": "Every business process in Health Operations aligns to one or more core intents, creating opportunities for automation at scale. Each process step can be enabled through the appropriate tools—Generative AI, folder/system access, APIs, queries, RPA, rules engines, and human-in-the-loop where required._x000D_\n• Document Ingestion_x000D_\n• Document Classification_x000D_\n• Data Entry & Extraction _x000D_\n• Data Ingestion_x000D_\n• Triage/Classification_x000D_\n• Data Validation_x000D_\n• Judgement Tasks_x000D_\n• Decision Support_x000D_\n• Updates to Client System_x000D_\n• # of systems accessed_x000D_\n• Analysis/Research (KM)_x000D_\n• Hyper Automation Scope_x000D_\n_x000D_\nBy mapping processes to these high-frequency intents, organizations can systematically assess automation potential and maximize value through Hyper Automation.",
+    "short_description": "A Gen AI–powered hyperautomation solution that delivers end-to-end automation with human-in-the-loop integration, enabling faster decision-making, greater accuracy & significantly higher productivity compared to traditional manual processes.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "shivananda.mallya@accenture.com",
+    "poc": "jena.schevitz@accenture.com;mehul.kamath@accenture.com;rupa.desai@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "f3e7d51f-828b-4398-bc70-f8c6bac11124"
+  }
+}

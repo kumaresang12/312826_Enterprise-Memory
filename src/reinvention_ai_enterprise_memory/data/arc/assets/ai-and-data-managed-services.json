@@ -1,0 +1,44 @@
+{
+  "name": "AI and Data Managed Services",
+  "slug": "ai-and-data-managed-services",
+  "em_slug": "ai-and-data-managed-services",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "demo.aiops.accentureanalytics.com",
+        "url": "https://demo.aiops.accentureanalytics.com/"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/1f39766b-b71d-4a75-9408-dd080123a74b",
+    "product_roadmap": "https://kxdocuments.accenture.com/Contribution/2de780b6-423d-4244-967e-888cd78164ed"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Smarter, Faster Decisions: Actionable, always-on insights that drive business agility. Proactive anomaly and trend detection—enabling rapid business response, not just after-the-fact reports. KPI-linked dashboards for business and IT stakeholders, not just technical users.",
+    "Accelerated Innovation: Rapid implementation of new AI (LLMs, agents, automation) without long lead times. Seamless connection to your preferred technology stack—cloud, on-prem, or hybrid. Quickly scale or pivot AI solutions as businesses and markets evolve.",
+    "Assurance & Trust: Proactive risk and compliance monitoring, tailored to each industry. Real-time visibility into AI performance, anomalies, and health. Access to domain and data experts for faster escalation, clarity, and ongoing support.",
+    "Immediate & Sustainable Savings: By achieving 10–25% lower run costs, through automation and proactive performance tuning. Maximizing uptime with AI systems that run reliably with minimal manual intervention. Savings are reinvested in business growth, not just back-office IT."
+  ],
+  "description": {
+    "description": "AI and Data Managed Services are built on a modular, standardized framework that enables clients to adopt the capabilities most relevant to their needs. Each capability is self-contained yet designed to integrate seamlessly with others—ensuring consistency in delivery, governance, and measurable outcomes._x000D_\nCapabilities to include: • Data Ops • Data to Knowledge Ops • LLM/Model Ops • AI Agents Lifecycle Ops • Autonomous BI Ops • AI Infrastructure Ops and AI Lifecycle Management Controls including (FinOps, AI Safety Ops, and AI Observability Ops). The goal is to operate AI and Data for our clients with trust and scale anywhere. ",
+    "short_description": "Comprehensive AI and Data Managed Services portfolio delivering end-to-end AI operations through specialized, interconnected service pods designed for enterprise-scale deployment.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "ashraf.al.zanoun@accenture.com",
+    "poc": "donna.lewin@accenture.com;edwin.krieg@accenture.com;kari.krieg@accenture.com;keith.e.brunton@accenture.com;radhai.sivaraman@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "70c7a82b-235b-4501-bb3c-3888fcadbd64"
+  }
+}

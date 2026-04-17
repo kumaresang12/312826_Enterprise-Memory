@@ -119,6 +119,7 @@ class TenantConfigTable(Base):
     retrieval_method = Column(String, default="semantic", nullable=False)
     retrieval_multiplication_factor = Column(Float, default=1.0, nullable=False)
     rerank_chunks = Column(Boolean, default=False, nullable=False)
+    retrieval_max_ingestion_ids = Column(Integer, default=5, nullable=False)
     
     # NOTE: generate_presigned_url and presigned_url_expiry_minutes columns are optional and may not exist in all deployments
     # If needed, add via:

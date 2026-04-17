@@ -1,0 +1,44 @@
+{
+  "name": "Cloud Engineering & Strategy Capability Maturity Assessment",
+  "slug": "cloud-engineering-strategy-capability-maturity-assessment",
+  "em_slug": "cloud-engineering-strategy-capability-maturity-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa05reC9TZkFhOVN1UXg2dk1GSGlUbzFkZE1FUTR6cThKRVg="
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/fcae58d0-6c49-471c-a0dc-4059b01be26a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Modularity and Flexibility to have customized assessments",
+    "Exhaustive scope of capabilities for a complete cloud diagnosis"
+  ],
+  "description": {
+    "description": "The Cloud Capability Maturity assessment captures the Client and Accenture inputs to support a complete diagnosis for cloud adaption. Through customized assessments, it enables the client to identify the capability gap against the possibility of using cloud.",
+    "short_description": "A comprehensive assessment tool which helps clients prioritize their investment in cloud capability-building based on value delivered​.",
+    "use_case": "<p>Assessment of client's cloud capabilities to enable understanding of needs and gaps</p>"
+  },
+  "contacts": {
+    "owner": "rajesh.madala@accenture.com",
+    "poc": "ayushi.d.pandey@accenture.com;sumit.s.pethwadajkar@accenture.com;v.shanker.mathur@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "capital-markets-trading-technology-modernization",
+    "digital-engineering-and-r-d"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "d8637a30-a9e9-4106-8078-a5bc60cd0e35"
+  }
+}

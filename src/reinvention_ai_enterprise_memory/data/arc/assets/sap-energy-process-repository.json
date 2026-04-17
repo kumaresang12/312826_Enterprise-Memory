@@ -1,0 +1,52 @@
+{
+  "name": "SAP Energy Process Repository",
+  "slug": "sap-energy-process-repository",
+  "em_slug": "sap-energy-process-repository",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/HierarchyV2.aspx?segmentId=86&techId=10003"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/HierarchyV2.aspx?segmentId=91&techId=10003"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_7bwk4xyy"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/05974f27-b1d6-481f-81a9-d8d7513dfdb7"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Our template documentation will accelerate the preparation of the core template definition workshops. For those processes to be standardized, we will use our existing documentation with minimal or no changes, along with demos of the preconfigured solution when needed_x000D_",
+    "Other phases of the project will also leverage our process repository in the same way.",
+    "For the processes to be standardized, we will use our existing documentation with minimal or no changes, along with demos of the S/4 preconfigured solution when needed."
+  ],
+  "description": {
+    "description": "The key Business Value & Benefits that we hope to derive from the Process Repository are:_x000D_\n- Templatized documentation helps accelerate preparation of the core template-definition workshops_x000D_\n- To standardize the processes, we use our existing documentation with minimal or no changes, along with demos of the S/4HANA pre-configured solutions, when required_x000D_\n- Other phases of the project will also leverage our process repository in a similar fashion. Our configuration designs and test scripts require minimal changes for core processes of Enterprise First.",
+    "short_description": "Process Hierarchy follows a parent-child relationship (tree) structure and provides a decomposition of key capabilities in the LOM. It starts from Level 0 and goes up to level 6.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "srikanth.r.konyala@accenture.com",
+    "poc": "abhay.goel@accenture.com;gurrappa.naidu.ganta@accenture.com;sreedhar.ambati@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "68fac32c-3579-437d-a38f-ffe41f70b463"
+  }
+}

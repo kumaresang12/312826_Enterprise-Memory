@@ -1,0 +1,58 @@
+{
+  "name": "Smart Data Mover (SDM)",
+  "slug": "smart-data-mover-sdm",
+  "em_slug": "smart-data-mover-sdm",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "datamigration-utility.accsdmasset.com",
+        "url": "https://datamigration-utility.accsdmasset.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_lrz6yf0a/1_p4j9vzh1"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Pre-Built Support for Airflow for Workflow Orchestration",
+    "Ease of Extensibility",
+    "Multi-Version Source Database Support",
+    "Support Multiple database combination",
+    "Data Warehouse/Lake to Supported Cloud Data Warehouse/Lake",
+    "Cloudera & Hortonworks Distributions Source Support",
+    "Support file format",
+    "Data Slicing for Large Data Sets",
+    "Sensitive Data Protection at Column Level/Tokenization/Data Masking",
+    "Schema validation",
+    "Effortless Data Migration to Snowflake & Databricks or any cloud platform",
+    "Supports Batch and UI Modes",
+    "Cloud agnostic",
+    "Data Type Conversion & Easy Installation"
+  ],
+  "description": {
+    "description": "The Smart Data Mover (SDM) streamlines data migration from various source data warehouses/Lakes to cloud-native environments such as AWS, GCP, and Azure. Offering compatibility with 70-80% of data sources and a highly adaptable architecture, DLM simplifies intricate data transfers, ensuring flexibility in the process._x000D_\nSDM is basically a utility for data migration from source data lake/warehouse to supported cloud native (such as, AWS, GCP, Azure, CDP). The tool is cloud agnostic hence it provides various cloud platform as targets-AWS, GCP, Azure._x000D_\nAs mentioned, we support majority of the Datawarehouse as source to different targets so there is 70-80% coverage but let’s assume even if client ask to extend this tool for any source and target which is currently not supported, we have designed our current architecture in such a way that we can extend its support to any source and target. This explains the ease of extensibility of this tool.  _x000D_\n",
+    "short_description": "Enable the automated migration of data from an on-premise to a cloud-based data-lake._x000D_\nSDM eases data migration from diverse source data warehouses to cloud-native platforms like AWS, GCP, and Azure. With support for 70-80% of data sources.",
+    "use_case": "<ol><li>Hospitality Industry Data Migration</li><li>Telecom Giant's Data Migration</li><li>Mining Company Data Transfer</li><li>Healthcare Data Migration</li><li>Rapid Data Migration in the Pharmaceutical Sector</li><li>Data Warehouse Transition for an Insurance Provider</li><li>Data Transfer Solutions for Road Operator</li><li>Financial Services Data Migration</li><li>Financial Data Migration (Different Project)</li><li>Media Company Proof of Concept Data Migration</li><li>Finance Sector Data Migration</li></ol>"
+  },
+  "contacts": {
+    "owner": "rajeev.john@accenture.com",
+    "poc": "Hemal.X.Patel@accenture.com;nitu.c.sharma@accenture.com;srinivasan.ramaswamy@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "4c0154c5-df38-44a8-9495-af0bc0c4a42f"
+  }
+}

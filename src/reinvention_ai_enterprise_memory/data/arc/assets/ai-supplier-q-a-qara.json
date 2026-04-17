@@ -1,0 +1,35 @@
+{
+  "name": "AI Supplier Q&A - QARA",
+  "slug": "ai-supplier-q-a-qara",
+  "em_slug": "ai-supplier-q-a-qara",
+  "catalog_links": {
+    "microsite": "https://collections.accenture.com/fileViewer/c661b70f-4c2c-4c13-9802-0d42b23af596?pinid=03013716-7dc7-4ea4-9e79-b76f355be4c5"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Improved Efficiency & Reduced Manual Effort: AI automates the process of checking emails, extracting relevant details (such as invoice number or PO number), and retrieving invoice status from multiple systems, reducing the manual effort required to process supplier queries daily._x000D_\nFaster Response Times: By automatically drafting response emails with",
+    "Supplier Query Processing: AI speeds up the time it takes to review and respond to incoming supplier queries by automatically extracting relevant data from emails and cross-referencing it with finance systems, reducing manual processing time._x000D_\nInvoice Status Retrieval: The system quickly checks multiple finance databases (e.g., PostgresSQL tables) f"
+  ],
+  "description": {
+    "description": "Supplier Query Processing: AI speeds up the time it takes to review and respond to incoming supplier queries by automatically extracting relevant data from emails and cross-referencing it with finance systems, reducing manual processing time._x000D_\nInvoice Status Retrieval: The system quickly checks multiple finance databases (e.g., PostgresSQL tables) for invoice status, eliminating the need for manual lookup and accelerating the availability of up-to-date information._x000D_\nDrafting & Review Preparation: AI generates email drafts with the required invoice or payment status, allowing human agents to focus only on validation and approval, cutting down the time spent drafting responses from scratch._x000D_\n_x000D_\n",
+    "short_description": "QARA is Accenture’s enterprise-ready conversational platform designed to transform how suppliers interact with information and systems. It interprets text from emails to create natural, intelligent, and trusted conversations for supplier support team",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "thierry.ly.blia.may@accenture.com",
+    "poc": "kamil.kuzniak@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "4a0cbe5b-7dc6-4afc-ad84-3a95af16d279"
+  }
+}

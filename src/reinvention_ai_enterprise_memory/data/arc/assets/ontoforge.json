@@ -1,0 +1,40 @@
+{
+  "name": "OntoForge",
+  "slug": "ontoforge",
+  "em_slug": "ontoforge",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_6dmjvyy5"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/aa591805-2453-412e-bef1-a966f170c8dc"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Automation and Efficiency: Automates ontology engineering tasks, saving significant staff time and reducing errors._x000D_\nPerformance: Speeds up the delivery process._x000D_\nDomain-Specific Expertise and Context; SMEs inject domain-specific knowledge and practical experience that is difficult to fully codify into an algorithm."
+  ],
+  "description": {
+    "description": "OntoForge is an AI-powered ontology creation and editing application that can accelerate the ontology creation process. _x000D_\nOntoForge can process both tabular structured and text data and includes the capability to generate logical rules and graph constraints from natural language, and integrates with external databases (PostgreSQL, Stardog).",
+    "short_description": "OntoForge is an AI-powered ontology creation and editing application that can accelerate the ontology creation process. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "neda.abolhassani@accenture.com",
+    "poc": "derek.a.rodriguez@accenture.com;hayden.freedman@accenture.com;luis.soler.martinez@accenture.com;teresa.tung@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "e1d2b5d1-91ed-4a39-8091-d01b9d9f56d7"
+  }
+}

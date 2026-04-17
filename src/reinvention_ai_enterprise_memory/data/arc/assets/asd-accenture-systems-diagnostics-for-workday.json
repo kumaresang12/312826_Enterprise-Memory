@@ -1,0 +1,39 @@
+{
+  "name": "ASD Accenture Systems Diagnostics for Workday",
+  "slug": "asd-accenture-systems-diagnostics-for-workday",
+  "em_slug": "asd-accenture-systems-diagnostics-for-workday",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/AssetDemoVideos/_layouts/15/stream.aspx?id=%2Fsites%2FAssetDemoVideos%2FShared%20Documents%2FGeneral%2FDemo%20videos%5Fmigration%2FASDWorkdayDemo%2Ewmv&referrer=OneUpFileViewer&referrerScenario=OpenInStream%2Eview"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduces manual effort"
+  ],
+  "description": {
+    "description": "Drawing on our considerable Workday expertise and product engineering skills, Accenture has developed an innovative and intelligent tool designed to assess the performance of Workday Human Capital Management and Workday Financial Management applications. The X-ray-like capabilities of Accenture Systems Diagnostics (ASD) for Workday provide consolidated insights into system and business processes, data configuration, and application usage that enable client teams to understand and take advantage of standardization and optimization opportunities. Importantly, ASD can also generate significant time and cost savings when a Workday solution is transitioned to the application maintenance team. The tool not only compares the current state of a Workday implementation against industry benchmarks, but also highlights areas that might require additional focus._x000D_\nWhen delivering Application Management for Workday, project teams can face a host of challenges. Incumbent vendors may not share adequate knowledge during the transition. Teams may fail to gather all necessary information about the client’s Workday system during due diligence. Or perhaps teams are simply unsure of how to deliver continuous improvements when running application management engagements._x000D_\nASD for Workday addresses these (and other) challenges by standardizing and optimizing Workday objects, processes and configurations, and by enabling teams to drive improvements in a predictable and efficient manner.There are many reasons companies should consider using ASD for Workday. For example, the intelligent tool enables quick and detailed analyses on multiple dimensions of a Workday solution, at minimal cost and effort. It eliminates a dependency on people. And it is supported by functional and technical experts, who analyze the outcomes and recommend optimization actions on an ongoing basis._x000D_\n• Fast and cost-effective assessments give teams quick and accurate insights into their system and business performance.",
+    "short_description": "ASD is a tool for WD that provide consolidated insights into system and business processes, data configuration, and application usage that enable client teams to understand and take advantage of standardization and optimization opportunities.",
+    "use_case": "ASD is a tool for WD that provide consolidated insights into system and business processes, data configuration, and application usage that enable client teams to understand and take advantage of standardization and optimization opportunities."
+  },
+  "contacts": {
+    "owner": "prems.ramani@accenture.com",
+    "poc": "krishnamurthy.anusha@accenture.com;liza.mary.thomas@accenture.com;n.anand.darwatkar@accenture.com",
+    "sponsor": "prems.ramani"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "133a39ed-2403-4728-8a37-9b05bf888b93"
+  }
+}

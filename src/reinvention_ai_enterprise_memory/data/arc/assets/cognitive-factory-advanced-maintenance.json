@@ -1,0 +1,38 @@
+{
+  "name": "Cognitive Factory: Advanced Maintenance",
+  "slug": "cognitive-factory-advanced-maintenance",
+  "em_slug": "cognitive-factory-advanced-maintenance",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_c6oedku0"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/8c5ad9ca-e212-4f3d-abed-ffa68abce866"
+  },
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Fourth release of the Advanced Maintenance asset, part of Cognitive Factory. First in ARC. _x000D_\nNOT part of the \"Flash POC\" catalog of Data&AI for Manufacturing COE, as it requires an existing Twin and predictive ML models. _x000D_\nVersion July 2025. Internal 1.1",
+    "short_description": "Fourth release of the Advanced Maintenance asset, part of Cognitive Factory. First in ARC. _x000D_\nNOT part of the \"Flash POC\" catalog of Data&AI for Manufacturing COE, as it requires an existing Twin and predictive ML models.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "pablo.f.hidalgo@accenture.com",
+    "poc": "c.vaquero.gutierrez@accenture.com;j.castroviejo.mora@accenture.com;joel.gordillo.solana@accenture.com;m.sanchez.romero@accenture.com;r.ruperez.illescas@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "2f31b559-83b6-49a4-ba83-44ee0c9609ea"
+  }
+}

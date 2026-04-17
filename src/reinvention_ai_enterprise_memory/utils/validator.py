@@ -43,7 +43,8 @@ class InputValidator:
         "procedure",
         "guidelines",
         "report",
-        "method1"
+        "method1",
+        "arc"
     ]
 
     # SQL injection patterns to block
@@ -510,6 +511,7 @@ class InputValidator:
                 ".bmp",
                 ".gif",
                 ".webp",
+                ".bpmn",
             }
 
         file_ext = InputValidator._get_file_extension(filename)

@@ -1,0 +1,30 @@
+{
+  "name": "Apigee Modernization Asset - Agentic Solution",
+  "slug": "apigee-modernization-asset-agentic-solution",
+  "em_slug": "apigee-modernization-asset-agentic-solution",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Migrate and modernize the legacy Apigee implementations to the new Apigee X and Apigee Hybrid versions._x000D_\nAccenture API Proxy migration asset is focused on migrating proxies and shared flows from legacy Apigee platforms such as Apigee Edge SaaS and Apigee OPDK to Apigee X or Apigee Hybrid platform. The key objective of the asset is to enable clients migrate proxies and associated resources._x000D_\n",
+    "short_description": "Accenture Apigee Modernization Agentic solution that allows customers to migrate from legacy Apigee platforms (Apigee SaaD & OPDK) to Apigee X / Hybrid by migrating API proxies.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "dhaval.bongale@accenture.com",
+    "poc": "jyoti.biswas@accenture.com;kaustubh.patil@accenture.com;maudrit.martinez@accenture.com;prateek.kakkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "f4583ee6-f87f-4c07-8bbb-a14545faf0f4"
+  }
+}

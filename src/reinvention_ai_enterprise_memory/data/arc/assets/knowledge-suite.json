@@ -1,0 +1,45 @@
+{
+  "name": "Knowledge Suite",
+  "slug": "knowledge-suite",
+  "em_slug": "knowledge-suite",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "data.accenture.com",
+        "url": "https://data.accenture.com"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/9bb9f6aa-c55c-4315-bd53-28cc9d610a9c"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Semantic Layer:_x000D_\nSemantic Layer makes Enterprise Data understandable and accessible to humans and machines alike. Includes Services and Knowledge APIs for making insights in Knowledge Graphs and Semantic Search Engines come alive for agents and applications. It has two key component: Connectors and Knowledge APIs",
+    "Assessment: _x000D_\nData Assessment enables organizations to understand their data capabilities in the context of Generative AI/Agentic AI. By assessing current and aspirational states, it uncovers gaps, visualizes opportunities, and maps targeted interventions. This approach drives a roadmap for data investments anchored in a maturity framework.",
+    "Industry Ontologies: _x000D_\nThe Industry Ontologies feature empowers users to design and customize domain-specific ontologies, ensuring semantic consistency and interoperability—enabling intelligent agents to reason, share, and act on information effectively for smarter automation.",
+    "Industry Data Products: _x000D_\nThe Data Products accelerates decision-making by providing ready-to-use, high-quality, industry-aligned datasets - empowering operational insights, strategic analytics, and faster innovation across business functions.",
+    "Narratives: _x000D_\nThe Narratives feature enables organizations to clearly visualize their data transformation journey, prioritize critical interventions, and accelerate Generative AI/Agentic AI readiness—driving strategic alignment and measurable business impact.",
+    "Data Agents: _x000D_\nData agents accelerate data readiness by automating preparation, validation, and migration tasks. They modernize data management processes, ensure governance, and optimize operational efficiency, enabling organizations to run smarter and scale faster."
+  ],
+  "description": {
+    "description": "Knowledge Suite is Accenture IP that assists our clients in getting their data AI-ready. It comprises data assessment and narratives, intelligent data agents, and industry-specific solutions built using data products and ontology. It also features a powerful semantic layer with vector search and knowledge base, along with connectors that leverage NLP to integrate 70+ sources and prepare data for AI and Gen AI applications.",
+    "short_description": "As part of Inteligent Digital Brain, Knowledge Suite portal equips practitioners with Data Maturity Assessment, Data Narrative, Data Agent, Industry Data Products & Ontologies and Semantic Layer ​for impactful client conversations.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "amar.bafna@accenture.com",
+    "poc": "abhijith.y.k@accenture.com;dharmesh.r.patel@accenture.com;manas.s.shah@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "d878df10-d712-4428-92c4-7be39c8f210a"
+  }
+}

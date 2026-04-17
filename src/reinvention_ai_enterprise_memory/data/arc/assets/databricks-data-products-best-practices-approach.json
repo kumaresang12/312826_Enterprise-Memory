@@ -1,0 +1,39 @@
+{
+  "name": "Databricks Data Products Best Practices Approach",
+  "slug": "databricks-data-products-best-practices-approach",
+  "em_slug": "databricks-data-products-best-practices-approach",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/fileviewer/44a3f348-e2ae-469a-9494-eadcd309e3b3"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Improved data reliability, operational efficiency, regulatory compliance, and strategic decision-making in Databricks"
+  ],
+  "description": {
+    "description": "These best practices not only foster collaboration and accelerate development but also establish the foundation for scalable, reliable, and easily maintainable data pipelines. Maximize the power of your data-driven initiatives with a framework designed for excellence.",
+    "short_description": "Adopting pipeline best practices in Databricks is your key to exceptional efficiency. Enhance your data workflows by implementing streamlined processes, ensuring data integrity, and optimizing resource utilization",
+    "use_case": "<p>Global Farm Equipment Manufacturer<br>Client has been a leader in manufacturing since the early 1800s. They are a multinational<br>Fortune 100 company with over 100 factories in 30 countries operating in our third century.</p><p>Their data is data is highly variable, originating from many sources from factory to field, from websites to suppliers and it just comes at them fast and furious. &nbsp;</p><p>Machine data collects not just performance but also tracks the longitude, latitude and depth of every seed planted.</p><p>They needed a flexible data platform that can get down to the granularity that they have with their data. Accenture and Databricks designed a solution for them that as future proof flexibility so that they can focus on creating value from their data and not have to worry about friction in their data platform.</p>"
+  },
+  "contacts": {
+    "owner": "paul.a.barrett@accenture.com",
+    "poc": "jay.arvin.ricaros@accenture.com;michaela.m.loveres@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "82cbb49b-e1aa-45ca-8f7f-52440ae99e44"
+  }
+}

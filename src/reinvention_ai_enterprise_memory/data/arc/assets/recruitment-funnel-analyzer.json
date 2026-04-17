@@ -1,0 +1,42 @@
+{
+  "name": "Recruitment Funnel Analyzer",
+  "slug": "recruitment-funnel-analyzer",
+  "em_slug": "recruitment-funnel-analyzer",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/links/vjK2WNXG-7?ctid=e0793d39-0939-496d-b129-198edd916feb&pbi_source=linkShare"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/r/sites/THRARCStage0/Shared%20Documents/THR%20ARC%20Stage%200/THR%20Stage%200/Recruitment%20Funnel%20Analyzer%20One%20pager.pptx?d=w7f4d468ce3c04d1c97354842799282a4&csf=1&web=1&e=dnZRVC"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Improve conversion rate",
+    "Reduce Cost per hire",
+    "Potential to reduce “time to fill”"
+  ],
+  "description": {
+    "description": "Accenture analyzed the stages in the recruitment funnel, created benchmarks for each stage and assessed open requisitions at risk of not meeting SLA. Looking at time spent in each stage risk profile is created for each requisition to help recruiters prioritize requisitions at risk of missing SLA.                                                     _x000D_\n_x000D_\nCandidate Pipeline Optimization_x000D_\n•\tForecast Demand Supply gap and predict # applications required per day to ensure timely fulfillment of demand _x000D_\nRequisition Risk Profiling_x000D_\n•\tPredict probability of closure of open positions and help prioritize requisitions and recruitment activities_x000D_\nLead Time Prediction_x000D_\n•\tLead time prediction for a particular role across market for better visibility in talent process_x000D_\nSourcing Channel Optimization_x000D_\n•\tData driven recommendation engine to recommend the channel to get high conversions at optimum cost _x000D_\n_x000D_\nBenefits: - ~15-20% reduction in time to fill_x000D_\n- 5% - 10% reduction in cost of hire_x000D_\n- Helps is increasing conversion rate by 5-10% _x000D_\n",
+    "short_description": "Recruitment Funnel Analyzer uses advanced statistical and predictive analytics techniques to improve recruitment process efficiency to fill demand on time by analyzing activities and providing recommendations to optimize funnel",
+    "use_case": "Recruitment Leads can use the insights from the app to improve the efficiency of the funnel and improve time to fill, and met Hiring SLAs"
+  },
+  "contacts": {
+    "owner": "amit.pradhan@accenture.com",
+    "poc": "camilla.kenward@accenture.com;p.d.ramakrishnan@accenture.com;r.raychaudhuri@accenture.com;satrajit.choudhury@accenture.com;scot.g.schneider@accenture.com;sonia.banerjee@accenture.com;tushar.abhay.pandey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "da494cd2-f24f-47c6-88fe-19511c15312e"
+  }
+}

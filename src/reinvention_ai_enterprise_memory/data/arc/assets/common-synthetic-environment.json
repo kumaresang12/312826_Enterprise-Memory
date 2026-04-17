@@ -1,0 +1,52 @@
+{
+  "name": "Common Synthetic Environment",
+  "slug": "common-synthetic-environment",
+  "em_slug": "common-synthetic-environment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/1ba50c26-eb85-45da-a784-254394aad89b"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:v:/r/sites/DefenseMetaverse/Shared%20Documents/Assets/CSE/06.%20Project%20Deliverables/videos/vehicle_demontrator-redacted.mp4?csf=1&web=1&e=AJ4tiT"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/ceaa7e8c-9d9e-41cf-89d5-19aed6c6a99f"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Integration of real-life operational systems",
+    "Serves as a reference environment and core for enterprise-wide development and innovation around synthetics",
+    "Enables innovation and development of new use cases that leverage synthetics, including collective training and exercises, mission rehearsal and CD&E",
+    "Vendor agnostics and extensive ecosystem which can be built upon",
+    "Jump starts local simulation capabilities and enables local demonstrations"
+  ],
+  "description": {
+    "description": "The Common Synthetic Environment (CSE), is a flexible environment in which military simulators and command-and-control systems can be integrated and operated in unison. The environment is utilized to showcase simulation interoperability capabilities as well as to validate the requirements for the new capabilities and to support the concept development and innovation._x000D_\nIt enables tangible Defense Metaverse use cases directly supporting all major synthetics sales opportunities",
+    "short_description": "Common Synthetic Environment is a composite asset that will enable tangible Defense Metaverse use cases directly supporting all major synthetics sales opportunities_x000D_\n",
+    "use_case": "<p><span style=\"color:black;\">CSE offers a complete environment of integrated simulation and operative tools that are being used by governments around the globe. It helps demonstrate current and future capabilities like:</span></p><ul><li><span style=\"color:black;\">Training and Education</span></li><li><span style=\"color:black;\">Mission Rehearsal</span></li><li><span style=\"color:black;\">Capability Development</span></li><li><span style=\"color:black;\">Doctrine Development</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "oliver.belfrage@accenture.com",
+    "poc": "jaakko.hyvarinen@accenture.com",
+    "sponsor": "jaakko.hyvarinen"
+  },
+  "solutions": [
+    "spatial-computing-extended-reality-metaverse"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "1cb7f96c-f112-4882-8a2a-0ddedb8dcbdc"
+  }
+}

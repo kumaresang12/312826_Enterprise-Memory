@@ -1,0 +1,41 @@
+{
+  "name": "LAMS",
+  "slug": "lams",
+  "em_slug": "lams",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ccsuite-attendance.accenture.com",
+        "url": "https://ccsuite-attendance.accenture.com/"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/e91e7078-53f2-4486-ad57-8a8441cd2b51"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Freed up capacity of delivery team leads",
+    "Absenteeism reduction"
+  ],
+  "description": {
+    "description": "A flexible Leave and Attendance management tool that manages and tracks employee attendance and leave requests. LAMS automates the process of recording and tracking employee attendance, absences, and provides managers with real-time data on attendance patterns. ",
+    "short_description": "A web-based tool to track attendance from agents with an ability to manage from leads. A systematic leave management mechanism with selective features chosen by stakeholders.",
+    "use_case": "<p><strong>A leading Client in Software and Platform&nbsp;</strong></p><p><span style=\"color:hsl(270, 75%, 60%);\"><strong>Challenges Before Deploying LAMS</strong></span></p><p>Manual tracking of attendance from resources<br>Difficulties in planning leaves<br>Higher unplanned absenteeism &nbsp; &nbsp;</p><p><span style=\"color:hsl(270, 75%, 60%);\"><strong>Benefits after Deploying LAMS</strong></span></p><p>Elimination of manual trackers<br>Estimation of savings <span style=\"color:hsl(270, 75%, 60%);\">15 mins</span> daily<br>Efficient leave management process with time savings<br>Reduced unplanned absenteeism and absenteeism &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "monisha.baby@accenture.com",
+    "poc": "jaya.samagandi@accenture.com;manjunath.l.s@accenture.com;ruptapash.roy@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "9f294579-a6ae-4a13-b963-54e2f752a19f"
+  }
+}

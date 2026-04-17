@@ -1,0 +1,45 @@
+{
+  "name": "ESG- IC (ESG Intelligence Concierge)",
+  "slug": "esg-ic-esg-intelligence-concierge",
+  "em_slug": "esg-ic-esg-intelligence-concierge",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/25b24b26-c97d-4b0f-86de-c47450537ecd"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Identifies CSRD reporting gaps, estimates effort for data readiness, enables client to perform double materiality assessment and determines CSRD reporting scope",
+    "Provides exportable consolidated reporting dashboards, configurable reports, and audit trail history per case",
+    "Integration with our AI capabilities enables the pre-population of certain components such as IRO scoring and reasoning.",
+    "Enables time-efficient compliance readiness and efficient use of client stakeholder resources by onboarding relevant stakeholders in a single application for the assessment.",
+    "Provides a user-friendly interface using case-based workflow methodology in a digestible manner, for a smooth assessment process."
+  ],
+  "description": {
+    "description": "The ESG Intelligence Concierge simplifies ESG compliance by aligning with reporting standards like CSRD and IFRS. It enables companies to self-assess readiness for upcoming regulations, supports double materiality assessments, identifies reporting gaps, and evaluates scope through a collaborative, user-friendly web platform. ESG-IC integrates with GenAI-powered accelerators (IRO.ai and ICoSR.ai), enhancing quality and efficiency throughout the ESG reporting and compliance journey.  _x000D_\n_x000D_\nKey Client Challenges_x000D_\n- Navigating complex ESG regulations (CSRD/ISSB) and standards (ESRS/IFRS).  _x000D_\n- High effort in stakeholder mobilization for double materiality assessments and data readiness for EU directives.  _x000D_\n- Inefficiencies in organization-wide project tracking using traditional tools like Excel and Outlook.  _x000D_\n- Lack of traceability and robust controls in data assessment.  _x000D_\n- Assessing ESG impacts across the value chain is resource-intensive.  _x000D_\n- Gaining C-suite and leadership buy-in for ESG initiatives.  _x000D_\n_x000D_\nOur Solution_x000D_\nESG-IC accelerates ESG compliance with three core modules:  _x000D_\n1. Double Materiality Assessment (MAT): Delivers ESRS-aligned assessments, mobilizing stakeholders to achieve faster outcomes.  _x000D_\n2. Gap Assessment (GAT): Evaluates compliance readiness across multiple frameworks, including CSRD, IFRS, and ESRS.  _x000D_\n3. EU Taxonomy Readiness Assessment (TAT): Assesses alignment with EU Taxonomy eligibility and alignment criteria.  _x000D_\n_x000D_\nGenAI-Powered Integrations_x000D_\n- IRO.ai: Generates and pre-assesses Impact, Risk, and Opportunity (IRO) lists using large language models (LLM) and validates SME-reviewed assessments.  _x000D_\n- ICoSR.ai: Designs and implements internal controls for assurance with proprietary GenAI LLM developed by SMEs.  _x000D_\n_x000D_\nOur Impact_x000D_\nESG-IC has supported 15+ clients across various industries, enabling them to confidently navigate ESG compliance complexities and streamline assessments.",
+    "short_description": "ESG-IC simplifies ESG compliance by enabling readiness assessments for CSRD and IFRS. It supports double materiality, identifies reporting gaps, and integrates with GenAI tools (IRO.ai, ICoSR.ai) to ensure quality and efficiency via a user-friendly p",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "john.prendergast@accenture.com",
+    "poc": "pavan.d.sharma@accenture.com;shivani.b.batra@accenture.com;simarpreet.e.singh@accenture.com;sparshita.verma@accenture.com;suparna.havelia@accenture.com;tanishk.a.gupta@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "sustainability-for-h-ps"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "13eb4869-d09d-4806-b72a-ed6308d56860"
+  }
+}

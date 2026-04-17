@@ -1,0 +1,44 @@
+{
+  "name": "Knowledge",
+  "slug": "knowledge",
+  "em_slug": "knowledge",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_0qa2pr78"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/2f75cce7-6f4f-4485-8a56-4af48f425660",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/0e2d9c5a-7f86-443e-b54b-0cc31b6c1dba"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Built with a pipeline architecture that permits configuration, customization and extension of pipelines for handling search, AI searches and generative AI prompts to reduce costs and make project timelines faster.",
+    "Enables Generative-AI to intelligently find and accurately use your business data to solve business-specific problems for employees.",
+    "Accelerates the Generative AI development (by as much as 90%) with pre-built solutions that solve the toughest problems: Including content acquisition, data freshness, security filtering, and structured queries.",
+    "Lowers cost of automated enrichment and preparation (classification, tagging, cleanup, summarization and curation) of content for Generative AI."
+  ],
+  "description": {
+    "description": "AI Refinery Knowledge integrates advanced technologies, such as Generative AI, machine learning, and data analytics, to create a centralized system that can process and analyze vast amounts of business data. This system helps organizations make informed decisions, optimize operations, and improve overall efficiency. It acts as a \"brain\" for the enterprise, enabling smarter and more agile business processes by scanning, ingesting, analyzing, and vectorizing unstructured and structured data and metadata, in a secure way.",
+    "short_description": "A centralized repository that combines corporate data and expert knowledge across an entire organization for generative AI.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "derek.a.rodriguez@accenture.com",
+    "poc": "david.wiggin@accenture.com;donna.lewin@accenture.com;janet.booth@accenture.com;luis.soler.martinez@accenture.com;maynor.alvarado@accenture.com;ronny.ortega.ugalde@accenture.com;teresa.tung@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "d66c0da1-5730-4067-96b1-f8b81adbee4e"
+  }
+}

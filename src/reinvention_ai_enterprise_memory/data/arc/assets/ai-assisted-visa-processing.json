@@ -1,0 +1,30 @@
+{
+  "name": "AI Assisted Visa Processing",
+  "slug": "ai-assisted-visa-processing",
+  "em_slug": "ai-assisted-visa-processing",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "AI assisted visa processing is a modular solution which can be delivered as discrete services or a fully orchestrated process. The features include:_x000D_\n• Profile Builder-Builds a knowledge base by linking application information to relevant rules and regulations, enabling the Officer to efficiently analyse and interrogate the data. Utilizes OCR and LLM technology for intelligent document processing. It automatically extracts key data points from applications and supporting documents, making data ingestion seamless and efficient._x000D_\n• Cross Checker-Builds a knowledge base by linking all application information to relevant rules and regulations, enabling the Officer to efficiently analyse and interrogate the data. Integrates specialized vendor solutions to enhance document trustworthiness through rule-driven data point validation. A business rules engine evaluates the eligibility status of applications, ensuring consistency and reliability._x000D_\n• Action Prioritizer-Organises unstructured information from documentation packages into clear, concise overviews, making it easy to review and manage key details. A Generative AI-Powered Natural Language Query Interface allows for natural language queries of applicant profiles, making it easier to retrieve and interpret complex information._x000D_\n• Policy Assistant-A Gen AI-powered assistant offers Officers guidance for navigating policy and procedures to resolve issues quickly. A Generative AI-powered search interface that leverages Retrieval Augmented Generation methodologies provides quick access to agency policies and relevant legislation, helping officers align their decisions with the latest regulations._x000D_\n• Report Generator-Generates accurate, clear reports that reflect all changes and decisions made by the system and officers in relation to an application, Uses LLM technology to create detailed case summary reports, streamlining the documentation process and ensuring that all relevant information is captured accurately.",
+    "short_description": "AI powered credential validation & verification solution that accelerates an officer’s decision-making and enhances their accuracy, significantly increasing a department’s capacity to process visa and benefits applications.",
+    "use_case": "<p>Acceleration of international migration continues to challenge immigration services around the world, driving the need for more processing power. With the use of AI in visa processing, we will increase the processing capacity of visa and benefits with current FTE.&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "gerco.landman@accenture.com",
+    "poc": "connor.upton@accenture.com;priyasha.churiwal@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "4a088fef-1653-4d0d-acce-a37601efeb0c"
+  }
+}

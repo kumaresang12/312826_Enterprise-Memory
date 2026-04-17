@@ -1,0 +1,43 @@
+{
+  "name": "Revenue Diagnostic Assessment (RDX)",
+  "slug": "revenue-diagnostic-assessment-rdx",
+  "em_slug": "revenue-diagnostic-assessment-rdx",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa05uc3ZEbGY2dFN1UXlaeE1Kb1FEWnV1M0QvcmZNRURzdVI="
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/953c61a1-8a72-4249-ae26-f5c2d1cfcbf7"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Jump Start Discovery: _x000D_\nExhaustive assessment questions across 10 key focus areas within the revenue lifecycle and a capability maturity report to help the implementation team through the discovery phase.",
+    "Data-Driven Insights: _x000D_\nProvides actionable insights by helping identify key focus areas to be transformed to help make informed decisions to maximize revenue potential and devise effective strategies for revenue growth."
+  ],
+  "description": {
+    "description": "The Revenue Diagnostic Assessment (RDX) is part of the Strategy and Consulting suite of assessments and is a cloud-based solution to help clients assess their current system maturity and business process maturity across the 10 key focus areas within the revenue lifecycle. _x000D_\n_x000D_\nThe 10 key focus areas considered within the revenue lifecycle are:_x000D_\n1. Product Configuration_x000D_\n2. Product Pricing_x000D_\n3. Quote Management_x000D_\n4. Contract Management_x000D_\n5. Approvals_x000D_\n6. Integration_x000D_\n7. Order Management_x000D_\n8. Billing and Revenue_x000D_\n9. Document Management_x000D_\n10. Revenue Metrics _x000D_\n_x000D_\nBased on the responses captured by participants for the assessment questions, our solution will generate an overall assessment score and provide an assessment score for individual focus areas within the revenue lifecycle._x000D_\n_x000D_\nOur solution will also provide an analytical snapshot to help visualize the overall assessment performance across the entire revenue lifecycle and to understand the assessment performance across the individual focus areas within the revenue lifecycle._x000D_\n_x000D_\nThis solution will help sales leaders and revenue operations leaders identify the current strengths within the revenue lifecycle and also help them understand where, how, and what opportunities exist within the revenue lifecycle process to boost their potential revenue.",
+    "short_description": "The Revenue Diagnostic Assessment (RDX) is part of the Strategy and Consulting suite of assessments and is a cloud-based solution to provide capability maturity assessment across the 10 key focus areas within the revenue lifecycle.",
+    "use_case": "<p>The sales leader wants to assess the company's revenue lifecycle and identify the focus areas and opportunities within the specific focus area that may need improvement within the revenue lifecycle to generate additional potential revenue.</p>"
+  },
+  "contacts": {
+    "owner": "gomathy.narayanan@accenture.com",
+    "poc": "edward.gonzales@accenture.com;mohamed.beshir@accenture.com;u.gurudutt.kamath@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-powered-marketing-sales-and-service-for-communications"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "2c86034e-78cd-4631-8a35-170605dc4556"
+  }
+}

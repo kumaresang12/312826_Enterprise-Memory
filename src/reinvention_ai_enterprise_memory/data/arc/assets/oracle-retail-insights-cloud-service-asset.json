@@ -1,0 +1,50 @@
+{
+  "name": "Oracle Retail Insights Cloud Service Asset",
+  "slug": "oracle-retail-insights-cloud-service-asset",
+  "em_slug": "oracle-retail-insights-cloud-service-asset",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/hierarchyv2.aspx?segmentid=234&techid=10004&view=Non-PH#?nodeno=19.11"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/CrossIndustry/Assets/Oracle%20Retail%20Insights%20Cloud%20Service%20-%20Overview.mp4"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Asset helps to reduce the implementation effort by 30% and increases cost saving by 20%.",
+    "It helps for quick implementation of the applications and client cost saving, and also reduces effort of the client team in managing mapping, integration etc.",
+    "Oracle Retail Insights aim is to help retailers discover insights from their data, and to optimize their business performance through analytics that are powered by retail AI & ML. It also provides Enhanced Predictive Analytics, Real-time Insights, Improved User Experience, Scalability and Flexibility.",
+    "It provides Pre-built use cases detailing the scenario, steps and linkage to OOTB reports with industry standard KPIs, Metrics include data visualization reports.",
+    "Asset provides end to end documentation related to RI-Retail Insights implementation which is very useful as there is limited documentation available from Oracle.",
+    "It provides the documentation detailing the various functional area data flow between MOM, Store Operation and RI."
+  ],
+  "description": {
+    "description": "Oracle Retail Insights aim is to help retailers discover insights from their data, and to optimize their business performance through analytics that are powered by retail AI & ML. Provide pre-built reports with industry standard KPIs, Metrics include data visualization reports._x000D_\n​_x000D_\nThis asset is aimed to provide end to end steps detailing the RI implementation including the configuration, Pre-requisites, Job configuration, data conversion along with validation scripts, etc.​_x000D_\n_x000D_\nThis asset provides end to end data flows between the Retail MOM application with RI along with the list of functional areas, its logic, table details & validation queries, job details, which will be very useful as there is limited oracle documentation availability._x000D_\n_x000D_\nThe asset provides Pre-build use cases detailing the scenario, steps and linkage to OOTB reports provided by RI, Pre-defined dashboard across the functional areas along with detailed steps to create additional custom dashboards using all available features, steps to create custom datasets if in case in-built subject area does not meet the requirement and details on linking it to Retail Home for easy access to the user._x000D_\nIt also provides most frequently used Business Requirements to create Analysis & Dashboards, Test Scripts, Analysis & Dashboard configurations and Test Results._x000D_\n_x000D_\nThis Asset is built on Oracle Retail Insights v24.",
+    "short_description": "This version of asset provides detailed implementation guide for RI implementation including the configuration, Pre-requisites, Job configuration etc.​ along with use cases for end-to-end data flows between the Retail MOM application with RI.​",
+    "use_case": "<p>This asset provides end to end steps detailing the RI implementation including the configuration, Pre-requisites, Job configuration, Data Conversion, etc.​</p><p>Use Cases: 'Ready to use' use cases detailing the scenario, steps and linkage to OOTB reports with industry standard KPIs provided by RI, and also steps to create custom dashboard and linking it to Retail Home for easy access to the user.</p><p>Key Benefits:</p><ol><li>Readily available use cases will help to increase efficiency, buyer productivity, optimized inventory management.</li><li>As there is limited documentation available from Oracle, it will help to understand and leverage end-to-end data flows between Retail MOM applications, Store Operations and RI.</li><li>It leverages advanced analytics and machine learning algorithms to analyze various data sources such as transaction history, competitor pricing, market demand, and customer behavior. With this information, retailers can dynamically adjust their pricing strategies in real-time to maximize profitability while remaining competitive.</li><li>It can help to analyze the effectiveness of promotions and discounts by tracking their impact on sales, margins, and customer behavior. Retailers can then refine their promotional strategies to achieve better results.</li></ol>"
+  },
+  "contacts": {
+    "owner": "aarti.a.iyer@accenture.com",
+    "poc": "alvin.y.jones@accenture.com;pavel.balaur@accenture.com;shilpa.kamble@accenture.com;sushmita.more@accenture.com;vaibhavi.mogare@accenture.com;vishal.mangrulkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "75e4e495-3f90-4a08-a638-8647dc912ba3"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "LeadersInTransformation",
+  "slug": "leadersintransformation",
+  "em_slug": "leadersintransformation",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Application was launched in 2023 and we are maintaining the same version 1.0 since.",
+    "short_description": "Existing Version is 1.0 when application launched on 2023",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sangeeta.s.iyer@accenture.com",
+    "poc": "janani.velu@accenture.com;santosh.sundaresan@accenture.com;sudha.b.govindarajan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "9a0ed233-68a0-4b09-8b1f-9b60f76696c7"
+  }
+}

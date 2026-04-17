@@ -1,0 +1,35 @@
+{
+  "name": "Cloud Innovation",
+  "slug": "cloud-innovation",
+  "em_slug": "cloud-innovation",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/dad8dc62-aa45-4c4a-9876-accb9569a53c"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Task/system-specific benchmark for TDLC",
+    "Current landscape of vendors"
+  ],
+  "description": {
+    "description": "Multi-cloud innovation asset to accelerate Accenture's differentiation in a growing space across MAGs. Many clients are now using multi-cloud dues to multiple acquisitions that create a complex multi-cloud environment or through a deliberate strategy to ensure cloud resiliency and redundancy.  ",
+    "short_description": "Drive net new client meetings, proposal, pipeline & wins based on omni cloud trend_x000D_\n",
+    "use_case": "<p>Helping demonstrate agentic use cases for TDLC both out of the box and build your own</p>"
+  },
+  "contacts": {
+    "owner": "jefferson.e.wang@accenture.com",
+    "poc": "jatin.a.khanna@accenture.com;sonal.m.jadwani@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "2031582b-6720-4f37-9468-fae4941f3e80"
+  }
+}

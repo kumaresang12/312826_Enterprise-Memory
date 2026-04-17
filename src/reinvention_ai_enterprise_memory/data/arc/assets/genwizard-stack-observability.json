@@ -1,0 +1,43 @@
+{
+  "name": "GenWizard Stack Observability",
+  "slug": "genwizard-stack-observability",
+  "em_slug": "genwizard-stack-observability",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "appstore.mywizard-aiops.accenture.com",
+        "url": "https://appstore.mywizard-aiops.accenture.com/portfolio-items/stack360/"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Make better-informed  business decisions",
+    "Faster detection of  impacted business  KPIs",
+    "Achieve data security  by separating data  based on role-based  configurations",
+    "Reduce the need for  multiple monitoring  dashboards",
+    "Greater  understanding of how  the low-level layers  affect the bigger  picture"
+  ],
+  "description": {
+    "description": "myWizard for Stack Monitoring (STACK360) is an executive summary tool that shows the status of different business SLAs and KPIs by aggregating metrics from multiple sources. Through the simplification of complex data into a single dashboard panel, STACK360 provides users with a comprehensive view of their company’s IT infrastructure and applications. STACK360 provides both technical and non-technical staff insight into how their IT systems and applications impact their KPIs",
+    "short_description": "STACK360 is an executive summary tool which aggregates various metrics such as systems, hosts and environments into dashboards that represent various business statuses and KPIs.",
+    "use_case": "1. Unify Data Sources- Aggregate various data sources into a single dashboard to enable deeper insights_x000D_\n2. Simplify highly - complex raw data into a cohesive and comprehensive dashboard_x000D_\n3. Comprehensive Analysis - Pinpoint and drilldown on errors within client IT systems_x000D_\n4. View Business Systems Health & Status - Bottom-up insights of the performance and availability of business systems_x000D_\n"
+  },
+  "contacts": {
+    "owner": "c.angsuwittaya@accenture.com",
+    "poc": "asha.a.krishna@accenture.com;nhu.kieu.thao.dang@accenture.com",
+    "sponsor": "luke.higgins"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "a0d16fc2-b738-467b-8401-6296f63eee5a"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Composable Enterprise Maturity Assessment",
+  "slug": "composable-enterprise-maturity-assessment",
+  "em_slug": "composable-enterprise-maturity-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1Ztc29hU2Y2NGt1UXlYYUwzMkYraDhxaU42RHNBWk9HTDg="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Who is it meant for: C-level, Enterprise Architects, Business Heads, IT Head, CIOs/ CTO’s that are involved with transformation programs to deliver business values",
+    "Composable Enterprise Maturity Assessment used to assess high-level analysis to inform composable architecture journey discussions, proposals or roadmap discussions for end to end digital enterprise."
+  ],
+  "description": {
+    "description": "Composable Enterprise Maturity Assessment identifies client’s composable architecture capability maturity, benchmark against industry standards and identify initiatives to reach to the target maturity level.",
+    "short_description": "Composable Enterprise Maturity Assessment identifies client’s composable architecture capability maturity, benchmark against industry standards and identify initiatives to reach to the target maturity level.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sudeep.a.sharma@accenture.com",
+    "poc": "g.a.manikumar@accenture.com;ganesh.rajan@accenture.com;wruta.mayekar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "dfb84d07-a5f8-4e76-b386-d3cf2b2e21f2"
+  }
+}

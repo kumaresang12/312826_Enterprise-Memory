@@ -1,0 +1,42 @@
+{
+  "name": "Data Readiness for Gen AI Assessment",
+  "slug": "data-readiness-for-gen-ai-assessment",
+  "em_slug": "data-readiness-for-gen-ai-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1Jpd1llV2NLd2l1UXpVZlRxTk0rMWcwM2RSS0lYelFFOEU="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Identifying gaps & providing recommendations for areas of opportunity to improve Data maturity"
+  ],
+  "description": {
+    "description": "Initial Version for Data Gen AI diagnostic assessment covering 28 vectors across complete data estate",
+    "short_description": "Initial Version for Data Gen AI diagnostic assessment",
+    "use_case": "<p>Help assess client's maturity on Data &amp; Analytics and help in identifying as set of relevant recommendations.</p>"
+  },
+  "contacts": {
+    "owner": "pragya.c.sharma@accenture.com",
+    "poc": "g.a.manikumar@accenture.com;malharrao.mujumdar@accenture.com;ritu.dalmia@accenture.com;teresa.tung@accenture.com;tushar.shukla@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "advanced-ai",
+    "data-services"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "b5e2cfaf-da11-48fb-bfe0-d38e553ad553"
+  }
+}

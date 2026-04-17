@@ -1,0 +1,42 @@
+{
+  "name": "Accelerate",
+  "slug": "accelerate",
+  "em_slug": "accelerate",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:v:/s/Accelerate279/Ee2YduaAX09IlyCsUTlithABcCtli6pNjDCg3FIwScGkmQ?e=ruReKO"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/s/Accelerate279/EVvyagsuRe1PrI4PhIrZzCMBueQaAxeNHV7I9LiyMiRd-g?e=0iYtYP"
+  },
+  "client_stories": [],
+  "benefits": [
+    "This asset adds value to the entire Travel Ecosystem._x000D_\nFor Passengers: _x000D_\n1. Ease of travel_x000D_\n2. Last mile connectivity_x000D_\nFor Airlines:_x000D_\n1. Improved passenger experience_x000D_\n2. Additional source of revenue_x000D_\nFor Airports:_x000D_\n1. Increase in non-aero revenue_x000D_\n2. Higher Net Promoter Score (NPS)"
+  ],
+  "description": {
+    "description": "This asset makes airport travel easy for travelers by providing end-to-end journey assistance, live tracking and real time recommendations. It helps by improving ease of travel and last mile connectivity, resulting in a better passenger experience leading to additional revenue, higher NPS and increased non-aero revenues as well.",
+    "short_description": "Airport travel made easy for travelers by providing end-to-end journey assistance, live tracking and real-time recommendations",
+    "use_case": "Use case 1: Cab booking - It is 17:00 hours & Mr. Raj is at RMZ Eco space, 40 Kms from the airport. It would take him 2:20 hours to reach the airport and hence needs to start ASAP to reach on time. The departure time for his flight is 20:20 hours. How can Accelerate help Mr. Raj complete book a cab in advance so that he can reach the airport on time._x000D_\n_x000D_\nUse case 2: Express check-in - Mr. John is on his way to the airport and is likely to reach just on time. However, there is peak rush inside terminal and chances of him missing the check-in is high. How can Accelerate help Mr. John with express check-in so that he doesn't have to miss his flight._x000D_\n_x000D_\nUse case 3: Mr. Norris is 45 KMs away & might not be early to the airport & is having check-in bag. However, there is peak rush inside terminal and chances of him missing check-in is high. How can Accelerate help Mr. Norris go through with his check-in and not miss his flight. _x000D_\n"
+  },
+  "contacts": {
+    "owner": "anshul.u.gupta@accenture.com",
+    "poc": "akshay.tutika@accenture.com;ashish.b.singh@accenture.com;meeta.lal.budhrani@accenture.com;rahul.umesh.kumar@accenture.com",
+    "sponsor": "anshul.u.gupta"
+  },
+  "solutions": [
+    "traveler-experience"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "32bf59f6-03e8-4854-aa8c-4772e8db71d9"
+  }
+}

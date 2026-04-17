@@ -1,0 +1,41 @@
+{
+  "name": "Product Security Assessment",
+  "slug": "product-security-assessment",
+  "em_slug": "product-security-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabGNCMUlDRk90NERYZk5XMmpoMUNIVGg5R2V6LzZjPQ=="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "The Product Security Program Diagnostic can be used at any point by product supplier organizations to assess their program effectiveness. Many clients will select key products from their portfolio which can be used as a proxy for overall product business division product security practice measurement and improvement. Engagements are typically aroun",
+    "The diagnostic is typically initiated by Product Security Officers and their shared product security services staff to evaluate their product security program capabilities. Additionally, questionnaire questions are typically directed at product teams for a selected set of products and personas can include: Product Manager, Product Engineering Lead,",
+    "Diagnostic output includes the ability to drill down into various product security categories to rapidly identify areas of low maturity for findings reports and to develop an improvement strategy. Strategic recommendations are typically outlined on a roadmap with high impact / low effort items organized into a set of quick wins."
+  ],
+  "description": {
+    "description": "The Product Security Program Diagnostic enables product security leaders and product teams to evaluate the maturity of product security practices. The questionnaire evaluates product security program processes and security processes executed as part of product planning, design, engineering, testing, launch, and operation. The diagnostic utilizes a market leading and Accenture specific product supplier security frameworks and a five-level maturity model.",
+    "short_description": "The Product Security Program Diagnostic enables product security leaders and product teams to evaluate the maturity of product security practices.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "amber.burke@accenture.com",
+    "poc": "bradford.hegrat@accenture.com;douglas.r.wylie@accenture.com;g.a.manikumar@accenture.com;marisa.boyd@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "3bbe8278-6d3e-4f58-9ec4-1910984c9188"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "Capacity Planner",
+  "slug": "capacity-planner",
+  "em_slug": "capacity-planner",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ai.ops.accenture.com",
+        "url": "https://ai.ops.accenture.com/IAM_Demo/Resource_Planner"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_ghe4ni91"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/b99c525f-f882-4979-9975-9e2f27c02c6d"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Data-driven capacity planning improves resource utilization, reduces overstaffing, and cuts unnecessary overtime, saving 5-10% in operational costs without impacting performance.",
+    "Proactive volume forecasting ensures timely ticket resolution, reduces SLA breaches and helps reach 100% SLA adherence, and enhances customer satisfaction through efficient resource allocation.",
+    "Capacity planning ensures compliance with staffing requirements for regulated processes, mitigating risks and ensuring moving towards 100% adherence to regulatory obligations through proper workload distribution .",
+    "Accurate ticket volume and capacity forecasting optimize workload allocation, reduce idle time, and streamline operations, leading to a 5% efficiency improvement."
+  ],
+  "description": {
+    "description": "Capacity Planner is an AI and machine learning powered resouce planning tool that has three main modules: _x000D_\n_x000D_\n1) Volume Forecasting , which also gives recommendations on forecasting models which can be used along with significant contributors' importance score._x000D_\n2) Projection & Hiring , which helps identify the staffing needs ie the real capacity required to complete a given task in a set period of time_x000D_\n3) Ticket Status Forecast, helps simulate the resource capacity, based on various parameters such as what is the usage, which analyst is available when, based on the current workload etc._x000D_\n4) Resource simulation capability to work with levers such as - shrinkage, AHT, over time, incentives, attrition etc. and arrive at number of FTE required to address the volume of work.",
+    "short_description": "Capacity Planner is an AI and machine learning powered resource planning solution for KYC operations and can be customized to serve operations across other offerings.",
+    "use_case": "<p><span style=\"color:black;\">Client challenge is capacity planning &nbsp;which is traditionally carried out in an ad-hoc and manual way. Lack of simulation capabilities and standardization inturn leads to subjective planning and probable efficiency losses.</span></p><p>The ideal solution is offered with this tool which -&nbsp;</p><ul><li><span style=\"color:black;\">Creates a capacity planning application on R Shiny</span></li><li><span style=\"color:black;\">Develop simulation capabilities for scenario building</span></li><li><span style=\"color:black;\">Recommendations for optimization</span></li><li><span style=\"color:black;\">Deploy the application on cloud for federal access to leaders</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "lalitha.satheesh@accenture.com",
+    "poc": "ankita.a.sachan@accenture.com;jhilam.dutta@accenture.com;sajitha.mc@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "affd2977-32e5-4c60-abf6-a6f141caad4f"
+  }
+}

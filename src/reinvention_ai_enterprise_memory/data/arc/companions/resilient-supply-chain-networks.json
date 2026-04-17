@@ -1,0 +1,424 @@
+{
+  "slug": "resilient-supply-chain-networks",
+  "name": "Resilient Supply Chain Networks",
+  "uid": "ef99704e-6e10-4769-8915-8fefead01706",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/ef99704e-6e10-4769-8915-8fefead01706/preview-briefcase?mode=reader",
+  "last_modified": "2025-09-10",
+  "journey_title": "Resilient Supply Chain Networks Asset-led Journey",
+  "industries": [
+    "Cross Industry"
+  ],
+  "services": [
+    "Consulting",
+    "Operations",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "N-Tier Visibility",
+    "Resilience Capabilities",
+    "Resilience Stress Test",
+    "SC Resilience Maturity Assessment",
+    "Supply Chain Digital Twin",
+    "Supply Chain Risk Management"
+  ],
+  "experts": [
+    "stefanos.michopoulos@accenture.com",
+    "sundar.purushotham@accenture.com",
+    "l.brown@accenture.com",
+    "phillipa.smyth@accenture.com",
+    "sushil.k.srinivasan@accenture.com",
+    "antal.kamps@accenture.com",
+    "elvis.nguyen@accenture.com",
+    "hilal.lekehal@accenture.com",
+    "esperanza.martorell@accenture.com",
+    "yashwin.bhoola@accenture.com",
+    "s.sribalachandran@accenture.com",
+    "nabuath.ulla.khan@accenture.com",
+    "sari.mackay@accenture.com",
+    "azrah.anparasan@accenture.com",
+    "joseph.schoenbeck@accenture.com",
+    "zachary.d.lazarus@accenture.com",
+    "ken.merriam@accenture.com",
+    "sunita.suryanarayan@accenture.com",
+    "antonio.milano@accenture.com",
+    "morgan.david@accenture.com",
+    "franz.naselli@accenture.com",
+    "lech.olszewski@accenture.com",
+    "ralph.kok.de@accenture.com",
+    "jochen.graff@accenture.com",
+    "celine.dumas@accenture.com",
+    "andreas.winther@accenture.com",
+    "marta.kocowska@accenture.com",
+    "jaime.r.lagunas@accenture.com",
+    "inge.b.oosterhuis@accenture.com",
+    "prashant.sanghvi@accenture.com",
+    "max.blanchet@accenture.com",
+    "benjamin.oswin@accenture.com",
+    "jessica.yao.xiong@accenture.com",
+    "pablo.diaz.morlet@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/ef99704e-6e10-4769-8915-8fefead01706/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Supply Chain Resilience Maturity Assessment",
+      "url": "https://kxdocuments.accenture.com/contribution/a376c627-9089-47ba-a53b-baf094ab215e?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Supply Chain Digital Twin",
+      "url": "https://kxdocuments.accenture.com/contribution/371cdfa6-d51e-493b-84e4-2a539bfdb0e8?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "N-Tier Visibility",
+      "url": "https://kxdocuments.accenture.com/contribution/ed5a45e4-3a2e-49f8-b179-b2126a82d43d?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Supply Chain Risk Management",
+      "url": "https://kxdocuments.accenture.com/contribution/fa54573b-3675-40c3-a52f-372ea7c3cb1a?preview=1&amp;referrer=https://reinventionconsole.accenture.com/digitalbriefcase",
+      "source": "STSolutionNarrative"
+    }
+  ],
+  "asset_summary": {
+    "total": 8,
+    "by_category": {
+      "Foundation Assets": 1,
+      "Solution Specific Assets": 7
+    },
+    "genai_count": 4,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "Supply Chain Resilience Maturity Assessment",
+      "uid": "9656667a-c1c2-4989-9b47-6928328bf97a",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": true,
+      "offerings": [
+        "SC Resilience Maturity Assessment"
+      ],
+      "links": {
+        "Asset Link": "https://reinventionconsole.accenture.com/explore/asset-details/OTY1NjY2N2EtYzFjMi00OTg5LTliNDctNjkyODMyOGJmOTdh/Yzg3ZTEwNmUtNzRjNC00ZGUzLWExMjQtNTFhNDRkNDY2YTVh/NzMwYjY3ZWEtNDg5Ni00YzU3LTk2YzktODZlMDRjMjQ2ZGMx/U29sdXRpb25UYWJsZXQ"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajlneHZDV2RLc2h1UXh0MEkxUmlOOURrZVdlWnpLN3YxdEo="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/a376c627-9089-47ba-a53b-baf094ab215e"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "stefanos.michopoulos@accenture.com",
+        "poc": "anna.mohapatra@accenture.com;g.a.manikumar@accenture.com;marta.kocowska@accenture.com;thomas-pierre.semaan@accenture.com;tushar.shukla@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Climate.MAP",
+      "uid": "3477a7a9-0beb-4f5b-9b64-8cf87d78f40d",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Resilience Capabilities"
+      ],
+      "links": {
+        "Asset Link": "https://reinventionconsole.accenture.com/explore/asset-details/MzQ3N2E3YTktMGJlYi00ZjViLTliNjQtOGNmODdkNzhmNDBk/OGQ0NWI1MDctMzdhZS00M2E5LWFmYzktMmEwMGI3ODlmYzEx/NzMwYjY3ZWEtNDg5Ni00YzU3LTk2YzktODZlMDRjMjQ2ZGMx/U29sdXRpb25UYWJsZXQ"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/climate-map/"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1b220b30-f0ad-4155-abc8-229a76fe7599"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "vrushali.gaud@accenture.com",
+        "poc": "abhishek.ch@accenture.com;kenneth.wee@accenture.com;nandini.sachdev@accenture.com;natasha.hausmann@accenture.com;prithika.priyanshi@accenture.com",
+        "sponsor": "jason.dess"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "N-Tier Supply Chain Resilience",
+      "uid": "23e38b03-8ba2-7135-346f-1acbded85d19",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": true,
+      "offerings": [
+        "N-Tier Visibility"
+      ],
+      "links": {
+        "Asset Link": "https://reinventionconsole.accenture.com/explore/asset-details/MjNlMzhiMDMtOGJhMi03MTM1LTM0NmYtMWFjYmRlZDg1ZDE5/OGY2ZDM0MTItZDc2MS00ZmQxLTg1ZmItMWJmMjBkNmNiOTVk"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/insight-details/6a88d54c-ecf4-4cf7-ac89-d6f4b1079836"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_5zsaw5yz"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e9d85c4a-b1dd-44d9-99d6-07fde717ed35",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/c1183cdb-1acd-4fcd-b1ac-aa7f5954667c"
+      },
+      "client_stories": [
+        {
+          "client_name": "Auto Major",
+          "title": "Multinational Car Manufacturer - N-Tier SC Visibility and Risk Alert Management",
+          "description": "The Client, like many companies in the automotive industry, was facing severe supply chain disruptions combined with a low level of visibility, impacting the company’s ability to plan and build vehicles.",
+          "url": ""
+        },
+        {
+          "client_name": "High Tech Manufacturer (Automotive)",
+          "title": "High Tech Manufacturer (Automotive) _x000B_- Routing to Resilience",
+          "description": "Tier-1 automotive supplier _x000D_\nSevere shortage of semiconductors_x000D_\nFocus on identifying strategic actions to increase supply chain resilience and help move organization to more pro-active risk management",
+          "url": ""
+        },
+        {
+          "client_name": "Pharma Major",
+          "title": "N-Tier Supplier Discovery with External 3rd  party Data  - pharmaceutical Company",
+          "description": "The Client is one of the worlds largest pharmaceutical company_x000D_\nClient doesn’t have access and visibility across the supplier network beyond T1",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nabuath.ulla.khan@accenture.com",
+        "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;sidd.singh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Supply Chain Platform_ISCP",
+      "uid": "d91d3416-ece5-4540-8a53-d5179906086e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": true,
+      "offerings": [
+        "Supply Chain Digital Twin",
+        "Supply Chain Risk Management",
+        "Resilience Stress Test",
+        "N-Tier Visibility"
+      ],
+      "links": {
+        "Check for more": "https://reinventionconsole.accenture.com/explore/asset-details/ZDkxZDM0MTYtZWNlNS00NTQwLThhNTMtZDUxNzk5MDYwODZl/MmMzYTVjN2ItOGM1Yi00ZWRlLTk5MTAtMWIwOTBhNDg1YmUx",
+        "E2E Supply Chain Resilience Video": "https://mediaexchange.accenture.com/media/t/1_zfm1sy8w"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/939556df-bc73-4780-875e-34fe178b3d0a"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/123437541/1_139v927g/1_nctl4mud"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/08b38d1b-9136-456b-bf11-16f0d58cae31"
+      },
+      "client_stories": [
+        {
+          "client_name": "Fulfillment Analytics",
+          "title": "AI-Driven Ship Routing Optimization",
+          "description": "We helped a major oil company optimize vessel routes to offshore rigs using our proprietary Genetic Algorithm. The system accounted for cargo needs, weather, and operational constraints, cutting CO₂ emissions by 16% and reducing vessel idle time. It delivered cost savings, higher efficiency, and supported decarbonization goals.",
+          "url": ""
+        },
+        {
+          "client_name": "Manufacturing Analytics",
+          "title": "Chocolate Quality Analytics",
+          "description": "We helped a top food manufacturer reduce defects in chocolate ice cream production using Machine Learning to predict when batches would go out of spec. A light optimization model then suggested adjustments, leading to 40%+ less scrap, lower waste, and improved consistency.",
+          "url": "https://collections.accenture.com/fileViewer/63ed04b0-4c7f-4b37-9836-7064bad2a997"
+        },
+        {
+          "client_name": "Other Client Stories",
+          "title": "SCO Data&AI",
+          "description": "Explore more Client Stories",
+          "url": "https://collections.accenture.com/collections/8f527c7e-62c3-e511-8148-005056b167e3?tagText=Customer-Centric%20Supply%20Chain"
+        },
+        {
+          "client_name": "Planning Analytics",
+          "title": "Predicting In-Flight meals with Transformers",
+          "description": "We improved over 20% the passengers forecast accuracy of one of the world’s largest airlines, in order to predict in-flight meal demand. The Machine Learning solution supported both short-term and long-term forecasting._x000D_\nThe model leveraged historical data, including passenger bookings, route characteristics, seasonality trends, and special events.",
+          "url": "https://collections.accenture.com/fileViewer/398855f4-362a-401b-af8a-9b9ae47268e6"
+        }
+      ],
+      "contacts": {
+        "owner": "jaime.r.lagunas@accenture.com",
+        "poc": "ana.jusdado.marquez@accenture.com;anna.costa@accenture.com;elsa.m.sans@accenture.com;joan.gomez.arias@accenture.com;monica.alsina@accenture.com;p.galera.pastor@accenture.com;rajesh.a.rangaswamy@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "ESG Risk Mitigator: Child Protection",
+      "uid": "5160c4b2-395d-9403-9cb1-ab90b1774eb0",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Resilience Capabilities"
+      ],
+      "links": {
+        "Asset Link": "https://reinventionconsole.accenture.com/explore/asset-details/NTE2MGM0YjItMzk1ZC05NDAzLTljYjEtYWI5MGIxNzc0ZWIw/MjU3OTMxMzMtN2E3Mi00MjAzLTlhYWYtMWI3OGZiY2Y3MzYw/NzMwYjY3ZWEtNDg5Ni00YzU3LTk2YzktODZlMDRjMjQ2ZGMx/U29sdXRpb25UYWJsZXQ"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/ChildLabor/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_9ije6igz"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/629d2cec-5de7-40d1-a113-d959b531149a"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "nadine.tupaika@accenture.com",
+        "poc": "abhishek.ch@accenture.com;auri.p.munivelu@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Green Software Suite - Green Cloud Advisor",
+      "uid": "7cb3de50-fdbc-43d5-839b-691c40e68477",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Resilience Capabilities"
+      ],
+      "links": {
+        "Asset Link": "https://reinventionconsole.accenture.com/explore/asset-details/N2NiM2RlNTAtZmRiYy00M2Q1LTgzOWItNjkxYzQwZTY4NDc3/ODdjMzMxYjEtNzdlMS00YzBmLTg3MjItYzc1MGNkMjg1ZTlj"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalZoc29XVkE2a254RHdXTHR0eWZhdHdGVS9OOGNGUFgwVmpCMjE0SlR1Nw%3D%3D"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tgs3a6v7"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/f9e79bee-939d-42f6-93cb-57dbfd90331c?referrer=https://collections.accenture.com/collection.aspx?b=198a6340-98e0-ea11-b11c-0a0b3d281f9d&tag=Green%20Cloud%20Advisor"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "akshay.kasera@accenture.com",
+        "poc": "arpan.r.jaiswal@accenture.com;dinesh.devarajan@accenture.com;sanjay.mittal@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Resilience Capabilities"
+      ],
+      "links": {
+        "Asset Link": "https://reinventionconsole.accenture.com/explore/asset-details/MDAxMDAwNzAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAw/MDAxMDAwNzAtMDAxMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAw"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Resilience Capabilities"
+      ],
+      "links": {
+        "Demo": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "URL": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "name": "Retail AUDM",
+  "slug": "retail-audm",
+  "em_slug": "retail-audm",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace/products/datamodel-details/qYy7KIsBi_qNeookv5BR"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_7stfcr8k"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Better forecasting and planning leading to lower costs and increased customer satisfaction",
+    "More efficient operations",
+    "Increased insight for better decisions, structures that support clearer predictions, and models leading to quality prescriptive solutions.",
+    "Reduced systems maintenance costs since many changes can be accommodated without changing the underlying data structures.",
+    "High quality relationships by virtue of having more clear and holistic information"
+  ],
+  "description": {
+    "description": "Retail is one of the evolving models offered by AUDM that covers different aspects of retail business covering parties involved in the transaction, purchases, sales orders, returns, delivery, payments etc.",
+    "short_description": "Retail is one of the evolving models offered by AUDM that covers different aspects of retail business covering parties involved in the transaction, purchases, sales orders, returns, delivery, payments etc.",
+    "use_case": "<ul><li>Effective product merchandising and placement</li><li>Ways to capture and analyse details of&nbsp;processes to improve efficiencies</li><li>Developing great relationships with all parties including customers, vendors, partners, employees, and stakeholders</li><li>Planning and forecasting models to effectively match supply and demand</li><li>Flexibility to accommodate new business models and methods</li></ul>"
+  },
+  "contacts": {
+    "owner": "amit.chander.gupta@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;timothy.pickering@accenture.com",
+    "sponsor": "amit.chander.gupta"
+  },
+  "solutions": [
+    "customer-centric-supply-chain-ccsc-for-retail"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Data Models (AUDM)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c9ec058a-93ab-4aed-b4b3-c48ad1537432"
+  }
+}

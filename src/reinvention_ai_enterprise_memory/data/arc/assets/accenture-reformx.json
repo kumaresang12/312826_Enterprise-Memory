@@ -1,0 +1,51 @@
+{
+  "name": "Accenture Reformx",
+  "slug": "accenture-reformx",
+  "em_slug": "accenture-reformx",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/content/dam/accenture/final/a-com-migration/r3-3/pdf/pdf-33/accenture-reformx.pdf"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_xpl0qozj"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/b9472534-a216-4344-8168-f16650366707"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduce support overheads",
+    "Centralized and automated deployments",
+    "Increase control and transparency for project teams",
+    "Saves time spent time managing environments",
+    "Significantly shortens release cycle",
+    "Higher quality releases as part of a DevOps flow"
+  ],
+  "description": {
+    "description": "A comprehensive end-to-end change and release management tool available for Murex. Accenture Reformx allows businesses to take full advantage of the trading platform's unique customizability by providing completely automated version control, total visibility and full audit trails across the entire development and release cycle. This makes trading platform configuration easy, efficient and straightforward, from start to finish and for all team members involved, saving time and money.",
+    "short_description": "A Sophisticated Murex Change And Release Management Tool Providing Straightforward Packaging, Rapid Deployment And Enhanced Visibility Of Configuration Changes Across All Murex Environments",
+    "use_case": "<ul><li><span style=\"background-color:white;color:black;\">Managing multiple streams of work / Environment management</span></li><li><span style=\"background-color:white;color:black;\">Bringing version control to Murex configuration</span></li><li><span style=\"background-color:white;color:black;\">Integrating Murex with Change Management or DevOps procedures</span></li><li><span style=\"background-color:white;color:black;\">Keeping track of what’s changed over time and between environments</span></li><li><span style=\"background-color:white;color:black;\">Avoiding broken environments / overwritten changes</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "alistair.milne@accenture.com",
+    "poc": "marcus.eibig@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "e9ec058b-09c1-4e69-b9a9-0eaa6d1e42a9"
+  }
+}

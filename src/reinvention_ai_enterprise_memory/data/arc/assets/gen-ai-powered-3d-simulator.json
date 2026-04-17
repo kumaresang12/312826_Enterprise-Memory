@@ -1,0 +1,46 @@
+{
+  "name": "Gen AI-powered 3D Simulator",
+  "slug": "gen-ai-powered-3d-simulator",
+  "em_slug": "gen-ai-powered-3d-simulator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_d8j4i2lq"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_tc6vcosd"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:b:/r/sites/TelcoImmersiveNetwork/Shared%20Documents/General/Gen%20AI%20powered%203D%20Simulator.pdf?csf=1&web=1&e=jrAiqA"
+  },
+  "client_stories": [],
+  "benefits": [
+    "AI-Driven 3D Network Insights integrates the Telco Network with simulation capabilities to analyze different scenarios, track network state changes over time, and identify potential vulnerabilities."
+  ],
+  "description": {
+    "description": "Gen AI-powered 3D Simulator of Telco Network Engineering to enhance level of situational awareness and smart planning capabilities through innovative 3D data visualization, simulation and Gen AI Agent capabilities",
+    "short_description": "Gen AI-powered 3D Simulator enhances Telco Network by elevating situational awareness and advancing smart planning through cutting-edge 3D data visualization, simulation, and the integration of Gen AI Agent capabilities",
+    "use_case": "<ul><li><span style=\"color:black;\">Network Performance &amp; Optimization</span></li><li><span style=\"color:black;\">Monetization, Marketing and Network Planning</span></li><li><span style=\"color:black;\">Green Network (Energy Consumption)</span></li><li><span style=\"color:black;\">Emergency Service Network</span></li><li><span style=\"color:black;\">Infrastructure Maintenance and Inventory Management</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "aleh.bichel@accenture.com",
+    "poc": "brian.j.smyth@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "communications-network-transformation"
+  ],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "f33dcd4f-3c68-4927-b025-0f38987864af"
+  }
+}

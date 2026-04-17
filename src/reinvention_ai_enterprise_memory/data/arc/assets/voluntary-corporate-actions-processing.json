@@ -1,0 +1,48 @@
+{
+  "name": "Voluntary Corporate Actions Processing",
+  "slug": "voluntary-corporate-actions-processing",
+  "em_slug": "voluntary-corporate-actions-processing",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "atcifsofferings.accenture.com",
+        "url": "https://atcifsofferings.accenture.com/voluntaryca/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/0_imn1x7y1"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduction in Consolidation and Reconciliation Procedures",
+    "Reduction in number of SWIFT messages used between Market Participants",
+    "Reduction in Deadlines maintained between various Market Participants",
+    "Reduction on Operational cost"
+  ],
+  "description": {
+    "description": "Accenture’s solution for Financial Markets handles client instructions for Voluntary Corporate Action like Cash Dividend Issue, Share Buyback etc. It enables a blockchain based ecosystem for all Market Infrastructure Players providing near real time consensus and view of market participation. Its applicability covers all value chain partners including Asset owners, Custodians and Banks. The solution reduces inter-entity reconciliation, consolidation and eliminates SWIFT messages. It also reduces the manual interference required to meet several deadlines.",
+    "short_description": "This solution accelerator illustrates how Instructions for a Voluntary Corporate Actions processing can be done over a distributed database/DLT.",
+    "use_case": "<p><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">Handles client instructions for Voluntary Corporate Action like Cash Dividend Issue, Share Buyback etc.&nbsp;</span></p><p><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">It enables a blockchain based ecosystem for all Market Infrastructure Players providing near real time consensus and view of market participation.</span></p>"
+  },
+  "contacts": {
+    "owner": "sandip.a.sinha@accenture.com",
+    "poc": "debi.prasad.datta@accenture.com;g.r.chandrasekaran@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "7765c654-752a-4588-a507-ef0545e7a1c0"
+  }
+}

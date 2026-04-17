@@ -1,0 +1,70 @@
+{
+  "name": "Accenture Software for HCM Portfolio",
+  "slug": "accenture-software-for-hcm-portfolio",
+  "em_slug": "accenture-software-for-hcm-portfolio",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/accentureproductsplatforms/hcm-people/"
+      },
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/us-en/services/human-capital-management-index"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/accentureproductsplatforms/hcm-videos/"
+      }
+    ],
+    "microsite": "https://collections.accenture.com/collections/a619f502-fab6-e611-8156-005056b167e3",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/35ae0036-e605-427c-895b-8bc463e38817",
+    "additional_docs": "https://www.accenture.com/us-en/services/technology/software-hcm-accenture-audit-compliance-tool"
+  },
+  "client_stories": [
+    {
+      "client_name": "Volvo",
+      "title": "Volvo chooses software suite to fine tune its HR modernization",
+      "description": "Swedish multinational automotive manufacturer Volvo Group  plans to integrate and digitize all aspects of its recruiting and onboarding processes, while running authentic test data and handling mass data in a more user-friendly and efficient way, with a suite of Accenture Human Capital Management proudcts.",
+      "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=20239"
+    }
+  ],
+  "benefits": [
+    "The ability to perform mass changes in SAP SuccessFactors and manage ongoing and recurring HR processes.",
+    "SAP SuccessFactors data reconciliation against pre-defined, customizable criteria.",
+    "A robust product roadmap, boosted by client inputs, technical support and an extensive library of videos and demonstrations.",
+    "High-quality HR data in SAP HCM or Employee Central payroll systems through configurable automated checks and resolutions; one solution can also validate and identify data quality issues in Workday.",
+    "Automated processes for creating, managing, and distributing employee-related documents.",
+    "Reliable and authentic test data, efficient data migration, parallel payroll testing or monitoring of data replication.",
+    "A differentiated Customer Success Assurance program that pre-empts problems or concerns and helps clients to gain more value from their apps.",
+    "A dedicated professional services team of more than 150 experts in software development, product management, support, testing and sales to support our broad range of solutions.",
+    "Automated HR correspondence sent to employees and their storage to gain process efficiencies.",
+    "Artificial intelligence (AI) techniques to derive data insights and drive data quality."
+  ],
+  "description": {
+    "description": "Backed by longstanding expertise in human capital management (HCM) systems, Accenture Software for Human Capital Management offers add-ons for SAP ERP HCM, extensions for SAP SuccessFactors and data quality solutions for Workday. The software meets a wide range of HCM needs, such as assisting with testing, migration and consolidation, improving HR data quality and mass uploads and enhancing HR document management. Our solutions are proven to reduce implementation timelines, simplify upgrades, validate and identify quality issues, considerably lower costs and enhance HR, talent and payroll functions. What’s more, our SAP Business Technology Platform applications for SAP SuccessFactors not only guide organizations on their cloud journeys, but also help them to lower operating costs, streamline and enrich human resources business processes and, ultimately, achieve high performance._x000D_\n_x000D_\nReliable human resources information and efficient systems that support integrated processes are behind better productivity in human capital management. More than 2,000 clients in more than 52 countries have benefited from our innovative software solutions that drive HR transformation. We collaborate extensively across industries and geographies and have more than 150 experts in software development, product management, support, testing and sales to support our broad range of solutions._x000D_\nBuilding on our expertise in optimizing workforce-related processes, we support field operations in asset-intensive industries with solutions for maintenance teams. _x000D_\n_x000D_\nWith Accenture BlueWorx, maintenance workers can mobilize SAP Plant Maintenance and S/4HANA efficiently, even offline, and later synchronize with SAP. With over 10 years of experience and the trust of more than 20 customers across 6 countries, we develop, sell, support, and maintain complementary software and apps for SAP PM and S/4HANA to drive operational excellence in the field.",
+    "short_description": "Our portfolio of software-based solutions for SAP ERP HCM, S/4HANA, SAP SuccessFactors, Workday, and SAP Plant Maintenance boosts productivity, reduces costs, improves multi-system landscape performance, and helps organizations achieve their goals.",
+    "use_case": "<p>Digital technologies are reshaping the HR function by enabling new approaches in the delivery of HR services. Digital technologies can extend processes into the organization, empowering employees and managers to perform many of the functions that would typically be centralized, whether on SAP ERP HCM, SAP SuccessFactors or Workday systems. The way HR practices are managed and run is becoming more dynamic, nimble and embedded in the business. HR executives, freed from spending time on routine processes and administration and boosted by more robust data quality, can work more efficiently and innovatively, using software and solutions across industries and geographies that streamline essential tasks. For more specific case studies, please reach out to the contacts identified below.</p>"
+  },
+  "contacts": {
+    "owner": "nina.kruschitz@accenture.com",
+    "poc": "jemima.ashley@accenture.com;margaret.p.b.burns@accenture.com;silvia.struemper@accenture.com;victoria.fellhauer@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "hr-transformation"
+  ],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "44f53634-16d7-44fd-adb5-1805e5ff35a1"
+  }
+}

@@ -1,0 +1,1470 @@
+{
+  "slug": "life-sciences-enterprise-transformation-on-sap-technologies",
+  "name": "Life Sciences Enterprise Transformation on SAP Technologies",
+  "uid": "b947c512-baf6-46d9-95c9-9433acfbfb96",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/b947c512-baf6-46d9-95c9-9433acfbfb96/preview-briefcase?mode=reader",
+  "last_modified": "2025-01-28",
+  "journey_title": "Life Sciences Digital Enterprise Transformation for SAP® Technologies Asset-led Journey",
+  "industries": [
+    "Aerospace & Defense",
+    "Automotive",
+    "Chemicals",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Health",
+    "High Tech",
+    "Industrial",
+    "Life Sciences",
+    "Retail"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Discover & Envision the journey to a digital core with SAP technologies",
+    "Innovating through a Digital Core with SAP technologies",
+    "Realizing a Digital Core with SAP technologies",
+    "Unlocking Value through Talent & Change"
+  ],
+  "experts": [
+    "niranjali.brandt@accenture.com",
+    "nathalie.pessel@accenture.com",
+    "constantin.holzner@accenture.com",
+    "pablo.jorge.fuentes@accenture.com",
+    "eric.de.blauwe@accenture.com",
+    "mette.steffensen@accenture.com",
+    "praveen.x.sharma@accenture.com",
+    "taras.m.zyla@accenture.com",
+    "robert.kepczynski@accenture.com",
+    "mario.e.lopez.lopez@accenture.com",
+    "javier.e.nakasaki@accenture.com",
+    "adrian.krueger@accenture.com",
+    "chinmay.korhalkar@accenture.com",
+    "jerome.challandard@accenture.com",
+    "maria.jose.justicia@accenture.com",
+    "marina.boschert@accenture.com",
+    "andrew.song@accenture.com",
+    "m.n.srinivas@accenture.com",
+    "saket.a.kakkar@accenture.com",
+    "ranganatha.pandey@accenture.com",
+    "kenneth.tay@accenture.com",
+    "paul.zanker@accenture.com",
+    "roy.a.duffin@accenture.com",
+    "ganesh.mullapudi@accenture.com",
+    "agalya.arjunan@accenture.com",
+    "kunal.katkar@accenture.com",
+    "kamal.kant.kapoor@accenture.com",
+    "steven.pang@accenture.com",
+    "masataka.ishikawa@accenture.com",
+    "richard.r.xue@accenture.com",
+    "yonathan.stephanos@accenture.com",
+    "terje.sorlie@accenture.com",
+    "prea.grover@accenture.com",
+    "lisa.a.mcdonald@accenture.com",
+    "nilay.mehta@accenture.com",
+    "tracy.t.venable@accenture.com",
+    "kirti.n.bhardwaj@accenture.com",
+    "scott.uelner@accenture.com",
+    "brian.k.payne@accenture.com",
+    "michael.g.sharpe@accenture.com",
+    "beth.hayes@accenture.com",
+    "adrian.leaf@accenture.com",
+    "ashish.cy.gupta@accenture.com",
+    "heiko.steigerwald@accenture.com",
+    "laura.villaggio@accenture.com",
+    "catherine.nguyen@accenture.com",
+    "david.elorrieta@accenture.com",
+    "alan.fresneau@accenture.com",
+    "jan.kaps@accenture.com",
+    "claudio.armani@accenture.com",
+    "marco.maffei@accenture.com",
+    "herbert.callens@accenture.com",
+    "dirk.appelhoff@accenture.com",
+    "marco.hooghuis@accenture.com",
+    "jiju.mani@accenture.com",
+    "francois.diris@accenture.com",
+    "jonathan.emmens@accenture.com",
+    "rollo.van.der.sar@accenture.com",
+    "p.a.ravelomanantsoa@accenture.com",
+    "robin.chatterjee@accenture.com",
+    "jean.ledoux@accenture.com",
+    "srikant.kumar.kuanar@accenture.com",
+    "jose.r.rodriguez@accenture.com",
+    "ajay.x.kuma@accenture.com",
+    "sandro.fagnola@accenture.com",
+    "vikas.kumar.sap@accenture.com",
+    "giuliano.pregaglia@accenture.com",
+    "vinay.k.upadhyay@accenture.com",
+    "ayan.b.sengupta@accenture.com",
+    "marco.irione@accenture.com",
+    "jan.ising@accenture.com",
+    "sejal.parikh@accenture.com",
+    "steven.j.davenport@accenture.com",
+    "scott.ryan.jackson@accenture.com",
+    "shaileshkumar.mistry@accenture.com",
+    "anbu.gopal@accenture.com",
+    "maki.kataoka@accenture.com",
+    "ajan.b.patel@accenture.com",
+    "marc.a.hickman@accenture.com",
+    "renato.scaff@accenture.com",
+    "lita.a.gillis@accenture.com",
+    "narayan.das.gupta@accenture.com",
+    "y.furon@accenture.com",
+    "dipankar.a.ghosh@accenture.com",
+    "nipun.dev@accenture.com",
+    "steve.delien@accenture.com",
+    "selim.ahmed@accenture.com",
+    "daniel.gonzalez@accenture.com",
+    "laurent.autebert@accenture.com",
+    "antonio.j.duarte@accenture.com",
+    "aniruddha.maitra@accenture.com",
+    "steven.t.kennedy@accenture.com",
+    "zeynep.waelchli@accenture.com",
+    "julie.coutellier@accenture.com",
+    "jens.laue@accenture.com",
+    "stephanie.guimbellot@accenture.com",
+    "k.hick@accenture.com",
+    "andreas.buhl@accenture.com",
+    "anne.m.ohalloran@accenture.com",
+    "eishvinder.ratra@accenture.com",
+    "nicholas.millman@accenture.com",
+    "sascha.thiery@accenture.com",
+    "sabrina.yamashita@accenture.com",
+    "jose.moran.moya@accenture.com",
+    "petra.jantzer@accenture.com",
+    "britta.simms@accenture.com",
+    "steen.b.moller@accenture.com",
+    "paul.d.prendergast@accenture.com",
+    "sonia.carvalho@accenture.com",
+    "teff.d.ayral@accenture.com",
+    "marco.zaccaria@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/b947c512-baf6-46d9-95c9-9433acfbfb96/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Pharma S/4HANA Value Case",
+      "url": "https://kxdocuments.accenture.com/contribution/4399fd6d-a82b-4eb1-98d4-51552bf53703",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "MedTech S/4HANA Value Case",
+      "url": "https://kxdocuments.accenture.com/contribution/8b38f0ad-b669-4a9f-9c26-c8f0b361a4d3",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Accenture\n&amp; AVANADE: a Leader in MICROSOFT DYNAMICS 365 Services PEAK Matrix®\nAssessment 2023",
+      "url": "https://kxdocuments.accenture.com/contribution/1851e03b-f681-4beb-95d7-6de205704019",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Pinnacle\nAwards",
+      "url": "https://kxdocuments.accenture.com/contribution/b14dc3eb-6e99-49b9-9acb-edc5729321f7",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "recognized\nand certified",
+      "url": "https://kxdocuments.accenture.com/contribution/18d83b6c-21c3-4d0e-a4b4-415dc0849c1d",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Accenture\n+ SAP joint sales playbook",
+      "url": "https://kxdocuments.accenture.com/contribution/b2723115-85ee-4118-819f-38df7444d994",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "RISE\nwith SAP.",
+      "url": "https://kxdocuments.accenture.com/contribution/1f2dc953-82da-42e6-bf1b-4b8d052f5ba0",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 27,
+    "by_category": {
+      "Foundation Assets": 5,
+      "Enterprise Assets": 2,
+      "Solution Specific Assets": 15,
+      "Delivery Platforms": 5
+    },
+    "genai_count": 7,
+    "featured_count": 6
+  },
+  "assets": [
+    {
+      "name": "Capability Assessment Model for Life Sciences",
+      "uid": "69b2da71-16d4-4b4f-ad8a-29d6501af84c",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Discover & Envision the journey to a digital core with SAP technologies"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/cams.aspx?SegmentId=265"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "divya.balasa.shankar@accenture.com;rahul.ahuja@accenture.com;rahul.q.gupta@accenture.com;sarthak.mohindru@accenture.com;smruthi.srinivasa@accenture.com;v.varatharajan@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Capability Diagnostic Tool (CDT)",
+      "uid": "e2a8ba01-9fd9-4c6c-ba31-55ee404fcbce",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Discover & Envision the journey to a digital core with SAP technologies"
+      ],
+      "links": {
+        "Capability Diagnostic Tool": "https://ibs-service.accenture.com/CDT/Home"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "ibs-service.accenture.com",
+            "url": "https://ibs-service.accenture.com/CDT/Home.aspx"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "ibs-service.accenture.com",
+            "url": "https://ibs-service.accenture.com/CDT/Home.aspx"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "aditi.a.handa@accenture.com;divya.balasa.shankar@accenture.com;rahul.ahuja@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Green Software Suite - Green Software Navigator",
+      "uid": "fc167171-3d25-4b8e-a04f-eef8f4926b7d",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Realizing a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "Green Software Navigator- Stage 0": "https://kxdocuments.accenture.com/contribution/0d66ba1a-b7cd-43c9-bf79-752791b11e91"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalVYd2ZlUWM5NGl1UXlwM1VOVHJmTWc5OVRPenREc3NWVVM="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/0d66ba1a-b7cd-43c9-bf79-752791b11e91",
+        "additional_docs": "https://reinventionconsole.accenture.com/explore/asset-details/MDA4MzU2NDgtOTA2Ny00YzQwLTk2NTItZDgyMWVjZjIzYTc0/ZjVlMzdmYmItOTNhNy00ZTczLWEzNmEtODA3NzExZDg5ZGM4/c29sdXRpb250YWJsZXQ/YjQ1NjUxZTAtMDdiMi00YjYyLWE3ZjAtODUyOGU3N2RkMjBj/U29sdXRpb25Db21wb25lbnRWaWV3"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "naveen.balani@accenture.com",
+        "poc": "nisha.ramachandra@accenture.com;sunanda.mitra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Life Sciences",
+      "uid": "6704b01c-9714-4de6-bff2-4bbc424369e1",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Realizing a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "LS Digital Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/4ca17db7-774e-4e9b-bc13-ea9580c90164"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/4ca17db7-774e-4e9b-bc13-ea9580c90164"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/da67bc47-6501-4b06-9748-41b540853dbf"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "EVI - SAP S/4 HANA Value Case | Life Sciences",
+      "uid": "f4aa144e-5e12-4e0e-9868-331887c1abbc",
+      "category": "Foundation Assets",
+      "sub_category": "Value Cases (Value Trees, KPIs, EVI)",
+      "is_featured": true,
+      "offerings": [
+        "Discover & Envision the journey to a digital core with SAP technologies"
+      ],
+      "links": {
+        "EVI - SAP S4 HANA Value Case - Job Aid": "https://kxdocuments.accenture.com/contribution/895ce5c1-0984-4229-8a52-43057cf29865",
+        "EVI - SAP S4 HANA Value Case - Tool Demo": "https://mediaexchange.accenture.com/media/t/1_hf9joz0h"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "app.powerbi.com",
+            "url": "https://app.powerbi.com/groups/me/reports/8ce6fe06-fe09-4c1d-8448-820f6d06f50a/ReportSection?ctid=e0793d39-0939-496d-b129-198edd916feb&experience=power-bi"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/fe1c46c4-9bb7-4abb-a8be-b9bd06016047"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_92dx8skm"
+          },
+          {
+            "label": "Presentation",
+            "url": "https://wspresentations.reinventionconsole.accenture.com/portals/clientportal/Pages/ClientPortalScenario.aspx?segmentId=101322&techId=10003&serviceofferingId=45748&projectId=27130"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/1b002a29-f4de-485a-8c8c-d0c40b16bee1"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "neha.sobti@accenture.com",
+        "poc": "a.m.jha@accenture.com;arun.mano@accenture.com;kapil.kukreja@accenture.com;mark.broski@accenture.com;paul.d.prendergast@accenture.com;s.d.suryawanshi@accenture.com;shreya.sen@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Process Value Explorer",
+      "uid": "2a249c51-9f7f-4c53-8615-490a2eec4a48",
+      "category": "Enterprise Assets",
+      "sub_category": null,
+      "is_featured": false,
+      "offerings": [
+        "Discover & Envision the journey to a digital core with SAP technologies"
+      ],
+      "links": {
+        "Accenture Prime Value Chain with SAP demo": "https://mediaexchange.accenture.com/media/t/1_i0olmfc4",
+        "Process Value Alignment and Process Value Analyzer": "https://kxdocuments.accenture.com/contribution/cbab19f5-9483-4948-92ae-8a6adffabd3f"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/2793714f-b605-4f69-b54f-a0d2f4f1a2ca"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/99e335d8-9376-4726-b670-ad126d586619"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/a156e63f-f65a-49b5-8206-1c7450c53e70"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/b0cc1d4a-c9ad-4c96-a4c4-4cee2f2acf93"
+          },
+          {
+            "label": "pve.accenture.com",
+            "url": "https://pve.accenture.com"
+          },
+          {
+            "label": "pve.demo.accenture.com",
+            "url": "https://pve.demo.accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_09mlcs3f"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/d5d6be4a-2aea-4f65-b925-fd4c5086a98d",
+        "additional_docs": "https://in.accenture.com/technologyforoperations/toolsnavigator/caas/process_mining_using_celonis/"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Communication, Media & Technology Company",
+          "title": "Increase scalability, reduce cost, enhance customer service",
+          "description": "The PVE-led analysis of the supply chain operations found that 18-34% of FTEs were engaged in non-value adding activities that could be eliminated or automated. The study identified root causes for over 250,000 annual customer order cancellations, valued at recurring $60+ million.",
+          "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+        },
+        {
+          "client_name": "Global Confectionary Company",
+          "title": "Unlocking efficiency to complement a platform transformation",
+          "description": "Embedding PVE part of the Discovery approach for a Kinaxis-led blueprint transformation helped to unlock 2X incremental ROI through Intelligent Automation & Managed Services. Over 30 identified opportunities are expected to drive a 5-year benefit of over $60M with an effort of $13M, improving KPIs like forecast accuracy and planner efficiency.",
+          "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+        },
+        {
+          "client_name": "Global Consumer Goods Company",
+          "title": "Digital Process Reimagination of Logistics Operations",
+          "description": "PVE-led discovery of logistics operations identified over 40 opportunities for process improvement and intelligent automation to achieve a superior network, agile operations, and better collaboration with supply chain leaders and partners. Tier 1 opportunities could boost productivity by 5-8% and generate a GOGS impact of $13M - $28M.",
+          "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+        }
+      ],
+      "contacts": {
+        "owner": "mark.o.george@accenture.com",
+        "poc": "alana.j.eyster@accenture.com;elise.van.lierde@accenture.com;gandhar.dharashivkar@accenture.com;ken.v.buxton@accenture.com;mark.o.george@accenture.com;sameep.desai@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Momentum",
+      "uid": "8295e44d-6cea-4ab3-92fb-d92f1c249f8c",
+      "category": "Enterprise Assets",
+      "sub_category": null,
+      "is_featured": true,
+      "offerings": [
+        "Realizing a Digital Core with SAP technologies",
+        "Discover & Envision the journey to a digital core with SAP technologies",
+        "Innovating through a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "Momentum demo video": "https://mediaexchange.accenture.com/media/t/1_leypqn01",
+        "Momentum for SAP Transformation": "https://kxdocuments.accenture.com/Contribution/607ec8f9-289e-4613-9d38-ac2d97a48630"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "demo.momentum.accenture.com",
+            "url": "https://demo.momentum.accenture.com/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/22ba9076-d126-41a1-ba74-98437c1bdc8c"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/607ec8f9-289e-4613-9d38-ac2d97a48630"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/78f20446-ee29-4619-a10e-abc348ade931"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_5kajm0e3"
+          },
+          {
+            "label": "www.accenture.com",
+            "url": "https://www.accenture.com/us-en/services/technology-transformation/technology-strategy/accenture-momentum"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_9pb9b98b"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/40fcecc6-40e2-4e6c-984a-2b9f741e729e",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/13800c71-94d3-488a-8b16-a4bd70621920",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/89159931-76ff-4be4-841e-dd4925b8e6cc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Aerospace & Defense Company",
+          "title": "Enterprise Strategic Performance Management Office",
+          "description": "Helped the client with the development of a clear vision and the establishment of tangible value targets. Momentum provided the ability to track and measure the impact of the transformation on IT cost, ROI, service delivery and provided valuable insights into the effectiveness of the initiatives",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Fortune 500 Beauty Retail Company",
+          "title": "Enterprise Transformation for accelerated growth",
+          "description": "Established permanent Enterprise Transformation Office capabilities: Vision/Governance for strategic decisions, EPM for end-to-end process management and VRO for initiative impact and value tracking . Momentum offering clear alignment on value levers, identification, tracking, and reporting insights",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Global Energy Company",
+          "title": "Strategic Acceleration",
+          "description": "Pioneering S/4 Transformation Journey Momentum served as a digital accelerator for setting the direction for program value, establishing long-term value governance, and capturing expected and realized benefits. The Program is expected to generate over $275M by 2029. Momentum will be the single source of truth for Program value realization",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Leading Communications & Media Company in North America",
+          "title": "Swift Technology Modernization",
+          "description": "Partnered with the client to create a technology modernization and transformation plan aligned to business priorities, developed a business case, and created a transformation roadmap. Leveraged Momentum to manage the program, focusing on vision, value, governance and integrated planning",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Leading Utility Company in North America",
+          "title": "Work and Asset Management Program",
+          "description": "Established a Transformation Office, collaborating with the C-Suite for enterprise-wide growth and competency in work and asset management. Momentum reports enabled KPI tracking, visualization, and root cause analysis, while a 360-degree value wheel showcased program impact aligning with the company's vision",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Multinational Consumer Goods & Services Company",
+          "title": "Modernization with Momentum",
+          "description": "Helped the client to setup TO and VRO with Momentum to measure the impact of the migration to S/4HANA.Momentum provided access to real-time data and analytics, supporting data-driven decision-making and enabling the client to make informed choices throughout the transformation costing $50M",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        }
+      ],
+      "contacts": {
+        "owner": "jason.sain@accenture.com",
+        "poc": "abhishek.dgupta@accenture.com;aravindb.krishnan@accenture.com;ayan.kumar.lahiri@accenture.com;darleen.svatek@accenture.com;lee.whitlock@accenture.com;marcelo.b.serigo@accenture.com;richa.b.bhatia@accenture.com;shalini.panwar@accenture.com;swathi.suraj@accenture.com;vishwanathan.krishna@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SAP Maximo Hexagon EAM Accelerators for Manufacturing",
+      "uid": "2ae85bd5-4cec-4240-a24c-d4332c7e2fba",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": false,
+      "offerings": [
+        "Realizing a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/e64a1a05-b5c2-4b23-9541-27f46372c296"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "forms.office.com",
+            "url": "https://forms.office.com/pages/responsepage.aspx?id=OT154DkJbUmxKRmO3ZFv6wsuunPUqsFHjUp1LX5jUP1UMkNRNFdOSDFVTFgwMzZDMVpCOVRLTE05NC4u&route=shorturl"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/10072399-97b5-47ab-9aea-4c762d05a662"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e64a1a05-b5c2-4b23-9541-27f46372c296"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "s.jahunnathan@accenture.com",
+        "poc": "ameya.khanvilkar@accenture.com;anu.paruchuri@accenture.com;george.kunjukunju@accenture.com;sameer.wad@accenture.com;satyavathi.narni@accenture.com;shardul.s.ghorpade@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Digital Thread for Life Sciences in SAP",
+      "uid": "438426ed-f4dc-4401-ac2f-44ac53743e01",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": true,
+      "offerings": [
+        "Realizing a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "Demo URL": "https://iemp.accenture.com/asset/3ca95512-fb4a-47e7-893e-e39c60a041a5",
+        "Stage 0 deck": "https://kxdocuments.accenture.com/Contribution/cc9168dd-7bba-49cc-977d-018b319c5545"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/Contribution/cc9168dd-7bba-49cc-977d-018b319c5545"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "david.twohig@accenture.com",
+        "poc": "devyani.pande@accenture.com;laurent.autebert@accenture.com;n.ganta@accenture.com;noori.ali@accenture.com;vidhi.bhalla@accenture.com;vineet.kashyap@accenture.com",
+        "sponsor": "youssef.d.tuma"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "LS.AI.Unify Cell & Gene",
+      "uid": "d9fc8541-b77c-4ce6-84cd-93b3f6de6cad",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": true,
+      "offerings": [
+        "Innovating through a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "Asset URL": "https://www.accenture.com/ae-en/services/life-sciences/intient-cell-gene-therapy-unify",
+        "Unify Cell and Gene Stage 0": "https://www.accenture.com/ae-en/services/life-sciences/intient-cell-gene-therapy-unify"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "www.accenture.com",
+            "url": "https://www.accenture.com/us-en/industries/life-sciences/advanced-therapies/unify-cell-gene-therapy"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/s/TraceLinkWorkshop-CommercialSales/EUF4bl4RTVNMvEhpuUzeiCEBeBYyrCcDbIS2wwC4_bNOBw",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/2ac973ce-2ac8-4eee-b588-c38ceae39e11"
+      },
+      "client_stories": [
+        {
+          "client_name": "Roche",
+          "title": "ELEVIDYS",
+          "description": "They have used Unify Cell & Gene to manage logistics for the treatment called ELEVIDYS.",
+          "url": "https://www.elevidys.com/?utm_medium=cpc&utm_source=google&utm_campaign=Elevidys+Patient+-+Branded+GSP&utm_term=elevidys_phrase&utm_content=Branded+-+Only&gclsrc=aw.ds&&gclid=Cj0KCQjw2ZfABhDBARIsAHFTxGygPFLAT1UX9NyDLPoPgC_tjxrsp2i21NVxhiH3muPC5R5IJIOIlfQaAoq4EALw_wcB&gad_source=1&gbraid=0AAAAAqbAPg2GewEcUeKNG0h2Ii7VyDEAt"
+        }
+      ],
+      "contacts": {
+        "owner": "shreya.sen@accenture.com",
+        "poc": "david.wiggin@accenture.com;divya.parambath@accenture.com;lee.humphreys@accenture.com;margaret.p.b.burns@accenture.com;neethu.bhaskaran@accenture.com;shilpa.shailendra@accenture.com;thomas.g.honahan@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Enterprise Platforms: SAP Security Assessment",
+      "uid": "7fbead64-880c-4087-bece-e6d3dac97aaa",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Realizing a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "CISO Workshop": "https://kxdocuments.accenture.com/Contribution/1b927881-a888-4bcd-a764-99e8ee7e61a2",
+        "SAP Security PoV": "https://kxdocuments.accenture.com/contribution/c7df22ac-9e8f-484c-9077-d087f53c5585"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/0aa13b58-6645-40b6-bc20-565db32c4939"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c7df22ac-9e8f-484c-9077-d087f53c5585"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_xx8pca4y"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "britta.simms@accenture.com",
+        "poc": "andreas.kirchebner@accenture.com;laura.a.gross@accenture.com;sanjay.a.kalra@accenture.com;silke.t.larson@accenture.com;stephan.trautmann@accenture.com;taylor.e.roth@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "NewsPage - RTM Salesforce Automation (SFA)(SAP Cloud Platform)",
+      "uid": "4598819a-d1cb-4ca8-8f33-1aa252ae7151",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": false,
+      "offerings": [
+        "Realizing a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_4chu2tj9"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "xyzsales-demo.apuat.nps.accenture.com",
+            "url": "https://xyzsales-demo.apuat.nps.accenture.com"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/3e5f555d-4ba2-4b86-acf8-75471fabad32"
+      },
+      "client_stories": [
+        {
+          "client_name": "Kimberly-Clark",
+          "title": "Kimberly-Clark continues digitalization with Accenture NewsPage",
+          "description": "Kimberly-Clark’s order to cash digitalization journey started a few years ago with the implementation of Accenture’s NewsPage solution in Malaysia followed by Vietnam and India. Having reaped the benefits of the solution.",
+          "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=15350&caturl=aHR0cHM6Ly9pbi5hY2NlbnR1cmUuY29tL2FjY2VudHVyZXByb2R1Y3RzcGxhdGZvcm1zL25ld3Mv"
+        }
+      ],
+      "contacts": {
+        "owner": "serene.neo@accenture.com",
+        "poc": "jason.yep@accenture.com;laifuen.foong@accenture.com;margaret.p.b.burns@accenture.com;pradeep.j.ananth@accenture.com;shilpa.shailendra@accenture.com;siew.chong.chan@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SAP Supply Chain Suite of Assets",
+      "uid": "0148aa82-28e6-4b3a-97ef-0b87e48b6235",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": true,
+      "offerings": [
+        "Innovating through a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_z46p4b2z",
+        "Stage 0 deck": "https://kxdocuments.accenture.com/Contribution/a6938d18-847c-4ace-b385-f72d460ea7b5"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "app.powerbi.com",
+            "url": "https://app.powerbi.com/groups/me/reports/2b9b96b7-9d7c-4ec5-b210-f9fef4bb65a2/ReportSection33e7fbff0baca2c2ea6c?ctid=e0793d39-0939-496d-b129-198edd916feb&experience=power-bi"
+          },
+          {
+            "label": "myoffice.accenture.com",
+            "url": "https://myoffice.accenture.com/:p:/g/personal/johannes_theisen_accenture_com/EYdiIuEeVppBqvX7t9ox8s8BRKQbG1Kkt8vl_w8-r364vw?e=Qg9id2"
+          },
+          {
+            "label": "verity.net",
+            "url": "https://verity.net/automated-inventory-management-warehouse-drones-solution/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_z46p4b2z"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/a6938d18-847c-4ace-b385-f72d460ea7b5",
+        "product_roadmap": "https://myoffice.accenture.com/:p:/g/personal/johannes_theisen_accenture_com/EVmMmY6jS1hDmt-4C1giC2oB9-7FY-1_SzOp4yxMTEqhuA?e=CDSQA9",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/4822b04c-7efb-427f-93ef-378ee8a478ef"
+      },
+      "client_stories": [
+        {
+          "client_name": "Coca-Cola",
+          "title": "FMCG Client - SAP EWM implementation",
+          "description": "SAP EWM template rollout for 50 bottling sites in Germany",
+          "url": "https://myoffice.accenture.com/:b:/g/personal/johannes_theisen_accenture_com/EWaC7zxoy1lKglEentnGwgkBFjqUprBFxBLlZZTi8A33Yw?e=VjPhsq"
+        },
+        {
+          "client_name": "Lufthansa",
+          "title": "Airline Client - SAP EWM implementation",
+          "description": "Template rollout to 16 time zones globally incl. 24/7 support",
+          "url": ""
+        },
+        {
+          "client_name": "Many more",
+          "title": "All industries",
+          "description": "SAP EWM implementation executed for more than 400 projects, e.g.: Meyer Werft, ThyssenKrupp, B/S/H, SICK, Bosch, SEW, KNAUF, STIHL, KION, manroland, Kärcher, Schwarz Group, Henkell, Würth, Triumph, Roche, Desitin, Schweizer Group, BMW, Jost-Werke, Faurecia, ...",
+          "url": "https://myoffice.accenture.com/:p:/g/personal/johannes_theisen_accenture_com/EYOQEVIMGhJMu52zN2Rp_ogBsYZHYoTb0cMFXP2v0SO1Ow?e=1nlmD0"
+        },
+        {
+          "client_name": "Schwarz Group",
+          "title": "Retail Client - SAP EWM implementation",
+          "description": "SAP EWM template rollout at several plants",
+          "url": "https://myoffice.accenture.com/:p:/g/personal/johannes_theisen_accenture_com/EXkd4N2bJlBDpXGKKRHjufkB2JPf72dQjvOr9Vx2I2sMGg?e=7HD70g"
+        }
+      ],
+      "contacts": {
+        "owner": "johannes.theisen@accenture.com",
+        "poc": "chiara.fabbro@accenture.com;jonathan.emmens@accenture.com;milan.a.gupta@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Process Mining & Hierarchy (Celonis & Signavio)",
+      "uid": "4930b018-cec8-421d-a1c2-730250440200",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": false,
+      "offerings": [
+        "Discover & Envision the journey to a digital core with SAP technologies"
+      ],
+      "links": {
+        "Celonis Playbook": "https://celonisplaybook.accenture.com/Pages/cal.aspx"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture-global-sandbox-sandbox-dcp.eu-1.celonis.cloud",
+            "url": "https://accenture-global-sandbox-sandbox-dcp.eu-1.celonis.cloud/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_93866d0f"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/fd13897e-60ba-46b3-a8d0-6e93c7481ab3",
+        "product_roadmap": "https://kxdocuments.accenture.com/Contribution/617212ce-bf9f-4d9c-b01c-35787b3044b2",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/699c2402-4235-474f-a33b-675905606441"
+      },
+      "client_stories": [
+        {
+          "client_name": "DSM",
+          "title": "Process Mining",
+          "description": "The client was interested in enhancing their cashflows by optimizing their processes and also wanted to analyze the automation rate in current P2P and Accounts Payable processes.",
+          "url": "https://kxdocuments.accenture.com/contribution/d9a3af88-0352-4144-b19d-ff78dac6f0b1"
+        }
+      ],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "aniket.dhadambe@accenture.com;pradeep.a.vasudevan@accenture.com;shwetha.s.bhadrappa@accenture.com;soumya.v.kamath@accenture.com;sriharnath.immaneni@accenture.com;vinay.agarkhed@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SAP Responsible Design and Production - reference template",
+      "uid": "7b34e4a4-9aef-455f-ba01-66b77e7aca8a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Realizing a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "SAP RDP Sales Demo - Jan 2024": "https://mediaexchange.accenture.com/media/t/1_k3ov6jst",
+        "SAP Responsible Design and Production Deck": "https://kxdocuments.accenture.com/contribution/004ae21c-6f90-481c-97f5-3a5031a76418"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/004ae21c-6f90-481c-97f5-3a5031a76418"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/3b168475-7ff4-4d1b-8808-6b383868e9e3"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/a67d15bc-3a08-419f-845c-707c3a38d50c"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tczyzack"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_k3ov6jst"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/004ae21c-6f90-481c-97f5-3a5031a76418",
+        "press_release": "https://newsroom.accenture.com/news/2021/accenture-and-sap-extend-partnership-to-help-companies-accelerate-sustainability-transformation-drive-new-sources-of-value-and-lead-in-the-circular-economy",
+        "product_roadmap": "https://roadmaps.sap.com/board?range=CURRENT-LAST&PRODUCT=73555000100800002651&PRODUCT=73555000100800003214#Q4%202025"
+      },
+      "client_stories": [
+        {
+          "client_name": "European consumer goods company",
+          "title": "Standardization and Automation of Reporting on New Spanish Plastic Tax",
+          "description": "The client aimed to transform and modernize their current tools to move from a reporting approach to anticipated packaging design decisions. This involved a multi-faceted approach that considered regulatory requirements, financial implications, and environmental impact.",
+          "url": "https://kxdocuments.accenture.com/contribution/95c639c8-8252-47c6-b713-118729a09721"
+        }
+      ],
+      "contacts": {
+        "owner": "y.furon@accenture.com",
+        "poc": "carole.a.a.mislang@accenture.com;ganesh.mullapudi@accenture.com;julie.coutellier@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GAP (Goals Against Performance) Analyzer",
+      "uid": "8bed2f70-409e-48b1-9f40-4174325c8cb9",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Realizing a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "Goal Against Performance (GAP) analyzer": "https://cdi.accenture.com/gap-analyzer/#/home",
+        "Sustainability - GAP Analyzer Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/a7c62f92-17d8-4598-92f6-247a6243908e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/gap-analyzer/#/home"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/a7c62f92-17d8-4598-92f6-247a6243908e"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "kapil.a.mahajan@accenture.com",
+        "poc": "abhishek.ch@accenture.com;kenneth.wee@accenture.com;mayank.swaroop@accenture.com;nandini.sachdev@accenture.com;prithika.priyanshi@accenture.com;saket.malpani@accenture.com",
+        "sponsor": "ajay.vasal"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "SAP Sustainability Control Tower (SAP - SCT) CSRD Accelerator",
+      "uid": "8c62c0a2-0bef-4c66-a763-0466b9eee752",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Realizing a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "ASRA for SAP demo": "https://mediaexchange.accenture.com/media/t/1_pajeumwf",
+        "ESG Reporting SAP Sustainability Control Tower": "https://kxdocuments.accenture.com/contribution/c063d5a6-93d9-4347-b690-197ca480bdca"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/128e77b2-1bf4-49ba-a5fb-9ce48c7f8ea0"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/273dab68-3d9c-475c-94e2-5bc8ae585c6c"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/508553b4-bdb8-41fc-a9c5-43d8137740a5"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/56025d10-3a29-48a5-8232-2cc551569a16"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/a7e03e9e-de2a-4e91-aad6-4b679e85b36f"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c6fe80d0-f7ed-4560-aeb7-bf69425b97f7"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d2458524-1795-4fce-a539-a47f2ed4dfac"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_pajeumwf"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/32a4e894-a5f8-ea11-b11d-0a0b3d281f9d?tagText=ESG%20reporting,Demo"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/c063d5a6-93d9-4347-b690-197ca480bdca",
+        "product_roadmap": "https://roadmaps.sap.com/board?PRODUCT=73555000100800003523&range=CURRENT-LAST#Q3%202025",
+        "additional_docs": "https://collections.accenture.com/collections/32a4e894-a5f8-ea11-b11d-0a0b3d281f9d?tagText=ESG%20reporting"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "gorka.otaduy@accenture.com",
+        "poc": "carole.a.a.mislang@accenture.com;carole.a.lam-i-song@accenture.com;julie.coutellier@accenture.com;soma.bharati@accenture.com;stephanie.guimbellot@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SAP Climate action - Sustainability Footprint Management reference template",
+      "uid": "cfd62678-cc25-4bbd-93b4-381ce0d189e7",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Realizing a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "SAP SFM - E2E Demo": "https://mediaexchange.accenture.com/media/t/1_de8od27i"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/32a4e894-a5f8-ea11-b11d-0a0b3d281f9d?tagText=Climate%20Action"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/03f13109-d477-4524-9e3c-88c59a38530e"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/0669b30f-ef81-466a-8ae0-79726de6ceb8"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/2d3e57dc-a98b-4dc3-a2b4-3e00667390d3"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/6a419aac-615f-4b16-813d-506c4d71d908"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_4f0ldtuu"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tyh3whgb"
+          },
+          {
+            "label": "myConcerto Portal",
+            "url": "https://myconcerto.accenture.com/portals/core/Pages/Scenario.aspx?segmentId=209&techId=10003&type=8&tabmodulename=Sustainability"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tyh3whgb"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/413d6604-9458-41fc-91e1-a849226be91b"
+      },
+      "client_stories": [
+        {
+          "client_name": "Matsumoto precision",
+          "title": "SFM implementation",
+          "description": "Matsumoto Precision Inc., a precision machine parts processing company, has adopted SAP Sustainability Footprint Management to provide information on CO2 emissions per product to its business partners.",
+          "url": "https://news.sap.com/sea/2024/03/matsumoto-precision-adopts-sap-sustainability-footprint-management-to-provide-product-level-emissions-tracking/"
+        }
+      ],
+      "contacts": {
+        "owner": "y.furon@accenture.com",
+        "poc": "carole.a.a.mislang@accenture.com;ganesh.mullapudi@accenture.com;julie.coutellier@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Unlocking Value through Talent & Change"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Unlocking Value through Talent & Change"
+      ],
+      "links": {
+        "Transformation GPS Overview": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "Transformation GPS Video Demo Â": "https://mediaexchange.accenture.com/media/t/1_uymsz249"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Reinvention Navigator",
+      "uid": "0ee04441-b9fb-4b92-8a16-8a45336a639e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Unlocking Value through Talent & Change"
+      ],
+      "links": {
+        "Reinvention Navigator Demo": "https://ts.accenture.com/sites/ChangeInk/_layouts/15/stream.aspx?id=%2Fsites%2FChangeInk%2FShared%20Documents%2FGrowth%20and%20Implementation%20%F0%9F%8C%B4%2FReinvention%20Navigator%2FCommercialization%2FBackup%20Docs%20Compiled%20for%20ARC%20Onboarding%2FRN%20Demo%20GMC%2012062027%2Emp4&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Eda88f647%2Dbe25%2D41d0%2Dbbb2%2Ddab1263d2de1",
+        "Reinvention Navigator Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/31e0336a-f62c-4293-b393-745e35f85900"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/1fc77061-8e8d-4372-a639-e55e87debdbc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/f9eaf107-5fea-4879-8c14-10c5c187de4d"
+          },
+          {
+            "label": "reinvention-navigator-demo.accenture.com",
+            "url": "https://reinvention-navigator-demo.accenture.com/insights-dashboard"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_82jkzytv"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/31e0336a-f62c-4293-b393-745e35f85900",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/cfc555e5-2e78-42c2-b41a-83d32340e3d2",
+        "additional_docs": "https://collections.accenture.com/collections/025866cd-cb4e-4047-aaf4-18084085b372?tagText=Training"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "jeffson.dsouza@accenture.com",
+        "poc": "alexander.schaper@accenture.com;dipak.prasad@accenture.com;kathy.h.krumpe@accenture.com;veronica.giuliani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Unlocking Value through Talent & Change"
+      ],
+      "links": {
+        "Skills.AI Talent Matching on CDI Marketplace": "https://cdi.accenture.com/datamarketplace/products/insights"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SAP Cross Industry solution",
+      "uid": "19849f65-3785-44bd-88ad-64aff3c89146",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Realizing a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "End-to-End Scenarios": "https://reinventionconsole.accenture.com/explore/asset-details/MjE3ZDFjZmItNmZmYi00MzRlLTg1MjItMDc2OTZlOGQ5Mzhl/YzVkNGE4ZmEtZGRhZi00YWQ3LWE3N2QtMTE4ZjVkMWJlYTBj"
+      },
+      "catalog_links": {
+        "microsite": "https://myconcerto.accenture.com/portals/core/Pages/Home.aspx"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "ameya.khanvilkar@accenture.com",
+        "poc": "aditya.narayan@accenture.com;devdutta.r.kekatpure@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SAP Industry Solution for Life Sciences",
+      "uid": "3a98b4cd-7403-46d3-a649-0f7668851264",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": true,
+      "offerings": [
+        "Realizing a Digital Core with SAP technologies",
+        "Unlocking Value through Talent & Change",
+        "Discover & Envision the journey to a digital core with SAP technologies",
+        "Innovating through a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "Life Science End to End Scenario": "https://reinventionconsole.accenture.com/explore/asset-details/YWFiYzMzMDgtZWQxOC00ZjBmLTk0NGEtMGJiZDI1MzQyZTky/MWRmN2QxMzItNmM2Ny00N2JiLWEzNzAtM2FhNmY3MGQ1MjE1"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/13165186-95b6-4744-88dd-3dc29231640c"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "soumya.shalini@accenture.com",
+        "poc": "rupak.udayanan@accenture.com;s.b.hazra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenWizard for SAP",
+      "uid": "5cf7b892-d359-4b75-bcb4-1eb695e99003",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Realizing a Digital Core with SAP technologies",
+        "Unlocking Value through Talent & Change",
+        "Discover & Envision the journey to a digital core with SAP technologies",
+        "Innovating through a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "GenWizard for SAP - Client Scenarios & Demos": "https://kxdocuments.accenture.com/contribution/13165186-95b6-4744-88dd-3dc29231640c",
+        "GenWizard for SAP Overview deck": "https://kxdocuments.accenture.com/contribution/6efac6d4-3940-4588-8e85-25cb24a5aed6"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/13165186-95b6-4744-88dd-3dc29231640c"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+        "press_release": "https://collections.accenture.com/collections/7f5283aa-dba4-4dab-9705-11d73ef9c691",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/f0a0cb80-bd75-4cd0-af76-24857d500215",
+        "additional_docs": "https://coe.myconcerto.accenture.com/#/RequestFrm?params=11-5-183"
+      },
+      "client_stories": [
+        {
+          "client_name": "American Energy exploration and production company Exploring the Potential of Emerging Gen AI Tech",
+          "title": "Reducing effort in creating testcase/code generation Energy exploration and production company",
+          "description": "Deployed a generative AI tool to automate ABAP code generation based on technical design inputs, streamlining the development process and accelerating delivery. Additionally, an AI-driven solution was introduced to rapidly transform functional designs into detailed test cases, enhancing efficiency.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzE3MjE2NjI3NTA4ODM4NCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "GenWizard@ Building Materials and Construction Supply Company Piloting Emerging Gen AI Tech",
+          "title": "Automating Documentation and Testing  Processes",
+          "description": "A Generative AI-based Design Deliverable Creator automates functional and technical design creation, achieving 31% efficiency gains. Additionally, the Generate Functional Unit Test Case tool automates test case generation from functional designs, delivering 75% efficiency improvements.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjk4MzY4OTA0NTk1MDQ2NCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "GenWizard@ Consumer Goods Company Piloting Emerging Gen AI Tech",
+          "title": "Leveraging Generative AI for documentation, testing and code generation",
+          "description": "Powered by Generative AI, SAP use cases automate the generation of functional design and technical document creation. Generate Functional Test Cases and an ABAP Code Generation Tool to accelerate workflows, reduce effort, and enhance delivery efficiency through AI-driven automation.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzEzNjE1NzYwODM0NTYwMCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "GenWizard@ Global Confectionery Giant Piloting Emerging Gen AI Tech",
+          "title": "Streamlining Design Process creation and increase implementation cycle speed",
+          "description": "A Generative AI-based solution called the Design Deliverable Creator,which takes the business context as input and generates functional and technical designs. This innovative tool streamlines the design process by leveraging AI to rapidly produce detailed & customized design documents, reducing turnaround time with 25% to 30% efficiency improvement",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjkyMDM5NDA4MzQ1MDg4MCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "GenWizard@ Global Cosmetic and Beauty Care Company Piloting Emerging Gen AI Tech",
+          "title": "Significant Jump Start for Design documents creation",
+          "description": "A Generative AI-based reverse engineering solution that inputs source code and quickly generates functional and technical documentation. This solution can analyze all functional modules, classes, methods, their associated functions and logic,code explanations, and other features based on specified prompts with 30 to 45% efficiency improvement",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjkxMTcxNTE1Njg5MzY5NiJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "GenWizard@ Global leader in Agricultural and Construction Machinery Company Gen AI Tech",
+          "title": "Revolutionizing Test case and Test Data Generation",
+          "description": "A Generative AI-powered solution to automate test cases and data generation. This approach generates functional test cases from design documents, automating diverse test data creation, streamlining processes, improving accuracy, reducing manual effort, and accelerating project timelines.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzE0MDY5MzgxMjQ4NjE0NCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "GenWizard@ Global Tea Brand Exploring the Potential of Emerging Gen AI Technology",
+          "title": "Faster document and code generation with consistent accuracies and validation",
+          "description": "A global brand leveraged SAP Generative AI to streamline design and coding, reducing manual efforts. _x000D_\nAI-powered tools generated functional designs and ABAP code, improving efficiency by 22%, accelerating project timelines, and enhancing product innovation.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzEzMTYyNzE4MDg4Mzk2OCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "GenWizard @ Japanese Pharmaceutical Giant",
+          "title": "Automating Functional Test Cases",
+          "description": "SAP business users invest considerable time in the testing phase, manually generating functional test cases and identifying test data. Automating these processes has resulted in significant efficiency gains, achieving a 50-70% improvement in functional test case generation and a 75-95% enhancement in identifying test data use cases.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzEzNTA0MTI4Mzg1MDI0MCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "GenWizard@ Leading Retailer Piloting the Potential of Emerging Gen AI Technology",
+          "title": "Generating Functional and Technical Designs and Functional Test cases",
+          "description": "Developed AI-powered solutions such as tools for generating functional and technical designs, functional unit test cases, and user stories based on process hierarchies to address these. These tools streamline design processes, reduce errors, and accelerate project delivery, reinforcing the retailer's leadership in the industry",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzE0MjE4NjA4NDYzODcyMCJ9?trk_copy_link=V2"
+        }
+      ],
+      "contacts": {
+        "owner": "deepa.yendigeri@accenture.com",
+        "poc": "ajitabh.aggarwal@accenture.com;eishvinder.ratra@accenture.com;prachi.b.bhardwaj@accenture.com;priya.nayar@accenture.com;rehana.bijnori@accenture.com;rekha.shukla@accenture.com;shambhavi.kanvinde@accenture.com;sonalina.majumder@accenture.com;sukesh.choubey@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture System Diagnostics (ASD) - SAP",
+      "uid": "65af3329-043e-4ba0-bb38-817a3392df14",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Discover & Envision the journey to a digital core with SAP technologies"
+      ],
+      "links": {
+        "Accenture System Diagnostics-SAP": "https://asdsap.accenture.com/erp/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "asdsap.accenture.com",
+            "url": "https://asdsap.accenture.com/erp"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/0_ltduxdgo"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "mani.gupta@accenture.com",
+        "poc": "devipriya.sundaram@accenture.com;jaimy.george@accenture.com;murali.bandlamoodi@accenture.com",
+        "sponsor": "anil.vohra"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "IPC Delivery Control Toolkit",
+      "uid": "de1ac22b-9bf5-4a99-8794-7d2262dd5df6",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Realizing a Digital Core with SAP technologies"
+      ],
+      "links": {
+        "iPC For SI Delivery": "https://in.accenture.com/deploymentenablement/si-transformation/ipc-landing/",
+        "iPC Playbook for SAP (TEMPLATE)": "https://kxdocuments.accenture.com/Contribution/7debf797-9bb4-4745-93a7-bec13f14012d"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/deploymentenablement/si-transformation/ipc-landing/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_67z1jlwg"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "stephen.preston@accenture.com",
+        "poc": "marielle.rouland@accenture.com;pradnya.raste@accenture.com;richard.j.tweed@accenture.com;sonali.jagtap@accenture.com;soubhik.dey@accenture.com",
+        "sponsor": "john.mawdsley"
+      },
+      "is_demo": false
+    }
+  ]
+}

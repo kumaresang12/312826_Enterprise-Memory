@@ -1,0 +1,46 @@
+{
+  "name": "Data-led Transformation Maturity Assessment for Origination",
+  "slug": "data-led-transformation-maturity-assessment-for-origination",
+  "em_slug": "data-led-transformation-maturity-assessment-for-origination",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa01Uc09IbWNLNG1xMU1TYlVRUk5RZ09uUzByMjU1cndFOEJ0UT09"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/Gallery?group=27&item=5c437d69-3eb9-4946-bd02-d06947fe790e"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/b2e594d9-da86-4c1a-94bf-09c6cf8f410a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "During origination, helps to identify key areas of opportunity and high-level business case and roadmap for client's journey to Data-led Transformation"
+  ],
+  "description": {
+    "description": "Assess your clients current & desired DLT capabilities at a high level across value realization, talent & ways of working, intelligent data &AI platforms. The results help identify key areas of opportunity and high-level business case and roadmap._x000D_\nOrigination:_x000D_\nDuring origination of a Data-led Transformation program to:_x000D_\n- Understand your client’s data and AI maturity, as well as its ability to adapt and innovate to create value_x000D_\n- Understand your client’s current and target state across value realization, Talent & Ways of working, and Intelligent data & AI platform_x000D_\n- Identify and uncover areas of opportunity and build a high-level business case and roadmap._x000D_\nWho is it meant for?_x000D_\nIn the origination phase - to understand and align client’s perspective on where they are today and ambition for the future:_x000D_\n- Accenture Account Team_x000D_\n- Sales teams",
+    "short_description": "Assess your clients current & desired DLT capabilities at a high level across value realization, talent & ways of working, intelligent data &AI platforms. The results help identify key areas of opportunity and high-level business case and roadmap.",
+    "use_case": "Used by the following to understand and align client's perspective on where they are today and ambition for the future:_x000D_\n- Accenture Account Team_x000D_\n- Sales teams_x000D_\n- DLT practitioners"
+  },
+  "contacts": {
+    "owner": "eric.b.johnson@accenture.com",
+    "poc": "ankush.manchanda@accenture.com;jyoti.tyagi.yadav@accenture.com;linda.a.brown@accenture.com;roxana.dubash@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "09c613dc-d4fe-410d-b754-72a5eaa12dee"
+  }
+}

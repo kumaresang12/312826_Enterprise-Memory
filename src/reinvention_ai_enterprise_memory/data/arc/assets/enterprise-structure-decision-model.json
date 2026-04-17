@@ -1,0 +1,39 @@
+{
+  "name": "Enterprise Structure Decision Model",
+  "slug": "enterprise-structure-decision-model",
+  "em_slug": "enterprise-structure-decision-model",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/Finance/_layouts/15/WopiFrame.aspx?sourcedoc=%7B6D20646E-527D-4D68-97BB-F3CF228A24E3%7D&file=BP316_KDD_Enterprise%20Structure%20Decision%20Model_HRV2024.pptx&action=default"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accelerate initial phase of structural design for Health Providers with Academic Center."
+  ],
+  "description": {
+    "description": "This is the final version of this asset. This asset is intended to guide our health clients with academic centers through the decision framework needed to design and streamline their Enterprise Structure for Oracle Cloud",
+    "short_description": "This asset is intended to guide our health clients with academic centers through the decision framework needed to design and streamline their Enterprise Structure for Oracle Cloud",
+    "use_case": "<p>Challenges were identified at Mount Sinai Health System when Accenture took over as SI from another competitor. This asset can be leveraged for future clients that we are targeting.&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "tate.decamp@accenture.com",
+    "poc": "rishi.sikri@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "ed2ded22-ac95-4b5d-bf90-38333f55025e"
+  }
+}

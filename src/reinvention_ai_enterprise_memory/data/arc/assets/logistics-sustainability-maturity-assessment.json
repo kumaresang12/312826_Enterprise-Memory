@@ -1,0 +1,43 @@
+{
+  "name": "Logistics Sustainability Maturity Assessment",
+  "slug": "logistics-sustainability-maturity-assessment",
+  "em_slug": "logistics-sustainability-maturity-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa3NCeHNPVlplS09hZDAvTHUvUmVYM2srd0hndTQxbw=="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Client door opener discussions"
+  ],
+  "description": {
+    "description": "Assess the maturity of sustainability in logistics operations. This is applicable to the following industries: _x000D_\nConsumer Goods and Services, Retail, Hi-tech, Life Sciences, Chemicals, Oil & Gas, Automobile",
+    "short_description": "Assess the maturity of sustainability in logistics",
+    "use_case": "Client door opener discussions for identifying value we can create in sustainable logistics operations."
+  },
+  "contacts": {
+    "owner": "antonia.stoumpou@accenture.com",
+    "poc": "balkan.cetinkaya@accenture.com;piyush.kant.sahu@accenture.com;sudhir.kolukula@accenture.com;vivek.krishnan-cdc@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "energy-efficiency-and-transition",
+    "net-zero-transition",
+    "sustainable-value-chain"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "591ba01c-4548-4e87-a19b-de123380a7dc"
+  }
+}

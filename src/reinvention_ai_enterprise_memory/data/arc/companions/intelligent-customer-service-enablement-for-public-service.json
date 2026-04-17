@@ -1,0 +1,479 @@
+{
+  "slug": "intelligent-customer-service-enablement-for-public-service",
+  "name": "Intelligent Customer Service Enablement for Public Service",
+  "uid": "8ca3317f-be65-461f-a561-a9c6e7098fa6",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/8ca3317f-be65-461f-a561-a9c6e7098fa6/preview-briefcase?mode=reader",
+  "last_modified": "2025-06-23",
+  "journey_title": "Advanced Customer Engagement for Public Service Asset Journey",
+  "industries": [
+    "Banking",
+    "Cross Industry",
+    "Health",
+    "Public Service"
+  ],
+  "services": [
+    "Consulting",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Customer Service Insight",
+    "Customer Service Strategy and Implementation",
+    "Intelligent Customer Service Enablement"
+  ],
+  "experts": [
+    "hibiki.mizuta@accenture.com",
+    "hiroshi.goto@accenture.com",
+    "anca.vasilescu@accenture.com",
+    "nelson.s.smith@accenture.com",
+    "andrew.t.lindsey@accenture.com",
+    "daniel.l.boxwell@accenture.com",
+    "rowena.maxwell@accenture.com",
+    "daniel.sheils@accenture.com",
+    "mark.n.jennings@accenture.com",
+    "gabriel.bellenger@accenture.com",
+    "vibeke.nyvold@accenture.com",
+    "nicolas.monsarrat@accenture.com",
+    "corinna.krezer@accenture.com",
+    "franco.turconi@accenture.com",
+    "kiryakos.chebel@accenture.com",
+    "mark.tham@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "desiree.tillmann@accenture.com",
+    "anita.f.puri@accenture.com",
+    "jason.p.webb@accenture.com",
+    "les.abernethy@accenture.com",
+    "natalie.j.sisto@accenture.com",
+    "beth.n.wright@accenture.com",
+    "sharad.sachdev@accenture.com",
+    "jimmy.s.hsu@accenture.com",
+    "eyal.darmon@accenture.com",
+    "ryan.m.oakes@accenture.com",
+    "avik.batra@accenture.com",
+    "john.d.bolze@accenture.com",
+    "kathleen.cawley@accenture.com",
+    "monique.r.gill@accenture.com",
+    "luke.mills@accenture.com",
+    "brandon.o.webber@accenture.com",
+    "allison.r.wilhelm@accenture.com",
+    "kyle.r.thompson@accenture.com",
+    "john.oswald@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/8ca3317f-be65-461f-a561-a9c6e7098fa6/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 9,
+    "by_category": {
+      "Solution Specific Assets": 8,
+      "Delivery Platforms": 1
+    },
+    "genai_count": 6,
+    "featured_count": 4
+  },
+  "assets": [
+    {
+      "name": "Processing.AI Intelligent Document Processing",
+      "uid": "9c1f02c9-abb9-46dd-86e3-132bd26cdd99",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Customer Service Enablement"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace//products/insight-details/e39e3913-1a2e-4224-afa5-ac7b22f5ad6b"
+          },
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/appliedintelligence/document-automation/"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "florin.cremenescu@accenture.com",
+        "poc": "r.kumbhar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Reimagine Service (Salesforce)",
+      "uid": "fd3f6df7-735d-4a25-9fed-8a465db450f8",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Enterprise Platforms",
+      "is_featured": false,
+      "offerings": [
+        "Customer Service Strategy and Implementation",
+        "Intelligent Customer Service Enablement"
+      ],
+      "links": {
+        "Asset URL": "https://myaccenture.my.salesforce-sites.com/ara/c/Ara.app?assetName=Reimagine+Service&enterpriseId=%7BuserEntId%7D&token=NgNWjJrT+xbQKcOB98XnkOcgdanhULtWAOL9ZbiKTEY%3D&type=Functional+Plays",
+        "Demo URL": "https://mediaexchange.accenture.com/media/1_emxh64nl"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "myaccenture.my.salesforce-sites.com",
+            "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Functional Plays&assetName=Reimagine Service"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_emxh64nl"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "pravin.kumar.choubey@accenture.com",
+        "poc": "akhilesh.sks@accenture.com;amogha.basappa@accenture.com;kahkashan.sheikh@accenture.com;karan.k.arora@accenture.com;l.balasubramanyan@accenture.com;purnima.palaniappan@accenture.com;smitha.shetty@accenture.com;swamy.a.v.s@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Reach Platform",
+      "uid": "baf210e2-c2ae-4989-a2a8-cab26d38edb4",
+      "category": "Solution Specific Assets",
+      "sub_category": "Health and Public Services",
+      "is_featured": true,
+      "offerings": [
+        "Intelligent Customer Service Enablement"
+      ],
+      "links": {
+        "Asset URL": "https://www.accenture.com/us-en/services/public-service/digital-government-future",
+        "Demo URL": "https://mediaexchange.accenture.com/media/0_vsz0pq65"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "www.accenture.com",
+            "url": "https://www.accenture.com/reach"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=B_JDIgHpC3s"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/0f41d785-5efb-4ad7-94e0-e6e5619ad539",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/7b8a0a8d-f9d8-4862-86c4-9bc4dc41464c",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/0f41d785-5efb-4ad7-94e0-e6e5619ad539"
+      },
+      "client_stories": [
+        {
+          "client_name": "State of Arizona",
+          "title": "Arizona DES",
+          "description": "Arizona required a series of background checks for individuals applying to work directly with vulnerable adults or children. With Reach as the common background check portal, agencies and employers were able to reduce the risk of missing the required checks and shortened the time to request and complete background checks.",
+          "url": ""
+        },
+        {
+          "client_name": "State of Florida",
+          "title": "Florida AHCA",
+          "description": "Florida needed a platform solution for Medicaid modernization, aiding agency workers with enhanced data integration and single-sign-on capabilities. Post implementation, 2000+ agency workers and state staff were equipped with a unified experience with role-based access capabilities.",
+          "url": ""
+        },
+        {
+          "client_name": "State of Oklahoma",
+          "title": "Oklahoma DHS",
+          "description": "Oklahoma lacked a way for citizens to quickly apply for government services online, with separate backend processes running on legacy systems. Built on a single front door, citizens were empowered to apply for and access benefits online across Family, Child Support, and Child Welfare Agencies.",
+          "url": ""
+        },
+        {
+          "client_name": "State of Washington",
+          "title": "Washington Summer EBT",
+          "description": "Washington DSHS needed end-to-end infrastructure and processes for the Summer EBT program, providing grocery benefits to low-income families with school-aged children during summer. Since 2024, 596,000 children have been enrolled into the Sun Bucks program.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "kristin.m.smith@accenture.com",
+        "poc": "darlene.hoyer@accenture.com;erik.s.moore@accenture.com;gitanjali.maria@accenture.com;johnathan.jones.i@accenture.com;margaret.p.b.burns@accenture.com;shilpa.shailendra@accenture.com;sofia.galligani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Agent Ally",
+      "uid": "8b193194-6002-4774-a80a-82f9e8af9f47",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": true,
+      "offerings": [
+        "Customer Service Strategy and Implementation",
+        "Customer Service Insight",
+        "Intelligent Customer Service Enablement"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_rqwswv1r",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/adce8e27-f0d7-4b9f-8a0b-461b593bed4c"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/adce8e27-f0d7-4b9f-8a0b-461b593bed4c"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_rqwswv1r"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "neha.wadhwa@accenture.com",
+        "poc": "asmita.khaneja@accenture.com;nikita.rajgopal@accenture.com;raghav.vadlamani@accenture.com;ranga.subramanian@accenture.com;vijay.w.singh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Conversation Analytics & Language Modelling (CALM)",
+      "uid": "8bbd04ef-5803-4fc0-905a-6c900dc1de86",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": true,
+      "offerings": [
+        "Customer Service Strategy and Implementation",
+        "Customer Service Insight"
+      ],
+      "links": {
+        "Intent Discovery & Conversation Analytics": "https://mediaexchange.accenture.com/media/t/1_a2n37za4"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/accentureproductsplatforms/customerengagement-CALM/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/4987378e-6c5a-413e-be86-dbf53c4c2faa"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/9520e980-1a4d-4034-8c16-2efdc4004bc3"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_369oqlgz/1_ckatxnp6"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/245677152/1_zmg4why6/1_kcdrvd2w"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kcdrvd2w"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/61235a34-38ca-4b00-8d2d-07af9eb86e98",
+        "additional_docs": "https://www.accenture.com/za-en/services/data-ai/conversation-analytics-language-modeling"
+      },
+      "client_stories": [
+        {
+          "client_name": "Large European Telco Company",
+          "title": "Virgin Media O2",
+          "description": "Virgin Media O2 leverages Accenture intent discovery platform to drive customer care transformation",
+          "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=20314"
+        },
+        {
+          "client_name": "North American Health Insurance & Medical Care Company",
+          "title": "Kaiser Permanente",
+          "description": "Kaiser Permanente leverages Accenture’s GenAI call analytics platform to illuminate employee HR Service Operations",
+          "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=20519"
+        },
+        {
+          "client_name": "US Govt State Department",
+          "title": "Georgia Department of Revenue (DOR)",
+          "description": "Georgia Department of Revenue accelerates its customer service operations with CALM",
+          "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=19210"
+        }
+      ],
+      "contacts": {
+        "owner": "shalini.hollingum@accenture.com",
+        "poc": "darleen.svatek@accenture.com;jonathan.m.hamilton@accenture.com;ken.concagh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Care Coach",
+      "uid": "9fee35b8-9cef-461a-b483-26678d9ff8da",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": true,
+      "offerings": [
+        "Customer Service Strategy and Implementation"
+      ],
+      "links": {
+        "Accenture Care Coach": "https://in.accenture.com/accentureproductsplatforms/accenture-care-coach/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/accentureproductsplatforms/accenture-care-coach/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/14032301-dd26-4154-b7b8-27a0fb022609"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c66655bd-a42b-4d68-9e73-68c1fce1e7a6"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/245677152/1_2zngtuwz/1_s75707k7"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ioh01egl"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/585cd69a-e649-49c8-9f85-3c9e6273f19c",
+        "additional_docs": "https://www.accenture.com/us-en/services/data-ai/training-platform-service-professionals"
+      },
+      "client_stories": [
+        {
+          "client_name": "Increasing agent’s speed to  proficiency",
+          "title": "NA Telco",
+          "description": "Accenture’s Care Coach solution boosted agent conversation skills, engagement and preparedness for real-_x000B_world scenarios by leveraging GenAI to create realistic simulations of live complex conversations.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "shalini.hollingum@accenture.com",
+        "poc": "darleen.svatek@accenture.com;jonathan.m.hamilton@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Customer Service Strategy and Implementation",
+        "Customer Service Insight"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Customer Service Strategy and Implementation",
+        "Intelligent Customer Service Enablement"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Diagnostics",
+      "uid": "3baa96f2-d496-4d28-bb46-3304a67cbbb7",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Customer Service Strategy and Implementation",
+        "Intelligent Customer Service Enablement"
+      ],
+      "links": {
+        "Stage 0": "https://in.accenture.com/technologyforoperations/toolsnavigator/foundation-tools/"
+      },
+      "catalog_links": {
+        "microsite": "https://in.accenture.com/technologyforoperations/toolsnavigator/foundation-tools/"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "tushar.chothani@accenture.com",
+        "poc": "barnali.adhikari@accenture.com;mehul.kamath@accenture.com;rohit.sunkara@accenture.com;shanthala.n.murthy@accenture.com;subodh.kumar.sarangi@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

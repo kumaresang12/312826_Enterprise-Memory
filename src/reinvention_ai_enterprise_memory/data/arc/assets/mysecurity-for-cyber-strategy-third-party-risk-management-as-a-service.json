@@ -1,0 +1,47 @@
+{
+  "name": "mySecurity for Cyber Strategy: Third Party Risk Management \"As a Service\"",
+  "slug": "mysecurity-for-cyber-strategy-third-party-risk-management-as-a-service",
+  "em_slug": "mysecurity-for-cyber-strategy-third-party-risk-management-as-a-service",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/3c010dc6-dddc-4190-b3f0-352875212d5b"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/87ae4f88-7d9e-49dd-9ecc-9bb511ba622c"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/50baedf3-a439-4cf8-bf62-6d1892aa1d82"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accelerated TPRM Implementation via Managed Service – Deliver a fully managed TPRM service that eliminates the need for costly license resale, complex system integration, and heavy customization. This approach accelerates deployment, embeds automation, and applies proven best practices to achieve value in a short timeframe.",
+    "Unified TPRM Platform for Centralized Oversight – Consolidate all TPRM workflows, processes, dashboards, and reporting into a single platform, improving transparency, operational efficiency, and decision-making across the organization.",
+    "Enhanced Risk Visibility with Continuous Monitoring – Move beyond static, point-in-time evaluations by introducing continuous monitoring capabilities, providing richer, real-time insights and more reliable information for third-party risk decisions.",
+    "Lower TPRM Lifecycle Costs and Effort – Streamline and automate critical TPRM lifecycle activities—such as onboarding, assessments, and ongoing reviews—reducing operational time and costs while ensuring alignment with regulatory requirements, including DORA, NIS2, and other industry standards."
+  ],
+  "description": {
+    "description": "Accenture’s Third Party Risk Management “As a Service” provides clients with a fully managed solution to oversee end-to-end TPRM activities, leveraging Process Unity, Forrester’s leading TPRM platform. The service encompasses the Process Unity platform, tailored workflows, governance frameworks, advanced dashboarding, and comprehensive reporting capabilities, along with native integrations to enable continuous monitoring of third-party risks. This integrated approach ensures consistent risk assessment, improved compliance, and streamlined vendor oversight. The offering also includes all necessary sales, pricing, and delivery components to support rapid adoption and operational efficiency. _x000D_\n_x000D_\nIn addition, the proven methodology can be applied for Process Unity license resale or adapted for license resale with other platforms through ad hoc customization, ensuring flexibility for diverse client technology environments. ",
+    "short_description": "End-to-end Supply Chain Security offering helping clients build strategies, policies, procedures, workflows, and frameworks to manage Third Party Risk. Includes an option to deliver a TPRM Managed Service using a tailored Process Unity platform.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "paul.j.kunas@accenture.com",
+    "poc": "marcello.tomasina@accenture.com;sahil.mamgain@accenture.com;silke.t.larson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "395c255f-25ff-4090-8e44-68ec0cbe2435"
+  }
+}

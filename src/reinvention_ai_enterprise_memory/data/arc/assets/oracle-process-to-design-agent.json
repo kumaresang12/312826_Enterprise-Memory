@@ -1,0 +1,48 @@
+{
+  "name": "Oracle Process to Design Agent",
+  "slug": "oracle-process-to-design-agent",
+  "em_slug": "oracle-process-to-design-agent",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard.accenture.com",
+        "url": "https://genwizard.accenture.com/marketplace/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_j16rzyck"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhanced Fit-Gap & Solution Alignment with Oracle Cloud Best Practices-_x000D_\nThe agent can generate outputs based on Oracle Cloud standard processes, making it easier to identify gaps and align solutions from day one.",
+    "Improved Collaboration & Transparency Across Business and IT-_x000D_\nAutomatically generated process hierarchies, requirements, and design documents create a shared source of truth for business stakeholders, functional teams, and technical teams.",
+    "Accelerated End to End Design lifecycle - _x000D_\nThe agent automates traditionally manual and time-consuming design steps—including process modeling, requirement authoring, and design document creation.",
+    "Increased Consistency and Quality Across All Design Artifacts-_x000D_\nBy using standardized Oracle terminology, best-practice process models, and structured templates, the agent eliminates variations and errors across deliverables."
+  ],
+  "description": {
+    "description": "Version 1.0 to facilitate the Oracle practitioners with  generation of the Business process Hierarchy, Requirements, Fit Gap analysis, BPDD, FD and TD",
+    "short_description": "Process to Design Agent helps to generate the Business process Hierarchy, Requirements, Fit Gap analysis, BPDD, FD and TD",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "deepa.yendigeri@accenture.com",
+    "poc": "mani.r.yechuri@accenture.com;manisha.divekar@accenture.com;saipriya.mangalore@accenture.com;varsha.x.verma@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "744762e6-bd9f-43c6-baef-6cd707d100e0"
+  }
+}

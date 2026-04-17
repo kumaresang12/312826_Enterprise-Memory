@@ -1,0 +1,43 @@
+{
+  "name": "High Tech Manufacturing Reinvention Benchmarks Console",
+  "slug": "high-tech-manufacturing-reinvention-benchmarks-console",
+  "em_slug": "high-tech-manufacturing-reinvention-benchmarks-console",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/high-tech/#/home"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/8e056a45-e13e-46d2-8a8c-5cb0b97013c5"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhances strategic planning by integrating cross-functional KPIs across regions and sub-industries for tailored insights.",
+    "Provides client visibility to their capabilities and processes, and how they compare to industry average.",
+    "Supports data-driven prioritization of initiatives to maximize operational efficiency and business impact.",
+    "Enables rapid view of areas of improvement opportunities."
+  ],
+  "description": {
+    "description": "The High Tech Manufacturing Reinvention Console enables clients to benchmark their company's performance across key domains such as operations, finance, and sustainability. Covering 28 KPIs for sub-industries including Consumer Electronics, Semiconductors, Networking, and Medical Devices across NA, EU, and GM, it provides a clear view of how companies compare to industry peers._x000D_\n_x000D_\nThe console visualizes critical metrics to quickly identify improvement areas in production ramp-up, capital project execution, strategic initiatives, and workforce equipment effectiveness (OEE). By offering data-driven insights, it enables clients to prioritize actions that improve efficiency, reduce costs, and drive business growth._x000D_\n_x000D_\nDesigned specifically for high-tech manufacturing, this tool combines industry-specific and regional benchmarks with intuitive KPI visualizations. It solves challenges around unclear performance gaps and lack of benchmarking data, delivering a comprehensive, actionable view that supports faster, smarter decision-making and competitive advantage.",
+    "short_description": "The console enables clients benchmark their company's performance along the manufacturing reinvention journey across various business domains such as operations, finance, and sustainability. ",
+    "use_case": "<p>Below are examples. The list is non-exhaustive.</p><ul><li>Assessment of client's manufacturing reinvention strategy capability</li><li>Assessment of client's capital project management capability</li><li>Assessment of client's manufacturing operations efficiency</li></ul>"
+  },
+  "contacts": {
+    "owner": "timothy.chu@accenture.com",
+    "poc": "abhishek.ch@accenture.com;andrea.mak@accenture.com;chandar.subramanian@accenture.com;michael.kurniawan@accenture.com;ritika.kalra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Data & Benchmarks",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "bbb5550a-cfe3-4db3-89e4-c654ed1ef33d"
+  }
+}

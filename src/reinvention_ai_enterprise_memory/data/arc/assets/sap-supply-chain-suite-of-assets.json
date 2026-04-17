@@ -1,0 +1,92 @@
+{
+  "name": "SAP Supply Chain Suite of Assets",
+  "slug": "sap-supply-chain-suite-of-assets",
+  "em_slug": "sap-supply-chain-suite-of-assets",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/groups/me/reports/2b9b96b7-9d7c-4ec5-b210-f9fef4bb65a2/ReportSection33e7fbff0baca2c2ea6c?ctid=e0793d39-0939-496d-b129-198edd916feb&experience=power-bi"
+      },
+      {
+        "label": "myoffice.accenture.com",
+        "url": "https://myoffice.accenture.com/:p:/g/personal/johannes_theisen_accenture_com/EYdiIuEeVppBqvX7t9ox8s8BRKQbG1Kkt8vl_w8-r364vw?e=Qg9id2"
+      },
+      {
+        "label": "verity.net",
+        "url": "https://verity.net/automated-inventory-management-warehouse-drones-solution/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_z46p4b2z"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/a6938d18-847c-4ace-b385-f72d460ea7b5",
+    "product_roadmap": "https://myoffice.accenture.com/:p:/g/personal/johannes_theisen_accenture_com/EVmMmY6jS1hDmt-4C1giC2oB9-7FY-1_SzOp4yxMTEqhuA?e=CDSQA9",
+    "additional_docs": "https://kxdocuments.accenture.com/contribution/4822b04c-7efb-427f-93ef-378ee8a478ef"
+  },
+  "client_stories": [
+    {
+      "client_name": "Coca-Cola",
+      "title": "FMCG Client - SAP EWM implementation",
+      "description": "SAP EWM template rollout for 50 bottling sites in Germany",
+      "url": "https://myoffice.accenture.com/:b:/g/personal/johannes_theisen_accenture_com/EWaC7zxoy1lKglEentnGwgkBFjqUprBFxBLlZZTi8A33Yw?e=VjPhsq"
+    },
+    {
+      "client_name": "Lufthansa",
+      "title": "Airline Client - SAP EWM implementation",
+      "description": "Template rollout to 16 time zones globally incl. 24/7 support",
+      "url": ""
+    },
+    {
+      "client_name": "Many more",
+      "title": "All industries",
+      "description": "SAP EWM implementation executed for more than 400 projects, e.g.: Meyer Werft, ThyssenKrupp, B/S/H, SICK, Bosch, SEW, KNAUF, STIHL, KION, manroland, Kärcher, Schwarz Group, Henkell, Würth, Triumph, Roche, Desitin, Schweizer Group, BMW, Jost-Werke, Faurecia, ...",
+      "url": "https://myoffice.accenture.com/:p:/g/personal/johannes_theisen_accenture_com/EYOQEVIMGhJMu52zN2Rp_ogBsYZHYoTb0cMFXP2v0SO1Ow?e=1nlmD0"
+    },
+    {
+      "client_name": "Schwarz Group",
+      "title": "Retail Client - SAP EWM implementation",
+      "description": "SAP EWM template rollout at several plants",
+      "url": "https://myoffice.accenture.com/:p:/g/personal/johannes_theisen_accenture_com/EXkd4N2bJlBDpXGKKRHjufkB2JPf72dQjvOr9Vx2I2sMGg?e=7HD70g"
+    }
+  ],
+  "benefits": [
+    "SAP Warehousing & Logistics- Fully autonomous material flow & storage technology like AGVs and AS/RS essential for just-in-time components flow to production and fast delivery of products to transport and optimized distribution to customers: boosting supply chain efficiency by increasing availability of warehouse systems and lowering error ratio.",
+    "DDMRP Visualizer Tool Accenture’s DDMRP simulation tool allows clients to build better business cases.",
+    "Demand Driven MRP (DDMRP) mitigates the effects of supply and demand variability using strategic inventory buffers which reduces the amount of inventory needed to achieve high service levels and decrease lead times.",
+    "SAP Warehousing & Logistics - Efficient setup of SAP EWM by using predefined warehouse processes and AI based slotting e.g. for double cycling: cutting storage costs & reduction in operational costs.",
+    "SAP Warehousing & Logistics - fully automated warehouses using digital twin for high mature virtual integration test: Accelerating esp. Template & Rollout Projects",
+    "Existing predefined processes and software components resulting in shorter Implementation time. Matured delivery quality & advanced delivery methodology."
+  ],
+  "description": {
+    "description": "SAP Warehousing & Logistics_x000D_\nOffering for SAP EWM (Extended Warehouse Management) projects & 24/7 support. Collection of assets to enable high complex logistics fully automated warehouses:_x000D_\n- preconfigured processes in provided & running SAP systems_x000D_\n- software components, e.g. green logistics for AS&RS ad add-on for SAP MFS (material flow system), or mobile dialogues generator for shopfloor users_x000D_\n- 3D emulation based on Rockwell Emulate 3D incl. interface to NVIDIA Omniverse as physical AI platform for logistics optimization. Enables high maturity virtual integration testing with digital twin of fully automated warehouses_x000D_\n- project methodology developed over decades and contract templates (no legal approval required)_x000D_\n- blueprint templates & test handbook etc._x000D_\n_x000D_\nSAP Extended Warehouse Management & Verity Drone Inventory Control Integrations_x000D_\nA pre designed, built and tested integrated solution between SAP Extended Warehouse Management and Verity Self Flying Inventory Control Drones: Verity is the 3rd party software which offers up the capability of self flying drones for warehouse inventory control. We have partnered with them to design, build and test their software and SAP extended warehouse management. We have already done to the due diligence around design and have identified standard SAP EWM API's for connection._x000D_\n_x000D_\nDDMRP Visualiser_x000D_\nDDMPR Visualiser surfaces the clear value that DDMRP way of planning would bring. Based on past actual data, DDMRP compares the past actual performance with the simulated performance based on DDMRP rules. The difference in savings becomes clearly visible in comparison.",
+    "short_description": "SAP Supply Chain Suite of Assets offers a comprehensive suite of tools and methodologies for high-complexity projects. Assets & offerings include SAP Warehousing & Logistics, SAP EWM & Verity Drone Integration and DDMRP Visualiser.",
+    "use_case": "High complex warehouse processes_x000D_\nFully automated warehouses_x000D_\nDigital supply chain incl. transports"
+  },
+  "contacts": {
+    "owner": "johannes.theisen@accenture.com",
+    "poc": "chiara.fabbro@accenture.com;jonathan.emmens@accenture.com;milan.a.gupta@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "consumer-centric-supply-chain-ccsc-for-cg-s",
+    "customer-centric-supply-chain-ccsc",
+    "energy-enterprise-transformation-on-sap-technologies",
+    "industrial-enterprise-transformation-on-sap-technologies",
+    "life-sciences-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "Intelligent Engineering and Manufacturing Platform",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "99251026-6e41-492b-829e-b3f5909d9271"
+  }
+}

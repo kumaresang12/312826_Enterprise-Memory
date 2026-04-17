@@ -1,0 +1,90 @@
+{
+  "name": "Cloud Native Automation System (CNAS) - Intelligent Network Operations (INO)",
+  "slug": "cloud-native-automation-system-cnas-intelligent-network-operations-ino",
+  "em_slug": "cloud-native-automation-system-cnas-intelligent-network-operations-ino",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "cnas-ino-demo.accenture.com",
+        "url": "https://cnas-ino-demo.accenture.com/dashboard"
+      },
+      {
+        "label": "ino-genai-ui.accentureanalytics.com",
+        "url": "https://ino-genai-ui.accentureanalytics.com"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_39mns1i4"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_7maihdcy"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_apsbhykl"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_dxuor7l5"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_hvcq9ev7"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_hvvp0bz8"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_tnwd0vx9"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_7ozbnc91"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/e1bfe63d-c572-45dd-9e72-c992ebc9dfc6"
+  },
+  "client_stories": [
+    {
+      "client_name": "Multi-tenant QoE management platform for a Telecom Operator",
+      "title": "QoE Management for Mobile Services",
+      "description": "Unify data from network benchmarking and network performance assessment to drive proactive management of the experience of the users with the mobile services and networks around the world. The platform is deployed globally for 20+ countries and 30+ clients",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Reduction of Opex spenditure for Network Operations Centers, thanks to the capabilities of augmented decision making and closed loop automation. Manual repetitive activities are eliminated or reduced, driving the reduction of the headcounts in the NOC",
+    "Improvement customer experience score (NPS) for Telecom Services, thanks to the capabilities of predictive operations, helping to generate more insights from network and customer data and ultimately act in a proactive way before issues are impacting the customers",
+    "Reduction in volumes of network incidents and customer complaints, thanks to the improvement of change and problem management. Less human errors and less repetitive issues and faster resolution will drive these benefits",
+    "Reduction in AHT for processes such as event and incident management for NOC. Process workflows optimised or executed by autonomous machines will become faster and more efficient, ultimately allowing NOC engineers to focus on high value activities."
+  ],
+  "description": {
+    "description": "Version 1.0: Portal Framework for Single Pane of Glass with flexible widgets powered by different visualization technologies, Common Data Fabric with flexible data collection and ingestion, unified dashboards for Core Mobile Performance mgt _x000D_\n_x000D_\nVersion 1.1: Integration of Accenture proprietary crowdsourcing data for Mobile Services, AI/ML powered Digital Twin for Radio Coverage What if analysis, Quality of Experience management and Radio benchmarking_x000D_\n_x000D_\nVersion 2.0 : Integration of ChatGPT LLM for digital assistance, prompt engineering and flexible framework for user friendly no code prompt definition and management, pre-defined set of prompts for incident and change management, Agentic Framework and portfolio of agents for incident and change management. _x000D_\n",
+    "short_description": "CNAS INO aims to transform service and network operations practices with the power of data, automation and AI. It enables enhanced decision-making, predictive insights generations, and self-healing capabilities for Engineers working in Telco NOCs.",
+    "use_case": "<p><span style=\"color:black;\">CNAS INO lay the foundations for optimizing multiple types of processes such as event management, incident management, problem management, capacity mgt, preventive maintenance, field technical support, customer care. The platform is also integrated to crowdsourcing data of Umlaut to offer increased visibility for insights about service quality and required optimizations.</span></p><p><span style=\"color:black;\">Please see below examples of use cases supported by the platform:</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</p><p>- Mobile Network Radio Optimizer : uses &nbsp;crowd data and AI for automated Radio Frequency Optimization</p><p>- Network Performance Management and Anomaly Detection : Real-time Monitoring to detect degradation of performances, raise alarms and report the root cause of the degradation and propose resolution</p><p>-Field Over the Shoulder Support and Smart Procedures : provides connected worker capabilities to technicians</p><p>-Network Benchmarking and Quality Mgt: Crowd data and drive test powering analysis of network quality</p><p>·&nbsp;Predictive Maintenance : Predicts future failure of Network Nodes in order to reduce reactive incidents and better plan field maintenance activities</p><p>·&nbsp;Network Site Operations : Optimizing occupancy of space on Towers and reconciliation of payments, digitalize representations of sites using Digital Twin capabilities, improve energy consumption of Networks</p>"
+  },
+  "contacts": {
+    "owner": "luca.valsecchi@accenture.com",
+    "poc": "bojan.rakic@accenture.com;carmelo.cicero@accenture.com;mahmoud.i.habib@accenture.com;nithyanandan.pd@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "communications-network-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "919dd6a6-cf6b-4d9f-8e28-f5dc4e5e69ad"
+  }
+}

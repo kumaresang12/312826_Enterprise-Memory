@@ -1,0 +1,46 @@
+{
+  "name": "Connected Solutions - Quality Assurance Agent",
+  "slug": "connected-solutions-quality-assurance-agent",
+  "em_slug": "connected-solutions-quality-assurance-agent",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard.accenture.com",
+        "url": "https://genwizard.accenture.com/marketplace/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_x6n7z9qs"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Modular, Templatized & Industialized test artifacts along with data generation",
+    "Enables faster, controlled, and standards-aligned generation of comprehensive QA assets with consistent quality and human-validated accuracy."
+  ],
+  "description": {
+    "description": "Generates and manages comprehensive QA assets for Connected Solutions, ensuring a robust, controlled and compliant QA lifecycle. This agent creates test scenarios, manual and Selenium automation scripts, and test data, enforcing strict workflows, scope and quality controls. It handles inputs, validates formats and coordinates sequential use cases, from user story to test data production, with human confirmation at every stage.",
+    "short_description": "Generates test deliverables - including scenarios, scripts, automation, and data directly from user-input requirements.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "deepa.yendigeri@accenture.com",
+    "poc": "mani.r.yechuri@accenture.com;manisha.divekar@accenture.com;r.shanmugasundaram@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "9e407fce-c796-41e7-a4ef-e731ece9c2d6"
+  }
+}

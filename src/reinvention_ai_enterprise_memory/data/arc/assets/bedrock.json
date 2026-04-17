@@ -1,0 +1,32 @@
+{
+  "name": "Bedrock",
+  "slug": "bedrock",
+  "em_slug": "bedrock",
+  "catalog_links": {
+    "additional_docs": "https://www.shopify.com/partner-solutions/enterprise/bedrock-accelerator"
+  },
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Headed Experiences_x000D_\n\t•\tTraditional CMS-driven websites or portals._x000D_\n\t•\tGoverned brand control with accelerated theming and rollout._x000D_\nHeadless Experiences_x000D_\n\t•\tAPI-first approach decoupling back-end and front-end._x000D_\n\t•\tEnables custom front ends across channels._x000D_\nCommerce Experiences_x000D_\n\t•\tOptimized for Shopify, Collective, and composable commerce ecosystems._x000D_\n\t•\tUnified checkout, product data, and multi-brand scaling._x000D_\nNon-Commerce Experiences_x000D_\n\t•\tMarketing sites, content hubs, internal portals, employee experiences._x000D_\n\t•\tExtendable to any experience layer, not just transactional ones.",
+    "short_description": "The Experience Layer for Anything. Unify & accelerate digital ops across commerce and non-commerce experiences through a single, adaptable foundation. Enable the deployment of positive change faster and manage experiences more efficiently over time.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "daniel.hill@accenture.com",
+    "poc": "alex.pinedo@accenture.com;aubrey.taylor@accenture.com;brian.gonzalez.pena@accenture.com;carl.welti@accenture.com;christopher.tabones@accenture.com;gideon.chiaet@accenture.com;jeffrey.ginsburg@accenture.com;matt.meagher@accenture.com;nirav.d.nayani@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "f8538f65-aa72-4d69-a5f7-1d90934d7b2e"
+  }
+}

@@ -36,7 +36,7 @@ class RedisCacheService:
     
     def __init__(self):
         """Initialize Redis cache service with connection pooling."""
-        self.enabled = os.getenv("CACHE_ENABLED", "true").lower() == "true"
+        self.enabled = os.getenv("CACHE_ENABLED", "").lower() == "true"
         self.default_ttl = int(os.getenv("CACHE_TTL_SECONDS", "3600"))  # Default: 1 hour
         self.redis_client: Any = None 
         self.is_available = False

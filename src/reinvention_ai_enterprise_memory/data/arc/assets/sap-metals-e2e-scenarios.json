@@ -1,0 +1,43 @@
+{
+  "name": "SAP Metals E2E Scenarios",
+  "slug": "sap-metals-e2e-scenarios",
+  "em_slug": "sap-metals-e2e-scenarios",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/Scenario.aspx?segmentId=82&techId=10003&type=1&mod=0&tabmodulename=Controlling"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Customized, disruptive solutions for the Metals industry transform the entire business landscape.",
+    "Real-time proactive decision-making, supported by predictive forecasting algorithms, and comprehensive statutory compliance and reporting.",
+    "What-If analysis and simulations empower proactive decision-making, offering effortless insights into key organizational operating parameters.",
+    "Accenture Building Blocks (ABBs) enhance core solution capabilities, subsequently reducing gaps.",
+    "Enhances client solutions by reducing manual efforts, delivering real-time data for improved business process decisions, and enabling hassle-free planning."
+  ],
+  "description": {
+    "description": "End-to-End (E2E) process provides a comprehensive view of the new age capabilities (usually Level 3 processes) to make a logical flow of the linked processes wherein insight to actions-based tools will drive the decisions and report based on predictions. ",
+    "short_description": "SAP Metals End-to-End Scenarios",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "gourav.soni@accenture.com",
+    "poc": "harika.vadrevu@accenture.com;krishna.mohan.emani@accenture.com;rachit.goswamy@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "87ca94fe-f46b-45da-9c9a-01d5a5f22de1"
+  }
+}

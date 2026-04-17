@@ -1,0 +1,45 @@
+{
+  "name": "CAD2CGI",
+  "slug": "cad2cgi",
+  "em_slug": "cad2cgi",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_38ni20zi"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/ed1aecc8-45b6-4a09-8159-491418b349aa"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Training Cost Reduction",
+    "Marketing Content production cost reduction",
+    "Engineering Costs and Prototypes reduction",
+    "Training and tech pub optimization"
+  ],
+  "description": {
+    "description": "CAD2CGI is an application which uses 3DExperience platform and the Mackevision rendering skills to provide the possibility to create, share and update 3D models with great flexibility and speed. This asset is relevant for capital projects too.",
+    "short_description": "CAD2CGI is a tool to bridge the gap between engineering and marketing and build a seamless integration of digital processes",
+    "use_case": "The asset allows easy digital integration of engineering and marketing functions through simplified design sharing and automated drawing transformations."
+  },
+  "contacts": {
+    "owner": "d.mitterbuchner@accenture.com",
+    "poc": "nidhi.c.prakash@accenture.com;ombretta.giovinazzi@accenture.com;peter.utzschneider@accenture.com;ravi.k.madappawale@accenture.com;tejas.khadilkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "automotive-omnichannel-experience"
+  ],
+  "metadata": {
+    "platform": "Intelligent Engineering and Manufacturing Platform",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "065f1ccd-f696-4e71-8a8f-f6229d806b2d"
+  }
+}

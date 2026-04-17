@@ -1,0 +1,44 @@
+{
+  "name": "SAP Life Sciences E2E Scenarios",
+  "slug": "sap-life-sciences-e2e-scenarios",
+  "em_slug": "sap-life-sciences-e2e-scenarios",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/Scenario.aspx?segmentId=152&techId=10003&type=1&mod=0"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/Scenario.aspx?segmentId=20068&techId=10003"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Our template documentation will accelerate the preparation of the core template definition workshops. For those processes to be standardized, we will use our existing documentation with minimal or no changes, along with demos of the S/4 preconfigured solution when needed._x000D_\n_x000D_\nOther phases of the project will also leverage our process repository in the same way. Our configuration designs and test scripts will also require minimal changes for Enterprise first's core processes.",
+    "Other phases of the project will also leverage our process repository in the same way. Our configuration designs and test scripts will also require minimal changes for Enterprise first's core processes."
+  ],
+  "description": {
+    "description": "Our S/4 preconfigured solution and corresponding documentation are a core part of this asset._x000D_\n_x000D_\nBusiness Value & Benefits_x000D_\nOur template documentation will accelerate the preparation of the core template definition workshops. For those processes to be standardized, we will use our existing documentation with minimal or no changes, along with demos of the S/4 preconfigured solution when needed._x000D_\n_x000D_\nOther phases of the project will also leverage our process repository in the same way. Our configuration designs and test scripts will also require minimal changes for Enterprise first's core processes.",
+    "short_description": "End to End Scenarios are used as a taxonomy structure to organize  Implementation Accelerators.",
+    "use_case": "<p>This asset has been used for multiple client demos. Please reach us for a comprehensive list of client credentials.</p>"
+  },
+  "contacts": {
+    "owner": "soumya.shalini@accenture.com",
+    "poc": "rupak.udayanan@accenture.com;s.b.hazra@accenture.com",
+    "sponsor": "giuliano.pregaglia"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "1df7d132-6c67-47bb-a370-3aa6f70d5215"
+  }
+}

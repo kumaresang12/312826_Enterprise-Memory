@@ -1,0 +1,212 @@
+{
+  "slug": "grow-enterprise-for-comms",
+  "name": "Grow Enterprise for Comms",
+  "uid": "a8c78f99-d021-44bf-bf5e-4425bd0d09aa",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/a8c78f99-d021-44bf-bf5e-4425bd0d09aa/preview-briefcase?mode=reader",
+  "last_modified": "2025-02-20",
+  "journey_title": "B2B Enterprise Growth",
+  "industries": [
+    "Cross Industry"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Technology"
+  ],
+  "offerings": [
+    "Ability to Deliver",
+    "GTM and New way of Selling"
+  ],
+  "experts": [
+    "francesco.cortelazzo@accenture.com",
+    "luca.troina@accenture.com",
+    "andrea.ruberta@accenture.com",
+    "benedetto.secco@accenture.com",
+    "tim.p.good@accenture.com",
+    "giuseppe.tarquini@accenture.com",
+    "marco.grigoletti@accenture.com",
+    "boris.maurer@accenture.com",
+    "vikas.sawant@accenture.com",
+    "silvestre.milia@accenture.com",
+    "amiya.sinha@accenture.com",
+    "les.abernethy@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "anil.b.jain@accenture.com",
+    "giuseppe.di.nuccio@accenture.com",
+    "siddharth.garg@accenture.com",
+    "roar.carlson@accenture.com",
+    "ryuji.hirose@accenture.com",
+    "amer.ishtiaq@accenture.com",
+    "sanjay.dhar@accenture.com",
+    "kevin.e.kapich@accenture.com",
+    "jorge.a.gomez@accenture.com",
+    "masatoshi.kobayashi@accenture.com",
+    "danielle.de.freitas@accenture.com",
+    "sean.delaney@accenture.com",
+    "gohulan.sivathasan@accenture.com",
+    "salvatore.spera@accenture.com",
+    "christian.hoffmann@accenture.com",
+    "mathangi.sandilya@accenture.com",
+    "indranil.choudhuri@accenture.com",
+    "melanie.j.bell@accenture.com",
+    "daron.keskinian@accenture.com",
+    "christopher.g.seidl@accenture.com",
+    "paulo.r.tavares@accenture.com",
+    "andre.zygielszyper@accenture.com",
+    "uma.parvathy@accenture.com",
+    "paolo.baile@accenture.com",
+    "ioana.dobre@accenture.com",
+    "g.weberndorfer@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/a8c78f99-d021-44bf-bf5e-4425bd0d09aa/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Accenture Research",
+      "url": "https://kxdocuments.accenture.com/contribution/9caa2486-08b1-437c-82bc-b7af80234e85",
+      "source": "STCSuite"
+    },
+    {
+      "title": "Analysys Mason ICT forecaster, 2023.&nbsp;",
+      "url": "https://kxdocuments.accenture.com/Contribution/b1a1998b-5e64-4a37-8d51-9f228c6bccc2",
+      "source": "STCSuite"
+    }
+  ],
+  "asset_summary": {
+    "total": 3,
+    "by_category": {
+      "Solution Specific Assets": 3
+    },
+    "genai_count": 2,
+    "featured_count": 1
+  },
+  "assets": [
+    {
+      "name": "Edge Studio",
+      "uid": "c0ee75c2-3cfe-493c-af76-36870a8d156b",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": true,
+      "offerings": [
+        "GTM and New way of Selling"
+      ],
+      "links": {
+        "Asset Demo": "https://edge-studio.oneedgeacn.com/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/3f64846c-01bc-44cf-920b-91fbbfe08545"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_6qajhlju"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_9dkeodsn"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_b6vu5m0k"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "designstudio-demo00-8000330001.oneedgeacn.com",
+            "url": "https://designstudio-demo00-8000330001.oneedgeacn.com/"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "benedetto.secco@accenture.com",
+        "poc": "luca.troina@accenture.com",
+        "sponsor": "boris.maurer"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Ability to Deliver"
+      ],
+      "links": {
+        "Asset Page": "https://reinventionconsole.accenture.com/explore/asset-details/MDAxMDAwNzAtMDAwMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAw/MDAxMDAwNzAtMDAxMC0wMDAwLTAwMDAtMDAwMDAwMDAwMDAw"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Reinvention Navigator",
+      "uid": "0ee04441-b9fb-4b92-8a16-8a45336a639e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Ability to Deliver"
+      ],
+      "links": {
+        "Demo Link": "https://reinvention-navigator-demo.accenture.com/cmp-login?returnTo=%2Finsights-dashboard"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/1fc77061-8e8d-4372-a639-e55e87debdbc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/f9eaf107-5fea-4879-8c14-10c5c187de4d"
+          },
+          {
+            "label": "reinvention-navigator-demo.accenture.com",
+            "url": "https://reinvention-navigator-demo.accenture.com/insights-dashboard"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_82jkzytv"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/31e0336a-f62c-4293-b393-745e35f85900",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/cfc555e5-2e78-42c2-b41a-83d32340e3d2",
+        "additional_docs": "https://collections.accenture.com/collections/025866cd-cb4e-4047-aaf4-18084085b372?tagText=Training"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "jeffson.dsouza@accenture.com",
+        "poc": "alexander.schaper@accenture.com;dipak.prasad@accenture.com;kathy.h.krumpe@accenture.com;veronica.giuliani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

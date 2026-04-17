@@ -1,0 +1,30 @@
+{
+  "name": "Housekeeping activity",
+  "slug": "housekeeping-activity",
+  "em_slug": "housekeeping-activity",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "1. Parameterized batch where unwanted data can be removed based on the date criteria (older than specific days) - Parameterized table created for data clean up specified the durations from the data should be cleaned up based on the user's control, they can modify or add any new component for the clean-up. Daily batch will take care of the clean-up activity._x000D_\n2. File clean-up from the server based on retention policy. - Specified the retention period for each file type (inbound, outbound, logs, error files etc) and based on the retention policy, files will be cleaned up from the server to reduce the unwanted space.",
+    "short_description": "Parameterized batch where unwanted data can be removed based on the date criteria (older than specific days) and file clean-up from the server based on retention policy.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "m.a.kumar.singhania@accenture.com",
+    "poc": "vasanth.chinta@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "482c2bea-6713-4031-8faf-fbe113421d24"
+  }
+}

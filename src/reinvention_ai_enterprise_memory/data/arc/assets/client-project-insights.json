@@ -1,0 +1,40 @@
+{
+  "name": "Client Project Insights",
+  "slug": "client-project-insights",
+  "em_slug": "client-project-insights",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/reportEmbed?reportId=bd5e4e5a-d3a0-49cf-ab0f-ea70184f4400&autoAuth=true&ctid=e0793d39-0939-496d-b129-198edd916feb&navContentPaneEnabled=false"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reveals unique insights based on the work we do, eg, common service combinations, evolving trends in the work, etc.",
+    "Helps us quantify the scope and scale of our experience -  a competitive differentiator"
+  ],
+  "description": {
+    "description": "The Client Project Insights dashboard gives you easy access to information about the work we do for clients. It brings together data about our projects - including the offerings we deliver, how those are changing over time, and which combinations are most common -  so we can substantiate Accenture’s experience and expertise in conversations with clients, analysts, investors and more. It also reveals patterns and trends in our work, which we can package with insights from 3P research to bring a differentiated perspective that’s unique to Accenture._x000D_\n_x000D_\nYou can use the dashboard to:_x000D_\n- Spot how demand for work is growing or changing_x000D_\n- Understand how our work varies by industry, market, or company size_x000D_\n- Identify common combinations of offerings _x000D_\n- Compare our work to what clients or competitors are reporting externally (when combined with external research)_x000D_\n_x000D_\nOnce validated, you can use these insights externally when they help you substantiate our expertise and differentiate us in conversations. However, the dashboard itself is for internal Accenture use only.",
+    "short_description": "This dashboard gives access to top-line information about the work we do for our clients - with the ability to explore by offering, market and more. This will make it faster and easier to quantify the experience and expertise that only Accenture has.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "alisyn.abney@accenture.com",
+    "poc": "kai.le.r.becker@accenture.com;li.d.xu@accenture.com;silvia.n.brega@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Applied Intelligence Platform",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "e6edf5c3-0dce-4d08-9b74-84fdf8b40c9b"
+  }
+}

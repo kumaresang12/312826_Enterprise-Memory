@@ -1,0 +1,51 @@
+{
+  "name": "Gen AI Co-Pilot ESG Report Generation",
+  "slug": "gen-ai-co-pilot-esg-report-generation",
+  "em_slug": "gen-ai-co-pilot-esg-report-generation",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/gen-ai-cfoev/#/home"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_93wewh19"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/9b69c7e0-0435-4ddc-bd0c-8857de4e8fd0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Automated Report: Automate environmental, social, and governance reporting to streamline ESG compliance using GenAI's intelligent data extraction and reporting capabilities.  AI-powered platform automates the creation of Index reports (GRI, SASB), saving you time and resources.",
+    "Insight Discovery: Uncover actionable insights from data with our expert-led reporting solutions. Drive strategic decision-making by analyzing data using GenAI to identify emerging patterns, suggest relevant topics, and provide comparative insights against competitors.",
+    "Craft authentic investor communications with GenAI's adaptive writing. It analyzes past reports to capture your tone, seamlessly incorporating it into new reports. Deliver consistent, brand-aligned communications that reinforce your company's identity and trust among investors.",
+    "Value Added Outcome: Enhance investor communication with GenAI's intelligent data extraction and summarization capabilities. Our intelligent tool seamlessly identifies the most pertinent information and present key findings in a clear and concise manner. Empower your stakeholders with easily digestible insights that strengthen investor relations."
+  ],
+  "description": {
+    "description": "Leverage Gen AI to prepare and analyze ESG Reports in a more efficient and timely manner. Analyzing disclosures of competitors, tagging to XBRL/ESEF primarily aimed an external Reporting incl. responses to institutional/retail investors to manage expectations.",
+    "short_description": "Elevate sustainability reporting with GenAI to aid in generating content, gaining peer insights, receiving topic suggestions, and ensuring regulatory compliance thereby improving precision and efficiency.",
+    "use_case": "<p>•<span style=\"color:black;\"><strong>Enhanced Decision-Making</strong>: Data driven decision-making, identifying areas for improvement and driving positive business outcomes.</span></p><p>•<span style=\"color:black;\"><strong>Accelerated Reporting: </strong>Facilitate faster report generation, enabling timely stakeholder updates, including investors, regulators, and customers.</span></p><p>•<span style=\"color:black;\"><strong>Regulatory Compliance</strong>: Stay compliant with evolving sustainability reporting regulations, reducing the risk of non-compliance penalties and associated reputational damage.</span></p><p>•<span style=\"color:black;\"><strong>Cost Reduction:</strong> Automating report generation cuts labor, data, and analysis costs, yielding organization-wide savings.</span></p><p>•<span style=\"color:black;\"><strong>Competitive Benchmarking</strong>: Compare with competitors’ reported framework &amp; standards disclosures for insights into goals, progress, and strategy.</span></p><p>•<span style=\"color:black;\"><strong>Sustainability Rating Simplified</strong>: Streamline analysis for sustainability rating analysts by maps related disclosures. Uncover comprehensive insights into company performance and provide a forward-looking outlook effortlessly.</span></p><p>•<span style=\"color:black;\"><strong>Risk Management</strong>: Delve into disclosures, uncovering potential threats and opportunities for sustainability improvement.</span></p>"
+  },
+  "contacts": {
+    "owner": "sidd.singh@accenture.com",
+    "poc": "abhay.g.gupta@accenture.com;abhishek.ch@accenture.com;benny.du@accenture.com;nandini.sachdev@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "sustainability-measurement-analytics-performance"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "7066dec6-debf-4694-b618-b15c87ca0b52"
+  }
+}

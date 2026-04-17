@@ -1,0 +1,50 @@
+{
+  "name": "Conduct Risk Violations Investigator (CRVI)",
+  "slug": "conduct-risk-violations-investigator-crvi",
+  "em_slug": "conduct-risk-violations-investigator-crvi",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ai.ops.accenture.com",
+        "url": "https://ai.ops.accenture.com/CRVI_Demo/#/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_f68c5o77"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/b007cc69-1d6f-4db6-ac3d-5624a2a5e626",
+    "additional_docs": "https://www.figma.com/proto/t6RDz4Zkcvmp4dcSSlxAyR/2024-SS-Risk-%26-Compliance-Demo-Refresh?page-id=2%3A15&node-id=4279-174479&viewport=2167%2C-340%2C0.02&t=5mFqYSe3vuJyhSBv-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=302%3A19401&hide-ui=1"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Automates the identification of violations across multiple conduct risk areas (anti-corruption, political contributions, personal trading, etc.), reducing manual effort and enhancing operational efficiency by 50%. Auditors can focus on high-priority violations and investigations.",
+    "The automated identification of violations and seamless communication with violators ensures that audits are completed within defined SLA timelines. The ability for auditors to directly escalate issues via email enhances the speed and effectiveness of responses leading to 100% SLA compliance and reduced turn around time by upto 20%.",
+    "By automating violation detection and enabling auditors to overwrite algorithmic outputs when necessary, the asset reduces reliance on manual review processes, cutting down labor costs and improving overall cost-effectiveness by 10-15%.",
+    "Continuously monitors for violations across conduct risk areas like anti-corruption and personal trading, ensuring full compliance with relevant regulations. The asset enables auditors to override automated outputs and escalate violations, ensuring thorough and compliant governance which leads to 100% regulatory compliance via human in loop."
+  ],
+  "description": {
+    "description": "An end-to-end investigator workflow assistant that:_x000D_\nIdentifies violations in anti-corruption, political contributions, outside business activities, personal trading, trainings & certification_x000D_\nLeverages AI-ML techniques (OCR, NLP) to extract information to aid violation detection_x000D_\nEnables auditors to overwrite the output of the algorithm, communicate with violators/escalate them (via mail)",
+    "short_description": "Drives end-to-end (100%), AI-powered automation for identification & reporting of conduct risk violations for example - Personal Trading Violation, T&E Violation, L&D Violation etc.",
+    "use_case": "<p>MARKET CHALLENGE</p><ul><li>Reconciling data across processes/risk categories for flagging unethical employee behavior is often an excel-aided, manual, and laborious process.</li><li>Auditors &amp; their team of analysts often spend several days every month to collate &amp; reconcile data to identify violators leading to substantial delay &amp; inaccuracies detection of violations.</li></ul><p>IDEAL SOLUTION</p><ul><li>An ideal solution would create an OCR &amp; NLP-based algorithm to automate auditor’s tasks to reconcile conduct risk activities.</li><li>The app would provide an end-to-end, self-serviced, real-time, and industry-agnostic investigator workflow tool that identifies &amp; flags violations, while giving user the ability to overwrite algorithm output in cases of subjective decisions during reconciliation.&nbsp;</li></ul>"
+  },
+  "contacts": {
+    "owner": "lalitha.satheesh@accenture.com",
+    "poc": "ankita.a.sachan@accenture.com;jhilam.dutta@accenture.com;sajitha.mc@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "d77046a6-d0ad-43b9-9b46-38615bf00687"
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "name": "People & Culture Navigator (YSCQ)",
+  "slug": "people-culture-navigator-yscq",
+  "em_slug": "people-culture-navigator-yscq",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_g4i0z7dv"
+      },
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/YSCQ/SitePages/WelcomeKnowledge-Network.aspx"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/0e67e52f-eb78-4f89-84f9-60bdc8daeca6",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/10eafcf4-40c4-4ae4-8f16-674c4f87d2d9"
+  },
+  "client_stories": [
+    {
+      "client_name": "Driving Impact",
+      "title": "Client Stories",
+      "description": "We have collated a range of client examples.  Follow the link below to access these in our knowledge network.",
+      "url": "https://ts.accenture.com/sites/YSCQ/SitePages/Client-Value.aspx"
+    }
+  ],
+  "benefits": [
+    "A premium developmental experience for individuals and teams with built in resources and self-serve tools.",
+    "Core data models and frameworks enable integrated and impactful insight across service lines and clients. Direct access in real-time to insights through intuitive dashboards drives quicker and more accurate decision making.",
+    "Practitioner workflows and functionalities for efficient, digitally enabled service delivery, backed by secure, scalable infrastructure for global rollout.",
+    "Product approach enables you to leverage a robust, quick-to-deploy solution configured to align with a client's unique needs and eliminating the complexities of custom development."
+  ],
+  "description": {
+    "description": "People & Culture Navigator (YSCQ) is a cutting-edge technology and analytics platform that houses all Leadership & Culture diagnostics and insight, as well as integrated workflows for efficient practitioner delivery.  The platform enables accurate diagnosis of leadership and culture issues for clients and drives ongoing development through actionable insight.  Diagnostics cover the full Leadership & Culture offering, including a full suite of proprietary psychometrics, 360 feedback surveys, team dynamics surveys and organizational culture surveys.  Data is integrated across solutions to provide holistic insight and drive greater client impact.  The rich insight derived from the platform along with its developmental ethos build value and strengthen our long-term partnerships with clients.",
+    "short_description": "People & Culture Navigator (YSCQ) is a premium technology platform that provides actionable insight in areas such as leadership development and succession, culture, diversity and inclusion, and team effectiveness.",
+    "use_case": "<p>Organisational Culture, Inclusion, Diversity and Equity, 360 Feedback, Team Dynamics, Leadership Effectiveness, Leadership Coaching, Leadership Assessment, Leadership Potential, Leadership Strategy</p>"
+  },
+  "contacts": {
+    "owner": "tom.gibbs@accenture.com",
+    "poc": "l.butterworth@accenture.com;lucy.cade@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "autonomous-supply-chain",
+    "capital-markets-trading-technology-modernization",
+    "change-human-experience",
+    "digital-core-transformation-for-high-tech",
+    "grow-smb-for-software-platforms",
+    "high-tech-enterprise-transformation-on-sap-technologies",
+    "intelligent-process-for-supply-chain",
+    "leadership-culture",
+    "silicon-design-and-engineering-services",
+    "supply-network-redesign-for-high-tech",
+    "talent-transformation",
+    "talent-transformation-for-public-services",
+    "traveler-experience",
+    "workforce-transformation-for-public-service"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "8c860a49-e3e2-4bee-abba-66a837866932"
+  }
+}

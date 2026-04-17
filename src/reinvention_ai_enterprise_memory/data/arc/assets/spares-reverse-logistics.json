@@ -1,0 +1,35 @@
+{
+  "name": "Spares & Reverse Logistics",
+  "slug": "spares-reverse-logistics",
+  "em_slug": "spares-reverse-logistics",
+  "catalog_links": {
+    "microsite": "https://innovations.oracle.accenture.com/cloud-developer-portal/view-asset?id=14067",
+    "additional_docs": "https://innovations.oracle.accenture.com/cloud-developer-portal/view-asset?id=14067"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Safety Stock & Inventories Policies can be calculated in SaaS (Min Max, EoQ, RoP)_x000D_\nNo Hinderance to upgrade_x000D_\nSupports Segmentation_x000D_\nData volume friendly (SaaS Scaling Limitations)_x000D_\nDemand is held constant and supply is adjusted to meet the demand_x000D_\nPerformance Friendly_x000D_\nEasier to forecast and better forecast accuracy"
+  ],
+  "description": {
+    "description": "This version handles simple use cases but in an efficient manner (crawl – walk – run approach)_x000D_\nConsiders the impact on DM, RP, SP & GOP._x000D_\nBuild a platform to support more functionalities in future._x000D_\n",
+    "short_description": "PaaS solution built using OIC, OTBI, APEX_x000D_\n_x000D_\n",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "pradeep.holakal@accenture.com",
+    "poc": "ankur.k.bhatia@accenture.com;madhukirti.kulkarni@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "356d9b30-d65c-4273-9629-dcd98470c2e3"
+  }
+}

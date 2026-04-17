@@ -1,0 +1,41 @@
+{
+  "name": "GenAI-powered Wealth Advice Engine",
+  "slug": "genai-powered-wealth-advice-engine",
+  "em_slug": "genai-powered-wealth-advice-engine",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/45797887-086a-4f92-9b5d-3bc21a605416"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Discover the areas with high % of individuals having potential to invest_x000D_\nPrioritize Ultra Affluent HHs based on their wealth profile & ownership of high value tangible assets.",
+    "Identify the most preferred channels to maximize the response rates based on receptiveness of responses to different channels of marketing",
+    "Identify best products to upsell/cross-sell exiting clients based on their current wealth profile & interests"
+  ],
+  "description": {
+    "description": "Leveraging the power of Generative AI, the Wealth/Advice engine will streamline and enhance financial advisor activities, including prospecting, meeting preparations and recaps, financial planning, ongoing relationship management, and relationship expansion. _x000D_\nThis asset will focus on demonstrating key use cases and functionality that will enable advisors to effectively and efficiently manage and grow client relationships. _x000D_\n",
+    "short_description": "GenAI-powered Wealth Advice Engine - Leveraging the power of Generative AI, the Wealth/Advice engine will streamline and enhance financial advisor activities",
+    "use_case": "<ol><li>Discover the areas with high % of individuals having potential to invest&nbsp;</li><li>Prioritize Ultra Affluent HHs based on their wealth profile &amp; ownership of high value tangible assets.</li></ol>"
+  },
+  "contacts": {
+    "owner": "rachel.l.silver@accenture.com",
+    "poc": "abhishek.ch@accenture.com;g.r.chandrasekaran@accenture.com;juhi.ujjawal@accenture.com;nandini.sachdev@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "b888308e-b043-4072-809c-7feac9c59e54"
+  }
+}

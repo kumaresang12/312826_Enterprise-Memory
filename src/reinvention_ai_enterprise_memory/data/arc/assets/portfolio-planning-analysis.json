@@ -1,0 +1,39 @@
+{
+  "name": "Portfolio Planning Analysis",
+  "slug": "portfolio-planning-analysis",
+  "em_slug": "portfolio-planning-analysis",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:x:/s/Cencora-PortfolioPlanning/EeaST6rju7VHu1WEkdCAmdgBdC30UlXPKizKnDDHYJ1KEQ?e=gGkeRV"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "The purpose of this excel is to track a portfolio of projects and their data to properly prioritize them while conducting analysis across the business units (BUs) for timely submission."
+  ],
+  "description": {
+    "description": "The purpose of this excel is to track a portfolio of projects and their data to properly prioritize them while conducting analysis across the business units (BUs) for timely submission._x000D_\n_x000D_\nThe Client we were working with had asked for assistance with their portfolio planning process, specifically around ensuring that planned investments aligned with business strategies and organizational goals. This Framework was built to factor in these aspects as quantitative measures in the planning criteria to enable more informed and strategic decisions_x000D_\n_x000D_\nThe client we were working with did not have consolidated views for their portfolio planning process across the business, leading to extended times for analysis. The data consolidated in this workbook is designed to give better insight into the breakdown of a planned portfolio and enable more strategic decision making.",
+    "short_description": "The purpose of this excel is to track a portfolio of projects and their data to properly prioritize them while conducting analysis across the business units (BUs) for timely submission._x000D_\n",
+    "use_case": "<figure class=\"table\"><table><tbody><tr><td>The Client we were working with had asked for assistance with their portfolio planning process, specifically around ensuring that planned investments aligned with business strategies and organizational goals. This Framework was built to factor in these aspects as quantitative measures in the planning criteria to enable more informed and strategic decisions<br><br>The client we were working with did not have consolidated views for their portfolio planning process across the business, leading to extended times for analysis. The data consolidated in this workbook is designed to give better insight into the breakdown of a planned portfolio and enable more strategic decision making.</td></tr></tbody></table></figure>"
+  },
+  "contacts": {
+    "owner": "christopher.marshall@accenture.com",
+    "poc": "akash.k.menon@accenture.com;r.b.mahalingam@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "c50f0b59-f1ff-405a-a587-556f3ea770d4"
+  }
+}

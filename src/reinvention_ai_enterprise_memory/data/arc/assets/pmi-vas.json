@@ -1,0 +1,41 @@
+{
+  "name": "PMI VAS",
+  "slug": "pmi-vas",
+  "em_slug": "pmi-vas",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/65ea03fe-d120-4459-958a-00e393d07c6d"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Smart Configurable Participant Onboarding_x000D_\n_x000D_\nPayment 360 insight Dashboard_x000D_\n_x000D_\nOpen Connectors for real-time credit transfer_x000D_\n_x000D_\nMulti-geography Payment Calendar Schedule including holidays_x000D_\n_x000D_\nAdheres to ISO 20022 message compliant"
+  ],
+  "description": {
+    "description": "Payment Market Infrastructure Value Added Service (PMI VAS) offering is an easy-to-use, simple-to-understand, plug-and-play solution for smoother, real-time transaction experience for the wide variety of participants from payments ecosystem which includes features like smart configurations, intelligent reporting & insights and smooth user management for the complex, closed system-based PMIs.",
+    "short_description": "Payment Market Infrastructure Value Added Service (PMI VAS) offering is an easy-to-use, simple-to-understand, plug-and-play solution for smoother, real-time transaction experience for the wide variety of participants from payments ecosystem.",
+    "use_case": "<p>Leading core PMI processing platforms do not ideally provide any additional capabilities as value-added services (VAS) viz. CRM/Participant portal, Reports &amp; Dashboards, Pricing &amp; Billing etc. out-of-box (OOB). Banks/Financial Institutions need to have an intelligent value-added service solution for payments which adheres to class leading features.</p><p>It has participant onboarding portal, pricing and billing, reports and dashboard facilities.&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "varun.h.singh@accenture.com",
+    "poc": "abhay.jogalekar@accenture.com;aditya.kaushish@accenture.com;ankit.suneja@accenture.com",
+    "sponsor": "sulabh.agarwal"
+  },
+  "solutions": [
+    "payments-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "bc89598d-47af-4206-8c51-bc34e1579468"
+  }
+}

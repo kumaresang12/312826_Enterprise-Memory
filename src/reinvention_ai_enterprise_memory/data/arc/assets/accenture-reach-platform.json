@@ -1,0 +1,83 @@
+{
+  "name": "Accenture Reach Platform",
+  "slug": "accenture-reach-platform",
+  "em_slug": "accenture-reach-platform",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/reach"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://www.youtube.com/watch?v=B_JDIgHpC3s"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/0f41d785-5efb-4ad7-94e0-e6e5619ad539",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/7b8a0a8d-f9d8-4862-86c4-9bc4dc41464c",
+    "additional_docs": "https://kxdocuments.accenture.com/contribution/0f41d785-5efb-4ad7-94e0-e6e5619ad539"
+  },
+  "client_stories": [
+    {
+      "client_name": "State of Arizona",
+      "title": "Arizona DES",
+      "description": "Arizona required a series of background checks for individuals applying to work directly with vulnerable adults or children. With Reach as the common background check portal, agencies and employers were able to reduce the risk of missing the required checks and shortened the time to request and complete background checks.",
+      "url": ""
+    },
+    {
+      "client_name": "State of Florida",
+      "title": "Florida AHCA",
+      "description": "Florida needed a platform solution for Medicaid modernization, aiding agency workers with enhanced data integration and single-sign-on capabilities. Post implementation, 2000+ agency workers and state staff were equipped with a unified experience with role-based access capabilities.",
+      "url": ""
+    },
+    {
+      "client_name": "State of Oklahoma",
+      "title": "Oklahoma DHS",
+      "description": "Oklahoma lacked a way for citizens to quickly apply for government services online, with separate backend processes running on legacy systems. Built on a single front door, citizens were empowered to apply for and access benefits online across Family, Child Support, and Child Welfare Agencies.",
+      "url": ""
+    },
+    {
+      "client_name": "State of Washington",
+      "title": "Washington Summer EBT",
+      "description": "Washington DSHS needed end-to-end infrastructure and processes for the Summer EBT program, providing grocery benefits to low-income families with school-aged children during summer. Since 2024, 596,000 children have been enrolled into the Sun Bucks program.",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "High secure application platform that has been implemented with a vast set of security controls (PII,PHI,PHC,etc.)  for clients",
+    "Designed and built to be responsive to any device type, so that content can be easily viewed and navigated",
+    "Quick delivery by using a flexible, lightweight solution that supports your client's unique challenges and customer needs",
+    "Aligns with current application skills and standards to enable teams to have full control over the portal experience",
+    "Ready-to-roll solution that consist of accessible front-end components and pre-built forms to gain immediate value from an adaptable architecture",
+    "Effortless integration with enhanced flexibility, enabling a smooth connection with reduced complexity and earlier realized value",
+    "Proven platform for improved user adoption of online services and reduced need for resource-intensive in-person services"
+  ],
+  "description": {
+    "description": "For us, \"Good Enough\" isn't good enough when it comes to our clients. The Accenture Reach Platform is a lightweight, consumer-facing platform designed to bring services to constituents, not the other way around. Through a scalable, microservices-based architecture, Reach integrates with existing legacy systems to help government modernize at an incremental and modular pace. Reach contains:_x000D_\n_x000D_\nDevelopment Accelerator- Enable fast application page and form creation with the Accenture Data Collection Engine toolkit_x000D_\n_x000D_\nCloud-Enabled: Deploy cloud-based instances of Reach to reduce infrastructure overhead and scale operations based on usage; Available on AWS marketplace, Azure marketplace, and through NASPO ValuePoint Cloud Solutions_x000D_\n_x000D_\nSecure Login and Account Management: Ensure that users are authorized through role-based access management and multi-factor authentication_x000D_\n_x000D_\nMobile Device Ready: Provide wider access through a responsively-designed mobile experience that serves consumer on-the-go_x000D_\n_x000D_\nMessage Center: Communicate directly with users through a secure inbox, including the ability to send and receive attached documents_x000D_\n_x000D_\nApplication Forms: Provide online forms that reduce paper processing for agencies and increase adoption for consumers needing services_x000D_\n_x000D_\nLive Search & Help: Quickly find relevant information through help pages, FAQs, and other informational content to guide users to what they need_x000D_\n",
+    "short_description": "Reach is a component-based, front-end experience that makes digital government easier, and our microservices-driven approach keeps the platform light and flexible.",
+    "use_case": "Agencies or entities that are looking to move an older, on-premise solution into a cloud-based platform_x000D_\nClients that are interested in digital transformation, looking for new ways to engage constituents_x000D_\nAgencies or entities that want to consolidate multiple portals into a single experience, while seeking to maintain their backend systems that can be managed on its own technical roadmap"
+  },
+  "contacts": {
+    "owner": "kristin.m.smith@accenture.com",
+    "poc": "darlene.hoyer@accenture.com;erik.s.moore@accenture.com;gitanjali.maria@accenture.com;johnathan.jones.i@accenture.com;margaret.p.b.burns@accenture.com;shilpa.shailendra@accenture.com;sofia.galligani@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "citizen-experience",
+    "integrated-eligibility",
+    "intelligent-customer-service-enablement-for-public-service"
+  ],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "da031e33-382e-4ab9-bde4-3f479af826ad"
+  }
+}

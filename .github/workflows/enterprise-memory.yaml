@@ -187,6 +187,8 @@ jobs:
 
         REDIS_PASSWORD=/riai/redis/password
         MINIO_ENDPOINT=/riai/minio/endpoint
+        MINIO_EXTERNAL_ENDPOINT=/riai/minio/api_subdomain
+        MINIO_REGION=/riai/environment/aws_region
         MILVUS_ENDPOINT=/riai/milvus/endpoint
         REDIS_HOST=/riai/redis/host
         REDIS_PORT=/riai/redis/port

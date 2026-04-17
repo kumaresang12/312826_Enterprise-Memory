@@ -1,0 +1,39 @@
+{
+  "name": "Oracle PaaS Monitoring Tool",
+  "slug": "oracle-paas-monitoring-tool",
+  "em_slug": "oracle-paas-monitoring-tool",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "innovations.oracle.accenture.com",
+        "url": "https://innovations.oracle.accenture.com/cloud-developer-portal/view-asset?id=8815"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "This custom-built framework extends beyond standard OOTB capabilities by introducing deep observability, seamless integration visibility, and automated operational intelligence across ERP and external systems."
+  ],
+  "description": {
+    "description": "The Oracle PaaS Monitoring Tool serves as the central hub for Integration Monitoring and error handling. It offers a set of reusable PaaS services that cover frequent needs such as logging, notifications, and error resubmission._x000D_\nThe entire solution is data-driven, utilizing custom tables within an Oracle DB to persist all system configurations, integration metadata, and the actual logged data._x000D_\nFor user interaction, the tool also features a dashboard (built with Oracle Visual Builder / Oracle Apex) that provides a single interface to track logged messages and manage error resubmission. ",
+    "short_description": "Oracle PaaS Monitoring Tool",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "smriti.narula@accenture.com",
+    "poc": "ankur.vinod.andulkar@accenture.com;rakesh.lenka@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "4a7add03-f31a-43a6-ad1b-20ff76bc1099"
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "name": "IX Digital Thread Foundations",
+  "slug": "ix-digital-thread-foundations",
+  "em_slug": "ix-digital-thread-foundations",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "industryxdevhub.accenture.com",
+        "url": "https://industryxdevhub.accenture.com/assetdetails/84"
+      },
+      {
+        "label": "industryxdevhub.accenture.com",
+        "url": "https://industryxdevhub.accenture.com/assetdetails/85"
+      },
+      {
+        "label": "industryxdevhub.accenture.com",
+        "url": "https://industryxdevhub.accenture.com/asset-home;search_text=digital%20thread"
+      },
+      {
+        "label": "ix-digitalthread-components-qa.accenture.com",
+        "url": "https://ix-digitalthread-components-qa.accenture.com/partClassification/dashboard"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/44f4a34c-4c13-4762-8142-ad1e00966b85"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/d4fe04e2-3a4a-48ff-9e82-d533cd7fd293"
+      },
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/IXThread/_layouts/15/AccessDenied.aspx?Source=https%3A%2F%2Fts%2Eaccenture%2Ecom%2F%3Aw%3A%2Fr%2Fsites%2FIXThread%2FShared%20Documents%2FGeneral%2FDocuments%2FQA%20Docs%2FIX%20Digital%20Thread%20Foundations%20%2D%20Test%20Closure%20Memo%20%2D%20GA%20Release%201%2E0%2Edocx%3Fd%3Dw4719002dac104d9ab0e6f93f511eaff3%26csf%3D1%26web%3D1%26e%3DWrWj1Y&correlation=ee1165a1%2D000a%2D6000%2Df30d%2D77ceac0e8e4a&Type=item&name=a8c53334%2D6175%2D4e46%2D936c%2D333809660a1c&listItemId=24231&listItemUniqueId=4719002d%2Dac10%2D4d9a%2Db0e6%2Df93f511eaff3"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_89zocpd0"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/70351531-018c-4921-be1f-9a5a47e46c63"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Resource utilization improvement- Optimize resources based on projects and its changing needs",
+    "Minimizes errors, rework, and waste by ensuring everyone works with the most up-to-date information",
+    "Product development time reduction- Reduce time per R&D project with more visibility and tracking",
+    "Asset Management - Visibility into asset performance, Production tracking, Generation Load, Total Enthalpy Change, Operator Round Data, Key Temperatures and pressures",
+    "Provides real-time visibility into product data and processes, allowing for early detection and resolution of issues, leading to higher quality products",
+    "Optimized inventory management, minimizing stockouts and overstocking",
+    "Breaks down silos between departments, fostering seamless information flow from design to production and beyond",
+    "Reduces effort to gather and aggregate data from multiple data sources"
+  ],
+  "description": {
+    "description": "Digital Thread links together product data and organizations with an end-to-end digital process across product life cycle — spanning design, manufacturing and product support._x000B_The core capabilities are:_x000D_\n1) End-to-End Data Integration: It provides a communication framework connecting different systems involved in the Product Lifecycle for continuous integration, exchange, flow of data across the product's entire lifecycle and sharing of data between different parts of an organization._x000D_\n2) Data Flow Continuity: It enables real-time visibility into products, processes, and people across the enterprise to improve Collaboration, Productivity, Process Efficiency, Product Quality and Innovation _x000D_\n3) Data Analytics and Insights: The accumulated data within IX Digital Thread can be analyzed to gain insights into performance, trends, and areas for improvement._x000D_\n",
+    "short_description": "The Digital Thread is the interconnected network of digital capabilities to create, communicate and transact product information throughout the product journey",
+    "use_case": "<ol><li>Parts Classification - <span style=\"color:black;\">This aims to tackle challenges around parts proliferation, non-standard parts, and limited re-use across different projects or products. It essentially &nbsp; streamlines the parts inventory by classifying and standardizing parts based on various attributes like material, dimensions, function, etc.</span></li><li><span style=\"color:black;\">Maintenance Optimization for Aerospace &amp; Defense - Siloed processes and toolsets hamper the efforts of asset managers to accurately evaluate the health of their fleets and ability to achieve objectives for Condition Based Maintenance (CBM). Assessing an individual asset can take weeks and miss key items requiring re-induction of assets or unplanned downtime.</span></li><li><span style=\"color:black;\">Engineering Workbench - Enable engineers to access the latest status of a project, from development to production, aggregating data from multiple systems across the project lifecycle.</span></li><li><span style=\"color:black;\">Automating Business Compliance and Risk Management -</span><span style=\"color:hsl(0, 0%, 0%);\"> The Policy Engine in the IX Digital Thread Foundations helps enterprises manage and enforce critical policies across various stages of product development.</span></li><li><span style=\"color:hsl(0, 0%, 0%);\">Software-Defined Battery Management System - A software-defined system that optimizes battery performance, efficiency, and safety through real-time monitoring and control, enabling manufacturers and OEMs to design, build, and optimize batteries better.</span></li></ol>"
+  },
+  "contacts": {
+    "owner": "florian.tournier@accenture.com",
+    "poc": "karthik.ramachandra@accenture.com;kashish.kathuria@accenture.com;laura.mosconi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "digital-engineering-and-r-d",
+    "digital-production-and-operations",
+    "manufacturing-reinvention-for-industrials"
+  ],
+  "metadata": {
+    "platform": "Intelligent Engineering and Manufacturing Platform",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "37996383-7794-4224-b743-a3ecbc34e08b"
+  }
+}

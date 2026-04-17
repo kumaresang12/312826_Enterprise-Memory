@@ -1,0 +1,42 @@
+{
+  "name": "SAP Retail Vision Workshop",
+  "slug": "sap-retail-vision-workshop",
+  "em_slug": "sap-retail-vision-workshop",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/Scenariov2.aspx?segmentId=77&techId=10003&type=4&mod=0"
+      }
+    ],
+    "microsite": "https://myconcerto.accenture.com/portals/core/Pages/shapingWorkshop.aspx?segmentId=226&techId=10003&serviceofferingId=287"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Helps in running weekly follow-up sessions may occur from weeks three to five to refine and prepare content for Capability Workshops",
+    "Consists of one session for each function and associated level 1-2 processes",
+    "Helps in conducting vision workshops early (weeks two and three)"
+  ],
+  "description": {
+    "description": "Define the specific functional vision and supporting capabilities for each function._x000D_\nAssign the capability categorization to function._x000D_\nDetermine if any processes need further evaluation._x000D_\nDefine the initial operating model guidelines._x000D_\nSummarize vision session outcomes by function.",
+    "short_description": "Define the specific functional vision and supporting capabilities so that standard, specialized, and needs for further evaluation are identified before capability assessments.",
+    "use_case": "<ol><li>Support in formulating a functional vision and process categorization&nbsp;</li><li>Support in the grouping <span style=\"background-color:rgb(255,255,255);color:rgb(41,41,41);\">of functions and processes as either “standard”, “specialization” or “needs further evaluation”</span></li><li><span style=\"background-color:rgb(255,255,255);color:rgb(41,41,41);\">Support in developing operating model principles for future operating model design.</span></li></ol>"
+  },
+  "contacts": {
+    "owner": "amaya.sanchez@accenture.com",
+    "poc": "annu.asthana@accenture.com;narasimha.n.thota@accenture.com;rajul.agarwal@accenture.com",
+    "sponsor": "alberto.angueira"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "939bca1a-9daa-4506-9ebf-7188cfcc3fcb"
+  }
+}

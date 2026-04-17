@@ -57,6 +57,10 @@ class TenantConfig(BaseModel):
         description="Multiplier used to expand retrieval candidate count before reranking",
     )
     rerank_chunks: bool = Field(default=False, description="Whether to rerank retrieved chunks with LLM before answer generation")
+    retrieval_max_ingestion_ids: int = Field(
+        default=5,
+        description="Maximum number of ingestion IDs allowed per retrieval request (tenant-specific limit)"
+    )
     
     # Presigned URL configuration
     generate_presigned_url: bool = Field(default=False, description="Whether to generate presigned URLs for raw documents upon ingestion")

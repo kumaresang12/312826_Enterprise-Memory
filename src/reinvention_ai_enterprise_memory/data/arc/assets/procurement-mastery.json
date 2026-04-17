@@ -1,0 +1,51 @@
+{
+  "name": "Procurement Mastery",
+  "slug": "procurement-mastery",
+  "em_slug": "procurement-mastery",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1FlMGZqeGRxY3g1aWc4ejcxRmdQRVhRaThJOGFBN2FYWT0="
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_qgb60j55"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3e9f2e8d-a9c3-4851-ba07-81f9d9b35720"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Provides a view of the current and expected state based on the client answers",
+    "Identify  areas of opportunity for Accenture engagement, enabling the prioritization of opportunity areas",
+    "Designed to assess in-depth, the Procurement organization maturity of our clients"
+  ],
+  "description": {
+    "description": "The Closed Loop Spend Management (CLSM) Mastery assessment is designed to assess in-depth, the Procurement organization maturity of our clients_x000D_\nThe assessment is a proprietary Accenture tool, built across our 13 CLSM capabilities. It takes about 60minutes to fill the  ~85 questions, can be populated simultaneously by multiple stakeholders, and can even be compartmentalized into BUs or region if needed_x000D_\nThe output of the assessment provide a view of the current and expected state based on the client answers (no external benchmark feature available at this stage) _x000D_\nThe results are designed to strongly inform areas of opportunity for Accenture engagement, enabling the prioritization of opportunity areas_x000D_\nThe output of the tool should be used as a conversation starter, to gather detailed information of client organization, and help structure upcoming Workshop. _x000D_\nThe tool is FREE OF CHARGE!_x000D_\nWho is it meant for?_x000D_\nThis asset is for internal executives / sales teams / Client account team to support initial client conversations, pre-sales and/or as-is analysis to help prioritize areas of opportunity / proposals.. This asset is also relevant for capital projects.",
+    "short_description": "The Closed Loop Spend Management (CLSM) Mastery assessment is designed to assess in-depth, the Procurement organization maturity of our clients.",
+    "use_case": "This asset is for internal executives / sales teams / Client account team to support initial client conversations, pre-sales and/or as-is analysis to help prioritize areas of opportunity / proposals."
+  },
+  "contacts": {
+    "owner": "lloyd.dufour@accenture.com",
+    "poc": "erin.j.fogarty@accenture.com;william.c.wetzel@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "indirect-spend-management",
+    "life-sciences-operations-resilience"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "4f4448d1-a50d-4b8d-bf02-9494760305b2"
+  }
+}

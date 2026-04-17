@@ -1,0 +1,47 @@
+{
+  "name": "GenAI-Powered Tool for LLP Variance Analysis and Commentary",
+  "slug": "genai-powered-tool-for-llp-variance-analysis-and-commentary",
+  "em_slug": "genai-powered-tool-for-llp-variance-analysis-and-commentary",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_g0xfdcbt"
+      }
+    ],
+    "additional_docs": "https://kxdocuments.accenture.com/Contribution/23688b48-c2ae-49a7-9917-7a510795ca0b"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Works with limited data: Accepts quick, manual inputs and optional supporting documents when system integration is not available.",
+    "Faster commentary drafting: Generates first-pass LLP variance text from selected segment and KPI inputs, cutting manual write-up time.",
+    "Granular focus: Commentary can be generated at total-bank or segment level aligned to chosen KPIs.",
+    "Audit-friendly output: Captures selected inputs and the generated rationale in a single .docx file with an embedded chart image.",
+    "Fits current workflow: Word export slots into existing month-end and quarter-end packs without changing downstream processes.",
+    "Easy adoption: Stepwise UI (Segment → KPI → Upload → Result) keeps usage simple for analysts and reviewers.",
+    "Reduce copy-paste errors: Eliminates ad-hoc text reuse by generating fresh, context-aligned language each cycle.",
+    "Lower rework: Clear, reusable templates reduce last-minute edits and style fixes before sign-off."
+  ],
+  "description": {
+    "description": "The GenAI-Powered Tool for LLP Variance Analysis and Commentary enables credit risk and finance teams to efficiently analyze changes in Loan Loss Provisions (LLP) and generate standardized, compliance-ready commentary. The tool addresses the common challenges of manual LLP variance analysis, which is often time-intensive, inconsistent, and dependent on individual analyst styles. By combining structured inputs such as financial statements and KPI data with unstructured documents like risk reports, the tool uses Generative AI to identify key drivers of change and produce context-specific explanations. The analysis process includes automated variance calculation, correlation with historical and qualitative data, and generation of clear, concise outputs aligned with reporting standards. Users can upload additional documents for deeper insights, enabling multi-source data integration. The solution ensures consistent language, scalability across portfolios or segments, and traceable outputs linking data points to generated commentary. This reduces analysis time from hours to minutes while improving reporting quality and reliability. Primary users include credit risk analysts, finance teams, compliance functions, and management requiring fast and accurate LLP variance insights.",
+    "short_description": "This tool leverages Generative AI to analyze variances in loan loss provisions (LLP) and generate automated commentary based on structured inputs and uploaded documents.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "armin.crnovrsanin@accenture.com",
+    "poc": "kai.engel@accenture.com;tobias.gerbershagen@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "AI Navigator",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "a003ffee-5d02-4129-97eb-fe297f95c1ef"
+  }
+}

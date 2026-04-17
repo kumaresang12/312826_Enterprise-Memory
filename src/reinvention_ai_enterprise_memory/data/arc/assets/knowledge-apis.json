@@ -1,0 +1,48 @@
+{
+  "name": "Knowledge APIs",
+  "slug": "knowledge-apis",
+  "em_slug": "knowledge-apis",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_15viwg3o"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/ea36b797-538f-43a4-925b-9ad8c0c495d6"
+  },
+  "client_stories": [
+    {
+      "client_name": "Amazon AWS",
+      "title": "AWS",
+      "description": "Data In Place Demo for AWS",
+      "url": "https://mediaexchange.accenture.com/media/t/1_xv3t1ghx"
+    }
+  ],
+  "benefits": [
+    "Data is accessible to everyone: Anyone can use data to drive value and insights regardless of their technical capabilities. Assets provides an abstraction layer so user don't need to worry about data schema or connection details.",
+    "Knowledge APIs provide a framework-agnostic access layer to enterprise knowledge. Through interactions with the Semantic Layer, they interpret natural language queries, semantically route them to the right data sources, plan and execute queries (SparQL, Cypher, SQL), to return grounded, trusted results."
+  ],
+  "description": {
+    "description": "Knowledge APIs written in Python provide an abstraction over semantic services to agents and other applications leveraging those services.  Semantic Routing is at the core of the solution and consists of two components: Semantic Routing Graph using RDF, describes data products in terms of their business purpose and structure.  The Semantic Routing API processes natural language queries and requests to determine the best sources to address the question.  Scalable to any domain, the solution reduces the burden on application developers and increases the value of semantic layer services to Enterprises.",
+    "short_description": "Knowledge APIs written in Python provide an abstraction over semantic services to agents and other applications leveraging those services. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "derek.a.rodriguez@accenture.com",
+    "poc": "andres.aguilar.umana@accenture.com;luis.soler.martinez@accenture.com;maynor.alvarado@accenture.com;ronny.ortega.ugalde@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "cdd7045a-5efd-49ef-a617-22234704dfca"
+  }
+}

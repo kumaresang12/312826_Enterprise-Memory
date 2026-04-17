@@ -1,0 +1,41 @@
+{
+  "name": "Marketing Analytics Suite",
+  "slug": "marketing-analytics-suite",
+  "em_slug": "marketing-analytics-suite",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace/products/insight-details/3c563582-0853-4c5a-b750-6d67a29f294d"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Quantify the effectiveness and interactions of paid marketing activities",
+    "Assess the relative contribution of channels and generate best sequence and cadence which maximizes sales.",
+    "Enables marketers to better plan and execute marketing activities​"
+  ],
+  "description": {
+    "description": "A customized marketing approach is essential to enable pharma organizations to overcome prevalent promotional challenges​. A well-defined multi-faceted marketing plan assists pharma companies in the optimal allocation of budget to achieve growth potential​. This state-of-the-art marketing mix ecosystem uses advanced analytics to tailor efforts for specific targeting needs​. Post the assessment of the relative contribution of channels, NBE – Intelligent engine uses AI/ML models to generate the best sequence and cadence which maximizes sales​.",
+    "short_description": "Marketing analytics suite is used to assess the relative contribution of channels and generate best sequence and cadence that maximizes sales and simulates the impact of marketing channels on sales of a drug",
+    "use_case": "<ul><li>Promotion response curve analysis</li><li>Promotion effectiveness</li><li>Channel recommendation</li><li>Next best engagement tactic and cadence recommendation</li></ul>"
+  },
+  "contacts": {
+    "owner": "shobhit.x.sinha@accenture.com",
+    "poc": "abhishek.ch@accenture.com;gaurav.k.kumar@accenture.com;harsh.anil.salekar@accenture.com;nandini.sachdev@accenture.com;sarthak.dube@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "5999ace4-52dc-435e-82ae-578437a8c1a5"
+  }
+}

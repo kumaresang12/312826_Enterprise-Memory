@@ -1,0 +1,39 @@
+{
+  "name": "SAP Chemicals Process Repository",
+  "slug": "sap-chemicals-process-repository",
+  "em_slug": "sap-chemicals-process-repository",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/HierarchyV2.aspx?segmentId=80&techId=10003"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Our template documentation will accelerate the preparation of the core template definition workshops. For those processes to be standardized, we will use our existing documentation with minimal or no changes, along with demos of the preconfigured solution when needed"
+  ],
+  "description": {
+    "description": "The key Business Value & Benefits that we hope to derive from the Processs Repository are:_x000D_\n- Templatized documentation helps accelerate preparation of the core template-definition workshops_x000D_\n- To standardize the processes, we use our existing documentation with minimal or no changes, along with demos of the S/4HANA pre-configured solutions, when required_x000D_\n- Other phases of the project will also leverage our process repository in a similar fashion. Our configuration designs and test scripts require minimal changes for core processes of Enterprise First.",
+    "short_description": "Process Repository consists of the hierarchy and associated  artifacts",
+    "use_case": "Process repository application enables the user ability to export power BI dashboard and share the output with client.  Enables client users to view and leverage industry specific as well as cross industry data."
+  },
+  "contacts": {
+    "owner": "p.iyengar@accenture.com",
+    "poc": "mani.r.yechuri@accenture.com;undralla.karthik@accenture.com",
+    "sponsor": "deepa.yendigeri"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "752bcb44-41ea-41ac-bfd6-3db3bc0f5bdf"
+  }
+}

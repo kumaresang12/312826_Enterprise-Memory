@@ -1,0 +1,54 @@
+{
+  "name": "Accenture Cloud Application Mover (ACAM)",
+  "slug": "accenture-cloud-application-mover-acam",
+  "em_slug": "accenture-cloud-application-mover-acam",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_4ws2po86"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_n589csnl"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_tg3max1o"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_pdj08rgk"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/8e47c6b8-ded2-4d22-927d-d76244e26503"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Migration Effort reduction"
+  ],
+  "description": {
+    "description": "Accenture Cloud Application Mover is an accelerator that automates the tasks required to move on-prem or vm workloads to a cloud environment utilizing docker images and Kubernetes containerization.",
+    "short_description": "Accenture Cloud Application Mover (ACAM) is used for app migration to Cloud/Container/Kubernetes. 30-50 % effort reduction in app migration to Container/K8.",
+    "use_case": "<p>This Asset can be used for application migration from on-prem to target container platform, target could be on-prem/cloud [OCP/EKS/AKS/GKE] with significant reduction in effort ~30-50%.</p><p>&nbsp;</p><p>The migration scenarios supported by ACAM are:</p><ul><li>PCF to Kubernetes</li><li>Container to Container</li><li>Custom (Git/Zip) to Kubernetes</li><li>J2EE Framework Upgrade</li></ul>"
+  },
+  "contacts": {
+    "owner": "abhilash.a.kumar@accenture.com",
+    "poc": "ajith.kumar.a.m@accenture.com;gnan.karthikeyan@accenture.com;mahima.amol.kulkarni@accenture.com",
+    "sponsor": "jeffrey.p.emerson"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myNav",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "14af8a87-e5fc-4392-b2c1-fe88f18dbd32"
+  }
+}

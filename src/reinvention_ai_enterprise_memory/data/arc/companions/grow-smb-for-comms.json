@@ -1,0 +1,590 @@
+{
+  "slug": "grow-smb-for-comms",
+  "name": "Grow SMB for Comms",
+  "uid": "1b56de64-47e0-40fc-8df2-5dd702fb7c64",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/1b56de64-47e0-40fc-8df2-5dd702fb7c64/preview-briefcase?mode=reader",
+  "last_modified": "2025-11-24",
+  "journey_title": "Grow SMB for Comms & Media Asset-led Journey",
+  "industries": [
+    "Automotive",
+    "Banking",
+    "Chemicals",
+    "Comms & Media",
+    "Con Goods & Services",
+    "Cross Industry",
+    "High Tech",
+    "Industrial",
+    "Life Sciences",
+    "Retail",
+    "Software & Platforms"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Grow SMB Experience",
+    "Grow SMB Revenue",
+    "Grow SMB Strategy"
+  ],
+  "experts": [
+    "jenna.conklin@accenture.com",
+    "rajat.mawkin@accenture.com",
+    "amanda.n.kastner@accenture.com",
+    "reshma.patil@accenture.com",
+    "andrea.orlando@accenture.com",
+    "uma.parvathy@accenture.com",
+    "c.hergesell@accenture.com",
+    "tim.p.good@accenture.com",
+    "mathangi.sandilya@accenture.com",
+    "les.abernethy@accenture.com",
+    "luigi.tripputi@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "delfina.valentini@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/1b56de64-47e0-40fc-8df2-5dd702fb7c64/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 13,
+    "by_category": {
+      "Solution Specific Assets": 10,
+      "Delivery Platforms": 3
+    },
+    "genai_count": 6,
+    "featured_count": 1
+  },
+  "assets": [
+    {
+      "name": "Digital Omni Channel Platform",
+      "uid": "23cc2422-d32b-43fa-ad37-78febd1d2a48",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": false,
+      "offerings": [
+        "Grow SMB Experience"
+      ],
+      "links": {
+        "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_jlmj5pn4"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_6ovybq6s"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_b4wzsjby"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ciivkgsf"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_fole2ewz"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_jlmj5pn4"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_s63xqwcx"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_u46qb901"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/97562168-09e6-4e5d-b02c-b6fa84a2a139"
+      },
+      "client_stories": [
+        {
+          "client_name": "Digital omni-channel Transformation",
+          "title": "European Telco",
+          "description": "Digital omni-channel transformation: empowering European Telco to re-imagine Customer Experience",
+          "url": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/459ece82-bfc5-475b-a6bc-a9a14fcb2ccb/client-story-detail-new/6739dd78-53d7-43c6-945b-54ddbbcdd96e/6009cb0f-e176-40b4-867d-f61e19502df1?mode=reader"
+        }
+      ],
+      "contacts": {
+        "owner": "ivano.melegatti@accenture.com",
+        "poc": "alfonso.orlando@accenture.com;debora.checcucci@accenture.com;francesco.brogi@accenture.com;gaetano.biancardi@accenture.com;gioia.bernardinello@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "CVM AI Decision Engine for CMT",
+      "uid": "74866f8f-dd7d-49f1-8a52-b2010d5320ec",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": false,
+      "offerings": [
+        "Grow SMB Experience"
+      ],
+      "links": {
+        "Asset Demo": "https://mediaexchange.accenture.com/media/t/0_koebcezv"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/9bbe64dc-fdc1-4f21-b072-17bb88969958"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/0_koebcezv"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/793836e7-92a6-440d-894b-27bfd13b49eb?preview=1"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "giovanni.parnoffi@accenture.com",
+        "poc": "cristina.bartoloni@accenture.com;danilo.rizzo@accenture.com;davide.bellini@accenture.com;valentina.di.cicco@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Digital B2B2X Marketplace",
+      "uid": "a046117d-84f8-4517-a7ca-4ff129834f1c",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": true,
+      "offerings": [
+        "Grow SMB Experience"
+      ],
+      "links": {
+        "Asset Demo": "https://kxdocuments.accenture.com/contribution/9817820f-2606-413b-aaa3-4d5bcb5cc5ef"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/9817820f-2606-413b-aaa3-4d5bcb5cc5ef"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/84bedf2b-2edd-4115-aa6b-d37f1d287818"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "nithyanandan.pd@accenture.com",
+        "poc": "r.madhur.ramachandra@accenture.com",
+        "sponsor": "mathangi.sandilya"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AI Powered Sales Accelerator - SMB",
+      "uid": "f90505f5-879b-4625-a553-5487eadb943d",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": false,
+      "offerings": [
+        "Grow SMB Revenue"
+      ],
+      "links": {
+        "Demo Link": "https://cdi.accenture.com/datamarketplace/products/insight-details/459262c5-5935-4b26-9801-401faeef3db3"
+      },
+      "catalog_links": {
+        "microsite": "https://cdi.accenture.com/datamarketplace/products/insight-details/459262c5-5935-4b26-9801-401faeef3db3"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "rajan.shingari@accenture.com",
+        "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;sumandeep.a.kaur@accenture.com",
+        "sponsor": "ajay.vasal"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Telco Play Lab (Salesforce)",
+      "uid": "46a8b4b8-4275-4828-850b-4576861138d0",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Enterprise Platforms",
+      "is_featured": false,
+      "offerings": [
+        "Grow SMB Experience"
+      ],
+      "links": {
+        "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_m0fvyqv6"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "myaccenture.my.salesforce-sites.com",
+            "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Industry Solutions&assetName=Telco Play Lab"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_m0fvyqv6"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "a.a.jhunjhunwala@accenture.com",
+        "poc": "akhilesh.sks@accenture.com;amogha.basappa@accenture.com;l.balasubramanya@accenture.com;mani.r.yechuri@accenture.com;sushant.a.sethi@accenture.com;swamy.a.v.s@accenture.com;tuomas.lotjonen@accenture.com",
+        "sponsor": "thomas.stenius"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Agentic B2B Sales Reinvention",
+      "uid": "791648b5-b7db-43cd-8b4a-0abcb88f82a7",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Enterprise Platforms",
+      "is_featured": false,
+      "offerings": [
+        "Grow SMB Revenue"
+      ],
+      "links": {
+        "Asset Demo": "https://myconcerto.accenture.com/portals/core/Pages/LandingPage.aspx?segmentid=283&techid=10007&fill=2&segmentType=Service"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "myaccenture.my.salesforce-sites.com",
+            "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Functional Plays&assetName=B2B Sales"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_n7k7xzzm/1_j5fjznzq"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/414106b8-ebf6-42f2-859a-52724c16696c",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/76a959e0-5040-4d6e-8f21-02fcb3008b2b",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/1bc623ae-1d53-4392-9577-dbeea4be65cd"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sharad.deshpande@accenture.com",
+        "poc": "andrei.razov@accenture.com;bhaskar.reddy.pota@accenture.com;brice.rey-herme@accenture.com;carly.hughes@accenture.com;hannah.mcgroder@accenture.com;manoj.b.kumar.mishra@accenture.com;michael.d.buckles@accenture.com;simanta.chakladar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Banking Personalized Experiences on Salesforce (Previously known as Bloom)",
+      "uid": "9ed195b7-99da-449e-9ae4-bb236efec81e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Enterprise Platforms",
+      "is_featured": false,
+      "offerings": [
+        "Grow SMB Experience"
+      ],
+      "links": {
+        "Asset Demo": "https://share.vidyard.com/watch/AjNv5Pj5B979me9oCgQN1F"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "myaccenture.my.salesforce-sites.com",
+            "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Industry Solutions&assetName=Bloom"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "share.vidyard.com",
+            "url": "https://share.vidyard.com/watch/AjNv5Pj5B979me9oCgQN1F"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:u:/r/sites/DDEx2.0/SitePages/Financial-Services-Industry.aspx?csf=1&web=1&share=IQDkq_q5-9ymTptaXMzuGTSxAeNgogbF7syUt8SIfp5pBUs&e=JbZwBO"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "chad.lieberman@accenture.com",
+        "poc": "ailie.miller@accenture.com;akhilesh.sks@accenture.com;ashish.k.arora@accenture.com;sharad.deshpande@accenture.com;swamy.a.v.s@accenture.com",
+        "sponsor": "ryan.o.powell"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Managed Detection & Response: Adaptive MxDR",
+      "uid": "5ec208e5-fe15-4157-9df9-aa950433ff97",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Grow SMB Revenue"
+      ],
+      "links": {
+        "Asset Demo": "https://mediaexchange.accenture.com/media/1_v79cwyiq"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture-css.atlassian.net",
+            "url": "https://accenture-css.atlassian.net/helpcenter/DEM/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/61c8c935-5d9f-49ab-9f19-8bd3bf33265d"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/6f877c59-1a5b-4e92-adc4-df1d04a83419"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/7ab04e8b-6f01-4098-b79c-868a2d57d4a9"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/7bb9ba88-b0b4-4ff8-9336-dd722a5dfa5e"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/7e2cd312-18ce-4aad-9922-51939755d333"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/a4eebd4d-3038-414c-8017-411d248c59b0"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/ccbb3cca-3a89-4dbd-b102-870c53333779"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/fba291d8-d6a3-4397-bfb3-fabc4139d377"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_117jzhv5"
+          },
+          {
+            "label": "mxdr.accenture.com",
+            "url": "https://mxdr.accenture.com/"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/sites/Managed_Detection_and_Response_RFx_Database"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/a4eebd4d-3038-414c-8017-411d248c59b0",
+        "press_release": "https://www.accenture.com/us-en/services/security/managed-extended-detection-response",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/ac6d3d12-87b1-42a6-9da9-41ed4a3bd170",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_qzd9fwbf"
+      },
+      "client_stories": [
+        {
+          "client_name": "Case Study: Coca Cola HBC",
+          "title": "Resilience in a bottle",
+          "description": "Coca-Cola HBC partnered with ACN to help develop an adaptable, cost-competitive, proactive security response: an innovative, flexible managed service solution that combines cutting-edge technology with human expertise. With enhanced detection capabilities and generative AI components, it allows for fast and accurate threat detection and response.",
+          "url": "https://kxdocuments.accenture.com/contribution/4211db7e-88a7-465f-872b-1af1bf6f3dd6"
+        }
+      ],
+      "contacts": {
+        "owner": "marco.gandolfi@accenture.com",
+        "poc": "b.periyasamy@accenture.com;matteo.masserini@accenture.com;salvatore.a.sammito@accenture.com;silke.t.larson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Grow SMB Experience"
+      ],
+      "links": {
+        "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_uymsz249"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Reinvention Navigator",
+      "uid": "0ee04441-b9fb-4b92-8a16-8a45336a639e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Grow SMB Experience"
+      ],
+      "links": {
+        "Demo Link": "https://reinvention-navigator-demo.accenture.com/cmp-login?returnTo=%2Finsights-dashboard"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/1fc77061-8e8d-4372-a639-e55e87debdbc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/f9eaf107-5fea-4879-8c14-10c5c187de4d"
+          },
+          {
+            "label": "reinvention-navigator-demo.accenture.com",
+            "url": "https://reinvention-navigator-demo.accenture.com/insights-dashboard"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_82jkzytv"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/31e0336a-f62c-4293-b393-745e35f85900",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/cfc555e5-2e78-42c2-b41a-83d32340e3d2",
+        "additional_docs": "https://collections.accenture.com/collections/025866cd-cb4e-4047-aaf4-18084085b372?tagText=Training"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "jeffson.dsouza@accenture.com",
+        "poc": "alexander.schaper@accenture.com;dipak.prasad@accenture.com;kathy.h.krumpe@accenture.com;veronica.giuliani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenWizard App Modernization",
+      "uid": "65ba76f7-72b5-4c28-96a6-8be74143505e",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Grow SMB Strategy"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "genwizard.accenture.com",
+            "url": "https://genwizard.accenture.com/genwizardai/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/1bb3fe24-613a-4236-9072-1904880c9cd5"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/d3757c72-38e6-49f3-8085-572fe0a86dfe"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "vijeth.s.hegde@accenture.com",
+        "poc": "arun.vidyadharan@accenture.com;madhuri.vishnubhatla@accenture.com;r.nagarajan@accenture.com;sonalina.majumder@accenture.com;sreevidya.gauthaman@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Marketing Operations",
+      "uid": "09d5cf80-ccd9-4081-85ba-cf6831e4afb9",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Grow SMB Revenue"
+      ],
+      "links": {
+        "Demo URL": "https://go.accenture.com/S4MOverviewVideo"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "go.accenture.com",
+            "url": "https://go.accenture.com/S4MOverviewVideo"
+          }
+        ],
+        "microsite": "https://go.accenture.com/understandingS4M",
+        "product_roadmap": "https://ts.accenture.com/:p:/r/sites/AIAIOSynOpsProcessMgmtPilot/Shared%20Documents/4.1%20Shared%20Materials/Shared%20Materials/Roadmap/~SynOps%20for%20Marketing%20%26%20Commerce%20Evolution%20%20-%20Slides%20-%20Copy.pptx?d=w586d9685137840c9891627327274d8b5&csf=1&web=1&e=ytksDH",
+        "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/EfDmZZklHI1FjG359I-gTSMBDkKcW0QPUvZoPiBspXqWOw?e=ITKG3x&CID=8C8D8413-3821-4490-A2AF-286354128FE7&wdLOR=cF87C1D0E-BF52-4E77-951A-90ED30C0B09C"
+      },
+      "client_stories": [
+        {
+          "client_name": "S4M Our Creds – Blinded Client Stories",
+          "title": "S4M Our Creds",
+          "description": "S4M Our Creds – Blinded Client Stories",
+          "url": "https://go.accenture.com/understandingS4M"
+        }
+      ],
+      "contacts": {
+        "owner": "kamlesh.chaudhari@accenture.com",
+        "poc": "elizabeth.eckard@accenture.com;subodh.kumar.sarangi@accenture.com;tushar.abhay.pandey@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Sales Services and Operations",
+      "uid": "9aa66172-9ceb-4732-b82a-11bece680ffd",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Grow SMB Revenue"
+      ],
+      "links": {
+        "Demo URL": "https://www.figma.com/proto/fTGFBGX5UrglZVfZ5MMGOc/Synops-Sales-Operations?page-id=1%3A12456&node-id=1-12494&viewport=3464%2C8755%2C0.59&t=V7bsUWAcmbK6KWYn-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A12458&hide-ui=1"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/fTGFBGX5UrglZVfZ5MMGOc/Synops-Sales-Operations?page-id=1%3A12456&node-id=2316-53110&viewport=3464%2C8755%2C0.59&t=V7bsUWAcmbK6KWYn-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A12458&hide-ui=1"
+          },
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/HOXfcWGya2E3XAjJ3lDo2A/SS-Inside-Sales?page-id=0%3A1&type=design&node-id=0-40702&viewport=11952%2C8086%2C0.38&t=0WRQXodL0ms3E4xW-8&scaling=scale-down-width&starting-point-node-id=0%3A40702&hide-ui=1"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/fTGFBGX5UrglZVfZ5MMGOc/Synops-Sales-Operations?page-id=1%3A12456&node-id=1-12494&viewport=3464%2C8755%2C0.59&t=V7bsUWAcmbK6KWYn-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A12458&hide-ui=1"
+          }
+        ],
+        "microsite": "https://in.accenture.com/accentureoperations/old-sell-deliver/salesserviceoperations/",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/c337eb35-4123-4e67-9db4-152df1280257"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "venugopal.prabhu@accenture.com",
+        "poc": "rakesh.ganesh@accenture.com;srikanth.narayanan@accenture.com;suman.pr@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

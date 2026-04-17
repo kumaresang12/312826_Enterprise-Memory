@@ -1,0 +1,39 @@
+{
+  "name": "Intelligent OSS Agent",
+  "slug": "intelligent-oss-agent",
+  "em_slug": "intelligent-oss-agent",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/c7219788-3a6b-4e51-ab60-0db9bfe1bb1b  "
+  },
+  "client_stories": [],
+  "benefits": [
+    "Optimized response time in incident management",
+    "Error Reduction",
+    "Automated and real-time analysis",
+    "Increased operational efficiency",
+    "Speed up of Network operations activities and planning efficiency",
+    "Operational delays reduction and service delivery times improvement"
+  ],
+  "description": {
+    "description": "To address the growing need for faster analysis and improved efficiency in network operations, a GenAI-based solution, Intelligent OSS Agent, has been developed. This virtual assistant leverages natural language processing to simplify access to complex data stored in OSS systems (e.g. Network Inventory, Performance, OSS Data Lakes, etc..)._x000D_\n_x000D_\nDesigned for Network Operations and Engineering teams, the assistant enables intuitive exploration of network element relationships and supports the automation of complex use cases. By allowing users to interact with data using natural language, it removes the barriers of technical complexity and accelerates decision-making processes._x000D_\n_x000D_\nThe agent plays a key role in daily operations, from planning to fault resolution, by offering real-time analysis, reducing human error, and improving response times. It enhances operational efficiency and helps mitigate delays in service delivery._x000D_\n_x000D_\nBuilt on Oracle Cloud Infrastructure and Oracle’s AI services, the solution features a fully integrated, modular, scalable, and secure architecture._x000D_\n_x000D_\nThis asset represents a foundation that is a strategic enabler that transforms how people interact with systems, how insights are generated, and how operations are executed.",
+    "short_description": "The Intelligent OSS Agent is a GenAI-powered solution that allows natural language interaction with OSS systems. It helps operations and engineering teams understand network relationships and automate complex tasks.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "donatella.enei@accenture.com",
+    "poc": "sara.rosina@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "c7c2e128-aa05-4555-ab40-1a5d9c07330f"
+  }
+}

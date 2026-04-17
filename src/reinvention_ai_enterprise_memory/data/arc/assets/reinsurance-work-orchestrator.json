@@ -1,0 +1,30 @@
+{
+  "name": "Reinsurance Work Orchestrator",
+  "slug": "reinsurance-work-orchestrator",
+  "em_slug": "reinsurance-work-orchestrator",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "dadhkjahsdjkahdkjhadkjahdkjahdkjahdjkahdjkahdjkshkadajkdhakjhdakjhdkjahdakkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+    "short_description": "sdhsjhdjsdsgdhsgdsgdjsdkjkjkjzk",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sadasivuni.amarnadh@accenture.com",
+    "poc": null,
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "474090c5-12fd-4f85-a429-6382d8a53f3e"
+  }
+}

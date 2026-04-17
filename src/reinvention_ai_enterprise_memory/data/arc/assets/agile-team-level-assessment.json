@@ -1,0 +1,39 @@
+{
+  "name": "Agile Team Level Assessment",
+  "slug": "agile-team-level-assessment",
+  "em_slug": "agile-team-level-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1lHenBmYWxIUzZhNkJCa2dZcGVibzg0MTBjQXc9PQ=="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Any team which is currently practicing Agile thru frameworks like Scrum, Kanban, XP, etc_x000D_\nThis is for the projects where the size is around 1-5 teams or 5-50 team members_x000D_\nThis is most suitable for the teams who are working on custom technology stack (Java/.net etc). For packaged applications, refer Agile for Package Level assessment_x000D_\nRecommended that the project has completed at least 1 release or 2-3 iterations before coming for assessment"
+  ],
+  "description": {
+    "description": "The purpose of this assessment is to gauge the current Agile maturity level for a project or team and provide recommendations to improve team and technical agility._x000D_\nThis assessment provides the benchmark of where you stand as a team on the scale of 1-5 in the Agile Maturity Model._x000D_\nWe will assess the team under below competencies and sub-competencies.",
+    "short_description": "The purpose of this assessment is to gauge the current Agile maturity level for a project or team and provide recommendations to improve team and technical agility",
+    "use_case": "<ul><li>It is recommended that this assessment should be taken periodically (every Release/ Quarter) throughout the product/project lifetime to improve agility</li><li>This can also be taken at any time to understand the current challenges as well as to improve different areas of agile practices and techniques</li><li>This assessment can be taken as a starting point of your Agile journey by baselining quantitative metrics like value delivered, quality, cycle time, throughput, and predictability to identify the gaps and prepare for Agile transformation</li><li>This can be taken as a deep dive assessment to complement other umbrella assessments like Agile/DevOps transformation, Operating model transformation, Tech transformation, Value Led IT Ops</li><li>Every single team within a project/program is recommended to take-up this team level assessment to know their Agile maturity level</li></ul>"
+  },
+  "contacts": {
+    "owner": "bhushan.pingle@accenture.com",
+    "poc": "g.a.manikumar@accenture.com;vijay.kalidoss@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "21fc2d1d-d0bc-4769-8114-6dc49dee9f9c"
+  }
+}

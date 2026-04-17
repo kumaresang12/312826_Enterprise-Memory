@@ -1,0 +1,42 @@
+{
+  "name": "3DEXPERIENCE Data Migration Accelerator",
+  "slug": "3dexperience-data-migration-accelerator",
+  "em_slug": "3dexperience-data-migration-accelerator",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_3ph9c7jz"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduce data migration project duration",
+    "Improved System Performance",
+    "Reducing project cost and increase competitiveness",
+    "Scalability and Flexibility"
+  ],
+  "description": {
+    "description": "Compatible with 3DEXPERIENCE platform 2023X but can also be made compatible with other versions.",
+    "short_description": "3DEXPERIENCE platform 2023X.",
+    "use_case": "<ul><li>PLM-ERP-MES Integrations :&nbsp;</li><li>Transfer of data across organization : <span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">ensure the data transfer is cost effective with no losses by integrating with cloud that allows continuous data access and synchronization across all entities.</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "benoit.wellele@accenture.com",
+    "poc": "houda.senhaji@accenture.com;m.islahi@accenture.com;taha.debbache@accenture.com;vijay.mukkala@accenture.com;w.rafei@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "87509b70-f18c-4c10-965e-ce127102c594"
+  }
+}
