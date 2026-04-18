@@ -390,7 +390,7 @@ class BatchIngestionService:
                 "failed_uploads": failed_uploads,
                 "document_ids": [doc.document_id for doc in documents],
                 "created_at": created_at.isoformat(),
-                "status": "PROCESSING" if successful_uploads > 0 else "FAILED",
+                "status": "PENDING" if successful_uploads > 0 else "FAILED",
             },
             ttl=86400,
         )
@@ -411,7 +411,7 @@ class BatchIngestionService:
             documents=documents,
             created_at=created_at.isoformat(),
             message=(
-                f"Ingestion completed. {successful_uploads}/{len(files)} document(s) uploaded successfully. "
+                f"Ingestion completed. {successful_uploads} document(s) uploaded successfully. "
                 f"{'Processing asynchronously via Kafka.' if kafka_summary and kafka_summary.get('successful', 0) > 0 else 'Kafka unavailable - processing may be delayed.'}"
             ),
             metadata={

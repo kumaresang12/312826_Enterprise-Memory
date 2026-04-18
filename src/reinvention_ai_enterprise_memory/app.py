@@ -29,7 +29,10 @@ from src.reinvention_ai_enterprise_memory.core.vectorstores.milvus_bm25_search i
     MilvusBM25SearchAdapter,
 )
 from src.reinvention_ai_enterprise_memory.models.ingestion import (
+    DocumentInfo,
     IngestionResponse,
+    IngestionStatus,
+    calculate_batch_status,
 )
 from src.reinvention_ai_enterprise_memory.models.project import (
     PROJECT_INIT_RESPONSES,
@@ -45,6 +48,7 @@ from src.reinvention_ai_enterprise_memory.services.batch_ingestion_service impor
     BatchIngestionService,
 )
 from src.reinvention_ai_enterprise_memory.services.ingestion_service import IngestionService
+from src.reinvention_ai_enterprise_memory.utils.zip_ingestion import ZipIngestion
 from src.reinvention_ai_enterprise_memory.services.llm_answer_service import LLMAnswerService
 from src.reinvention_ai_enterprise_memory.services.llm_rerank_service import LLMRerankService
 from src.reinvention_ai_enterprise_memory.services.method_one_selection_service import MethodOneSASelectionService
@@ -287,6 +291,11 @@ async def create_ingestion(
         if ingestion_id:
             ingestion_id = InputValidator.validate_ingestion_id(ingestion_id)
 
+        if not files or len(files) == 0:
+            raise HTTPException(status_code=400, detail="At least one file is required")
+
+        # === CHEAP REQUEST-SHAPE VALIDATIONS (fail-fast before expensive ZIP expansion) ===
+
         # Validate: document_id and document_mapping are mutually exclusive
         if document_id and document_list:
             raise HTTPException(
@@ -294,21 +303,24 @@ async def create_ingestion(
                 detail="Cannot provide both 'document_id' and 'document_list'. Use document_list (recommended) or document_id (legacy)."
             )
 
-        # Parse and validate document_id_list from either mapping or legacy parameter
-        document_id_list = []
-        
-        # OPTION 1: JSON Mapping (Recommended) - Explicit filename-to-document_id mapping
+        # Validate source_id format early if provided
+        if source_id:
+            source_id = InputValidator.validate_source_id(source_id)
+
+        # Parse and validate document_list JSON structure (without filename matching - that requires actual file list)
+        mapping_dict_for_validation = None
+        document_id_list_for_validation = None
+
         if document_list:
             try:
                 mappings = json.loads(document_list)
-                # Validate it's a list
                 if not isinstance(mappings, list):
                     raise HTTPException(
                         status_code=400,
                         detail="document_list must be a JSON array of objects"
                     )
-                # Build filename-to-document_id lookup
-                mapping_dict = {}
+
+                mapping_dict_for_validation = {}
                 for idx, mapping in enumerate(mappings):
                     if not isinstance(mapping, dict):
                         raise HTTPException(
@@ -317,72 +329,138 @@ async def create_ingestion(
                         )
                     filename = mapping.get("filename")
                     doc_id = mapping.get("document_id")
-                    validated_doc_id = None
                     if not filename:
                         raise HTTPException(
                             status_code=400,
                             detail=f"Mapping item {idx} missing 'filename' field"
                         )
-                    # Validate document_id format if provided (null/None means new document)
                     if doc_id is not None:
-                        validated_doc_id = InputValidator.validate_ingestion_id(doc_id)
-                    mapping_dict[filename] = validated_doc_id
-                # Validate all uploaded files have a mapping
-                uploaded_filenames = {f.filename for f in files}
-                mapped_filenames = set(mapping_dict.keys())
-                missing_in_mapping = uploaded_filenames - mapped_filenames
-                extra_in_mapping = mapped_filenames - uploaded_filenames
-                if missing_in_mapping:
-                    raise HTTPException(
-                        status_code=400,
-                        detail=f"Files missing from document_list: {list(missing_in_mapping)}"
-                    )
-                if extra_in_mapping:
-                    raise HTTPException(
-                        status_code=400,
-                        detail=f"document_list contains filenames not in upload: {list(extra_in_mapping)}"
-                    )
-                # Build document_id_list in the same order as files array
-                document_id_list = [mapping_dict.get(f.filename) for f in files]
-                _validate_no_duplicate_document_ids(
-                    [doc_id for doc_id in document_id_list if doc_id is not None],
-                    "document_list",
-                )
-                # Count amendments vs new documents
-                amendments_count = sum(1 for doc_id in document_id_list if doc_id is not None)
-                new_docs_count = len(document_id_list) - amendments_count
-                logger.info(
-                    f"JSON Mapping mode: {len(files)} files mapped - "
-                    f"{amendments_count} amendments, {new_docs_count} new documents"
-                )
+                        InputValidator.validate_ingestion_id(doc_id)
+                    mapping_dict_for_validation[filename] = doc_id
             except json.JSONDecodeError as e:
                 raise HTTPException(
                     status_code=400,
                     detail=f"Invalid JSON in document_list: {str(e)}"
                 )
-        
-        # OPTION 2: Legacy comma-separated document_id (Position-Based)
+
+        # Parse and validate document_id format early (without file count check - that requires actual file list)
         elif document_id:
-            document_id_list = [d.strip() for d in document_id.split(',') if d.strip()]
-            
-            # Validate count matches file count
+            document_id_list_for_validation = [d.strip() for d in document_id.split(',') if d.strip()]
+            for doc_id in document_id_list_for_validation:
+                InputValidator.validate_ingestion_id(doc_id)
+
+        # === EXPENSIVE ZIP EXPANSION (now safe, request shape is validated) ===
+        zip_ingestion = ZipIngestion()
+        files, rejected_files = await zip_ingestion.expand_and_validate_uploads(files)
+
+        if len(files) > InputValidator.MAX_FILES_PER_REQUEST:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "Maximum files per request exceeded "
+                    f"({InputValidator.MAX_FILES_PER_REQUEST}). "
+                    f"Received {len(files)} valid file(s) after ZIP expansion."
+                ),
+            )
+
+        def _standardize_rejection_reason(rejected: dict) -> str:
+            reason = str(rejected.get("reason", "Rejected during validation"))
+            lower_reason = reason.lower()
+            source_zip = rejected.get("source_zip")
+
+            if source_zip:
+                return f"Zip related issue: {reason}"
+
+            if "file type" in lower_reason or "extension" in lower_reason or "format" in lower_reason:
+                return f"File format issue: {reason}"
+
+            return reason
+
+        rejected_document_entries: list[DocumentInfo] = []
+        if rejected_files:
+            for rejected in rejected_files:
+                rejected_name = str(rejected.get("filename") or rejected.get("source_zip") or "unknown")
+                actual_size = rejected.get("actual_size_bytes")
+                rejected_size = actual_size if isinstance(actual_size, int) else 0
+
+                rejected_document_entries.append(
+                    DocumentInfo(
+                        document_id=str(uuid.uuid4()),
+                        filename=rejected_name,
+                        file_size=rejected_size,
+                        status=IngestionStatus.FAILED,
+                        version=0,
+                        is_latest=False,
+                        minio_path="",
+                        kafka_published=False,
+                        error_message=_standardize_rejection_reason(rejected),
+                    )
+                )
+
+        if not files:
+            generated_ingestion_id = ingestion_id or str(uuid.uuid4())
+            created_at = datetime.utcnow().isoformat()
+            return IngestionResponse(
+                ingestion_id=generated_ingestion_id,
+                ingestion_status=IngestionStatus.FAILED.value,
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                total_documents=len(rejected_document_entries),
+                successful_uploads=0,
+                failed_uploads=len(rejected_document_entries),
+                documents=rejected_document_entries,
+                created_at=created_at,
+                message="No valid files found for ingestion",
+                metadata={
+                    "trace_id": trace_id,
+                },
+            )
+
+        # === FILE-DEPENDENT VALIDATIONS (now that we have actual file list from ZIP expansion) ===
+        document_id_list = []
+
+        # OPTION 1: JSON Mapping (Recommended) - Explicit filename-to-document_id mapping
+        if mapping_dict_for_validation is not None:
+            uploaded_filenames = {f.filename for f in files}
+            mapped_filenames = set(mapping_dict_for_validation.keys())
+            missing_in_mapping = uploaded_filenames - mapped_filenames
+            extra_in_mapping = mapped_filenames - uploaded_filenames
+            if missing_in_mapping:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Files missing from document_list: {list(missing_in_mapping)}"
+                )
+            if extra_in_mapping:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"document_list contains filenames not in upload: {list(extra_in_mapping)}"
+                )
+            document_id_list = [mapping_dict_for_validation.get(f.filename) for f in files]
+            _validate_no_duplicate_document_ids(
+                [doc_id for doc_id in document_id_list if doc_id is not None],
+                "document_list",
+            )
+            amendments_count = sum(1 for doc_id in document_id_list if doc_id is not None)
+            new_docs_count = len(document_id_list) - amendments_count
+            logger.info(
+                f"JSON Mapping mode: {len(files)} files mapped - "
+                f"{amendments_count} amendments, {new_docs_count} new documents"
+            )
+
+        # OPTION 2: Legacy comma-separated document_id (Position-Based)
+        elif document_id_list_for_validation is not None:
+            document_id_list = document_id_list_for_validation
+
             if len(document_id_list) != len(files):
                 raise HTTPException(
                     status_code=400,
                     detail=f"document_id count ({len(document_id_list)}) must match files count ({len(files)}). "
                            f"Provided IDs: {len(document_id_list)}, Files: {len(files)}"
                 )
-            
-            # Validate each document_id format
-            for doc_id in document_id_list:
-                validated_doc_id = InputValidator.validate_ingestion_id(doc_id)
 
             _validate_no_duplicate_document_ids(document_id_list, "document_id")
-            
             logger.info(f"Legacy position-based mode: {len(document_id_list)} document ID(s) provided")
-
-        if source_id:
-            source_id = InputValidator.validate_source_id(source_id)
 
         validation_context = create_validation_context(headers, "ingestion")
         logger.info(
@@ -394,23 +472,6 @@ async def create_ingestion(
             f"product_caller: {product_caller or 'N/A'}, "
             f"transaction_id: {transaction_id or 'N/A'}"
         )
-
-        if not files or len(files) == 0:
-            raise HTTPException(status_code=400, detail="At least one file is required")
-
-        for file in files:
-            if not file.filename:
-                raise HTTPException(status_code=400, detail="Each file must have a filename")
-
-            validated_filename = InputValidator.validate_filename(file.filename)
-
-            file_extension = InputValidator.validate_file_extension(validated_filename)
-
-            file.file.seek(0, 2)
-            file_size = file.file.tell()
-            file.file.seek(0)
-
-            InputValidator.validate_file_size(file_size)
 
         safe_tenant_id = InputValidator.sanitize_for_logging(tenant_id)
         safe_filenames = [
@@ -518,6 +579,12 @@ async def create_ingestion(
                 f"success: {batch_response.successful_uploads}, "
                 f"failed: {batch_response.failed_uploads}"
             )
+
+            if rejected_document_entries:
+                batch_response.documents.extend(rejected_document_entries)
+                batch_response.total_documents += len(rejected_document_entries)
+                batch_response.failed_uploads += len(rejected_document_entries)
+                batch_response.ingestion_status = calculate_batch_status(batch_response.documents)
 
             return batch_response
 

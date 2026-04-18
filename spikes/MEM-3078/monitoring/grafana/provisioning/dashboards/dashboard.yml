@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: Context Frame Dashboards
+    orgId: 1
+    folder: MEM-3078
+    type: file
+    disableDeletion: false
+    updateIntervalSeconds: 10
+    options:
+      path: /var/lib/grafana/dashboards
