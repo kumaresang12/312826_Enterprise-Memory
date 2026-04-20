@@ -225,9 +225,6 @@ class BatchIngestionService:
                 return idx, e
 
         try:
-            loop_start_utc = datetime.utcnow()
-            loop_start = time.perf_counter()
-            
             upload_tasks = [
                 asyncio.create_task(_run_file_task(idx, file))
                 for idx, file in enumerate(files)
@@ -275,10 +272,6 @@ class BatchIngestionService:
                     kafka_events.append(result["kafka_event"])
                 else:
                     failed_uploads += 1
-
-            loop_end_utc = datetime.utcnow()
-            loop_elapsed_seconds = time.perf_counter() - loop_start
-            loop_elapsed_utc = (loop_end_utc - loop_start_utc).total_seconds()
             
         finally:
             for upload_task in upload_tasks:
@@ -802,9 +795,6 @@ class BatchIngestionService:
         Returns:
             bool: Success status
         """
-        upload_start_utc = datetime.utcnow()
-        upload_start = time.perf_counter()
-
         try:
 
             loop = asyncio.get_running_loop()
