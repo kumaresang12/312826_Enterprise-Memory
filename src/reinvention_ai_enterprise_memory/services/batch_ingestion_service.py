@@ -4,11 +4,14 @@ Handles concurrent ingestion of multiple documents with Kafka integration
 """
 
 import asyncio
-import io
 import logging
+import os
 import uuid
+import time
+import math
 from datetime import datetime
-from typing import Any
+from time import perf_counter
+from typing import Any, BinaryIO
 
 from fastapi import UploadFile
 
@@ -23,13 +26,18 @@ from ..models.ingestion import (
 from ..repositories.ingestion_repository import IngestionRepository
 from .document_version_service import DocumentVersionService
 
+try:
+    import psutil
+except Exception:  # pragma: no cover - optional dependency in some environments
+    psutil = None
+
 logger = logging.getLogger(__name__)
 
 
 class BatchIngestionService:
     """
     Production-grade batch ingestion service with:
-    - Sequential file uploads to MinIO
+    - Bounded-concurrency uploads to MinIO
     - Batch Kafka event emission
     - Database record creation
     - Redis caching for fast status queries
@@ -41,6 +49,31 @@ class BatchIngestionService:
         self.orchestrator = get_batch_ingestion_orchestrator()
         self.minio = get_minio_adapter()
         self.version_service = DocumentVersionService(repository)
+        self._version_prepare_lock = asyncio.Lock()
+        self.serialize_version_prepare = (
+            os.getenv("SERIALIZE_VERSION_PREPARE", "true").lower() == "true"
+        )
+        self.max_concurrent_uploads = max(
+            1, int(os.getenv("MAX_CONCURRENT_UPLOADS", "8"))
+        )
+        self.multipart_threshold_bytes = int(
+            os.getenv("MULTIPART_THRESHOLD_BYTES", str(5 * 1024 * 1024))
+        )
+        self.multipart_part_size_bytes = int(
+            os.getenv("MULTIPART_PART_SIZE_BYTES", str(8 * 1024 * 1024))
+        )
+        self.multipart_target_parts = max(
+            2, int(os.getenv("MULTIPART_TARGET_PARTS", "2"))
+        )
+        self.upload_resource_sampling_enabled = (
+            os.getenv("UPLOAD_RESOURCE_SAMPLING_ENABLED", "false").lower() == "true"
+        )
+        self.upload_timing_prints_enabled = (
+            os.getenv("UPLOAD_TIMING_PRINTS_ENABLED", "false").lower() == "true"
+        )
+        self.resource_sample_interval_seconds = float(
+            os.getenv("UPLOAD_RESOURCE_SAMPLE_INTERVAL_SECONDS", "0.5")
+        )
 
     async def ingest_batch(
         self,
@@ -116,13 +149,21 @@ class BatchIngestionService:
         )
 
         # Get bucket from environment
-        import os
-
         bucket = os.getenv("MINIO_BUCKET_DOCUMENTS", "enterprise-memory-documents")
 
         logger.info(
             f"🚀 Starting batch ingestion: ingestion_id={ingestion_id}, "
             f"tenant={tenant_id}, files_count={len(files)}, bucket={bucket}"
+        )
+        logger.info(
+            f"⚙️ Upload config: max_concurrent_uploads={self.max_concurrent_uploads}, "
+            f"multipart_threshold_bytes={self.multipart_threshold_bytes}, "
+            f"multipart_part_size_bytes={self.multipart_part_size_bytes}, "
+            f"multipart_target_parts={self.multipart_target_parts}, "
+            f"serialize_version_prepare={self.serialize_version_prepare}, "
+            f"upload_resource_sampling_enabled={self.upload_resource_sampling_enabled}, "
+            f"upload_timing_prints_enabled={self.upload_timing_prints_enabled}, "
+            f"resource_sample_interval_seconds={self.resource_sample_interval_seconds}"
         )
 
         # Initialize counters
@@ -130,196 +171,189 @@ class BatchIngestionService:
         successful_uploads = 0
         failed_uploads = 0
         kafka_events = []
+        minio_upload_batch_started_at = datetime.utcnow()
+        minio_upload_batch_perf_start = perf_counter()
+        total_upload_only_seconds = 0.0
+        minio_upload_metrics: list[dict[str, Any]] = []
 
-        # Process each file
-        for idx, file in enumerate(files):
-            # Get document_id for this file (if provided for amendment)
-            document_id_for_amendment = document_ids[idx] if document_ids and idx < len(document_ids) else None
+        effective_upload_concurrency = max(1, min(self.max_concurrent_uploads, len(files)))
+        upload_semaphore = asyncio.Semaphore(effective_upload_concurrency)
+        upload_stop_event = asyncio.Event()
+        resource_sampler_task = None
+        if self.upload_resource_sampling_enabled:
+            resource_sampler_task = asyncio.create_task(
+                self._sample_upload_resources(upload_stop_event)
+            )
+        resource_summary: dict[str, Any] = {
+            "enabled": False,
+            "reason": "sampling-disabled",
+        }
 
+        upload_tasks = []
+
+        async def _run_file_task(idx: int, file: UploadFile) -> tuple[int, Any]:
+            """Run one file pipeline task and keep its index for stable error mapping."""
             try:
-                logger.info(f"📄 Processing file {idx + 1}/{len(files)}: {file.filename}")
-                if document_id_for_amendment:
-                    logger.info(f"🔄 Amendment mode: document_id={document_id_for_amendment}")
-
-                # Read file content
-                file_content = await file.read()
-                file_size = len(file_content)
-
-                # Validate file
-                if file_size == 0:
-                    raise ValueError("File is empty")
-
-                if file_size > 100 * 1024 * 1024:  # 100MB limit
-                    raise ValueError(f"File too large: {file_size} bytes")
-
-                # Temporary document_id for MinIO path (will be replaced by version service)
-                temp_document_id = document_id_for_amendment or str(uuid.uuid4())
-
-                # Upload to MinIO with ingestion_id/document_id structure
-                minio_path = f"{tenant_id}/{classification_context}/{language}/{ingestion_id}/{temp_document_id}/{file.filename}"
-
-                upload_success = await self._upload_to_minio(
+                result = await self._process_single_file(
+                    idx=idx,
+                    upload_file=file,
+                    ingestion_id=ingestion_id,
+                    tenant_id=tenant_id,
+                    classification_context=classification_context,
+                    language=language,
                     bucket=bucket,
-                    object_name=minio_path,
-                    file_content=file_content,
-                    content_type=file.content_type or "application/octet-stream",
+                    batch_version=batch_version,
+                    source_id=source_id,
+                    trace_id=trace_id,
+                    litellm_proxy_url=litellm_proxy_url,
+                    litellm_team_id=litellm_team_id,
+                    litellm_team_key=litellm_team_key,
+                    embedding_model=embedding_model,
+                    chunking_strategy=chunking_strategy,
+                    should_generate_presigned_url=should_generate_presigned_url,
+                    presigned_url_expiry_minutes=presigned_url_expiry_minutes,
+                    metadata=metadata,
+                    upload_semaphore=upload_semaphore,
+                    document_id_for_amendment=(
+                        document_ids[idx]
+                        if document_ids and idx < len(document_ids)
+                        else None
+                    ),
                 )
-
-                if not upload_success:
-                    raise Exception("MinIO upload failed")
-
-                logger.info(f"✅ Uploaded to MinIO: {minio_path}")
-
-                # Generate presigned URL if enabled
-                presigned_url_info = None
-                if should_generate_presigned_url:
-                    try:
-                        # Run synchronous operation in executor
-                        loop = asyncio.get_running_loop()
-                        presigned_url_info = await loop.run_in_executor(
-                            None,
-                            lambda: self.minio.generate_presigned_url_with_metadata(
-                                bucket=bucket,
-                                object_name=minio_path,
-                                expires_in_minutes=presigned_url_expiry_minutes,
-                            ),
-                        )
-                        if presigned_url_info:
-                            logger.info(
-                                f"✅ Generated presigned URL for {ingestion_id}, "
-                                f"expires in {presigned_url_expiry_minutes} minutes"
-                            )
-                    except Exception as url_error:
-                        logger.warning(f"⚠️ Failed to generate presigned URL: {url_error}")
-
-                # Use version service to prepare document with proper versioning
-                try:
-                    document_id, version = await self.version_service.prepare_document_for_ingestion(
-                        ingestion_id=ingestion_id,
-                        document_id=document_id_for_amendment,
-                        tenant_id=tenant_id,
-                        classification_context=classification_context,
-                        language=language,
-                        filename=file.filename,
-                        file_size=file_size,
-                        minio_path=minio_path,
-                        source_id=source_id,
-                        batch_version=batch_version,
-                    )
-                    logger.info(
-                        f"✅ Document prepared: document_id={document_id}, version={version}"
-                    )
-                except ValueError as ve:
-                    # Document not found for amendment
-                    raise Exception(f"Amendment failed: {str(ve)}")
-                except Exception as ve_error:
-                    raise Exception(f"Failed to prepare document version: {str(ve_error)}")
-
-                # Cache individual document metadata in Redis
-                # Using document_id as the cache key for individual document tracking
-                cache_key = f"document:{document_id}"
-                self.orchestrator.redis.set(
-                    cache_key,
-                    {
-                        "document_id": document_id,
-                        "ingestion_id": ingestion_id,
-                        "tenant_id": tenant_id,
-                        "filename": file.filename,
-                        "file_size": file_size,
-                        "minio_path": minio_path,
-                        "classification_context": classification_context,
-                        "language": language,
-                        "status": "PENDING",
-                        "created_at": datetime.utcnow().isoformat(),
-                    },
-                    ttl=86400,
-                )
-                logger.debug(f"✅ Cached document metadata: {document_id}")
-
-                # Prepare Kafka event with tenant credentials and version info
-                kafka_event = {
-                    "event_type": "DOCUMENT_INGESTION",
-                    "ingestion_id": ingestion_id,
-                    "document_id": document_id,
-                    "version": version,
-                    "tenant_id": tenant_id,
-                    "minio_path": minio_path,
-                    "filename": file.filename,
-                    "file_size": file_size,
-                    "classification_context": classification_context,
-                    "language": language,
-                    # Tenant credentials for consumer
-                    "litellm_proxy_url": litellm_proxy_url,
-                    "litellm_team_id": litellm_team_id,
-                    "litellm_team_key": litellm_team_key,
-                    "embedding_model": embedding_model,
-                    "chunking_strategy": chunking_strategy,
-                    # Tracking IDs
-                    "trace_id": trace_id,
-                    "source_id": source_id,
-                    # Metadata
-                    "metadata": metadata or {},
-                    "timestamp": datetime.utcnow().isoformat(),
-                    "status": "PENDING",
-                    "retry_count": 0,
-                    # Presigned URL info
-                    "presigned_url": presigned_url_info.url if presigned_url_info else None,
-                    "presigned_url_expires_at": presigned_url_info.expires_at.isoformat()
-                    if presigned_url_info
-                    else None,
-                }
-                kafka_events.append(kafka_event)
-
-                # Build presigned URL response if available
-                presigned_url_response = None
-                if presigned_url_info:
-                    presigned_url_response = PresignedUrlResponse(
-                        presigned_url=presigned_url_info.url,
-                        url_expires_at=presigned_url_info.expires_at.isoformat(),
-                        url_expires_in_seconds=presigned_url_expiry_minutes * 60,
-                        bucket=bucket,
-                        object_name=minio_path,
-                        file_size=file_size,
-                        content_type=file.content_type or "application/octet-stream",
-                    )
-
-                # Add to successful documents
-                documents.append(
-                    DocumentInfo(
-                        document_id=document_id,
-                        filename=file.filename,
-                        file_size=file_size,
-                        status=IngestionStatus.PENDING,
-                        version=version,
-                        is_latest=True,
-                        minio_path=minio_path,
-                        kafka_published=False,  # Will be updated after Kafka publish
-                        presigned_url_info=presigned_url_response,
-                    )
-                )
-                successful_uploads += 1
-
+                return idx, result
             except Exception as e:
-                logger.error(f"❌ Failed to process file {file.filename}: {e}", exc_info=True)
-                failed_uploads += 1
+                return idx, e
 
-                # Use temp_document_id or generate a failure ID
-                failed_doc_id = temp_document_id if 'temp_document_id' in locals() else str(uuid.uuid4())
+        try:
+            loop_start_utc = datetime.utcnow()
+            loop_start = time.perf_counter()
+            
+            upload_tasks = [
+                asyncio.create_task(_run_file_task(idx, file))
+                for idx, file in enumerate(files)
+            ]
 
-                # Add failed document record
-                documents.append(
-                    DocumentInfo(
-                        document_id=failed_doc_id,
-                        filename=file.filename,
-                        file_size=0,
-                        status=IngestionStatus.FAILED,
-                        version=batch_version,
-                        is_latest=False,
-                        minio_path="",
-                        kafka_published=False,
-                        error_message=str(e),
+            # Process tasks as they complete; uploads run concurrently and are bounded by semaphore.
+            for completed_task in asyncio.as_completed(upload_tasks):
+                idx, result = await completed_task
+
+                if isinstance(result, Exception):
+                    failed_uploads += 1
+                    file = files[idx]
+                    documents.append(
+                        DocumentInfo(
+                            document_id=str(uuid.uuid4()),
+                            filename=file.filename,
+                            file_size=0,
+                            status=IngestionStatus.FAILED,
+                            version=batch_version,
+                            is_latest=False,
+                            minio_path="",
+                            kafka_published=False,
+                            error_message=str(result),
+                        )
                     )
-                )
+                    minio_upload_metrics.append(
+                        {
+                            "filename": file.filename,
+                            "file_size_bytes": 0,
+                            "object_name": "",
+                            "upload_started_at": None,
+                            "upload_ended_at": None,
+                            "upload_elapsed_ms": None,
+                            "status": "FAILED",
+                            "error": str(result),
+                        }
+                    )
+                    continue
+
+                minio_upload_metrics.append(result["upload_metric"])
+                documents.append(result["document"])
+
+                if result["success"]:
+                    successful_uploads += 1
+                    kafka_events.append(result["kafka_event"])
+                else:
+                    failed_uploads += 1
+
+            loop_end_utc = datetime.utcnow()
+            loop_elapsed_seconds = time.perf_counter() - loop_start
+            loop_elapsed_utc = (loop_end_utc - loop_start_utc).total_seconds()
+            
+        finally:
+            for upload_task in upload_tasks:
+                if not upload_task.done():
+                    upload_task.cancel()
+
+            if upload_tasks:
+                await asyncio.gather(*upload_tasks, return_exceptions=True)
+
+            upload_stop_event.set()
+            if resource_sampler_task:
+                try:
+                    resource_summary = await asyncio.wait_for(resource_sampler_task, timeout=2)
+                except asyncio.TimeoutError:
+                    resource_sampler_task.cancel()
+                    await asyncio.gather(resource_sampler_task, return_exceptions=True)
+                    resource_summary = {
+                        "enabled": False,
+                        "reason": "sampler-timeout",
+                    }
+                except Exception as sampler_error:
+                    resource_summary = {
+                        "enabled": False,
+                        "reason": f"sampler-error:{sampler_error}",
+                    }
+
+        minio_upload_batch_ended_at = datetime.utcnow()
+        minio_upload_pipeline_elapsed_seconds = round(
+            perf_counter() - minio_upload_batch_perf_start, 3
+        )
+        minio_upload_total_bytes = sum(
+            metric.get("file_size_bytes", 0) for metric in minio_upload_metrics
+        )
+
+        upload_window_candidates = [
+            metric
+            for metric in minio_upload_metrics
+            if metric.get("upload_started_perf") is not None
+            and metric.get("upload_ended_perf") is not None
+        ]
+        if upload_window_candidates:
+            upload_window_start = min(
+                metric["upload_started_perf"] for metric in upload_window_candidates
+            )
+            upload_window_end = max(
+                metric["upload_ended_perf"] for metric in upload_window_candidates
+            )
+            minio_upload_batch_elapsed_seconds = round(
+                upload_window_end - upload_window_start, 3
+            )
+        else:
+            minio_upload_batch_elapsed_seconds = minio_upload_pipeline_elapsed_seconds
+
+        per_file_elapsed_ms_values = [
+            metric.get("upload_elapsed_ms")
+            for metric in minio_upload_metrics
+            if metric.get("upload_elapsed_ms") is not None
+        ]
+        total_upload_elapsed_ms_sum = round(sum(per_file_elapsed_ms_values), 2)
+        total_upload_elapsed_seconds_sum = round(total_upload_elapsed_ms_sum / 1000, 3)
+        total_upload_only_seconds = minio_upload_batch_elapsed_seconds
+
+        logger.info(
+            f"📊 MinIO upload batch summary: "
+            f"batch_upload_started_at={minio_upload_batch_started_at.isoformat()}, "
+            f"batch_upload_ended_at={minio_upload_batch_ended_at.isoformat()}, "
+            f"batch_upload_elapsed_seconds------>={minio_upload_batch_elapsed_seconds}, "
+            f"batch_upload_pipeline_elapsed_seconds------>={minio_upload_pipeline_elapsed_seconds}, "
+            f"total_upload_elapsed_ms_sum={total_upload_elapsed_ms_sum}, "
+            f"total_upload_elapsed_seconds_sum={total_upload_elapsed_seconds_sum}, "
+            f"files_count={len(minio_upload_metrics)}, "
+            f"total_uploaded_size_bytes={minio_upload_total_bytes}, "
+            f"resource_summary={resource_summary}"
+        )
+        
 
         # Resolve collection_name based on source_id
         collection_name = None
@@ -427,36 +461,367 @@ class BatchIngestionService:
 
         return response
 
-    async def _upload_to_minio(
-        self, bucket: str, object_name: str, file_content: bytes, content_type: str
+    async def _process_single_file(
+        self,
+        idx: int,
+        upload_file: UploadFile,
+        ingestion_id: str,
+        tenant_id: str,
+        classification_context: str,
+        language: str,
+        bucket: str,
+        batch_version: int,
+        source_id: str | None,
+        trace_id: str | None,
+        litellm_proxy_url: str | None,
+        litellm_team_id: str | None,
+        litellm_team_key: str | None,
+        embedding_model: str | None,
+        chunking_strategy: str | None,
+        should_generate_presigned_url: bool,
+        presigned_url_expiry_minutes: int,
+        metadata: dict[str, Any] | None,
+        upload_semaphore: asyncio.Semaphore,
+        document_id_for_amendment: str | None,
+    ) -> dict[str, Any]:
+        """Process a single file with bounded-concurrency MinIO upload."""
+        temp_document_id = document_id_for_amendment or str(uuid.uuid4())
+        filename = upload_file.filename
+        file_size = 0
+        minio_path = ""
+
+        try:
+            logger.debug(f"📄 Processing file {idx + 1}: {filename}")
+            if document_id_for_amendment:
+                logger.debug(f"🔄 Amendment mode: document_id={document_id_for_amendment}")
+
+            file_size = await self._get_upload_file_size(upload_file)
+
+            if file_size == 0:
+                raise ValueError("File is empty")
+            if file_size > 100 * 1024 * 1024:
+                raise ValueError(f"File too large: {file_size} bytes")
+
+            minio_path = (
+                f"{tenant_id}/{classification_context}/{language}/{ingestion_id}/"
+                f"{temp_document_id}/{filename}"
+            )
+
+            # Requirement: files over threshold use multipart.
+            use_multipart = file_size > self.multipart_threshold_bytes
+            part_size = self._resolve_part_size(file_size) if use_multipart else None
+
+            minio_upload_started_at = datetime.utcnow()
+            minio_upload_perf_start = perf_counter()
+            
+
+            async with upload_semaphore:
+                upload_success = await self._upload_to_minio_stream(
+                    bucket=bucket,
+                    object_name=minio_path,
+                    file_stream=upload_file.file,
+                    file_size=file_size,
+                    content_type=upload_file.content_type or "application/octet-stream",
+                    part_size=part_size,
+                )
+
+            minio_upload_ended_at = datetime.utcnow()
+            minio_upload_elapsed_ms = round(
+                (perf_counter() - minio_upload_perf_start) * 1000, 2
+            )
+            
+
+            upload_metric = {
+                "filename": filename,
+                "file_size_bytes": file_size,
+                "object_name": minio_path,
+                "upload_started_at": minio_upload_started_at.isoformat(),
+                "upload_ended_at": minio_upload_ended_at.isoformat(),
+                "upload_started_perf": minio_upload_perf_start,
+                "upload_ended_perf": perf_counter(),
+                "upload_elapsed_ms": minio_upload_elapsed_ms,
+                "status": "SUCCESS" if upload_success else "FAILED",
+                "multipart": use_multipart,
+                "part_size_bytes": part_size,
+            }
+
+            if not upload_success:
+                raise Exception("MinIO upload failed")
+
+            presigned_url_info = None
+            if should_generate_presigned_url:
+                try:
+                    loop = asyncio.get_running_loop()
+                    presigned_url_info = await loop.run_in_executor(
+                        None,
+                        lambda: self.minio.generate_presigned_url_with_metadata(
+                            bucket=bucket,
+                            object_name=minio_path,
+                            expires_in_minutes=presigned_url_expiry_minutes,
+                        ),
+                    )
+                except Exception as url_error:
+                    logger.warning(f"⚠️ Failed to generate presigned URL: {url_error}")
+
+            try:
+                if self.serialize_version_prepare:
+                    # Serialize DB prep for stability under DDL/session contention.
+                    async with self._version_prepare_lock:
+                        document_id, version = await self.version_service.prepare_document_for_ingestion(
+                            ingestion_id=ingestion_id,
+                            document_id=document_id_for_amendment,
+                            tenant_id=tenant_id,
+                            classification_context=classification_context,
+                            language=language,
+                            filename=filename,
+                            file_size=file_size,
+                            minio_path=minio_path,
+                            source_id=source_id,
+                            batch_version=batch_version,
+                        )
+                else:
+                    document_id, version = await self.version_service.prepare_document_for_ingestion(
+                        ingestion_id=ingestion_id,
+                        document_id=document_id_for_amendment,
+                        tenant_id=tenant_id,
+                        classification_context=classification_context,
+                        language=language,
+                        filename=filename,
+                        file_size=file_size,
+                        minio_path=minio_path,
+                        source_id=source_id,
+                        batch_version=batch_version,
+                    )
+            except ValueError as ve:
+                raise Exception(f"Amendment failed: {str(ve)}")
+            except Exception as ve_error:
+                raise Exception(f"Failed to prepare document version: {str(ve_error)}")
+
+            cache_key = f"document:{document_id}"
+            self.orchestrator.redis.set(
+                cache_key,
+                {
+                    "document_id": document_id,
+                    "ingestion_id": ingestion_id,
+                    "tenant_id": tenant_id,
+                    "filename": filename,
+                    "file_size": file_size,
+                    "minio_path": minio_path,
+                    "classification_context": classification_context,
+                    "language": language,
+                    "status": "PENDING",
+                    "created_at": datetime.utcnow().isoformat(),
+                },
+                ttl=86400,
+            )
+
+            kafka_event = {
+                "event_type": "DOCUMENT_INGESTION",
+                "ingestion_id": ingestion_id,
+                "document_id": document_id,
+                "version": version,
+                "tenant_id": tenant_id,
+                "minio_path": minio_path,
+                "filename": filename,
+                "file_size": file_size,
+                "classification_context": classification_context,
+                "language": language,
+                "litellm_proxy_url": litellm_proxy_url,
+                "litellm_team_id": litellm_team_id,
+                "litellm_team_key": litellm_team_key,
+                "embedding_model": embedding_model,
+                "chunking_strategy": chunking_strategy,
+                "trace_id": trace_id,
+                "source_id": source_id,
+                "metadata": metadata or {},
+                "timestamp": datetime.utcnow().isoformat(),
+                "status": "PENDING",
+                "retry_count": 0,
+                "presigned_url": presigned_url_info.url if presigned_url_info else None,
+                "presigned_url_expires_at": presigned_url_info.expires_at.isoformat()
+                if presigned_url_info
+                else None,
+            }
+
+            presigned_url_response = None
+            if presigned_url_info:
+                presigned_url_response = PresignedUrlResponse(
+                    presigned_url=presigned_url_info.url,
+                    url_expires_at=presigned_url_info.expires_at.isoformat(),
+                    url_expires_in_seconds=presigned_url_expiry_minutes * 60,
+                    bucket=bucket,
+                    object_name=minio_path,
+                    file_size=file_size,
+                    content_type=upload_file.content_type or "application/octet-stream",
+                )
+
+            return {
+                "success": True,
+                "document": DocumentInfo(
+                    document_id=document_id,
+                    filename=filename,
+                    file_size=file_size,
+                    status=IngestionStatus.PENDING,
+                    version=version,
+                    is_latest=True,
+                    minio_path=minio_path,
+                    kafka_published=False,
+                    presigned_url_info=presigned_url_response,
+                ),
+                "kafka_event": kafka_event,
+                "upload_metric": upload_metric,
+            }
+
+        except Exception as e:
+            logger.error(f"❌ Failed to process file {filename}: {e}", exc_info=True)
+            return {
+                "success": False,
+                "document": DocumentInfo(
+                    document_id=temp_document_id,
+                    filename=filename,
+                    file_size=file_size,
+                    status=IngestionStatus.FAILED,
+                    version=batch_version,
+                    is_latest=False,
+                    minio_path="",
+                    kafka_published=False,
+                    error_message=str(e),
+                ),
+                "kafka_event": None,
+                "upload_metric": {
+                    "filename": filename,
+                    "file_size_bytes": file_size,
+                    "object_name": minio_path,
+                    "upload_started_at": None,
+                    "upload_ended_at": None,
+                    "upload_elapsed_ms": None,
+                    "status": "FAILED",
+                    "error": str(e),
+                },
+            }
+
+    async def _get_upload_file_size(self, upload_file: UploadFile) -> int:
+        """Get file size without loading the entire file into memory."""
+        file_size = getattr(upload_file, "size", None)
+        if file_size is not None:
+            return int(file_size)
+
+        loop = asyncio.get_running_loop()
+        return await loop.run_in_executor(
+            None, self._get_stream_size_and_rewind, upload_file.file
+        )
+
+    def _get_stream_size_and_rewind(self, file_stream: BinaryIO) -> int:
+        """Compute stream size by seek/tell and rewind to the start."""
+        current_position = file_stream.tell()
+        file_stream.seek(0, os.SEEK_END)
+        file_size = file_stream.tell()
+        file_stream.seek(0)
+        if current_position != 0:
+            file_stream.seek(0)
+        return int(file_size)
+
+    def _resolve_part_size(self, file_size: int) -> int:
+        """Pick a stable multipart part size and avoid tiny tail-part overhead."""
+        min_s3_part_size = 5 * 1024 * 1024
+        if file_size <= min_s3_part_size:
+            return min_s3_part_size
+
+        configured_part_size = max(min_s3_part_size, self.multipart_part_size_bytes)
+        target_part_size = max(
+            min_s3_part_size,
+            math.ceil(file_size / self.multipart_target_parts),
+        )
+
+        # Choose the larger chunk to reduce number of multipart requests.
+        part_size = max(configured_part_size, target_part_size)
+
+        # Guarantee true multipart for files above threshold (part_size must be < file_size).
+        if part_size >= file_size:
+            part_size = max(min_s3_part_size, file_size - 1)
+
+        return part_size
+
+    async def _sample_upload_resources(
+        self, stop_event: asyncio.Event
+    ) -> dict[str, Any]:
+        """Sample process RSS and CPU usage while uploads are running."""
+        if psutil is None:
+            logger.warning("⚠️ psutil not installed, upload resource sampling disabled")
+            return {
+                "enabled": False,
+                "reason": "psutil-not-installed",
+            }
+
+        process = psutil.Process(os.getpid())
+        cpu_samples: list[float] = []
+        rss_samples_mb: list[float] = []
+        process.cpu_percent(interval=None)
+
+        while not stop_event.is_set():
+            rss_mb = round(process.memory_info().rss / (1024 * 1024), 2)
+            cpu_percent = round(process.cpu_percent(interval=None), 2)
+            rss_samples_mb.append(rss_mb)
+            cpu_samples.append(cpu_percent)
+            await asyncio.sleep(self.resource_sample_interval_seconds)
+
+        avg_cpu_percent = round(sum(cpu_samples) / len(cpu_samples), 2) if cpu_samples else 0.0
+        peak_cpu_percent = max(cpu_samples) if cpu_samples else 0.0
+        avg_rss_mb = round(sum(rss_samples_mb) / len(rss_samples_mb), 2) if rss_samples_mb else 0.0
+        peak_rss_mb = max(rss_samples_mb) if rss_samples_mb else 0.0
+
+        return {
+            "enabled": True,
+            "samples": len(cpu_samples),
+            "avg_cpu_percent": avg_cpu_percent,
+            "peak_cpu_percent": peak_cpu_percent,
+            "avg_rss_mb": avg_rss_mb,
+            "peak_rss_mb": peak_rss_mb,
+        }
+
+    async def _upload_to_minio_stream(
+        self,
+        bucket: str,
+        object_name: str,
+        file_stream: BinaryIO,
+        file_size: int,
+        content_type: str,
+        part_size: int | None = None,
     ) -> bool:
         """
-        Upload file to MinIO
+        Upload file stream to MinIO.
 
         Args:
             bucket: Bucket name
             object_name: Object path
-            file_content: File content as bytes
+            file_stream: File stream object
+            file_size: Size in bytes
             content_type: MIME type
+            part_size: Multipart part size in bytes when enabled
 
         Returns:
             bool: Success status
         """
-        try:
-            file_stream = io.BytesIO(file_content)
+        upload_start_utc = datetime.utcnow()
+        upload_start = time.perf_counter()
 
-            # Run synchronous MinIO operation in executor to avoid blocking
+        try:
+
             loop = asyncio.get_running_loop()
-            success = await loop.run_in_executor(
-                None,
-                lambda: self.minio.upload_document(
+
+            def _upload() -> bool:
+                file_stream.seek(0)
+                return self.minio.upload_document(
                     bucket=bucket,
                     object_name=object_name,
                     file_data=file_stream,
-                    file_size=len(file_content),
+                    file_size=file_size,
                     content_type=content_type,
-                ),
-            )
+                    part_size=part_size,
+                )
+                
+            success = await loop.run_in_executor(None, _upload)
+            
 
             return success
 
