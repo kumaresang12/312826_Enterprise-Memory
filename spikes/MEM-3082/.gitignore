@@ -1,9 +1,0 @@
-# Environment variables - contains sensitive credentials
-.env
-
-# Docker volumes
-neo4j_data/
-neo4j_logs/
-
-# Benchmark results may contain environment-specific data
-results/
