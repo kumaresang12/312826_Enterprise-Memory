@@ -7,6 +7,11 @@ import logging
 from datetime import datetime
 from typing import Any
 
+from src.reinvention_ai_enterprise_memory.core.adapters import (
+    get_kafka_producer,
+    get_redis_adapter,
+)
+
 from .ingestion_orchestrator import IngestionOrchestrator
 
 logger = logging.getLogger(__name__)
@@ -17,6 +22,16 @@ class BatchIngestionOrchestrator(IngestionOrchestrator):
     Extends IngestionOrchestrator with batch-specific methods
     Optimized for processing multiple documents concurrently
     """
+
+    def __init__(self):
+        """
+        Initialize only the dependencies required by batch upload API.
+
+        Batch ingestion endpoint should not hard-fail when Milvus is unavailable,
+        because embeddings are processed asynchronously by Kafka consumers.
+        """
+        self.kafka_producer = get_kafka_producer()
+        self.redis = get_redis_adapter()
 
     def emit_batch_ingestion_events(self, events: list[dict[str, Any]]) -> dict[str, Any]:
         """

@@ -141,7 +141,8 @@ class MinIOAdapter:
         object_name: str,
         file_data: BinaryIO,
         file_size: int,
-        content_type: Optional[str] = None
+        content_type: Optional[str] = None,
+        part_size: Optional[int] = None,
     ) -> bool:
         """
         Upload document to MinIO
@@ -152,6 +153,7 @@ class MinIOAdapter:
             file_data: File data stream
             file_size: File size in bytes
             content_type: MIME type
+            part_size: Multipart part size in bytes for large files
             
         Returns:
             Success status
@@ -161,15 +163,24 @@ class MinIOAdapter:
                 content_type, _ = mimetypes.guess_type(object_name)
                 content_type = content_type or 'application/octet-stream'
             
+            put_kwargs = {
+                "content_type": content_type,
+            }
+            if part_size:
+                put_kwargs["part_size"] = part_size
+
             self._client.put_object(
                 bucket,
                 object_name,
                 file_data,
                 file_size,
-                content_type=content_type
+                **put_kwargs,
             )
             
-            logger.info(f"Document uploaded: {bucket}/{object_name} ({file_size} bytes)")
+            logger.info(
+                f"Document uploaded: {bucket}/{object_name} ({file_size} bytes), "
+                f"multipart={'enabled' if part_size else 'disabled'}, part_size={part_size}"
+            )
             return True
             
         except S3Error as e:
