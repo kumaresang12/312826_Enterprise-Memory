@@ -66,7 +66,7 @@ class BatchIngestionService:
             2, int(os.getenv("MULTIPART_TARGET_PARTS", "2"))
         )
         self.upload_resource_sampling_enabled = (
-            os.getenv("UPLOAD_RESOURCE_SAMPLING_ENABLED", "false").lower() == "true"
+            os.getenv("UPLOAD_RESOURCE_SAMPLING_ENABLED", "true").lower() == "true"
         )
         self.upload_timing_prints_enabled = (
             os.getenv("UPLOAD_TIMING_PRINTS_ENABLED", "false").lower() == "true"
