@@ -24,7 +24,7 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: "Target environment for deployment"
+        description: "Target environment for Deployment"
         required: true
         type: choice
         options:
@@ -34,6 +34,7 @@ on:
           - demo01
           - uat01
           - perf01
+          - demo02
         default: "devops11"
 
       deploy:
