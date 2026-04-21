@@ -234,7 +234,6 @@ def run_arc_pipeline(
 
     # ── Step 7: Package Result ──
     step7_start = time.time()
-    elapsed_ms = (time.time() - start_time) * 1000
 
     arc_entities = [
         ArcEntity(
@@ -254,6 +253,8 @@ def run_arc_pipeline(
 
     step7_ms = (time.time() - step7_start) * 1000
     step_latencies["step7_package_result"] = round(step7_ms, 1)
+
+    elapsed_ms = (time.time() - start_time) * 1000
 
     pipeline_metadata = PipelineMetadata(
         query_optimization=optimization_status,

@@ -640,7 +640,7 @@ class MilvusAdapter:
             results = collection.search(
                 data=[query_embedding],
                 anns_field="dense_vector",
-                param={"metric_type": "IP", "ef": 64},
+                param={"metric_type": "IP", "params": {"ef": 64}},
                 limit=limit,
                 expr=expr,
                 output_fields=output_fields
