@@ -189,6 +189,81 @@ class MilvusBM25SearchAdapter:
             "output_fields": output_fields,
         }
 
+    def _fetch_embeddings_for_results(
+        self, 
+        collection_name: str, 
+        results: list[dict[str, Any]], 
+        dense_field: str = "dense_vector"
+    ) -> list[dict[str, Any]]:
+        """
+        Fetch embeddings for search results using Collection.query().
+        Required because MilvusClient.search() doesn't return vector fields.
+        
+        Args:
+            collection_name: Milvus collection name
+            results: List of search results (must have 'id' field)
+            dense_field: Name of the dense vector field
+            
+        Returns:
+            Results with 'embedding' field populated
+        """
+        if not results:
+            return results
+        
+        # Get IDs of all results
+        ids = [r.get("id") for r in results if r.get("id") is not None]
+        if not ids:
+            logger.warning("No valid IDs found in results - cannot fetch embeddings")
+            return results
+        
+        try:
+            # Fetch only dense_vector field for these IDs using Collection.query()
+            collection = Collection(name=collection_name)
+            collection.load()
+            
+            # Build expression for ID filtering
+            # Format IDs properly for the expression
+            id_list_str = str(ids)
+            expr = f"id in {id_list_str}"
+            
+            logger.info(
+                f"Fetching embeddings for {len(ids)} chunks from {collection_name} "
+                f"(field: {dense_field})"
+            )
+            
+            query_results = collection.query(
+                expr=expr, 
+                output_fields=["id", dense_field]
+            )
+            
+            # Build ID -> embedding map
+            embedding_map = {}
+            embeddings_found = 0
+            for r in query_results:
+                emb = r.get(dense_field)
+                if emb is not None:
+                    embedding_map[r["id"]] = emb
+                    embeddings_found += 1
+            
+            logger.info(
+                f"Successfully fetched {embeddings_found}/{len(ids)} embeddings "
+                f"for semantic deduplication"
+            )
+            
+            # Merge embeddings into results
+            for result in results:
+                result["embedding"] = embedding_map.get(result.get("id"))
+            
+            return results
+            
+        except Exception as e:
+            logger.error(
+                f"Failed to fetch embeddings for {collection_name}: {e}",
+                exc_info=True
+            )
+            # Return results without embeddings rather than failing
+            return results
+
     def _normalize_rows(self, results: Any, id_field: str, text_field: str, dense_field: str = "dense_vector") -> list[dict[str, Any]]:
         hits = results[0] if results and len(results) > 0 else []
 
@@ -210,7 +285,7 @@ class MilvusBM25SearchAdapter:
                     "document_id": entity.get("document_id", metadata.get("document_id")),
                     "version": entity.get("version", metadata.get("version", 0)),
                     "score": float(doc.get("distance", 0.0) or 0.0),
-                    "embedding": entity.get(dense_field),  # Include embedding for deduplication
+                    "embedding": entity.get(dense_field),  # Will be None for MilvusClient - fetched separately
                 }
             )
         return rows
@@ -343,7 +418,19 @@ class MilvusBM25SearchAdapter:
                     **hybrid_kwargs,
                 )
 
-        return self._normalize_rows(results, id_field=id_field, text_field=text_field, dense_field=dense_field)
+        # Normalize results first
+        normalized_results = self._normalize_rows(results, id_field=id_field, text_field=text_field, dense_field=dense_field)
+        
+        # For dense and hybrid modes, fetch embeddings separately
+        # (MilvusClient doesn't return vector fields in search results)
+        if mode in {"dense", "hybrid"}:
+            normalized_results = self._fetch_embeddings_for_results(
+                collection_name=collection_name,
+                results=normalized_results,
+                dense_field=dense_field
+            )
+        
+        return normalized_results
 
     def search_bm25(
         self,
@@ -596,6 +683,7 @@ class MilvusBM25SearchAdapter:
                         "topic_id": metadata.get("topic_id"),
                         "version": int(row.get("version", metadata.get("version", 1)) or 1),
                         "source_id": metadata.get("source_id"),
+                        "embedding": row.get("embedding"),  # Include embedding for deduplication
                     }
                 )
 
