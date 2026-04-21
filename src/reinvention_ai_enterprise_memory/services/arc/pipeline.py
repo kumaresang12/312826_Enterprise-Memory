@@ -37,7 +37,9 @@ from src.reinvention_ai_enterprise_memory.services.arc.companion_loader import (
     load_companion,
     enforce_budget,
     build_companion_summary,
-    COMPANION_BUDGET_CHARS,
+    COMPANION_BUDGET_TOKENS,
+    _trim_assets_for_synthesis,
+    _count_tokens,
 )
 from src.reinvention_ai_enterprise_memory.utils.retrieval_utils import (
     build_chunk_result,
@@ -206,7 +208,15 @@ def run_arc_pipeline(
     # Enforce budget
     selected_entities = enforce_budget(selected_entities)
 
-    companion_budget_chars = sum(
+    companion_synthesis_tokens = sum(
+        _count_tokens(json.dumps(
+            _trim_assets_for_synthesis(e.companion_data, e.entity_type),
+            ensure_ascii=False,
+        ))
+        for e in selected_entities
+        if e.companion_data
+    )
+    companion_full_chars = sum(
         len(json.dumps(e.companion_data, ensure_ascii=False))
         for e in selected_entities
         if e.companion_data
@@ -214,18 +224,27 @@ def run_arc_pipeline(
     step5_ms = (time.time() - step5_start) * 1000
     step_latencies["step5_companion_loading"] = round(step5_ms, 1)
     logger.info(
-        "ARC Step 5 complete — companion data loaded (%d chars / %d limit), latency=%.1fms",
-        companion_budget_chars,
-        COMPANION_BUDGET_CHARS,
+        "ARC Step 5 complete — %d entities loaded, "
+        "synthesis=%d tokens / %d limit, full=%d chars, latency=%.1fms",
+        len([e for e in selected_entities if e.companion_data]),
+        companion_synthesis_tokens,
+        COMPANION_BUDGET_TOKENS,
+        companion_full_chars,
         step5_ms,
     )
 
     # ── Step 6: Build companion_summary per entity ──
+    # Uses synthesis-trimmed companion (lean assets) so the summary matches
+    # what survived budget enforcement.  Full companion_data is preserved
+    # on the entity for IH entity normalisation.
     step6_start = time.time()
     for entity in selected_entities:
         if entity.companion_data:
+            synthesis_data = _trim_assets_for_synthesis(
+                entity.companion_data, entity.entity_type
+            )
             entity.companion_summary = build_companion_summary(
-                entity.entity_type, entity.companion_data
+                entity.entity_type, synthesis_data
             )
 
     step6_ms = (time.time() - step6_start) * 1000
@@ -261,8 +280,8 @@ def run_arc_pipeline(
         entity_selection=entity_selection_status,
         selected_sections=requested_sections,
         total_candidates=total_candidates,
-        companion_budget_chars=companion_budget_chars,
-        companion_budget_limit=COMPANION_BUDGET_CHARS,
+        companion_budget_chars=companion_synthesis_tokens,
+        companion_budget_limit=COMPANION_BUDGET_TOKENS,
         latency_ms=round(elapsed_ms, 1),
         step_latencies_ms=step_latencies,
     )
@@ -385,7 +404,7 @@ def _build_empty_result(
             selected_sections=None,
             total_candidates=total_candidates,
             companion_budget_chars=0,
-            companion_budget_limit=COMPANION_BUDGET_CHARS,
+            companion_budget_limit=COMPANION_BUDGET_TOKENS,
             latency_ms=round(elapsed_ms, 1),
             step_latencies_ms=step_latencies,
         ),
