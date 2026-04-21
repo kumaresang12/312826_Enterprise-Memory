@@ -268,8 +268,8 @@ services:
         condition: service_healthy
       postgres:
         condition: service_healthy
-      litellm:
-        condition: service_healthy
+      # litellm:
+      #   condition: service_healthy
       milvus:
         condition: service_healthy
       kafka:
@@ -355,8 +355,8 @@ services:
         condition: service_healthy
       postgres:
         condition: service_healthy
-      litellm:
-        condition: service_healthy
+      # litellm:
+      #   condition: service_healthy
       milvus:
         condition: service_healthy
     env_file:
