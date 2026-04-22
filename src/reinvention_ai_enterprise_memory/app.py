@@ -964,6 +964,8 @@ async def retrieve_documents(
 
         # ── ARC Enriched Retrieval Pipeline ──
         if request.arc_retrieval:
+            import time as _time
+            arc_start_time = _time.time()
             logger.info("ARC retrieval enabled — routing to ARC pipeline")
 
             arc_collection_name = resolve_collection_name(
@@ -992,13 +994,25 @@ async def retrieve_documents(
             logger.info("ARC cache key: %s", arc_cache_key[:100])
 
             # Cache lookup
+            arc_cache_lookup_start = _time.time()
             cached_arc_result = arc_cache_service.get(arc_cache_key)
+            arc_cache_lookup_ms = (_time.time() - arc_cache_lookup_start) * 1000
             if cached_arc_result is not None:
-                logger.info("ARC cache hit for query: %s", search_query[:50])
+                arc_total_ms = (_time.time() - arc_start_time) * 1000
+                logger.info(
+                    "ARC cache hit for query: %s — cache_lookup=%.1fms, total=%.1fms",
+                    search_query[:50],
+                    arc_cache_lookup_ms,
+                    arc_total_ms,
+                )
                 return RetrievalResponse(**cached_arc_result)
 
-            logger.info("ARC cache miss — running full ARC pipeline")
+            logger.info(
+                "ARC cache miss — cache_lookup=%.1fms, running full ARC pipeline",
+                arc_cache_lookup_ms,
+            )
 
+            arc_pipeline_start = _time.time()
             arc_result = run_arc_pipeline(
                 search_query=search_query,
                 chunk_limit=request.chunk_limit,
@@ -1013,6 +1027,8 @@ async def retrieve_documents(
                 skip_query_optimization=request.skip_query_optimization,
                 requested_sections=request.requested_sections,
             )
+            arc_pipeline_ms = (_time.time() - arc_pipeline_start) * 1000
+            logger.info("ARC pipeline execution completed — latency=%.1fms", arc_pipeline_ms)
 
             arc_response = RetrievalResponse(
                 search_query=search_query,
@@ -1032,12 +1048,25 @@ async def retrieve_documents(
             )
 
             # Cache the ARC result
+            arc_cache_store_start = _time.time()
+            arc_cache_store_ms = 0.0
             try:
                 arc_cache_data = arc_response.model_dump()
                 arc_cache_service.set(arc_cache_key, arc_cache_data)
-                logger.info("ARC result cached successfully")
+                arc_cache_store_ms = (_time.time() - arc_cache_store_start) * 1000
+                logger.info("ARC result cached successfully — cache_store=%.1fms", arc_cache_store_ms)
             except Exception as cache_err:
-                logger.warning("Failed to cache ARC result: %s", cache_err)
+                arc_cache_store_ms = (_time.time() - arc_cache_store_start) * 1000
+                logger.warning("Failed to cache ARC result (%.1fms): %s", arc_cache_store_ms, cache_err)
+
+            arc_total_ms = (_time.time() - arc_start_time) * 1000
+            logger.info(
+                "ARC retrieval complete — total=%.1fms (cache_lookup=%.1fms, pipeline=%.1fms, cache_store=%.1fms)",
+                arc_total_ms,
+                arc_cache_lookup_ms,
+                arc_pipeline_ms,
+                arc_cache_store_ms,
+            )
 
             return arc_response
 

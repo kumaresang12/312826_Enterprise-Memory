@@ -285,8 +285,11 @@ class MilvusAdapter:
             # Create index on dense vector field
             index_params = {
                 "metric_type": "IP",
-                "index_type": "FLAT",
-                "params": {}
+                "index_type": "HNSW",
+                "params": {
+                    "M": 16,
+                    "efConstruction": 256
+                }
             }
             collection.create_index(
                 field_name="dense_vector",
@@ -637,7 +640,7 @@ class MilvusAdapter:
             results = collection.search(
                 data=[query_embedding],
                 anns_field="dense_vector",
-                param={"metric_type": "IP", "nprobe": 10},
+                param={"metric_type": "IP", "params": {"ef": 64}},
                 limit=limit,
                 expr=expr,
                 output_fields=output_fields

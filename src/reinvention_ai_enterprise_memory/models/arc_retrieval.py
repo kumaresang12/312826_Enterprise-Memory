@@ -55,3 +55,7 @@ class PipelineMetadata(BaseModel):
     latency_ms: float = Field(
         description="Total pipeline time in milliseconds",
     )
+    step_latencies_ms: dict[str, float] | None = Field(
+        default=None,
+        description="Per-step latency breakdown in milliseconds",
+    )
