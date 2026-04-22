@@ -14,11 +14,23 @@ import logging
 import os
 from pathlib import Path
 
+import tiktoken
+
 logger = logging.getLogger(__name__)
+
+# Encoder initialised once at module load for token-based budget enforcement.
+# cl100k_base is compatible with Claude and GPT-4 tokenisers.
+_enc = tiktoken.get_encoding("cl100k_base")
 
 # Base fields always included (exempt from section filtering)
 SOLUTION_BASE_FIELDS = {"name", "slug", "uid", "deep_link"}
 ASSET_BASE_FIELDS = {"name", "slug", "em_slug"}
+
+# Fields retained per asset when trimming for synthesis budget.
+# build_companion_summary only reads name, is_featured, and category from assets.
+# Full per-asset details (catalog_links, contacts, client_stories, etc.) are only
+# used by IH's entity normaliser for UI rendering, not by the synthesis LLM.
+ASSET_SYNTHESIS_FIELDS = {"name", "is_featured", "category"}
 
 # Default configuration
 DEFAULT_COMPANION_DATA_DIR = os.path.join(
@@ -27,7 +39,7 @@ DEFAULT_COMPANION_DATA_DIR = os.path.join(
     "arc",
 )
 COMPANION_DATA_DIR = os.getenv("ARC_COMPANION_DATA_DIR", DEFAULT_COMPANION_DATA_DIR)
-COMPANION_BUDGET_CHARS = int(os.getenv("ARC_COMPANION_BUDGET_CHARS", "40000"))
+COMPANION_BUDGET_TOKENS = int(os.getenv("ARC_COMPANION_BUDGET_TOKENS", "15000"))
 ASSETS_TRUNCATE_LIMIT = int(os.getenv("ARC_ASSETS_TRUNCATE_LIMIT", "15"))
 
 # Slug index for asset em_slug lookups (built once at first use)
@@ -187,35 +199,72 @@ def _truncate_assets(assets: list, limit: int | None = None) -> list:
     return combined[:limit]
 
 
+def _trim_assets_for_synthesis(companion_data: dict, entity_type: str) -> dict:
+    """Create a lean copy of companion data for synthesis budget calculation.
+
+    For solution companions, the ``assets`` array is trimmed to only the fields
+    that ``build_companion_summary`` reads (name, is_featured, category).  This
+    reduces the average solution companion from ~25K chars to ~2.6K chars,
+    allowing ~15 entities to fit within the budget instead of ~1.
+
+    The original companion_data is not modified — the caller should use this
+    copy for budget calculations and ``build_companion_summary``, while
+    preserving the full companion_data for IH entity normalisation.
+
+    Asset companions are returned unchanged (already small, avg ~3K chars).
+    """
+    if entity_type != "solution" or "assets" not in companion_data:
+        return companion_data
+
+    trimmed = dict(companion_data)
+    trimmed["assets"] = [
+        {k: v for k, v in asset.items() if k in ASSET_SYNTHESIS_FIELDS}
+        for asset in companion_data["assets"]
+    ]
+    return trimmed
+
+
+def _count_tokens(text: str) -> int:
+    """Count tokens using cl100k_base encoding (Claude/GPT-4 compatible)."""
+    return len(_enc.encode(text))
+
+
 def enforce_budget(
     entities: list,
-    budget_chars: int | None = None,
+    budget_tokens: int | None = None,
 ) -> list:
     """Enforce companion data budget across all selected entities.
 
-    When total companion data exceeds the budget:
+    Uses token-based budgeting against synthesis-trimmed companion data so that:
+    - Budget reflects actual LLM context consumption (not JSON structural overhead)
+    - Per-asset detail fields (catalog_links, contacts, client_stories) — which
+      are only used by IH entity normalisation — do not count against the budget
+
+    When total synthesis tokens exceed the budget:
     1. Reduce the lowest-priority entity (last in list) to base fields only
     2. If still over budget, remove that entity entirely
     3. Repeat until under budget or only one entity remains
 
     Args:
         entities: List of Entity objects with companion_data populated.
-        budget_chars: Max total characters. Defaults to COMPANION_BUDGET_CHARS.
+        budget_tokens: Max total tokens. Defaults to COMPANION_BUDGET_TOKENS.
 
     Returns:
         Entities list (modified in place) after budget enforcement.
     """
-    if budget_chars is None:
-        budget_chars = COMPANION_BUDGET_CHARS
+    if budget_tokens is None:
+        budget_tokens = COMPANION_BUDGET_TOKENS
 
-    def _total_chars() -> int:
-        return sum(
-            len(json.dumps(e.companion_data, ensure_ascii=False))
-            for e in entities
-            if e.companion_data
-        )
+    def _synthesis_tokens(entity) -> int:
+        if not entity.companion_data:
+            return 0
+        trimmed = _trim_assets_for_synthesis(entity.companion_data, entity.entity_type)
+        return _count_tokens(json.dumps(trimmed, ensure_ascii=False))
 
-    while _total_chars() > budget_chars and len(entities) > 1:
+    def _total_tokens() -> int:
+        return sum(_synthesis_tokens(e) for e in entities)
+
+    while _total_tokens() > budget_tokens and len(entities) > 1:
         last = entities[-1]
 
         if last.companion_data:
@@ -227,7 +276,7 @@ def enforce_budget(
 
             if reduced != last.companion_data:
                 last.companion_data = reduced
-                if _total_chars() <= budget_chars:
+                if _total_tokens() <= budget_tokens:
                     break
 
         # Still over budget: remove the entity entirely
