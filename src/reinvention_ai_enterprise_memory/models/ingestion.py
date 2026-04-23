@@ -93,7 +93,7 @@ class DocumentInfo(BaseModel):
             data.pop("source_id", None)
         if data.get("collection_name") is None:
             data.pop("collection_name", None)
-        if data.get("minio_path") is None:
+        if not data.get("minio_path"):  # Remove if None or empty string
             data.pop("minio_path", None)
         if data.get("chunks_count") is None:
             data.pop("chunks_count", None)
@@ -231,7 +231,7 @@ class IngestionStatusResponse(BaseModel):
 
     @model_serializer(mode="wrap")
     def _serialize(self, handler):
-        """Omit fields from the response when they are None or empty."""
+        """Omit fields from the response when they are None or empty. Filter documents with null minio_path."""
         data = handler(self)
         if data.get("source_id") is None:
             data.pop("source_id", None)
