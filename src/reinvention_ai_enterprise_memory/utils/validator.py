@@ -48,12 +48,12 @@ class InputValidator:
     ]
 
     # SQL injection patterns to block
-    SQL_INJECTION_PATTERNS = [
-        r"(\bOR\b|\bAND\b).*[=<>]",
-        r"(;|--|\|\||\/\*|\*\/)",
-        r"(\bDROP\b|\bDELETE\b|\bUPDATE\b|\bINSERT\b|\bEXEC\b|\bUNION\b)",
-        r"(xp_|sp_|0x[0-9a-f]+)",
-    ]
+    # SQL_INJECTION_PATTERNS = [
+    #     r"(\bOR\b|\bAND\b).*[=<>]",
+    #     r"(;|--|\|\||\/\*|\*\/)",
+    #     r"(\bDROP\b|\bDELETE\b|\bUPDATE\b|\bINSERT\b|\bEXEC\b|\bUNION\b)",
+    #     r"(xp_|sp_|0x[0-9a-f]+)",
+    # ]
 
     # File validation configuration
     ALLOWED_FILE_EXTENSIONS = {
@@ -124,7 +124,7 @@ class InputValidator:
             )
 
         # Check for SQL injection patterns
-        InputValidator._check_sql_injection(tenant_id, "tenant-id")
+        # InputValidator._check_sql_injection(tenant_id, "tenant-id")
 
         return tenant_id
 
@@ -164,7 +164,7 @@ class InputValidator:
                 detail=f"classification-context '{classification_context}' not supported. Valid contexts: {', '.join(InputValidator.VALID_CLASSIFICATION_CONTEXTS)}",
             )
 
-        InputValidator._check_sql_injection(classification_context, "classification-context")
+        # InputValidator._check_sql_injection(classification_context, "classification-context")
 
         return classification_context
 
@@ -293,7 +293,6 @@ class InputValidator:
 
         # Check for SQL injection patterns
         cleaned_query = search_query.strip()
-        InputValidator._check_sql_injection(cleaned_query, "search_query")
 
         return cleaned_query
 
@@ -396,7 +395,7 @@ class InputValidator:
                 detail="source_id can only contain alphanumeric characters, underscores, hyphens, and dots (e.g., RFP-2024, project.alpha, case_123)",
             )
 
-        InputValidator._check_sql_injection(source_id, "source_id")
+        # InputValidator._check_sql_injection(source_id, "source_id")
 
         return source_id
 
@@ -434,7 +433,7 @@ class InputValidator:
             )
 
         # Check for SQL injection patterns
-        InputValidator._check_sql_injection(product_caller, "x-productCaller")
+        # InputValidator._check_sql_injection(product_caller, "x-productCaller")
 
         return product_caller
 
@@ -557,26 +556,6 @@ class InputValidator:
         _, file_ext = os.path.splitext(filename.lower())
         return file_ext
 
-    @staticmethod
-    def _check_sql_injection(value: str, field_name: str) -> None:
-        """
-        Check for SQL injection patterns
-
-        Args:
-            value: Value to check
-            field_name: Field name for error message
-
-        Raises:
-            HTTPException: If SQL injection pattern detected
-        """
-        value_upper = value.upper()
-
-        for pattern in InputValidator.SQL_INJECTION_PATTERNS:
-            if re.search(pattern, value_upper, re.IGNORECASE):
-                raise HTTPException(
-                    status_code=400,
-                    detail=f"Invalid {field_name}: contains prohibited characters or SQL keywords",
-                )
 
     @staticmethod
     def sanitize_for_logging(value: str, max_length: int = 200) -> str:
