@@ -37,7 +37,9 @@ from src.reinvention_ai_enterprise_memory.services.arc.companion_loader import (
     load_companion,
     enforce_budget,
     build_companion_summary,
-    COMPANION_BUDGET_CHARS,
+    COMPANION_BUDGET_TOKENS,
+    _trim_assets_for_synthesis,
+    _count_tokens,
 )
 from src.reinvention_ai_enterprise_memory.utils.retrieval_utils import (
     build_chunk_result,
@@ -82,8 +84,10 @@ def run_arc_pipeline(
     """
     start_time = time.time()
     warnings: list[str] = []
+    step_latencies: dict[str, float] = {}
 
     # ── Step 1: Query Optimization ──
+    step1_start = time.time()
     optimized_query = None
     if skip_query_optimization:
         sub_queries = [search_query]
@@ -105,13 +109,17 @@ def run_arc_pipeline(
             optimization_status = "error_used_original"
             warnings.append("Query optimization failed, used original query")
 
+    step1_ms = (time.time() - step1_start) * 1000
+    step_latencies["step1_query_optimization"] = round(step1_ms, 1)
     logger.info(
-        "ARC Step 1 complete — status=%s, sub_queries=%d",
+        "ARC Step 1 complete — status=%s, sub_queries=%d, latency=%.1fms",
         optimization_status,
         len(sub_queries),
+        step1_ms,
     )
 
     # ── Step 2: Vector Retrieval (batch embed + parallel search) ──
+    step2_start = time.time()
     all_chunks, chunk_dedup = _retrieve_chunks(
         sub_queries=sub_queries,
         chunk_limit=chunk_limit,
@@ -121,28 +129,36 @@ def run_arc_pipeline(
         collection_name=collection_name,
     )
 
-    logger.info("ARC Step 2 complete — %d unique chunks retrieved", len(all_chunks))
+    step2_ms = (time.time() - step2_start) * 1000
+    step_latencies["step2_vector_retrieval"] = round(step2_ms, 1)
+    logger.info("ARC Step 2 complete — %d unique chunks retrieved, latency=%.1fms", len(all_chunks), step2_ms)
 
     if not all_chunks:
         # No chunks found — return empty result
         elapsed_ms = (time.time() - start_time) * 1000
         return _build_empty_result(
-            optimization_status, optimized_query, elapsed_ms, warnings
+            optimization_status, optimized_query, elapsed_ms, warnings,
+            step_latencies=step_latencies,
         )
 
     # ── Step 3: Entity Identification ──
+    step3_start = time.time()
     candidates = identify_entities(all_chunks)
     total_candidates = len(candidates)
-    logger.info("ARC Step 3 complete — %d candidate entities identified", total_candidates)
+    step3_ms = (time.time() - step3_start) * 1000
+    step_latencies["step3_entity_identification"] = round(step3_ms, 1)
+    logger.info("ARC Step 3 complete — %d candidate entities identified, latency=%.1fms", total_candidates, step3_ms)
 
     if not candidates:
         elapsed_ms = (time.time() - start_time) * 1000
         return _build_empty_result(
             optimization_status, optimized_query, elapsed_ms, warnings,
             total_candidates=0,
+            step_latencies=step_latencies,
         )
 
     # ── Step 4: LLM Entity Selection ──
+    step4_start = time.time()
     try:
         selected_slugs = select_entities_llm(
             query=search_query,
@@ -167,13 +183,17 @@ def run_arc_pipeline(
         entity_selection_status = "score_based_fallback"
         warnings.append("No matching entities after LLM selection, used top-3 by score")
 
+    step4_ms = (time.time() - step4_start) * 1000
+    step_latencies["step4_entity_selection"] = round(step4_ms, 1)
     logger.info(
-        "ARC Step 4 complete — %d entities selected (method=%s)",
+        "ARC Step 4 complete — %d entities selected (method=%s), latency=%.1fms",
         len(selected_entities),
         entity_selection_status,
+        step4_ms,
     )
 
     # ── Step 5: Companion Loading + Budget Enforcement ──
+    step5_start = time.time()
     for entity in selected_entities:
         companion = load_companion(
             slug=entity.slug,
@@ -188,28 +208,51 @@ def run_arc_pipeline(
     # Enforce budget
     selected_entities = enforce_budget(selected_entities)
 
-    companion_budget_chars = sum(
+    companion_synthesis_tokens = sum(
+        _count_tokens(json.dumps(
+            _trim_assets_for_synthesis(e.companion_data, e.entity_type),
+            ensure_ascii=False,
+        ))
+        for e in selected_entities
+        if e.companion_data
+    )
+    companion_full_chars = sum(
         len(json.dumps(e.companion_data, ensure_ascii=False))
         for e in selected_entities
         if e.companion_data
     )
+    step5_ms = (time.time() - step5_start) * 1000
+    step_latencies["step5_companion_loading"] = round(step5_ms, 1)
     logger.info(
-        "ARC Step 5 complete — companion data loaded (%d chars / %d limit)",
-        companion_budget_chars,
-        COMPANION_BUDGET_CHARS,
+        "ARC Step 5 complete — %d entities loaded, "
+        "synthesis=%d tokens / %d limit, full=%d chars, latency=%.1fms",
+        len([e for e in selected_entities if e.companion_data]),
+        companion_synthesis_tokens,
+        COMPANION_BUDGET_TOKENS,
+        companion_full_chars,
+        step5_ms,
     )
 
     # ── Step 6: Build companion_summary per entity ──
+    # Uses synthesis-trimmed companion (lean assets) so the summary matches
+    # what survived budget enforcement.  Full companion_data is preserved
+    # on the entity for IH entity normalisation.
+    step6_start = time.time()
     for entity in selected_entities:
         if entity.companion_data:
+            synthesis_data = _trim_assets_for_synthesis(
+                entity.companion_data, entity.entity_type
+            )
             entity.companion_summary = build_companion_summary(
-                entity.entity_type, entity.companion_data
+                entity.entity_type, synthesis_data
             )
 
-    logger.info("ARC Step 6 complete — companion summaries built")
+    step6_ms = (time.time() - step6_start) * 1000
+    step_latencies["step6_companion_summary"] = round(step6_ms, 1)
+    logger.info("ARC Step 6 complete — companion summaries built, latency=%.1fms", step6_ms)
 
     # ── Step 7: Package Result ──
-    elapsed_ms = (time.time() - start_time) * 1000
+    step7_start = time.time()
 
     arc_entities = [
         ArcEntity(
@@ -224,21 +267,36 @@ def run_arc_pipeline(
         for e in selected_entities
     ]
 
+    # Build ChunkResult objects from raw chunk dicts
+    chunk_results = [build_chunk_result(chunk, score_key="score") for chunk in all_chunks]
+
+    step7_ms = (time.time() - step7_start) * 1000
+    step_latencies["step7_package_result"] = round(step7_ms, 1)
+
+    elapsed_ms = (time.time() - start_time) * 1000
+
     pipeline_metadata = PipelineMetadata(
         query_optimization=optimization_status,
         optimized_query=optimized_query,
         entity_selection=entity_selection_status,
         selected_sections=requested_sections,
         total_candidates=total_candidates,
-        companion_budget_chars=companion_budget_chars,
-        companion_budget_limit=COMPANION_BUDGET_CHARS,
+        companion_budget_chars=companion_synthesis_tokens,
+        companion_budget_limit=COMPANION_BUDGET_TOKENS,
         latency_ms=round(elapsed_ms, 1),
+        step_latencies_ms=step_latencies,
     )
 
-    # Build ChunkResult objects from raw chunk dicts
-    chunk_results = [build_chunk_result(chunk, score_key="score") for chunk in all_chunks]
-
-    logger.info("ARC pipeline complete — %d entities, %d chunks, %.1fms", len(arc_entities), len(chunk_results), elapsed_ms)
+    logger.info(
+        "ARC Step 7 complete — packaging done, latency=%.1fms", step7_ms
+    )
+    logger.info(
+        "ARC pipeline complete — %d entities, %d chunks, %.1fms | Step latencies: %s",
+        len(arc_entities),
+        len(chunk_results),
+        elapsed_ms,
+        ", ".join(f"{k}={v}ms" for k, v in step_latencies.items()),
+    )
 
     return {
         "entities": arc_entities,
@@ -334,6 +392,7 @@ def _build_empty_result(
     elapsed_ms: float,
     warnings: list[str],
     total_candidates: int = 0,
+    step_latencies: dict[str, float] | None = None,
 ) -> dict:
     """Build an empty ARC pipeline result."""
     return {
@@ -346,8 +405,9 @@ def _build_empty_result(
             selected_sections=None,
             total_candidates=total_candidates,
             companion_budget_chars=0,
-            companion_budget_limit=COMPANION_BUDGET_CHARS,
+            companion_budget_limit=COMPANION_BUDGET_TOKENS,
             latency_ms=round(elapsed_ms, 1),
+            step_latencies_ms=step_latencies,
         ),
         "warnings": warnings,
     }
