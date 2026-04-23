@@ -1,0 +1,49 @@
+{
+  "name": "Intelligent Controls Testing Advisor (ICTA)",
+  "slug": "intelligent-controls-testing-advisor-icta",
+  "em_slug": "intelligent-controls-testing-advisor-icta",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ai.ops.accenture.com",
+        "url": "https://ai.ops.accenture.com/ICTA_Demo/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_6578c34j"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/72eec301-8a99-4b72-8a8c-85b8062ebb6c",
+    "additional_docs": "https://www.figma.com/proto/t6RDz4Zkcvmp4dcSSlxAyR/2024-SS-Risk-%26-Compliance-Demo-Refresh?page-id=2%3A15&node-id=4331-174768&viewport=2167%2C-340%2C0.02&t=5mFqYSe3vuJyhSBv-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=302%3A19401&hide-ui=1"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Ensure 100% regulatory compliance with a controls testing framework that aligns processes with laws and standards. Continuous monitoring and audits help mitigate risks, avoid penalties, and foster accountability, transparency, and stakeholder trust.",
+    "Improve efficiency by 15% with automation, document digitization, and OCR for streamlined data extraction and reduced manual tasks. Automated comparisons and speech-to-text conversions enhance control testing and call analysis, boosting accuracy and quick corrective actions.",
+    "Achieve 10-15% cost savings with automation and AI-driven efficiencies. Automated control assessments cut labor costs, while OCR, AI, and NLP boost data extraction and productivity. Speech-to-text and faster control failure detection reduce risks and operational costs."
+  ],
+  "description": {
+    "description": "ICTA helps automate the control testing process for business and IT controls in the call monitoring services by:_x000D_\na.  Leveraging OCR technology to extract information from multiple documents to compare and verify information as part of the controls testing_x000D_\nb.  Uses speech-to-text and NLP to extract information from calls to identify failures of controls.  This is accomplished by diarizing the calls for easy reference.  Calls with a higher probability of failure are prioritized_x000D_\nc. Contributes to moving away from the current standard of sample testing and toward population testing",
+    "short_description": "Intelligent Control Testing Advisor (ICTA) is an AI solution that helps automate the control testing process for business & IT controls in Data Engineering/Manipulation , Document Validation/Verification or Call Monitoring services area.",
+    "use_case": "<p><span style=\"color:#A100FF;\">Client challenge</span></p><p><span style=\"color:black;\">Going through multiple documents and listening to calls for controls testing process is a time-consuming process with high chances of manual error.</span></p><p>&nbsp;</p><p><span style=\"color:#A100FF;\">Ideal solution</span></p><p><span style=\"color:black;\">Create an OCR &amp; NLP-based algorithm to automate and prioritize controls testing process for financial institutions that are required to validate information across documents or listen to calls and establish if controls are being followed. The solution also provides case prioritization based on failure probability, so that cases with a high failure probability are worked on first.</span></p>"
+  },
+  "contacts": {
+    "owner": "lalitha.satheesh@accenture.com",
+    "poc": "ankita.a.sachan@accenture.com;jhilam.dutta@accenture.com;sajitha.mc@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "3166af1f-26b4-4d3b-8f32-2a02f424599c"
+  }
+}

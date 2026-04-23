@@ -1,0 +1,49 @@
+{
+  "name": "Technology Operating Model (TOM) Capability Assessment",
+  "slug": "technology-operating-model-tom-capability-assessment",
+  "em_slug": "technology-operating-model-tom-capability-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaakJrdElUakJhOVF1UXhUMnJVSDE5MUFjRW1RS3lEM3hFUUM%3D"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/e713bb61-4d85-495a-b1e8-dd37427398e6 "
+  },
+  "client_stories": [],
+  "benefits": [
+    "Determine how well IT supports strategic objectives—whether technology investments, architectures, and operations are enabling business agility, innovation, and growth.",
+    "Evaluate an organization's current state across various technology domains (e.g., infrastructure, applications, data, cybersecurity, cloud, automation). It benchmarks performance against best practices or industry standards.",
+    "Benchmark against competitors and industry leading practices, providing insight into how the organization stacks up and where differentiation is possible.",
+    "Recommend improvements and produce prioritized roadmap to elevate technology capabilities, identifying short-term wins and long-term transformation initiatives across people, process, and technology.",
+    "Identify where capabilities are underperforming or outdated, including skills, governance, platforms, and integration issues that hinder performance."
+  ],
+  "description": {
+    "description": "o\tIt is an Accenture-owned, automated Technology Operating Model capability diagnostic that focuses on how capabilities are deployed, executed, measured, and improved. _x000D_\no\tIt delivers a current state assessment, target state mapping, and gap analysis, which will help companies identify priority improvements to address their current weaknesses_x000D_\no\tIt leverages information on industry benchmarks and competitive positioning to provide direction_x000D_\no\tIt assesses both objective maturity and perception to identify communication and change management needs_x000D_\no\tIt is rolled out through a combination of online surveys and interviews to collect data from a broad group of respondents_x000D_\n",
+    "short_description": "This is an Accenture-owned, automated Technology Operating Model capability diagnostic that focuses on how capabilities are deployed, executed, measured, and improved",
+    "use_case": "An Accenture-owned Technology capability diagnostic that will differentiate TS&A’s client engagements: Delivers a current state assessment, target state mapping and gap analysis which will help companies identify priority improvements to address their current weaknesses."
+  },
+  "contacts": {
+    "owner": "michael.j.mcnulty@accenture.com",
+    "poc": "alison.edmonds@accenture.com;david.fabish@accenture.com;yiannos.theodoridis@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "digital-core-transformation-for-high-tech",
+    "payments-transformation",
+    "technology-led-transformation",
+    "transaction-advisory"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "5d9d7de5-9baf-4878-a903-47791ca5307c"
+  }
+}

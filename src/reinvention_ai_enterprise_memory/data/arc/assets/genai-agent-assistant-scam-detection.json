@@ -1,0 +1,43 @@
+{
+  "name": "GenAI agent assistant - Scam detection",
+  "slug": "genai-agent-assistant-scam-detection",
+  "em_slug": "genai-agent-assistant-scam-detection",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "prod-hera-demo-fraud-prevention.azurewebsites.net",
+        "url": "https://prod-hera-demo-fraud-prevention.azurewebsites.net/"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Estimated scam reduction",
+    "Estimated operational savings of 20%"
+  ],
+  "description": {
+    "description": "A GenAI solution POC to be used to intervene in the payment journey on potential scams to have a human like conversation to understand the reasons for payment and highlight risks",
+    "short_description": "A GenAI solution POC to be used to intervene in the payment journey on potential scams to have a human like conversation to understand the reasons for payment and highlight risks",
+    "use_case": "<p>Retail or Corporate transaction for a customer who is making a high risk transaction&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "darren.harrison@accenture.com",
+    "poc": "vikesh.thakrar@accenture.com",
+    "sponsor": "heather.d.adams"
+  },
+  "solutions": [
+    "payments-transformation",
+    "risk-compliance"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "541e1909-1ea9-4268-a329-5027d902063a"
+  }
+}

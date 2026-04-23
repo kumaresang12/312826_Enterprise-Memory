@@ -1,0 +1,54 @@
+{
+  "name": "Enterprise Technology Blueprint for Natural Resources",
+  "slug": "enterprise-technology-blueprint-for-natural-resources",
+  "em_slug": "enterprise-technology-blueprint-for-natural-resources",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/3e7c4cb1-c615-469c-8ca1-85525a9f724d"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/e787f438-0f56-4808-8800-0e3f6e900c57"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhances delivery quality and certainty through the use of standard frameworks developed and refined with latest research materials and from recent client engagements as practitioners gets a set of information at one place",
+    "Enhances sales & delivery team knowledge and support practitioners in building the skills in enterprise architecture which can help in technology transformation within industries and functions",
+    "Supports client conversation and helps in demand generation & sales by providing industry/function and technical insights highlighting technology trends impacting the clients and how enterprise architecture approach can support technology transformation"
+  ],
+  "description": {
+    "description": "Technology Strategy & Advisory and Natural Resources Industry practices have jointly developed a new Natural Resources Enterprise Technology Blueprint Asset - the asset combines Accenture's enterprise architecture expertise which can be helpful to Metals and Mining clients. The Enterprise technology blueprint provides valuable insights into the Natural Resources industry context, technology trends, architectural capabilities and application landscape along with guiding principles which serve as input for a future state reference architecture for clients. The natural resources industry is undergoing a significant transformation driven by technological advancements, environmental concerns, and evolving regulatory landscapes. This blueprint provides a comprehensive framework for leveraging technology to address industry challenges, enhance operational efficiency, and drive sustainability.",
+    "short_description": "Enterprise Technology Blueprint for Natural Resources highlights industry context, challenges, technology trends, enterprise architecture approach with architecture framework, guiding principles with ecosystem overlay for Metals and Mining.",
+    "use_case": "<p>Enhances delivery quality and certainty through the use of standard frameworks developed and refined from Accenture experience.</p>"
+  },
+  "contacts": {
+    "owner": "andrew.g.long@accenture.com",
+    "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "mining-enterprise-transformation-on-sap-technologies",
+    "operational-technology-reinvention-for-mining",
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Enterprise Technology Blueprints (ETB)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "e366acf7-8561-42b7-973a-d943569f5197"
+  }
+}

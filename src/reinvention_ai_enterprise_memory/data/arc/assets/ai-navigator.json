@@ -1,0 +1,46 @@
+{
+  "name": "AI Navigator",
+  "slug": "ai-navigator",
+  "em_slug": "ai-navigator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ainavigator.accenture.com",
+        "url": "https://ainavigator.accenture.com"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Data-Driven Intelligence - _x000D_\nCognitive Brain enables seamless AI integration by organizing and indexing data for smarter, faster decision-making.",
+    "Accelerated Deployment & Cost Efficiency - _x000D_\nUtilize pre-built assets and templates to fast-track Gen AI implementation, reducing time-to-market and lowering development costs.",
+    "Strategic Business & Ecosystem Alignment - _x000D_\n_x000D_\nLeverage industry-specific insights, function-level transformation guidance, and a collaborative partner ecosystem to drive tailored, scalable Gen AI innovation.",
+    "Responsible & Compliant AI - _x000D_\nEnsure ethical AI use with a robust governance framework that promotes transparency, regulatory compliance and accountability."
+  ],
+  "description": {
+    "description": "The Studio and the Platform together provide a comprehensive foundation for enterprise Gen AI transformation—The Studio offers tailored Industry and Functional Narratives to help clients visualize and shape how Gen AI can unlock value across Industries and business functions, while the Platform delivers a robust suite of foundational capabilities, including pre-built assets, core Gen AI technologies, rich data assets, AI governance frameworks, and features like Cognitive Brain, Switchboard  enabling organizations to accelerate adoption, drive innovation and scale Gen AI solutions effectively.",
+    "short_description": "AI Navigator is Accenture’s GenAI platform driving enterprise transformation. The Studio is an interactive space to build value cases, while the Platform provides deployable, production-ready assets to scale and accelerate GenAI across organizations.",
+    "use_case": "<ul><li>Self-Service Support</li><li>Quick access to Internal Knowledge Base</li><li>Competitive Intelligence</li><li>Personalized &nbsp;Recommendations</li></ul>"
+  },
+  "contacts": {
+    "owner": "amar.bafna@accenture.com",
+    "poc": "abhijith.y.k@accenture.com;dharmesh.r.patel@accenture.com;manas.s.shah@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "advanced-ai",
+    "ai-led-insurance-transformation-for-underwriting",
+    "talent-transformation"
+  ],
+  "metadata": {
+    "platform": "AI Navigator",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "bfe165f0-a9a5-4bc9-8f6d-6840756b7023"
+  }
+}

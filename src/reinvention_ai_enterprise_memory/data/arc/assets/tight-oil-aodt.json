@@ -1,0 +1,43 @@
+{
+  "name": "Tight Oil AODT",
+  "slug": "tight-oil-aodt",
+  "em_slug": "tight-oil-aodt",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_cm0v67ba"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/84ee6837-da71-49a6-9156-0865243b1c3f"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Multi-dimensional Analysis & visibility at asset, terminal & well level granularity facilitates Asset level Decision making and Operation Planning.",
+    "Accenture’s ‘Tight Oil AODT’ solution can help optimize gross margin and production by 20-30%."
+  ],
+  "description": {
+    "description": "The solution offers scenario-based robust optimization for maximized margin, maximized production and optimized balance of both margin and production. This helps in predicting changes at various stages of production/ processing/storage & various dimensions such as emission , production & finances._x000D_\n_x000D_\nInsights, forecasts and recommended local targets are provided for better alignment with enterprise goals ._x000D_\n_x000D_\nIt helps in Strategizing Operational  planning by providing global optimal operational line ups across hierarchy ,  detailed view on Production Efficiency, determination of contribution margin for each well and identify vulnerable wells_x000D_\n_x000D_\nOther features include , providing optimal logistics for waste water management , regulatory compliances, route planning while managing risk._x000D_\n_x000D_\n",
+    "short_description": "‘Tight Oil AODT’ solution uses AI -ML powered optimization engines which links commercial targets &  operating constraints to optimize operating plan.",
+    "use_case": "1. Internal and external pressure to reduce cost of supply and operating costs, and proactively manage sustainability_x000D_\n2. Client was data rich, but lacked visibility into OpEx spend_x000D_\n3. Sought to create an instantaneous optimization and decision-making engine to maximize margin"
+  },
+  "contacts": {
+    "owner": "pallavi.narayan@accenture.com",
+    "poc": "jainik.jain@accenture.com;omran.basit.shaik@accenture.com;vishwa.bhatt@accenture.com",
+    "sponsor": "muqsit.ashraf"
+  },
+  "solutions": [
+    "connect-and-optimize-operations-for-energy"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "fe933069-bc13-42ee-9fbe-fb7d65599558"
+  }
+}

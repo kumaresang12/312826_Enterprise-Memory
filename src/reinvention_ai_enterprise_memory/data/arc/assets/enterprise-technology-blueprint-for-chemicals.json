@@ -1,0 +1,61 @@
+{
+  "name": "Enterprise Technology Blueprint for Chemicals",
+  "slug": "enterprise-technology-blueprint-for-chemicals",
+  "em_slug": "enterprise-technology-blueprint-for-chemicals",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/groups/me/reports/8620c26d-5726-495a-b061-6daac1167c62/ReportSection?experience=power-bi"
+      },
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/groups/me/reports/c08cf602-a0f5-46db-8d7d-f2f062135122/ReportSectiond492c21d32bb9e408a3f?experience=power-bi"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/846c5d7e-cfff-4410-9fab-b42073902983"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_myxzrylh"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhances delivery quality and certainty through the use of standard frameworks developed and refined with latest research materials and from recent client engagements as practitioners gets a set of information at one place",
+    "Supports client conversation and helps in demand generation & sales by providing industry/function and technical insights highlighting technology trends impacting the clients and how enterprise architecture approach can support technology transformation",
+    "Enhances sales & delivery team knowledge and support practitioners in building the skills in enterprise architecture which can help in technology transformation within industries and functions"
+  ],
+  "description": {
+    "description": "Technology Strategy & Advisory and Chemicals Industry practices have jointly developed the Chemicals Enterprise Technology Blueprint Asset, combining Accenture's enterprise architecture expertise to support Chemicals clients. This blueprint provides valuable insights into the Chemicals industry context, technology trends, architectural capabilities, and application landscapes, along with guiding principles that serve as inputs for a future state reference architecture. The Chemicals industry is undergoing a significant transformation driven by the need for sustainability, digitalization, and adapting to changing market dynamics, including the shift towards circular economy models and the integration of advanced technologies such as AI and IoT. This blueprint offer a comprehensive framework for leveraging technology to address industry challenges, enhance operational efficiency, and drive sustainability, enabling Chemicals clients to stay competitive in a rapidly evolving market.",
+    "short_description": "Enterprise Technology Blueprint for Chemicals gives the industry context,  latest challenges and technology trends, enterprise architecture approach with architecture framework, guiding principles with ecosystem partner overlay for Chemicals industry",
+    "use_case": "<ul><li>Capture latest technology thought leadership in Chemical Enterprise Architecture</li><li>Demonstrate Accenture’s Chemical Enterprise Architecture expertise&nbsp; during Client conversations</li><li>Map leading applications / software in the industry for each business function to Level 4 capability</li><li><span style=\"color:black;\">Position Accenture leadership to client as per Gartner or equivalent magic quadrants</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "andrew.g.long@accenture.com",
+    "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cloud-strategy-design",
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Enterprise Technology Blueprints (ETB)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "63d96fd3-4504-4f2b-b723-0e423316f992"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "SubK Financial Dashboard",
+  "slug": "subk-financial-dashboard",
+  "em_slug": "subk-financial-dashboard",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/reportEmbed?reportId=724cbdc1-19f4-4024-ab1b-0c280b64f6be&autoAuth=true&ctid=e0793d39-0939-496d-b129-198edd916feb"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_g36r5r79?st=0&ed=382"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/b2689eb4-b424-4277-9906-3d66ca3f8a07"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduced Cycle Time",
+    "Improved Reporting Accuracy",
+    "Efficiency- Improved Internal Subk PO Monitoring and Tracking"
+  ],
+  "description": {
+    "description": "Subcontractor Financial Results Dashboard is a Digitized dashboard enabling Subk efficiency metrics, actual trends and detailed breakdown by components like Internal, External & Consolidated Entity. _x000D_\n_x000D_\nThe Objective of the asset is as follows:-_x000D_\n-PBI solution will bring standardization and actionable insights_x000D_\n-Automation to reduce the cycle time and making the process scalable without increasing manual effort_x000D_\n-Automate the manual tasks and brings visibility and control on communication to stakeholders_x000D_\n_x000D_\nDigitized Subcontractor report (PBI) with ability to deep dive on internal subcontractor spend by WBSE along with key KPIs: YoY/ Sequential growth, % to Revenue with enhanced visuals and ability to see MTD/QTD/YTD information with ease._x000D_\nThis solution helped client as follows:_x000D_\n-Improved Internal Subk  PO monitoring and tracking_x000D_\n-Reduced cycle time, Effort optimization, Improved accuracy, Proactive alerts, Actioned status MIS",
+    "short_description": "Subcontractor Financial Results Dashboard is a Digitized dashboard enabling Subk efficiency metrics, actual trends and detailed breakdown by components like Internal, External & Consolidated Entity. _x000D_\n",
+    "use_case": "<p>This can be applicable for actuals cost analysis, budgeting, trend analysis, management reporting and commentary.</p>"
+  },
+  "contacts": {
+    "owner": "priyankar.bhowal@accenture.com",
+    "poc": "govind.lohia@accenture.com;sathish.a.rajan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "fb8368c5-911f-47fc-a488-315df8a9d76e"
+  }
+}

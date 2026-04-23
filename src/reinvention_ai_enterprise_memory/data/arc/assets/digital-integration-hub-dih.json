@@ -1,0 +1,45 @@
+{
+  "name": "Digital Integration Hub (DIH)",
+  "slug": "digital-integration-hub-dih",
+  "em_slug": "digital-integration-hub-dih",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/playlist/dedicated/379593742/1_6mw1nx4u/1_5soh925a"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/25f0b4c0-b715-4f40-93ae-beeb8d7bebd3",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/f19f8157-b73a-416f-939e-551fa8591418"
+  },
+  "client_stories": [],
+  "benefits": [
+    "CENTRALIZED DATA GOVERNANCE ​:_x000D_\nEnsures data accuracy & integrity. _x000D_\nMinimizes enterprise data redundancy​. _x000D_\nImproves data consistency​.",
+    "ANALYTICS ACCELERATORS​ : _x000D_\nPowers analytics and reporting efforts, by leveraging real time data from pre –built canonical data models​.",
+    "EMERGING INDUSTRY DATA​ : _x000D_\nResolves the industry’s challenges of demand for sustainability and transparency from all stakeholder groups​.",
+    "COST & TIME SAVINGS​ : _x000D_\nOptimizes the cost with reduced no. of Integrations and compressed transformation timeline​.",
+    "DIH CORE DATA MODELS​ : _x000D_\nEnables compressed Supply Chain transformation through re-usability​. _x000D_\nAccelerates integration efforts by 40-70%, leveraging reusable interfaces and standard data models​."
+  ],
+  "description": {
+    "description": "DIH for Bllue Yonder : _x000D_\nDIH (Digital Integration Hub) is a plug & play integration platform between SAP & BY  solutions for Inbound & Outbound data flow. DIH extracts data from SAP, applies the data cleansing rules and transforms data into the industrial canonical model that is consumable by BY PDC for further processing by the traditional or cognitive solutions. Extraction, cleansing and transformation rules are configurable in DIH using a sophisticated UI. The exposed data will be as per BY DMR and hence the pre-configured rules need not undergo the changes except for the client specific requirements. _x000D_\n_x000D_\nDIH framework is pre-configured & tested for BY Demand (Demand, D360, CDP) & Supply solutions (ESP, IO) and can be extended for other solutions through configuration & testing. _x000D_\n_x000D_\nDIH for Kinaxis : _x000D_\nEvery Kinaxis implementation requires data integration to power the supply chain platform with source data. As a leading system Integrator of Kinaxis, Accenture has packaged decades of Kinaxis data integration expertise into a cloud native, configurable Digital Integration Hub to accelerate the implementation and reduce the maintenance complexity of an evolving data landscape. _x000D_\n_x000D_\nDigital Integration Hub (DIH) can accelerate Kinaxis implementation, reduce overall effort, and improve the ability to monitor and manage integrations in production.",
+    "short_description": "Compressed Transformation of Digital Transformations with ready to plug Integration hub for Inbound & Outbound Data Flow between ERP (SAP) and Blue Yonder or Kinaxis​ systems.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sathappan.narayanan@accenture.com",
+    "poc": "c.jagadesh@accenture.com;jan.mohamed@accenture.com;mohan.palaniappan@accenture.com;prabha.kumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "9a7b272c-5167-4547-9032-1a8d22457256"
+  }
+}

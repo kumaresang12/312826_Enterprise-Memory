@@ -16,11 +16,13 @@ class DocumentType(Enum):
     DOC = "doc"
     XLSX = "xlsx"
     XLS = "xls"
+    CSV = "csv"
     PPTX = "pptx"
     PPT = "ppt"
     HTML = "html"
     IMAGE = "image"
     TEXT = "text"
+    BPMN = "bpmn"
     UNKNOWN = "unknown"
 
 
@@ -58,6 +60,7 @@ class DocumentTypeDetector:
         'xls': DocumentType.XLS,
         'xlsm': DocumentType.XLSX,
         'xlsb': DocumentType.XLSX,
+        'csv': DocumentType.CSV,
         
         # PowerPoint presentations
         'pptx': DocumentType.PPTX,
@@ -66,6 +69,9 @@ class DocumentTypeDetector:
         # Web documents
         'html': DocumentType.HTML,
         'htm': DocumentType.HTML,
+        
+        # Business process diagrams
+        'bpmn': DocumentType.BPMN,
         
         # Images
         'png': DocumentType.IMAGE,
@@ -207,7 +213,7 @@ class DocumentTypeDetector:
             return ContentFormat.IMAGE_ONLY
         
         # Spreadsheets are structured data
-        if doc_type in (DocumentType.XLSX, DocumentType.XLS):
+        if doc_type in (DocumentType.XLSX, DocumentType.XLS, DocumentType.CSV):
             return ContentFormat.STRUCTURED_DATA
         
         # For other formats, we'll detect during parsing
@@ -314,8 +320,12 @@ class DocumentTypeDetector:
         if doc_type == DocumentType.HTML:
             return 'html'
         
-        # Excel files
-        if doc_type in (DocumentType.XLSX, DocumentType.XLS):
+        # BPMN process diagrams
+        if doc_type == DocumentType.BPMN:
+            return 'bpmn'
+        
+        # Excel and CSV files
+        if doc_type in (DocumentType.XLSX, DocumentType.XLS, DocumentType.CSV):
             return 'excel'
         
         # Mixed content PDFs - use multimodal parser
@@ -338,9 +348,9 @@ class DocumentTypeDetector:
             Dictionary mapping categories to supported extensions
         """
         return {
-            'text_documents': ['pdf', 'docx', 'doc', 'txt', 'html', 'htm'],
+            'text_documents': ['pdf', 'docx', 'doc', 'txt', 'html', 'htm', 'bpmn'],
             'presentations': ['pptx', 'ppt'],
-            'spreadsheets': ['xlsx', 'xls', 'xlsm', 'xlsb'],
+            'spreadsheets': ['xlsx', 'xls', 'xlsm', 'xlsb', 'csv'],
             'images': ['png', 'jpg', 'jpeg', 'tiff', 'tif', 'bmp', 'gif', 'webp'],
             'scanned_documents': ['pdf (scanned)', 'tiff', 'tif'],
         }

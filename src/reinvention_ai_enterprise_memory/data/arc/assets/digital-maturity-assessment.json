@@ -1,0 +1,53 @@
+{
+  "name": "Digital Maturity Assessment",
+  "slug": "digital-maturity-assessment",
+  "em_slug": "digital-maturity-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1FRc3ZQa0JLcFZ1UXk3bUF2R2hqSGE5SktQSG8zdk44V0E="
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_xwvp8nzt"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/8ea445a9-a96a-4c5e-8e62-29dea95c2744"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Can be leveraged as a conversation starter, to prioritize investments and to complete digital strategy engagements"
+  ],
+  "description": {
+    "description": "Digital Maturity Assessment benchmarks your client's engineering, manufacturing and supply chain digital capabilities maturity, level of investment and expected returns against a global panel of 900 companies. It's a great input for high-level analysis to inform digital transformation journey discussions, proposals or end to end digital strategies. _x000D_\n_x000D_\nAdded value for our clients: _x000D_\nAssessing the digital maturity across various dimensions is both time-intensive and complex. Considering all these dimensions for benchmarking purposes with the market can be challenging. In addition, a self-assessment only allows for a limited degree of comparison with major industries and competitors. ",
+    "short_description": "The Digital Maturity Assessment is part of the Industry X and Supply Chain & Ops suite of assessments and can be leveraged as a conversation starter, to prioritize investments and to complete digital strategy engagements.",
+    "use_case": "The asset is a diagnostic for an organization's overall digital capabilities. It can act as a conversation starter for digital strategy diagnostics, roadmap, sales conversations etc."
+  },
+  "contacts": {
+    "owner": "gregor.koziol@accenture.com",
+    "poc": "a.predian@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "customer-centric-supply-chain-ccsc",
+    "customer-centric-supply-chain-ccsc-for-retail",
+    "digital-production-and-operations",
+    "intelligent-asset-management",
+    "manufacturing-reinvention-for-industrials",
+    "supply-network-redesign-for-high-tech"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "15af4663-b583-425a-b442-e116a0d06adc"
+  }
+}

@@ -1,0 +1,1015 @@
+{
+  "slug": "risk-compliance",
+  "name": "Risk & Compliance",
+  "uid": "b26bb73f-8de2-44db-9af8-f246318c26b7",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/b26bb73f-8de2-44db-9af8-f246318c26b7/preview-briefcase?mode=reader",
+  "last_modified": "2025-05-08",
+  "journey_title": "Digital Risk & Compliance for Banking Asset-led Journey",
+  "industries": [
+    "Aerospace & Defense",
+    "Automotive",
+    "Banking",
+    "Capital Markets",
+    "Comms & Media",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Energy",
+    "Health",
+    "High Tech",
+    "Insurance",
+    "Life Sciences",
+    "Public Service",
+    "Utilities"
+  ],
+  "services": [
+    "Consulting",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Controls (Enabler)",
+    "Data & AI (Enabler)",
+    "Enterprise Risk and Resilience",
+    "Financial Risk",
+    "Regulatory & Compliance"
+  ],
+  "experts": [
+    "khushboo.acharya@accenture.com",
+    "jay.barrymore@accenture.com",
+    "cristina.sutu@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/b26bb73f-8de2-44db-9af8-f246318c26b7/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 24,
+    "by_category": {
+      "Solution Specific Assets": 22,
+      "Delivery Platforms": 2
+    },
+    "genai_count": 11,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "TPRM Tool",
+      "uid": "0929a595-bd06-4b5b-aea0-365c4db18fd9",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Risk and Resilience"
+      ],
+      "links": {
+        "Demo URL": "https://ts.accenture.com/sites/TPRM2022-NEW/_layouts/15/stream.aspx?id=%2Fsites%2FTPRM2022%2DNEW%2FShared%20Documents%2FGeneral%2FTPRM%20team%20%2D%20General%2F04%2E%20TPRM%202024%2F0%2E2%20Registrazione%20video%20DEMO%2FRegistrazione%20DEMO%20ACN%2FRegistrazione%202024%2D05%2D24%20151221%2Emp4&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E05338341%2D1263%2D4de1%2D9be7%2D4c1d2c69e3e3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture-it-demo.appiancloud.com",
+            "url": "https://accenture-it-demo.appiancloud.com/suite/sites/generic-risk-management"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:v:/s/TPRM2022-NEW/EQ5RCBEyj6RPvNJ5vqlCYJ8B-4-dW__-Wr1fr_KUafeFew?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D&e=NEQfkV"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "francesco.ariani@accenture.com",
+        "poc": "arianna.moretti@accenture.com;chiara.gambone@accenture.com;elisa.barile@accenture.com;marisa.saporito@accenture.com;michele.romani@accenture.com;patrick.perchinunno@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Gen AI Control Simplification",
+      "uid": "0f1d0b9a-4649-485e-985e-9037da82a1d4",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Controls (Enabler)"
+      ],
+      "links": {
+        "HERA Marketplace Demo": "https://prod-hera-policy-controls-compliance.azurewebsites.net/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "prod-hera-policy-controls-compliance.azurewebsites.net",
+            "url": "https://prod-hera-policy-controls-compliance.azurewebsites.net"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "prod-hera-policy-controls-compliance.azurewebsites.net",
+            "url": "https://prod-hera-policy-controls-compliance.azurewebsites.net"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "m.shahidinejad@accenture.com",
+        "poc": null,
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Financial Crime Analytic & Self-BI platform",
+      "uid": "1763a409-dd32-4bb3-af4e-b5dd39e25bac",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Regulatory & Compliance"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture.palantirfoundry.com",
+            "url": "https://accenture.palantirfoundry.com/workspace/carbon/ri.carbon.main.workspace.dc745c4a-d131-4765-b9bc-b5d2982a0128/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "accenture.palantirfoundry.com",
+            "url": "https://accenture.palantirfoundry.com/workspace/carbon/ri.carbon.main.workspace.dc745c4a-d131-4765-b9bc-b5d2982a0128/home"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "g.sdraffa@accenture.com",
+        "poc": "a.di.girolamo@accenture.com;heather.d.adams@accenture.com;vikesh.thakrar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Third Party Fraud Analytic platform",
+      "uid": "182b2f33-8832-441c-8e65-50234eb105d1",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Risk and Resilience"
+      ],
+      "links": {
+        "Demo URL": "https://proj-404b.metered-swe.accentureanalytics.com/app/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "proj-404b.metered-swe.accentureanalytics.com",
+            "url": "https://proj-404b.metered-swe.accentureanalytics.com/app/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "proj-404b.metered-swe.accentureanalytics.com",
+            "url": "https://proj-404b.metered-swe.accentureanalytics.com/app/"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "luigi.andrea.de.nale@accenture.com",
+        "poc": "vikesh.thakrar@accenture.com",
+        "sponsor": "heather.d.adams"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Climate.MAP",
+      "uid": "3477a7a9-0beb-4f5b-9b64-8cf87d78f40d",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Risk and Resilience"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/1b220b30-f0ad-4155-abc8-229a76fe7599"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/climate-map/"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1b220b30-f0ad-4155-abc8-229a76fe7599"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "vrushali.gaud@accenture.com",
+        "poc": "abhishek.ch@accenture.com;kenneth.wee@accenture.com;nandini.sachdev@accenture.com;natasha.hausmann@accenture.com;prithika.priyanshi@accenture.com",
+        "sponsor": "jason.dess"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Regulatory Change Platform",
+      "uid": "3f501570-88b3-4e99-89b3-61f25178524a",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": true,
+      "offerings": [
+        "Regulatory & Compliance"
+      ],
+      "links": {
+        "Asset URL": "https://accenturedemo.appiancloud.com/suite/sites/regulation-management/page/my-insights",
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_l8nmus33"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_5amddeup"
+          }
+        ],
+        "microsite": "https://accentureoperations.storied.co/regulatory-change-platform/"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "vanessa.duffy@accenture.com",
+        "poc": "aisha.kafati@accenture.com;amol.deodhar@accenture.com;ananya.brahma@accenture.com;navin.garg@accenture.com;upendra.maganti@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Future of KYC using GenAI",
+      "uid": "4a0b0453-e68e-4d93-8b97-cfdbd3f5c72b",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Regulatory & Compliance"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/1_hah5u7jb"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/11af4ef5-177e-4921-af41-1501beeecbb6"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/b1aa6c05-456a-4749-ad9a-c303fa915d31"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/f808469c-dd75-47f8-be64-382318266a0e"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_4tn6xkel"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_urblqgx3"
+          },
+          {
+            "label": "prod-hera-demo-kyc-2.azurewebsites.net",
+            "url": "https://prod-hera-demo-kyc-2.azurewebsites.net/"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:v:/s/GenAIKYCDemo/EcYC1okfv81LqyoD1WlDGbABMh83O9qUF185_fqL--EPoQ?e=y1yypZ"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_hah5u7jb"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "g.sdraffa@accenture.com",
+        "poc": "annie.y.you@accenture.com;brian.mclernon@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "AMLET",
+      "uid": "53273664-ace5-4cf2-a1ca-19edbfedbff5",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Regulatory & Compliance"
+      ],
+      "links": {
+        "AMLET Expert": "https://mediaexchange.accenture.com/media/t/1_hebd3zrl",
+        "Demo URL": "https://www.figma.com/proto/EJ8UPbRimssHeceKIv9691/AMLET_eng?node-id=2-17526&t=5j0dN7gNbTonMzhC-1&starting-point-node-id=213%3A60634"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "testintranet.secservizi.sec",
+            "url": "https://testintranet.secservizi.sec/amlet/initAml"
+          },
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/EJ8UPbRimssHeceKIv9691/AMLET_eng?node-id=0-7017&t=UQ5yyxjs1r9ftS8y-1&starting-point-node-id=1104%3A42596"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/EJ8UPbRimssHeceKIv9691/AMLET_eng?node-id=0-7017&t=UQ5yyxjs1r9ftS8y-1&starting-point-node-id=1104%3A42596"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:v:/r/sites/DemoCNP/Shared%20Documents/General/Video%20Demo%20Name%20screening%20CNP.mp4?csf=1&web=1&e=gwcCX6",
+        "product_roadmap": "https://ts.accenture.com/:p:/r/sites/Asset-AMLET/Shared%20Documents/General/17%20-%20English%20Value%20Proposition/OLD/Reinvention%20Console/RoadMap_Evolutions_NON%20ELIMINARE.pptx?d=w5dbf0b42d43b4ceab6143a9623bb67db&csf=1&web=1&e=gFjeig",
+        "additional_docs": "https://ts.accenture.com/:p:/s/Asset-AMLET/Edk3x6wSWEFNj_2c-qiJVeAB8sRsyz_a45emavskVjtG9g?e=mIxdRo&CID=06A94EB6-2129-47A5-A27F-A136F0897C95&wdLOR=c72CB2BA2-4BA2-4D33-88D5-8C4BA6825F77"
+      },
+      "client_stories": [
+        {
+          "client_name": "Banca Credito Emiliano S.p.A.",
+          "title": "Credem",
+          "description": "Duration: 24 months_x000D_\nObjectives: Evolve entire AML IT architecture_x000D_\nKey steps: First phase regards AMLET activation to orchestrate different systems in order to support KYC and collect data during on boarding . Second phase focused on Due Diligence and Txm efficiency",
+          "url": ""
+        },
+        {
+          "client_name": "Cassa Depositi e Prestiti S.p.A.",
+          "title": "CDP",
+          "description": "Duration: 12 months_x000D_\nObjectives: Remove obsolete AML application_x000D_\nKey steps: Start up AML services producing a set of detections focusing corporate risk scenarios; progressively extend Amlet functions including external infoprovider, risk profile calculation, TXM",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "giulio.tedeschi@accenture.com",
+        "poc": "giovanni.mercuri@accenture.com;maria.c.malvinni@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "DORA Maturity Control Tower",
+      "uid": "6e00daca-d3db-49bf-8c17-a10ac63a6b0f",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Risk and Resilience"
+      ],
+      "links": {
+        "Power-App DORA Input Forms": "https://apps.powerapps.com/play/e/default-e0793d39-0939-496d-b129-198edd916feb/a/b99352fe-a0c4-429f-a6e3-193a5a1eb348?tenantId=e0793d39-0939-496d-b129-198edd916feb&source=portal"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "apps.powerapps.com",
+            "url": "https://apps.powerapps.com/play/e/default-e0793d39-0939-496d-b129-198edd916feb/a/b99352fe-a0c4-429f-a6e3-193a5a1eb348?tenantId=e0793d39-0939-496d-b129-198edd916feb&source=portal"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "francesco.aurino@accenture.com",
+        "poc": null,
+        "sponsor": "nicasio.muscia"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenAI agent assistant - Scam detection",
+      "uid": "754ad964-c9d2-48fe-929e-8685d0dd01f9",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": true,
+      "offerings": [
+        "Enterprise Risk and Resilience"
+      ],
+      "links": {
+        "Asset URL": "https://prod-hera-demo-fraud-prevention.azurewebsites.net/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "prod-hera-demo-fraud-prevention.azurewebsites.net",
+            "url": "https://prod-hera-demo-fraud-prevention.azurewebsites.net/"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "darren.harrison@accenture.com",
+        "poc": "vikesh.thakrar@accenture.com",
+        "sponsor": "heather.d.adams"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Stress Testing POV for Large Financial Institutions (LFIs) Transition",
+      "uid": "89d7dabb-be6d-4393-8552-5f6b16766e02",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Financial Risk"
+      ],
+      "links": {
+        "Geopolitical Risk Playbook": "https://ts.accenture.com/:p:/s/FinancialRiskManagement/EfyGcbbteQFPvaF7Z5hv9-QBAnjQcuom0TNq2DP-VS2GNg?e=Y9tnAh",
+        "LFI and Stress Testing POV Stage 0 Scenario Design": "https://ts.accenture.com/:p:/s/FinancialRiskManagement/Edd-TvcdmjNLtg64fK4WFLgBhhQ92RrZu0DRslqI1rqqww?e=Dibecj"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:f:/s/FinancialRiskManagement/Erk6CEWUfCBNgFMMpDCE040BxU10JP5cqHb6wbN711VMmg?e=JS4cWP"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:p:/s/FinancialRiskManagement/Edd-TvcdmjNLtg64fK4WFLgBhhQ92RrZu0DRslqI1rqqww?e=Dibecj"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:p:/s/FinancialRiskManagement/EfUnLQxH50lNsNYJDmMy7YEBD_cPKuZsHTuxtmKryJ4m6Q?e=r3cfSK"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:p:/s/FinancialRiskManagement/EfyGcbbteQFPvaF7Z5hv9-QBAnjQcuom0TNq2DP-VS2GNg?e=Y9tnAh"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:u:/s/FinancialRiskManagement/EbOna6ogGWdHugK8RRe9HZUBQmGKstPBx8VoPO1Od0rOJA?e=jO5AWe"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "vivudh.bhatia@accenture.com",
+        "poc": "amir.kumar@accenture.com;nickolas.balsamo@accenture.com;peter.cho@accenture.com",
+        "sponsor": "jeffrey.jamison"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Basel IV Toolkit",
+      "uid": "aaa11d05-58f6-471b-b67c-f9607f921fdb",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Financial Risk"
+      ],
+      "links": {
+        "Asset URL": "https://apps.powerapps.com/play/e/default-e0793d39-0939-496d-b129-198edd916feb/a/d743db5b-5e70-4a16-835a-4158c7dc7307?tenantId=e0793d39-0939-496d-b129-198edd916feb",
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_d815g1ar"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "apps.powerapps.com",
+            "url": "https://apps.powerapps.com/play/e/default-e0793d39-0939-496d-b129-198edd916feb/a/d743db5b-5e70-4a16-835a-4158c7dc7307?tenantId=e0793d39-0939-496d-b129-198edd916feb"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_d815g1ar"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/d8d34614-2808-4571-ab84-b229adfb157c"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "valentina.santori@accenture.com",
+        "poc": "carlo.trigona@accenture.com;mona.kshirsagar@accenture.com",
+        "sponsor": "francesco.mottola"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "RegHUB",
+      "uid": "b244b6da-51d8-44ec-9109-9ecf82d5fea7",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Regulatory & Compliance"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_a7yhgh2d",
+        "RegHUB Web Portal": "https://regulatoryhub.accenture.it/login"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "regulatoryhub.accenture.it",
+            "url": "https://regulatoryhub.accenture.it/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:v:/r/sites/RSManager/Shared%20Documents/General/ACTION%20PLAN%20-%20Aggiornamento%20ARC/VIDEO%20DEMO/202507_Video%20Suite%20completa%20Info-AI-LI-Sanz-Scad-DL-ricerca.mp4?csf=1&web=1&e=PdWePG"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "nicoletta.scano@accenture.com",
+        "poc": "antonio.savino@accenture.com;fernando.monaco@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Data Driven Treasury",
+      "uid": "bc4e7a86-0f6d-4151-a4ab-9837338fcade",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Financial Risk"
+      ],
+      "links": {
+        "Accelerator": "https://ts.accenture.com/:p:/s/FinancialRiskManagement/EWBX4LE7ejFNmsj2pAy_vhUBHCgu1aQhiToC7kOA8rk1ng?e=aguI7Q",
+        "Business Case": "https://ts.accenture.com/:p:/s/FinancialRiskManagement/EZncYWPcBv1MngwPA0QsjVsBnsPHG3ggkCYjNO1gQVU6gw?e=GSTaxd"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:p:/s/FinancialRiskManagement/EWBX4LE7ejFNmsj2pAy_vhUBHCgu1aQhiToC7kOA8rk1ng?e=aguI7Q"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:p:/s/FinancialRiskManagement/EZncYWPcBv1MngwPA0QsjVsBnsPHG3ggkCYjNO1gQVU6gw?e=GSTaxd"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "vivudh.bhatia@accenture.com",
+        "poc": "javier.kuperman@accenture.com;nickolas.balsamo@accenture.com",
+        "sponsor": "jeffrey.jamison"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Fraud Management for Public Funds",
+      "uid": "bd2ac2cd-13dd-4f32-9874-db86635fe2f2",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Risk and Resilience"
+      ],
+      "links": {
+        "Demo URL": "https://proj-404b.metered-swe.accentureanalytics.com/rapid/home-page"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "proj-404b.metered-swe.accentureanalytics.com",
+            "url": "https://proj-404b.metered-swe.accentureanalytics.com/rapid/home-page"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "proj-404b.metered-swe.accentureanalytics.com",
+            "url": "https://proj-404b.metered-swe.accentureanalytics.com/rapid/home-page"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "luigi.andrea.de.nale@accenture.com",
+        "poc": "a.di.girolamo@accenture.com;vikesh.thakrar@accenture.com",
+        "sponsor": "heather.d.adams"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "GenAI FinCrime Transaction Monitoring",
+      "uid": "f1953c36-0778-4d52-9699-145ba89e53ca",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": true,
+      "offerings": [
+        "Regulatory & Compliance"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_8u5c5yvd"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/4c975a52-8336-4542-a21f-5ef3104b9cca"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_41p5nml2"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_8u5c5yvd"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ofafyumo"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_8u5c5yvd"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/s/HERA-FinCrimeProposition/EUoJucqiG2tMlZ-MjBxHww0B-FwqNC2xskDg-WiA2qjP2Q?e=jpMJiZ"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "g.sdraffa@accenture.com",
+        "poc": "annie.y.you@accenture.com;matthew.roderick@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "AI Refinery",
+      "uid": "16ab21d5-7be5-44d7-8e0d-6b1d6ccccf52",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Regulatory & Compliance"
+      ],
+      "links": {
+        "KYC Review Intelligence for Financial Services": "https://airefinery.accenture.com/solutions/kyc-review-intelligence"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "airefinery.accenture.com",
+            "url": "https://airefinery.accenture.com/#/home"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/be7db381-164f-453a-9045-7ba6ecd6479a",
+        "additional_docs": "https://collections.accenture.com/collections/4924b239-78e0-46d5-b6f0-6907c60fed7d"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "radhai.sivaraman@accenture.com",
+        "poc": "betty.n.yu@accenture.com;donna.lewin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture GRC Manager",
+      "uid": "8563e7bb-3016-47a9-9cd7-91eba8a1e333",
+      "category": "Solution Specific Assets",
+      "sub_category": "Financial Services",
+      "is_featured": false,
+      "offerings": [
+        "Regulatory & Compliance",
+        "Enterprise Risk and Resilience",
+        "Controls (Enabler)",
+        "Financial Risk"
+      ],
+      "links": {
+        "Demo URL": "https://myoffice.accenture.com/personal/alex_dillon_accenture_com/_layouts/15/stream.aspx?id=%2Fpersonal%2Falex%5Fdillon%5Faccenture%5Fcom%2FDocuments%2FRecording%2D20241025%5F162530%2Ewebm&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E35ec568d%2Dd52d%2D4ca5%2D9a95%2Db781d243ed40",
+        "Stage 0 Deck": "https://ts.accenture.com/:p:/s/BCS_BCSSoftware/EV1zx-ANRMlElM3m0aCt9R0BL4LMObgxtnneMUStowLXng?e=phaMm8"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_j1io2w5z"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/bc788b29-ac53-41a3-a26c-174f5d84eef6",
+        "product_roadmap": "TBD"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "donna.hendry@accenture.com",
+        "poc": "alex.dillon@accenture.com;aritro.a.sarkar@accenture.com;jemima.ashley@accenture.com;jon.spokes@accenture.com;lee.whitlock@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "N-Tier Supply Chain Resilience",
+      "uid": "23e38b03-8ba2-7135-346f-1acbded85d19",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise Risk and Resilience"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_5zsaw5yz",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/e9d85c4a-b1dd-44d9-99d6-07fde717ed35"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/insight-details/6a88d54c-ecf4-4cf7-ac89-d6f4b1079836"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_5zsaw5yz"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e9d85c4a-b1dd-44d9-99d6-07fde717ed35",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/c1183cdb-1acd-4fcd-b1ac-aa7f5954667c"
+      },
+      "client_stories": [
+        {
+          "client_name": "Auto Major",
+          "title": "Multinational Car Manufacturer - N-Tier SC Visibility and Risk Alert Management",
+          "description": "The Client, like many companies in the automotive industry, was facing severe supply chain disruptions combined with a low level of visibility, impacting the company’s ability to plan and build vehicles.",
+          "url": ""
+        },
+        {
+          "client_name": "High Tech Manufacturer (Automotive)",
+          "title": "High Tech Manufacturer (Automotive) _x000B_- Routing to Resilience",
+          "description": "Tier-1 automotive supplier _x000D_\nSevere shortage of semiconductors_x000D_\nFocus on identifying strategic actions to increase supply chain resilience and help move organization to more pro-active risk management",
+          "url": ""
+        },
+        {
+          "client_name": "Pharma Major",
+          "title": "N-Tier Supplier Discovery with External 3rd  party Data  - pharmaceutical Company",
+          "description": "The Client is one of the worlds largest pharmaceutical company_x000D_\nClient doesn’t have access and visibility across the supplier network beyond T1",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nabuath.ulla.khan@accenture.com",
+        "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;sidd.singh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Regulatory & Compliance",
+        "Enterprise Risk and Resilience",
+        "Controls (Enabler)",
+        "Financial Risk",
+        "Data & AI (Enabler)"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_rh4mn7iy",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Regulatory & Compliance",
+        "Enterprise Risk and Resilience",
+        "Controls (Enabler)",
+        "Financial Risk",
+        "Data & AI (Enabler)"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Regulatory & Compliance",
+        "Enterprise Risk and Resilience",
+        "Controls (Enabler)",
+        "Financial Risk",
+        "Data & AI (Enabler)"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Risk and Compliance",
+      "uid": "859e5f44-0942-4b51-8d8d-2690d22e84ea",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Regulatory & Compliance",
+        "Enterprise Risk and Resilience",
+        "Controls (Enabler)",
+        "Financial Risk",
+        "Data & AI (Enabler)"
+      ],
+      "links": {
+        "Asset URL": "https://in.accenture.com/technologyforoperations/toolsnavigator/caas/intelligent-client-lifecycle-management/",
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_xr8ypdrr",
+        "Product Overview": "https://kxdocuments.accenture.com/contribution/2f103c31-20a2-4c49-ba21-ca42690a1922",
+        "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/517b9703-9747-482f-9b22-4f1aefdb4595",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/cd11d0f8-5640-47d0-b661-56bcec0b8f3e"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/t6RDz4Zkcvmp4dcSSlxAyR/2024-SS-Risk-%26-Compliance-Demo-Refresh?page-id=2%3A15&node-id=1860-79495&viewport=2167%2C-340%2C0.02&t=5mFqYSe3vuJyhSBv-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=302%3A19401&hide-ui=1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/cd11d0f8-5640-47d0-b661-56bcec0b8f3e",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/f234e7b8-9565-4e7f-9505-81f292772435  ",
+        "additional_docs": "https://in.accenture.com/technologyforoperations/toolsnavigator/caas/"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "lalitha.satheesh@accenture.com",
+        "poc": "ankita.a.sachan@accenture.com;peter.ashly@accenture.com;sajitha.mc@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Automation",
+      "uid": "ba1ced48-210e-41ab-90a0-b13f9bb4a7cf",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Regulatory & Compliance"
+      ],
+      "links": {
+        "Asset URL (Tool Naviagtor)": "https://in.accenture.com/technologyforoperations/toolsnavigator/data-digitization/intelligent-digitization-validation-system/",
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_t8g546u2"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/technologyforoperations/delivery-team/tfo-automation-team/"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "prakash.ghatage@accenture.com",
+        "poc": "rbsanthosh.kumar@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

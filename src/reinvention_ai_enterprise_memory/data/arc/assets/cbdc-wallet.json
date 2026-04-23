@@ -1,0 +1,44 @@
+{
+  "name": "CBDC Wallet",
+  "slug": "cbdc-wallet",
+  "em_slug": "cbdc-wallet",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ca0qrhpw"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/a397a81b-f365-4517-a4db-4e7bdc4197f3"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Ready to use infrastructure to expedite time to market for banks",
+    "An enterprise framework for central banks, commercial banks and fintech's to design, build, test and deploy CBDC",
+    "API based architecture to reduce development time by 40-60%"
+  ],
+  "description": {
+    "description": "Release-1: A blockchain based hosted CDBC wallet to enable users store and transact CBDC in a seamless and secure manner, both online and offline via NFC and QR Code. _x000D_\n",
+    "short_description": "The asset is an end-to-end solution for central banks and commercial banks to research, develop, test and pilot Central Bank Digital Currency (CBDC).",
+    "use_case": "<p><span style=\"color:hsl(270,75%,60%);\"><strong>Retail Payments:</strong></span></p><ul><li>Payment with payee generated static QR Code</li><li>Payment with payee generated dynamic QR Code</li><li>Payment with NFC</li><li>Payment with NFC (offline)</li><li>Payment with Alias/Proxy (Mobile Number / Wallet ID)</li></ul><p>&nbsp;</p><p><span style=\"color:hsl(270,75%,60%);\"><strong>Retail CBDC Settlement:</strong></span></p><ul><li>Transferring CBDC tokens online and offline</li><li>Ensuring data integrity using a DLT platform</li></ul><p>&nbsp;</p><p><span style=\"color:hsl(270,75%,60%);\"><strong>Retail User Management:</strong></span></p><ul><li>Onboarding of end-users on to CBDC mobile wallet</li><li>User life cycle management – identification, data update, information display on balance and transactions, account recovery, offline limit management</li><li>User authentication</li></ul>"
+  },
+  "contacts": {
+    "owner": "sudeshna.b.ghosh@accenture.com",
+    "poc": "abhishek.e.rastogi@accenture.com;ananth.s.subramanian@accenture.com;deepak.lalan@accenture.com;rajeev.d.nair@accenture.com",
+    "sponsor": "sulabh.agarwal"
+  },
+  "solutions": [
+    "payments-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "639c0abc-59ec-4343-b515-a8d517c976f0"
+  }
+}

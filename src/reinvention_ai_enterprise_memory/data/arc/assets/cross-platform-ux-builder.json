@@ -1,0 +1,59 @@
+{
+  "name": "Cross Platform UX Builder",
+  "slug": "cross-platform-ux-builder",
+  "em_slug": "cross-platform-ux-builder",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/us-en/services/communications-media/digital-video-solutions"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_qqtudjrt"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/e04dd1c6-a3b9-4281-b85f-cba4aabdebcd",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/9b603a3f-147e-4501-b406-c6459a5ff8cb",
+    "additional_docs": "https://collections.accenture.com/collections/dbebad15-f582-ea11-818f-0a360102099e"
+  },
+  "client_stories": [
+    {
+      "client_name": "Sony",
+      "title": "SonyLIV 2.0 boost advertisement revenues with centralized UX",
+      "description": "Sony used the off-the-shelf features of the UX editorial application and readily available API services of the Cross-platform UX builder to quickly configure multiple digital product merchandising views.",
+      "url": "https://in.accenture.com/accentureproductsplatforms?site=1&blog=540&p=15283&caturl=aHR0cHM6Ly9pbi5hY2NlbnR1cmUuY29tL2FjY2VudHVyZXByb2R1Y3RzcGxhdGZvcm1zL25ld3Mv"
+    }
+  ],
+  "benefits": [
+    "Reduction in Innovation Effort",
+    "Increase in customer tenure and amount of time spent on the platform",
+    "Reduction in infra and operational costs"
+  ],
+  "description": {
+    "description": "Cross Platform UX Builder enables to deliver a digital merchandising site across multiple device platforms with a low total cost of ownership in terms of site development and evolution. The merchandising site can be curated and continuously refreshed to optimize brand engagement and purchasing, in case the site offers paid content or products. The platform can be easily integrated with existing merchandising platform API services to expose the content metadata within the ACPUB editorial console to enable visualisation of the site content. ACPUB allows to target site content based on customer attributes such as segment, location, device platform. ACPUB also allows to brand the site according to brand livery. In case the provider has multiple brands, then it is possible to support multiple sites using the same ACPUB platform each with its dedicated site map structure (if required), branding look and feel and editorial users.",
+    "short_description": "Cross Platform UX Builder enables to deliver a digital merchandising site across multiple device platforms with a low total cost of ownership in terms of site development and evolution.",
+    "use_case": "ACPUB is used to enable development of thin client applications with business logic configured server side._x000D_\n_x000D_\nCatalog browsing and content discovery are the most relevant use cases for this application."
+  },
+  "contacts": {
+    "owner": "marco.varsi@accenture.com",
+    "poc": "agostino.falco@accenture.com;andis.aizpurietis@accenture.com;antoon.van.woensel@accenture.com;claudio.canziani@accenture.com;sagar.gordhan@accenture.com;salvatore.savarino@accenture.com;salvatore.sergi@accenture.com",
+    "sponsor": "marco.varsi"
+  },
+  "solutions": [
+    "b2c-growth-for-comms"
+  ],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "1ca122db-2402-4cd5-8210-9941adbfdef8"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "name": "Proc NXT",
+  "slug": "proc-nxt",
+  "em_slug": "proc-nxt",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Proc NXT is an integrated portfolio of next-generation procurement assets that harness the power of AI, advanced analytics, and domain expertise to transform spend management, diagnostics, contracts, data, and supply chain operations. From building a trusted data foundation to uncovering savings, optimizing pricing, automating contracts, and delivering real-time recommendations, Proc NXT empowers enterprises to unlock measurable value across the end-to-end procurement lifecycle.",
+    "short_description": "Proc NXT is a next-generation suite of AI-powered procurement assets that streamline spend, contracts, data, and supply chain operations—driving savings, efficiency, and end-to-end value.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "mk.kumar@accenture.com",
+    "poc": "mk.kumar@accenture.com;sushil.ba.kumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "ebc53a99-0fec-4e13-b61f-311512c87040"
+  }
+}

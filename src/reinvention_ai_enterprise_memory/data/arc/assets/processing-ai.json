@@ -1,0 +1,48 @@
+{
+  "name": "Processing.AI",
+  "slug": "processing-ai",
+  "em_slug": "processing-ai",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/appliedintelligence/solutions-ai-for-processing/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_wv6nqij7"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accuracy of capturing information in a fully auditable and traceable manner",
+    "Faster time to proficiency by leveraging a common user interface",
+    "Improved Employee Experience",
+    "Scale and Speed of up to 2x-3x faster processing and decision making"
+  ],
+  "description": {
+    "description": "40% of companies are reporting talent shortages that are impacting their ability to adapt and innovate. At the same time, the global pandemic has increased paperwork volume and process complexity by 10-100x. There has never been a better time to explore how AI can extend the human workforce._x000D_\n_x000D_\nSolutions.AI for Processing emulates and complements the human workforce with intelligent automation. Far beyond the efficiency gains of RPA, the solution creates step-change industry outcomes by assisting with repetitive, labor-intensive tasks so human jobs can be elevated, specialized and reimagined for maximum strategic impact._x000D_\n_x000D_\nWhether enabling a telecommunications company to facilitate more quality human interactions, a bank to drastically improve compliance and auditability, or a government agency to handle spikes in claims, the AI-powered workforce is crucial for any organization looking to grow profitably, and quickly._x000D_\n_x000D_\nAsset Solution Components:_x000D_\n1. Process Automation -_x000D_\nProcess Discovery: Data-driven discovery of as-is business processes, to simplify, standardize and automate them using virtual business analysts._x000D_\nRobotic Process Automation: Automating business processes with AI bots clicking and typing as employees would._x000D_\n_x000D_\n2. Document Automation - _x000D_\nProcessing structured, semi-structured and unstructured documents for fast and accurate data extraction and routing._x000D_\n_x000D_\n3. Image & Video Automation - _x000D_\nAccurate at scale analysis of satellite, aerial or other imagery, and video-surveillance cameras for real-time alerts and insights._x000D_\n_x000D_\n4. Sound Automation (Emerging)_x000D_\n_x000D_\n",
+    "short_description": "Powering workforce change with cognitive AI, to transform critical business processes with 80%+ automation and 50% agent capacity gain.",
+    "use_case": "<ul><li>New Customer Growth</li><li>Cloud agnostic platform</li><li>COTS connectivity with many leading applications/systems</li><li>Predictive Monitoring/Maintenance</li><li>Chemicals</li><li>Health and Pharma</li><li>Oil &amp; Gas</li><li>Power Generation/Transmission</li><li>Manufacturing</li></ul>"
+  },
+  "contacts": {
+    "owner": "florin.cremenescu@accenture.com",
+    "poc": "r.kumbhar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "435d20a4-65b0-4a48-813e-675bf150f8f1"
+  }
+}

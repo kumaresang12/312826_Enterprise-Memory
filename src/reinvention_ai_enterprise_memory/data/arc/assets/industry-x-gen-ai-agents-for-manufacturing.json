@@ -1,0 +1,51 @@
+{
+  "name": "Industry X Gen AI Agents for Manufacturing",
+  "slug": "industry-x-gen-ai-agents-for-manufacturing",
+  "em_slug": "industry-x-gen-ai-agents-for-manufacturing",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "industryxdevhub.accenture.com",
+        "url": "https://industryxdevhub.accenture.com/assetdetails/110"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_6xw9o7a4"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/5fb379a8-1943-4c14-ac6d-a8f3625a5053",
+    "additional_docs": "https://kxdocuments.accenture.com/contribution/322926ef-92be-4296-bc14-e240b46b555a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Shorter cycle time",
+    "Lower failure rate",
+    "Consistent quality"
+  ],
+  "description": {
+    "description": "The 0.3 release of the Assets for Manufacturing suite brings new features such as _x000D_\nthe Transparency Pane, Notifications and Alerts, Audio Inputs, the ability to _x000D_\nbookmark prompts/responses and upload images to provide additional context to _x000D_\nexpert inputs_x000D_\n_x000D_\nTransparency Pane _x000D_\nThe transparency pane enhances user trust by providing real-time insights and _x000D_\nviews into the AI's decision-making process, including details about involved _x000D_\nagents, logic flow, and data sources. Users can view and toggle through _x000D_\nexplanations of AI-generated responses, ensuring they understand the reasoning _x000D_\nbehind actions without disrupting their workflow. _x000D_\n_x000D_\nNotifications Pane _x000D_\nTwo new panels display alerts and schedules as described below._x000D_\n_x000D_\nAlerts_x000D_\nThis section displays generated information in near real-time _x000D_\nupdates and suggested actions. _x000D_\n_x000D_\nSchedules_x000D_\nThis section allows the user to view their tasks, prioritize, _x000D_\ntrack, and give a personalized sequence of actions/steps. _x000D_\nDynamically updated by agents. _x000D_\n_x000D_\nAudio Input _x000D_\nAllows users to interact with the system using voice commands, providing a hands-free alternative to type-based input (English only for this release). Voice is _x000D_\ntranscribed into text for review and editing in the chat interface. Enabled through _x000D_\nagents. _x000D_\n ",
+    "short_description": "MVP Release 0.3_x000D_\nLive Demo available_x000D_\n",
+    "use_case": "<h3><strong>New Joiner with a steep learning curve</strong></h3><ul><li>Updated and user-focused content</li><li>Easy retrieval of both structured and unstructured data</li><li>Generate summarized insights</li><li>Easy access to all necessary information from multiple sources</li><li>Benefit from senior colleagues' expertise</li></ul><h3><strong>User facing issues on a daily basis</strong></h3><ul><li>Suggest personalized, user-tailored solutions</li><li>Relevant information based on context</li><li>Innovative multimodal agentic knowledge search providing all the necessary knowledge on the floor</li><li>Incorporate client-specific data</li><li>Unified view to support insights and decision-making</li><li>Optimize schedule</li></ul><h3><strong>Experienced User sharing knowledge</strong></h3><ul><li>Share know-how and valuable insights that could help other colleagues</li><li>Validate, interpret, and integrate expert knowledge to be used in new queries</li><li>Access to this collective wisdom will help make informed decisions</li><li>Enhance time to competency and operational efficiency</li></ul>"
+  },
+  "contacts": {
+    "owner": "chris.a.miller@accenture.com",
+    "poc": "a.thomas.antony@accenture.com;a.vijayabalan@accenture.com;indrakshi.premkumar@accenture.com;jonathan.l.tipper@accenture.com;jule.l.klapdor@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "industrial-ai"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "e94cc927-7af4-4971-86ff-1fc4c102d1fc"
+  }
+}

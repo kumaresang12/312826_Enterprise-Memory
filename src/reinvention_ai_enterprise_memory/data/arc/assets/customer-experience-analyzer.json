@@ -1,0 +1,49 @@
+{
+  "name": "Customer Experience Analyzer",
+  "slug": "customer-experience-analyzer",
+  "em_slug": "customer-experience-analyzer",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace//products/insight-details/ef4969ab-5d3e-47bd-96d8-b536284e4883"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_tlbv11d8"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "AI based Cx score that helps understand the current standing of client in the market in the context of customer experience",
+    "Key lenses or drivers identified that will help understand pros and cons of current state Cx and ways to improve the same"
+  ],
+  "description": {
+    "description": "The Cx Analyzer delves deep to identify areas that clients need to focus on to improve their overall customer experience. This could be from multiple perspectives such as brand image, product proposition, service offerings, customer interactions, etc. Cx Analyzer aims to create a holistic view about the pros and cons of customer experience related to a client.",
+    "short_description": "Mining unstructured data such as reviews, ratings, customer feedbacks, etc. at an aggregate level (without PII) to understand drivers that create a push and pull for the brand from an experience standpoint. ",
+    "use_case": "Implemented in varied client use cases such as Santander, RBL Bank, Progressive, Qantas, etc."
+  },
+  "contacts": {
+    "owner": "saloni.chawla@accenture.com",
+    "poc": "abhishek.ch@accenture.com;anjali.a.chandra@accenture.com;nandini.sachdev@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [
+    "customer-service-reinvention",
+    "traveler-experience"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "5bf6012e-2300-7cf0-4d35-1a8c61f61ac5"
+  }
+}

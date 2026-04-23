@@ -1,0 +1,44 @@
+{
+  "name": "Touchless Order Accelerator for Chemicals",
+  "slug": "touchless-order-accelerator-for-chemicals",
+  "em_slug": "touchless-order-accelerator-for-chemicals",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_9rz42k27"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/353e877b-510d-4726-b459-021f6de6a6c6"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Hypersonalization_x000D_\n- Personalized and contextualized interaction with customers_x000D_\n- Recommendations for customization of new product / service order",
+    "Automation_x000D_\n- Auto-renewal and auto-processing of repetitive orders_x000D_\n- Reduction in human interventions and errors due to automation_x000D_\n- Preemptive actions based on historical feedback",
+    "Potential reduction in sales order cycle time",
+    "Potential reduction in order processing cost",
+    "Potential increase in revenue from online sales"
+  ],
+  "description": {
+    "description": "Touchless Order Accelerator is a digital platform for B2B customers of chemical companies who can place orders, track orders, check invoices, manage credit, customized recommendations for related products and packaging, register complaints/queries and track the progress of resolution of such requests. It also provides the opportunity to collaborate with customers and discover new avenues of product development and revenue growth._x000D_\nUsers can also have customized dashboards for personas such as purchase managers, chemist/formulators and sales managers, where details regarding purchase patterns, commodity prices and customer-wise breakup of sales volume etc. can be viewed with end-to-end visibility._x000D_\nConversational bot helps customer explore the various product categories, answer their queries and provide guided conversation towards order placement._x000D_\n_x000D_\nKey features of TOA: _x000D_\n\t_x000D_\n\t• Hyper-personalized CX – Persona based dashboard view_x000D_\n\t_x000D_\n\t• Integration with ERP – PoC integrated with SAP_x000D_\n\t_x000D_\n\t• Vendor Managed Inventory based auto reorder, order tracking & advisory on product & packaging_x000D_\n\t_x000D_\n\t• AI Chatbot, Technical and Commercial Experts as Advisors_x000D_\n\t_x000D_\n\t• Conversational AI chatbot for ease of transaction & curated interaction",
+    "short_description": "Touchless Order aims to accelerate B2B Ordering Experience by providing seamless order placement facility. It equips users with ‘on the go’ insights, customized recommendations and data points to provide agile response to customer queries.",
+    "use_case": "<p><span style=\"color:black;\"><strong>Business Development</strong>: Manage the tenders process liaising with the involved units, to analyze the tender rules and to define, together with the local Business Development units, the bidding strategy.</span></p><p><span style=\"color:black;\"><strong>Engineering</strong>: Ensure engineering design for new plants construction and plant revamping as well as coordinate the project engineering during all the execution phases, ensuring high level competence on the main plant components/systems. Create and maintains the engineering database enabling handover to O&amp;M</span></p><p><span style=\"color:black;\"><strong>Project &amp; Contract Management</strong>: Implementing and managing tendering processes for procurement of all equipment, materials and services. Track material and status with focus on expediting, inspection, shipping and logistics.</span></p><p><span style=\"color:black;\"><strong>Construction</strong>: Ensure execution of construction activities in compliance with timeline and economic objectives of the projects assigned to the Project Managers, respecting safety, environment, quality standards and site Sustainability. Perform plant commissioning and start-up activities supporting plants handover to relevant O&amp;M</span><br>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "p.iyengar@accenture.com",
+    "poc": "mithilesh.b.kumar@accenture.com;yamijala.a.bharadwaj@accenture.com",
+    "sponsor": "shridevi.bale"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "81a8ce9e-40bb-405e-a3a5-3f820b830b6d"
+  }
+}

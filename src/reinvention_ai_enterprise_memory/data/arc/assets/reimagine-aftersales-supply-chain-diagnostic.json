@@ -1,0 +1,54 @@
+{
+  "name": "Reimagine Aftersales Supply Chain Diagnostic",
+  "slug": "reimagine-aftersales-supply-chain-diagnostic",
+  "em_slug": "reimagine-aftersales-supply-chain-diagnostic",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabFVCd2VyaEx2Rnk5MU1TTWZ1V1ZIbENPRkdINEh3QldJTEpnQT09"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_y5rjiqyj"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/api/Content/Contribution/797a9391-e43e-4ed0-bc4f-8832162edf79/File/1175067"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Understand the client’s current capabilities vs. their desired capabilities",
+    "Standardized maturity model that everyone uses",
+    "Ease of benchmarking  across geographies and industries.",
+    "Customizable  based on client and team requirements"
+  ],
+  "description": {
+    "description": "The Reimagine Aftersales Supply Chain diagnostic helps us to assess the client’s E2E aftersales supply chain maturity in the context of offering to take over the client’s aftersales supply chain together with a partner. The Reimagine Aftersales Supply Chain diagnostic evaluate maturity across 37 Level 3 capabilities with multiple questions around strategy, people, process, digital enablement, and sustainability for the following areas: Service Strategy & Enablement, Planning, Sourcing & Procurement, Logistics & Distribution, Service & Repair and Service Performance Management.",
+    "short_description": "Online diagnostic to determine current level of maturity across E2E aftersales supply chain",
+    "use_case": "<ul><li>The Assessment was leveraged &nbsp;for a leading supplier of fully integrated drivetrain and electrified propulsion systems for all passenger vehicles<span style=\"background-color:rgb(255,255,255);color:rgb(77,81,86);\">.&nbsp;</span></li><li><span style=\"background-color:rgb(255,255,255);color:rgb(77,81,86);\">The Assessment was leveraged for a global med tech company focusing on controls and automation.</span></li></ul><p><span style=\"background-color:rgb(255,255,255);color:rgb(77,81,86);\">&nbsp;The assessment was leveraged for specific areas of the Supply chain .&nbsp;</span></p>"
+  },
+  "contacts": {
+    "owner": "philipp.degenhardt@accenture.com",
+    "poc": "h.ah.singh@accenture.com;kalpesh.gadekar@accenture.com;rujuta.hemal.jhaveri@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "after-sales-service-reinvention",
+    "autonomous-supply-chain",
+    "consumer-centric-supply-chain-ccsc-for-cg-s",
+    "customer-centric-supply-chain-ccsc"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "3b86636e-475b-462a-b880-3d3cb3dfcd71"
+  }
+}

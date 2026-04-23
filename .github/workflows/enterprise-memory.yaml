@@ -1,4 +1,5 @@
 name: Enterprise Memory Build and Deploy
+run-name: Enterprise Memory Build and Deploy | env=${{ github.event.inputs.environment || 'n/a' }} | deploy=${{ github.event.inputs.deploy || 'false' }}
 
 on:
   # Uncomment this section when you are ready for a full automated build+deploy
@@ -23,7 +24,7 @@ on:
   workflow_dispatch:
     inputs:
       environment:
-        description: "Target environment for deployment"
+        description: "Target environment for Deployment"
         required: true
         type: choice
         options:
@@ -31,6 +32,9 @@ on:
           - devops15
           - dev01
           - demo01
+          - uat01
+          - perf01
+          - demo02
         default: "devops11"
 
       deploy:
@@ -184,6 +188,8 @@ jobs:
 
         REDIS_PASSWORD=/riai/redis/password
         MINIO_ENDPOINT=/riai/minio/endpoint
+        MINIO_EXTERNAL_ENDPOINT=/riai/minio/api_subdomain
+        MINIO_REGION=/riai/environment/aws_region
         MILVUS_ENDPOINT=/riai/milvus/endpoint
         REDIS_HOST=/riai/redis/host
         REDIS_PORT=/riai/redis/port

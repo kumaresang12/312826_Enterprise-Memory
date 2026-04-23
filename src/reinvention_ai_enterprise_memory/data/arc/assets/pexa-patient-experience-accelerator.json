@@ -1,0 +1,34 @@
+{
+  "name": "PExA (Patient Experience Accelerator)",
+  "slug": "pexa-patient-experience-accelerator",
+  "em_slug": "pexa-patient-experience-accelerator",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/90f3790d-8ede-42b1-a6e5-a2d301245c1a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "CRM is crucial for creating a human-centric healthcare experience. It enables personalized engagement through tailored, trustworthy interactions and proactive outreach. It ensures seamless experience orchestration, guiding patients to the right care. CRM also leverages data and analytics to optimize care, close gaps, and improve engagement."
+  ],
+  "description": {
+    "description": "PExA Methodology: Knowledge capital as it relates to patient access industry experiences, best practices and lessons learned. _x000D_\nPExA Framework: Construct to enable patient navigation and intent resolution, including dynamic workflow and clinical content._x000D_\nPExA Platform Components: Extend OOTB capabilities of CRM platforms to create a starting point for provider implementations. ",
+    "short_description": "PExA is a set of methodologies, frameworks and CRM platform components that provides a foundation for the application of enterprise CRM capabilities in a healthcare provider environment.",
+    "use_case": "<p>Several client case studies have been attached in the same folder where we have linked the preliminary Stage 0 content in the URL below. &nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "laura.t.detrick@accenture.com",
+    "poc": "christopher.kopec@accenture.com;ruchee.sachdeva@accenture.com;tara.m.lepage@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "426ff29c-1bf7-4f19-b83c-a367f08f5d8c"
+  }
+}

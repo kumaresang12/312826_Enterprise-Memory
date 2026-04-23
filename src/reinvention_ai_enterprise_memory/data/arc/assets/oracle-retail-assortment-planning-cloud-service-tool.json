@@ -1,0 +1,40 @@
+{
+  "name": "Oracle Retail Assortment Planning Cloud Service Tool",
+  "slug": "oracle-retail-assortment-planning-cloud-service-tool",
+  "em_slug": "oracle-retail-assortment-planning-cloud-service-tool",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_r0k54ng0"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Assortment Administration allows you to review and maintain assortments within IPOCS-Lifecycle Allocation and Replenishment. It ensures replenishment is suggested only for valid product and location combinations.",
+    "This functionality improves calculation performance by reducing the number of product and location combinations, making the replenishment process more efficient."
+  ],
+  "description": {
+    "description": "This is the initial version of the asset, will be configured according to potential client specifications. ",
+    "short_description": "This is the initial version of the asset.",
+    "use_case": "<p>To perform the Assortment Administration task, follow these steps:</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; From the left sidebar menu, click the Task Module to view the available tasks.</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Click the IPO Administration.</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Click the Assortment Administration.</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Click the Manage Assortment activity to access the available workspaces.</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The Assortment Admin wizard opens.</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; You can open an existing workspace, but to create a new workspace, click Create New Plan.</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Enter a name for your new workspace in the label text box and click OK.</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; The Workspace wizard opens.</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Select the products you want to work with and click Next.</p><p>·&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Select the locations you want to work with and click Next.</p>"
+  },
+  "contacts": {
+    "owner": "arnold.i.espiritu@accenture.com",
+    "poc": "redemption.e.ablang@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "5c665b09-92b5-4ac0-b5c5-58227b5512a2"
+  }
+}

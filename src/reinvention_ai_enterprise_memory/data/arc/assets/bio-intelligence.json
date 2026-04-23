@@ -1,0 +1,30 @@
+{
+  "name": "Bio-intelligence",
+  "slug": "bio-intelligence",
+  "em_slug": "bio-intelligence",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Genomic module for oncology with mutational and other genomic changes along with Genomic biomarkers from raw sequence files correlated with clinical data.",
+    "short_description": "version built with genomic data for oncology",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "s.avinash.prasad@accenture.com",
+    "poc": "shoba.vijayaraghavan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": true,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "ee633acb-1e17-4d44-b853-ca2d615a3769"
+  }
+}

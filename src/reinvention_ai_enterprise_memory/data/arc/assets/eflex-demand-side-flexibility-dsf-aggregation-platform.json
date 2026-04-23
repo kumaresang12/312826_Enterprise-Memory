@@ -1,0 +1,38 @@
+{
+  "name": "eFlex demand side flexibility(DSF) aggregation platform",
+  "slug": "eflex-demand-side-flexibility-dsf-aggregation-platform",
+  "em_slug": "eflex-demand-side-flexibility-dsf-aggregation-platform",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/9693d2e0-41f9-4ac8-9470-0f89112324f8"
+  },
+  "client_stories": [],
+  "benefits": [
+    "For the asset owners - Direct benefits could lead to a potential cost reduction for consumers of more than €71 billion (64%) per year on electric consumption with flexible assets",
+    "37.5 million tonnes (Mt) would be saved in annual GHG emission",
+    "Enabling 60 GW of DSF would save €2.7 billion annually compared to installing 60 GW of peak generation capacity",
+    "Activating DSF technologies in European balancing markets in 2030 could save a total of €262–690 million across the EU27, a balancing energy cost saving of 43% to 66%.",
+    "€11.1–29.1 billion would be saved in investment needs at EU 27 annually between 2023 and 2030 to integrate new loads and RES capacity"
+  ],
+  "description": {
+    "description": "To unlock the full potential of DSF for the energy system the extension to small commercial & industrial (C&I) and residential customers is a key element. Given the small size of the consumption of each one, a new role in the market is arising: the Aggregator._x000D_\nThe Aggregator need to set up its business model, processes, and solutions to be able to organize a flexibility service to be offered to the market by orchestrating the flexibility individually provided by a multitude of asset owner, or Demand Side Flexibility contributor._x000D_\neFlex can be both an Accelerator for the clients to configure and use and also a multi-tenant platform to host a composite business environment._x000D_\n",
+    "short_description": "The eFlex Aggregation platform is a solution allowing to manage the entire lifecycle of demand side flexibility._x000D_\n",
+    "use_case": "<ol><li><span style=\"color:#7500C0;\">Arbitrage</span><span style=\"color:#460073;\"> -</span><span style=\"color:black;\"> Enables customers to take advantage of differential energy pricing in the energy markets and optimise competitive trade by altering storage, discharge and consumption of energy in response to supply and demand. (BTM batteries)</span></li><li><span style=\"color:#7500C0;\">Frequency Control </span><span style=\"color:#460073;\">- </span><span style=\"color:black;\">Enables batteries and solar inverters to inject reactive power to provide grid stabilization services (Frequency Control Ancillary Services). (BTM batteries and solar PV)</span></li><li><span style=\"color:#7500C0;\">Demand Response (Discharging) - </span><span style=\"color:black;\">Enables batteries to discharge energy to offer energy supply when specific triggers are received. .(EV/Batteries BTM)</span></li><li><span style=\"color:#7500C0;\">Demand Response (Stop Consumption/Curtail load) - </span><span style=\"color:black;\">Enables the prevention or limitation of load consumption when specific triggers are received.</span></li><li><span style=\"color:#7500C0;\">Demand Response (Initiate Consumption/increase load) -</span><span style=\"color:black;\"> Enables initiation of load consumption when specific triggers are received</span></li><li><span style=\"color:#7500C0;\">Demand Response (Shift Load) - </span><span style=\"color:black;\">Enables shift of load from peak time to other specified time when specific triggers are received from market</span></li><li><span style=\"color:#7500C0;\">Network management (Local flexibility market)</span><span style=\"color:#460073;\">– </span><span style=\"color:black;\">Enables flexible generation and demand from both front of the meter and behind the meter assets Local peak demand issues are solved through products that call on local generation to increase export, or on demand to reduce import.</span></li></ol>"
+  },
+  "contacts": {
+    "owner": "luca.ribolla.irico@accenture.com",
+    "poc": "deepti.choudhary@accenture.com;gary.boyle@accenture.com",
+    "sponsor": "gregorio.ogliaro"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "a8c9a60d-2fc2-42c2-850d-83b4940c3d3a"
+  }
+}

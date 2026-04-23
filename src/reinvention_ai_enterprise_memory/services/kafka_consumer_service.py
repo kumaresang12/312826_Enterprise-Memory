@@ -179,16 +179,16 @@ class KafkaConsumerService:
                     f"team_id={bool(litellm_team_id)}, key={bool(litellm_team_key)}"
                 )
 
-            # Step 1: Update status to PROCESSING
+            # Step 1: Keep status as PENDING while work is in-flight
             await self.repository.update_ingestion_status_simple(
                 ingestion_id=ingestion_id,
                 document_id=document_id or ingestion_id,
                 tenant_id=tenant_id,
                 classification_context=classification_context,
                 language=language,
-                status="PROCESSING",
+                status="PENDING",
             )
-            logger.info("   Status updated: PROCESSING")
+            logger.info("   Status updated: PENDING")
 
             # Step 2: Download document from MinIO (non-blocking)
             logger.info(f"   Downloading from MinIO: {minio_path}")
@@ -261,7 +261,6 @@ class KafkaConsumerService:
             for chunk, embedding in zip(chunks, embeddings, strict=True):
                 chunk["chunk_embedding"] = embedding
                 chunk["topic_id"] = 0
-                chunk["topic_name"] = "General"
 
             # Step 6: Store embeddings in Milvus (CRITICAL FIX - actually store!)
             logger.info(f"   Storing {len(chunks)} chunks with embeddings in Milvus...")

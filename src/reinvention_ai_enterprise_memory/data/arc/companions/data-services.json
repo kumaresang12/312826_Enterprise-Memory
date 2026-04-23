@@ -1,0 +1,543 @@
+{
+  "slug": "data-services",
+  "name": "Data Services",
+  "uid": "e2c444c7-03da-4800-8fcf-a1d92b122894",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/e2c444c7-03da-4800-8fcf-a1d92b122894/preview-briefcase?mode=reader",
+  "last_modified": "2024-04-08",
+  "journey_title": "Data & AI Solutions for Cloud Continuum Asset Journey",
+  "industries": [
+    "Cross Industry",
+    "Software & Platforms"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "AI for BI",
+    "Data Migration",
+    "Data Modernization",
+    "Data Strategy and Assessment",
+    "Managed Services for Data",
+    "Trusted Data Services"
+  ],
+  "experts": [
+    "chris.wandishin@accenture.com",
+    "lorenzo.bavasso@accenture.com",
+    "vadiraj.beejadi@accenture.com",
+    "hilda.lu@accenture.com",
+    "duncan.gillies@accenture.com",
+    "shamim.habib@accenture.com",
+    "sreenanda.ghosh@accenture.com",
+    "shailesh.chaphekar@accenture.com",
+    "justin.stark@accenture.com",
+    "gary.sanders@accenture.com",
+    "savi.bhogal@accenture.com",
+    "krish.banerjee@accenture.com",
+    "arunashish.majumdar@accenture.com",
+    "kayur.rughani@accenture.com",
+    "nicholas.millman@accenture.com",
+    "r.bucnis.teerlink@accenture.com",
+    "amit.gahlod@accenture.com",
+    "danielle.malone@accenture.com",
+    "abishek.rao@accenture.com",
+    "adnan.khan@accenture.com",
+    "shigeaki.namiki@accenture.com",
+    "sapan.dogra@accenture.com",
+    "mudit.e.srivastava@accenture.com",
+    "aparna.vinjamaram@accenture.com",
+    "saurabh.a.juneja@accenture.com",
+    "derek.a.rodriguez@accenture.com",
+    "malharrao.mujumdar@accenture.com",
+    "pulkit.duggal@accenture.com",
+    "les.abernethy@accenture.com",
+    "ekta.sahni@accenture.com",
+    "amar.bafna@accenture.com",
+    "rahul.basole@accenture.com",
+    "saurabh.b.mathur@accenture.com",
+    "pragya.c.sharma@accenture.com",
+    "preetha.natarajan@accenture.com",
+    "teresa.tung@accenture.com",
+    "qian.xin.weng@accenture.com",
+    "lascelles.forrester@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "faheem.khan@accenture.com",
+    "paul.a.barrett@accenture.com",
+    "amit.d.bansal@accenture.com",
+    "ashwin.acharya@accenture.com",
+    "mukesh.chaudhary@accenture.com",
+    "m.eisenstein@accenture.com",
+    "b.aravindh@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/e2c444c7-03da-4800-8fcf-a1d92b122894/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Data Messaging Playbook-FY26",
+      "url": "https://kxdocuments.accenture.com/Contribution/66e142e0-3efa-4f46-9e24-8282774b876f",
+      "source": "STSolutionNarrative"
+    }
+  ],
+  "asset_summary": {
+    "total": 12,
+    "by_category": {
+      "Foundation Assets": 3,
+      "Solution Specific Assets": 7,
+      "Delivery Platforms": 2
+    },
+    "genai_count": 3,
+    "featured_count": 2
+  },
+  "assets": [
+    {
+      "name": "Data-led Transformation Maturity Assessment for Strategy and Delivery",
+      "uid": "08ca7c56-6ff0-483a-b199-4161ee51b3b0",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Data Strategy and Assessment"
+      ],
+      "links": {
+        "Demo URL": "https://mydiagnostic-portal.accenture.com/Gallery?group=27&item=fae1c64d-da87-48f5-89b1-6681d10f47f4",
+        "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/b2e594d9-da86-4c1a-94bf-09c6cf8f410a"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa01lMXZqME0rMXk3eFFJR2V3M2ZhdVFZTjV0Q3FGUWVrUU1sNEpGd2NydQ=="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/Gallery?group=27&item=fae1c64d-da87-48f5-89b1-6681d10f47f4"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/b2e594d9-da86-4c1a-94bf-09c6cf8f410a"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "eric.b.johnson@accenture.com",
+        "poc": "ankush.manchanda@accenture.com;jyoti.tyagi.yadav@accenture.com;linda.a.brown@accenture.com;roxana.dubash@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Data Readiness for Gen AI Assessment",
+      "uid": "8da20ce0-792b-4cdd-aed6-2f690d0eaa11",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": true,
+      "offerings": [
+        "Data Strategy and Assessment"
+      ],
+      "links": {
+        "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/ae48c44b-f35a-498b-b23a-b276a1e1f1ec"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1Jpd1llV2NLd2l1UXpVZlRxTk0rMWcwM2RSS0lYelFFOEU="
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "pragya.c.sharma@accenture.com",
+        "poc": "g.a.manikumar@accenture.com;malharrao.mujumdar@accenture.com;ritu.dalmia@accenture.com;teresa.tung@accenture.com;tushar.shukla@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "CDI Data Marketplace",
+      "uid": "1ae47397-4317-47e7-86af-8012935efe6f",
+      "category": "Foundation Assets",
+      "sub_category": "Data & Benchmarks",
+      "is_featured": false,
+      "offerings": [
+        "Data Modernization"
+      ],
+      "links": {
+        "Demo URL": "https://cdi.accenture.com/datamarketplace/home",
+        "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/6c5e2ec9-1d01-4db0-9e62-a6d09ca3fded"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/home"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "rastogi.ashish@accenture.com",
+        "poc": "abhishek.ch@accenture.com;amardeep.a.singh@accenture.com;kapil.barve@accenture.com;ritika.kalra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Bi2i_Watchtower",
+      "uid": "a3f38eb4-9b81-4d36-8de8-a991c43e69f6",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "AI for BI"
+      ],
+      "links": {
+        "Asset URL": "https://watchtowerworkbench.accenture.com/",
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_tnr42qlo"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "watchtowerworkbench.accenture.com",
+            "url": "https://watchtowerworkbench.accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tnr42qlo"
+          }
+        ],
+        "microsite": "https://mediaexchange.accenture.com/media/t/1_i6y3pjy0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "krishna.mohan.roy@accenture.com",
+        "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;pritam.kanti.paul@accenture.com;vishnunarayanan.mm@accenture.com",
+        "sponsor": "pritam.kanti.paul"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "OrchestrAI",
+      "uid": "acc1dc4f-4885-4a06-9b8d-0e846c539dec",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Managed Services for Data"
+      ],
+      "links": {
+        "Stage 0 deck": "https://kxdocuments.accenture.com/Contribution/d71cdaa9-116e-4e0c-9c07-d376c80b5233"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "xops.xops-qa.accentureanalytics.com",
+            "url": "https://xops.xops-qa.accentureanalytics.com/rapid"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/d71cdaa9-116e-4e0c-9c07-d376c80b5233"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "keith.e.brunton@accenture.com",
+        "poc": "hossam.e.elsherif@accenture.com;radhai.sivaraman@accenture.com;vivek.a.arora@accenture.com",
+        "sponsor": "lisa.x.wilson"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture LearnVantage Platform",
+      "uid": "b8cc36b0-3c6d-489a-b2f6-5f698290659e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Trusted Data Services",
+        "Data Modernization",
+        "Data Migration",
+        "AI for BI",
+        "Data Strategy and Assessment",
+        "Managed Services for Data"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/df230493-f9d7-4511-b533-82b4a2ac5327"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "learnvantage-demo.accenture.com",
+            "url": "https://learnvantage-demo.accenture.com/landing/main"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_i0vvrkrp"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/07d8e97b-cb0e-45b9-acb2-19c8afe8dea3",
+        "press_release": "https://reinventionconsole.accenture.com/ter/overview?indSegmentID=MDliZWI2YzMtMmYzMy00ZDRjLWFkZDctYWE0MjI0M2U0N2U3&Source=S25vd2xlZGdlIEdyYXBo"
+      },
+      "client_stories": [
+        {
+          "client_name": "Generali Insurance",
+          "title": "Generali Insures a Future-Ready Workforce with Today’s Learning",
+          "description": "Accenture LearnVantage helped global insurer Generali, overcome reactive talent development and urgent training needs . We built a Digital Learning Factory and deployed a new platform/app . This fostered continuous learning, achieving 100% participation and 32.7 training hours per employee in 2024, filling skill gaps and unlocking career growth.",
+          "url": "https://kxdocuments.accenture.com/contribution/6f6cdac9-dec9-4861-b836-199ee029c2fd"
+        },
+        {
+          "client_name": "Global Energy Leader",
+          "title": "How A Global Energy Leader is Unlocking Data Potential with Talent-led Reinvention",
+          "description": "A global energy leader upskilled its workforce in data analytics through a Accenture LearnVantage (Udacity). This program improved skill proficiency, saving graduates 2.5 hours daily and enabling strategic work. The initiative doubled investment, boosted efficiency, and plans future integration of generative AI for continued learning.",
+          "url": "https://kxdocuments.accenture.com/contribution/d25d5f67-7798-4c8c-b140-d045ebe358b1"
+        },
+        {
+          "client_name": "HP Inc",
+          "title": "Inside HP’s Global Sales University: How we reinvented training to gear a future-ready sales force",
+          "description": "HP launched HP University (HPU) to upskill sales teams and partners. Working with Accenture LearnVantage, HP developed consistent, customized learning content, moving away from generic models . This collaboration led to a 33% increase in trained reps, 198% more trained partners , a 7% rise in quota attainment , and 25% cost savings .",
+          "url": "https://kxdocuments.accenture.com/contribution/0e983dd1-f72d-47c5-84e2-8a1b30231d4e"
+        }
+      ],
+      "contacts": {
+        "owner": "swati.c.sharma@accenture.com",
+        "poc": "samantha.t.kirkland@accenture.com;umananda.hegde@accenture.com;victoria.papalian@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity Diagnostic for Data",
+      "uid": "17af8a59-8ec5-4030-a49d-1dcee284c415",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Data Modernization",
+        "Data Migration",
+        "Data Strategy and Assessment",
+        "Managed Services for Data"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_97v4a7jy",
+        "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/f5981e16-1d81-4da5-9ccd-a0cc7461e695"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_97v4a7jy"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/f5981e16-1d81-4da5-9ccd-a0cc7461e695"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "daniel.kendzior@accenture.com",
+        "poc": "anthony.russo@accenture.com;austin.n.browne@accenture.com;silke.t.larson@accenture.com;taylor.e.roth@accenture.com",
+        "sponsor": "daniel.kendzior"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "mySecurity for Data: Data Security Stress Test (DSST)",
+      "uid": "b90412e7-4706-4059-93ba-6b6f3544b38a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Cybersecurity",
+      "is_featured": false,
+      "offerings": [
+        "Data Modernization",
+        "Data Migration",
+        "Data Strategy and Assessment",
+        "Managed Services for Data"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_e4zu7xur",
+        "Stage 0 deck": "https://ts.accenture.com/:p:/s/DataAISecurityProjectAutoProtect/EWUyAlKUvDRCgGSvh4H5jjIBe88HjS55E4YD-vpuChUOlg?e=ruyQpM"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_e4zu7xur"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/s/DataAISecurityProjectAutoProtect/EWUyAlKUvDRCgGSvh4H5jjIBe88HjS55E4YD-vpuChUOlg?e=ruyQpM"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "daniel.kendzior@accenture.com",
+        "poc": "connor.huntington@accenture.com;robert.heinbach@accenture.com;silke.t.larson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Data Modernization",
+        "Data Migration"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Velocity Application Fabric,Data & Insights",
+      "uid": "8c95aa98-9faa-4417-9026-013737527a73",
+      "category": "Solution Specific Assets",
+      "sub_category": "Tech - Cloud First",
+      "is_featured": false,
+      "offerings": [
+        "Data Migration"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_lhtft752",
+        "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/15272a9f-1656-47b6-a8ae-44cc9769fc3b"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_lhtft752"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/15272a9f-1656-47b6-a8ae-44cc9769fc3b"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "daniel.grube@accenture.com",
+        "poc": "ankur.d.rastogi@accenture.com;jonathan.r.steinert@accenture.com;k.manuprasad@accenture.com;nitin.vilas.kadam@accenture.com;pranay.garg@accenture.com;roxana.dubash@accenture.com;stephen.morse@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenWizard App Modernization",
+      "uid": "65ba76f7-72b5-4c28-96a6-8be74143505e",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Data Modernization",
+        "Data Migration",
+        "Data Strategy and Assessment"
+      ],
+      "links": {
+        "Demo URL": "https://kxdocuments.accenture.com/contribution/1bb3fe24-613a-4236-9072-1904880c9cd5",
+        "Stage 0 deck": "https://login.microsoftonline.com/e0793d39-0939-496d-b129-198edd916feb/oauth2/authorize?client_id=ff545fde-41f9-4e68-a9ad-503512f9b45f&redirect_uri=https%3a%2f%2fkxdocuments.accenture.com%2fsignin-oidc&response_type=id_token&scope=openid+profile&response_mode=form_post&nonce=638924819551131710.YjhkNmQwMmQtZDgyZi00M2E1LTgwNmItNTg4MmE1NmIwZjVkODRkY2I2OGYtYWYxYS00NTU4LWFmMDUtZjhiNzc5MzZmNjRh&state=CfDJ8JxmrGnM_sNEkWGMPcU8367BO7nMtZIGCxqJgzYMX4JMNIoID9lrSd2ovlGTCw30NX2wftlnr4UbDuxVV-bTewqP-Rnf7h-u25bmc-YIxxsgsvDx98A_2Y9CHkhl9zhBKOiEsYyiCRXLVmi9gMlpbjgKz-6oPzchygvCC3S41PyBAvtGm_7B-lfyeCj7FAgefd_5BvDNQDEWtP7qiWqfHGBQ9-NY9IN1N6pi9kcHA7BxejRyD0WGvVAI5dFvMY5F9RG8TaugAOG4ALa2gL6OTjcpPKokRE4HUr99k3x7lDUf5NMne6BRK3klOZ1OaiHCULy8Rg9H8_fIWh47cqybfBpUAb9gxyFn63ElIWvA-ln-o2BiGVaQWmgNfK3_FWdyBw&x-client-SKU=ID_NET6_0&x-client-ver=6.15.1.0&sso_nonce=AwABEgEAAAADAOz_BQD0_0vG8EkBLQDlIJcrjXNvWHeo6esPGtrPICgf8FS6-4Qi5ydH21uqxE-LAALoQ9MDxYMVzM1cQlUbxc7Vh0ugQvIgAA&client-request-id=d101a93c-8990-463a-8860-50db30dc3fa7&mscrid=d101a93c-8990-463a-8860-50db30dc3fa7"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "genwizard.accenture.com",
+            "url": "https://genwizard.accenture.com/genwizardai/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/1bb3fe24-613a-4236-9072-1904880c9cd5"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/d3757c72-38e6-49f3-8085-572fe0a86dfe"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "vijeth.s.hegde@accenture.com",
+        "poc": "arun.vidyadharan@accenture.com;madhuri.vishnubhatla@accenture.com;r.nagarajan@accenture.com;sonalina.majumder@accenture.com;sreevidya.gauthaman@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenWizard - Data Modernization",
+      "uid": "98f61092-66eb-4213-8369-d4aafac042ea",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": true,
+      "offerings": [
+        "Data Modernization",
+        "Data Migration"
+      ],
+      "links": {
+        "Asset URL": "https://genwizard-demo1.accenture.com/genwizardai/",
+        "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/ac86349c-c911-4f85-9d2b-19787a35638e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "genwizard.accenture.com",
+            "url": "https://genwizard.accenture.com/genwizardai/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_6idz7zed"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ac86349c-c911-4f85-9d2b-19787a35638e",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/cf041411-4a3b-4082-a7bc-bbba405714c8",
+        "additional_docs": "https://collections.accenture.com/fileViewer/0909dffe-5491-4a2e-997e-6a661b023ae1"
+      },
+      "client_stories": [
+        {
+          "client_name": "FMCG Industry",
+          "title": "Data Management",
+          "description": "We partnered with a leading European beverages company to explore high-value GenAI use cases in Data Management, prioritizing Rule Viewer and Business Terms Generator, driving data-driven transformation through a successful proof of concept.",
+          "url": ""
+        },
+        {
+          "client_name": "Pharmaceutical Industry",
+          "title": "Data Transformations",
+          "description": "For ETL pipeline at Client BMS, we needed an automated solution to streamline complex business rule transformations in our ETL pipeline. GenWizard enabled quick code generation, reducing manual effort and errors. It adapts to rule changes seamlessly, improving scalability, reliability, and operational efficiency.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "r.nagarajan@accenture.com",
+        "poc": "amar.bafna@accenture.com;ishwanku.bhardwaj@accenture.com;jayashri.sridevi@accenture.com;manuja.mahadevan@accenture.com;praneet.pasbola@accenture.com;sonalina.majumder@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

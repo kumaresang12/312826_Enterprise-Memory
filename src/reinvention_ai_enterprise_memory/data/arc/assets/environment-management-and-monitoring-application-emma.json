@@ -1,0 +1,42 @@
+{
+  "name": "Environment Management and Monitoring Application (EMMA)",
+  "slug": "environment-management-and-monitoring-application-emma",
+  "em_slug": "environment-management-and-monitoring-application-emma",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_uyr95irt"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduces penalty, cost of non- compliance for a  single site",
+    "Improves sustainability index (HSEC)",
+    "Reduces the complaint reaction time because of real-time access to monitoring data",
+    "Reduces the unplanned downtime"
+  ],
+  "description": {
+    "description": "Environment Management and Monitoring Application (EMMA) is map based mobile application which can be used by in field Environment & Compliance managers/Engineers to track and monitor Environmental parameters from different sampling sites and use it on the go to resolve complaints regarding environmental concerns.",
+    "short_description": "Environment Management and Monitoring Application (EMMA) is map based mobile application which can be used by in field E&C managers /Engineers to track and monitor Environmental parameter from different sampling sites ",
+    "use_case": "<p>It provides the following values to the client:</p><ol><li>Safe Operations – Risk free safe operations with intelligent insights and proactive actions​</li><li>Real Time tracking and monitoring environmental parameter​</li><li>Improved Adherence to ESG Goal​</li></ol>"
+  },
+  "contacts": {
+    "owner": "nasiruddin.mohammad@accenture.com",
+    "poc": "aswini.k.padhi@accenture.com;harmish.pandya@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "282275d4-2389-4479-a036-dbbc64f1cced"
+  }
+}

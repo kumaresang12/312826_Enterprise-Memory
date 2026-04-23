@@ -5,6 +5,7 @@ Modular design for vector embeddings storage and similarity search
 
 import logging
 import re
+from threading import Lock
 from typing import List, Optional, Dict, Any
 from pymilvus import (
     Collection, FieldSchema, CollectionSchema, DataType,
@@ -43,6 +44,13 @@ class MilvusAdapter:
     
     def __init__(self):
         """Initialize Milvus connection"""
+        if not hasattr(self, "_collection_cache"):
+            self._collection_cache: dict[str, Collection] = {}
+        if not hasattr(self, "_loaded_collections"):
+            self._loaded_collections: set[str] = set()
+        if not hasattr(self, "_collection_cache_lock"):
+            self._collection_cache_lock = Lock()
+
         try:
             # Get connection parameters
             url = os.getenv('MILVUS_URL')
@@ -64,6 +72,20 @@ class MilvusAdapter:
         except Exception as e:
             logger.error(f"Failed to connect to Milvus: {e}")
             raise
+
+    def _get_collection(self, collection_name: str, load: bool = True) -> Collection:
+        """Return cached Collection handle, optionally ensuring it's loaded once."""
+        with self._collection_cache_lock:
+            collection = self._collection_cache.get(collection_name)
+            if collection is None:
+                collection = Collection(collection_name, using=self._connection_alias)
+                self._collection_cache[collection_name] = collection
+
+            if load and collection_name not in self._loaded_collections:
+                collection.load()
+                self._loaded_collections.add(collection_name)
+
+            return collection
     
     def create_collection(
         self,
@@ -263,8 +285,11 @@ class MilvusAdapter:
             # Create index on dense vector field
             index_params = {
                 "metric_type": "IP",
-                "index_type": "FLAT",
-                "params": {}
+                "index_type": "HNSW",
+                "params": {
+                    "M": 16,
+                    "efConstruction": 256
+                }
             }
             collection.create_index(
                 field_name="dense_vector",
@@ -346,11 +371,7 @@ class MilvusAdapter:
             Success status
         """
         try:
-            collection = Collection(
-                collection_name,
-                using=self._connection_alias
-            )
-            collection.load()
+            collection = self._get_collection(collection_name, load=True)
 
             schema_field_names = {field.name for field in collection.schema.fields}
             dense_field_name = "dense_vector" if "dense_vector" in schema_field_names else "embedding"
@@ -443,13 +464,13 @@ class MilvusAdapter:
         tenant_id: str,
         top_k: int = 10,
         specified_version: Optional[int] = None,
-        ingestion_id: Optional[str] = None
+        ingestion_ids: Optional[List[str] | str] = None
     ) -> List[Dict[str, Any]]:
         """
         Search for similar embeddings with version filtering and latest version selection.
         When version is -1, returns latest version of each document.
         When version is specified, returns only that version.
-        When ingestion_id is provided, search is filtered server-side to that ingestion prefix.
+        When ingestion_ids are provided, search is filtered server-side to those ingestion prefixes.
         
         Uses pymilvus native search with client-side version management.
         Returns an empty list if pymilvus search fails.
@@ -460,7 +481,7 @@ class MilvusAdapter:
             tenant_id: Tenant identifier
             top_k: Number of results to return
             specified_version: Specific version to search (optional, None if -1)
-            ingestion_id: Base ingestion ID to filter against (matches stored IDs like {ingestion_id}_*)
+            ingestion_ids: Single ingestion ID (str), list of IDs, or None to filter against
             
         Returns:
             List of similar documents sorted by similarity score
@@ -490,7 +511,7 @@ class MilvusAdapter:
                 return self._search_hybrid_pymilvus(
                     collection_name, query_embedding, tenant_id,
                     classification_context, language,
-                    top_k, specified_version, ingestion_id
+                    top_k, specified_version, ingestion_ids
                 )
             except Exception as e:
                 logger.error(
@@ -503,7 +524,7 @@ class MilvusAdapter:
                         "language": language,
                         "top_k": top_k,
                         "specified_version": specified_version,
-                        "ingestion_id_provided": bool(ingestion_id),
+                        "ingestion_ids_provided": bool(ingestion_ids),
                         "error": str(e),
                     },
                 )
@@ -523,12 +544,15 @@ class MilvusAdapter:
         language: str,
         top_k: int = 10,
         specified_version: Optional[int] = None,
-        ingestion_id: Optional[str] = None
+        ingestion_ids: Optional[List[str] | str] = None
     ) -> List[Dict[str, Any]]:
         """
         Search using pymilvus with version filtering and latest version selection.
-        Applies optional server-side ingestion_id and version filtering via expr.
+        Applies optional server-side ingestion_ids and version filtering via expr.
         Raises on pymilvus failures; caller handles fallback behavior.
+        
+        Args:
+            ingestion_ids: Single ID (str), list of IDs, or None
         """
         try:
             from pymilvus import Collection
@@ -550,15 +574,35 @@ class MilvusAdapter:
 
             # Build expression/filter for ingestion and version
             expr_parts = []
-            if ingestion_id:
-                ingestion_id_escaped = (
-                    ingestion_id
-                    .replace('\\', '\\\\')
-                    .replace('"', '\\"')
-                    .replace('%', '\\%')
-                    .replace('_', '\\_')
-                )
-                expr_parts.append(f'ingestion_id like "{ingestion_id_escaped}"')
+            
+            # Normalize ingestion_ids to list format
+            if ingestion_ids is not None:
+                if isinstance(ingestion_ids, str):
+                    ids_list = [ingestion_ids]
+                elif isinstance(ingestion_ids, list):
+                    ids_list = ingestion_ids
+                else:
+                    ids_list = []
+                
+                # Build OR conditions for multiple ingestion IDs
+                if ids_list:
+                    id_conditions = []
+                    for ingestion_id in ids_list:
+                        if not ingestion_id:  # Skip empty strings
+                            continue
+                        ingestion_id_escaped = (
+                            ingestion_id
+                            .replace('\\', '\\\\')
+                            .replace('"', '\\"')
+                            .replace('%', '\\%')
+                            .replace('_', '\\_')
+                        )
+                        id_conditions.append(f'ingestion_id like "{ingestion_id_escaped}"')
+                    
+                    if id_conditions:
+                        # Wrap all ID conditions in parentheses and join with OR
+                        expr_parts.append("(" + " or ".join(id_conditions) + ")")
+            
             if specified_version is not None:
                 if has_version_field:
                     expr_parts.append(f'version == {int(specified_version)}')
@@ -583,6 +627,7 @@ class MilvusAdapter:
                 "text",
                 "metadata",
                 "created_at",
+                "dense_vector",  # Include embeddings for semantic deduplication
             ]
             if has_document_id_field:
                 output_fields.append("document_id")
@@ -595,7 +640,7 @@ class MilvusAdapter:
             results = collection.search(
                 data=[query_embedding],
                 anns_field="dense_vector",
-                param={"metric_type": "IP", "nprobe": 10},
+                param={"metric_type": "IP", "params": {"ef": 64}},
                 limit=limit,
                 expr=expr,
                 output_fields=output_fields
@@ -656,6 +701,7 @@ class MilvusAdapter:
                         "metadata": entity.get('metadata'),
                         "version": result_version,
                         "project_id": entity.get('project_id') if is_project_collection else None,
+                        "embedding": entity.get('dense_vector'),  # Include embedding for deduplication
                     })
             
             # Filter to latest versions if no specific version requested.
@@ -719,15 +765,51 @@ class MilvusAdapter:
         except Exception as e:
             logger.error(f"Failed to delete embeddings: {e}")
             return False
+
+    def delete_by_ingestion_and_version(
+        self,
+        collection_name: str,
+        ingestion_id: str,
+        version: int,
+    ) -> bool:
+        """Delete embeddings for one ingestion/version pair."""
+        try:
+            collection = self._get_collection(collection_name, load=True)
+
+            schema_field_names = {field.name for field in collection.schema.fields}
+            has_version_field = "version" in schema_field_names
+
+            ingestion_id_escaped = ingestion_id.replace('"', '\\"')
+
+            if has_version_field:
+                expr = (
+                    f'ingestion_id == "{ingestion_id_escaped}" '
+                    f'and version == {int(version)}'
+                )
+            else:
+                expr = (
+                    f'ingestion_id == "{ingestion_id_escaped}" '
+                    f'and metadata["version"] == {int(version)}'
+                )
+
+            collection.delete(expr)
+            collection.flush()
+
+            logger.info(
+                "Deleted embeddings for ingestion=%s version=%s in collection=%s",
+                ingestion_id,
+                version,
+                collection_name,
+            )
+            return True
+        except Exception as e:
+            logger.error(f"Failed to delete embeddings for ingestion/version: {e}")
+            return False
     
     def get_collection_stats(self, collection_name: str) -> Optional[Dict[str, Any]]:
         """Get collection statistics"""
         try:
-            collection = Collection(
-                collection_name,
-                using=self._connection_alias
-            )
-            collection.load()
+            collection = self._get_collection(collection_name, load=True)
 
             num_entities = collection.num_entities
             

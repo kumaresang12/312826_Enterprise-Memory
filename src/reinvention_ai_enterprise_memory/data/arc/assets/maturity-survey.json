@@ -1,0 +1,46 @@
+{
+  "name": "Maturity Survey",
+  "slug": "maturity-survey",
+  "em_slug": "maturity-survey",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa29UMGVPZlplSXZQTTl4SEdFazZudG83a1FpU2tIYg=="
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/a707708c-18cd-4fcc-9a9a-f925731c77ff"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/a707708c-18cd-4fcc-9a9a-f925731c77ff"
+  },
+  "client_stories": [],
+  "benefits": [
+    "The Maturity Assessment Survey is used to reveal specific weaknesses and growth opportunities with in-depth analysis and industry comparisons to properly approach a technology-based transformation journey, addressing areas of low maturity and skills scarcity."
+  ],
+  "description": {
+    "description": "Telco and Media companies having a burning platform in terms of significant revenue decline, lack of competitiveness, with high timeframe for Innovation cycles, and challenging IT environment using a significant amount of third-parties for development support, are in need to evaluate their current way of working and understand the areas for improvement._x000D_\nThe Maturity Assessment Survey is an easy to use, web-based tool designed to help Telco and Media companies perform a detailed review and evaluation of their Digital Products & Services Delivery Factory by looking at their current level of maturity in terms of productivity and effectiveness and understanding what is needed to improve._x000D_\nAccenture’s Maturity Assessment Survey uses a comprehensive, industry-specific, predefined and easily configurable list of questions to understand the processes, architectures, and tools in place. Then, it gathers KPIs to compare results with best practices. Most importantly, this assessment also requires Proofs of Evidence to certify the information provided.",
+    "short_description": "Telco and Media companies having a burning platform in terms of significant revenue decline, lack of competitiveness, with high timeframe for Innovation cycles.",
+    "use_case": "<p><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">The Maturity Assessment Survey is used to reveal specific weaknesses and growth opportunities with in-depth analysis and industry comparisons to properly approach a technology-based transformation journey, addressing areas of low maturity and skills scarcity.</span></p>"
+  },
+  "contacts": {
+    "owner": "giovanni.f.sorace@accenture.com",
+    "poc": "amshini.thana.balan@accenture.com;bianca.waldvogel@accenture.com;francesco.dagostino@accenture.com;g.a.manikumar@accenture.com;tushar.shukla@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "1aa0f451-8a48-4aa3-9f09-f8e9332b9ab3"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "GenAI Chemical Innovation Agent",
+  "slug": "genai-chemical-innovation-agent",
+  "em_slug": "genai-chemical-innovation-agent",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_c2wxvubl"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Helps make confident, faster R&D decision with sharp insights, while avoiding duplicate work and IP risks"
+  ],
+  "description": {
+    "description": "A solution that streamlines novelty assessment using GenAI and helps researchers to move beyond traditional keyword search towards deeper insights.",
+    "short_description": "GenAI-powered solution for faster, deeper novelty assessment.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "paul.boehm@accenture.com",
+    "poc": "a.b.garcia.garcia@accenture.com;kelly.quek@accenture.com;utkarsh.roy@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "a3117740-de66-49aa-a443-b21ddaf0b2ef"
+  }
+}

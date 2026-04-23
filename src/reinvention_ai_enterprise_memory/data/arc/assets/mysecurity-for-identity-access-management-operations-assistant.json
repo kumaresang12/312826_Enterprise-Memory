@@ -1,0 +1,52 @@
+{
+  "name": "mySecurity for Identity & Access Management: Operations Assistant",
+  "slug": "mysecurity-for-identity-access-management-operations-assistant",
+  "em_slug": "mysecurity-for-identity-access-management-operations-assistant",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/9e6613fc-fdea-4e13-9922-0d25728d9e64"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_5vky29fk"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_w4avws68"
+      }
+    ],
+    "additional_docs": "https://go.accenture.com/AIReinvention"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Less effort spent on tickets",
+    "Hours saved by operations team members each week",
+    "Faster remediation"
+  ],
+  "description": {
+    "description": "Identity operations programs are overwhelmed by tickets and maintenance tasks. They are struggling to keep up instead of moving forward. With the IAM Gen AI Operations Assistant, they can transform the efficiency and effectiveness of their Identity Operations Program with Gen AI intelligence and centralization._x000D_\nThe IAM Gen AI Operations Assistant:_x000D_\n•\tIs designed to enhance the efficiency of an identity operations team by prioritizing the items that matter most and bringing AI powered remediation support_x000D_\n•\tWill improve accuracy of decision-making and remediation, driving healthier environments_x000D_\n•\tReduce the skills gap of junior and new resources through targeted knowledge materials and embedded best practices_x000D_\nKey features include: _x000D_\n•\tCentralized intelligence hub_x000D_\n•\tRemediation support and landscape consolidation_x000D_\n•\tContinuous improvement and value add_x000D_\n•\tIncident prioritization and escalation",
+    "short_description": "A Gen AI powered solution to drive healthier identity platforms at a lower cost to operate",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "lawrence.r.tengan@accenture.com",
+    "poc": "b.periyasamy@accenture.com;lee.a.walsh@accenture.com;silke.t.larson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "insurance-future-ready-technology-and-operations"
+  ],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "6e25e4ba-f2ff-47b3-b50b-af0aef05bcb2"
+  }
+}

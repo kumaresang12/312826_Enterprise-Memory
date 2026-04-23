@@ -1,0 +1,44 @@
+{
+  "name": "Break Down Tool",
+  "slug": "break-down-tool",
+  "em_slug": "break-down-tool",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "myoffice.accenture.com",
+        "url": "https://myoffice.accenture.com/:v:/g/personal/carla_velasco_accenture_com/Eev4WZL8dkxHkgrrpUIAR44BNQozaKL3RvWrOiMiE_xUkQ?e=PYikaZ"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhanced collaboration",
+    "21% reduced onboarding time",
+    "41% alignment time reduction",
+    "Enhanced situational awareness & understanding",
+    "Time & cost saving",
+    "Efficient troubleshooting & repairs"
+  ],
+  "description": {
+    "description": "Main purpose of the Break Down Tool is to demonstrate the internal structure, showing its individual components, revealing each component's position and relationship to other parts, presenting it in an exploded view or disassembled state to enhance training & onboarding experiences and overall awareness. It improves comprehension, collaboration, and problem-solving, making it an essential asset in modern design and manufacturing processes._x000D_\n",
+    "short_description": "The Break Down Tool is an application available for AR, VR and desktop – designed to provide users with a detailed, visual representation of a product or machine. _x000D_\n",
+    "use_case": "<ul><li>Technical documentation</li><li>Feasibility validation</li><li>Multi-user collaboration</li><li>Source integration</li></ul>"
+  },
+  "contacts": {
+    "owner": "lucas.kempe@accenture.com",
+    "poc": "aarti.shesh@accenture.com;anja.delfabbro@accenture.com;jana.roerup@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "48ff0e4b-7cf2-4678-975d-f3f274589ddb"
+  }
+}

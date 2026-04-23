@@ -1,0 +1,41 @@
+{
+  "name": "5G and Cloud Network Studio EMEA - Rome",
+  "slug": "5g-and-cloud-network-studio-emea-rome",
+  "em_slug": "5g-and-cloud-network-studio-emea-rome",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/dd22aa15-4132-4445-9325-126d9fc1db18"
+  },
+  "client_stories": [],
+  "benefits": [
+    "5G Monetization & Use Case Design",
+    "Co-Innovation and Prototyping",
+    "E2E Testing Framework applicable to Industries and Telcos",
+    "Client Lab Reinvention and Operation",
+    "Leveraging Lab-as-a-Service to accelerate the adoption of P5GN",
+    "Cost Effective Testing and Certification",
+    "Client visit hosting with demos on capabilities",
+    "Leveraging Lab orbiting skills to support Rfx and offering process"
+  ],
+  "description": {
+    "description": "VMware Cloud Box - VMware TCP Core over QCT Servers_x000D_\nVMware Cloud Box - VMware TCP RAN over Dell Servers_x000D_\nRed Hat Cloud Box - Red Hat OpenShift over HPE Servers_x000D_\nWindRVR Bloud Box - WindRVR Studio over Dell Servers_x000D_\nProxmox Cloud Box - Proxmox Virtualization Server over Dell Servers_x000D_\nDell APEX for Azure HCI Edge Box - Azure HCI Layer over Dell Edge Server_x000D_\nIntel NUC Edge Box - Edge node for Video Analytics Use Cases_x000D_\nEdge Orchestration Platform Agent (PPE Compliancy, Worker Safety, Quality Inspection, Crowd Management)_x000D_\nASOCS Open/Virtual RAN - over the VMware Cloud Box_x000D_\nATHONET Virtual 5G Combo Core - over the VMware Cloud Box_x000D_\nOpen 5GS Core - over the Proxmos Cloud Box",
+    "short_description": "VMware Cloud Box_x000D_\nRed Hat Cloud Box_x000D_\nWindRVR Bloud Box_x000D_\nProxmox Cloud Box_x000D_\nDell APEX for Azure HCI Edge Box_x000D_\nIntel NUC Edge Box_x000D_\nEdge Orchestration Platform Agents_x000D_\nASOCS Open/Virtual RAN_x000D_\nATHONET Virtual 5G Combo Core_x000D_\nOpen 5GS Core",
+    "use_case": "<ul><li>Video Analytics - Personal Protection Equipment</li><li>Video Analytics - Worker Safety</li><li>Video Analytics - Quality Inspection</li><li>Video Analytics - Crowd Management</li><li>Intelligent Network Operations - P5GN KPI Monitoring</li><li>5G RAN and Core Performance Monitoring</li><li>5G CPE/Modem Testing</li><li>4G/5G Smartphone Testing</li><li>Private 5G Network E2E Design&amp;Build</li><li>Private 5G Network E2E Testing</li><li>Robotics and GenAI at the Edge through 5G transport</li></ul>"
+  },
+  "contacts": {
+    "owner": "alessandro.terzi@accenture.com",
+    "poc": "a.di.virgilio@accenture.com;alessandro.imparato@accenture.com;paolo.pasqualucci@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "aff58116-faeb-41fe-af52-8e5b6d36b10b"
+  }
+}

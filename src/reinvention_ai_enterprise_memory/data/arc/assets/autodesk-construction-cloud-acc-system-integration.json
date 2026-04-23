@@ -1,0 +1,32 @@
+{
+  "name": "Autodesk Construction Cloud (ACC) System Integration",
+  "slug": "autodesk-construction-cloud-acc-system-integration",
+  "em_slug": "autodesk-construction-cloud-acc-system-integration",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [
+    "Implement BIM-enabled systems to improve project efficiencies, increase collaboration and reduce risk."
+  ],
+  "description": {
+    "description": "This asset is a collection of documentation and implementation templates for ACC focused on infrastructure and capital project owner requirements.  This can be applied to all the available modules, but is focused on Docs, BIM Collaborate and Build and aligns to ISO19650 standards for a Common Data Environment (CDE).  This asset can be bundled into service offerings related to BIM Standards, BIM SME project oversight, Digital design templates, and Digital Twin solutions with Autodesk Tandem. ",
+    "short_description": "Documentation and implementation templates for ACC focused on infrastructure and capital project owner requirements.  ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sean.olcott@accenture.com",
+    "poc": "john.stebbins@accenture.com;michael.welwood@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "461855ea-2a79-46b9-b4f6-09286f8e1d05"
+  }
+}

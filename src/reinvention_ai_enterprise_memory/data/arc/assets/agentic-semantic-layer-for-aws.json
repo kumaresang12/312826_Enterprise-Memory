@@ -1,0 +1,40 @@
+{
+  "name": "Agentic Semantic Layer for AWS",
+  "slug": "agentic-semantic-layer-for-aws",
+  "em_slug": "agentic-semantic-layer-for-aws",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_vk78ydfz"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/b602a749-30ff-4e90-a54e-8e54c34b6f91"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Trusted, AI‑ready data access_x000D_\nWorks with data in place (minimal data movement)_x000D_\nFaster insights and decision‑making_x000D_\nConsistent business semantics across the enterprise_x000D_\nScales to agentic and GenAI workloads_x000D_\nStronger governance, security, and compliance_x000D_\nLower cost and higher operational efficiency"
+  ],
+  "description": {
+    "description": "The Accenture Semantic Layer for AWS provides an enterprise grade knowledge and data access framework designed to make corporate data usable, trustworthy, and AI ready using natural language requests—regardless of where it resides. It accomplishes this by unifying structured, unstructured, and streaming data through domain ontologies, a semantic routing graph, and knowledge APIs that understand business context. The solution leverages AWS components such as Neptune, Amazon Bedrock, and Agent Core, combined with Accenture IP like ontology builders, automated data product curation, and federated hydration pipelines. This architecture enables organizations to query data in place, minimize data movement, and ensure governance, lineage, and security are embedded at every step._x000D_\n_x000D_\nBy turning organizational knowledge into operational intelligence, the Semantic Layer enables advanced AI and agentic workflows, including conversational analytics, autonomous decisioning, and intelligent task automation. It accelerates time to value through pre built industry ontologies, 70+ connectors, and reusable assets that allow clients to move quickly from discovery to consumption. The result is a foundation that supports consistent KPIs, self service analytics, AI powered insights, and agentic applications—all while boosting data accessibility, reducing redundant engineering work, and preparing the enterprise for scalable AI adoption._x000D_\n",
+    "short_description": "The Accenture Semantic Layer for AWS provides an enterprise grade knowledge and data access framework designed to make corporate data usable, trustworthy, and AI ready using natural language requests—regardless of where it resides.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "nicki.willis@accenture.com",
+    "poc": "andres.aguilar.umana@accenture.com;luis.soler.martinez@accenture.com;mark.d.stanger@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "667d4045-1a5b-46df-9923-6cd524459180"
+  }
+}

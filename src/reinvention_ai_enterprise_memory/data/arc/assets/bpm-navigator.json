@@ -1,0 +1,59 @@
+{
+  "name": "BPM Navigator",
+  "slug": "bpm-navigator",
+  "em_slug": "bpm-navigator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "BPM Navigator",
+        "url": "https://bpmnavigator.accenture.com/"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_n2cgovaw"
+      },
+      {
+        "label": "Asset Data Hub",
+        "url": "https://reinventionconsole.accenture.com/assetdatahub/homepage"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_n2cgovaw"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "The core benefits of BPM Navigator to the user is that they get the industry rich content for all BPM Assets at one place which can be utilized for sales and delivery and save time and efforts.",
+    "The BPM Navigator is a platform for navigating, searching, and viewing process content to support Accenture's High Performance Business Process initiative. It hosts business process assets and tools used by practitioners across all functions and industries.",
+    "MAVIM tool provides a visual representation of the latest and greatest industry business processes, making it easier to understand and optimize workflows for sales and delivery engagements for a client."
+  ],
+  "description": {
+    "description": "BPM Navigator is an online platform and Mavim is a Microsoft process modelling tool that serves as a single source of truth for process models and hosts the assets for industry and functions based on Accenture's High Performance Business framework. It makes it easier to understand and optimize workflows for sales and delivery engagements for a client.",
+    "short_description": "BPM Navigator is an online platform and Mavim is a Microsoft process modelling tool that serves as a single source of truth for process models and hosts the assets for industry and functions based on Accenture's High Performance Business framework.",
+    "use_case": "https://collections.accenture.com/collection.aspx?b=16547a51-77f1-e911-8184-0a360102099e&tag=Client%20Success%20Stories"
+  },
+  "contacts": {
+    "owner": "bibek.kumar@accenture.com",
+    "poc": "divya.balasa.shankar@accenture.com;rahul.ahuja@accenture.com;soumya.v.kamath@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "comms-media-enterprise-transformation-on-sap-technologies",
+    "finance-platform-transformation",
+    "indirect-spend-management"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Enterprise Assets",
+    "asset_sub_type": "Enterprise Assets",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "00100030-0010-0000-0000-000000000000"
+  }
+}

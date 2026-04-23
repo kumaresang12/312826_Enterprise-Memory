@@ -1,0 +1,49 @@
+{
+  "name": "Accenture CalMon",
+  "slug": "accenture-calmon",
+  "em_slug": "accenture-calmon",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/content/dam/accenture/final/a-com-migration/pdf/pdf-33/accenture-calmon.pdf"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_2dcj0hct"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/f062c9ec-3a52-4b75-b1f1-dd2cf73f84e9"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Instant awareness of where the issues are in your Calypso environment, allowing faster root cause analysis",
+    "Reduce cost and time repercussions to the business by preventing system downtime",
+    "Reduce operations costs by eliminating manual system checks",
+    "Reduce infrastructure costs by having properly right-sized Murex environments, especially on Cloud"
+  ],
+  "description": {
+    "description": "Accenture CalMon is a powerful and in-depth system monitoring tool designed specifically for the Calypso trading and risk management platform. It provides a centralized, real-time analytical view of multiple Calypso environments, along with an early warning system that allows support teams to proactively spot and deal with problems as they arise. This prevents issues from escalating to the business level, reduces the time and resources devoted to monitoring and maintenance, and helps achieve a significant decline in downtime and system errors.",
+    "short_description": "Accenture CalMon is a powerful and in-depth system monitoring tool designed specifically for the Calypso trading platform. It provides a centralized, real-time analytical view of multiple Calypso environments, with early-warning alerts",
+    "use_case": "<p><span style=\"color:black;\">•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style=\"background-color:white;color:black;\">Quickly Diagnosing the root causes of Calypso problems: Separating out important issues from white noise</span></p><p><span style=\"color:black;\">•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style=\"background-color:white;color:black;\">Capacity planning: CalMon facilitates accurate capacity planning by providing visibility into changing Calypso resource requirements. Enables straightforward right-sizing of Murex Cloud infrastructure.</span></p><p><span style=\"color:black;\">•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style=\"background-color:white;color:black;\">Predict and prevent issues by Identifying trends via the history graphs</span></p><p><span style=\"color:black;\">•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style=\"background-color:white;color:black;\">EOD / Batch performance optimization – Detailed insight into Calypso batch job performance. Batch analysis to help reduce job runtimes, meeting SLAs for EOD</span></p><p><span style=\"color:black;\">•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style=\"background-color:white;color:black;\">Auto-remediate problem processes: Easily spot problem processes that use too much CPU/memory, and have them automatically stopped/paused, or automatically start a stopped process</span></p><p><span style=\"color:black;\">•&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; </span><span style=\"background-color:white;color:black;\">Calypso Events processing optimization: Events queues and consumption displayed in dashboard. Alerting on key events metrics.</span></p>"
+  },
+  "contacts": {
+    "owner": "alistair.milne@accenture.com",
+    "poc": "g.r.chandrasekaran@accenture.com;wei.yuan.cho@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "12c1e34f-1416-4bd5-8191-bb7f2b1402c4"
+  }
+}

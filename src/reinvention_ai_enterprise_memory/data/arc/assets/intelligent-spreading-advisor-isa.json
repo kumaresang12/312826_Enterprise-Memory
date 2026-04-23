@@ -1,0 +1,52 @@
+{
+  "name": "Intelligent Spreading Advisor (ISA)",
+  "slug": "intelligent-spreading-advisor-isa",
+  "em_slug": "intelligent-spreading-advisor-isa",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_vfpov7bz/217683523"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/fe3ae94e-48f7-4466-9393-f3f4b44150fd",
+    "press_release": "https://kxdocuments.accenture.com/contribution/876d5240-9e95-453b-b252-ab44f300d71f",
+    "additional_docs": "https://www.figma.com/proto/U758lNp4xiatsMhZBXxXxC/SS-SynOps-for-Banking?page-id=3%3A1787&type=design&node-id=72-188486&viewport=7237%2C12835%2C0.33&t=nDsjb8ZEdE7uknYM-8&scaling=scale-down-width&starting-point-node-id=3%3A44364&hide-ui=1"
+  },
+  "client_stories": [
+    {
+      "client_name": "Large US Bank",
+      "title": "North America, Commercial Lending, Wealth, F&A",
+      "description": "Transforming the Bank into a future-ready profitable lender",
+      "url": "https://kxdocuments.accenture.com/contribution/c6aaaedd-050c-46f4-9b6e-e49c4ce016d1?"
+    }
+  ],
+  "benefits": [
+    "Operational efficiency - Expected productivity uplift of ~40%",
+    "Speed to market - Expected overall processing time to come down by ~40%",
+    "35% reduction in cycle time, with varied business logic",
+    "Cost savings - Expected benefit of 20- 30  %"
+  ],
+  "description": {
+    "description": "ISA automates the spreading process by extracting and reviewing financial information using cognitive OCR and Machine Learning (ML), so that the spreading resource can have a better focus on performing analysis on the exceptions identified.",
+    "short_description": "Accenture’s Intelligent Spreading Advisor tool leverages innovation and emerging technologies to automate and create value to the end-to-end spreading process",
+    "use_case": "<p>The financial spreading process, a key portion of the underwriting and credit decisioning function, is highly unstructured and time consuming, which leads to slower “speed-to-market.”&nbsp;</p><p>Moreover, the manual nature of the work makes it highly prone to inaccuracies.&nbsp;</p><p>ISA gives a solution that can accurately extract information from different financial formats and perform necessary checks &amp; validations to ensure the integrity and accuracy of the spreading process as per credit policy.&nbsp;</p><p>Automation of financial spreading and credit analysis so that the spreading resource can have a better focus on performing analysis on the exceptions identified.</p>"
+  },
+  "contacts": {
+    "owner": "venkatraman.iyer@accenture.com",
+    "poc": "adarsh.mohan@accenture.com;alankar.sain@accenture.com;ankita.a.sachan@accenture.com;tushar.abhay.pandey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "314a924e-3bc7-46c5-a1d5-032ae88905c9"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "name": "Next Gen APO:  Application Portfolio Optimization Offering and Assets",
+  "slug": "next-gen-apo-application-portfolio-optimization-offering-and-assets",
+  "em_slug": "next-gen-apo-application-portfolio-optimization-offering-and-assets",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "iapm.accenture.com",
+        "url": "https://iapm.accenture.com/portal/landingPage"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/a6c733d5-1374-4d1d-bb6f-005e98eb5b6b",
+    "additional_docs": "https://kxdocuments.accenture.com/contribution/d0aabb44-3100-4d71-a2ed-f21441292d47"
+  },
+  "client_stories": [
+    {
+      "client_name": "APO",
+      "title": "Case Studies",
+      "description": "APO Case Studies that Drive Business Value, Position for the Future, Reduce Cost, and Reduce Business Risk",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Cost Reduction & _x000D_\nTech Value Realization_x000D_\nReducing the amount of spend_x000B_in application related costs, which can include both software,_x000B_infrastructure, and labor costs.",
+    "Drive Business Value through New Capabilities_x000D_\nAligning the portfolio to the business strategy, enabling enterprise agility, identifying areas for investment, and providing new and differentiating capabilities.",
+    "Reduce Business Risk & Technical Debt_x000D_\nReducing risk associated with supporting outdated and disparate technologies, stabilizing the environment, gaining visibility into Shadow IT, and identifying_x000B_actions to prepare for cloud.",
+    "Maximize Cloud Value_x000D_\nPosition for the future by modernizing the application portfolio_x000B_and technology landscape to allow IT and the business to rapidly_x000B_react to market and technical changes."
+  ],
+  "description": {
+    "description": "Next Gen APO is a technology strategy methodology that enables an organization’s business strategy through the realignment, optimization, and modernization of the application portfolio. It is a collaborative, value-driven approach that defines an_x000B_actionable plan to address business imperatives through a fit-for-purpose application and technology strategy using Accenture’s industry-leading tools and insights. Next Gen APO’s framework optimizes and enhances the application portfolio through a collection of strategic assessments balancing simplification and savings with new capabilities and investments. The Next Gen APO offering is enabled by the Next Gen APO Project Toolkit and the Next Gen iAPM APO Platform core assets, and additional enabling assets (MyNav and TVIE). _x000D_\n",
+    "short_description": "Next Gen APO, Accenture's application assessment methodology, is enabled by two assets, the \"Next Gen APO: Project Toolkit\" and the \"Next Gen APO: iAPM Platform\" to strategically assess application portfolios and accelerate APO engagements.",
+    "use_case": "<ol><li>Drive Business Value - <span style=\"color:black;\">Aligning the portfolio to the business strategy, enabling enterprise agility, identifying areas for investment, and providing new and differentiating capabilities.</span></li><li>Position for the Future - <span style=\"color:black;\">Modernizing the application portfolio and supporting technology landscape to allow IT and the business to rapidly react to market and technical changes.</span></li><li>Reduce Business Risk - <span style=\"color:black;\">Reducing risk associated with supporting outdated and disparate technologies, stabilizing the environment, gaining visibility into Shadow IT, and identifying actions to prepare for Cloud.</span></li><li>Reduce Cost - <span style=\"color:black;\">Reducing the amount of spend in application related costs. This can include both software, infrastructure, and labor costs.</span></li></ol>"
+  },
+  "contacts": {
+    "owner": "thomas.b.bello@accenture.com",
+    "poc": "abigail.lombard@accenture.com;adam.rahim@accenture.com;allison.s.sciotto@accenture.com;gino.piamonte@accenture.com;jamilia.clary@accenture.com;k.e.palaniappan@accenture.com;rahmatullah.zacki@accenture.com;sanjna.a.puri@accenture.com;shayak.dhali@accenture.com;siddharth.purohit@accenture.com;s.kumar.batakala@accenture.com;sonny.kim@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "36aa8918-fee1-43cb-bb34-a29d63cb6076"
+  }
+}

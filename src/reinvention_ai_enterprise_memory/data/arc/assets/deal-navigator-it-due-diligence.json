@@ -1,0 +1,51 @@
+{
+  "name": "Deal Navigator IT Due Diligence",
+  "slug": "deal-navigator-it-due-diligence",
+  "em_slug": "deal-navigator-it-due-diligence",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Reinvention Console",
+        "url": "https://reinventionconsole.accenture.com/dealnavigator/dnitdd/home"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_oyy4pmls"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/ac746dd9-97f3-4801-9aa3-8b1287cdf2d0",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/2ccab815-3f96-4a97-b775-813351370794",
+    "additional_docs": "https://mediaexchange.accenture.com/media/t/1_f4i9ig6x"
+  },
+  "client_stories": [],
+  "benefits": [
+    "70% reduction in time spent on data retrieval and analysis",
+    "Built on Accenture's proven IT Due Diligence framework with more than 300+ parameters of analysis; backed by leading IT M&A experts",
+    "Improved accuracy in the AS-IS analysis of the target company up to 85%",
+    "40+ Gen AI use cases integrated into the tool"
+  ],
+  "description": {
+    "description": "What is the asset about?_x000D_\nThe Deal Navigator IT Due Diligence Module is a GenAI-powered tool that leverages proven Accenture IT due diligence frameworks to automate data tracking, analyze key IT parameters, and generate actionable insights, enabling faster decision-making and precise risk identification to maximize deal value._x000D_\n_x000D_\nHow can the Asset be used?_x000D_\nAccelerate data request tracking, document review, interview and key questions generation reducing manual effort and accelerating due diligence timelines_x000D_\nUse it to automate the creation of tailored reports, red-flag summaries, and diligence recommendations, saving time while delivering superior outputs_x000D_\nGet real-time, data-driven answers to leadership queries, uncovering risks, synergies, and opportunities across IT domains with precision_x000D_\n_x000D_\nWhat can the Asset do?_x000D_\nAutomating tracking of data requests_x000D_\nHelps the user to effectively track all the interviews with various stakeholders_x000D_\nLeveraging power of LLM to generate quality recommendations_x000D_\nGenerate reports by summarizing content in a coherent & impactful manner_x000D_\n_x000D_\nWhat client problems does the asset solve?_x000D_\nManual tracking of data requests: The module automates the DRL tracking process, ensuring comprehensive and accurate management of data across IT domains, enabling efficiency_x000D_\nChallenges in identifying critical risks early in the diligence process: The tool provides actionable insights in a structured framework and supports informed decision-making to mitigate risks efficiently_x000D_\nTime consuming and complex range of IT analysis: With parameters spread across 8 key IT towers for analysis, the tool provides a detailed evaluation of IT baselines, ensuring precision and comprehensive risk assessments",
+    "short_description": "Deal Navigator IT Due Diligence Co-Pilot is a GenAI-powered tool that streamlines the due diligence process thereby saving time and improving consistency and quality of client outcomes",
+    "use_case": "<ul><li>Automated data tracking</li><li>Generating Interview Guides</li><li>LLM based AS-IS assessment using Accenture's well-defined framework</li><li>Gen AI enabled IT Due Diligence report regeneration</li><li>This tool will also be used for client deliverables and demo purposes</li></ul>"
+  },
+  "contacts": {
+    "owner": "austin.j.corbett@accenture.com",
+    "poc": "eshita.a.gupta@accenture.com;sebastien.galtier@accenture.com;shiva.s.kujja.rao@accenture.com;vidisha.mohapatra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "8c1b49dc-3493-4f47-8096-edee48a56ebb"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "TestGenie for Trading Platforms",
+  "slug": "testgenie-for-trading-platforms",
+  "em_slug": "testgenie-for-trading-platforms",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard.sandbox.accenture.com",
+        "url": "https://genwizard.sandbox.accenture.com/genwizardai/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_wwddfnga"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increase test relevance",
+    "Resource optimization",
+    "Productivity improvement",
+    "Faster time to market",
+    "Effort reduction",
+    "Improve test coverage"
+  ],
+  "description": {
+    "description": "TestGenie for Trading Platforms is a Generative AI asset that extracts activity data from the trading platform and generates the corresponding test cases and automated test scripts, improving test coverage and relevance while reducing effort._x000D_\nThe asset allows the user to choose the business areas for which they want to create test cases, and then through targeted data mining, the asset extracts the necessary information from the Trading Platform. _x000D_\nThis information is presented to a specially trained Gen AI, and using its built-in platform knowledge, TestGenie recognises the data patterns and generates test cases corresponding to them._x000D_\nUsers can also provide their own variation instructions for the TestGenie to create altered versions of the test cases, to expand the scope and coverage easily._x000D_\nFinally the test cases can be converted to automated test scripts though an AI natural language processing step._x000D_\nThe result is a super-relevant test case suite created faster and with less effort than through manual methods.",
+    "short_description": "TestGenie for Trading Platforms is a Generative AI asset that extracts activity data from the trading platform and generates the corresponding test cases and automated test scripts, improving test coverage and relevance while reducing effort.",
+    "use_case": "<p><span style=\"background-color:white;color:black;\">Manual creation of relevant test scenarios, and writing the corresponding test cases, can take months on a large program or upgrade project – even before the test cases go through detailed validation by SMEs.</span></p><p><span style=\"background-color:white;color:black;\">With TestGenie the test cases can be brought to the validation stage in a fraction of the time, vastly accelerating the process of creating a highly relevant test suite.</span></p><p><span style=\"background-color:white;color:black;\">Similarly, automating the test cases is a time consuming process - TestGenie's NLP stage will convert test cases to system-specific test automation scripts within a greatly reduced time frame.</span></p>"
+  },
+  "contacts": {
+    "owner": "alistair.milne@accenture.com",
+    "poc": "g.r.chandrasekaran@accenture.com;shyam.nandan.tamvada@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "capital-markets-trading-technology-modernization"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "f37d8d13-f093-4ae7-9d33-7294c9810cb4"
+  }
+}

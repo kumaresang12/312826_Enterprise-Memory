@@ -31,22 +31,50 @@ class MilvusBM25SearchAdapter:
     @staticmethod
     def _build_filter_expr(
         available_fields: set[str],
-        ingestion_id: str | None = None,
+        ingestion_ids: list[str] | str | None = None,
         specified_version: int | None = None,
     ) -> str | None:
+        """Build Milvus filter expression with support for multiple ingestion IDs.
+        
+        Args:
+            available_fields: Set of available field names
+            ingestion_ids: Single ingestion ID (str), list of IDs, or None
+            specified_version: Specific version to filter by
+            
+        Returns:
+            Filter expression string or None
+        """
         expr_parts: list[str] = []
 
-        if ingestion_id:
-            ingestion_id_escaped = (
-                ingestion_id.replace("\\", "\\\\")
-                .replace('"', '\\"')
-                .replace("%", "\\%")
-                .replace("_", "\\_")
-            )
-            expr_parts.append(
-                f'(ingestion_id == "{ingestion_id_escaped}" '
-                f'or ingestion_id like "{ingestion_id_escaped}_%")'
-            )
+        # Normalize ingestion_ids to list format
+        if ingestion_ids is not None:
+            if isinstance(ingestion_ids, str):
+                ids_list = [ingestion_ids]
+            elif isinstance(ingestion_ids, list):
+                ids_list = ingestion_ids
+            else:
+                ids_list = []
+            
+            # Build OR conditions for multiple ingestion IDs
+            if ids_list:
+                id_conditions = []
+                for ingestion_id in ids_list:
+                    if not ingestion_id:  # Skip empty strings
+                        continue
+                    ingestion_id_escaped = (
+                        ingestion_id.replace("\\", "\\\\")
+                        .replace('"', '\\"')
+                        .replace("%", "\\%")
+                        .replace("_", "\\_")
+                    )
+                    id_conditions.append(
+                        f'(ingestion_id == "{ingestion_id_escaped}" '
+                        f'or ingestion_id like "{ingestion_id_escaped}_%")'
+                    )
+                
+                if id_conditions:
+                    # Wrap all ID conditions in parentheses and join with OR
+                    expr_parts.append("(" + " or ".join(id_conditions) + ")")
 
         if specified_version is not None:
             if "version" in available_fields:
@@ -147,6 +175,7 @@ class MilvusBM25SearchAdapter:
             "tenant_id",
             "version",
             "metadata",
+            dense_field,  # Include dense_vector for semantic deduplication
         ]
         output_fields = [field for field in output_fields if field in available_fields]
 
@@ -160,7 +189,82 @@ class MilvusBM25SearchAdapter:
             "output_fields": output_fields,
         }
 
-    def _normalize_rows(self, results: Any, id_field: str, text_field: str) -> list[dict[str, Any]]:
+    def _fetch_embeddings_for_results(
+        self, 
+        collection_name: str, 
+        results: list[dict[str, Any]], 
+        dense_field: str = "dense_vector"
+    ) -> list[dict[str, Any]]:
+        """
+        Fetch embeddings for search results using Collection.query().
+        Required because MilvusClient.search() doesn't return vector fields.
+        
+        Args:
+            collection_name: Milvus collection name
+            results: List of search results (must have 'id' field)
+            dense_field: Name of the dense vector field
+            
+        Returns:
+            Results with 'embedding' field populated
+        """
+        if not results:
+            return results
+        
+        # Get IDs of all results
+        ids = [r.get("id") for r in results if r.get("id") is not None]
+        if not ids:
+            logger.warning("No valid IDs found in results - cannot fetch embeddings")
+            return results
+        
+        try:
+            # Fetch only dense_vector field for these IDs using Collection.query()
+            collection = Collection(name=collection_name)
+            collection.load()
+            
+            # Build expression for ID filtering
+            # Format IDs properly for the expression
+            id_list_str = str(ids)
+            expr = f"id in {id_list_str}"
+            
+            logger.info(
+                f"Fetching embeddings for {len(ids)} chunks from {collection_name} "
+                f"(field: {dense_field})"
+            )
+            
+            query_results = collection.query(
+                expr=expr, 
+                output_fields=["id", dense_field]
+            )
+            
+            # Build ID -> embedding map
+            embedding_map = {}
+            embeddings_found = 0
+            for r in query_results:
+                emb = r.get(dense_field)
+                if emb is not None:
+                    embedding_map[r["id"]] = emb
+                    embeddings_found += 1
+            
+            logger.info(
+                f"Successfully fetched {embeddings_found}/{len(ids)} embeddings "
+                f"for semantic deduplication"
+            )
+            
+            # Merge embeddings into results
+            for result in results:
+                result["embedding"] = embedding_map.get(result.get("id"))
+            
+            return results
+            
+        except Exception as e:
+            logger.error(
+                f"Failed to fetch embeddings for {collection_name}: {e}",
+                exc_info=True
+            )
+            # Return results without embeddings rather than failing
+            return results
+
+    def _normalize_rows(self, results: Any, id_field: str, text_field: str, dense_field: str = "dense_vector") -> list[dict[str, Any]]:
         hits = results[0] if results and len(results) > 0 else []
 
         rows: list[dict[str, Any]] = []
@@ -181,6 +285,7 @@ class MilvusBM25SearchAdapter:
                     "document_id": entity.get("document_id", metadata.get("document_id")),
                     "version": entity.get("version", metadata.get("version", 0)),
                     "score": float(doc.get("distance", 0.0) or 0.0),
+                    "embedding": entity.get(dense_field),  # Will be None for MilvusClient - fetched separately
                 }
             )
         return rows
@@ -192,7 +297,7 @@ class MilvusBM25SearchAdapter:
         k: int = 20,
         mode: str = "hybrid",
         query_embedding: list[float] | None = None,
-        ingestion_id: str | None = None,
+        ingestion_ids: list[str] | str | None = None,
         specified_version: int | None = None,
     ) -> list[dict[str, Any]]:
         if mode not in {"sparse", "dense", "hybrid"}:
@@ -211,7 +316,7 @@ class MilvusBM25SearchAdapter:
 
         expr = self._build_filter_expr(
             available_fields=available_fields,
-            ingestion_id=ingestion_id,
+            ingestion_ids=ingestion_ids,
             specified_version=specified_version,
         )
         logger.info(
@@ -313,7 +418,19 @@ class MilvusBM25SearchAdapter:
                     **hybrid_kwargs,
                 )
 
-        return self._normalize_rows(results, id_field=id_field, text_field=text_field)
+        # Normalize results first
+        normalized_results = self._normalize_rows(results, id_field=id_field, text_field=text_field, dense_field=dense_field)
+        
+        # For dense and hybrid modes, fetch embeddings separately
+        # (MilvusClient doesn't return vector fields in search results)
+        if mode in {"dense", "hybrid"}:
+            normalized_results = self._fetch_embeddings_for_results(
+                collection_name=collection_name,
+                results=normalized_results,
+                dense_field=dense_field
+            )
+        
+        return normalized_results
 
     def search_bm25(
         self,
@@ -322,7 +439,7 @@ class MilvusBM25SearchAdapter:
         tenant_id: str,
         top_k: int = 10,
         threshold: float = 0.0,
-        ingestion_id: str | None = None,
+        ingestion_ids: list[str] | str | None = None,
         specified_version: int | None = None,
     ) -> list[dict[str, Any]]:
         try:
@@ -330,7 +447,7 @@ class MilvusBM25SearchAdapter:
                 available_fields=self._resolve_collection_fields(collection_name)[
                     "available_fields"
                 ],
-                ingestion_id=ingestion_id,
+                ingestion_ids=ingestion_ids,
                 specified_version=specified_version,
             )
             logger.info(
@@ -343,7 +460,7 @@ class MilvusBM25SearchAdapter:
                 query=query,
                 k=top_k,
                 mode="sparse",
-                ingestion_id=ingestion_id,
+                ingestion_ids=ingestion_ids,
                 specified_version=specified_version,
             )
 
@@ -366,7 +483,6 @@ class MilvusBM25SearchAdapter:
                         "file_name": metadata.get("file_name", ""),
                         "page_number": metadata.get("page_number"),
                         "topic_id": metadata.get("topic_id"),
-                        "topic_name": metadata.get("topic_name"),
                         "version": int(row.get("version", metadata.get("version", 1)) or 1),
                         "source_id": metadata.get("source_id"),
                     }
@@ -443,7 +559,7 @@ class MilvusBM25SearchAdapter:
         vector_weight: float = 0.6,
         bm25_weight: float = 0.4,
         threshold: float = 0.0,
-        ingestion_id: str | None = None,
+        ingestion_ids: list[str] | str | None = None,
         specified_version: int | None = None,
     ) -> list[dict[str, Any]]:
         try:
@@ -455,7 +571,7 @@ class MilvusBM25SearchAdapter:
                 query_embedding=query_embedding,
                 k=fusion_k,
                 mode="dense",
-                ingestion_id=ingestion_id,
+                ingestion_ids=ingestion_ids,
                 specified_version=specified_version,
             )
 
@@ -465,7 +581,7 @@ class MilvusBM25SearchAdapter:
                 query_embedding=query_embedding,
                 k=fusion_k,
                 mode="sparse",
-                ingestion_id=ingestion_id,
+                ingestion_ids=ingestion_ids,
                 specified_version=specified_version,
             )
 
@@ -565,9 +681,9 @@ class MilvusBM25SearchAdapter:
                         "file_name": metadata.get("file_name", ""),
                         "page_number": metadata.get("page_number"),
                         "topic_id": metadata.get("topic_id"),
-                        "topic_name": metadata.get("topic_name"),
                         "version": int(row.get("version", metadata.get("version", 1)) or 1),
                         "source_id": metadata.get("source_id"),
+                        "embedding": row.get("embedding"),  # Include embedding for deduplication
                     }
                 )
 

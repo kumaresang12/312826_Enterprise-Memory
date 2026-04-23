@@ -1,0 +1,960 @@
+{
+  "slug": "managed-services-for-applications-run-to-new",
+  "name": "Managed Services for Applications (Run to New)",
+  "uid": "5cdba7ad-95ae-430c-b91d-19e86554b0e7",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/5cdba7ad-95ae-430c-b91d-19e86554b0e7/preview-briefcase?mode=reader",
+  "last_modified": "2025-04-23",
+  "journey_title": "Value-led application management asset led journey",
+  "industries": [
+    "Aerospace & Defense",
+    "Automotive",
+    "Banking",
+    "Capital Markets",
+    "Chemicals",
+    "Comms & Media",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Energy",
+    "Health",
+    "High Tech",
+    "Industrial",
+    "Insurance",
+    "Life Sciences",
+    "Natural Resources",
+    "Public Service",
+    "Retail",
+    "Software & Platforms",
+    "Travel",
+    "Utilities"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Dynamic (Intent-based) experience",
+    "Enterprise observability",
+    "Gen AI Automation + Cognitive Digital Brain",
+    "Industry-leading foundation core",
+    "Reimagined applications"
+  ],
+  "experts": [
+    "ashish.gangrade@accenture.com",
+    "shishir.lohmror@accenture.com",
+    "sankar.k.ghosh@accenture.com",
+    "luke.higgins@accenture.com",
+    "pavan.sethi@accenture.com",
+    "kd.sharma@accenture.com",
+    "sathya.lakshmanan@accenture.com",
+    "s.shankarnarayanan@accenture.com",
+    "abhishek.kahol@accenture.com",
+    "indranil.banerjee@accenture.com",
+    "robert.j.errington@accenture.com",
+    "amit.e.shah@accenture.com",
+    "harkishin.s.karnani@accenture.com",
+    "pranay.a.shah@accenture.com",
+    "srini.lakshmanan@accenture.com",
+    "m.prabhakaran@accenture.com",
+    "johan.opperman@accenture.com",
+    "maurizio.salvaderi@accenture.com",
+    "ville.kanerva@accenture.com",
+    "david.morales@accenture.com",
+    "ajoy.menon@accenture.com",
+    "naveen.balani@accenture.com",
+    "florian.maurel@accenture.com",
+    "nathalie.charles@accenture.com",
+    "sanjay.podder@accenture.com",
+    "ioannis.kolaxis@accenture.com",
+    "kent.mcmillan@accenture.com",
+    "ketan.n.shah@accenture.com",
+    "sarvamangla.choudhry@accenture.com",
+    "kaushik.dasgupta@accenture.com",
+    "jeffson.dsouza@accenture.com",
+    "allison.m.horn@accenture.com",
+    "mv.koushik@accenture.com",
+    "les.abernethy@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/5cdba7ad-95ae-430c-b91d-19e86554b0e7/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 19,
+    "by_category": {
+      "Foundation Assets": 2,
+      "Enterprise Assets": 1,
+      "Solution Specific Assets": 9,
+      "Delivery Platforms": 7
+    },
+    "genai_count": 10,
+    "featured_count": 4
+  },
+  "assets": [
+    {
+      "name": "Generative AI Readiness Assessment",
+      "uid": "e400fabd-d6b0-4c0c-8c8b-d87f4c088891",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Gen AI Automation + Cognitive Digital Brain"
+      ],
+      "links": {
+        "Generative AI Readiness Assessment (e.g. Banking)": "https://mydiagnostic-portal.accenture.com/Gallery?group=3&item=27CEB98F-2397-45D6-88D4-95CC52BBFD44",
+        "Generative AI Readiness Assessment (e.g. Energy)": "https://mydiagnostic-portal.accenture.com/Gallery?group=11&item=6712C34A-F369-4AE4-A5BE-721CC9AF4EE0"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0ZtdW9HVkE2Wlh0allxTHBoNXE3NkVCSXJBcWNUYmhuRStlb283ZUE9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1poeHZPUUJLdFd0allxTHBoNU9TN2lITXd2RFpDMmRtOElPV3hrcFE9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1VXc1lIaGNhcFd0allxTHBoNVc0MHlNZ0Y2REpwMWlnTUlxQkh2WkE9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1ZoeHZlV2NxWXF0allxTHBoNTdUblpvbE0vUEp6bDRqZk9ZNmlJU2c9PQ=="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajRRdElLU2M2d3J0allxTHBoNXhEZG04QTBKUVZoY1N1eDVVT3czTmc9PQ=="
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "ilangovan.sivakumar@accenture.com",
+        "poc": "g.a.manikumar@accenture.com;vivek.krishnan-cdc@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Industry Agnostic Enterprise Technology Blueprint for AI, Cloud, Infrastructure, Integration Digital Foundation and Data Architecture",
+      "uid": "d46f4530-5bce-4e7b-971c-bd8173e2c2e9",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": true,
+      "offerings": [
+        "Industry-leading foundation core"
+      ],
+      "links": {
+        "ETB for Cloud stage 0": "https://kxdocuments.accenture.com/contribution/294e72f4-100a-4117-8e06-3a854c5b5bf8"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/294e72f4-100a-4117-8e06-3a854c5b5bf8"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/51f50545-c590-4caf-9d33-ffd7ceb31ac7"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/a8ad42e1-cbff-46d0-9899-1842dd81e738"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d93ebbf9-f503-47e0-bd7a-29c8041cc680"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/ec5b2edc-cf8f-484a-92e9-8d109b53ce6b"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/fda3801e-756b-443c-b8c5-31f6f97c7096"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_i83l428u"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Momentum",
+      "uid": "8295e44d-6cea-4ab3-92fb-d92f1c249f8c",
+      "category": "Enterprise Assets",
+      "sub_category": null,
+      "is_featured": false,
+      "offerings": [
+        "Dynamic (Intent-based) experience"
+      ],
+      "links": {
+        "Accenture Momentum stage 0": "https://collections.accenture.com/collections/71ff8f02-0ad8-ec11-b136-0a0b3d281f9d"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "demo.momentum.accenture.com",
+            "url": "https://demo.momentum.accenture.com/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/22ba9076-d126-41a1-ba74-98437c1bdc8c"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/607ec8f9-289e-4613-9d38-ac2d97a48630"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/78f20446-ee29-4619-a10e-abc348ade931"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_5kajm0e3"
+          },
+          {
+            "label": "www.accenture.com",
+            "url": "https://www.accenture.com/us-en/services/technology-transformation/technology-strategy/accenture-momentum"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_9pb9b98b"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/40fcecc6-40e2-4e6c-984a-2b9f741e729e",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/13800c71-94d3-488a-8b16-a4bd70621920",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/89159931-76ff-4be4-841e-dd4925b8e6cc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Aerospace & Defense Company",
+          "title": "Enterprise Strategic Performance Management Office",
+          "description": "Helped the client with the development of a clear vision and the establishment of tangible value targets. Momentum provided the ability to track and measure the impact of the transformation on IT cost, ROI, service delivery and provided valuable insights into the effectiveness of the initiatives",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Fortune 500 Beauty Retail Company",
+          "title": "Enterprise Transformation for accelerated growth",
+          "description": "Established permanent Enterprise Transformation Office capabilities: Vision/Governance for strategic decisions, EPM for end-to-end process management and VRO for initiative impact and value tracking . Momentum offering clear alignment on value levers, identification, tracking, and reporting insights",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Global Energy Company",
+          "title": "Strategic Acceleration",
+          "description": "Pioneering S/4 Transformation Journey Momentum served as a digital accelerator for setting the direction for program value, establishing long-term value governance, and capturing expected and realized benefits. The Program is expected to generate over $275M by 2029. Momentum will be the single source of truth for Program value realization",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Leading Communications & Media Company in North America",
+          "title": "Swift Technology Modernization",
+          "description": "Partnered with the client to create a technology modernization and transformation plan aligned to business priorities, developed a business case, and created a transformation roadmap. Leveraged Momentum to manage the program, focusing on vision, value, governance and integrated planning",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Leading Utility Company in North America",
+          "title": "Work and Asset Management Program",
+          "description": "Established a Transformation Office, collaborating with the C-Suite for enterprise-wide growth and competency in work and asset management. Momentum reports enabled KPI tracking, visualization, and root cause analysis, while a 360-degree value wheel showcased program impact aligning with the company's vision",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        },
+        {
+          "client_name": "Multinational Consumer Goods & Services Company",
+          "title": "Modernization with Momentum",
+          "description": "Helped the client to setup TO and VRO with Momentum to measure the impact of the migration to S/4HANA.Momentum provided access to real-time data and analytics, supporting data-driven decision-making and enabling the client to make informed choices throughout the transformation costing $50M",
+          "url": "https://kxdocuments.accenture.com/Contribution/7c2bed97-6d3d-4270-9f76-1c089318c0c8"
+        }
+      ],
+      "contacts": {
+        "owner": "jason.sain@accenture.com",
+        "poc": "abhishek.dgupta@accenture.com;aravindb.krishnan@accenture.com;ayan.kumar.lahiri@accenture.com;darleen.svatek@accenture.com;lee.whitlock@accenture.com;marcelo.b.serigo@accenture.com;richa.b.bhatia@accenture.com;shalini.panwar@accenture.com;swathi.suraj@accenture.com;vishwanathan.krishna@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "OrchestrAI",
+      "uid": "acc1dc4f-4885-4a06-9b8d-0e846c539dec",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise observability"
+      ],
+      "links": {
+        "OrchestrAI stage 0": "https://kxdocuments.accenture.com/Contribution/d71cdaa9-116e-4e0c-9c07-d376c80b5233"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "xops.xops-qa.accentureanalytics.com",
+            "url": "https://xops.xops-qa.accentureanalytics.com/rapid"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/d71cdaa9-116e-4e0c-9c07-d376c80b5233"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "keith.e.brunton@accenture.com",
+        "poc": "hossam.e.elsherif@accenture.com;radhai.sivaraman@accenture.com;vivek.a.arora@accenture.com",
+        "sponsor": "lisa.x.wilson"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Process Mining & Hierarchy (Celonis & Signavio)",
+      "uid": "4930b018-cec8-421d-a1c2-730250440200",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": false,
+      "offerings": [
+        "Dynamic (Intent-based) experience"
+      ],
+      "links": {
+        "Process Mining - Celonis asset": "https://celonisplaybook.accenture.com/Pages/cal.aspx#/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture-global-sandbox-sandbox-dcp.eu-1.celonis.cloud",
+            "url": "https://accenture-global-sandbox-sandbox-dcp.eu-1.celonis.cloud/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_93866d0f"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/fd13897e-60ba-46b3-a8d0-6e93c7481ab3",
+        "product_roadmap": "https://kxdocuments.accenture.com/Contribution/617212ce-bf9f-4d9c-b01c-35787b3044b2",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/699c2402-4235-474f-a33b-675905606441"
+      },
+      "client_stories": [
+        {
+          "client_name": "DSM",
+          "title": "Process Mining",
+          "description": "The client was interested in enhancing their cashflows by optimizing their processes and also wanted to analyze the automation rate in current P2P and Accounts Payable processes.",
+          "url": "https://kxdocuments.accenture.com/contribution/d9a3af88-0352-4144-b19d-ff78dac6f0b1"
+        }
+      ],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "aniket.dhadambe@accenture.com;pradeep.a.vasudevan@accenture.com;shwetha.s.bhadrappa@accenture.com;soumya.v.kamath@accenture.com;sriharnath.immaneni@accenture.com;vinay.agarkhed@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Green Software Suite",
+      "uid": "00835648-9067-4c40-9652-d821ecf23a74",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Dynamic (Intent-based) experience",
+        "Reimagined applications",
+        "Enterprise observability",
+        "Gen AI Automation + Cognitive Digital Brain",
+        "Industry-leading foundation core"
+      ],
+      "links": {
+        "Green Software Suite stage 0": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/b45651e0-07b2-4b62-a7f0-8528e77dd20c/preview-what/solution-narrative?mode=reader"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/contribution/dbe743f5-f153-4d5f-b173-47169d89caee",
+        "press_release": "https://kxdocuments.accenture.com/Contribution/097c97f6-bee7-4c01-9473-b4041c2943f0",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/a92cc42d-1bfe-4e50-bed9-d25b1d92f263"
+      },
+      "client_stories": [
+        {
+          "client_name": "Embedding Green AMS",
+          "title": "Internal",
+          "description": "Embedding Green AMS in one of the largest metal and mining company",
+          "url": "https://kxdocuments.accenture.com/contribution/6892b08f-a131-4245-9e45-bf905e08616b"
+        },
+        {
+          "client_name": "Green User Experience Delivery",
+          "title": "External Restricted",
+          "description": "The necessity of digital presence leads to huge sustainability implications – for instance, annual interactions just with the top 100 websites lead to emissions equal to those produced by half a million gasoline-powered passenger vehicles.",
+          "url": "https://kxdocuments.accenture.com/contribution/c40af414-cf10-4176-93ee-2d6924da164a"
+        }
+      ],
+      "contacts": {
+        "owner": "naveen.balani@accenture.com",
+        "poc": "sunanda.mitra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Green Software Suite - Sustainability IT Advisor",
+      "uid": "5064c750-963d-4607-99ce-7342df22f054",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Reimagined applications"
+      ],
+      "links": {
+        "Green Software Suite stage 0": "https://mediaexchange.accenture.com/media/t/1_a8spflg9"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalZoc29XVkE2a254RHdXTHR0eWZhdHdGVS9OOGNGUFgwVmpCMjE0SlR1Nw%3D%3D"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_a8spflg9"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae3a1c0e-f29f-4e6b-beb1-8bf77ad0fc23"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "akshay.kasera@accenture.com",
+        "poc": "arpan.r.jaiswal@accenture.com;sanjay.mittal@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Dynamic (Intent-based) experience",
+        "Reimagined applications",
+        "Enterprise observability",
+        "Gen AI Automation + Cognitive Digital Brain",
+        "Industry-leading foundation core"
+      ],
+      "links": {
+        "Intelligent Organization Accelerator Stage 0": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "OM & OD Advisor Demo": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Dynamic (Intent-based) experience",
+        "Reimagined applications",
+        "Enterprise observability",
+        "Gen AI Automation + Cognitive Digital Brain",
+        "Industry-leading foundation core"
+      ],
+      "links": {
+        "Transformation GPS Demo": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Transformation GPS Overview": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Dynamic (Intent-based) experience",
+        "Reimagined applications",
+        "Enterprise observability",
+        "Gen AI Automation + Cognitive Digital Brain",
+        "Industry-leading foundation core"
+      ],
+      "links": {
+        "Skills.AI For Talent & Skilling stage 0": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Continuum Control Plane (CCP)",
+      "uid": "ce535a68-76c5-414d-81c4-6e14a94ce736",
+      "category": "Solution Specific Assets",
+      "sub_category": "Tech - Software & Platform Engineering",
+      "is_featured": false,
+      "offerings": [
+        "Enterprise observability"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/f24c15e8-811b-4052-9721-2366e8c72963"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "eu.demo.azure.ccp.accenture.com",
+            "url": "https://eu.demo.azure.ccp.accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_ngut7jfg/1_dcxl3m61"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/f24c15e8-811b-4052-9721-2366e8c72963",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/dbb320ba-1000-450a-a535-e50b6f2ac5aa",
+        "additional_docs": "https://collections.accenture.com/collections/7272d735-967a-4400-8c5a-717e19efbd00"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "ravi.krishnaswamy@accenture.com",
+        "poc": "andrea.ruberta@accenture.com;erich.c.hasselmann@accenture.com;ji.yun.lee@accenture.com;margaret.p.b.burns@accenture.com;sudhakar.bhumana@accenture.com;thorsten.maier@accenture.com;tze.min.liew@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Cloud Modernization - Accenture Delivery Architecture Workbench",
+      "uid": "d3ecd4ff-5ad5-48a4-9f78-a73302a6842d",
+      "category": "Solution Specific Assets",
+      "sub_category": "Tech - Software & Platform Engineering",
+      "is_featured": false,
+      "offerings": [
+        "Industry-leading foundation core"
+      ],
+      "links": {
+        "Accenture Delivery Architecture Workbench asset": "https://in.accenture.com/architecture/ada-workbench/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "ada.accenture.com",
+            "url": "https://ada.accenture.com"
+          },
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/architecture/ada-workbench/"
+          },
+          {
+            "label": "myarchitecture.accenture.com",
+            "url": "https://myArchitecture.accenture.com"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "olivier.fortin@accenture.com",
+        "poc": "armand.a.serenio@accenture.com;ezio.armando@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenWizard - Software Engineering",
+      "uid": "181eb549-fe62-4539-a3ff-0ee141b77114",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": true,
+      "offerings": [
+        "Gen AI Automation + Cognitive Digital Brain"
+      ],
+      "links": {
+        "Demo": "https://kxdocuments.accenture.com/contribution/1bb3fe24-613a-4236-9072-1904880c9cd5"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "genwizard.accenture.com",
+            "url": "https://genwizard.accenture.com/genwizardai/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_cg7814ht"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/3235e87f-c202-4424-bbca-24d35f829306",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/1790ab8e-4b0f-49e8-a3d1-e9ccbb6f8921"
+      },
+      "client_stories": [
+        {
+          "client_name": "Multinational Consumer Goods Company – Unilever. Date of Publish –    26-Oct-24",
+          "title": "A leading oil company in India leveraged GenWizard to increase speed to market and efficiency",
+          "description": "Using GenWizard for generating user stories, test cases, and test scripts, Accenture helped enhance customer experience, effort optimization, accuracy and time to market.  _x000D_\n_x000D_\nBusiness Outcomes –  _x000D_\n~40% Efficiency in User Story generation _x000D_\n~33% Efficiency in Automation test script generation",
+          "url": "https://kxdocuments.accenture.com/contribution/9a91cebd-dcb8-4682-8805-571488b431c1"
+        }
+      ],
+      "contacts": {
+        "owner": "vallinath.sriramula@accenture.com",
+        "poc": "jayashri.sridevi@accenture.com;madhuri.vishnubhatla@accenture.com;r.meharwade@accenture.com;sonalina.majumder@accenture.com;vijeth.s.hegde@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenWizard - Knowledge Management",
+      "uid": "3bfbca8b-003c-47fd-ac33-4dc7dc785bb9",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Gen AI Automation + Cognitive Digital Brain"
+      ],
+      "links": {
+        "Demo": "https://mediaexchange.accenture.com/media/t/1_0o5x44p8"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "genwizard.accenture.com",
+            "url": "https://genwizard.accenture.com/genwizardai/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_0o5x44p8"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+        "product_roadmap": "https://ts.accenture.com/sites/GenWizard_AppStore/AppStore/Forms/AllItems.aspx?sortField=Modified&isAscending=false&id=%2Fsites%2FGenWizard%5FAppStore%2FAppStore%2FRoadmap%2FKM%20FY25%20GenWizard%20Roadmap%2Epdf&viewid=b8c1903f%2D5de9%2D4c40%2D95c4%2D8383fb8c96ad&parent=%2Fsites%2FGenWizard%5FAppStore%2FAppStore%2FRoadmap",
+        "additional_docs": "https://genwizardsd.accenture.com/appstore/"
+      },
+      "client_stories": [
+        {
+          "client_name": "American Multi-national Conglomerate",
+          "title": "94% KT done in 5.5 months—GenWizard UTKM powered fast, scalable AI-led knowledge transfer success",
+          "description": "GenWizard UTKM suite enabled seamless large-scale knowledge transfer (KT), achieving 94% of transitions completed to date in 5.5 months by rapidly deploying scalable solutions for high-volume video handling and user continuity.",
+          "url": "https://genwizardsd.accenture.com/american-multinational-conglomerate-success-story/"
+        },
+        {
+          "client_name": "Leading Energy, Chemical and Infrastructure Solutions company",
+          "title": "GenWizard KLEWER cut SUD creation time by 75%—6 hours saved per doc across 114 KT apps",
+          "description": "GenWizard KLEWER automation tool increased SUD creation efficiency by 75%, cutting SUD creation time by 6 hours per document. With 114 Application SUDs needed for Knowledge Transfer, it drastically reduced effort, ensuring timely, accurate transition documentation.",
+          "url": "https://genwizardsd.accenture.com/chandra-asri-success-story/"
+        }
+      ],
+      "contacts": {
+        "owner": "sanjay.mittal@accenture.com",
+        "poc": "asha.a.krishna@accenture.com;sonalina.majumder@accenture.com;sriram.l.krishna@accenture.com;tina.mathai@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Cloud Readiness and Architecture",
+      "uid": "44bb818a-3cc0-4992-a766-afb3341323d3",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Reimagined applications"
+      ],
+      "links": {
+        "Cloud Readiness and Architecture asset": "https://mynavfrontdoor.accenture.com/LandingPage"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/contribution/52f38fff-7aa9-42c4-8921-03cf40fd6ce8"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "rucha.argade@accenture.com",
+        "poc": "raghu.nagaraj.veena@accenture.com;umananda.hegde@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "CMO Cloud Observability",
+      "uid": "97e4b4fe-45cc-48dd-aa59-778ad2acd7ef",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": true,
+      "offerings": [
+        "Enterprise observability"
+      ],
+      "links": {
+        "Demo": "https://in.accenture.com/accenturecloudplatform/cmo-observability/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/accenturecloudplatform/cmo-observability/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/accenturecloudplatform/cmo-observability/"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "paul.sebastian@accenture.com",
+        "poc": "anand.abhinav@accenture.com;avantika.nigam@accenture.com;Mainak.Basu@accenture.com;marek.osinski@accenture.com;rucha.argade@accenture.com;sridevi.reddy@accenture.com;stuart.baines@accenture.com;swetabh.verma@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Discovery Suite",
+      "uid": "ac6d2dcd-2713-4a77-ba62-4e9b40ff02df",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Industry-leading foundation core"
+      ],
+      "links": {
+        "Discovery Suite demo": "https://mediaexchange.accenture.com/media/t/1_ohyd1t68"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ohyd1t68"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sanjeev.jaiswal@accenture.com",
+        "poc": "gaurav.vig@accenture.com;maiby.kunjachan@accenture.com",
+        "sponsor": "shylaja.shivaram"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Mainframe Modernization Discovery Cartridge - Micro Focus EA",
+      "uid": "e2a469a7-d785-40f4-9bee-d2ac2f64b80f",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Reimagined applications"
+      ],
+      "links": {
+        "Mainframe Application Discovery Cartridge stage 0": "https://kxdocuments.accenture.com/contribution/c4e3a10a-0475-423f-b5dc-921584d77b7d"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c4e3a10a-0475-423f-b5dc-921584d77b7d"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c4e3a10a-0475-423f-b5dc-921584d77b7d"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "kulvinder.singh@accenture.com",
+        "poc": "antonio.a.aguila.jr@accenture.com;k.b.mukherjee@accenture.com;kiran.potu@accenture.com;sridhar.kunchala@accenture.com",
+        "sponsor": "kulwinder.singh"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenWizard - Application & Infrastructure Mgmt",
+      "uid": "f8d7d0e5-b145-4c04-80d6-b0affe0e1252",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": true,
+      "offerings": [
+        "Enterprise observability",
+        "Gen AI Automation + Cognitive Digital Brain",
+        "Industry-leading foundation core"
+      ],
+      "links": {
+        "Demo": "https://mediaexchange.accenture.com/media/t/1_0o5x44p8"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "genwizard.accenture.com",
+            "url": "https://genwizard.accenture.com/genwizardai/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_0o5x44p8"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+        "product_roadmap": "https://ts.accenture.com/sites/GenWizard_AppStore/AppStore/Forms/AllItems.aspx?sortField=Modified&isAscending=false&id=%2Fsites%2FGenWizard%5FAppStore%2FAppStore%2FRoadmap%2FFY25%20GenWizard%20Roadmap%2Epdf&viewid=b8c1903f%2D5de9%2D4c40%2D95c4%2D8383fb8c96ad&parent=%2Fsites%2FGenWizard%5FAppStore%2FAppStore%2FRoadmap",
+        "additional_docs": "https://genwizardsd.accenture.com/"
+      },
+      "client_stories": [
+        {
+          "client_name": "Leading CDMO Firm",
+          "title": "GenWizard Enhances Operations through Automation, Reducing FTE and Delivering Major Savings",
+          "description": "GenWizard monitoring and automation tools have enabled the client to streamline operations by providing comprehensive ticket analysis, alerting for URL breaches, and automating ticket assignment, which reduced 3.25 FTE resulting $165K annual total savings.",
+          "url": "https://kxdocuments.accenture.com/contribution/da8b23eb-4ca6-4ab2-971a-52fc5438b69a"
+        },
+        {
+          "client_name": "Multinational Construction and Real Estate Client Automation",
+          "title": "GenWizard Revolutionizes Sales with GenAI: Reduced Time, Automated Workflows, Boosted Efficiency",
+          "description": "GenWizard leveraged GenAI to automate workflows, including P1/P2 bridge calls and transforming email alerts into actionable events. By forward-engineering PowerBI dashboards and streamlining processes, sales processing time was reduced drastically, driving efficiency and cost savings, including FTE reductions.",
+          "url": "https://kxdocuments.accenture.com/contribution/92edfd63-9fa3-4ef7-a92a-af9e5d260fce"
+        },
+        {
+          "client_name": "Multinational French Luxury Group",
+          "title": "GenWizard Powers Kering with 80% More Knowledge, Boosting Efficiency and Productivity",
+          "description": "GenWizard significantly boosts client's efficiency by increasing available Knowledge Articles by 80%, enhancing ticket resolution and driving greater productivity across the organization.",
+          "url": "https://kxdocuments.accenture.com/contribution/3af9d1c5-12c5-407c-8656-727d2108b239"
+        }
+      ],
+      "contacts": {
+        "owner": "sanjay.mittal@accenture.com",
+        "poc": "asha.a.krishna@accenture.com;sonalina.majumder@accenture.com;sriram.l.krishna@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

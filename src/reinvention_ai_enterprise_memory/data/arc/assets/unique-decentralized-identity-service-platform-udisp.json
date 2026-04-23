@@ -1,0 +1,51 @@
+{
+  "name": "Unique Decentralized Identity Service Platform (UDISP)",
+  "slug": "unique-decentralized-identity-service-platform-udisp",
+  "em_slug": "unique-decentralized-identity-service-platform-udisp",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ssp.dev.udisp8.di-uisp-accenture.com",
+        "url": "https://ssp.dev.udisp8.di-uisp-accenture.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_sheiumlj"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/296b4a8c-1c07-4879-8490-76c8c7a6c108"
+  },
+  "client_stories": [],
+  "benefits": [
+    "UDISP reduces risks in building out Decentralized Digital Identity solutions by re-using its proven platform and tailoring workflows to meet client specific needs",
+    "UDISP abstracts DDI technology enabling clients to get the benefits of DDI without requiring deep expertise, thus reducing integration efforts and  delivery time",
+    "UDISP is inherently vendor and technology-agnostic, empowering organizations to incorporate DDI capabilities on their own terms and determine the optimal path forward for their business"
+  ],
+  "description": {
+    "description": "UDISP brings Decentralized Digital Identity (DDI) capabilities to implement a simple to deploy, easily extensible decentralized identity platform suitable for client deployments​. UDISP provides an easy entry point to decentralized identity systems and components, helping organizations quickly experiment and introduce new types of capabilities such as issuing and verifying standards-based Verifiable Credentials.​ UDISP is modular, scalable, and relies on open-source components, which enables organizations to determine the right design and solution best fit for them, while avoiding the investment and vendor lock-in associated with most market offerings.",
+    "short_description": "Middleware / orchestration software for decentralized digital identity and biometrics delivery and client integration.",
+    "use_case": "<p>Applicable to cross-industry client use cases, for instance:</p><ul><li>Citizen ID (cross-industry)</li><li>Travel &amp; Touchless Borders</li><li>Organization Identity (cross-industry)</li><li>Worker Credentials (cross-industry)</li><li>Financial Services Credentials</li><li>Telco Credentials</li></ul>"
+  },
+  "contacts": {
+    "owner": "marie.wallace@accenture.com",
+    "poc": "andrej.zirko@accenture.com;daniel.bachenheimer@accenture.com;emil.nahlik@accenture.com;kotryna.urbanaite@accenture.com;martin.kocan@accenture.com;natalio.a.otayek@accenture.com",
+    "sponsor": "michael.w.klein"
+  },
+  "solutions": [
+    "citizen-experience",
+    "digital-ownership-web3-and-blockchain"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "5b110dc6-f46c-4082-8846-1fc9ad5e9f53"
+  }
+}

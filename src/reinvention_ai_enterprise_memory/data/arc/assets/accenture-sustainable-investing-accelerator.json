@@ -1,0 +1,48 @@
+{
+  "name": "Accenture Sustainable Investing Accelerator",
+  "slug": "accenture-sustainable-investing-accelerator",
+  "em_slug": "accenture-sustainable-investing-accelerator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "esgai.accenture.com",
+        "url": "https://esgai.accenture.com/sia/dashboard"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "esgai.accenture.com",
+        "url": "https://esgai.accenture.com/sia/dashboard"
+      }
+    ],
+    "microsite": "https://esgai.accenture.com/sia/dashboard"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Provide hyper personalized sustainable investment recommendations which are aligned with investor risk profiles, demographic data and sustainability preference.",
+    "Generates sustainable portfolios applying sustainable investment strategies; uses custom AI based clustering for hyper-personalized recommendations and facilitates “What if” analysis, to optimize portfolios’ sustainability quotient without compromising on the risk-return trade-off.",
+    "Captures and measures the sustainability tilt of an investor as per client financial and ESG preference for capturing client sustainability preferences."
+  ],
+  "description": {
+    "description": "Sustainable Investing Accelerator - Responsible Advisory Framework incorporates socially responsible investing principles into the financial ecosystem, which are driven by goal-oriented -personalized sustainable financial planning that aligns with investor principles/values while making investment decisions._x000D_\n_x000D_\nDesigned as a bolt-on ESG capability to the existing portfolio management systems, the solution accelerator generates sustainable portfolios applying sustainable investment strategies; uses custom AI based clustering for hyper-personalized recommendations and facilitates “What if” analysis, to optimize portfolios’ sustainability quotient without compromising on the risk-return trade-off._x000D_\nThe USP’s of this platform are:_x000D_\n_x000D_\n1.\tThis solution framework captures and measure financial and ESG preference of investor and provide Goal _x000D_\n oriented hyperpersonalized sustainable investment planning. _x000D_\n2.\tAI/ML based recommendations for next best action based on the concept of peer actions._x000D_\n3.\tEase of integration with legacy/3rd party/ banking systems through inbuilt API’s._x000D_\n4.\tEase of integration with a Robo engine for alerts, recommendations",
+    "short_description": "Sustainable Investing Accelerator - Responsible Advisory Framework is a solution accelerator that aids Financial Advisors & Wealth Managers to construct risk adjusted sustainable portfolios that meet their clients’ sustainable investment objectives.",
+    "use_case": "Chat bot-based SAP BTP application for HR Queries_x000D_\nSAC Dashboard for AP Analytical view and optimization_x000D_\nSAC Dashboard  for Custom Financial closing cockpit_x000D_\nAutomation to process Invoice, treat exceptions and route automatically to different stakeholders_x000D_\nTo monitor iDoc and automate corrective actions_x000D_\nThe app is designed to capture inspection lot results and provide data visualization for point of failure with drill down details for Equipment._x000D_\n_x000D_\n"
+  },
+  "contacts": {
+    "owner": "sandip.a.sinha@accenture.com",
+    "poc": "gaurav.k.shukla@accenture.com;karthik.balachandran@accenture.com;k.kumar.jain@accenture.com;r.patibanda@accenture.com;shakti.naik@accenture.com;shyam.nandan.tamvada@accenture.com",
+    "sponsor": "nicole.bodack"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "02f9b475-a677-446e-b32a-807b5fc6eb2c"
+  }
+}

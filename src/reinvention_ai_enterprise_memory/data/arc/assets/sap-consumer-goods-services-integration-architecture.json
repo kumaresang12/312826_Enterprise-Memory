@@ -1,0 +1,50 @@
+{
+  "name": "SAP Consumer Goods & Services Integration Architecture",
+  "slug": "sap-consumer-goods-services-integration-architecture",
+  "em_slug": "sap-consumer-goods-services-integration-architecture",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/reportEmbed?reportId=b65766d6-a969-45db-b0c8-6f66c50c4697&autoAuth=true&ctid=e0793d39-0939-496d-b129-198edd916feb&config=eyJjbHVzdGVyVXJsIjoiaHR0cHM6Ly93YWJpLXVzLW5vcnRoLWNlbnRyYWwtcmVkaXJlY3QuYW5hbHlzaXMud2luZG93cy5uZXQvIn0%3D%22"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/Scenario.aspx?segmentId=58&techId=10003&type=3&mod=0&tabmodulename=Analytics"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_gx22d1r3"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/r/sites/ProductsMyConcerto/_layouts/15/Doc.aspx?sourcedoc=%7B70CEFB06-B01B-415E-829C-21FDC3AC9439%7D&file=Stage0_myConcerto_CGS.pptx&_DSL=2&action=edit&mobileredirect=true&cid=e36e1080-e08a-49a9-84c5-d6d026579a8d"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduction in implementation time, thereby increasing the business value of new compressed transformation"
+  ],
+  "description": {
+    "description": "This asset is an industry model of the typical interfaces to be implemented in an ERP integration context of a CG&S industry. Each interface is described with the target system exchanging data with ERP and a description of the data object exchanged. It can be leveraged in solutioning to estimate the number of interfaces in scope for a specific solution or as a starting point in delivery to develop the client specific integration map.",
+    "short_description": "Integration Architecture details the architecture of our solution which we are building._x000D_\nIt gives a high-level relation between:_x000D_\nBusiness and application systems (the application architecture)_x000D_\nBusiness and Information (the data architecture)",
+    "use_case": "<p>Integration Architecture acts as a jumpstart solution for design and solution phase.&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "renzo.merlo@accenture.com",
+    "poc": "i.o.sharma@accenture.com;j.j.chandrasekaran@accenture.com;s.a.setia@accenture.com;shruti.o.jain@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "5facebad-b12a-4112-a50e-da0324979322"
+  }
+}

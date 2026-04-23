@@ -1,0 +1,49 @@
+{
+  "name": "Intelligent Data Migration - Oracle Cloud",
+  "slug": "intelligent-data-migration-oracle-cloud",
+  "em_slug": "intelligent-data-migration-oracle-cloud",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/digitalassetmanagement/pages/documentfolderview.aspx?indid=9999&techid=10004&fileid=3080&groupid=3081"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_e3n06rbv"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/6b4f8850-7c7c-4a1c-9a37-ac04ed048fa6"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Decrease in the total processing time as compared to the traditional conversion",
+    "Mapping and Transformation rules are configurable to adapt to unique requirements"
+  ],
+  "description": {
+    "description": "Intelligent Data Migration (IDM) is Accenture's approach to migrating data to Oracle SaaS. It is a Cloud-based conversion tool that converts the legacy data and load it to the Oracle cloud environment. IDM covers HCM and ERP Cloud migration and Intelligent Data Validation (IDV).",
+    "short_description": "Intelligent Data Migration- Oracle",
+    "use_case": "<p>Intelligent Data Migration (IDM) is Accenture's approach to migrating data to Oracle SaaS. It is a Cloud-based conversion tool that converts the legacy data and load it to the Oracle cloud environment. IDM covers HCM and ERP Cloud migration and Intelligent Data Validation (IDV).</p>"
+  },
+  "contacts": {
+    "owner": "patrick.n.s.foronda@accenture.com",
+    "poc": "alli.ramachandran@accenture.com;amaleen.m.v.ungson@accenture.com;jose.l.ngo.jr@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "30bb56ff-0b87-4a05-8d22-0f40d4b9fb7b"
+  }
+}

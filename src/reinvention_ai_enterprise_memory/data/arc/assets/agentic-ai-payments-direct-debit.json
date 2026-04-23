@@ -1,0 +1,42 @@
+{
+  "name": "Agentic AI Payments Direct Debit",
+  "slug": "agentic-ai-payments-direct-debit",
+  "em_slug": "agentic-ai-payments-direct-debit",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_9ksj5dpu"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/Contribution/643d1ffb-cbfc-4e75-8860-9c404474b78b"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Autonomously validate the claim.",
+    "Simplification of the case workflow",
+    "Improves efficiency of reviewing a claim."
+  ],
+  "description": {
+    "description": "The direct debit claim raised by customer is goes through Agentic AI solution automating claim validation, data entry, compliance checks, anomaly detection, refund and reporting, ensuring efficient, accurate, and secure transactions. _x000D_\nAI generates detailed reports on Direct Debit activities providing valuable insights​.",
+    "short_description": "Agentic AI solutions streamline Direct Debit processes by automating claim validation, data entry, compliance checks, anomaly detection, refund and reporting, ensuring efficient, accurate, and secure transactions. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "dhruv.salhotra@accenture.com",
+    "poc": "ankit.suneja@accenture.com;a.shiravadekar@accenture.com;a.s.shetty@accenture.com;sachin.a.mittal@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "3a6e67b9-634a-4bb5-ad46-f705c799b388"
+  }
+}

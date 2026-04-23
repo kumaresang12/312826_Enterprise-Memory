@@ -1,0 +1,45 @@
+{
+  "name": "mySecurity for Cyber Strategy: VAR Calculation Model",
+  "slug": "mysecurity-for-cyber-strategy-var-calculation-model",
+  "em_slug": "mysecurity-for-cyber-strategy-var-calculation-model",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_l2ustudw"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/316b65b3-60fa-4f9a-acbc-60add13febeb"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Ability to understand the technology landscape they have in place allow us to define effective security solutions",
+    "Ability to propose improvements in term of effectiveness and efficacy (GenAi, Security automation)",
+    "Ability to understand the overall business strategy allow us to identify the real risks that the Client has to face",
+    "Define Cyber Security masterplan - Methodology to define and develop a cyber security multi year plan (project prioritization and execution)",
+    "Calculating Value at Risk - Methodology to size the impacts in case of failure/partial implementation of capabilities",
+    "Developing new security target architecture framework - Security capabilities that could be used for defining the security tech landscape of the company"
+  ],
+  "description": {
+    "description": "Intended to provide Accenture professionals with a tool to address clients needs related to:_x000D_\nDefinition of a consolidated security target architecture framework tailored according to existing capabilities and needs; _x000D_\nSecurity technolgies mapping against each capability within the target architecture;_x000D_\nIdentification of key security risk areas through Value at Risk (VaR) calculation;_x000D_\nDefine security initiatives to increase the overall security posture and prioritization through the existing framework;_x000D_\nDefinition and implementation of a security master plan that collects all security initiatives aiming to reduce identified risks and improve the overall security posture._x000D_\n",
+    "short_description": "Equips Accenture professionals with tools to define tailored security architectures, assess risks through Value at Risk (VaR) calculations and implement cohesive security master plans to enhance client security postures effectively.",
+    "use_case": "<p><span style=\"color:black;\">Each organization has a unique need to identify a sustainable yet complete security architecture that allows to develop capabilities according to a solid framework based upon best industries best practices and standards. This model will help addressing or reducing security risks to an acceptable for the firm itself in compliance with applicable regulations. Compelling events that might lead companies to perform such assessment are:</span></p><p>•<span style=\"color:black;\"><strong>Business / Tech change </strong>- New business / tech solutions require review of the security strategy</span></p><p>•<span style=\"color:black;\"><strong>Security regulation </strong>- Ask for formal definition of the security strategy basing on the real risks in place</span></p><p>•<span style=\"color:black;\"><strong>M&amp;A</strong> - New company to be integrated require a review of the security strategy</span></p><p>•<span style=\"color:black;\"><strong>Security incidents&nbsp; </strong>- Security strategy to face security risks</span></p><p>•<span style=\"color:black;\"><strong>Leadership turnover </strong>- Typically leads to change in how we deliver or organize security</span></p>"
+  },
+  "contacts": {
+    "owner": "andrea.f.pedrotti@accenture.com",
+    "poc": "amit.edkee@accenture.com;c.anil.bhamere@accenture.com;jason.dewar@accenture.com;mirko.scapparone@accenture.com;silke.t.larson@accenture.com;swati.d.kapoor@accenture.com;vatsal.dhoundiyal@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "229205e8-8d74-4710-be1d-757f938171c1"
+  }
+}

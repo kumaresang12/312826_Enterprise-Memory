@@ -1,0 +1,53 @@
+{
+  "name": "Tech Value Assessment",
+  "slug": "tech-value-assessment",
+  "em_slug": "tech-value-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.tvrapp.digital.accenture.com",
+        "url": "https://app.tvrapp.digital.accenture.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "myoffice.accenture.com",
+        "url": "https://myoffice.accenture.com/:v:/g/personal/jana_liu_accenture_com/EcBPYktX0I1Dqplziz361L8B9Jatpgjr_XlT0fKrCGMGqg?e=ql7Xw3"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:b:/s/CommonTVAPlatform/EYH7PkTa1-FChqE_VENARVgB-RIdI2NTkUzttWFefmMEig?e=W2F8ie"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Automation and Assistance functionality save time and make benchmarking more efficient",
+    "Central Benchmarking Data Repository",
+    "Data is accessible and easy to analyze even for ad-hoc requests",
+    "Flexible Plattform can easily be extended with new Benchmark or Data types",
+    "Makes Benchmarking more accessible and transparent",
+    "Data and Plattform are safely hosted behind the Information-Wall"
+  ],
+  "description": {
+    "description": "Tech Value Assessment (TVA) is the benmarking application of the Tech Value CG in TS&A ASG. It enables its users to quickly and efficiently benchmark services and entire IT operations. The tool's main purpose is data collection and reporting. It is hosted behind the Information Wall and (currently) only accessible by Tech Value Members. It is a modern tool based built on microservices and with an api-first approach. It is connected to the modernised Tech Value / LEXTA Benchmarking Database and provides its users with data from many benchmarking projects to allow easier and partially automated benchmarking of IT services.",
+    "short_description": "Tech Value Assessment (TVA) is the benchmarking application of the Tech Value CG in TS&A ASG. It enables its users to quickly and efficiently benchmark services and entire IT operations. The tool's main purpose is data collection and reporting.",
+    "use_case": "<p>The TVA Plattform makes benchmarking more efficient and accessible for us and our clients.</p><p>Currently, two types of benchmark are suppored in TVA:</p><p><span style=\"color:hsl(0, 0%, 0%);\"><strong>IT Service Benchmarks</strong></span></p><p>Our clients want to compare the price or cost of a specific IT Service (e.g. Service Desk, WAN, Servers) to their peers. The TVA plattform allows us to use one tool for the whole benchmarking process (from data collection to result presentation). Automation and assistance functionality help the benchmarker to effectively handle even the biggest benchmarking challenges.</p><p>&nbsp;</p><p><span style=\"color:hsl(0, 0%, 0%);\"><strong>IT Sizing Benchmark</strong></span></p><p>To gain a quick top-down overview of our clients IT landscape, we can collect budget and personell KPIs in TVA and compare these KPIs to similar companies to gain insights into strengths and challenges of these departments. This enables us to help our clients to quickly assess their IT and open up opportunities for deep dives into detected anomalies.</p>"
+  },
+  "contacts": {
+    "owner": "morten.jessen@accenture.com",
+    "poc": "jakob.nawrath@accenture.com;jana.liu@accenture.com;k.e.palaniappan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "121c0dea-a41f-4e01-b536-e8be51d11366"
+  }
+}

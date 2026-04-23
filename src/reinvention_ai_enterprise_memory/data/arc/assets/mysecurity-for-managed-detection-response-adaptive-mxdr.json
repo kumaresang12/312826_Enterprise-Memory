@@ -1,0 +1,103 @@
+{
+  "name": "mySecurity for Managed Detection & Response: Adaptive MxDR",
+  "slug": "mysecurity-for-managed-detection-response-adaptive-mxdr",
+  "em_slug": "mysecurity-for-managed-detection-response-adaptive-mxdr",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "accenture-css.atlassian.net",
+        "url": "https://accenture-css.atlassian.net/helpcenter/DEM/"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/61c8c935-5d9f-49ab-9f19-8bd3bf33265d"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/6f877c59-1a5b-4e92-adc4-df1d04a83419"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/7ab04e8b-6f01-4098-b79c-868a2d57d4a9"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/7bb9ba88-b0b4-4ff8-9336-dd722a5dfa5e"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/7e2cd312-18ce-4aad-9922-51939755d333"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/a4eebd4d-3038-414c-8017-411d248c59b0"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/ccbb3cca-3a89-4dbd-b102-870c53333779"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/fba291d8-d6a3-4397-bfb3-fabc4139d377"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_117jzhv5"
+      },
+      {
+        "label": "mxdr.accenture.com",
+        "url": "https://mxdr.accenture.com/"
+      },
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/Managed_Detection_and_Response_RFx_Database"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/a4eebd4d-3038-414c-8017-411d248c59b0",
+    "press_release": "https://www.accenture.com/us-en/services/security/managed-extended-detection-response",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/ac6d3d12-87b1-42a6-9da9-41ed4a3bd170",
+    "additional_docs": "https://mediaexchange.accenture.com/media/t/1_qzd9fwbf"
+  },
+  "client_stories": [
+    {
+      "client_name": "Case Study: Coca Cola HBC",
+      "title": "Resilience in a bottle",
+      "description": "Coca-Cola HBC partnered with ACN to help develop an adaptable, cost-competitive, proactive security response: an innovative, flexible managed service solution that combines cutting-edge technology with human expertise. With enhanced detection capabilities and generative AI components, it allows for fast and accurate threat detection and response.",
+      "url": "https://kxdocuments.accenture.com/contribution/4211db7e-88a7-465f-872b-1af1bf6f3dd6"
+    }
+  ],
+  "benefits": [
+    "Ensure flexibility, cost optimization, and resilience with support for all leading multi-cloud environments, eliminating the risk of vendor lock-in and ensuring proper coverage across your entire enterprise infrastructure, further accelerating your cyber resilience journey.",
+    "Maximize security investment with easy integration of your existing tools, avoiding costly rip-and-replace business models, and accelerating time to value with our rapid deployment model",
+    "Eliminate the burden of buying and maintaining technology while retaining and training talent by bundling people and technology from the world’s leading managed detection and response provider (as proclaimed by industry analysts)",
+    "Reduce your mean time to detect and respond to cyber threats on day 1 with our out-of-the-box industry-specific library (content, playbooks, use cases) powered by our content factory team of 70+ security engineers from around the globe using Agile and Detection-as-Code methodologies to address emerging threats."
+  ],
+  "description": {
+    "description": "Accenture’s Adaptive Managed Extended Detection and Response (MxDR) delivers SecOps transformation and operations by combining 25+ years of experience across hundreds of Security Operations Centers, Accenture assets and a network of 22 Cyber Fusion Centers with SecOps technologies from our strategic partners. MxDR goes beyond basic network and endpoint detection, covering multi-cloud, OT and IoT environments to protect against emerging and advanced threats._x000D_\nLeveraging continuous threat hunting and visibility across more than 280 clients, MxDR proactively defends against advanced adversaries. Integrated threat intelligence from Accenture Cyber Intelligence, Mandiant, VirusTotal, and the Global Intelligence Operations team ensures swift identification and actionable outputs, including detections, retrohunting, coordinated responses, and client communication, enabling proactive defense against evolving threats._x000D_\nTo accelerate detection and response delivery, MxDR leverages Accenture’s Content Factory and Global Industry Content Library, enabling faster time-to-value, seamless integration and proactive mitigation. The Content Factory, powered by 70+ SIEM and SOAR engineers, develops high-quality custom analytics, SOAR playbooks, dashboards and integrations using Agile and Detection-as-Code methodologies. The Industry Content Library provides pre-built, continuously updated content tailored to industries, including detection use cases, response playbooks and threat hunting models aligned with MITRE ATT&CK. _x000D_\nAdaptive MxDR provides clients flexibility and comes in two distinct offerings to meet clients where they are at: _x000D_\n-\tFull-aaS: Clients can leverage the end-to-end Accenture technology stack in one single service fee._x000D_\n-\tBring Your Own Platform / Hybrid: Clients can integrate their existing technology stack – such as SIEM, SOAR, and ITSM with Accenture’s platform and assets. Available on Google SecOps, Microsoft Defender/Sentinel, Crowdstrike NG-SIEM and Splunk.",
+    "short_description": "End-to-end detection and response offering that provides 24x7 security operations for enterprise infrastructure across multi-cloud, OT, and IoT, using threat hunting, generative AI, custom analytics, and pre-built industry-tailored content.",
+    "use_case": "<ol><li>Extends monitoring, including security controls to network infrastructure, endpoints, applications and cloud.</li><li>Automate response and remediation of common incidents while minimizing the time from compromise to detection to incident resolution.&nbsp;</li></ol>"
+  },
+  "contacts": {
+    "owner": "marco.gandolfi@accenture.com",
+    "poc": "b.periyasamy@accenture.com;matteo.masserini@accenture.com;salvatore.a.sammito@accenture.com;silke.t.larson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "advanced-ai",
+    "cyber-physical-security",
+    "cybersecurity",
+    "grow-smb-for-comms",
+    "operational-technology-reinvention-for-mining"
+  ],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "064859fc-ec2b-4273-a5cb-f8fa5499eb0d"
+  }
+}

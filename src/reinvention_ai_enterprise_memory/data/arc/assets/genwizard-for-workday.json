@@ -1,0 +1,46 @@
+{
+  "name": "GenWizard for Workday",
+  "slug": "genwizard-for-workday",
+  "em_slug": "genwizard-for-workday",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard.accenture.com",
+        "url": "https://genwizard.accenture.com/genwizardai/"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/03287138-7cfe-47d8-87d3-b97745344172",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/36bbc4bf-99b4-4fa6-9a34-61e1d617905a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increasing collaboration within our Accenture teams and with our clients, allowing practitioners and teams to significantly reduce manual effort and interventions, while improvng productivity and delivery timelines",
+    "Delivering additional value to our clients by kickstarting the process with the power of GenAI, and providing a launchpad for them to get moving at pace",
+    "Reducing effort through automation, allowing practitioners and client teams to focus on strategic aspects of project delivery without getting bogged down by transactional elements",
+    "Producing higher quality work with accuracy and quality, while balancing the need to standardize and retain differentiated processes"
+  ],
+  "description": {
+    "description": "GenWizard for Workday offers multiple Generative AI -driven use cases that are designed to improve effort savings, compress duration and provide significant quality output to accelerate a enterprise's Technology Delivery Life Cycle on Workday. The use cases utilize the power of GenAI right from generating foundation data models, functional configuration workbooks and test artifacts to identifying code from integration design, generating integration designs and developing end user training material.",
+    "short_description": "GenWizard is Accenture's full-suite generative AI platform for technology delivery lifecycle. GenWizard for Workday helps Accenture's Workday practitioners and clients to accelerate Workday implementations with the power of GenAI.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "priya.nayar@accenture.com",
+    "poc": "pinkey.sahay@accenture.com;ruchika.jalan@accenture.com;summer.cromie@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "finance-platform-transformation"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "29cb3bce-6b22-439b-8d9c-0b6b918b6808"
+  }
+}

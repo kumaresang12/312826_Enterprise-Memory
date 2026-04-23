@@ -1,0 +1,56 @@
+{
+  "name": "Responsible AI Suite",
+  "slug": "responsible-ai-suite",
+  "em_slug": "responsible-ai-suite",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "rai-beta.accenture.com",
+        "url": "https://rai-beta.accenture.com/RAI2"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_o16q1cuk"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/e87521b1-a950-4251-b114-8df112926d19",
+    "press_release": "https://newsroom.accenture.com/news/2024/accenture-and-aws-collaborate-to-help-organizations-scale-adoption-of-ai-responsibly",
+    "product_roadmap": "https://kxdocuments.accenture.com/Contribution/382a70ce-a4cb-41c7-91dc-c399e48d8f28"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Improve Responsible AI Compliance for AI Systems. By using the RAI suite's assets, clients can screen AI systems against our comprehensive knowledge base of regulations like EU AI Act and configurable company questionnaires to ensure they are consistently aligned with industry standards and legal requirements.",
+    "Accelerate Time To Market for AI Systems. By leveraging the RAI Suite's assets, accelerators, and knowledge base, clients can systematically apply risk categorization and perform detailed risk testing.  The risk assessment process is streamlined and provides valuable  insights that not only save time but ensure that critical risks are addressed.",
+    "Minimize risk of Regulatory Fines for AI Systems. Regulations dictate the mandates to assess, detect and manage risks for high-risk AI Systems. The RAI Suite provides assets to assess risk against specific regulations like EU AI ACT and others",
+    "Improve Quality of AI Systems. By providing a broad range of qualitative and quantitative metrics, clients can measure objective factors like accuracy etc. and identify potential issues and areas for improvement, ensuring that AI systems are robust and reliable"
+  ],
+  "description": {
+    "description": "Responsible AI Suite is a comprehensive, enterprise-grade platform that enables organizations to deploy and scale AI systems with trust, transparency, and compliance. Designed to address the growing demands of global AI regulations (like the EU AI Act and NIST), the suite brings together advanced tools for AI governance, model risk management, and continuous oversight across the AI lifecycle._x000D_\nKey capabilities include:_x000D_\n\t• AI Maturity & Risk Assessments: Evaluate organizational readiness and use case-level risks using structured, standards-aligned frameworks._x000D_\n\t• AI Inventory: Optionally discover and catalog deployed AI models, data sources, and owners—creating a centralized, dynamic inventory for governance._x000D_\n\t• AI Risk Scoring: Quantify and score risk against EU AI Act to prioritize compliance actions and mitigate exposure._x000D_\n\t• Responsible AI Quantitative Testing: Apply 280+ out-of-the-box metrics to assess fairness, robustness, explainability, privacy, and performance across models._x000D_\n\t• Continuous Monitoring & Remediation: Enable real-time dashboards, alerts, to maintain AI compliance and quality in production._x000D_\n\t• Responsible AI Red Teaming : Proactively identify vulnerabilities and safety risks in foundation models using automated, scalable adversarial testing frameworks._x000D_\nPurpose-built to support secure, ethical, and resilient AI operations, the Responsible AI Suite helps enterprises establish a foundation of trustworthy, compliant, and production-ready AI._x000D_\n",
+    "short_description": "Responsible AI Suite is a comprehensive platform that brings together several accelerators that help organizations deploy AI systems with trust, transparency, and regulatory compliance. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "jay.subrahmonia@accenture.com",
+    "poc": "anuradha.narsipur@accenture.com;arunlal.anujan@accenture.com;donna.lewin@accenture.com;nimel.thomas@accenture.com;rajesh.katta@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-led-insurance-transformation-for-underwriting",
+    "ai-powered-marketing-sales-and-service-for-communications",
+    "digital-core-transformation-for-media",
+    "responsible-ai"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "4c7ef249-6107-4af9-9957-86c130562599"
+  }
+}

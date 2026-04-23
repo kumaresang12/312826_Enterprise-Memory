@@ -1,0 +1,30 @@
+{
+  "name": "CFO GenAI Dec 2024 Point of View",
+  "slug": "cfo-genai-dec-2024-point-of-view",
+  "em_slug": "cfo-genai-dec-2024-point-of-view",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Point of view on generative artificial intelligence for the Chief Financial Office",
+    "short_description": "Point of view on generative artificial intelligence for the Chief Financial Office",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "gwen.oconnor@accenture.com",
+    "poc": "laureen.luo@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "f075cb8e-76d9-4c7d-b2b1-1be1792e1ee0"
+  }
+}

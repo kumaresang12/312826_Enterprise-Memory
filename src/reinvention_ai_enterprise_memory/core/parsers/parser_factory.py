@@ -8,6 +8,7 @@ from src.reinvention_ai_enterprise_memory.core.parsers.excel_parser import Excel
 from src.reinvention_ai_enterprise_memory.core.parsers.powerpoint_parser import PowerPointDocumentParser
 from src.reinvention_ai_enterprise_memory.core.parsers.html_parser import HTMLDocumentParser
 from src.reinvention_ai_enterprise_memory.core.parsers.image_vision_parser import ImageVisionParser
+from src.reinvention_ai_enterprise_memory.core.parsers.bpmn_parser import BPMNDocumentParser
 
 
 class DocumentParserFactory:
@@ -23,6 +24,7 @@ class DocumentParserFactory:
         'powerpoint': PowerPointDocumentParser,
         'html': HTMLDocumentParser,
         'image': ImageVisionParser,
+        'bpmn': BPMNDocumentParser,
     }
 
     # File extension to preferred parser strategy mapping
@@ -40,10 +42,12 @@ class DocumentParserFactory:
         'xlsx': 'excel',
         'xls': 'excel',
         'xlsm': 'excel',
+        'csv': 'excel',
         'pptx': 'powerpoint',
         'ppt': 'powerpoint',
         'html': 'html',
         'htm': 'html',
+        'bpmn': 'bpmn',
         'png': 'image',
         'jpg': 'image',
         'jpeg': 'image',

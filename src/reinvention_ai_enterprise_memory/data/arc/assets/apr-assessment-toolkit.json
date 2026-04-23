@@ -1,0 +1,39 @@
+{
+  "name": "APR Assessment Toolkit",
+  "slug": "apr-assessment-toolkit",
+  "em_slug": "apr-assessment-toolkit",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1lpOHVmR00vWjg5Vk1TbFllcjFmK08vUGhkZlhBSTNXQ0d5QT09"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "The toolkit evaluates the current health and future readiness of IT applications of an enterprise."
+  ],
+  "description": {
+    "description": "The toolkit is a comprehensive excel-based assessment framework for gathering information on the “as-is” Functional, Technical & Financial parameters along with the forward looking lenses of NewIT – Liquid, Intelligent & Connected. The toolkit evaluates the current health and future readiness of IT applications of an enterprise",
+    "short_description": "The toolkit is a comprehensive excel-based assessment framework for gathering information on the “as-is” Functional, Technical & Financial parameters along with the forward looking lenses of NewIT – Liquid, Intelligent & Connected. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "akshata.vasant.nayak@accenture.com",
+    "poc": "debirupa.chakraborty@accenture.com;g.a.manikumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "9063d3fc-32d7-4c17-b2ea-11958ceb73e5"
+  }
+}

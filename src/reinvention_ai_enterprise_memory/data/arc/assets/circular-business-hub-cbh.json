@@ -1,0 +1,54 @@
+{
+  "name": "Circular Business Hub (CBH)",
+  "slug": "circular-business-hub-cbh",
+  "em_slug": "circular-business-hub-cbh",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/CBH/#/home"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_wy8g5m7f"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/cbb57b58-dba3-4205-bcfa-c590161d4ea3"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Identify areas for improvement of circular performance",
+    "Measure the impact of such improvement in circular performance",
+    "Visibility of circular performance"
+  ],
+  "description": {
+    "description": "Circular Business Hub provides a holistic view of circular performance and impact._x000D_\nComprised of three, interconnected ‘groups ’of metrics, this tool enables visibility of how your business is performing on circularity today (Pillar metrics), what value circular progress is driving for your business and the environment (Impact metrics), and how are you setting up your organization and ecosystem for success (System metrics)_x000D_\n",
+    "short_description": "A digital solution to simulate the impact of circular actions of an organization",
+    "use_case": "Circular Business Hub brings visibility to circular performance across the full value chain, helping clients understand the impact of circular across environmental outcomes and business performance, so that decisions are data driven, high impact and insights are real time_x000D_\n_x000D_\nCurrent state: From manual circular measurement on limited topics for compliance or ‘box ticking’ exercise _x000D_\n_x000D_\nFuture state: Real time and continuous circular KPI data tracking, forecasting, and alerting, with integration into ERP systems_x000D_\n"
+  },
+  "contacts": {
+    "owner": "auri.p.munivelu@accenture.com",
+    "poc": "abhishek.ch@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [
+    "circular-economy",
+    "direct-materials-supply-chain",
+    "manufacturing-reinvention-for-industrials",
+    "resilient-supply-chain-for-aerospace-defense",
+    "sustainable-value-chain"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "647d6ff1-dce1-47ac-8592-4fe5505df62c"
+  }
+}

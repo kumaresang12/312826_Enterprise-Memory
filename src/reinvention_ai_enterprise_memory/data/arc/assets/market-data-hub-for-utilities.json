@@ -1,0 +1,85 @@
+{
+  "name": "Market Data Hub for Utilities",
+  "slug": "market-data-hub-for-utilities",
+  "em_slug": "market-data-hub-for-utilities",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_jsbyeuc0"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3bab7209-e186-4162-a6f4-04b04d8c903a"
+  },
+  "client_stories": [
+    {
+      "client_name": "AGL (Disclaimer: contact MDH team prior you plan to use the content externally)",
+      "title": "Modernising Market Connectivity: Gateway Replacement and Orchestrator Implementation",
+      "description": "AGL partnered with Accenture to modernize retail energy operations, replacing legacy systems. Over three years, more than four million electricity and gas services will migrate to the Kaluza platform, delivering cost-efficient, adaptable solutions, enhanced customer experiences, real-time energy insights, and support for low-carbon innovation.",
+      "url": ""
+    },
+    {
+      "client_name": "Endeavour EnergyEnergy (Disclaimer: contact MDH team prior you plan to use the content externally)",
+      "title": "Modernising Distribution Operations: MDH Enables Scalable Market Integration",
+      "description": "An Australian electricity distributor teamed with Accenture to deploy MDH Classic on Microsoft Azure. The solution ensures secure, compliant, and scalable market gateway operations, enabling smooth external system integration. This upgrade boosts resilience and supports growth in the dynamic energy sector.",
+      "url": ""
+    },
+    {
+      "client_name": "Energy Queensland (Disclaimer: contact MDH team prior you plan to use the content externally)",
+      "title": "Accelerating Energy Transformation: Enabling Seamless Market Integration at Pace",
+      "description": "Accenture partnered with a major Queensland energy retailer to implement MDH SaaS, replacing a legacy gateway. Delivered ahead of schedule, the solution improved traceability, reduced costs, ensured AEMO compliance, and enabled seamless integration with Kraken for scalable, customer-focused operations._x000D_",
+      "url": ""
+    },
+    {
+      "client_name": "Essential Energy (Disclaimer: contact MDH team prior you plan to use the content externally)",
+      "title": "From Legacy to Future-Ready: Transforming Meter to Cash with Secure, Cloud-Based Solutions",
+      "description": "Essential Energy is replacing its 20+ year old Meter to Cash systems with Kraken + MDH to modernise operations and ensure long-term scalability. The upgrade supports continuous compliance with evolving AEMO regulations, enables flexible integration with external systems, and delivers a secure, cost-effective cloud-based solution.",
+      "url": ""
+    },
+    {
+      "client_name": "Nectr (Disclaimer: contact MDH team prior you plan to use the content externally)",
+      "title": "Streamlining Energy Transactions: MDH Replaces Hansen to Enable Scalable Market Integration",
+      "description": "Nectr partnered with Accenture to replace its legacy Hansen gateway with MDH SaaS, enabling secure, scalable integration with the Kraken platform. The implementation supports electricity market transactions via MSATS, improves reconciliation accuracy, and ensures compliance with AEMO standards.",
+      "url": ""
+    },
+    {
+      "client_name": "Octopus Energy (Disclaimer: contact MDH team prior you plan to use the content externally)",
+      "title": "Accelerating Energy Transformation: Launching a Scalable Gateway for New Market Entry",
+      "description": "Accenture partnered with Octopus Energy to launch MDH in New Zealand, enabling fast market entry and seamless Kraken integration. The solution improved transaction visibility, reduced costs, and delivered a user-friendly portal—accelerating time-to-market in a less regulated environment.",
+      "url": ""
+    },
+    {
+      "client_name": "Origin Energy (Disclaimer: contact MDH team prior you plan to use the content externally)",
+      "title": "Modernising Market Infrastructure: Transition from server-based architecture to serverless",
+      "description": "Origin Energy partnered with Accenture to upgrade its MDH solution through Project Voyage, transitioning from a server-based to a serverless architecture. The implementation enhanced security, increased system uptime, and improved flexibility for future enhancements.",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Accenture’s Market Data Hub (MDH) addresses critical challenges faced by utilities industry clients, providing the following benefits:_x000D_\n1. Continuous Compliance: MDH ensures adherence to complex and evolving market regulatory standards, reducing the risk of penalties and simplifying compliance processes.",
+    "3. Cost-Effective Integration: MDH offers a simplified SaaS model with a low total cost of ownership (TCO), combining fit-for-purpose applications, cloud-based infrastructure, and expert support services._x000D_\n_x000D_\nThese benefits make MDH a trusted solution for utilities companies managing complex market interactions.",
+    "2. Flexibility: The platform adapts to rapid technological innovations and shifting consumer preferences, enabling utilities companies to stay agile and competitive."
+  ],
+  "description": {
+    "description": "Accenture’s Market Data Hub (MDH) is a software-as-a-service (SaaS) solution designed to streamline electricity and gas market transactions. Acting as a secure and compliant market gateway and orchestration platform, MDH facilitates efficient data exchange between market participants, such as energy retailers, distributors, and regulatory bodies._x000D_\n_x000D_\nMDH ensures seamless integration across systems, it automates processes like transaction validation, data reconciliation, and reporting, reducing manual effort and minimising errors. Built for scalability, MDH adapts to clients and markets of varying sizes and complexities._x000D_\n_x000D_\nMDH’s key differentiation in the market is its laser-focus on continuous regulatory compliance, flexible integration and cost-effective SaaS model. The platform adheres to industry standards, providing secure data exchange protocols, audit trails, and customizable workflows to meet specific market requirements. Its modular design supports interoperability, allowing integration with any systems and technologies while enabling customisation and expansion. Its SaaS model optimizes TCO for the clients.",
+    "short_description": "Market Data Hub (MDH) is Accenture's SaaS solution designed to streamline utilities market data access and integration. It serves as a centralised gateway and orchestration platform between client and regulatory systems.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "adonis.catipay@accenture.com",
+    "poc": "adonis.catipay@accenture.com;carrie.liu@accenture.com;jitpinan.dambrosio@accenture.com;rex.d.cortez@accenture.com;ross.j.v.pelagio@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "846ea791-93d4-44b2-a201-873210d67b3d"
+  }
+}

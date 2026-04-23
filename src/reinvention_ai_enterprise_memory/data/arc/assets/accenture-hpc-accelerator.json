@@ -1,0 +1,42 @@
+{
+  "name": "Accenture HPC Accelerator",
+  "slug": "accenture-hpc-accelerator",
+  "em_slug": "accenture-hpc-accelerator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "nextira.com",
+        "url": "https://nextira.com/solutions/accenture-hpc-accelerator/"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/21f7ed7d-be76-4ec8-9062-f0483d17f4c6"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Spinning up a cluster environment on AWS is time consuming for an unexperienced user. With the Accenture HPC Accelerator, this can be done in minutes."
+  ],
+  "description": {
+    "description": "Nextira, part of Accenture, and AMD are partnering to release a user-friendly, cost-efficient solution called the Accenture HPC Accelerator on the AWS Marketplace that enables clients to preconfigure and create high-performance compute (HPC) clusters supercharged by the latest generations of AMD EPYC CPUs, and using Accenture’s reference base HPC architecture for ParallelCluster. This app’s simple UI creates a cluster in AWS ParallelCluster and comes preinstalled with OpenFOAM for computational fluid dynamics (CFD) workloads._x000D_\n_x000D_\nTo get started, connect your active AWS account in the Accenture HPC Accelerator and begin configuring your cluster. The Accenture HPC Accelerator guides you through the HPC cluster creation process and provides the optimal AMD hardware options for your workload. Once your cluster is configured, the Accenture HPC Accelerator will automatically deploy your cluster, then provide you with a link to login to the cluster and begin running and visualizing your workloads.",
+    "short_description": "Nextira, part of Accenture, & AMD partner to launch the Accenture HPC Accelerator on AWS Marketplace. Preconfigure HPC clusters with AMD EPYC CPUs and using Accenture’s reference base HPC architecture for ParallelCluster.",
+    "use_case": "<ul><li>Aerospace: Achieve breakthroughs in aerodynamics and space exploration.&nbsp;</li><li>Artificial Intelligence (AI) and Machine Learning (ML): Enhance your AI and ML workloads.&nbsp;</li><li>Automotive: Revolutionize vehicle design and performance analysis.&nbsp;</li><li>Engineering: Solve complex engineering challenges with ease.&nbsp;</li><li>Higher Education and Research: Support cutting-edge research initiatives.&nbsp;</li><li>Silicon Chip and Electronic Design Automation (EDA): Propel semiconductor design to the next level.&nbsp;</li><li>Manufacturing: Boost efficiency and innovation in the manufacturing sector.&nbsp;</li><li>Oil and Gas/Energy: Optimize resource exploration and energy production.&nbsp;</li></ul>"
+  },
+  "contacts": {
+    "owner": "cory.y.kim@accenture.com",
+    "poc": "drew.g.jones@accenture.com;kathleen.h.singh@accenture.com;riley.haldrup@accenture.com",
+    "sponsor": "jason.cutrer"
+  },
+  "solutions": [
+    "digital-engineering-and-r-d"
+  ],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "492b9345-8a06-47a6-918f-521ddc1c9d35"
+  }
+}

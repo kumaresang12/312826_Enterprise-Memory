@@ -1,0 +1,36 @@
+{
+  "name": "Observability and AIOps Strategy Stage 0",
+  "slug": "observability-and-aiops-strategy-stage-0",
+  "em_slug": "observability-and-aiops-strategy-stage-0",
+  "catalog_links": {
+    "microsite": "https://ts.accenture.com/:p:/s/SplunkESPPlaysandOfferings/ES-DLrZ0Vl9Ml19fJdG2kzkBMjW5ETzR9Uz9cN9C3nLBPA?e=Gzprha"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduction in MMTI and MTTR",
+    "Reduction in IT Ops operational expenses",
+    "Increase in Resource Efficiency"
+  ],
+  "description": {
+    "description": "Version uploaded June 2024 with Stage 0 PowerPoint materials for executive client presentations",
+    "short_description": "Version uploaded June 2024",
+    "use_case": "<ul><li>SRE Intelligence, SLO/SLA/SLI Definition &amp; Analytics</li><li>AI/ML Operational Analytics (patterns, anomalies, clusters, likely-cause, recommended action)</li><li>Industry-Specific Business Service Observability (e.g., e-commerce performance, FS trade monitoring, manufacturing system health, TelCo customer contact analytics, vaccine and medication tracing, etc.)&nbsp;</li><li>Infrastructure Observability&nbsp;</li><li>Application Performance Management</li><li>Issue Identification</li><li>Issue Root Cause Analysis</li><li>Incident Remediation</li><li>IT Assets Self-Healing &nbsp;</li><li>Event Aggregation &amp; Correlation</li></ul>"
+  },
+  "contacts": {
+    "owner": "bryan.mccauley@accenture.com",
+    "poc": "oliviero.figus@accenture.com;subin.kim@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "ac2c0df6-76a0-40cb-b6a6-90f881c7a4dd"
+  }
+}

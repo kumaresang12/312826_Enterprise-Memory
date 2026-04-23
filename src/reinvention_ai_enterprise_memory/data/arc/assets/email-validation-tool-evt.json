@@ -1,0 +1,53 @@
+{
+  "name": "Email Validation Tool (EVT)",
+  "slug": "email-validation-tool-evt",
+  "em_slug": "email-validation-tool-evt",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/mycomputer/email-validation-tool-evt/"
+      },
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/mail/evt/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/0_4cht29as"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/6cf2ebac-7f3f-4ead-945a-13d68323b12e",
+    "product_roadmap": "https://apps.powerapps.com/play/e/default-e0793d39-0939-496d-b129-198edd916feb/a/876d0af1-0806-4736-b1c3-06367347e69a?tenantId=e0793d39-0939-496d-b129-198edd916feb&source=AppSharedV3&hint=4c63a94e-1178-480f-b8c8-aebc68101e81&sourcetime=1697028018877"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accuracy Increased email quality as re-check review provides opportunity to notice and update other incorrect or missing content (e.g. attachments)",
+    "Breach reduction Automated validations catch at-risk data conditions forcing additional agent scrutiny before sending emails",
+    "Data Protection Flags potential inappropriate sharing of client sensitive data and personal identifiable information (PII), which may breach General Data Protection Regulations (GDPR)"
+  ],
+  "description": {
+    "description": "Email Validation Tool (EVT) is an Outlook email plug-in and email web browser solution that offers an effective, automated Client Data Protection (CDP) control with smart validation checks to reduce the risk of human error by agents when sending business services emails. EVT gives you the confidence that the information exchanged via email is tightly controlled.",
+    "short_description": "Mitigate the risk of a data security breach from mis-directed business services emails through automated validations.",
+    "use_case": "<p>1) Sending a correct emails/attachment to an incorrect recipient</p><ul><li>Example - I accidentally sent the invoice meant for one customer to another</li></ul><p>2) Sending an incorrect emails/attachment to a correct recipient</p><ul><li>Example - I sent a health document including personal information to the wrong person</li></ul>"
+  },
+  "contacts": {
+    "owner": "sabrina.mcwilson@accenture.com",
+    "poc": "abhishek.patni@accenture.com;geetam.shukla@accenture.com;shikhar.c.srivastava@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "d26b13d2-b19c-4446-bfab-f0ded50d67b7"
+  }
+}

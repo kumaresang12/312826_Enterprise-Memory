@@ -1,0 +1,40 @@
+{
+  "name": "Brand Brain",
+  "slug": "brand-brain",
+  "em_slug": "brand-brain",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/AGBGBangaloreInnovationHub/_layouts/15/stream.aspx?id=%2Fsites%2FAGBGBangaloreInnovationHub%2FShared%20Documents%2FGeneral%2FAutomotive%2FAGBG%20CIC%2FBrandBrain%20teaser%2019%2E8%2E2025%2Emp4"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/r/sites/AGBGBangaloreInnovationHub/Shared%20Documents/General/Automotive/AGBG%20CIC/Brand_Brain-Stage0_V1.6_08.08.2025.pptx?d=w59eee3acfbc3437b823ffcc699085463&csf=1&web=1&e=m4OZn7&wdLOR=c44B57B9F-6B73-49B2-BC04-A1DBC11F9C68"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increased lead generation and customer CSAT, loyalty; for Accenture: Typical deal size 1 to 5 Mio USD based on number of integrated channels"
+  ],
+  "description": {
+    "description": "Brand Brain is an AI-powered platform that enables natural, human-like conversations across all auto customer touchpoints to enable human-like interactions with memory providing relevant personalized suggestions based on data.",
+    "short_description": "An AI-powered conversational platform delivering human-like, personalized automotive customer experiences with memory-driven intelligence.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sudhindra.k.ghanathe@accenture.com",
+    "poc": "jens.fruehling@accenture.com;jens.wages@accenture.com;prince.a.kumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "260e1dfa-b55f-458d-9816-95ee380b1dfa"
+  }
+}

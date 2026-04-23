@@ -1,0 +1,45 @@
+{
+  "name": "SAP Analytics Cloud High Tech PreConfigured Solution",
+  "slug": "sap-analytics-cloud-high-tech-preconfigured-solution",
+  "em_slug": "sap-analytics-cloud-high-tech-preconfigured-solution",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "accenture-20.eu10.hcs.cloud.sap",
+        "url": "https://accenture-20.eu10.hcs.cloud.sap/sap/fpa/ui/app.html#/home"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_lffttk93"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "•\tHarness machine learning to augment the analytics you need in one solution._x000D_\n•\tConnect live to on-premise applications to avoid uploading data to the cloud._x000D_\n•\tSpeed deployment and lower costs with preconfigured industry and line-of-business _x000D_\nContent._x000D_\n•\tWork with SAP partners to tailor the solution to your exact needs."
+  ],
+  "description": {
+    "description": "SAP Analytics Cloud is a software as a service (SaaS) business intelligence platform designed by SAP. Analytics Cloud is made specifically with the intent of providing all analytics capabilities to all users in one product._x000D_\nSAP Analytics Cloud allows data analysts and business decision makers to visualize, plan and make predictions all from one secure, cloud-based environment._x000D_\nWith all the data sources and analytics functions in one product, Analytics Cloud users can work more efficiently._x000D_\n",
+    "short_description": "SAP Analytics Cloud solution brings together analytics and planning with unique integration to SAP applications and smooth access to heterogeneous data sources.",
+    "use_case": "1.\tNext Best Action Prediction: ML based recommendations on the actions to be performed by sales representative. _x000D_\n2.\tProduct Carbon footprint analytics:  analytical and transactional applications to enable an Intelligent Enterprise to minimize CO2e Emissions, across entire value chains._x000D_\n3.\tSales Volume Analytics: Live Data connection with the S/4 HANA System, this includes Sales Volume calculation, Profit Margin calculation and Incoming order details based on Sales Organization, Sold to Party and Material._x000D_\n4.\tPurchase Order Analytics: represents the spend Visibility, Execution progress, Order status based on multiple dimensions like Plant, Suppliers, materials etc._x000D_\n5.\tRevenue Expenditure forecasting: Time series forecasting based prediction of revenue and expenditure of an organization for next 5 years._x000D_\n"
+  },
+  "contacts": {
+    "owner": "anirudh.narasimhan@accenture.com",
+    "poc": "dhanraj.govindarajan@accenture.com;navneet.d.singh@accenture.com;nidhi.ashok.shetty@accenture.com;vikash.a.choudhary@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "836acbb7-349d-4c88-8ce2-eb93a2d87311"
+  }
+}

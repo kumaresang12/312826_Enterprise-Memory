@@ -1,0 +1,44 @@
+{
+  "name": "SAP Industry Solution for Life Sciences",
+  "slug": "sap-industry-solution-for-life-sciences",
+  "em_slug": "sap-industry-solution-for-life-sciences",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/13165186-95b6-4744-88dd-3dc29231640c"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Digital Use Cases get the right talent to the right place at the right time and predict with accuracy when your assets are bound to fail",
+    "Decisions Framework focuses on the set of decisions needed for each stage increases stakeholder engagement, drives to early identification of impacts and minimizes re-work during the implementation.",
+    "Process Model connects people, process, technology and data together for a profound enterprise architecture",
+    "E2E scenarios will speed up core template workshops by using existing documentation and S/4 preconfigured solution demos with minimal changes. Other project phases will similarly use the process repository, and core process configurations and test scripts will also require only minimal adjustments."
+  ],
+  "description": {
+    "description": "In the Life Sciences Industry, the digital core is crucial for transformative change, acting as the foundation for agility, innovation, and resilience. With rapid advancements in medical technologies, increasingly complex regulatory requirements, and growing competition, the digital core is not just advantageous but essential for survival. Implementing SAP S/4HANA in the Life Sciences industry means harnessing the power of the digital core. This process is not merely about adopting software; it involves embracing a paradigm shift towards agility and innovation, which is vital for thriving in today's dynamic marketplace._x000D_\n_x000D_\nAccenture's SAP Industry Solution for Life Sciences provides a comprehensive suite of assets and tools designed for every stage of the client's SAP S/4HANA transformation journey, from initial discovery to scaling. This solution accelerates the transformation journey by offering specialized assets tailored to various sub-sectors such as Pharmaceuticals, and Medical Technology. By leveraging SAP S/4HANA's industry-leading technology and Accenture's expertise, we facilitate transformative change that goes beyond traditional boundaries, unlocking new opportunities and delivering unparalleled value across these sectors. The SAP Industry Solution for Life Sciences includes various jump-start assets across all phases of the project lifecycle:_x000D_\n_x000D_\nLife Sciences Process Model_x000D_\nLife Sciences Digital Use Cases_x000D_\nKey Design Decisions categorized as Strategic, Foundational, and Solution Decisions_x000D_\nLife Sciences E2E SAP S/4HANA Pre-Configured Scenarios with artifacts such as Business Process Flows, Configuration Documents, Training Documents, Test Documents, and Demo Videos_x000D_\n_x000D_\nThrough these tailored solutions and tools, we ensure that businesses in the Life Sciences industry can effectively accelerate their SAP S/4HANA transformation journey.",
+    "short_description": "SAP Industry Solution for Life Sciences offers a specialized, end-to-end SAP solution tailored to the unique needs of the life sciences sector. It delivers a comprehensive suite of assets designed to accelerate each phase of a client's SAP S/4 HANA.",
+    "use_case": "<p>This asset has been used for multiple client demos. Please reach us for a comprehensive list of client credentials.</p>"
+  },
+  "contacts": {
+    "owner": "soumya.shalini@accenture.com",
+    "poc": "rupak.udayanan@accenture.com;s.b.hazra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "life-sciences-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "5852f6a9-ce01-4b50-abdb-6370a6e46a2d"
+  }
+}

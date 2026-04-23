@@ -1,0 +1,49 @@
+{
+  "name": "Salesforce Profile Optimizer",
+  "slug": "salesforce-profile-optimizer",
+  "em_slug": "salesforce-profile-optimizer",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myaccenture.my.salesforce-sites.com",
+        "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Innovation for CIO&assetName=Profile Optimizer"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_c1v61pt6"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Comes handy with Org Cleanup efforts, Migration Projects",
+    "Helps Admins, Developers & Testers with quick comparisons and analysis",
+    "Ability to view and download comparison results",
+    "Easy to use, no special skills required",
+    "Reduce Manual Effort in comparing profiles/permission sets"
+  ],
+  "description": {
+    "description": "Salesforce Profile Optimizer is a quick and easy tool that lets you compare Profiles and Permission Sets within Salesforce. The tool also provides ability to download comparison results for the further investigation.",
+    "short_description": "Profile Optimizer is a tool which aids in comparison and analysis of multiple Salesforce user profiles/permission sets having duplicate permissions.",
+    "use_case": "<p>Org Cleanup - Within an aged org with lot many profiles created over time, this tool can help assess and identify closely similar profiles that could be merged and additional permissions can be handled via permission sets.</p>"
+  },
+  "contacts": {
+    "owner": "raghav.b.mahajan@accenture.com",
+    "poc": "akhilesh.sks@accenture.com;sunesh.bagavathy@accenture.com;swamy.a.v.s@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "86565dc7-4778-493c-940b-6677d7d54ebd"
+  }
+}

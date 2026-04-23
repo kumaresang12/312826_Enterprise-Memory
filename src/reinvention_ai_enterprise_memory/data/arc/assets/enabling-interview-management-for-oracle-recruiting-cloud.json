@@ -1,0 +1,57 @@
+{
+  "name": "Enabling Interview Management for Oracle Recruiting Cloud",
+  "slug": "enabling-interview-management-for-oracle-recruiting-cloud",
+  "em_slug": "enabling-interview-management-for-oracle-recruiting-cloud",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:f:/r/sites/AIHEP/Shared%20Documents/Project%20Lightning/Health%20ARC%20Enablement%20Documents/HCM-%20Provider%20Recruiting%20Accelerator?csf=1&web=1&e=WqA0yv"
+      },
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/AIHEP/Shared%20Documents/Forms/AllItems.aspx?csf=1&web=1&e=Hy8aeG&CID=81d9156b%2D0807%2D465a%2D97c4%2D508ed092b0c5&FolderCTID=0x0120001848913EFF9A054DAB33ACBC349371FA&id=%2Fsites%2FAIHEP%2FShared%20Documents%2FProject%20Lightning%2FProject%20Lightning%5FFY24%2FDeliverables%2FQ3%2FHCM%2D%20Provider%20Recruiting%20Accelerator%2FInterview%20Management&viewid=205a3be0%2D5021%2D41b8%2Da897%2Daf92ef3b7a78"
+      },
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/AIHEP/Shared%20Documents/Forms/AllItems.aspx?fromShare=true&ga=1&id=%2Fsites%2FAIHEP%2FShared%20Documents%2FProject%20Lightning%2FProject%20Lightning%5FFY24%2FWorking%20Documents%2FHCM%2FProvider%20Recruiting%20Accelerator%2FRequisition%20Process%2FConfiguration%20and%20Build&viewid=205a3be0%2D5021%2D41b8%2Da897%2Daf92ef3b7a78"
+      },
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:w:/r/sites/AIHEP/Shared%20Documents/Project%20Lightning/Health%20ARC%20Enablement%20Documents/HCM-%20Provider%20Recruiting%20Accelerator/Interview%20Management/Interview%20Management%20integration.docx?d=w12e6a180f0aa4f6794d4cdc573ed70b8&csf=1&web=1&e=r75rua"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:p:/r/sites/AIHEP/Shared%20Documents/Project%20Lightning/Health%20ARC%20Enablement%20Documents/HCM-%20Provider%20Recruiting%20Accelerator/Enhancement%20in%20the%20Recruiting%20solutions%20for%20Healthcare%20client%20v0.2.pptx?d=w93b6a54918484e96893fd79341e1bb50&csf=1&web=1&e=RKpvfh"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "This will ease the interview process as it will all in one system. Hiring Managers should be able to conduct interview using zoom integration"
+  ],
+  "description": {
+    "description": "Interview Management has been enabled in the Oracle Recruiting cloud for Hiring Managers and Recruiters using zoom integration. Hiring Manager should be able to interview candidates using all the functionality of Zoom app . Hiring Manager should be able to do video and audio call alongwith recording the interview",
+    "short_description": "Interview Management has been enabled in the Oracle Recruiting cloud for Hiring Managers and Recruiters using zoom integration. Hiring Manager should be able to interview candidates using all the functionality of Zoom app ",
+    "use_case": "<p>We have implemented above features for a Health Care Client. The above features are still being used by the client for thier daily operations</p>"
+  },
+  "contacts": {
+    "owner": "venkata.r.tumuluri@accenture.com",
+    "poc": "e.arun.bhattacharya@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "50d77240-7552-4dac-b3f5-18e698067485"
+  }
+}

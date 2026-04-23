@@ -1,0 +1,91 @@
+{
+  "name": "Conversation Analytics & Language Modelling (CALM)",
+  "slug": "conversation-analytics-language-modelling-calm",
+  "em_slug": "conversation-analytics-language-modelling-calm",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/accentureproductsplatforms/customerengagement-CALM/"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/4987378e-6c5a-413e-be86-dbf53c4c2faa"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/9520e980-1a4d-4034-8c16-2efdc4004bc3"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_369oqlgz/1_ckatxnp6"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/playlist/dedicated/245677152/1_zmg4why6/1_kcdrvd2w"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_kcdrvd2w"
+      }
+    ],
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/61235a34-38ca-4b00-8d2d-07af9eb86e98",
+    "additional_docs": "https://www.accenture.com/za-en/services/data-ai/conversation-analytics-language-modeling"
+  },
+  "client_stories": [
+    {
+      "client_name": "Large European Telco Company",
+      "title": "Virgin Media O2",
+      "description": "Virgin Media O2 leverages Accenture intent discovery platform to drive customer care transformation",
+      "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=20314"
+    },
+    {
+      "client_name": "North American Health Insurance & Medical Care Company",
+      "title": "Kaiser Permanente",
+      "description": "Kaiser Permanente leverages Accenture’s GenAI call analytics platform to illuminate employee HR Service Operations",
+      "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=20519"
+    },
+    {
+      "client_name": "US Govt State Department",
+      "title": "Georgia Department of Revenue (DOR)",
+      "description": "Georgia Department of Revenue accelerates its customer service operations with CALM",
+      "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=19210"
+    }
+  ],
+  "benefits": [
+    "Data driven - all the analysis and insights are derived from data without bias or prejudice",
+    "Consistent - With our new iterations feature, you can run the same analysis periodically to see trends and seasonal variations",
+    "Faster - Accelerated virtual agents design with Conversation flows generated through CALM"
+  ],
+  "description": {
+    "description": "CALM is a data-led analysis tool leveraging Generative AI and traditional data science that identifies the real, root-cause reasons your customers are engaging with you and the common sequence of steps agents have taken to address these calls. _x000D_\nCombining the dual power of an “intent discovery” tool with a conversational modeling capability that provides rich context & data-driven information, it helps clients to automatically analyze and report ​on customer service interactions, generating contextual insights to guide strategy, together with modeled interactions for use in virtual agent development. ​_x000D_\n_x000D_\nThese capabilities allow CALM to generate valuable business intelligence for clients that could otherwise go undiscovered, while also assisting in the creation of state-of-the-art virtual agents.",
+    "short_description": "GenAI-assisted Intent Discovery and Conversation Modeling with rich analytics to start and track your digital transformation journey.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "shalini.hollingum@accenture.com",
+    "poc": "darleen.svatek@accenture.com;jonathan.m.hamilton@accenture.com;ken.concagh@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-powered-marketing-sales-and-service-for-communications",
+    "customer-engagement-for-financial-services",
+    "customer-experience-reinvention-for-energy-retail",
+    "customer-service-reinvention",
+    "integrated-eligibility",
+    "intelligent-customer-service-enablement-for-public-service"
+  ],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "c3be68e0-70c8-4b69-93a8-2b8cc6738ea9"
+  }
+}

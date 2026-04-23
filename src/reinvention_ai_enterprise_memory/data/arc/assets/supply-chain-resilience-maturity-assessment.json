@@ -1,0 +1,47 @@
+{
+  "name": "Supply Chain Resilience Maturity Assessment",
+  "slug": "supply-chain-resilience-maturity-assessment",
+  "em_slug": "supply-chain-resilience-maturity-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajlneHZDV2RLc2h1UXh0MEkxUmlOOURrZVdlWnpLN3YxdEo="
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/a376c627-9089-47ba-a53b-baf094ab215e"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Identifies relative maturity and potential improvement areas for Supply Chain Resilience",
+    "Instant visibility on maturity score against benchmarks once responses are collected"
+  ],
+  "description": {
+    "description": "Online tool to quickly assess Resilience through 33 questions covering practices on 9 focus areas. Includes built-in benchmarks for 17 industries (High Tech, Automotive, A&D, CG&S, Life Science, Industrials and more). Key features include:_x000B__x000D_\n- Customizable approach to collecting answers/change respondent panels as required_x000B__x000D_\n- Option to run the survey with a single client representative to gain high-level visibility_x000B__x000D_\n- Ability to conduct more deep-dive assessment of the supply chain, by running multiple surveys to investigate differences across Business Units, Functions or Geographies_x000B__x000D_\n- Ready Power BI dashboard to incorporate results and benchmark across industries",
+    "short_description": "Online tool to quickly assess Resilience through 33 questions covering practices on 9 focus areas. Includes built-in benchmarks for 17 industries.",
+    "use_case": "- We conducted a supply chain maturity assessment survey across the business, together with targeted interviews focusing on semiconductors, PCBs, plastics and resins to understand the current landscape._x000D_\n- Client sees itself as “maturing” - supply chain risk mgmt. foundations in place but insufficient tech enabled capabilities, which results in highest scores on Transport and Workforce, and lowest on Network. _x000D_\n_x000D_\n"
+  },
+  "contacts": {
+    "owner": "stefanos.michopoulos@accenture.com",
+    "poc": "anna.mohapatra@accenture.com;g.a.manikumar@accenture.com;marta.kocowska@accenture.com;thomas-pierre.semaan@accenture.com;tushar.shukla@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "net-zero-infrastructure",
+    "resilient-supply-chain-for-aerospace-defense",
+    "resilient-supply-chain-networks",
+    "utilities-clean-energy-generation",
+    "utilities-smart-grid-of-the-future"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "c87e106e-74c4-4de3-a124-51a44d466a5a"
+  }
+}

@@ -1,0 +1,85 @@
+{
+  "name": "Google Supply Chain Suite of Assets",
+  "slug": "google-supply-chain-suite-of-assets",
+  "em_slug": "google-supply-chain-suite-of-assets",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myoffice.accenture.com",
+        "url": "https://myoffice.accenture.com/:p:/g/personal/v_bo_balasubramanian_accenture_com/EZY5pwi-yOBHgX1Ti82ZfsYB9WhykEoG2HBHxjzeuYz18Q?e=A4ohLl"
+      },
+      {
+        "label": "route-now-demo-v3-dot-acn-agbg-life-science.appspot.com",
+        "url": "https://route-now-demo-v3-dot-acn-agbg-life-science.appspot.com"
+      },
+      {
+        "label": "scct-cpg-dot-acn-airp-sc-controltower.ue.r.appspot.com",
+        "url": "https://scct-cpg-dot-acn-airp-sc-controltower.ue.r.appspot.com/#/home/alerts"
+      },
+      {
+        "label": "scct-retail-dot-acn-airp-sc-controltower.ue.r.appspot.com",
+        "url": "https://scct-retail-dot-acn-airp-sc-controltower.ue.r.appspot.com/#/home/alerts"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/7cfecbc1-08f0-4fed-8cd1-5925ccbd0c52"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/b9e49ff6-357f-414f-95c9-0436d6dc529c",
+    "product_roadmap": "https://myoffice.accenture.com/:p:/g/personal/v_bo_balasubramanian_accenture_com/EY30skk04bhCqEt-92DtwSgBk-tYzR4OBk7Xp1GP8VyzVg?e=ibd6Zz",
+    "additional_docs": "https://kxdocuments.accenture.com/contribution/6bd0cf2e-4c72-4dcb-83dd-ce50e8f4c511"
+  },
+  "client_stories": [
+    {
+      "client_name": "Alberstons",
+      "title": "Inventory CT for US based Grocery Chain",
+      "description": "Google based Supply Chain Control Tower-_x000D_\nImplementing Inventory Control Tower capabilities to bring integrated visibility which will help unlock potential value levers for one of the largest grocery chains in the US",
+      "url": "https://myoffice.accenture.com/:p:/g/personal/v_bo_balasubramanian_accenture_com/EWtGJe5KgfBJvU0pemMDaCoBuQbZG-12LTZOKFz7c7KsCA?e=heGF3s"
+    },
+    {
+      "client_name": "Bofrost",
+      "title": "Route Optimization",
+      "description": "Accenture Google Logistics Optimization Platform - Value Addition of Optimized Routing for Bofrost",
+      "url": ""
+    },
+    {
+      "client_name": "DHL",
+      "title": "Route Optimization",
+      "description": "Accenture Google Logistics Optimization Platform - DHL",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Logistics Control Tower on Google Cloud powered by Project44-_x000D_\n1) Real-time logistics management and exception handling_x000D_\n2) Lower expedited costs through intelligent reasoning_x000D_\n3) Faster lead times and reduced revenue loss for exception handling_x000D_\n4) Enhanced logistics planner productivity with intelligent response, collaboration and automated execution",
+    "Google based Supply Chain Control Tower-_x000D_\n1) Reduction in Inventory Carrying Cost_x000D_\n2) Improved Stock Availability_x000D_\n3) Reduction in lost sales_x000D_\n4) Reduction in working capital cost",
+    "Accenture Google Logistics Optimization Platform _x000D_\n1) Reduced overall operating Cost: By optimizing routes and minimizing fuel/battery consumption. _x000D_\n2) Improved Vehicle Utilization: Efficient route planning maximizes the utilization of vehicles, resulting in better resource management and cost efficiency",
+    "Supply Chain Agentic Assistant_x000D_\n1) End-to-End Visibility: Aggregates data from multiple sources for a unified view of raw material risks. _x000D_\n2) Proactive Disruption Management: Forecasts potential shortages before they impact production._x000D_\n3) Operational Efficiency: Streamlines inventory and logistics operations through intelligent recommendations."
+  ],
+  "description": {
+    "description": "1. Accenture Google Logistics Optimization Platform - IC vehicles_x000D_\nAccenture's Google Logistics Optimization platform uses the Google Cloud Fleet Routing API to optimize routes for internal combustion (IC) vehicles. It improves cost efficiency, on-time delivery, and vehicle utilization while minimizing CO2 emissions. Real-time ad-hoc optimization and a driver app ensure smooth operations._x000D_\n_x000D_\n2. Accenture Google Logistics Optimization Platform – EV_x000D_\nAccenture's Google Logistics Optimization platform optimizes routes for EV vehicles, reducing costs, CO2 emissions, and improving delivery efficiency. With real-time ad-hoc optimization and comprehensive reporting, it maximizes vehicle utilization and ensures accurate deliveries._x000D_\n_x000D_\n3. Logistics Control Tower on Google Cloud powered by Project44_x000D_\nAccenture's Logistics Control Tower (LCT) enables logistics personas to handle real-time exceptions that arise during the execution of end-to-end logistics operations. Application's KPI dashboard capability empowers logistics executives to assess and manage the performance of their entire logistics business effectively. _x000D_\n _x000D_\n4. Google based Supply Chain Control Tower_x000D_\nInventory Management Control Tower has capabilities of Predictive Alerts, Visibility, Intelligent Response and Automated Execution which helps in identifying and managing inventory disruptions in S&OE cycle. It is a GCP suite-based solution that combines inventory planning, demand, allocations (ATP stock), inventory at supply nodes and in transit inventory visibility along with managing inventory exceptions (overstock, out of stock and low stock) with the recommended solutions (stock transfer order)._x000D_\n_x000D_\n5. Supply Chain Agentic Assistant_x000D_\nAccenture’s Supply Chain Agentic Assistant (Raw Materials Control Tower) is an AI-driven platform that helps organizations manage raw material disruptions. It uses real-time data, ML, and GenAI to improve supply chain resilience, service levels, reduce costs, and unlock working capital.",
+    "short_description": "The Google Supply Chain Suite of Assets is built on Google Cloud to support diverse industry needs and use cases. These assets leverage advanced capabilities of Google Cloud to enable intelligent, scalable logistics and inventory solutions. ",
+    "use_case": "Use cases across Supply chain of Retail and Consumer Goods & Services Industries"
+  },
+  "contacts": {
+    "owner": "sudhindra.k.ghanathe@accenture.com",
+    "poc": "prince.a.kumar@accenture.com;ritu.rajpal@accenture.com;sameer.sharda@accenture.com;s.bonomali.ghosh@accenture.com;v.bo.balasubramanian@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "consumer-centric-supply-chain-ccsc-for-cg-s",
+    "customer-centric-supply-chain-ccsc"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "e0fc5ba0-9204-41cb-82b6-1843a2a7ba78"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "Salesforce AgentForce Try and Buy",
+  "slug": "salesforce-agentforce-try-and-buy",
+  "em_slug": "salesforce-agentforce-try-and-buy",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/01fbca2a-2654-4670-88ed-1e126dc0db9a"
+  },
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "In Semi-conductor Industry it is a general practice, when they launch any new product, invite their customers to try their product before they buy. This process they call it a Try and Buy. In this whole process we have identified and implemented some of the use cases which are applicable for AgentForce._x000D_\n_x000D_\nIt can help the Sales agents with the product comparison and generating Sales pitch. It can also capture feedback for the demo loan and analyze the same using Gen AI and then pass the feedback to the appropriate team._x000D_\n_x000D_\nAlso, it can autonomously help the customer in resolving their queries at the same time proactively captures the feedback from the customer who has not provided any response for the demo loan._x000D_\n_x000D_\nThis is an add on of the Salesforce platform. Authentication and security being handled by Salesforce. This app is primarily automating some of the Salesforce business process.",
+    "short_description": "In Semi-conductor Industry it is a general practice, when they launch any new product, invite their customers to try their product before they buy. This process they call it a Try and Buy. In this whole process we have implemented some use cases.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "hirendra.parihar@accenture.com",
+    "poc": "lalitkumar.m.jain@accenture.com;rajesh.pappu@accenture.com;shashwat.shivam@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "bfc8dee0-9ba6-4a63-9acc-8fb87274af46"
+  }
+}

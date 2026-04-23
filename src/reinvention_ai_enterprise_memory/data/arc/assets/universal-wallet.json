@@ -1,0 +1,57 @@
+{
+  "name": "Universal Wallet",
+  "slug": "universal-wallet",
+  "em_slug": "universal-wallet",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/16b00bc8-1fd4-4cda-a3b7-1578c40401aa"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/995774cd-86f0-498d-9f64-7b4215711442"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/ace58fc2-0227-4ca7-b256-81b6563178f5"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d15fc53a-3d27-4dd3-8c3b-3db682be684d"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/id/1_kuo10mqy"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Universal Wallets will have the power to disrupt the payments industry, increase security levels, and accelerate consumer convenience."
+  ],
+  "description": {
+    "description": "As we shift from Web2 to Web3, digital assets, Metaverse, and self-sovereign Identities continue to show up in the press. Demand is high for Digital Wallet Solutions (DWS) over traditional physical methods of sensitive data storage. _x000D_\n_x000D_\nThe Universal Wallet will store, manage and execute transactions for identity, money, and digital assets. While this includes cryptocurrencies, it will also cater to other non-fungible tokens, identifiers, and credentials. _x000D_\n",
+    "short_description": "Universal Wallet is the intuitive, trusted, go-to solution by consumers and industries._x000D_\n",
+    "use_case": "<ol><li>Tokenization &amp; Web3 Wallet Strategy&nbsp;</li><li>Tokenized Loyalty&nbsp;</li><li>Token Utility &amp; Commerce Services&nbsp;</li><li>Self-Sovereign Identity&nbsp;</li></ol>"
+  },
+  "contacts": {
+    "owner": "kris.kersey@accenture.com",
+    "poc": "a.jabrane@accenture.com;anita.lane@accenture.com;brady.reitzel@accenture.com;felix.eigelshoven@accenture.com;herve.patrick.kouna@accenture.com;matthew.bass@accenture.com;norberto.p.giudice@accenture.com",
+    "sponsor": "kris.kersey"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "dce1c6bc-e675-4e96-bd0f-7a99c56d88a0"
+  }
+}

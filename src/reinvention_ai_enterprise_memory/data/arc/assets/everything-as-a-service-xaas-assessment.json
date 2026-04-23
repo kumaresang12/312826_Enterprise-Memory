@@ -1,0 +1,49 @@
+{
+  "name": "Everything as a Service(XaaS) Assessment",
+  "slug": "everything-as-a-service-xaas-assessment",
+  "em_slug": "everything-as-a-service-xaas-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabDh6NCthRk92UzcwZXh4WkQrd0xZdEZtSnNHeE5FPQ=="
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d714c9bb-4078-408c-bddc-51ebf814c6b4"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/107ba97b-2396-4061-aa15-95cba22fae03"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Identify capabilities & processes with significant gaps that can be further leveraged to define As-A-Service transformational initiatives."
+  ],
+  "description": {
+    "description": "XaaS Assessment provides perspective on what firm capabilities, technology, and people (governance and organization) require investment to enable XaaS. Our assessment toolkit can help you quickly identify what areas are most important for your organization. Further, the assessment dashboards can help you track and model key metrics the industry evaluates XaaS businesses on. This can be used to identify capabilities & processes with significant gaps that can be further leveraged to define As-A-Service transformational initiatives.",
+    "short_description": "Everything As-A-Service Assessment captures current state of As-A-Service capabilities through survey responses on myDiagnostic, converts as-is state into objective scores, and generates a gap analysis/heat map.",
+    "use_case": "Everything As-A-Service Assessment captures current state of As-A-Service capabilities through survey responses on myDiagnostic, converts as-is state into objective scores, and generates a gap analysis/heat map. This can be used to identify capabilities & processes with significant gaps that can be further leveraged to define As-A-Service transformational initiatives."
+  },
+  "contacts": {
+    "owner": "aniruddha.kohok@accenture.com",
+    "poc": "joseph.puma@accenture.com;sam.panda@accenture.com;shashank.b.gupta@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "high-tech-enterprise-transformation-on-sap-technologies",
+    "product-reinvention"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "ceb01833-1c5e-4105-96fd-23d7bd52f7f7"
+  }
+}

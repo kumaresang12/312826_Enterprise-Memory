@@ -1,0 +1,32 @@
+{
+  "name": "Sample asset 0327",
+  "slug": "sample-asset-0327",
+  "em_slug": "sample-asset-0327",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [
+    "savings"
+  ],
+  "description": {
+    "description": "Asset short description Asset short description Asset short description Asset short description",
+    "short_description": "Asset short description Asset short description Asset short description Asset short description",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "jan.mohamed@accenture.com",
+    "poc": null,
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "d7a33f66-cd42-448a-bb82-ffb68355a913"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "Security Propagation on Product",
+  "slug": "security-propagation-on-product",
+  "em_slug": "security-propagation-on-product",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "innovations.oracle.accenture.com",
+        "url": "https://innovations.oracle.accenture.com/cloud-developer-portal/view-asset?id=13902"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Item Security grants for supplier users is a manual process in Oracle Fusion Product Management. When collaborating with supplier on an assembly, business has to provide grant on each item / component manually so that the supplier user can see the entire structure of the assembly. _x000D_\n_x000D_\nThis asset automates this process and helps in maintaining a log."
+  ],
+  "description": {
+    "description": "Collaboration with external parties like suppliers plays a vital role in product management. Supplier users need to have relevant access to the below entities_x000D_\n–\tProduct: access to the product data_x000D_\n–\tProduct Structure: access to product structure and its components._x000D_\nThe grant and revoke of the access should be easy to handle and automated with provision of appropriate reports on who has access._x000D_\n_x000D_\nOracle Fusion Cloud Product Management provides granular control for supplier access to the product and its structure. The supplier can access the product from the supplier product portal and will be able to see the products and components on the structure based on the access granted to the user at individual component level. The required access to Change orders is also available through supplier product portal._x000D_\n_x000D_\nWhile the essential requirements for supplier collaboration are made available out-of-box to the supplier users and internal team, the setup required to safely reveal only the relevant product data to the supplier users is manual and tedious. This becomes unmanageable when handling large product volumes or when products have large structures._x000D_\n_x000D_\nTo overcome this, Accenture built an asset that automates the security grants on products and change orders, via automatic and rule-based approach. This Asset provides the below capabilities:_x000D_\n•\tAutomates the supplier access to the product and its structure components._x000D_\n•\tGrants access on individual components of the product structure_x000D_\n•\tRevokes access on individual components of the product structure_x000D_\n•\tRestricts and controls internal users who can grant supplier users the required access_x000D_\n•\tProvides a report of the current access by supplier._x000D_\n•\tProvides an audit log of access grant and removal.",
+    "short_description": "The access to the product for a supplier user must be managed in a secure way providing them the right level of access with provisions to track and revoke when necessary. This asset automates the grant of access on item for external users.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "shane.goodwin@accenture.com",
+    "poc": "david.v.pais@accenture.com;manju.nambiar@accenture.com;mike.lieberman@accenture.com;satish.k.rao@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "ae496488-a500-4c20-bcbe-487fb83b6788"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "mySupplier Portal (MSP)",
+  "slug": "mysupplier-portal-msp",
+  "em_slug": "mysupplier-portal-msp",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mspautomatedap.uat.accenture.com",
+        "url": "https://mspautomatedap.uat.accenture.com/?Demo414"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_rqkn067e"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/49465684-f217-4aad-866b-34908f245c22"
+  },
+  "client_stories": [
+    {
+      "client_name": "Client Success Story",
+      "title": "Client Success Story - MySupplier Portal",
+      "description": "Digital Transformation story of World's largest Offshore drilling company using MySupplier Portal",
+      "url": "https://kxdocuments.accenture.com/Contribution/dad1652c-bfd9-4cb1-8298-2b586a6130b7"
+    }
+  ],
+  "benefits": [
+    "Fast, secure and traceable method of document submission",
+    "Reduction of Helpdesk queries by 30% to 40%",
+    "Ease of invoice submission and digitization at source",
+    "Intelligent data validation engine for vendor registration",
+    "Validation rules for Soft and Hard stop for duplicate/accurate invoice submission",
+    "Supplier Onboarding and Transaction at Zero cost for Suppliers"
+  ],
+  "description": {
+    "description": "MySupplier Portal (MSP) is a Self service portal for the Suppliers. MSP enables Suppliers to submit their invoices through multiple options, helpdesk queries, view status of invoices and download remittance advice. MSP is offered for the Supplier at no onboarding and transaction fee._x000D_\n_x000D_\nMySupplier Portal can be solutioned for Clients who are looking for transforming their Invoice Processing._x000D_\n_x000D_\nUsing My Supplier Portal_x000D_\n_x000D_\n• Supplier can submit their Invoices through PO Flip, Single/Bulk PDF Upload and E- Form options_x000D_\n• OCR is enabled at the source itself for the Suppliers for PDF Uploads._x000D_\n• Suppliers can submit Helpdesk queries through ticketing channel _x000D_\n• Provides 24*7 support for vendors with complete visibility on invoice and payment status._x000D_\n• MSP Provides Insights on payments such as Payment Forecast, Overdue Payments and Potential Late Payments_x000D_\n_x000D_\nMySupplier Portal can address below business challenges_x000D_\n_x000D_\n• High volume of Helpdesk queries_x000D_\n• Lack of visibility of Invoice status _x000D_\n• Delayed Invoice Submission and Cycle Time_x000D_\n• Complexity and efforts in invoice submission",
+    "short_description": "MySupplier Portal (MSP) is a Self service portal for the Suppliers. MSP enables Suppliers to submit their invoices through multiple options, helpdesk queries, view status of invoices and download remittance advice.",
+    "use_case": "<p><span style=\"color:#C55A11;\"><strong>Business Challenges</strong></span></p><p>•<span style=\"color:black;\">Manual Invoice Submission Process</span></p><p>•<span style=\"color:black;\">Lack of visibility for the Suppliers on Invoice and Payment status</span></p><p>•<span style=\"color:black;\">No Validation of documents during submission</span></p><p>•<span style=\"color:black;\">High Volume of Helpdesk queries</span></p><p><span style=\"color:black;\"><strong>Client &nbsp;Global Oil field services Company</strong></span></p><p><span style=\"color:black;\"><strong>Solution Overview :&nbsp;</strong></span></p><p>•<span style=\"color:black;\">Implemented for OFS line of business globally for 1 ERP-SAP</span></p><p>•<span style=\"color:black;\">Scope of Work –Remittance search, Invoice status, Payment status&nbsp; and Helpdesk support</span></p><p>•<span style=\"color:black;\">Countries: Implemented globally for OFS line of business</span></p><p><span style=\"color:black;\"><strong>Impact</strong></span></p><p>•<span style=\"color:black;\">Post MSP installation reduction of queries by 21%</span></p><p>•<span style=\"color:black;\">Self service improvement from 17% to nearly 50% for queries like Invoice status, Payment status</span></p><p><span style=\"color:black;\"><strong>Conclusion</strong></span></p><p><span style=\"color:black;\">Implementation of MSP helped to increase the self service improvement of queries like invoice status, payment status by 33% and number of queries reduce by 21%.</span></p><p>&nbsp;</p><p>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "panish.h.gopalaswamy@accenture.com",
+    "poc": "aditi.h.mishra@accenture.com;harsh.kumar.katiyar@accenture.com;saravanan.mj@accenture.com;tomas.chaloupka@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "d44a5ee3-8882-465c-8983-69d03861bef0"
+  }
+}

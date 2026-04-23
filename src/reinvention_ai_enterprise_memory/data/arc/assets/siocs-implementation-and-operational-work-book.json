@@ -1,0 +1,49 @@
+{
+  "name": "SIOCS Implementation and Operational Work Book",
+  "slug": "siocs-implementation-and-operational-work-book",
+  "em_slug": "siocs-implementation-and-operational-work-book",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/hierarchyv2.aspx?segmentid=230&techid=10004&view=Non-PH#?nodeno=19.09"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/hierarchyv2.aspx?segmentid=230&techid=10004&view=Non-PH#?nodeno=19.09"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reusable Transactional data conversions scripts",
+    "Ready to use Implementation checklists",
+    "- Effort and time saver"
+  ],
+  "description": {
+    "description": "This is the initial version of the SIOCS documentation that describes implementation and operational aspects of Oracle Store Inventory systems. This document is created based on SIOCS V 24.0.101.0._x000D_\n",
+    "short_description": "SIOCS Documentation V1.0 - EICS/SOCS",
+    "use_case": "<ul><li>Ready to use checklist for new implementations/ upgrades which explains the process flow</li><li>Admin parameter configurations are provided with explanations which would help to select parameter values according to the customer environment and requirements</li><li>SIOCS involves a mobile application that would aid in the product scanning which is to be configured - the steps and softwares required and documented which can be followed step by step&nbsp;</li><li>Reusable use cases are provided which would help the customer in reducing their cost on use case generations</li><li>Overall the efforts and time would be reduced as all flows and data conversion mechanisms are documented and scripted.</li></ul>"
+  },
+  "contacts": {
+    "owner": "aarti.a.iyer@accenture.com",
+    "poc": "anju.muraleedharan@accenture.com;bonthu.hemanth.kumar@accenture.com;rishikesh.b.tanpure@accenture.com;vishal.mangrulkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "2592f893-7c21-40d8-a8b8-4367112d54a3"
+  }
+}

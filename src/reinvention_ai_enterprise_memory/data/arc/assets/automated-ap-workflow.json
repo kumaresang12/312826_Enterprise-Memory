@@ -1,0 +1,57 @@
+{
+  "name": "Automated AP Workflow",
+  "slug": "automated-ap-workflow",
+  "em_slug": "automated-ap-workflow",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "preprodautomatedap.accenture.com",
+        "url": "https://preprodautomatedap.accenture.com/IProcessing_Demo/client/Demo416_NS/page/login"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_2wq2mrbl"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/fece7102-7ae8-4133-bde7-ac11ca860919",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/b033a95c-2c89-419f-b779-80ce7c795dc4"
+  },
+  "client_stories": [
+    {
+      "client_name": "Automated AP Workflow - Success Story",
+      "title": "Automated AP Workflow - Success Story",
+      "description": "Story of an leading American multi national Client transforming and improving their AP efficiency through Automated AP Workflow",
+      "url": "https://kxdocuments.accenture.com/contribution/bdb10b2a-3849-453a-8044-ed4c03ab499e"
+    }
+  ],
+  "benefits": [
+    "Productivity Benefit over a period of 5 Years on AP FTEs (40% to 50% on AP FTES subject to adoption of North Star Process)",
+    "Touchless Processing of PO and Non PO Invoices driving efficiency (50% to 60% touchless from Invoice receipt to Invoice Posting)",
+    "Improved Payment Time by 20 to 30%",
+    "Improved Invoice Cycle time by 30% to 40% through touchless processing and automated exception management"
+  ],
+  "description": {
+    "description": "Automated AP is an A fully integrated Accounts Payables Workflow solution powered by Hyper automation. Automated AP Workflow drives touchless processing of Invoices from Invoice ingestion to posting of Invoices to ERP. Automated AP Workflow enables faster and more efficient invoice processing resulting in higher productivity and reduced cost of operations for our clients._x000D_\n_x000D_\nKey Features of the tool_x000D_\n_x000D_\n1. Multiple Channels of Invoices Ingestion_x000D_\n2. 2 /3 -way PO mapping and matching_x000D_\n3. Text based PO Mapping _x000D_\n4. Touchless processing_x000D_\n5. AI-based coding advisor_x000D_\n6. Auto Routing of NPO (DOA)_x000D_\n7. Automated Exceptions Management_x000D_\n8. Auto notifications, reminders, escalations_x000D_\n9. Auto Posting of Invoices to ERP_x000D_\n10. Mobile web user interface (UI) for business users_x000D_\n_x000D_\nAutomated AP Workflow can address below Client challenges_x000D_\n_x000D_\n1. Manual Efforts in Invoice Processing and Exception Management_x000D_\n2. High Cost of Invoice processing_x000D_\n",
+    "short_description": "Automated AP is an A fully integrated Accounts Payables Workflow solution powered by Hyper automation. Automated AP Workflow drives touchless processing through dynamic workflow, Rule based automation, Artificial Intelligence and Machine Learning.",
+    "use_case": "<p><span style=\"color:black;\">Manual, disparate means of document exchange and the absence of an audit trail result in delays, late payments and disputes. This impacts the efficiency of the AP process. A workflow solution is needed&nbsp; to facilitate an efficient, automated and shared model for the processing of P2P documents.</span></p><p><span style=\"color:#A100FF;\">Ideal solution</span></p><p><span style=\"color:black;\">A workflow and document management automation tool with a work orchestration engine to streamline invoice processing for clients.</span></p>"
+  },
+  "contacts": {
+    "owner": "panish.h.gopalaswamy@accenture.com",
+    "poc": "harsh.kumar.katiyar@accenture.com;pankaj.k.das@accenture.com;saravanan.mj@accenture.com;tomas.chaloupka@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "984a334d-2e7a-4441-bbb6-705b1d3e6e5d"
+  }
+}

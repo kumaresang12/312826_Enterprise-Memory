@@ -1,0 +1,114 @@
+{
+  "name": "Master Toolkit (MTK) for Engineering",
+  "slug": "master-toolkit-mtk-for-engineering",
+  "em_slug": "master-toolkit-mtk-for-engineering",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "agilefirmwareengineering.azurewebsites.net",
+        "url": "https://agilefirmwareengineering.azurewebsites.net"
+      },
+      {
+        "label": "awsmtkaccelerator.azurewebsites.net",
+        "url": "https://awsmtkaccelerator.azurewebsites.net/"
+      },
+      {
+        "label": "developermarketplace.accenture.com",
+        "url": "https://developermarketplace.accenture.com/developermarketplace/#/marketplace/devops/singletenantcommunity/single-tenant-provision"
+      },
+      {
+        "label": "id.atlassian.com",
+        "url": "https://id.atlassian.com/login?continue=https%3A%2F%2Fid.atlassian.com%2Fjoin%2Fuser-access%3Fresource%3Dari%253Acloud%253Ajira%253A%253Asite%252F7a6dd450-0dd9-4fac-8ac0-be6d70b79d71%26continue%3Dhttps%253A%252F%252Fmodernengineeringdemojiraenviornment.atlassian.net%252Fjira%252Fsoftware%252Fc%252Fprojects%252FSCP%252Fboards%252F6%252Fbacklog%253Fview%253Ddetail%2526issueLimit%253D100&application=jira"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/683b8d4a-d4b5-4279-a6d2-9454e0d1321c"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/6b7fcea8-8ebe-4200-b11d-1f8c4bb559ff"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/dbcaca0a-a0c4-47d4-afdf-7b5cc500acde"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/id/1_2u3vs4ox"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ger4b1dj"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_l5lcnvph"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_n992iqwt"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_q4gmffs0"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_vrqhjtf1"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_x80870by"
+      },
+      {
+        "label": "mtkdeploymentapp.azurewebsites.net",
+        "url": "https://mtkdeploymentapp.azurewebsites.net/"
+      },
+      {
+        "label": "mtkedgeaidevkit.azurewebsites.net",
+        "url": "https://mtkedgeaidevkit.azurewebsites.net/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_845xipus"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/ebebcab5-b7ae-4009-b3f8-050a41695279",
+    "additional_docs": "https://kxdocuments.accenture.com/contribution/04ef762c-2c28-48ec-bd3c-8b900c68e286"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Up to 5% increase in revenue through sustainable and reusable business models and frameworks",
+    "Up to 30% reduction in project duration through adoption of scaled agile development toolchain, pre-integrated hyperscaler services and ecosystem frameworks, enabling faster time to market",
+    "Up to 20% decrease in R&D development cost for the equivalent number of delivered Epic’s",
+    "Up to 25% reduction of CO2 emission in testing scope through adoption of remote development and testing",
+    "Up to 35% decrease in manual testing time and cost by automation of test case execution"
+  ],
+  "description": {
+    "description": "With Smart Connected Product Design and Development (SCPDD), we help our clients design, launch and enhance intelligent connected products. Our soft assets, industry narratives and suite of “in the box” software product engineering transformation accelerators help our clients reduce TTM (5-30%) for sophisticated products; connect embedded software, industrial and mechanical engineering from silicon, to firmware to user interface, improve engineering productivity, reduce total lifetime cost (5-30%) – also allow us to provide scaled engineering services._x000D_\nMasterToolKit - Agile Firmware Engineering (AFE) Module: Master Toolkit Agile Firmware Engineering is an asset to accelerate maturity of DevOps for Embedded. It is a scaled Build Process for multi-branch development support, dedicated Auto-scaled Build Nodes, Unlimited Concurrent Builds, Multi-Architecture Support._x000D_\nMaster Toolkit Remote Testing Automation is an end-to-end Remote Testing Framework. It enables hardware & software action automation, Unified custom reports, Integrated test & defect reporting, Remote execution and test data automation._x000D_\nMTK - Software Reference Design Module: The Master Toolkit Software Reference Design module allows for rapid setup and implementation through reference software and hardware architecture for embedded and edge devices. This allows organizations to focus on adding value through key  innovation & development activities._x000D_\n_x000D_\nPlease reach out to mentioned Asset POC's to get access to the asset.",
+    "short_description": "Smart Connected Product Master Toolkit leverages standardized, cloud-hosted tools and methods to accelerate the development of the connected products, enable intelligence and analytics, automate testing and enable operating product-as-a-service.",
+    "use_case": "Mature - Embedded Product Development Life Cycle; Agile Product Quality Testing; Software Product Engineering Transformation; HW & SW BOM Optimization; Integrated Device Platforms; Embedded Software Democratization; Product-Platform Architecture Approach_x000D_\nPoV - Sustainability Improvement"
+  },
+  "contacts": {
+    "owner": "vishruth.madhav@accenture.com",
+    "poc": "colm.murphy@accenture.com;n.ganta@accenture.com;nupur.mittal@accenture.com;pannuru.madhuri@accenture.com;robert.colbert@accenture.com;s.palanivelrajan@accenture.com;v.veerasangappa.kadi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "smart-connected-products-services",
+    "software-defined-vehicle"
+  ],
+  "metadata": {
+    "platform": "Intelligent Engineering and Manufacturing Platform",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "4663e47e-0b8a-4d2a-b950-a53a7f3b44b8"
+  }
+}

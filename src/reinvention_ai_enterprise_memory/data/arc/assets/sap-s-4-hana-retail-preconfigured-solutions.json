@@ -1,0 +1,42 @@
+{
+  "name": "SAP S/4 HANA Retail Preconfigured Solutions",
+  "slug": "sap-s-4-hana-retail-preconfigured-solutions",
+  "em_slug": "sap-s-4-hana-retail-preconfigured-solutions",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/IESIndustryReferenceTemplate.aspx?segmentid=77&techId=10003"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Use pre-configured myConcerto environment, as inputs to process design workshops",
+    "Users focus on key design topics rather than general application functionality",
+    "Validate the assumptions on extent of adoption from myConcerto",
+    "De risk Solution: Already Preconfigured system tested and proven solution built in this reference template de risk the solution"
+  ],
+  "description": {
+    "description": "SAP S/4 HANA Retail Preconfigured Solutions are setup with Retail industry-leading practices, to kick-start the client transformation journey in S/4 Retail. _x000D_\nS/4 Retail CAR and Fiori environments are available with End-to-end scenarios, which can be leveraged by delivery accounts or S/4 Opportunity in Retail.",
+    "short_description": "SAP S/4 HANA Retail Preconfigured Solutions for the Retal industry with multiple Retail and functional scenarios",
+    "use_case": "<ul><li>Retail Master Data</li><li>Merchandising</li><li>Assortment, Listing</li><li>Retail Supply chain</li><li>Retail Store Operations</li><li>Omni Channel Article Availability</li><li>Extended Warehouse Management</li><li>Fresh Management</li></ul>"
+  },
+  "contacts": {
+    "owner": "amaya.sanchez@accenture.com",
+    "poc": "annu.asthana@accenture.com;mani.r.yechuri@accenture.com;narasimha.n.thota@accenture.com;rajul.agarwal@accenture.com",
+    "sponsor": "alberto.angueira"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "3653f778-a672-4752-95cb-66502c78299c"
+  }
+}

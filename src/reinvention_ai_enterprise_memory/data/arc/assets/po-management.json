@@ -1,0 +1,60 @@
+{
+  "name": "PO Management",
+  "slug": "po-management",
+  "em_slug": "po-management",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/procurement/po-management/"
+      },
+      {
+        "label": "synops1.pipefy.com",
+        "url": "https://synops1.pipefy.com"
+      },
+      {
+        "label": "synops.pipefy.com",
+        "url": "https://synops.pipefy.com"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:v:/r/sites/P2PProductPortfolio-PROJECTS/Shared%20Documents/Product%20Management%20Documentation/01_My%20Product/03_Training%20materials%20%5Bfor%20end%20users%5D/02_1%20min%20-%20bitesize%20videos/2%20mins%20demos%20for%20clients%20ICV%20IMA%20-%20July%202025/IMA_Demo2025_DoubleSound.mp4?csf=1&web=1&e=5X4Djk"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/b7b1ac5a-20df-44c5-9fa4-93eb02c21ed4",
+    "product_roadmap": "https://ts.accenture.com/:f:/s/P2PProductPortfolio-PROJECTS/EhMj4KtpScJImCkfAF-EFdUBD4wwx_DC77PVI92DMmG9Nw?e=Ov3eG0",
+    "additional_docs": "https://kxdocuments.accenture.com/Contribution/f8e72748-98bd-40ca-9d98-3e53dd8d3980"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Emails are sent automatically, and supplier responses are read by the system",
+    "Direct integration with P2P Control Tower from day 1",
+    "Automated work allocation and workflow routing",
+    "Human + Machine live collaboration that drives process compliance",
+    "Intent classification, smart OCR, email reading and response generation on communications using OpenAI"
+  ],
+  "description": {
+    "description": "PO Management is mirroring content with client`s system, treating client`s system as the source of truth, using API or SFTP integrations. To operate it requires Purchase Orders, Blocked Invoices and Goods Receipts to be ingested, which then through aided by automations are processed by Accenture buyers._x000D_\nIntelligent Mailbox Assistant is a GenAI-enabled feature that uses SynOps P2O Artificial Intelligence Automation functionality and Accenture Large Language Models as a Service (LLM as a Service)._x000D_\n",
+    "short_description": "SynOps P2P intelligent platform, PO Management application supports all standard post-PO Processes (PO Confirmation, PO Delivery Proactive/Reactive, Invoice Exception and Operational Supply Planning)",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "liana.vlaar@accenture.com",
+    "poc": "ioana.ciocan@accenture.com;lee.m.geller@accenture.com;oana.e.cozianu@accenture.com;radu.marisac@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "a12c02f7-79ec-454e-9825-4eb0b5e888c7"
+  }
+}

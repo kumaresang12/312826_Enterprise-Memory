@@ -1,0 +1,1044 @@
+{
+  "slug": "core-banking-transformation",
+  "name": "Core Banking Transformation",
+  "uid": "3e11f48e-7e56-4423-ba0a-295fd8524563",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/3e11f48e-7e56-4423-ba0a-295fd8524563/preview-briefcase?mode=reader",
+  "last_modified": "2025-11-14",
+  "journey_title": "Core Banking Transformation",
+  "industries": [
+    "Banking",
+    "Capital Markets",
+    "Cross Industry",
+    "Insurance"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Composable Banking",
+    "Core Banking Optimization including Core to Cloud",
+    "Core Banking as a Service",
+    "Greenfield",
+    "Merge & Acquisition & Carve Outs",
+    "Single Vendor Package"
+  ],
+  "experts": [
+    "gosia.nasilowska@accenture.com",
+    "angel.g.del.pozo@accenture.com",
+    "lukasz.pietrzyk@accenture.com",
+    "emily.g.heffelman@accenture.com",
+    "kent.mcmillan@accenture.com",
+    "cedric.huss@accenture.com",
+    "peter.a.david@accenture.com",
+    "allison.m.horn@accenture.com",
+    "anna.mckinven@accenture.com",
+    "j.navas.lopez@accenture.com",
+    "pavel.bilovsky@accenture.com",
+    "m.rodriguez.castro@accenture.com",
+    "nikhil.x.raj@accenture.com",
+    "olivia.jeavons@accenture.com",
+    "andrew.s.young@accenture.com",
+    "celeste.james@accenture.com",
+    "steven.m.smith@accenture.com",
+    "cristina.carrera@accenture.com",
+    "ahmed.alami@accenture.com",
+    "brett.c.goode@accenture.com",
+    "thomas.raffelsberger@accenture.com",
+    "nelson.k.stephens@accenture.com",
+    "david.solis.alonso@accenture.com",
+    "rafal.bednarek@accenture.com",
+    "taneli.oxman@accenture.com",
+    "shozo.kubo@accenture.com",
+    "bhupendra.k.warathe@accenture.com",
+    "marzena.kotarska@accenture.com",
+    "daniele.lauricella@accenture.com",
+    "nav.chand@accenture.com",
+    "purnima.pratap@accenture.com",
+    "aldo.guarda@accenture.com",
+    "ruggero.maresca@accenture.com",
+    "jair.f.a.merlo@accenture.com",
+    "sundararajan.margam@accenture.com",
+    "christopher.jaggard@accenture.com",
+    "jared.rorrer@accenture.com",
+    "l.a.van.der.merwe@accenture.com",
+    "allison.shock@accenture.com",
+    "nina.jais@accenture.com",
+    "roberta.marracino@accenture.com",
+    "jay.barrymore@accenture.com",
+    "ioannis.kolaxis@accenture.com",
+    "pedro.galoppi@accenture.com",
+    "axelle.tambuyser@accenture.com",
+    "luis.fuente.gomez@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/3e11f48e-7e56-4423-ba0a-295fd8524563/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "IBIS Intelligence EU &amp; UK Global Core Banking Insights (2021)",
+      "url": "https://kxdocuments.accenture.com/contribution/5bf2802e-2cba-4c00-b8ce-080d892fcfb3",
+      "source": "STCSuite"
+    }
+  ],
+  "asset_summary": {
+    "total": 20,
+    "by_category": {
+      "Foundation Assets": 4,
+      "Solution Specific Assets": 14,
+      "Delivery Platforms": 2
+    },
+    "genai_count": 6,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "Green Software Suite - Green AI Assessment",
+      "uid": "1f9573ae-3d22-4ee3-b11c-b4f5c709f40c",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Merge & Acquisition & Carve Outs",
+        "Composable Banking",
+        "Greenfield",
+        "Single Vendor Package",
+        "Core Banking Optimization including Core to Cloud",
+        "Core Banking as a Service"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_jj4tq60f",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/9648a2e2-0361-4853-aec0-27f116162006"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa01Rcy9PVkJxWXF1UXdEUjBoTmlEY3U2MjhBRUVxTjRMWjE="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_jj4tq60f"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/9648a2e2-0361-4853-aec0-27f116162006",
+        "additional_docs": "https://reinventionconsole.accenture.com/explore/asset-details/MDA4MzU2NDgtOTA2Ny00YzQwLTk2NTItZDgyMWVjZjIzYTc0/ZjVlMzdmYmItOTNhNy00ZTczLWEzNmEtODA3NzExZDg5ZGM4/c29sdXRpb250YWJsZXQ/YjQ1NjUxZTAtMDdiMi00YjYyLWE3ZjAtODUyOGU3N2RkMjBj/U29sdXRpb25Db21wb25lbnRWaWV3"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "naveen.balani@accenture.com",
+        "poc": "sunanda.mitra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Green Software Suite - Green Software Navigator",
+      "uid": "fc167171-3d25-4b8e-a04f-eef8f4926b7d",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Merge & Acquisition & Carve Outs",
+        "Composable Banking",
+        "Greenfield",
+        "Single Vendor Package",
+        "Core Banking Optimization including Core to Cloud",
+        "Core Banking as a Service"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/0d66ba1a-b7cd-43c9-bf79-752791b11e91"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalVYd2ZlUWM5NGl1UXlwM1VOVHJmTWc5OVRPenREc3NWVVM="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/0d66ba1a-b7cd-43c9-bf79-752791b11e91",
+        "additional_docs": "https://reinventionconsole.accenture.com/explore/asset-details/MDA4MzU2NDgtOTA2Ny00YzQwLTk2NTItZDgyMWVjZjIzYTc0/ZjVlMzdmYmItOTNhNy00ZTczLWEzNmEtODA3NzExZDg5ZGM4/c29sdXRpb250YWJsZXQ/YjQ1NjUxZTAtMDdiMi00YjYyLWE3ZjAtODUyOGU3N2RkMjBj/U29sdXRpb25Db21wb25lbnRWaWV3"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "naveen.balani@accenture.com",
+        "poc": "nisha.ramachandra@accenture.com;sunanda.mitra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Banking",
+      "uid": "409f5353-759c-4a5a-8a0b-b5b9de8cdf0d",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Merge & Acquisition & Carve Outs",
+        "Composable Banking",
+        "Greenfield",
+        "Single Vendor Package",
+        "Core Banking Optimization including Core to Cloud",
+        "Core Banking as a Service"
+      ],
+      "links": {
+        "Blueprint": "https://kxdocuments.accenture.com/contribution/612f525e-1582-4a69-b475-6689a783423d"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/612f525e-1582-4a69-b475-6689a783423d"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "BPM Assets for Banking (HPB)",
+      "uid": "3051c7b7-1661-4fda-b6b4-d72d477d7f51",
+      "category": "Foundation Assets",
+      "sub_category": "Business Process Models (BPM)",
+      "is_featured": true,
+      "offerings": [
+        "Composable Banking"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/e2e.aspx?SegmentId=174"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/e2e.aspx?SegmentId=177"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/e2e.aspx?SegmentId=49"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/industryhome.aspx?SegmentID=165"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/industryhome.aspx?SegmentID=174"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/industryhome.aspx?SegmentID=177"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/industryhome.aspx?SegmentID=268"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/industryhome.aspx?SegmentID=270"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/industryhome.aspx?SegmentID=49"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/PIM.aspx?SegmentId=174"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/PIM.aspx?SegmentId=49"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/processflows.aspx?Segmentid=174"
+          },
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/pages/processflows.aspx?Segmentid=49"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Banking&fatype=Canvas&segmentname=Digital%20Bank%204.0%20Reinvented&entityid=a701dd84-79be-4f01-9493-6bb9242ed283&lomoverlay=yes"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "aditi.peer@accenture.com;arvind.b.singh@accenture.com;divya.balasa.shankar@accenture.com;mahesh.dayani@accenture.com;purnima.panda@accenture.com;rahul.ahuja@accenture.com;smruthi.srinivasa@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Banking Personalized Experiences on Salesforce (Previously known as Bloom)",
+      "uid": "9ed195b7-99da-449e-9ae4-bb236efec81e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Enterprise Platforms",
+      "is_featured": true,
+      "offerings": [
+        "Composable Banking"
+      ],
+      "links": {
+        "Demo URL": "https://share.vidyard.com/watch/AjNv5Pj5B979me9oCgQN1F",
+        "Stage 0": "https://ts.accenture.com/sites/DDEx2.0/SitePages/Financial-Services-Industry.aspx"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "myaccenture.my.salesforce-sites.com",
+            "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Industry Solutions&assetName=Bloom"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "share.vidyard.com",
+            "url": "https://share.vidyard.com/watch/AjNv5Pj5B979me9oCgQN1F"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:u:/r/sites/DDEx2.0/SitePages/Financial-Services-Industry.aspx?csf=1&web=1&share=IQDkq_q5-9ymTptaXMzuGTSxAeNgogbF7syUt8SIfp5pBUs&e=JbZwBO"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "chad.lieberman@accenture.com",
+        "poc": "ailie.miller@accenture.com;akhilesh.sks@accenture.com;ashish.k.arora@accenture.com;sharad.deshpande@accenture.com;swamy.a.v.s@accenture.com",
+        "sponsor": "ryan.o.powell"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Migration and Reconciliation Console",
+      "uid": "1381e9bd-d957-4660-bd86-b5053e531f29",
+      "category": "Solution Specific Assets",
+      "sub_category": "Financial Services",
+      "is_featured": false,
+      "offerings": [
+        "Merge & Acquisition & Carve Outs",
+        "Composable Banking",
+        "Core Banking Optimization including Core to Cloud",
+        "Core Banking as a Service"
+      ],
+      "links": {
+        "Installation Guide": "https://kxdocuments.accenture.com/contribution/39ba3a26-7d35-4c94-9585-954d8445e56f"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/39ba3a26-7d35-4c94-9585-954d8445e56f"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "krzysztof.boron@accenture.com",
+        "poc": "grzegorz.nowik@accenture.com;izabela.rzany@accenture.com",
+        "sponsor": "krzysztof.rudko"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Mainframe Cloudification Framework",
+      "uid": "22a9f2ec-a23b-402c-bb60-b828a0416919",
+      "category": "Solution Specific Assets",
+      "sub_category": "Financial Services",
+      "is_featured": false,
+      "offerings": [
+        "Core Banking Optimization including Core to Cloud"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_j0qpbv98"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_j0qpbv98"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "jose.manuel.canedo@accenture.com",
+        "poc": null,
+        "sponsor": "enrique.r.rodriguez"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "One Financial Banking Platform",
+      "uid": "2b031a83-e2ce-4818-bb2f-c869dd7df702",
+      "category": "Solution Specific Assets",
+      "sub_category": "Financial Services",
+      "is_featured": false,
+      "offerings": [
+        "Greenfield",
+        "Core Banking Optimization including Core to Cloud",
+        "Core Banking as a Service"
+      ],
+      "links": {
+        "Digital Collection Stage 0": "https://mediaexchange.accenture.com/media/t/1_rd3i8e09",
+        "Lending as a Service Stage 0": "https://kxdocuments.accenture.com/contribution/ebc7d6e1-228a-44e9-a978-6473738ede5d"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "brautodemo.onefinancial.com.br",
+            "url": "https://brautodemo.onefinancial.com.br/originacaolojista/login"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/ebc7d6e1-228a-44e9-a978-6473738ede5d"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_rd3i8e09;kxdocuments.accenture.com/Contribution/c43af3f1-7eb2-42cd-8881-355515c52f4b"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/s/1FIndustrySolutions/EQd9UXW_Ch9MsVFne8lu2qoBGbO20KpFK61zsQbgLVrYPw"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "victor.loureiro.lima@accenture.com",
+        "poc": "bruno.ferraz@accenture.com;david.m.parker@accenture.com;denis.de.freitas@accenture.com;guilherme.costa@accenture.com;leandro.g.araes@accenture.com;mauricio.a.barbosa@accenture.com;stephen.m.murphy@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Finacle Core Banking Test repository",
+      "uid": "4f82ade5-452d-4bb0-b05f-83aa8b2cfa33",
+      "category": "Solution Specific Assets",
+      "sub_category": "Financial Services",
+      "is_featured": false,
+      "offerings": [
+        "Single Vendor Package"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://myindustry.accenture.com/Industries/Banking/RetailBanking/EcoSystemPartners/Finacle?sc=lob&filter="
+      },
+      "catalog_links": {
+        "microsite": "https://myindustry.accenture.com/Industries/Banking/RetailBanking/EcoSystemPartners/Finacle?sc=lob&filter="
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "varun.h.singh@accenture.com",
+        "poc": "koushik.goswami@accenture.com",
+        "sponsor": "rajeev.d.nair"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "BCM Platform Accelerators",
+      "uid": "6d636a57-b241-4e3d-a90d-3365f45753bd",
+      "category": "Solution Specific Assets",
+      "sub_category": "Financial Services",
+      "is_featured": true,
+      "offerings": [
+        "Merge & Acquisition & Carve Outs",
+        "Composable Banking",
+        "Greenfield",
+        "Single Vendor Package",
+        "Core Banking Optimization including Core to Cloud",
+        "Core Banking as a Service"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "atom.accenture.com",
+            "url": "https://atom.accenture.com/"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/12472e2b-c236-4c1d-8b49-b2202ed85229"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/19510ce4-a3db-4597-8b22-1562bc83532e"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/196dbdf3-eece-476b-be3c-c9b2439b3468"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/2936f6a9-ed61-4db6-a3ec-446b11c21e59"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/53901d89-07c2-4066-9fe3-70f57e92d405"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/cf0d1a95-5eb8-4b3b-b3fc-e3e84f52cc74"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/ddaf9024-34a1-4dd1-baef-bfe37308d901"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/e6bb9364-8cb8-43be-b15a-1321dc842c3f"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/f23a31bc-ab40-4132-84f7-5649ea624103"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_4cj35pm7"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_7dm15go5"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_g7l3wls8"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_gxn64mn7"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ig8b18fb"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_rpr8djxj"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_i1yd9dhu/1_txzdayza"
+          },
+          {
+            "label": "test.goliat.online",
+            "url": "https://test.goliat.online/"
+          },
+          {
+            "label": "wd103.myworkday.com",
+            "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$1001337.htmld#TABTASKID=2998%2440311"
+          },
+          {
+            "label": "wd103.myworkday.com",
+            "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$1089525.htmld#TABTASKID=2998%2440311"
+          },
+          {
+            "label": "wd103.myworkday.com",
+            "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$1145736.htmld#TABTASKID=2998%2440311"
+          },
+          {
+            "label": "wd103.myworkday.com",
+            "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$1322054.htmld#TABTASKID=2998%2440311"
+          },
+          {
+            "label": "wd103.myworkday.com",
+            "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$1446867.htmld#TABTASKID=2998%2440311"
+          },
+          {
+            "label": "wd103.myworkday.com",
+            "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$1466172.htmld#TABTASKID=2998%2440311"
+          },
+          {
+            "label": "wd103.myworkday.com",
+            "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$1867815.htmld#TABTASKID=2998%2440311"
+          },
+          {
+            "label": "wd103.myworkday.com",
+            "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$698898.htmld#TABTASKID=2998%2440311"
+          },
+          {
+            "label": "wd103.myworkday.com",
+            "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$807090.htmld#TABTASKID=2998%2440311"
+          },
+          {
+            "label": "wd103.myworkday.com",
+            "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$865084.htmld#TABTASKID=2998%2440311"
+          },
+          {
+            "label": "wd103.myworkday.com",
+            "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$888996.htmld#TABTASKID=2998%2440311"
+          },
+          {
+            "label": "wd103.myworkday.com",
+            "url": "https://wd103.myworkday.com/accenture/d/inst/autocompletesearch/247$1327165.htmld#TABTASKID=2998%2440311"
+          },
+          {
+            "label": "www.accenture.com",
+            "url": "https://www.accenture.com/content/dam/accenture/final/a-com-migration/pdf/pdf-54/accenture-configuration-tool-for-calypso.pdf"
+          }
+        ],
+        "press_release": "https://kxdocuments.accenture.com/Contribution/8386c3e2-5e6e-48d9-8137-eabbc183f026"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "v.venkataraghavan@accenture.com",
+        "poc": "ankit.suneja@accenture.com;anna.k.kropf@accenture.com;aritro.a.sarkar@accenture.com;ashwin.r.manepalli@accenture.com;dominic.gawron@accenture.com;duncan.bowring@accenture.com;g.r.chandrasekaran@accenture.com;hitesh.joshi@accenture.com;koushik.goswami@accenture.com;mani.muthu@accenture.com;m.rodriguez.castro@accenture.com;namitha.pishe@accenture.com;sarvar.usmanov@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "CUBE - Core & Universal Banking Evaluation",
+      "uid": "956b513b-9821-424b-8ec6-3da6a0003210",
+      "category": "Solution Specific Assets",
+      "sub_category": "Financial Services",
+      "is_featured": false,
+      "offerings": [
+        "Composable Banking",
+        "Greenfield",
+        "Single Vendor Package"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/34c62188-e340-4d64-9feb-45d444b7210c"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/contribution/34c62188-e340-4d64-9feb-45d444b7210c"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "koushik.goswami@accenture.com",
+        "poc": null,
+        "sponsor": "rajeev.d.nair"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "AFAST IT Core Banking Platform",
+      "uid": "b6447768-9286-41a3-a829-3ed6f55bbca4",
+      "category": "Solution Specific Assets",
+      "sub_category": "Financial Services",
+      "is_featured": false,
+      "offerings": [
+        "Greenfield",
+        "Single Vendor Package"
+      ],
+      "links": {},
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kxrc8suo"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/4ce96ec2-ef77-4198-9c22-cefd9640526f",
+        "product_roadmap": "https://kxdocuments.accenture.com/Contribution/c9e10430-8562-45a9-8e88-3f9c844e830d"
+      },
+      "client_stories": [
+        {
+          "client_name": "Allianz Bank",
+          "title": "CopyBanking: Design a real time decoupling capability",
+          "description": "We built up a modern near real time decoupling layer enabling a more efficient architecture as well as a capability for Data analysis",
+          "url": ""
+        },
+        {
+          "client_name": "Credem Group",
+          "title": "AMLET: new modern AntyMoneyLaundering solution",
+          "description": "We built up a new modern AntyMoneyLaundering solution activated to all AFAST clients and now offered in the wider European market as as service or as a product",
+          "url": "https://kxdocuments.accenture.com/contribution/a62ad5b0-cce1-4e5c-999f-3826fced37da"
+        },
+        {
+          "client_name": "ZurichBank",
+          "title": "Setup, Run and Innovate a brand-new Bank",
+          "description": "Combining the strengths of AFAST was delivered a S&C project for the co-design of the model and processes, the digital distribution model, the product offering and the change management, defined the target architecture, customized the AFAST Core Banking solution and executed the data migration",
+          "url": "https://mediaexchange.accenture.com/media/t/1_2p6ak7b3"
+        },
+        {
+          "client_name": "Zurich Bank",
+          "title": "BPS services powered by SYNOPS: Integrated intelligent operations service",
+          "description": "We transformed the operations of a client combining our core Banking Platform with Synops solution to offer an integrated intelligent operations service",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "paolo.pecchiari@accenture.com",
+        "poc": "angelo.quaranta@accenture.com;aritro.a.sarkar@accenture.com;nicola.tassan@accenture.com;v.venkataraghavan@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Vault AFAST Integration",
+      "uid": "cc951d68-d763-459a-8c6d-f8f47ac5adb4",
+      "category": "Solution Specific Assets",
+      "sub_category": "Financial Services",
+      "is_featured": false,
+      "offerings": [
+        "Composable Banking",
+        "Greenfield",
+        "Single Vendor Package"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/9f2ce45d-afba-44c5-9b01-c546cc7b505e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/9f2ce45d-afba-44c5-9b01-c546cc7b505e"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1082dc80-15d7-4c5e-a512-9c8cba4c3ee2"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "riccardo.desantis@accenture.com",
+        "poc": "diego.alterisi@accenture.com;michelangelo.rinelli@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Green Software Suite - Sustainability IT Advisor",
+      "uid": "5064c750-963d-4607-99ce-7342df22f054",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Merge & Acquisition & Carve Outs",
+        "Composable Banking",
+        "Greenfield",
+        "Single Vendor Package",
+        "Core Banking Optimization including Core to Cloud",
+        "Core Banking as a Service"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_a8spflg9",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/ae3a1c0e-f29f-4e6b-beb1-8bf77ad0fc23"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalZoc29XVkE2a254RHdXTHR0eWZhdHdGVS9OOGNGUFgwVmpCMjE0SlR1Nw%3D%3D"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_a8spflg9"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae3a1c0e-f29f-4e6b-beb1-8bf77ad0fc23"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "akshay.kasera@accenture.com",
+        "poc": "arpan.r.jaiswal@accenture.com;sanjay.mittal@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Green Software Suite - Green Cloud Advisor",
+      "uid": "7cb3de50-fdbc-43d5-839b-691c40e68477",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Merge & Acquisition & Carve Outs",
+        "Composable Banking",
+        "Greenfield",
+        "Single Vendor Package",
+        "Core Banking Optimization including Core to Cloud",
+        "Core Banking as a Service"
+      ],
+      "links": {
+        "Product Overview Deck": "https://kxdocuments.accenture.com/contribution/f9e79bee-939d-42f6-93cb-57dbfd90331c",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/f9e79bee-939d-42f6-93cb-57dbfd90331c?referrer=https://c"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalZoc29XVkE2a254RHdXTHR0eWZhdHdGVS9OOGNGUFgwVmpCMjE0SlR1Nw%3D%3D"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tgs3a6v7"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/f9e79bee-939d-42f6-93cb-57dbfd90331c?referrer=https://collections.accenture.com/collection.aspx?b=198a6340-98e0-ea11-b11c-0a0b3d281f9d&tag=Green%20Cloud%20Advisor"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "akshay.kasera@accenture.com",
+        "poc": "arpan.r.jaiswal@accenture.com;dinesh.devarajan@accenture.com;sanjay.mittal@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Merge & Acquisition & Carve Outs",
+        "Composable Banking",
+        "Greenfield",
+        "Single Vendor Package",
+        "Core Banking Optimization including Core to Cloud",
+        "Core Banking as a Service"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_rh4mn7iy",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Merge & Acquisition & Carve Outs",
+        "Composable Banking",
+        "Greenfield",
+        "Single Vendor Package",
+        "Core Banking Optimization including Core to Cloud",
+        "Core Banking as a Service"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Merge & Acquisition & Carve Outs",
+        "Composable Banking",
+        "Greenfield",
+        "Single Vendor Package",
+        "Core Banking Optimization including Core to Cloud",
+        "Core Banking as a Service"
+      ],
+      "links": {
+        "Asset URL": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Mainframe Modernization Discovery Cartridge - IBM ADDI",
+      "uid": "c0f57571-eaa4-431d-be48-ef391b6e33cd",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Core Banking Optimization including Core to Cloud"
+      ],
+      "links": {
+        "Asset Url": "https://kxdocuments.accenture.com/Contribution/c59505b0-ab68-4423-89fa-1771c0709eb6",
+        "Demo Url": "https://mediaexchange.accenture.com/media/t/1_yrb8g2vy"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/c59505b0-ab68-4423-89fa-1771c0709eb6"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yrb8g2vy"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "antonio.a.aguila.jr@accenture.com",
+        "poc": "ramya.v.murthy@accenture.com;rashmi.konhalikar@accenture.com;soubhagya.mishra@accenture.com;sridhar.kunchala@accenture.com;vikas.pujar@accenture.com",
+        "sponsor": "antonio.a.aguila.jr"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Mainframe Modernization Discovery Cartridge - Micro Focus EA",
+      "uid": "e2a469a7-d785-40f4-9bee-d2ac2f64b80f",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Core Banking Optimization including Core to Cloud"
+      ],
+      "links": {
+        "Asset Url": "https://kxdocuments.accenture.com/contribution/c4e3a10a-0475-423f-b5dc-921584d77b7d",
+        "Demo Url": "https://kxdocuments.accenture.com/contribution/c4e3a10a-0475-423f-b5dc-921584d77b7d"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c4e3a10a-0475-423f-b5dc-921584d77b7d"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c4e3a10a-0475-423f-b5dc-921584d77b7d"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "kulvinder.singh@accenture.com",
+        "poc": "antonio.a.aguila.jr@accenture.com;k.b.mukherjee@accenture.com;kiran.potu@accenture.com;sridhar.kunchala@accenture.com",
+        "sponsor": "kulwinder.singh"
+      },
+      "is_demo": false
+    }
+  ]
+}

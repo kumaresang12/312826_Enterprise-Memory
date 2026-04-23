@@ -1,0 +1,49 @@
+{
+  "name": "SynOps for Life Sciences",
+  "slug": "synops-for-life-sciences",
+  "em_slug": "synops-for-life-sciences",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/channel/channelid/371800872"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/7b3f2d1b-338e-4f19-a39d-d5f213d99f40",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/a9daedd3-2fac-47c1-ace5-3a99fc38b668"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Achieves a 57% productivity increase in Phase-1 of AI adoption, significantly reducing manual effort required for file comparison tasks.",
+    "Boosts productivity for both users and team leads, streamlining workflow and enhancing overall team efficiency.",
+    "Delivers content comparison with 100% accuracy, detecting subtle differences that are often missed by human observation.",
+    "Provides real-time reporting capabilities, facilitating faster and more informed business decision-making.",
+    "Employs double programming to ensure accurate data loading to specific studies and panels, preventing erroneous data entry and the loss of previously coded information.",
+    "Features a top-tier auto coding algorithm that accurately predicts and codes the right choices from the dictionary, with study-specific synonym tables enabling protocol-specific coding."
+  ],
+  "description": {
+    "description": "We have integrated the advanced assets designed to optimize research and development operations. One component specializes in comparing content between unstructured files, such as text documents and images, processing multilingual data with AI algorithms for text comparison and computer vision. It offers language-agnostic capabilities, cycle-to-cycle content comparison, pattern matching, text distance algorithms, and NLP-based summaries of differences._x000D_\n_x000D_\nAnother asset is a cloud-based solution for multi-dictionary and synonym management, aimed at improving accuracy with hybrid auto-coding and browsing features. It incorporates AI/ML engines to achieve high accuracy, including advanced filtering, search options, one-click study setups, dictionary updates with impact analysis, and customizable reporting to ensure data security and quality control._x000D_\n_x000D_\nAdditionally, the suite includes a configurable web-based workflow solution that supports task allocation, execution, and real-time analytics. It enhances productivity and efficiency, with a cloud architecture ensuring scalability and accessibility across devices. The dashboard enables data interaction and visualization, aiding decision-making._x000D_\n_x000D_\nCollectively, these assets enhance efficiency, accuracy, and scalability, addressing modern business challenges and streamlining operations.",
+    "short_description": "SynOps revolutionizes Life Sciences R&D, boosting efficiency and speeding market readiness which has enhanced artwork processing, medical coding, and optimizes workflows for timely, standardized operations.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "shobhit.shrotriya@accenture.com",
+    "poc": "kirupa.ramakrishnan@accenture.com;prathap.radhakrishna@accenture.com;tabish.siddique@accenture.com;vinod.g.kumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "accelerate-clinical-solution",
+    "life-sciences-operations-resilience"
+  ],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "7a0c04d2-41fd-47e0-90c6-cd67a3d27e49"
+  }
+}

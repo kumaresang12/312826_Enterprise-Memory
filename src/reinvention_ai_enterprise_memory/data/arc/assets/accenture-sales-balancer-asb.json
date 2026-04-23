@@ -1,0 +1,57 @@
+{
+  "name": "Accenture Sales Balancer (ASB)",
+  "slug": "accenture-sales-balancer-asb",
+  "em_slug": "accenture-sales-balancer-asb",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "asbhispam.accenture.com",
+        "url": "https://asbhispam.accenture.com/"
+      },
+      {
+        "label": "asbhispam-hml.accenture.com",
+        "url": "https://asbhispam-hml.accenture.com/demo"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/eb23903a-20b1-4740-ac80-0c28733de8f7"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/7251ad59-e106-4de2-84e8-14ac947024db"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Win rate improvement",
+    "Improvement in the % of qualified leads",
+    "Lead to Sale - Cycle Time reduction"
+  ],
+  "description": {
+    "description": "Real time lead management from multiple sources with cleansing and scoring capabilities_x000D_\nLead scheduling logics to align with the Contact Centers’ working hours._x000D_\nDistribution of Sales Leads to different converters (Contact Centers, Account Managers, automatic sales…) with different distribution models._x000D_\nEnd-to-End Performance Measurement of Digital Marketing Campaigns: Capture lead’s origin information and feedback from the sales converters to allow correct attribution models_x000D_\nReal time alerts & leads recovery from a Contact Center incident_x000D_\nIntegrated with Marketing Cloud to automatize lead nurturing and lead recovery",
+    "short_description": "Real time lead processing and omnichannel management to increase lead conversion, improve the marketing ROI and increase the sales productivity",
+    "use_case": "Generate leads from traffic sources such as web forms, lead ads... with complete information from their origin (e.g. campaign, source, creativity...). Enrich the lead information with the CRM & external databases, filter it based on business rules and finally orchestrate it to the best converter"
+  },
+  "contacts": {
+    "owner": "c.martinez.bernabeu@accenture.com",
+    "poc": "borja.lizarraga@accenture.com;r.kampers.toledo@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-powered-marketing-sales-and-service-for-communications"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "ec6659f2-4deb-4a47-b45b-5435f412221d"
+  }
+}

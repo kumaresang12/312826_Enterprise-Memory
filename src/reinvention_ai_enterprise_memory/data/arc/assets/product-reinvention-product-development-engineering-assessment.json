@@ -1,0 +1,42 @@
+{
+  "name": "Product Reinvention: Product Development & Engineering Assessment",
+  "slug": "product-reinvention-product-development-engineering-assessment",
+  "em_slug": "product-reinvention-product-development-engineering-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaakVUd1Bia2RONGx1UXdyZUtwZmFhVk96dFVGd1YzN0VHT2w="
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/f4595825-0895-4b4a-bd8d-d6de6bb2f7b2"
+  },
+  "client_stories": [],
+  "benefits": [
+    "The Product Development & Engineering Assessment helps to identify vulnerabilities and inefficiencies, allowing for proactive risk management and process optimization. This leads to enhanced security, improved design, and a higher likelihood of a successful and reliable product."
+  ],
+  "description": {
+    "description": "The Product Development & Engineering Assessment evaluates the current maturity level of product development and associated processes. It examines various dimensions including product security, engineering practices, business applications, and organizational agility. _x000D_\n_x000D_\nNote: When multiple people from a client team are taking this assessment, please ensure that only one person populates the first section with company details. This will help prevent reporting issues.",
+    "short_description": "The Product Development & Engineering Assessment measures maturity in product development, focusing on security, engineering practices, business applications, and agility.",
+    "use_case": "<p>Clients looking to innovate products, optimize engineering efforts, improve product security, and bring scaled products to market faster would benefit from taking this assessment.</p>"
+  },
+  "contacts": {
+    "owner": "christian.j.kelly@accenture.com",
+    "poc": "g.a.manikumar@accenture.com;ruchi.goyal@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "product-reinvention"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c21c0bb2-1563-4d8d-ac77-6100605052cd"
+  }
+}

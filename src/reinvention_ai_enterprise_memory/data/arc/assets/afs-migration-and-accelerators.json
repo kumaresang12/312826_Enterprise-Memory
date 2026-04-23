@@ -1,0 +1,34 @@
+{
+  "name": "AFS Migration and Accelerators",
+  "slug": "afs-migration-and-accelerators",
+  "em_slug": "afs-migration-and-accelerators",
+  "catalog_links": {
+    "microsite": "https://ts.accenture.com/:b:/s/AIP4Defense/ETRFExT-VzRJs2umoe4dDzcB4TvYlXsbB_fIyg0Q2g127A?e=nxFAgB"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Provides data fusion capability across open source media and then allows strategic analysis of media and open source data for analysts and executives"
+  ],
+  "description": {
+    "description": "Mission Analytics is an accelerator that allows users to quickly analyze open source media for sentiment and other methods.  You can analyze different topics and factors to improve situational awareness and increase data-driven decision making.",
+    "short_description": "Mission Analytics is an accelerator that allows users to quickly analyze open source media for sentiment and other methods.  You can analyze different topics and factors to improve situational awareness and increase data-driven decision making.",
+    "use_case": "<p>Defense, Social, event simulation, data fusion, NLP processing, incorporation of geospatial data, sentiment analysis, data science</p>"
+  },
+  "contacts": {
+    "owner": "scott.a.nichols@accenture.com",
+    "poc": "louis.engelen@accenture.com",
+    "sponsor": "bryan.e.rich"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "dd3e10da-f008-4dc0-887f-c7ab860ec0d8"
+  }
+}

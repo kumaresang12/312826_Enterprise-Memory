@@ -1,0 +1,53 @@
+{
+  "name": "Scope 3 Engage - Supplier Portal (Salesforce)",
+  "slug": "scope-3-engage-supplier-portal-salesforce",
+  "em_slug": "scope-3-engage-supplier-portal-salesforce",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myconcerto-prod.secure.force.com",
+        "url": "https://myconcerto-prod.secure.force.com/ara?urlType=Ara&enterpriseId={userEntId}&type=Functional Plays&assetName=Scope 3 Engage - Supplier Portal"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_p60lu8hp"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/14c03605-08f6-4bfd-bcc3-e65c171d6ec7"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Engage with Suppliers through a portal personalized to their maturity level",
+    "Collaborate with Suppliers using Salesforce native Chatter functionality to improve communications throughout the reporting cycle",
+    "Provide knowledge exchange opportunities incentivized by gamification",
+    "Collect supplier data around annual emissions and public commitments"
+  ],
+  "description": {
+    "description": "The Accenture Scope 3 Engage tool facilitates collaboration between companies and their suppliers to work towards achieving Net Zero emissions. It enables businesses to connect with suppliers at their current stage and guide them to the desired level aligned with ESG targets. _x000D_\n_x000D_\nThis tool leverages Salesforce Experience Cloud and Net Zero Cloud, offering a flexible template for engaging with suppliers. It includes functionalities to enhance supplier engagement regardless of their maturity or readiness level. Moreover, it harnesses supplier data to automatically compute your organization's Scope 3 Purchased Goods & Services emissions.",
+    "short_description": "Drive personalized engagement with suppliers to align towards net-zero emissions in the value chain leveraging data collection, gamification, focused knowledge exchange and co-innovation opportunities. ",
+    "use_case": "<ul><li>Client can facilitate supplier engagement based on their maturity Tier and ranking &nbsp;</li><li>Client can collect new data from Suppliers to enable Scope 3 PG&amp;S emissions calculations&nbsp;</li><li>Client can provide resources for Suppliers to improve their sustainability performance&nbsp;</li><li>Supplier can improve their sustainability performance and receive recognition in the portal&nbsp;</li><li>Client can support hybrid PG&amp;S calculations with collected data&nbsp;</li></ul>"
+  },
+  "contacts": {
+    "owner": "katelyn.gibson@accenture.com",
+    "poc": "akhilesh.sks@accenture.com;akshaya.gurumoorthy@accenture.com;ashish.k.arora@accenture.com;dylan.vas@accenture.com;harroop.g.kaur@accenture.com;luke.olson@accenture.com;prajakta.r.kharat@accenture.com;sudharshana.rahul@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "sustainability-for-h-ps",
+    "sustainability-measurement-analytics-performance",
+    "sustainable-value-chain"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "fd9be747-3d80-4664-8b9c-2beece3a632c"
+  }
+}

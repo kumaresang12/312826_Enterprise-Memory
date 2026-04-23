@@ -35,7 +35,7 @@ class TenantConfigRepository:
             result = self.db.execute(
                 text("""
                     SELECT generate_presigned_url 
-                    FROM tenant_configs 
+                    FROM em_tenant_configs 
                     WHERE tenant_id = :tenant_id 
                     AND LOWER(classification_context) = LOWER(:classification_context)
                 """),
@@ -60,7 +60,7 @@ class TenantConfigRepository:
             result = self.db.execute(
                 text("""
                     SELECT presigned_url_expiry_minutes
-                    FROM tenant_configs 
+                    FROM em_tenant_configs 
                     WHERE tenant_id = :tenant_id 
                     AND LOWER(classification_context) = LOWER(:classification_context)
                 """),
@@ -146,6 +146,9 @@ class TenantConfigRepository:
                     tenant_record, "retrieval_multiplication_factor", 1.0
                 ),
                 rerank_chunks=getattr(tenant_record, "rerank_chunks", False),
+                retrieval_max_ingestion_ids=getattr(
+                    tenant_record, "retrieval_max_ingestion_ids", 5
+                ),
                 generate_presigned_url=self._get_generate_presigned_url_flag(
                     tenant_id, classification_context
                 ),
@@ -218,6 +221,9 @@ class TenantConfigRepository:
                     tenant_config, "retrieval_multiplication_factor", 1.0
                 ),
                 rerank_chunks=getattr(tenant_config, "rerank_chunks", False),
+                retrieval_max_ingestion_ids=getattr(
+                    tenant_config, "retrieval_max_ingestion_ids", 5
+                ),
                 is_active=getattr(tenant_config, "is_active", True),
             )
 
@@ -296,6 +302,9 @@ class TenantConfigRepository:
                 tenant_config, "retrieval_multiplication_factor", 1.0
             )
             tenant_record.rerank_chunks = tenant_config.rerank_chunks
+            tenant_record.retrieval_max_ingestion_ids = getattr(
+                tenant_config, "retrieval_max_ingestion_ids", 5
+            )
             tenant_record.is_active = tenant_config.is_active
 
             self.db.commit()

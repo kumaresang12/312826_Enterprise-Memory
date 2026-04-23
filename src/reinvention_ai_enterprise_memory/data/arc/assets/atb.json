@@ -1,0 +1,30 @@
+{
+  "name": "ATB",
+  "slug": "atb",
+  "em_slug": "atb",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "The Active Testing Box is a software solution designed to be hardware-agnostic, enabling it to measure the quality of fixed networks. It collects various network KPIs to assess performance and presents the results on a dashboard accessible to both external and internal users.",
+    "short_description": "Active Testing Box for measuring fixed network quality",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "david.giner@accenture.com",
+    "poc": "carlos.teijeiro@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "e22cc430-b27d-4d85-931a-808ce0e68643"
+  }
+}

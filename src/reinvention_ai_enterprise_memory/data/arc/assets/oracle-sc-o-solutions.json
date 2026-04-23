@@ -1,0 +1,79 @@
+{
+  "name": "Oracle SC&O Solutions",
+  "slug": "oracle-sc-o-solutions",
+  "em_slug": "oracle-sc-o-solutions",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "innovations.oracle.accenture.com",
+        "url": "https://innovations.oracle.accenture.com/cloud-developer-portal/home?username=piyush.e.joshi%40accenture.com"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/5e13784b-3571-4280-9e28-5c73df2d0ab3"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/digitalassetmanagement/pages/documentfolderview.aspx?indid=9999&techid=10004&fileid=3213&groupid=3186"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/digitalassetmanagement/pages/documentfolderview.aspx?indid=9999&techid=10004&fileid=3217&groupid=3969"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/digitalassetmanagement/pages/documentfolderview.aspx?indid=9999&techid=10004&fileid=3219&groupid=3971"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/digitalassetmanagement/pages/documentfolderview.aspx?indid=9999&techid=10004&fileid=3919&groupid=3187"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/sites/digitalassetmanagement/pages/documentfolderview.aspx?indid=9999&techid=10004&fileid=3973"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://www.youtube.com/watch?v=jY5ePDdd7I8"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/e0da5049-6f3c-49b5-b280-c7bbcaace582",
+    "additional_docs": "https://innovations.oracle.accenture.com/cloud-developer-portal/view-asset?id=13147"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Revenue Increase",
+    "Enhanced customer satisfaction",
+    "Lower inventory holding costs",
+    "Logistics Costs Decrease",
+    "Customer Service Level Increase",
+    "Improved quality and consistency of delivery",
+    "Increase in Labor Efficiency"
+  ],
+  "description": {
+    "description": "Accenture’s Oracle SC&O Solutions, offers organizations comprehensive, real-time visibility and advanced analytics across their entire supply chain. With modular, scalable solutions including integrated business planning, logistics management, risk monitoring, and regulatory compliance, the platform helps businesses enhance resilience, improve operational efficiency, and reduce costs. Its source-agnostic design, rapid deployment capability, and AI-driven insights make it a flexible tool for optimizing supply chains, improving customer satisfaction, and leveraging proven solutions from prior implementations. Industry specific prebuilt accelerators and adapters for rapid deployment in Software & Platforms, High Tech, Life Sciences, Industrial Manufacturing and others.",
+    "short_description": "Enhances Oracle Cloud with Accenture IP for automation, compliance & document management. It aims to achieve cost savings, operational efficiency & profitability by optimizing inventory using Oracle Modern Best Practices for a digital supply chain",
+    "use_case": "<p>Visibility</p><ul><li>Supplier inventory availability / commitments</li><li>Demand plan sharing collaboration w/supplier</li><li>Visibility to customer POS data</li><li>Category spend and cost input visibility</li><li>Capital projects cost transparency</li><li>Supplier PO status</li><li><span style=\"color:black;\">Inbound flows &amp; raw material visibility</span></li><li><span style=\"color:black;\">Required at site&nbsp;dates and/or advanced shipping notification</span></li><li><span style=\"color:black;\">Inbound shipment in transit visibility</span></li><li><span style=\"color:black;\">Plant &amp; batch level&nbsp; production line visibility</span></li><li><span style=\"color:black;\">Production&nbsp; schedule adherence</span></li><li><span style=\"color:black;\">Product/Service report</span></li><li><span style=\"color:black;\">Status of order from co-man</span></li><li><span style=\"color:black;\">Internal Inventory visibility @ plants, DCs, in-transit</span></li><li><span style=\"color:black;\">SKU/location&nbsp;quantity and status across supply chain nodes</span></li><li><span style=\"color:black;\">Visual Dashboards w/ filters</span></li><li><span style=\"color:black;\">Internal Inventory visibility @ plants, DCs, in-transit</span></li><li><span style=\"color:black;\">SKU/location&nbsp;quantity and status across supply chain nodes</span></li></ul><p><span style=\"color:black;\">Integrated Business Planning</span></p><ul><li>Demand plan - budget vs. actuals vs. plan and previous plan, assumptions, stakeholder and market inputs, consensus</li><li>Supply plan - unconstrained and constrained plan, capacity planning, assumptions, scenarios, inventory plan, production plan and attainment</li><li>Finance reconciliation and modeling</li><li>Executive review</li></ul><p>Supply Chain Risk</p><ul><li>Model n-tier supply chain to proactive model product/component risk</li></ul>"
+  },
+  "contacts": {
+    "owner": "sunil.k.epari@accenture.com",
+    "poc": "mo.khurana@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "d4f35626-73c2-4703-baf1-de0458655eb7"
+  }
+}

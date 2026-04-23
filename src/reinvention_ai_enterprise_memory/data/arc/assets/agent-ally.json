@@ -1,0 +1,49 @@
+{
+  "name": "Agent Ally",
+  "slug": "agent-ally",
+  "em_slug": "agent-ally",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/adce8e27-f0d7-4b9f-8a0b-461b593bed4c"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_rqwswv1r"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Empowers agents with personalization & guidance._x000D_\n\t• Reduced time for resolution & enhanced customer interaction quality_x000D_\n\t• Reduced dependence on specialization_x000D_\n\t• Enables coordination while engaging agents with positive reinforcement_x000D_\n\t• Scales fast across markets_x000D_\n\t• Fosters speed_x000D_\n\t• Simple & intuitive UI_x000D_\n\t• Prior prompt engineering experience NOT required_x000D_\n\t• Human Feedback Loop\""
+  ],
+  "description": {
+    "description": "Agent Ally, a Sales & Services accelerator, is powered by cutting-edge Generative AI technology. This tool revolutionizes your sales process, enhancing both productivity and efficiency. With an innate ability to comprehend inquiries and assess contextual cues, Agent Ally delivers tailored responses that elevate your interactions. Imagine having a comprehensive solution at your fingertips, enabling agents to swiftly gather crucial insights on customers, products, channels, and pricing. Be armed with the knowledge you need for successful sales calls, ensuring every interaction resonates meaningfully with customers. Elevate your sales game with Agent Ally – your ultimate partner for impactful customer touchpoints. Agent Ally is built with state-of-the-art generative AI technology. It uses GPT 3.5 turbo as an LLM intelligence layer that lets agents query in simple language. Compared to traditional chatbots, this tool stands out with its ability to effortlessly integrate diverse data sources including C360, ensuring continuity, context, and dynamic responses that deliver accurate information to agents. The inclusion of LLM intelligence enables genuine intelligence rather than relying solely on predefined rules._x000D_\n_x000D_\nMoreover, this tool goes way beyond static chatbots, enabling the analysis of conversations to extract valuable insights like information aligned with the BANT (sales) framework, facilitating actionable follow-up steps etc. all without the need to have prior prompt engineering experience. Additionally, it condenses discussions into either a coherent paragraph or concise bullet points, offering sales agents swift references and post-conversation notes for their sales arsenal. Harnessing the capabilities of Language Models, this tool effortlessly handles content in over 60 languages. This empowers you to swiftly localize, expand, and seamlessly incorporate the tool across diverse regions, ensuring a global impact in no time.",
+    "short_description": "Agent Ally a services asset & one-stop shop for gathering customer intelligence & product information.Using GEN AI, Agent Ally understands queries, analyze context,provide responses to boost productivity and effectiveness throughout the sales process",
+    "use_case": "<figure class=\"table\"><table><tbody><tr><td>• Intelligent &amp; dynamic bot for customer service<br>• Call transcription &amp; summarization<br>• Agent support &amp; guidance<br>• Efficient Product Information retrieval<br>• Integrates C360 intelligence &amp; other data sources for accelerated prospect/client research.<br>• Relevant product/interaction information at agents’ fingertips in seconds.<br>• Not just Sales, the chatbot can be easily pivoted to other functions with similar requirement like customer service, e-commerce, training etc.</td></tr></tbody></table></figure>"
+  },
+  "contacts": {
+    "owner": "neha.wadhwa@accenture.com",
+    "poc": "asmita.khaneja@accenture.com;nikita.rajgopal@accenture.com;raghav.vadlamani@accenture.com;ranga.subramanian@accenture.com;vijay.w.singh@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "customer-service-reinvention",
+    "intelligent-customer-service-enablement-for-public-service",
+    "traveler-experience"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "ceda9868-47b3-477f-b73e-05e315fab96f"
+  }
+}

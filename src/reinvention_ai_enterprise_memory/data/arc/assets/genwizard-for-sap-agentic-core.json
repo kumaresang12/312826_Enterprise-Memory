@@ -1,0 +1,47 @@
+{
+  "name": "GenWizard for SAP Agentic Core",
+  "slug": "genwizard-for-sap-agentic-core",
+  "em_slug": "genwizard-for-sap-agentic-core",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "dh-sapagenticcoreprd.atrmywizard-aiops.com",
+        "url": "https://dh-sapagenticcoreprd.atrmywizard-aiops.com/sapagentic"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Developer Experience_x000D_\n_x000D_\n  YAML-based agent configuration, modular architecture, React frontend with SSE streaming, and detailed logging/traces.",
+    "Automation & Efficiency_x000D_\n_x000D_\n  Automated ABAP code generation, instant documentation (specs, BRDs, test cases), batch processing, scheduled executions, and elimination of repetitive SAP tasks.",
+    "Observability & Security_x000D_\n_x000D_\n  Jaeger tracing, JWT authentication, AES-256-GCM encrypted credentials, and comprehensive execution tracking.",
+    "Human-in-the-Loop Control_x000D_\n_x000D_\n  Interactive approval workflows, pause/resume with context preservation, real-time execution transparency, and complete audit trails in PostgreSQL.",
+    "Enterprise Integration_x000D_\n_x000D_\n  Native SAP ADT and document processing (PDF, Word, Excel, BPMN).",
+    "Business Value_x000D_\n_x000D_\n  Faster SAP development cycles (weeks to hours), knowledge preservation in agent prompts, standardized outputs, and compliance-ready audit trails.",
+    "Flexibility & Scalability_x000D_\n_x000D_\n  Multi-LLM support (Azure OpenAI, Anthropic, AWS Bedrock), database-backed configuration, Docker deployment, and multiple execution modes (interactive/background/scheduled/API).",
+    "Intelligence & Accuracy_x000D_\n_x000D_\n  Multi-agent collaboration (planner/executor/reviewer), SAP metadata awareness, built-in code review gates, and change/migration impact analysis.",
+    "Cost Optimization_x000D_\n_x000D_\n  Model selection per task (Haiku for simple, Sonnet/Opus for complex), efficient MCP tool routing, and 20+ reusable pre-built workflows."
+  ],
+  "description": {
+    "description": "ACN SAP Agentic Network is an enterprise-grade multi-agent orchestration platform built on AutoGen AgentChat that provides 20+ specialized AI workflows for SAP operations. The system leverages the Model Context Protocol (MCP) to seamlessly integrate with external enterprise systems and deliver intelligent automation for complex business processes. Ideal for enterprises seeking to automate SAP development, operations, and documentation workflows while maintaining human oversight and auditability.",
+    "short_description": "Multi-agent AI orchestration platform for SAP operations with 20+ specialized workflows, MCP integration, and real-time execution streaming.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "k.gopalakrishna@accenture.com",
+    "poc": "allen.shi@accenture.com;daniel.gilbert@accenture.com;t.b.pandey@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "b26341c6-4e64-4456-9619-d310d0f83ee8"
+  }
+}

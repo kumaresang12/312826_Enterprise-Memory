@@ -1,0 +1,93 @@
+{
+  "name": "BPM assets for Utilities (HPUM)",
+  "slug": "bpm-assets-for-utilities-hpum",
+  "em_slug": "bpm-assets-for-utilities-hpum",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "accenturebpm1.mavimcloud.com",
+        "url": "https://accenturebpm1.mavimcloud.com/"
+      },
+      {
+        "label": "BPM Navigator",
+        "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=241"
+      },
+      {
+        "label": "BPM Navigator",
+        "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=242"
+      },
+      {
+        "label": "BPM Navigator",
+        "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=93"
+      },
+      {
+        "label": "BPM Navigator",
+        "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=94"
+      },
+      {
+        "label": "BPM Navigator",
+        "url": "https://bpmnavigator.accenture.com/pages/e2e.aspx?SegmentId=93"
+      },
+      {
+        "label": "BPM Navigator",
+        "url": "https://bpmnavigator.accenture.com/pages/e2e.aspx?SegmentId=94"
+      },
+      {
+        "label": "Asset Data Hub",
+        "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Utilities&fatype=Canvas&segmentname=Energy%20Retail&entityid=6ee071f5-9050-4140-bc95-167ff63f4e10&lomoverlay=yes"
+      },
+      {
+        "label": "Asset Data Hub",
+        "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Utilities&fatype=Canvas&segmentname=Power%20Generation%20%28Conventional%29&entityid=dc27ba53-2a2b-4c7b-91fb-3fe18a0449b4&lomoverlay=yes"
+      },
+      {
+        "label": "Asset Data Hub",
+        "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Utilities&fatype=Canvas&segmentname=Power%20Generation%20%28Renewables%29&entityid=d5727a38-b0c4-408b-8675-597448f57c85&lomoverlay=yes"
+      },
+      {
+        "label": "Asset Data Hub",
+        "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?industry=Utilities&fatype=Canvas&segmentname=Transmission%20%26%20Distribution&entityid=d9a68da3-64f8-42b1-a4e1-c32f34de8d9a&lomoverlay=yes"
+      },
+      {
+        "label": "Reinvention Console",
+        "url": "https://reinventionconsole.accenture.com/ter/overview?indSegmentID=NmQ4M2RlNjAtNjNiYi01MGZhLTljYjEtMzk0OTZkYTIwZTk1"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/e05dd34f-7f6f-4d0f-acf4-7c4445c43841"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Jumpstart Op model and process design projects and reduce the design & dev time by 50-70%"
+  ],
+  "description": {
+    "description": "HPUM ( High Performance Utilities Model)  is foundational asset for Utilities reflecting the best in class suite of assets & consulting accelerators across the Utilities value chain :  Generation – Conventional & Renewables. T&D ,Energy Retail . Other variants – Water, Gas , Solar, Hyrdo etc. _x000D_\nThe suite of HPUM assets include:_x000D_\nCore Assets - Logical Op model, Processes Hierarchy, Process Flows, KPIs_x000D_\nAdvanced – CAMs, Benchmarks, App Architecture etc._x000D_\n",
+    "short_description": "HPUM (High Performance Utilities Model) is foundational asset for Utilities reflecting the best-in-class suite of process assets & accelerators across the Utilties value chain :  Generation – Conventional & Renewables,T&D , and Energy Retail",
+    "use_case": "<ul><li>Process Architecture &amp; Design</li><li>Utilities maturity assessment</li><li>S4 HANA transformation</li><li>Digital transformation</li><li>BP Led AM</li><li>Process Mining &amp; benchmarking</li></ul>"
+  },
+  "contacts": {
+    "owner": "meenakshi.kumar@accenture.com",
+    "poc": "dheeraj.gangadharan@accenture.com;dondi.s.schneider@accenture.com;d.ramakant.singh@accenture.com;gary.boyle@accenture.com;gopal.d.sharma@accenture.com;i.ramos@accenture.com;r.s.shetty@accenture.com;s.macphail@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "customer-experience-reinvention-for-energy-retail",
+    "enterprise-transformation-on-oracle",
+    "intelligent-work-and-asset-management-for-utilities",
+    "net-zero-infrastructure",
+    "utilities-clean-energy-generation",
+    "utilities-connected-energy-services",
+    "utilities-enterprise-transformation-on-sap-technologies",
+    "utilities-smart-grid-of-the-future"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "1157ed68-97f1-4a29-a887-075fb466d1b0"
+  }
+}

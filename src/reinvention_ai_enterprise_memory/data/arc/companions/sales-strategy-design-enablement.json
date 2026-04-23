@@ -1,0 +1,444 @@
+{
+  "slug": "sales-strategy-design-enablement",
+  "name": "Sales Strategy, Design & Enablement",
+  "uid": "783e0fba-6918-44fd-a27a-b030dd92e642",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/783e0fba-6918-44fd-a27a-b030dd92e642/preview-briefcase?mode=reader",
+  "last_modified": "2025-07-10",
+  "journey_title": "Sales Growth & Channel Effectiveness Asset Journey",
+  "industries": [
+    "Automotive",
+    "Chemicals",
+    "Comms & Media",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Industrial",
+    "Life Sciences",
+    "Retail",
+    "Software & Platforms"
+  ],
+  "services": [
+    "Consulting",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Sales Enablement",
+    "Sales Operations",
+    "Sales Strategy & Design"
+  ],
+  "experts": [
+    "rowena.gayle@accenture.com",
+    "bassel.abushaban@accenture.com",
+    "charles.dimier@accenture.com",
+    "emily.m.fannon@accenture.com",
+    "nicole.e.gehring@accenture.com",
+    "tameron.ricker@accenture.com",
+    "mia.eppler@accenture.com",
+    "agata.u.janczak@accenture.com",
+    "juan.iglesias.caride@accenture.com",
+    "ryan.m.schroeter@accenture.com",
+    "erik.j.sandquist@accenture.com",
+    "rodrigo.alvarez@accenture.com",
+    "ilaria.tiezzi@accenture.com",
+    "franklin.leonor@accenture.com",
+    "abhra.das@accenture.com",
+    "pawan.sachdeva@accenture.com",
+    "sara.porter@accenture.com",
+    "amiya.sinha@accenture.com",
+    "shivi.shelley@accenture.com",
+    "c.simpson@accenture.com",
+    "jose.a.goncalves@accenture.com",
+    "c.hergesell@accenture.com",
+    "julio.bezerra@accenture.com",
+    "laura.g.torres@accenture.com",
+    "les.abernethy@accenture.com",
+    "piyush.e.gupta@accenture.com",
+    "jeffrey.s.gibson@accenture.com",
+    "ismail.mirza@accenture.com",
+    "adam.m.koblenz@accenture.com",
+    "brett.gentzel@accenture.com",
+    "sean.m.bani@accenture.com",
+    "shawn.d.meyer@accenture.com",
+    "andy.brazelton@accenture.com",
+    "truly.pompei@accenture.com",
+    "mohamed.beshir@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "anupam.a.mohapatra@accenture.com",
+    "karla.g.gallardo@accenture.com",
+    "andrei.razov@accenture.com",
+    "kent.mcmillan@accenture.com",
+    "michael.d.buckles@accenture.com",
+    "amit.ahluwalia@accenture.com",
+    "tsvetomira.hristova@accenture.com",
+    "monica.frigerio@accenture.com",
+    "amit.x.kumar@accenture.com",
+    "puja.khurana@accenture.com",
+    "simone.morandi@accenture.com",
+    "frederique.schmitt@accenture.com",
+    "imelda.m.tanoto@accenture.com",
+    "jimmy.sia@accenture.com",
+    "fan.ishii@accenture.com",
+    "sophie.wilson@accenture.com",
+    "emmeline.cardozo@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/783e0fba-6918-44fd-a27a-b030dd92e642/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Accenture generative AI for customer growth survey, 2023&nbsp;",
+      "url": "https://kxdocuments.accenture.com/contribution/2fcc09a5-643a-4b98-8569-faffd30af50c",
+      "source": "STCSuite"
+    },
+    {
+      "title": "2024 Sales Mastery Study",
+      "url": "https://kxdocuments.accenture.com/contribution/dd9b21b9-5e9c-4c99-b076-c000f0181c35",
+      "source": "STCSuite"
+    }
+  ],
+  "asset_summary": {
+    "total": 7,
+    "by_category": {
+      "Foundation Assets": 1,
+      "Solution Specific Assets": 4,
+      "Delivery Platforms": 2
+    },
+    "genai_count": 5,
+    "featured_count": 2
+  },
+  "assets": [
+    {
+      "name": "Value Tree and KPIs for Song",
+      "uid": "2325179a-32ed-4047-bd5b-99be73097361",
+      "category": "Foundation Assets",
+      "sub_category": "Value Cases (Value Trees, KPIs, EVI)",
+      "is_featured": false,
+      "offerings": [
+        "Sales Strategy & Design"
+      ],
+      "links": {
+        "Value Tree for Song": "https://collections.accenture.com/collections/9f221a51-315b-4b6b-83d0-2b4fdf9f8129"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/kpi.aspx?SegmentId=96"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/searchResult/d7tok4sBZ_gyP8QFBzWK/bm"
+          },
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/9f221a51-315b-4b6b-83d0-2b4fdf9f8129"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?fatype=ValueTreeFull&segmentname=Service"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?function=Customer&fatype=ValueDriver"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "david.m.pugmire@accenture.com",
+        "poc": "aditi.be.sharma@accenture.com;k.peshin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Agentic B2B Sales Reinvention",
+      "uid": "791648b5-b7db-43cd-8b4a-0abcb88f82a7",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Enterprise Platforms",
+      "is_featured": true,
+      "offerings": [
+        "Sales Strategy & Design",
+        "Sales Enablement"
+      ],
+      "links": {
+        "Demo": "https://mediaexchange.accenture.com/playlist/dedicated/1_n7k7xzzm/1_j5fjznzq",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/414106b8-ebf6-42f2-859a-52724c16696c"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "myaccenture.my.salesforce-sites.com",
+            "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Functional Plays&assetName=B2B Sales"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_n7k7xzzm/1_j5fjznzq"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/414106b8-ebf6-42f2-859a-52724c16696c",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/76a959e0-5040-4d6e-8f21-02fcb3008b2b",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/1bc623ae-1d53-4392-9577-dbeea4be65cd"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sharad.deshpande@accenture.com",
+        "poc": "andrei.razov@accenture.com;bhaskar.reddy.pota@accenture.com;brice.rey-herme@accenture.com;carly.hughes@accenture.com;hannah.mcgroder@accenture.com;manoj.b.kumar.mishra@accenture.com;michael.d.buckles@accenture.com;simanta.chakladar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Field Sales Coach for Conversation-driven Channel Interaction",
+      "uid": "d2416089-ace6-4501-8417-efc4d3ba8fba",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Sales Strategy & Design"
+      ],
+      "links": {
+        "Asset Demo": "https://mediaexchange.accenture.com/media/t/1_dttmhgtv",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/284f4341-01f0-4a23-a21a-d826fc7c9fe8"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/insight-details/4395c0f8-9832-4f8d-8f67-b42e9d39c3b7"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_dttmhgtv"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/284f4341-01f0-4a23-a21a-d826fc7c9fe8",
+        "product_roadmap": "https://kxdocuments.accenture.com/Contribution/ab2a8d69-ad04-4172-99d2-31fc4bb29e61"
+      },
+      "client_stories": [
+        {
+          "client_name": "Salesman of the Future",
+          "title": "Global Beer Company",
+          "description": "Client needed a Solution to realize the “salesman of the future” – providing prescriptive actions through simplified conversations to Improve sales effectiveness, Improve retailer experience, and Enhance overall productivity.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "pallavi.g.bhowmick@accenture.com",
+        "poc": "akshita.dubey@accenture.com;arjun.ct@accenture.com;arunima.b.sarkar@accenture.com;sarthak.dube@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Sales Operations"
+      ],
+      "links": {
+        "Demo Link": "https://mediaexchange.accenture.com/media/t/1_rh4mn7iy",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Sales Enablement"
+      ],
+      "links": {
+        "Demo Link": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Email Advisor",
+      "uid": "53e2a6dd-ea10-4d16-8b97-73664fccf9a0",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Sales Operations"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/7c7bc57f-b96d-4b2f-9246-bd5d1938d67b"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "ai.ops.accenture.com",
+            "url": "https://ai.ops.accenture.com/IEA_Demo/#/"
+          },
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/accentureoperations/old-sell-deliver/insights-intelligence/advisor-showcase/advisors/intelligent-e-mail-advisor/"
+          },
+          {
+            "label": "in.accenture.com",
+            "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/intelligent-email-advisor/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ctdik77d"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/7c7bc57f-b96d-4b2f-9246-bd5d1938d67b"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "tamal.bhattacharyya@accenture.com",
+        "poc": "anantha.krishna@accenture.com;samatha.kottha@accenture.com;saurabh.mahadik@accenture.com;shagun.anand@accenture.com;udaya.shankar.gm@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Sales Services and Operations",
+      "uid": "9aa66172-9ceb-4732-b82a-11bece680ffd",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": true,
+      "offerings": [
+        "Sales Strategy & Design",
+        "Sales Operations"
+      ],
+      "links": {
+        "Demo": "https://www.youtube.com/watch?v=BtV_3U32Imc",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/ed607d0f-cd41-4b47-9968-f41ecf412a8f"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/fTGFBGX5UrglZVfZ5MMGOc/Synops-Sales-Operations?page-id=1%3A12456&node-id=2316-53110&viewport=3464%2C8755%2C0.59&t=V7bsUWAcmbK6KWYn-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A12458&hide-ui=1"
+          },
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/HOXfcWGya2E3XAjJ3lDo2A/SS-Inside-Sales?page-id=0%3A1&type=design&node-id=0-40702&viewport=11952%2C8086%2C0.38&t=0WRQXodL0ms3E4xW-8&scaling=scale-down-width&starting-point-node-id=0%3A40702&hide-ui=1"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/fTGFBGX5UrglZVfZ5MMGOc/Synops-Sales-Operations?page-id=1%3A12456&node-id=1-12494&viewport=3464%2C8755%2C0.59&t=V7bsUWAcmbK6KWYn-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=1%3A12458&hide-ui=1"
+          }
+        ],
+        "microsite": "https://in.accenture.com/accentureoperations/old-sell-deliver/salesserviceoperations/",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/c337eb35-4123-4e67-9db4-152df1280257"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "venugopal.prabhu@accenture.com",
+        "poc": "rakesh.ganesh@accenture.com;srikanth.narayanan@accenture.com;suman.pr@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

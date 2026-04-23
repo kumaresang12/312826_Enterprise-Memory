@@ -3,6 +3,7 @@ Enterprise Memory ETL System - Main FastAPI Application
 Production-grade ETL system with multi-tenancy support
 """
 
+import hashlib
 import json
 import logging
 import os
@@ -28,7 +29,10 @@ from src.reinvention_ai_enterprise_memory.core.vectorstores.milvus_bm25_search i
     MilvusBM25SearchAdapter,
 )
 from src.reinvention_ai_enterprise_memory.models.ingestion import (
+    DocumentInfo,
     IngestionResponse,
+    IngestionStatus,
+    calculate_batch_status,
 )
 from src.reinvention_ai_enterprise_memory.models.project import (
     PROJECT_INIT_RESPONSES,
@@ -39,16 +43,19 @@ from src.reinvention_ai_enterprise_memory.models.retrieval import (
     RetrievalRequest,
     RetrievalResponse,
 )
+from src.reinvention_ai_enterprise_memory.services.arc.pipeline import run_arc_pipeline
 from src.reinvention_ai_enterprise_memory.services.batch_ingestion_service import (
     BatchIngestionService,
 )
 from src.reinvention_ai_enterprise_memory.services.ingestion_service import IngestionService
+from src.reinvention_ai_enterprise_memory.utils.zip_ingestion import ZipIngestion
 from src.reinvention_ai_enterprise_memory.services.llm_answer_service import LLMAnswerService
 from src.reinvention_ai_enterprise_memory.services.llm_rerank_service import LLMRerankService
 from src.reinvention_ai_enterprise_memory.services.method_one_selection_service import MethodOneSASelectionService
 from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_plan
 from src.reinvention_ai_enterprise_memory.services.project_service import ProjectService
 from src.reinvention_ai_enterprise_memory.services.redis_cache_service import get_redis_cache_service
+from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import IngestionRepository
 from src.reinvention_ai_enterprise_memory.models.retrieval import ChunkResult
 from src.reinvention_ai_enterprise_memory.utils.retrieval_utils import (
     build_chunk_result,
@@ -67,7 +74,12 @@ from src.reinvention_ai_enterprise_memory.utils.cache_metrics import (
     get_cache_metrics_tracker,
     CacheTimer,
 )
+from src.reinvention_ai_enterprise_memory.utils.deduplication import HybridDeduplicator
 from src.reinvention_ai_enterprise_memory.core.auth import TokenClaims, get_token_claims
+from src.reinvention_ai_auth_shim.fastapi_adapter import AuthShimMiddleware
+from src.reinvention_ai_enterprise_memory.middleware.logging_middleware import (
+    RequestResponseLoggingMiddleware,
+)
 
 # Configure logging
 logging.basicConfig(
@@ -83,6 +95,10 @@ app = FastAPI(
     root_path=os.getenv("ROOT_PATH", ""),
 )
 
+# Add SHIM middleware first so CORS remains outermost and can decorate
+# early 401/403 responses with CORS headers.
+app.add_middleware(AuthShimMiddleware)
+
 # Add CORS middleware to allow frontend requests
 app.add_middleware(
     CORSMiddleware,
@@ -90,6 +106,13 @@ app.add_middleware(
     allow_credentials=True,
     allow_methods=["*"],  # Allow all HTTP methods
     allow_headers=["*"],  # Allow all headers
+)
+
+# Add request/response logging middleware
+# Logs trace_id, product_caller (x-productCaller), and transaction_id (x-transactionId) for all requests
+app.add_middleware(
+    RequestResponseLoggingMiddleware,
+    skip_paths={"/"},  # Skip health check endpoint to reduce noise
 )
 
 
@@ -131,6 +154,55 @@ async def root():
         "architecture": "Dynamic Table Naming per Tenant/Context/Language",
         "database": "AWS RDS PostgreSQL (Manual Table Management)",
     }
+
+
+def _touch_ingestion_versions_task(
+    tenant_id: str,
+    classification_context: str,
+    language: str,
+    ingestion_version_pairs: list[tuple[str, int | None]],
+) -> None:
+    """Background task: update last_accessed_at for retrieved ingestion/version pairs."""
+    if not ingestion_version_pairs:
+        return
+
+    repo = IngestionRepository()
+    try:
+        repo.touch_ingestion_versions(
+            tenant_id=tenant_id,
+            classification_context=classification_context,
+            language=language,
+            ingestion_version_pairs=ingestion_version_pairs,
+        )
+    except Exception as e:
+        logger.warning(
+            "Failed background touch for retrieval activity timestamps: %s",
+            e,
+            exc_info=True,
+        )
+    finally:
+        repo.close()
+
+
+def _validate_no_duplicate_document_ids(document_ids: list[str], source_field: str) -> None:
+    """Reject duplicate document_ids within the same ingestion request."""
+    normalized_ids = [doc_id.strip().lower() for doc_id in document_ids if doc_id]
+    seen: set[str] = set()
+    duplicates: set[str] = set()
+
+    for doc_id in normalized_ids:
+        if doc_id in seen:
+            duplicates.add(doc_id)
+        seen.add(doc_id)
+
+    if duplicates:
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                f"Duplicate document_id values are not allowed in the same ingestion request "
+                f"for '{source_field}': {sorted(duplicates)}"
+            ),
+        )
 
 
 @app.post("/v1/ingestions", response_model=IngestionResponse)
@@ -219,6 +291,11 @@ async def create_ingestion(
         if ingestion_id:
             ingestion_id = InputValidator.validate_ingestion_id(ingestion_id)
 
+        if not files or len(files) == 0:
+            raise HTTPException(status_code=400, detail="At least one file is required")
+
+        # === CHEAP REQUEST-SHAPE VALIDATIONS (fail-fast before expensive ZIP expansion) ===
+
         # Validate: document_id and document_mapping are mutually exclusive
         if document_id and document_list:
             raise HTTPException(
@@ -226,21 +303,24 @@ async def create_ingestion(
                 detail="Cannot provide both 'document_id' and 'document_list'. Use document_list (recommended) or document_id (legacy)."
             )
 
-        # Parse and validate document_id_list from either mapping or legacy parameter
-        document_id_list = []
-        
-        # OPTION 1: JSON Mapping (Recommended) - Explicit filename-to-document_id mapping
+        # Validate source_id format early if provided
+        if source_id:
+            source_id = InputValidator.validate_source_id(source_id)
+
+        # Parse and validate document_list JSON structure (without filename matching - that requires actual file list)
+        mapping_dict_for_validation = None
+        document_id_list_for_validation = None
+
         if document_list:
             try:
                 mappings = json.loads(document_list)
-                # Validate it's a list
                 if not isinstance(mappings, list):
                     raise HTTPException(
                         status_code=400,
                         detail="document_list must be a JSON array of objects"
                     )
-                # Build filename-to-document_id lookup
-                mapping_dict = {}
+
+                mapping_dict_for_validation = {}
                 for idx, mapping in enumerate(mappings):
                     if not isinstance(mapping, dict):
                         raise HTTPException(
@@ -254,70 +334,133 @@ async def create_ingestion(
                             status_code=400,
                             detail=f"Mapping item {idx} missing 'filename' field"
                         )
-                    # Validate document_id format if provided (null/None means new document)
                     if doc_id is not None:
-                        validated_doc_id = InputValidator.validate_ingestion_id(doc_id)
-                        if not validated_doc_id:
-                            raise HTTPException(
-                                status_code=400,
-                                detail=f"Invalid document_id format in mapping: {doc_id}. Must be valid UUID."
-                            )
-                    mapping_dict[filename] = doc_id
-                # Validate all uploaded files have a mapping
-                uploaded_filenames = {f.filename for f in files}
-                mapped_filenames = set(mapping_dict.keys())
-                missing_in_mapping = uploaded_filenames - mapped_filenames
-                extra_in_mapping = mapped_filenames - uploaded_filenames
-                if missing_in_mapping:
-                    raise HTTPException(
-                        status_code=400,
-                        detail=f"Files missing from document_list: {list(missing_in_mapping)}"
-                    )
-                if extra_in_mapping:
-                    raise HTTPException(
-                        status_code=400,
-                        detail=f"document_list contains filenames not in upload: {list(extra_in_mapping)}"
-                    )
-                # Build document_id_list in the same order as files array
-                document_id_list = [mapping_dict.get(f.filename) for f in files]
-                # Count amendments vs new documents
-                amendments_count = sum(1 for doc_id in document_id_list if doc_id is not None)
-                new_docs_count = len(document_id_list) - amendments_count
-                logger.info(
-                    f"JSON Mapping mode: {len(files)} files mapped - "
-                    f"{amendments_count} amendments, {new_docs_count} new documents"
-                )
+                        InputValidator.validate_ingestion_id(doc_id)
+                    mapping_dict_for_validation[filename] = doc_id
             except json.JSONDecodeError as e:
                 raise HTTPException(
                     status_code=400,
                     detail=f"Invalid JSON in document_list: {str(e)}"
                 )
-        
-        # OPTION 2: Legacy comma-separated document_id (Position-Based)
+
+        # Parse and validate document_id format early (without file count check - that requires actual file list)
         elif document_id:
-            document_id_list = [d.strip() for d in document_id.split(',') if d.strip()]
-            
-            # Validate count matches file count
+            document_id_list_for_validation = [d.strip() for d in document_id.split(',') if d.strip()]
+            for doc_id in document_id_list_for_validation:
+                InputValidator.validate_ingestion_id(doc_id)
+
+        # === EXPENSIVE ZIP EXPANSION (now safe, request shape is validated) ===
+        zip_ingestion = ZipIngestion()
+        files, rejected_files = await zip_ingestion.expand_and_validate_uploads(files)
+
+        if len(files) > InputValidator.MAX_FILES_PER_REQUEST:
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "Maximum files per request exceeded "
+                    f"({InputValidator.MAX_FILES_PER_REQUEST}). "
+                    f"Received {len(files)} valid file(s) after ZIP expansion."
+                ),
+            )
+
+        def _standardize_rejection_reason(rejected: dict) -> str:
+            reason = str(rejected.get("reason", "Rejected during validation"))
+            lower_reason = reason.lower()
+            source_zip = rejected.get("source_zip")
+
+            if source_zip:
+                return f"Zip related issue: {reason}"
+
+            if "file type" in lower_reason or "extension" in lower_reason or "format" in lower_reason:
+                return f"File format issue: {reason}"
+
+            return reason
+
+        rejected_document_entries: list[DocumentInfo] = []
+        if rejected_files:
+            for rejected in rejected_files:
+                rejected_name = str(rejected.get("filename") or rejected.get("source_zip") or "unknown")
+                actual_size = rejected.get("actual_size_bytes")
+                rejected_size = actual_size if isinstance(actual_size, int) else 0
+
+                rejected_document_entries.append(
+                    DocumentInfo(
+                        document_id=str(uuid.uuid4()),
+                        filename=rejected_name,
+                        file_size=rejected_size,
+                        status=IngestionStatus.FAILED,
+                        version=0,
+                        is_latest=False,
+                        minio_path="",
+                        kafka_published=False,
+                        error_message=_standardize_rejection_reason(rejected),
+                    )
+                )
+
+        if not files:
+            generated_ingestion_id = ingestion_id or str(uuid.uuid4())
+            created_at = datetime.utcnow().isoformat()
+            return IngestionResponse(
+                ingestion_id=generated_ingestion_id,
+                ingestion_status=IngestionStatus.FAILED.value,
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                total_documents=len(rejected_document_entries),
+                successful_uploads=0,
+                failed_uploads=len(rejected_document_entries),
+                documents=rejected_document_entries,
+                created_at=created_at,
+                message="No valid files found for ingestion",
+                metadata={
+                    "trace_id": trace_id,
+                },
+            )
+
+        # === FILE-DEPENDENT VALIDATIONS (now that we have actual file list from ZIP expansion) ===
+        document_id_list = []
+
+        # OPTION 1: JSON Mapping (Recommended) - Explicit filename-to-document_id mapping
+        if mapping_dict_for_validation is not None:
+            uploaded_filenames = {f.filename for f in files}
+            mapped_filenames = set(mapping_dict_for_validation.keys())
+            missing_in_mapping = uploaded_filenames - mapped_filenames
+            extra_in_mapping = mapped_filenames - uploaded_filenames
+            if missing_in_mapping:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Files missing from document_list: {list(missing_in_mapping)}"
+                )
+            if extra_in_mapping:
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"document_list contains filenames not in upload: {list(extra_in_mapping)}"
+                )
+            document_id_list = [mapping_dict_for_validation.get(f.filename) for f in files]
+            _validate_no_duplicate_document_ids(
+                [doc_id for doc_id in document_id_list if doc_id is not None],
+                "document_list",
+            )
+            amendments_count = sum(1 for doc_id in document_id_list if doc_id is not None)
+            new_docs_count = len(document_id_list) - amendments_count
+            logger.info(
+                f"JSON Mapping mode: {len(files)} files mapped - "
+                f"{amendments_count} amendments, {new_docs_count} new documents"
+            )
+
+        # OPTION 2: Legacy comma-separated document_id (Position-Based)
+        elif document_id_list_for_validation is not None:
+            document_id_list = document_id_list_for_validation
+
             if len(document_id_list) != len(files):
                 raise HTTPException(
                     status_code=400,
                     detail=f"document_id count ({len(document_id_list)}) must match files count ({len(files)}). "
                            f"Provided IDs: {len(document_id_list)}, Files: {len(files)}"
                 )
-            
-            # Validate each document_id format
-            for doc_id in document_id_list:
-                validated_doc_id = InputValidator.validate_ingestion_id(doc_id)
-                if not validated_doc_id:
-                    raise HTTPException(
-                        status_code=400,
-                        detail=f"Invalid document_id format: {doc_id}. Must be valid UUID."
-                    )
-            
-            logger.info(f"Legacy position-based mode: {len(document_id_list)} document ID(s) provided")
 
-        if source_id:
-            source_id = InputValidator.validate_source_id(source_id)
+            _validate_no_duplicate_document_ids(document_id_list, "document_id")
+            logger.info(f"Legacy position-based mode: {len(document_id_list)} document ID(s) provided")
 
         validation_context = create_validation_context(headers, "ingestion")
         logger.info(
@@ -329,23 +472,6 @@ async def create_ingestion(
             f"product_caller: {product_caller or 'N/A'}, "
             f"transaction_id: {transaction_id or 'N/A'}"
         )
-
-        if not files or len(files) == 0:
-            raise HTTPException(status_code=400, detail="At least one file is required")
-
-        for file in files:
-            if not file.filename:
-                raise HTTPException(status_code=400, detail="Each file must have a filename")
-
-            validated_filename = InputValidator.validate_filename(file.filename)
-
-            file_extension = InputValidator.validate_file_extension(validated_filename)
-
-            file.file.seek(0, 2)
-            file_size = file.file.tell()
-            file.file.seek(0)
-
-            InputValidator.validate_file_size(file_size)
 
         safe_tenant_id = InputValidator.sanitize_for_logging(tenant_id)
         safe_filenames = [
@@ -454,17 +580,24 @@ async def create_ingestion(
                 f"failed: {batch_response.failed_uploads}"
             )
 
+            if rejected_document_entries:
+                batch_response.documents.extend(rejected_document_entries)
+                batch_response.total_documents += len(rejected_document_entries)
+                batch_response.failed_uploads += len(rejected_document_entries)
+                batch_response.ingestion_status = calculate_batch_status(batch_response.documents)
+
             return batch_response
 
         except HTTPException as he:
             logger.error(f"HTTP error in batch ingestion: {he!s}")
-            raise he
+            raise
         except Exception as e:
             logger.error(f"Error in batch ingestion: {e!s}", exc_info=True)
             raise HTTPException(status_code=500, detail=f"Internal server error: {e!s}")
         finally:
             batch_service.close()
-        raise he
+    except HTTPException:
+        raise
     except Exception as e:
         logger.error(f"Error in create_ingestion: {e!s}", exc_info=True)
         raise HTTPException(status_code=500, detail=f"Internal server error: {e!s}")
@@ -550,6 +683,7 @@ async def get_ingestion_status(
 )
 async def retrieve_documents(
     request: RetrievalRequest,
+    background_tasks: BackgroundTasks,
     headers: dict = Depends(validate_retrieval_headers),
     authorization: TokenClaims = Depends(get_token_claims),
 ):
@@ -570,7 +704,6 @@ async def retrieve_documents(
         request: RetrievalRequest with:
             - search_query (required): Natural language or keyword search query
             - ingestion_id (optional): Filter to specific document (latest version fetched automatically)
-            - next_token (optional): Page number for pagination (default=1)
             - chunk_limit (optional): Results per page (default=10, max=100)
             - filter_criteria (optional): Similarity threshold and source_id filter
         tenant_id: Tenant identifier (header)
@@ -600,10 +733,20 @@ async def retrieve_documents(
             f"Normalized: '{normalized_query[:50]}...' (length: {len(search_query)} -> {len(normalized_query)})"
         )
 
-        if request.ingestion_id:
-            ingestion_id = InputValidator.validate_ingestion_id(request.ingestion_id)
+        # Normalize ingestion_id to list format for consistent handling
+        if request.ingestion_id is not None:
+            if isinstance(request.ingestion_id, str):
+                if not request.ingestion_id:  # Empty string
+                    raise HTTPException(status_code=400, detail="ingestion_id string cannot be empty")
+                ingestion_ids = [InputValidator.validate_ingestion_id(request.ingestion_id)]
+            elif isinstance(request.ingestion_id, list):
+                if not request.ingestion_id:  # Empty list
+                    raise HTTPException(status_code=400, detail="ingestion_id list cannot be empty")
+                ingestion_ids = [InputValidator.validate_ingestion_id(iid) for iid in request.ingestion_id]
+            else:
+                raise HTTPException(status_code=400, detail="ingestion_id must be string or list of strings")
         else:
-            ingestion_id = None
+            ingestion_ids = None
 
         if request.document_id:
             document_id = InputValidator.validate_ingestion_id(
@@ -628,23 +771,37 @@ async def retrieve_documents(
         # Auto-detect source_id from database when ingestion_id is provided
         # This ensures retrieval searches in the same collection where documents were ingested
         # Database source_id takes precedence over request source_id for consistency
-        if ingestion_id:
-            from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import (
-                IngestionRepository,
-            )
-
+        if ingestion_ids:
             ingestion_repo = IngestionRepository()
             try:
-                # Query database to get source_id from ingestion records
-                docs = ingestion_repo.get_documents_by_ingestion_id(
-                    ingestion_id=ingestion_id,
-                    tenant_id=tenant_id,
-                    classification_context=classification_context,
-                    language=language,
-                )
-                if docs and len(docs) > 0:
-                    # Get source_id from first document (all docs in batch share same source_id)
-                    db_source_id = docs[0].get("source_id")
+                # Validate that all ingestion IDs have the same source_id
+                detected_source_ids = set()
+                all_docs_found = True
+                
+                for iid in ingestion_ids:
+                    docs = ingestion_repo.get_documents_by_ingestion_id(
+                        ingestion_id=iid,
+                        tenant_id=tenant_id,
+                        classification_context=classification_context,
+                        language=language,
+                    )
+                    if docs and len(docs) > 0:
+                        # Get source_id from first document (all docs in batch share same source_id)
+                        db_source_id = docs[0].get("source_id")
+                        detected_source_ids.add(db_source_id)
+                    else:
+                        logger.warning(f"No documents found for ingestion_id={iid}")
+                        all_docs_found = False
+                
+                # Validate all ingestion IDs have the same source_id
+                if len(detected_source_ids) > 1:
+                    raise HTTPException(
+                        status_code=400, 
+                        detail=f"Multiple ingestion IDs must belong to the same source_id. Found: {detected_source_ids}"
+                    )
+                
+                if detected_source_ids:
+                    db_source_id = detected_source_ids.pop()  # Get the single source_id
                     if db_source_id:
                         if source_id and source_id != db_source_id:
                             logger.warning(
@@ -653,35 +810,36 @@ async def retrieve_documents(
                             )
                         source_id = db_source_id
                         logger.info(
-                            f"source_id='{source_id}' from ingestion_id='{ingestion_id}'"
+                            f"source_id='{source_id}' from ingestion_ids={ingestion_ids}"
                         )
                     else:
                         # Documents were ingested without source_id, use default tenant collection
                         if source_id:
                             logger.warning(
-                                f"Request has source_id='{source_id}' but ingestion '{ingestion_id}' was stored without source_id. "
+                                f"Request has source_id='{source_id}' but ingestion_ids '{ingestion_ids}' were stored without source_id. "
                                 f"Using default tenant collection for consistency."
                             )
                         source_id = None
                         logger.info(
-                            f"Ingestion '{ingestion_id}' has no source_id, using default tenant collection"
+                            f"Ingestion IDs {ingestion_ids} have no source_id, using default tenant collection"
                         )
-                else:
-                    logger.warning(f"No documents found for ingestion_id='{ingestion_id}'")
+                elif not all_docs_found:
+                    logger.warning(f"No documents found for any of the ingestion_ids={ingestion_ids}")
+            except HTTPException:
+                raise  # Re-raise HTTPException for proper error handling
             except Exception as e:
-                logger.warning(f"Failed to auto-detect source_id from ingestion: {e}")
+                logger.warning(f"Failed to auto-detect source_id from ingestion IDs {ingestion_ids}: {e}")
             finally:
                 ingestion_repo.close()
 
         # Create validated request object for downstream use (immutable pattern)
         validated_request = RetrievalRequest(
             search_query=search_query,
-            ingestion_id=ingestion_id,
+            ingestion_id=ingestion_ids,  # Pass normalized list or None
             document_id=document_id,
             chunk_limit=chunk_limit,
             source_id=source_id,
             filter_criteria=request.filter_criteria,
-            next_token=request.next_token,
             method_one_retrieval=request.method_one_retrieval,
         )
 
@@ -727,6 +885,19 @@ async def retrieve_documents(
                 f"Using tenant config from database - retrieval_method: {retrieval_method}, "
                 f"model_name: {llm_model}, rerank_chunks: {rerank_chunks_enabled}"
             )
+            
+            # Validate ingestion_ids count against tenant limit
+            max_ingestion_ids = getattr(tenant_config, "retrieval_max_ingestion_ids", 5)
+            if ingestion_ids and len(ingestion_ids) > max_ingestion_ids:
+                logger.warning(
+                    f"Ingestion ID limit exceeded for tenant {tenant_id}: "
+                    f"requested {len(ingestion_ids)}, limit {max_ingestion_ids}"
+                )
+                raise HTTPException(
+                    status_code=400,
+                    detail=f"Maximum {max_ingestion_ids} ingestion IDs allowed per retrieval request "
+                           f"for this tenant. Received {len(ingestion_ids)}. "
+                )
 
         except HTTPException:
             raise
@@ -748,9 +919,6 @@ async def retrieve_documents(
         effective_top_k = request.chunk_limit if request.chunk_limit is not None else default_top_k
         candidate_k = max(effective_top_k, int(round(effective_top_k * multiplication_factor)))
 
-        if request.next_token and request.next_token > 1:
-            candidate_k = max(candidate_k, effective_top_k * request.next_token)
-
         similarity_threshold = (
             request.filter_criteria.similarity_percentage / 100.0
             if request.filter_criteria
@@ -760,7 +928,7 @@ async def retrieve_documents(
         logger.info(
             f"Retrieval request - "
             f"query: '{search_query}', "
-            f"ingestion_id: {ingestion_id}, "
+            f"ingestion_ids: {ingestion_ids}, "
             f"tenant: {tenant_id}, "
             f"context: {classification_context}, "
             f"language: {language}"
@@ -771,7 +939,6 @@ async def retrieve_documents(
 
         # Get LiteLLM configuration from environment
         litellm_proxy_url = os.getenv("LITELLM_PROXY_URL")
-        litellm_api_key = os.getenv("LITELLM_API_KEY")
 
         team_id = None
         team_key = None
@@ -795,6 +962,115 @@ async def retrieve_documents(
             llm_request_timeout=tenant_config.litellm_llm_request_timeout,
         )
 
+        # ── ARC Enriched Retrieval Pipeline ──
+        if request.arc_retrieval:
+            import time as _time
+            arc_start_time = _time.time()
+            logger.info("ARC retrieval enabled — routing to ARC pipeline")
+
+            arc_collection_name = resolve_collection_name(
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                source_id=None,
+            )
+
+            # ARC cache key
+            arc_cache_service = get_redis_cache_service()
+            sections_hash = (
+                hashlib.sha256(
+                    ",".join(sorted(request.requested_sections)).encode()
+                ).hexdigest()[:8]
+                if request.requested_sections
+                else "all"
+            )
+            skip_flags = f"QO{int(request.skip_query_optimization)}"
+            arc_cache_key = (
+                f"{tenant_id}:{classification_context}:{language}:"
+                f"{QueryNormalizer.hash_query(normalized_query)}:"
+                f"{retrieval_method}:{request.chunk_limit}:"
+                f"arc:{sections_hash}:{skip_flags}"
+            )
+            logger.info("ARC cache key: %s", arc_cache_key[:100])
+
+            # Cache lookup
+            arc_cache_lookup_start = _time.time()
+            cached_arc_result = arc_cache_service.get(arc_cache_key)
+            arc_cache_lookup_ms = (_time.time() - arc_cache_lookup_start) * 1000
+            if cached_arc_result is not None:
+                arc_total_ms = (_time.time() - arc_start_time) * 1000
+                logger.info(
+                    "ARC cache hit for query: %s — cache_lookup=%.1fms, total=%.1fms",
+                    search_query[:50],
+                    arc_cache_lookup_ms,
+                    arc_total_ms,
+                )
+                return RetrievalResponse(**cached_arc_result)
+
+            logger.info(
+                "ARC cache miss — cache_lookup=%.1fms, running full ARC pipeline",
+                arc_cache_lookup_ms,
+            )
+
+            arc_pipeline_start = _time.time()
+            arc_result = run_arc_pipeline(
+                search_query=search_query,
+                chunk_limit=request.chunk_limit,
+                similarity_threshold=similarity_threshold,
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                retrieval_method=retrieval_method,
+                llm_model=llm_model,
+                embedding_service=embedding_service,
+                collection_name=arc_collection_name,
+                skip_query_optimization=request.skip_query_optimization,
+                requested_sections=request.requested_sections,
+            )
+            arc_pipeline_ms = (_time.time() - arc_pipeline_start) * 1000
+            logger.info("ARC pipeline execution completed — latency=%.1fms", arc_pipeline_ms)
+
+            arc_response = RetrievalResponse(
+                search_query=search_query,
+                total_results=len(arc_result["chunks"]),
+                chunks=arc_result["chunks"],
+                entities=arc_result["entities"],
+                pipeline_metadata=arc_result["pipeline_metadata"],
+                warnings=arc_result["warnings"],
+                metadata={
+                    "tenant_id": tenant_id,
+                    "classification_context": classification_context,
+                    "language": language,
+                    "collection_name": arc_collection_name,
+                    "retrieval_method": retrieval_method,
+                    "arc_retrieval": True,
+                },
+            )
+
+            # Cache the ARC result
+            arc_cache_store_start = _time.time()
+            arc_cache_store_ms = 0.0
+            try:
+                arc_cache_data = arc_response.model_dump()
+                arc_cache_service.set(arc_cache_key, arc_cache_data)
+                arc_cache_store_ms = (_time.time() - arc_cache_store_start) * 1000
+                logger.info("ARC result cached successfully — cache_store=%.1fms", arc_cache_store_ms)
+            except Exception as cache_err:
+                arc_cache_store_ms = (_time.time() - arc_cache_store_start) * 1000
+                logger.warning("Failed to cache ARC result (%.1fms): %s", arc_cache_store_ms, cache_err)
+
+            arc_total_ms = (_time.time() - arc_start_time) * 1000
+            logger.info(
+                "ARC retrieval complete — total=%.1fms (cache_lookup=%.1fms, pipeline=%.1fms, cache_store=%.1fms)",
+                arc_total_ms,
+                arc_cache_lookup_ms,
+                arc_pipeline_ms,
+                arc_cache_store_ms,
+            )
+
+            return arc_response
+
+        # ── Non-ARC Retrieval Flow ──
         logger.info("Generating query embedding using team credentials...")
         query_embedding = embedding_service.generate_embedding(normalized_query)
 
@@ -806,21 +1082,18 @@ async def retrieve_documents(
             source_id=source_id,
         )
 
-        # Initialize specified_version as None - will be determined from PostgreSQL if ingestion_id provided
+        # Initialize specified_version as None - will be determined from PostgreSQL if ingestion_ids provided
         specified_version = None
 
-        # When ingestion_id is provided, fetch latest version from PostgreSQL
+        # When ingestion_ids are provided, fetch latest version from PostgreSQL
         # This ensures PostgreSQL is the source of truth for document versioning
-        if ingestion_id:
-            from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import (
-                IngestionRepository,
-            )
-
+        # Note: For multiple ingestion IDs, we check the first ID to determine version strategy
+        if ingestion_ids:
             ingestion_repo = IngestionRepository()
             try:
-                # Query database to get documents for this ingestion_id
+                # Query database to get documents for the first ingestion_id
                 docs = ingestion_repo.get_documents_by_ingestion_id(
-                    ingestion_id=ingestion_id,
+                    ingestion_id=ingestion_ids[0],  # Check first ID for version info
                     tenant_id=tenant_id,
                     classification_context=classification_context,
                     language=language,
@@ -835,20 +1108,20 @@ async def retrieve_documents(
                             specified_version = latest_version
                             logger.info(
                                 f"Fetched latest version {latest_version} from PostgreSQL "
-                                f"for ingestion_id='{ingestion_id}' - will retrieve only latest version from Milvus"
+                                f"for ingestion_ids={ingestion_ids} - will retrieve only latest version from Milvus"
                             )
                         else:
                             logger.warning(
-                                f"Latest document found but version is None for ingestion_id='{ingestion_id}'"
+                                f"Latest document found but version is None for ingestion_ids={ingestion_ids}"
                             )
                     else:
                         logger.warning(
-                            f"No documents with is_latest=True found for ingestion_id='{ingestion_id}'"
+                            f"No documents with is_latest=True found for ingestion_ids={ingestion_ids}"
                         )
                 else:
-                    logger.warning(f"No documents found for ingestion_id='{ingestion_id}'")
+                    logger.warning(f"No documents found for ingestion_ids={ingestion_ids}")
             except Exception as e:
-                logger.warning(f"Failed to fetch latest version from PostgreSQL for ingestion_id '{ingestion_id}': {e}")
+                logger.warning(f"Failed to fetch latest version from PostgreSQL for ingestion_ids {ingestion_ids}: {e}")
             finally:
                 ingestion_repo.close()
 
@@ -893,71 +1166,71 @@ async def retrieve_documents(
             
             cached_chunks = [ChunkResult(**chunk_data) for chunk_data in cached_results]
             
-            current_page = request.next_token if request.next_token else 1
-            page_start_idx = (current_page - 1) * effective_top_k
-            page_end_idx = page_start_idx + effective_top_k
-            
             total_results = len(cached_chunks)
             
-            # If the cached results do not contain enough entries for the requested page,
-            # treat this as a cache miss so that a fresh retrieval can populate more results.
-            if total_results <= page_start_idx:
-                logger.info(
-                    f"Cached results insufficient for requested page "
-                    f"(total_results={total_results}, page_start_idx={page_start_idx}). "
-                    f"Treating as cache miss to fetch more candidates (candidate_k={candidate_k})."
+            # Cache has sufficient results
+            metrics_tracker.record_cache_hit(cache_lookup_timer.elapsed_ms, tenant_id=tenant_id)
+            
+            # Limit to top effective_top_k chunks
+            result_chunks = cached_chunks[:effective_top_k]
+            
+            answer_service = LLMAnswerService()
+            llm_answer = answer_service.generate_answer(
+                llm_service=embedding_service,
+                llm_model_name=llm_model,
+                query=search_query,
+                chunks=result_chunks,
+                total_results=total_results,
+            )
+
+            # Keep retrieval activity timestamps fresh for purge eligibility.
+            if result_chunks:
+                ingestion_pairs = list(
+                    {
+                        (
+                            chunk.ingestion_id,
+                            getattr(chunk, "version", specified_version),
+                        )
+                        for chunk in result_chunks
+                        if chunk.ingestion_id
+                    }
                 )
-                # Fall through to cache miss logic below (don't record cache hit)
-            else:
-                # Cache has sufficient results for the requested page
-                metrics_tracker.record_cache_hit(cache_lookup_timer.elapsed_ms, tenant_id=tenant_id)
-                
-                paginated_chunks = cached_chunks[page_start_idx:page_end_idx]
-                total_pages = (
-                    (total_results + effective_top_k - 1) // effective_top_k
-                    if effective_top_k > 0
-                    else 1
-                )
-                
-                answer_service = LLMAnswerService()
-                llm_answer = answer_service.generate_answer(
-                    llm_service=embedding_service,
-                    llm_model_name=llm_model,
-                    query=search_query,
-                    chunks=paginated_chunks,
-                    total_results=total_results,
-                )
-                
-                logger.info(f"Returning {len(paginated_chunks)} cached chunks for page {current_page}")
-                
-                # Method One two-phase SA selection (Phase 2) — always runs live, not cached
-                selected_sa = None
-                sa_plan = []
-                if validated_request.method_one_retrieval:
-                    logger.info("Method One retrieval (cache hit) — running Phase 2 SA selection")
-                    method_one_service = MethodOneSASelectionService()
-                    selected_sa = method_one_service.select_sa(
-                        query=search_query,
-                        chunks=paginated_chunks,
-                        llm_service=embedding_service,
-                        llm_model=llm_model,
+                if ingestion_pairs:
+                    background_tasks.add_task(
+                        _touch_ingestion_versions_task,
+                        tenant_id,
+                        classification_context,
+                        language,
+                        ingestion_pairs,
                     )
-                    if selected_sa:
-                        sa_plan = get_sa_plan(selected_sa)
-                        logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
-                
-                return RetrievalResponse(
-                    search_query=request.search_query,
-                    chunks=paginated_chunks,
-                    total_results=total_results,
-                    current_page=current_page,
-                    chunks_per_page=effective_top_k,
-                    total_pages=total_pages,
-                    llm_response=llm_answer,
-                    selected_sa=selected_sa,
-                    sa_plan=sa_plan,
+            
+            logger.info(f"Returning {len(result_chunks)} cached chunks")
+            
+            # Method One two-phase SA selection (Phase 2) — always runs live, not cached
+            selected_sa = None
+            sa_plan = []
+            if validated_request.method_one_retrieval:
+                logger.info("Method One retrieval (cache hit) — running Phase 2 SA selection")
+                method_one_service = MethodOneSASelectionService()
+                selected_sa = method_one_service.select_sa(
+                    query=search_query,
+                    chunks=result_chunks,
+                    llm_service=embedding_service,
+                    llm_model=llm_model,
+                )
+                if selected_sa:
+                    sa_plan = get_sa_plan(selected_sa)
+                    logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
+            
+            return RetrievalResponse(
+                search_query=request.search_query,
+                chunks=result_chunks,
+                total_results=total_results,
+                llm_response=llm_answer,
+                selected_sa=selected_sa,
+                sa_plan=sa_plan,
                     metadata={
-                        "ingestion_id": request.ingestion_id,
+                        "ingestion_ids": ingestion_ids,
                         "tenant_id": tenant_id,
                         "classification_context": classification_context,
                         "language": language,
@@ -971,10 +1244,11 @@ async def retrieve_documents(
                         "cache_hit": True,
                         "cache_lookup_latency_ms": round(cache_lookup_timer.elapsed_ms, 2),
                         "method_one_retrieval": validated_request.method_one_retrieval,
+                        "deduplication_enabled": False,  # Cache hit = no dedup needed
                         **({
-                            "source_id": request.source_id,
-                            "project_id": request.source_id
-                        } if request.source_id else {}),
+                            "source_id": source_id,
+                            "project_id": source_id
+                        } if source_id else {}),
                     },
                 )
         
@@ -990,7 +1264,7 @@ async def retrieve_documents(
                     query_embedding=query_embedding,  
                     top_k=candidate_k,
                     threshold=similarity_threshold,
-                    ingestion_id=request.ingestion_id,
+                    ingestion_ids=validated_request.ingestion_id,  # Pass list or None
                     specified_version=specified_version,
                 )
                 score_key = "score"
@@ -1002,7 +1276,7 @@ async def retrieve_documents(
                     tenant_id=tenant_id,
                     top_k=candidate_k,
                     specified_version=specified_version,
-                    ingestion_id=request.ingestion_id,
+                    ingestion_ids=validated_request.ingestion_id,  # Pass list or None
                 )
                 candidates_scored = [
                     row
@@ -1018,16 +1292,30 @@ async def retrieve_documents(
 
             initial_chunk_results = [build_chunk_result(row, score_key=score_key) for row in candidates_scored]
         
+        # Apply hybrid deduplication (exact + semantic) to remove duplicate chunks
+        original_chunk_count = len(initial_chunk_results)
+        logger.info(f"Applying hybrid deduplication to {original_chunk_count} chunks")
+        deduplicator = HybridDeduplicator()
+        initial_chunk_results, dedup_stats = deduplicator.deduplicate(
+            chunks=initial_chunk_results,
+            embeddings=None,  # Embeddings extracted from chunks automatically
+        )
+        total_removed = (
+            dedup_stats.get('exact_duplicates_removed', 0) + 
+            dedup_stats.get('semantic_duplicates_removed', 0)
+        )
+        logger.info(
+            f"Deduplication complete: {original_chunk_count} → "
+            f"{len(initial_chunk_results)} chunks "
+            f"({total_removed} total duplicates removed)"
+        )
+        
         # Record cache miss with latencies
         metrics_tracker.record_cache_miss(
             cache_lookup_latency_ms=cache_lookup_timer.elapsed_ms,
             retrieval_latency_ms=retrieval_timer.elapsed_ms,
             tenant_id=tenant_id,
         )
-
-        current_page = request.next_token if request.next_token else 1
-        page_start_idx = (current_page - 1) * effective_top_k
-        page_end_idx = page_start_idx + effective_top_k
 
         candidate_pool = initial_chunk_results[:candidate_k]
 
@@ -1046,14 +1334,14 @@ async def retrieve_documents(
             )
             # Store reranked results for caching
             results_to_cache = reranked_candidates
-            final_chunks = reranked_candidates[page_start_idx:page_end_idx]
+            final_chunks = reranked_candidates[:effective_top_k]
             logger.info(
-                "After reranking - page candidates: %s", [chunk.chunk_id for chunk in final_chunks]
+                "After reranking - final chunks: %s", [chunk.chunk_id for chunk in final_chunks]
             )
         else:
             # Store non-reranked results for caching
             results_to_cache = initial_chunk_results
-            final_chunks = initial_chunk_results[page_start_idx:page_end_idx]
+            final_chunks = initial_chunk_results[:effective_top_k]
 
         if source_id:
             for chunk in final_chunks:
@@ -1086,7 +1374,25 @@ async def retrieve_documents(
                 sa_plan = get_sa_plan(selected_sa)
                 logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
 
-        total_pages = (total_results + effective_top_k - 1) // effective_top_k if effective_top_k > 0 else 1
+        if final_chunks:
+            ingestion_pairs = list(
+                {
+                    (
+                        chunk.ingestion_id,
+                        getattr(chunk, "version", specified_version),
+                    )
+                    for chunk in final_chunks
+                    if chunk.ingestion_id
+                }
+            )
+            if ingestion_pairs:
+                background_tasks.add_task(
+                    _touch_ingestion_versions_task,
+                    tenant_id,
+                    classification_context,
+                    language,
+                    ingestion_pairs,
+                )
         
         # Cache the results (post-reranking if enabled) for consistent retrieval behavior
         try:
@@ -1105,14 +1411,11 @@ async def retrieve_documents(
             search_query=search_query,
             chunks=final_chunks,
             total_results=total_results,
-            current_page=current_page,
-            chunks_per_page=effective_top_k,
-            total_pages=total_pages,
             llm_response=llm_answer,
             selected_sa=selected_sa,
             sa_plan=sa_plan,
             metadata={
-                "ingestion_id": ingestion_id,
+                "ingestion_ids": ingestion_ids,  # Now a list or None
                 "tenant_id": tenant_id,
                 "classification_context": classification_context,
                 "language": language,
@@ -1127,6 +1430,7 @@ async def retrieve_documents(
                 "cache_lookup_latency_ms": round(cache_lookup_timer.elapsed_ms, 2),
                 "retrieval_latency_ms": round(retrieval_timer.elapsed_ms, 2),
                 "method_one_retrieval": validated_request.method_one_retrieval,
+                "deduplication_stats": dedup_stats,  # Include deduplication statistics
                 **({"source_id": source_id, "project_id": source_id} if source_id else {}),
             },
         )
@@ -1170,10 +1474,10 @@ async def initialize_project(
 
     This endpoint provisions an isolated enterprise memory space for a project and enforces
     referential integrity. The (tenant-id, classification-context) pair must exist
-    in tenant_configs before a project can be created.
+    in em_tenant_configs before a project can be created.
 
     Processing flow:
-    1. Validates that (tenant-id, classification-context) exists in tenant_configs
+    1. Validates that (tenant-id, classification-context) exists in em_tenant_configs
     2. Checks for duplicate projects (same name + tenant + context + language)
     3. Generates a unique project_id and Milvus collection name
     4. Creates a dedicated Milvus collection for the project
@@ -1184,9 +1488,9 @@ async def initialize_project(
 
     Error responses:
     - 400: Missing required fields or invalid input
-    - 404: Tenant configuration not found. Register the tenant in tenant_configs first.
+    - 404: Tenant configuration not found. Register the tenant in em_tenant_configs first.
     - 409: Duplicate project with identical name, tenant, context, and language already exists.
-    - 422: (tenant_id, classification_context) violates the foreign key constraint on the projects table.
+    - 422: (tenant_id, classification_context) violates the foreign key constraint on the em_projects table.
     - 500: Milvus collection creation failed or unexpected database error.
     """
     try:
@@ -1221,7 +1525,7 @@ async def initialize_project(
     except ValueError as ve:
         error_msg = str(ve)
         # Distinguish FK / tenant-not-found errors (422) from duplicate project errors (409)
-        if "does not exist in tenant_configs" in error_msg:
+        if "does not exist in em_tenant_configs" in error_msg:
             logger.error(f"FK violation in project init: {error_msg}")
             raise HTTPException(status_code=422, detail=error_msg)
         logger.error(f"Duplicate project error in project init: {error_msg}")

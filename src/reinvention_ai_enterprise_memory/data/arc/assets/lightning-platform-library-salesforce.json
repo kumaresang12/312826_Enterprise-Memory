@@ -1,0 +1,47 @@
+{
+  "name": "Lightning Platform Library ( Salesforce )",
+  "slug": "lightning-platform-library-salesforce",
+  "em_slug": "lightning-platform-library-salesforce",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myaccenture.my.salesforce-sites.com",
+        "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Innovation for CIO&assetName=Lightning and Automation Suite"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/NASalesforceAutomationAssetWalkthrough/_layouts/15/stream.aspx?id=%2Fsites%2FNASalesforceAutomationAssetWalkthrough%2FShared%20Documents%2FNA%20Salesforce%20Automation%20%2D%20Asset%20Walkthrough%2FLightning%20Platform%20Library%5F06Nov2023%2Emp4&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reusable components minimize the build effort and provide a great way to extend the component according to the project needs.",
+    "Lightning Platform Library offers LWC, AURA and Apex reusable components.",
+    "These components are provided with installation guide and package link to be installed in salesforce orgs."
+  ],
+  "description": {
+    "description": "The Lightning Platform Library with its reusable tools and assets repository aims at simplifying & automating configuration. It is designed to get all the desired inputs from a single screen in a simple way and then configure those in the Salesforce Org automatically.",
+    "short_description": "The Lightning Platform Library is a technical repository which contains reusable tools and assets developed and contributed by our resources around the globe.",
+    "use_case": "<p><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);font-family:Arial, Helvetica, sans-serif;\">1. <strong>Document Management </strong>- When any un-authorized user tries to share or download a file then user will get error. The error message can be customized as per need.</span><br><br><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);font-family:Arial, Helvetica, sans-serif;\">2. <strong>Replay Pattern</strong> - Replay Pattern has been created to provide functionality for handling the exceptions. This Pattern simplifies to handle Exception Occurred during Future Context execution in apex classes.</span></p>"
+  },
+  "contacts": {
+    "owner": "sushant.a.sethi@accenture.com",
+    "poc": "akhilesh.sks@accenture.com;gagan.agarwal@accenture.com;swamy.a.v.s@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "adcaed51-3565-4359-993c-281af71551da"
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "name": "IX GenAI Multimodal Agentic Knowledge Graph RAG Search (MAKsearch)",
+  "slug": "ix-genai-multimodal-agentic-knowledge-graph-rag-search-maksearch",
+  "em_slug": "ix-genai-multimodal-agentic-knowledge-graph-rag-search-maksearch",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_8w79o7yz"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/2856919f-cbe9-49dc-8034-7ae03d96bd35"
+  },
+  "client_stories": [
+    {
+      "client_name": "Indian Oil",
+      "title": "Energy",
+      "description": "A GenAI chatbot will assist the Accenture Spiral team in troubleshooting complex AVEVA Spiral setups across 9 refineries, a naphtha cracker, and 2 subsidiaries.",
+      "url": ""
+    },
+    {
+      "client_name": "National Grid",
+      "title": "Energy",
+      "description": "The team developed an automated Log Monitoring Tool that uses GenAI to reduce manual scanning, deliver contextual solutions, and continuously improve with new error scenarios.",
+      "url": ""
+    },
+    {
+      "client_name": "Roche",
+      "title": "Pharmaceuticals",
+      "description": "Manual log analysis is vital for device reliability and patient safety, but high data volume and complexity make it time-consuming and error-prone.",
+      "url": ""
+    },
+    {
+      "client_name": "SAP",
+      "title": "software&services",
+      "description": "Automate step by step document for the team center support",
+      "url": ""
+    },
+    {
+      "client_name": "Vopak",
+      "title": "Energy",
+      "description": "Searching for information across numerous standard and client-specific documents is time-consuming and inefficient",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Innovation Acceleration :  Quick access to design and research information accelerates the innovation cycle and fosters creativity in engineering.. We are looking for 15% accelerates innovation cycle.",
+    "Efficiency Gains :  These systems significantly reduce time spent on tasks, leading to increased productivity and faster onboarding for new hires.  We are expecting around 25% gains",
+    "Error Reduction :  Leveraging knowledge bases minimizes errors, improving diagnostics and adherence to procedures for enhanced safety and quality. Expecting to minimize 30% errors"
+  ],
+  "description": {
+    "description": "The Next Evolution: Agentic RAG This section introduces the next evolution of Agentic RAG, focusing on modern retrieval redefined through Multimodal Agentic Knowledge (MAK) Search. It highlights the challenges of traditional systems in handling unstructured data and the limitations of keyword-based retrieval. The section emphasizes the importance of extracting contextual insights from diverse data formats, including text, tables, images, and knowledge graphs. It discusses the scalability and flexibility of the MAK Search system, which integrates multimodal data and advanced agentic retrieval for enhanced contextual accuracy. The section also outlines the benefits of robust security and data protection, ensuring the reliability and integrity of the retrieved information._x000D_\nMAK Search – Modern Retrieval Redefined This section provides an overview of Accenture's innovative Multimodal Agentic Knowledge Search (MAK Search), which uses a cloud-native microservices architecture and Agentic AI to enhance data-driven decision-making across industries. It describes the customizable retrieval methods, allowing users to configure search methods, use knowledge graphs, and choose between Naive or Agentic RAG models. The section also highlights the hybrid approach of combining textual image representation, knowledge graphs, and agentic retrieval for optimal performance. The GraphRAG framework is discussed, enabling users to define domain-specific ontologies and structure unstructured data for precise and contextually relevant results. The section concludes by emphasizing the versatility and adaptability of the MAK Search system, supporting diverse queries and ensuring continuous improvement",
+    "short_description": "The Asset Overview highlights the challenges of traditional systems in handling unstructured data, emphasizing enhanced contextual accuracy, multimodal data integration, scalable configuration, advanced agentic retrieval, and rob_x000D_\n",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "chris.a.miller@accenture.com",
+    "poc": "indrakshi.premkumar@accenture.com;jonathan.l.tipper@accenture.com;jule.l.klapdor@accenture.com;laura.mosconi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "7c8bd002-3d23-46a8-b315-e8215d299ad6"
+  }
+}

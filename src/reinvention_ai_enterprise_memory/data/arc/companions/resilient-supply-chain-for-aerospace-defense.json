@@ -1,0 +1,612 @@
+{
+  "slug": "resilient-supply-chain-for-aerospace-defense",
+  "name": "Resilient Supply Chain for Aerospace & Defense",
+  "uid": "49ef1463-6225-43e9-bdb8-92e82129c664",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/49ef1463-6225-43e9-bdb8-92e82129c664/preview-briefcase?mode=reader",
+  "last_modified": "2025-09-01",
+  "journey_title": "Supply Chain Agility Asset-led Journey",
+  "industries": [
+    "Aerospace & Defense",
+    "Automotive",
+    "Cross Industry",
+    "Industrial"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Digital Twin Integration",
+    "Impact at Shop Floor",
+    "N-Tier Visibility",
+    "Resilience and Risk Impact"
+  ],
+  "experts": [
+    "richa.bajaj@accenture.com",
+    "wesley.spindler@accenture.com",
+    "jesko.neuenburg@accenture.com",
+    "lech.olszewski@accenture.com",
+    "john.h.schmidt@accenture.com",
+    "joyce.s.kline@accenture.com",
+    "ken.shimizu@accenture.com",
+    "brock.mahoney@accenture.com",
+    "mital.khona@accenture.com",
+    "kathryn.a.spencer@accenture.com",
+    "r.bi.singh@accenture.com",
+    "philip.potkowski@accenture.com",
+    "russell.s.bertwell@accenture.com",
+    "gary.savin@accenture.com",
+    "rashpinder.singh.vij@accenture.com",
+    "eduardo.mozas@accenture.com",
+    "arthur.arkwright@accenture.com",
+    "jose.luis.costales@accenture.com",
+    "esperanza.martorell@accenture.com",
+    "veronique.rollin@accenture.com",
+    "max.blanchet@accenture.com",
+    "franz.naselli@accenture.com",
+    "jose.a.rivas.jr@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "kris.timmermans@accenture.com",
+    "brian.york@accenture.com",
+    "james.c.crowley@accenture.com",
+    "les.abernethy@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/49ef1463-6225-43e9-bdb8-92e82129c664/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 14,
+    "by_category": {
+      "Foundation Assets": 4,
+      "Solution Specific Assets": 10
+    },
+    "genai_count": 4,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "Supply Chain Resilience Maturity Assessment",
+      "uid": "9656667a-c1c2-4989-9b47-6928328bf97a",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Digital Twin Integration",
+        "Resilience and Risk Impact"
+      ],
+      "links": {
+        "SC Resilience Maturity Assessment": "https://mydiagnostic-portal.accenture.com/gallery?group=27&type=4&row=a439ecd5-22f6-47e7-b733-cffcde1a9133&item=2bae7faa-7521-4150-aa7e-ab26db55df2c&industryitem=2e8bc9be-fc70-4c87-a084-fad9c19ad2d7",
+        "Stage O Deck": "https://kxdocuments.accenture.com/contribution/a376c627-9089-47ba-a53b-baf094ab215e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajlneHZDV2RLc2h1UXh0MEkxUmlOOURrZVdlWnpLN3YxdEo="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/a376c627-9089-47ba-a53b-baf094ab215e"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "stefanos.michopoulos@accenture.com",
+        "poc": "anna.mohapatra@accenture.com;g.a.manikumar@accenture.com;marta.kocowska@accenture.com;thomas-pierre.semaan@accenture.com;tushar.shukla@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Nature.VC",
+      "uid": "bc74be41-ccf9-48cf-b395-fe2d25c69a0b",
+      "category": "Foundation Assets",
+      "sub_category": "Data & Benchmarks",
+      "is_featured": false,
+      "offerings": [
+        "Digital Twin Integration"
+      ],
+      "links": {
+        "Nature.VC - Asset URL": "https://cdi.accenture.com/nature-vc/#/home"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/nature-vc/"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "barnabas.harrison@accenture.com",
+        "poc": "abhishek.ch@accenture.com;akshay.kasera@accenture.com;kapil.a.mahajan@accenture.com;mayank.swaroop@accenture.com;nandini.sachdev@accenture.com;saket.malpani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Supply Chain & Operations",
+      "uid": "a367c769-90de-49f4-9f14-77ff3ee91487",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Digital Twin Integration"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/bb3c9abd-d6f1-4799-891a-d094b4b73b02"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Aerospace & Defence",
+      "uid": "ecdb8f62-277d-4939-921e-0516972bd13e",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": true,
+      "offerings": [
+        "Digital Twin Integration"
+      ],
+      "links": {
+        "Asset Link": "https://kxdocuments.accenture.com/contribution/8ef066b9-456a-4a81-b62b-7c769f32a4ba"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/8ef066b9-456a-4a81-b62b-7c769f32a4ba"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Climate.MAP",
+      "uid": "3477a7a9-0beb-4f5b-9b64-8cf87d78f40d",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Digital Twin Integration"
+      ],
+      "links": {
+        "Asset URL": "https://cdi.accenture.com/climate-map/",
+        "Stage O Deck": "https://kxdocuments.accenture.com/contribution/1b220b30-f0ad-4155-abc8-229a76fe7599"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/climate-map/"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1b220b30-f0ad-4155-abc8-229a76fe7599"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "vrushali.gaud@accenture.com",
+        "poc": "abhishek.ch@accenture.com;kenneth.wee@accenture.com;nandini.sachdev@accenture.com;natasha.hausmann@accenture.com;prithika.priyanshi@accenture.com",
+        "sponsor": "jason.dess"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "B2B Commerce Platform",
+      "uid": "7278f889-4051-4711-afc0-589084180f8a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Digital Twin Integration",
+        "Impact at Shop Floor"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "icsol--icsolqa.sandbox.my.site.com",
+            "url": "https://icsol--icsolqa.sandbox.my.site.com/ICSOLStore/apex/ccrz__homepage?store=ICSOLStore"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_xqdk63f5"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/996fa7e5-1fe2-4663-a2db-37b1e08a8e3e"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "chaitra.reddy@accenture.com",
+        "poc": "rohini.m.nagare@accenture.com",
+        "sponsor": "rajeev.d.nair"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "N-Tier Supply Chain Resilience",
+      "uid": "23e38b03-8ba2-7135-346f-1acbded85d19",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": true,
+      "offerings": [
+        "N-Tier Visibility",
+        "Digital Twin Integration"
+      ],
+      "links": {
+        "N-tier Supply Chain Navigator Overview": "https://kxdocuments.accenture.com/contribution/e9d85c4a-b1dd-44d9-99d6-07fde717ed35"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/insight-details/6a88d54c-ecf4-4cf7-ac89-d6f4b1079836"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_5zsaw5yz"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e9d85c4a-b1dd-44d9-99d6-07fde717ed35",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/c1183cdb-1acd-4fcd-b1ac-aa7f5954667c"
+      },
+      "client_stories": [
+        {
+          "client_name": "Auto Major",
+          "title": "Multinational Car Manufacturer - N-Tier SC Visibility and Risk Alert Management",
+          "description": "The Client, like many companies in the automotive industry, was facing severe supply chain disruptions combined with a low level of visibility, impacting the company’s ability to plan and build vehicles.",
+          "url": ""
+        },
+        {
+          "client_name": "High Tech Manufacturer (Automotive)",
+          "title": "High Tech Manufacturer (Automotive) _x000B_- Routing to Resilience",
+          "description": "Tier-1 automotive supplier _x000D_\nSevere shortage of semiconductors_x000D_\nFocus on identifying strategic actions to increase supply chain resilience and help move organization to more pro-active risk management",
+          "url": ""
+        },
+        {
+          "client_name": "Pharma Major",
+          "title": "N-Tier Supplier Discovery with External 3rd  party Data  - pharmaceutical Company",
+          "description": "The Client is one of the worlds largest pharmaceutical company_x000D_\nClient doesn’t have access and visibility across the supplier network beyond T1",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nabuath.ulla.khan@accenture.com",
+        "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;sidd.singh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Supply Chain Platform_ISCP",
+      "uid": "d91d3416-ece5-4540-8a53-d5179906086e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": true,
+      "offerings": [
+        "Digital Twin Integration",
+        "Resilience and Risk Impact"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/939556df-bc73-4780-875e-34fe178b3d0a"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/123437541/1_139v927g/1_nctl4mud"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/08b38d1b-9136-456b-bf11-16f0d58cae31"
+      },
+      "client_stories": [
+        {
+          "client_name": "Fulfillment Analytics",
+          "title": "AI-Driven Ship Routing Optimization",
+          "description": "We helped a major oil company optimize vessel routes to offshore rigs using our proprietary Genetic Algorithm. The system accounted for cargo needs, weather, and operational constraints, cutting CO₂ emissions by 16% and reducing vessel idle time. It delivered cost savings, higher efficiency, and supported decarbonization goals.",
+          "url": ""
+        },
+        {
+          "client_name": "Manufacturing Analytics",
+          "title": "Chocolate Quality Analytics",
+          "description": "We helped a top food manufacturer reduce defects in chocolate ice cream production using Machine Learning to predict when batches would go out of spec. A light optimization model then suggested adjustments, leading to 40%+ less scrap, lower waste, and improved consistency.",
+          "url": "https://collections.accenture.com/fileViewer/63ed04b0-4c7f-4b37-9836-7064bad2a997"
+        },
+        {
+          "client_name": "Other Client Stories",
+          "title": "SCO Data&AI",
+          "description": "Explore more Client Stories",
+          "url": "https://collections.accenture.com/collections/8f527c7e-62c3-e511-8148-005056b167e3?tagText=Customer-Centric%20Supply%20Chain"
+        },
+        {
+          "client_name": "Planning Analytics",
+          "title": "Predicting In-Flight meals with Transformers",
+          "description": "We improved over 20% the passengers forecast accuracy of one of the world’s largest airlines, in order to predict in-flight meal demand. The Machine Learning solution supported both short-term and long-term forecasting._x000D_\nThe model leveraged historical data, including passenger bookings, route characteristics, seasonality trends, and special events.",
+          "url": "https://collections.accenture.com/fileViewer/398855f4-362a-401b-af8a-9b9ae47268e6"
+        }
+      ],
+      "contacts": {
+        "owner": "jaime.r.lagunas@accenture.com",
+        "poc": "ana.jusdado.marquez@accenture.com;anna.costa@accenture.com;elsa.m.sans@accenture.com;joan.gomez.arias@accenture.com;monica.alsina@accenture.com;p.galera.pastor@accenture.com;rajesh.a.rangaswamy@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Supply Chain Decarbonizer",
+      "uid": "501a6584-16bc-9138-6a6f-511f393553b6",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Digital Twin Integration"
+      ],
+      "links": {
+        "Asset URL": "https://cdi.accenture.com/supplychaindecarbonizer/#/",
+        "Demo Url": "https://mediaexchange.accenture.com/media/1_4h2m00g8"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/supplychaindecarbonizer/#/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_4h2m00g8"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/639f2207-7898-4c25-adfe-7714ae8ad121"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "auri.p.munivelu@accenture.com",
+        "poc": "abhishek.ch@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com",
+        "sponsor": "ajay.vasal"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "ESG Risk Mitigator: Child Protection",
+      "uid": "5160c4b2-395d-9403-9cb1-ab90b1774eb0",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Digital Twin Integration"
+      ],
+      "links": {
+        "Asset URL": "https://cdi.accenture.com/ChildLabor/#/home",
+        "Demo Url": "https://mediaexchange.accenture.com/id/1_9ije6igz"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/ChildLabor/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_9ije6igz"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/629d2cec-5de7-40d1-a113-d959b531149a"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "nadine.tupaika@accenture.com",
+        "poc": "abhishek.ch@accenture.com;auri.p.munivelu@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Accenture Supply Chain Decarbonisation Suite (SCDS)",
+      "uid": "6858bf92-5218-11ed-200a-d958d6d080bf",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Digital Twin Integration"
+      ],
+      "links": {
+        "Demo Url": "https://mediaexchange.accenture.com/media/t/1_1x48yoev",
+        "Stage O Deck": "https://kxdocuments.accenture.com/contribution/25b3cecb-81e9-49a0-af6c-f8efbe43e4e1"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace//products/insight-details/ef4782f9-56f9-49e2-ac36-93c569f6dc8e"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/23fb0755-22be-4229-abbd-999430c90906"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/5798f3e5-3912-4ca8-a596-a2cdcf02ca16"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/fa045f40-226c-4590-8865-c50d403bc66c"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_1x48yoev"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/25b3cecb-81e9-49a0-af6c-f8efbe43e4e1"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "auri.p.munivelu@accenture.com",
+        "poc": "abhishek.ch@accenture.com;ben.murray@accenture.com;beth.cohen@accenture.com;devangana.tikku@accenture.com;ghanshyam.devnani@accenture.com;josh.whitney@accenture.com;m.pollmann-larsen@accenture.com;nandini.sachdev@accenture.com;poppy.brewer@accenture.com;rory.mccabe@accenture.com;scott.petersen@accenture.com;shikha.bt.singh@accenture.com;shruti.goel@accenture.com;sidd.singh@accenture.com;wytse.kaastra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Circular Business Hub (CBH)",
+      "uid": "cdc27605-2701-4cd9-8d57-7f06f35483f5",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Digital Twin Integration"
+      ],
+      "links": {
+        "Asset URL": "https://cdi.accenture.com/CBH/#/home",
+        "Demo Url": "https://mediaexchange.accenture.com/media/1_wy8g5m7f"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/CBH/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_wy8g5m7f"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/cbb57b58-dba3-4205-bcfa-c590161d4ea3"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "auri.p.munivelu@accenture.com",
+        "poc": "abhishek.ch@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com",
+        "sponsor": "ajay.vasal"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Digital Twin Integration"
+      ],
+      "links": {
+        "Transformation GPS Demo": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Transformation GPS Overview": "https://in.accenture.com/talentandorganizationprocom/organizational-analytics/transformationgps/"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Digital Twin Integration",
+        "Impact at Shop Floor"
+      ],
+      "links": {
+        "Skills.AI Overview": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "V1_Solutions.AI for Talent & Skilling - Demo": "https://mediaexchange.accenture.com/media/t/1_0v0352ql"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

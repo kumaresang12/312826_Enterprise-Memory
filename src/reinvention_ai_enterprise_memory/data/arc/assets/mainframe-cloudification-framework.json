@@ -1,0 +1,48 @@
+{
+  "name": "Mainframe Cloudification Framework",
+  "slug": "mainframe-cloudification-framework",
+  "em_slug": "mainframe-cloudification-framework",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_j0qpbv98"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "“Common Standard” & consistent application of best_x000D_\npractices across business units and clients",
+    "Bring together the global best practices on migration_x000D_\nmethodology and evolving cloud architectures",
+    "Enhanced value through leverage of cloud native_x000D_\narchitectures",
+    "Cut across all components of Mainframe modernization_x000D_\ntechnology capabilities",
+    "Reusable assets across all aspects of Modernization_x000D_\n(from business case to execution )",
+    "Automated toolsets",
+    "Factory delivery model with ability to ramp-up / rampdown_x000D_\nin an agile way"
+  ],
+  "description": {
+    "description": "Mainframe Migration Framework. Offering consistent Delivery Automation Tools including:_x000D_\nMigration Automation_x000D_\nTesting Automation_x000D_\nSecurity & Compliance Automation_x000D_\nALM & DevOps Automation_x000D_\nTechnical Architecture Automation_x000D_\nInfrastructure Automation_x000D_\nOperations Automation",
+    "short_description": "Accenture’s Mainframe Cloudification Framewor comprised of several modules and services aiming to accelerate the migration project while minimizing risks and complexities of one-off, non standardized, delivery engagements.",
+    "use_case": "<ul><li>Store operation&nbsp;</li><li>Historical sales data cleansing&nbsp;</li><li>Historical sales and corrected average sales process&nbsp;</li><li>Anomalous sales correction&nbsp;</li><li>Coefficients and averages&nbsp;</li><li>Replenish order generation for quantity forecast&nbsp;</li><li>Safety stock calculation&nbsp;</li><li>Order confirmation and approval process manually or automatic Anil testing</li></ul>"
+  },
+  "contacts": {
+    "owner": "jose.manuel.canedo@accenture.com",
+    "poc": null,
+    "sponsor": "enrique.r.rodriguez"
+  },
+  "solutions": [
+    "capital-markets-trading-technology-modernization",
+    "core-banking-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "8b3afb0f-4f67-41c1-88b2-5ae74c67934c"
+  }
+}

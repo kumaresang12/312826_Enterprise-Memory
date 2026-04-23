@@ -1,0 +1,42 @@
+{
+  "name": "Deal Navigator - Operational Due Diligence",
+  "slug": "deal-navigator-operational-due-diligence",
+  "em_slug": "deal-navigator-operational-due-diligence",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Reinvention Console",
+        "url": "https://reinventionconsole.accenture.com/dnofdd"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Cuts up to 70% of manual effort by automating data tracking, document reviews, and stakeholder synthesis — drastically accelerating timelines.",
+    "50+ GenAI use cases embedded across HR, Finance, Product, and more — unlocking faster insights, sharper analysis, and consistent diligence at scale.",
+    "Boosts AS-IS accuracy up to 85% — enabling smarter risk identification, value capture, and confident deal decisions.",
+    "Powered by Accenture’s proven ODD framework with 200+ parameters across 5+ functions — delivering expert-grade, deep-dive assessments every time."
+  ],
+  "description": {
+    "description": "The Deal Navigator Operational Due Diligence (ODD) Module is a GenAI-powered tool built on Accenture’s proven functional due diligence frameworks. It automates data tracking, analyzes key operational parameters, and generates actionable insights across functions like HR, Finance, Sales, Procurement, Product etc. — enabling faster decision-making, early risk identification, and enhanced value realization during M&A transactions._x000D_\n_x000D_\nHow can the Asset be used?_x000D_\nAccelerate diligence workflows by automating data request tracking, document review, stakeholder interview planning, and question generation — reducing manual effort and shortening diligence timelines._x000D_\nStreamline output creation through automated generation of tailored reports, red-flag summaries, and functional recommendations — improving quality while saving time._x000D_\nEnable leadership responsiveness with real-time, data-driven answers to functional queries, helping uncover operational risks, synergy levers, and value creation opportunities._x000D_\n_x000D_\nWhat can the Asset do?_x000D_\nAutomates tracking of data requests and functional inputs across diligence phases_x000D_\nHelps users manage stakeholder interviews by logging discussions and surfacing emerging insights_x000D_\nLeverages LLMs to generate thoughtful, context-aware observations and recommendations_x000D_\nSynthesizes findings into clear, impactful reports using structured frameworks across multiple business functions_x000D_\n_x000D_\nWhat client problems does the Asset solve?_x000D_\nManual and fragmented tracking of diligence inputs: The tool centralizes and automates tracking, ensuring completeness and speed across all operational functions._x000D_\nDifficulty identifying functional red flags early: With structured analysis and GenAI-generated insights, the module flags critical risks upfront and supports better-informed decisions._x000D_\nTime-intensive content review and synthesis: Automates review across documents, interviews, and metrics within 5+ operational towers — ensuring precise, scalable, and comprehensive diligence",
+    "short_description": "Deal Navigator Operational Due Diligence is a GenAI-powered tool that streamlines the due diligence process thereby saving time and improving consistency and quality of client outcomes",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "austin.j.corbett@accenture.com",
+    "poc": "apurva.gomase@accenture.com;dwight.fontilla@accenture.com;pawan.a.agrawal@accenture.com;vidisha.mohapatra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "fe3c9977-71fd-43ee-978f-3a7b4883f678"
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "name": "Public Sector Workday Accelerators",
+  "slug": "public-sector-workday-accelerators",
+  "em_slug": "public-sector-workday-accelerators",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "impl.workday.com",
+        "url": "https://impl.workday.com/accenture_dpt12/d/home.htmld"
+      },
+      {
+        "label": "impl.workday.com",
+        "url": "https://impl.workday.com/accenture_dpt14/d/home.htmld"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/sites/WorkdayRPA2020"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Automate Processes with High value Robotic Process Automation in Workday – Went live with 9 Workday Financial bots at Georgia Tech. Presented our Workday bots at the Higher Education User Group (HUEG) and Workday Alliance conference.",
+    "Differentiates Accenture in the market with Workday Extend applications. Accenture E&G was awarded by Workday for developing a payment intercept application and a Security application. They also created and presented a prototype app for managing Higher Education Fellowships, at the HUEG Alliance conference and Workday Extend Higher Ed webinar.",
+    "Enhance sales and client demos by showcasing our industry depth with preconfigured tenants for Workday Gov and Higher Education. Accelerate delivery for clients as the tenants already contain previously defined requirements, configuration, reports, and other technical solutions that can be deployed during an implementation."
+  ],
+  "description": {
+    "description": "Assets include:_x000D_\nWorkday Geographic Tenants for State Government and Higher Education project startup_x000D_\nWorkday Extend development for both State Government Labor Cost Distribution and Higher Education Fellowships _x000D_\nStrategic Sourcing Differentiation for Government and Education in Workday_x000D_\nHigh value Robotic Process Automation in Workday",
+    "short_description": "Composite asset involving multiple individual initiatives / workstreams to differentiate and accelerate Accenture's Workday Public Sector implementations.",
+    "use_case": "<p>An institute of higher education or government is looking to modernize its back-office Human Resource and Financial applications with a cloud-based all-in-one system.&nbsp;</p><p>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "ryan.r.gaetz@accenture.com",
+    "poc": "amy.l.mejstrik@accenture.com;zachary.d.keys@accenture.com",
+    "sponsor": "ryan.r.gaetz"
+  },
+  "solutions": [
+    "back-office-transformation-for-public-service"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "2d159f8a-2d65-42d1-9f18-52a87d5b14c5"
+  }
+}

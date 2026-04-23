@@ -1,0 +1,43 @@
+{
+  "name": "SAP Chemicals Digital Use Cases",
+  "slug": "sap-chemicals-digital-use-cases",
+  "em_slug": "sap-chemicals-digital-use-cases",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/usecases/Pages/usecases.aspx?query=kBytIIsI9F0="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Optimize pricing to base on a segmented customer strategy in real time",
+    "Get the right talent to the right place at the right time",
+    "Predict with accuracy when your assets are bound to fail",
+    "Integrate a new acquisition in as little as 30 days",
+    "Deliver faster since you know where everything is"
+  ],
+  "description": {
+    "description": "Our solutions are mapped to a strategic goal, making it easier for you to pick and choose a solution architecture based on your client’s business challenges and goals._x000D_\n_x000D_\nOur digitally enabled enterprise systems help in multiple ways:_x000D_\n   Deliver faster, since you know where everything is_x000D_\n   Integrate a new acquisition in as little as 30 days_x000D_\n   Optimize pricing to base on a segmented customer strategy in real time_x000D_\n   Get the right talent to the right place at the right time_x000D_\n   Predict with accuracy when your assets are at risk of failing_x000D_\nUse cases are available for all industries, functions and types of projects such as capital projects that are common in specific industries.",
+    "short_description": "Digital Use Cases is a repository of industry specific use cases that combine ERP, emerging technology and Digital that are targeted towards achieving a business value proposition",
+    "use_case": " Org Monitoring - Monitor and react to changes in internal and external environments to keep pace with consistently changing landscape  Understand the Competition- Harvest client data to update benchmarks and provide a “Live” view of the industry   Optimization Opportunities- Identify opportunities, set targets and track benefits for transformation programs to improve performance  "
+  },
+  "contacts": {
+    "owner": "jotiram.lad@accenture.com",
+    "poc": "p.iyengar@accenture.com;sayanta.adhikary@accenture.com;undralla.karthik@accenture.com",
+    "sponsor": "deepa.yendigeri"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "6dcf4c33-76dc-4ba6-8ee8-6c68527baab1"
+  }
+}

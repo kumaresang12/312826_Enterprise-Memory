@@ -1,0 +1,1346 @@
+{
+  "slug": "customer-centric-supply-chain-ccsc",
+  "name": "Customer-centric Supply Chain (CCSC)",
+  "uid": "d053961d-157a-44e1-a2bf-8b9c5ab79ee0",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/d053961d-157a-44e1-a2bf-8b9c5ab79ee0/preview-briefcase?mode=reader",
+  "last_modified": "2025-07-28",
+  "journey_title": "Asset-led journey for customer-centric supply chain",
+  "industries": [
+    "Aerospace & Defense",
+    "Automotive",
+    "Chemicals",
+    "Comms & Media",
+    "Con Goods & Services",
+    "Cross Industry",
+    "High Tech",
+    "Industrial",
+    "Life Sciences",
+    "Retail"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Adaptive Manufacturing",
+    "Aftersales Service Management",
+    "E2E Visibility and Decision Making",
+    "Flexible Procurement",
+    "Foundational Capabilities",
+    "Insight Driven Planning",
+    "Intelligent Order Management and Commerce",
+    "Omni-Channel Fulfillment",
+    "Segmented Customers & Service Strategy",
+    "Solution Enablers"
+  ],
+  "experts": [
+    "christopher.mcdivitt@accenture.com",
+    "torsten.naue@accenture.com",
+    "antonia.stoumpou@accenture.com",
+    "gregory.v.couch@accenture.com",
+    "john.oswald@accenture.com",
+    "tabish.dayani@accenture.com",
+    "jessica.yao.xiong@accenture.com",
+    "ceejay.girard@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/d053961d-157a-44e1-a2bf-8b9c5ab79ee0/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "CCSC - Omni-Channel Fulfillment (Stage 0)",
+      "url": "https://kxdocuments.accenture.com/contribution/b3e3e15f-c4f2-4377-844d-3e959569c667",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Segmented Customers &amp; Service Strategy",
+      "url": "https://kxdocuments.accenture.com/Contribution/b440b73f-5bb0-4a6d-a2d5-47b29e78d77b",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "E2E Visibility and Decision Making",
+      "url": "https://kxdocuments.accenture.com/Contribution/8c42cd77-a7a4-4f29-b05f-1bcbc6a5ab24",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Supply Chain Network Design",
+      "url": "https://kxdocuments.accenture.com/Contribution/97653e0b-dc55-421e-8f89-e3cb6927312e",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Insight Driven Planning",
+      "url": "https://kxdocuments.accenture.com/contribution/6c000c01-3962-4f5e-92ba-d0b18e93b9e9",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Flexible Procurement",
+      "url": "https://kxdocuments.accenture.com/contribution/636240b0-09ea-4ae3-8876-b4e57cd4ef42",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Adaptive Manufacturing",
+      "url": "https://kxdocuments.accenture.com/Contribution/578220c7-85ba-4aa9-9887-94f9bb47ac5a",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Intelligent Order Management and Commerce",
+      "url": "https://kxdocuments.accenture.com/contribution/49240e7c-0d56-4f17-802f-64c534ceaf83",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "Aftersales Service Management",
+      "url": "https://kxdocuments.accenture.com/Contribution/dc32f7c2-fc0d-4b13-bf7f-d88898d414c9",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "CCSC Offering Overview (Internal Use)",
+      "url": "https://kxdocuments.accenture.com/contribution/4dfb534f-9b5b-427c-b978-2ebbdf7005d9",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "CCSC Stage 0 (External Use)",
+      "url": "https://kxdocuments.accenture.com/contribution/54a9582e-e45f-4701-8d50-e7d3aab1da42",
+      "source": "STSolutionNarrative"
+    },
+    {
+      "title": "CCSC Stage 1 (External Us",
+      "url": "https://kxdocuments.accenture.com/contribution/8859c45b-59b6-47f8-848b-88356822e396",
+      "source": "STSolutionNarrative"
+    }
+  ],
+  "asset_summary": {
+    "total": 27,
+    "by_category": {
+      "Foundation Assets": 6,
+      "Enterprise Assets": 1,
+      "Solution Specific Assets": 15,
+      "Delivery Platforms": 5
+    },
+    "genai_count": 6,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "Reimagine Aftersales Supply Chain Diagnostic",
+      "uid": "03f9a6b9-810b-491d-a916-ee96293756f7",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Aftersales Service Management"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_y5rjiqyj"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabFVCd2VyaEx2Rnk5MU1TTWZ1V1ZIbENPRkdINEh3QldJTEpnQT09"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_y5rjiqyj"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/api/Content/Contribution/797a9391-e43e-4ed0-bc4f-8832162edf79/File/1175067"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "philipp.degenhardt@accenture.com",
+        "poc": "h.ah.singh@accenture.com;kalpesh.gadekar@accenture.com;rujuta.hemal.jhaveri@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Supply Chain Planning Diagnostic (SCPD)",
+      "uid": "2f210348-e9ef-4c40-b5a2-b7d14499f059",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Insight Driven Planning"
+      ],
+      "links": {
+        "Demo URL": "https://kxdocuments.accenture.com/Contribution/4fcfb244-c42b-4866-95ea-0186d811c453",
+        "Stage O Deck": "https://kxdocuments.accenture.com/contribution/709d3868-eb35-4592-93a6-1637a55bc1eb"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabFFSMHZHV1plSnc2RXBnYmFUSnUyaWg1SEh3NHI3VA=="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/4fcfb244-c42b-4866-95ea-0186d811c453"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/709d3868-eb35-4592-93a6-1637a55bc1eb"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "melissa.k.held@accenture.com",
+        "poc": "ankur.m.thacker@accenture.com;prashant.sanghvi@accenture.com;rick.idserda@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Service Performance Assessment - Product Service",
+      "uid": "38270ed3-edd2-491b-be00-ce36f82654c8",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Aftersales Service Management"
+      ],
+      "links": {
+        "Demo URL": "https://kxdocuments.accenture.com/contribution/a72c279f-d873-434f-b9c4-5a64154dfb0b",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/a72c279f-d873-434f-b9c4-5a64154dfb0b"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabFFDdytYMFplS0JMcDEzTWw5WnVlM0NYdEU1NzFZQw=="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/a72c279f-d873-434f-b9c4-5a64154dfb0b"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/a72c279f-d873-434f-b9c4-5a64154dfb0b"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "mario.f.diaz@accenture.com",
+        "poc": "philipp.degenhardt@accenture.com;till.habel@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Supply Chain Fulfillment Diagnostic (SCFD)",
+      "uid": "b8f87ecc-f6e3-4cdf-8e37-4552814da487",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Intelligent Order Management and Commerce"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/1_pavbqxyj",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/e92d054f-076f-4960-bd9c-28cc5bde6ea4"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabFFSb3ZQU0svbDY5eDBDQmRSd2J2UkY3QlNEbGhYNWRGcDJwbUhLL3YvTG13PT0="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_pavbqxyj"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/e92d054f-076f-4960-bd9c-28cc5bde6ea4"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "i.tutusaus.cabrera@accenture.com",
+        "poc": "melissa.k.held@accenture.com;p.cornet.carmona@accenture.com;pierre.j.mawet@accenture.com;prashant.sanghvi@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Manufacturing Performance Assessment (MPA)",
+      "uid": "d6c5116c-283f-4bde-abaf-607b90fd0b12",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Adaptive Manufacturing"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/Gallery?group=15&type=1&row=787cb7aa-89e3-4f10-a138-57ffeabebcd1&item=B7841A50-38EA-4F73-815E-07A3443D8909&industryitem=2c82cffc-8586-473f-867c-b7a488cfa6a3",
+        "Stage O Deck": "https://kxdocuments.accenture.com/Contribution/0b069ed7-48cf-4452-be71-8f5038115703"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa29DdzVmYXQ0TUFGbThiSmozemxtZGxkZ1BlMFE9PQ=="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/0b069ed7-48cf-4452-be71-8f5038115703"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "randy.perez@accenture.com",
+        "poc": "coty.nash@accenture.com;mario.f.diaz@accenture.com;satyavathi.narni@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Digital Maturity Assessment",
+      "uid": "f6c845b8-478b-4c12-92eb-63276ddac8b4",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Solution Enablers"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_xwvp8nzt",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/8ea445a9-a96a-4c5e-8e62-29dea95c2744"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1FRc3ZQa0JLcFZ1UXk3bUF2R2hqSGE5SktQSG8zdk44V0E="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_xwvp8nzt"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8ea445a9-a96a-4c5e-8e62-29dea95c2744"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "gregor.koziol@accenture.com",
+        "poc": "a.predian@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Process Value Explorer",
+      "uid": "2a249c51-9f7f-4c53-8615-490a2eec4a48",
+      "category": "Enterprise Assets",
+      "sub_category": null,
+      "is_featured": false,
+      "offerings": [
+        "Solution Enablers"
+      ],
+      "links": {
+        "Process Value Explorer Overview": "https://reinventionconsole.accenture.com/explore/asset-details/MmEyNDljNTEtOWY3Zi00YzUzLTg2MTUtNDkwYTJlZWM0YTQ4/NGFjOTBiYjAtZGUyNC00MTk2LWFkY2EtNzk0OTBiMzczYjE1/c29sdXRpb250YWJsZXQ/NTg3ODQzOTMtYmE5My00NjQzLWI2YTEtMzNlM2ZjYjNjMzM4/U29sdXRpb25Db21wb25lbnRWaWV3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/2793714f-b605-4f69-b54f-a0d2f4f1a2ca"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/99e335d8-9376-4726-b670-ad126d586619"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/a156e63f-f65a-49b5-8206-1c7450c53e70"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/b0cc1d4a-c9ad-4c96-a4c4-4cee2f2acf93"
+          },
+          {
+            "label": "pve.accenture.com",
+            "url": "https://pve.accenture.com"
+          },
+          {
+            "label": "pve.demo.accenture.com",
+            "url": "https://pve.demo.accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_09mlcs3f"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/d5d6be4a-2aea-4f65-b925-fd4c5086a98d",
+        "additional_docs": "https://in.accenture.com/technologyforoperations/toolsnavigator/caas/process_mining_using_celonis/"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Communication, Media & Technology Company",
+          "title": "Increase scalability, reduce cost, enhance customer service",
+          "description": "The PVE-led analysis of the supply chain operations found that 18-34% of FTEs were engaged in non-value adding activities that could be eliminated or automated. The study identified root causes for over 250,000 annual customer order cancellations, valued at recurring $60+ million.",
+          "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+        },
+        {
+          "client_name": "Global Confectionary Company",
+          "title": "Unlocking efficiency to complement a platform transformation",
+          "description": "Embedding PVE part of the Discovery approach for a Kinaxis-led blueprint transformation helped to unlock 2X incremental ROI through Intelligent Automation & Managed Services. Over 30 identified opportunities are expected to drive a 5-year benefit of over $60M with an effort of $13M, improving KPIs like forecast accuracy and planner efficiency.",
+          "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+        },
+        {
+          "client_name": "Global Consumer Goods Company",
+          "title": "Digital Process Reimagination of Logistics Operations",
+          "description": "PVE-led discovery of logistics operations identified over 40 opportunities for process improvement and intelligent automation to achieve a superior network, agile operations, and better collaboration with supply chain leaders and partners. Tier 1 opportunities could boost productivity by 5-8% and generate a GOGS impact of $13M - $28M.",
+          "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+        }
+      ],
+      "contacts": {
+        "owner": "mark.o.george@accenture.com",
+        "poc": "alana.j.eyster@accenture.com;elise.van.lierde@accenture.com;gandhar.dharashivkar@accenture.com;ken.v.buxton@accenture.com;mark.o.george@accenture.com;sameep.desai@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "E2E Business Value Modeler",
+      "uid": "c354b77c-9a4d-2c09-957f-0773a1fb05b1",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "E2E Visibility and Decision Making"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_g1slxd4t",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/e3201515-ffcc-4f32-b317-33d48a28c2ec"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/bvm/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_g1slxd4t"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/e3201515-ffcc-4f32-b317-33d48a28c2ec"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "pablo.diaz.morlet@accenture.com",
+        "poc": "abhishek.ch@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;robert.gimeno.feu@accenture.com;sidd.singh@accenture.com",
+        "sponsor": "ajay.vasal"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Accenture Operations Twin (AOT)",
+      "uid": "0671136b-bbd1-414f-a863-4a1a7ce09210",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": false,
+      "offerings": [
+        "Adaptive Manufacturing"
+      ],
+      "links": {
+        "Demo URL": "https://aot.accenturedigitalplant.com/login",
+        "Stage O Deck": "https://collections.accenture.com/collections/78ccca1e-52e5-eb11-b12b-0a0b3d281f9d"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c66656e7-242f-4f89-bf13-f04c257a15de"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_knj0xu4i"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "aot.accenturedigitalplant.com",
+            "url": "https://aot.accenturedigitalplant.com/"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/8dce8c4d-2cb2-4c79-9805-7abc994cf28d",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/8dce8c4d-2cb2-4c79-9805-7abc994cf28d",
+        "additional_docs": "https://in.accenture.com/industryx/accenture-operations-twin/"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "florian.tournier@accenture.com",
+        "poc": "ankur.manchanda@accenture.com;florian.tournier@accenture.com;pascal.brosset@accenture.com;susarla.aditya@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Supply Chain Nerve Center",
+      "uid": "59dcc0aa-ac35-43f3-bbd4-9c214e9943bb",
+      "category": "Solution Specific Assets",
+      "sub_category": "Strategy & Consulting at Large",
+      "is_featured": false,
+      "offerings": [
+        "Insight Driven Planning"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_64uebntm",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/a4752f13-4d58-48e7-b98e-359ecac9a955"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_64uebntm"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/a4752f13-4d58-48e7-b98e-359ecac9a955"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "rahul.s.dwivedi@accenture.com",
+        "poc": "alonso.i.cueva@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "SAP Supply Chain Suite of Assets",
+      "uid": "0148aa82-28e6-4b3a-97ef-0b87e48b6235",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": false,
+      "offerings": [
+        "Omni-Channel Fulfillment"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_z46p4b2z",
+        "Stage 0": "https://kxdocuments.accenture.com/Contribution/a6938d18-847c-4ace-b385-f72d460ea7b5"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "app.powerbi.com",
+            "url": "https://app.powerbi.com/groups/me/reports/2b9b96b7-9d7c-4ec5-b210-f9fef4bb65a2/ReportSection33e7fbff0baca2c2ea6c?ctid=e0793d39-0939-496d-b129-198edd916feb&experience=power-bi"
+          },
+          {
+            "label": "myoffice.accenture.com",
+            "url": "https://myoffice.accenture.com/:p:/g/personal/johannes_theisen_accenture_com/EYdiIuEeVppBqvX7t9ox8s8BRKQbG1Kkt8vl_w8-r364vw?e=Qg9id2"
+          },
+          {
+            "label": "verity.net",
+            "url": "https://verity.net/automated-inventory-management-warehouse-drones-solution/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_z46p4b2z"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/a6938d18-847c-4ace-b385-f72d460ea7b5",
+        "product_roadmap": "https://myoffice.accenture.com/:p:/g/personal/johannes_theisen_accenture_com/EVmMmY6jS1hDmt-4C1giC2oB9-7FY-1_SzOp4yxMTEqhuA?e=CDSQA9",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/4822b04c-7efb-427f-93ef-378ee8a478ef"
+      },
+      "client_stories": [
+        {
+          "client_name": "Coca-Cola",
+          "title": "FMCG Client - SAP EWM implementation",
+          "description": "SAP EWM template rollout for 50 bottling sites in Germany",
+          "url": "https://myoffice.accenture.com/:b:/g/personal/johannes_theisen_accenture_com/EWaC7zxoy1lKglEentnGwgkBFjqUprBFxBLlZZTi8A33Yw?e=VjPhsq"
+        },
+        {
+          "client_name": "Lufthansa",
+          "title": "Airline Client - SAP EWM implementation",
+          "description": "Template rollout to 16 time zones globally incl. 24/7 support",
+          "url": ""
+        },
+        {
+          "client_name": "Many more",
+          "title": "All industries",
+          "description": "SAP EWM implementation executed for more than 400 projects, e.g.: Meyer Werft, ThyssenKrupp, B/S/H, SICK, Bosch, SEW, KNAUF, STIHL, KION, manroland, Kärcher, Schwarz Group, Henkell, Würth, Triumph, Roche, Desitin, Schweizer Group, BMW, Jost-Werke, Faurecia, ...",
+          "url": "https://myoffice.accenture.com/:p:/g/personal/johannes_theisen_accenture_com/EYOQEVIMGhJMu52zN2Rp_ogBsYZHYoTb0cMFXP2v0SO1Ow?e=1nlmD0"
+        },
+        {
+          "client_name": "Schwarz Group",
+          "title": "Retail Client - SAP EWM implementation",
+          "description": "SAP EWM template rollout at several plants",
+          "url": "https://myoffice.accenture.com/:p:/g/personal/johannes_theisen_accenture_com/EXkd4N2bJlBDpXGKKRHjufkB2JPf72dQjvOr9Vx2I2sMGg?e=7HD70g"
+        }
+      ],
+      "contacts": {
+        "owner": "johannes.theisen@accenture.com",
+        "poc": "chiara.fabbro@accenture.com;jonathan.emmens@accenture.com;milan.a.gupta@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Supply Chain Cloud (Blue Horseshoe)",
+      "uid": "12a32d96-855c-4d94-84e9-412349a0385a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": true,
+      "offerings": [
+        "Intelligent Order Management and Commerce"
+      ],
+      "links": {
+        "Demo URL": "https://supplychaincloud.atlassian.net/wiki/spaces/SCC/pages/1448935425/ARC#Demo-Videos",
+        "Stage 0": "https://kxdocuments.accenture.com/Contribution/303a7c4a-f0d6-437b-9e94-2f3753805502"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "supplychaincloud.atlassian.net",
+            "url": "https://supplychaincloud.atlassian.net/wiki/spaces/SCC/overview?mode=global"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "supplychaincloud.atlassian.net",
+            "url": "https://supplychaincloud.atlassian.net/wiki/spaces/SCC/pages/1448935425/ARC#Demo-Videos"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/303a7c4a-f0d6-437b-9e94-2f3753805502",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/fb23d164-79c9-4c78-bd36-3969a0855e23"
+      },
+      "client_stories": [
+        {
+          "client_name": "Blundstone",
+          "title": "Order Case Study",
+          "description": "The Supply Chain Cloud allowed Accenture and Avanade to partner and solve the CPG client’s complex Distribution needs from setting up product and customer channels to prioritizing orders.",
+          "url": "https://supplychaincloud.atlassian.net/wiki/spaces/SCC/pages/1448935425/ARC#Client-Stories"
+        },
+        {
+          "client_name": "Peet's",
+          "title": "Ship Case Study",
+          "description": "CPG client is currently Accenture’s largest user of Supply Chain Cloud – Ship, in terms of volume of shipments. SCC-Ship was an integral part in winning an $8M project to implement ERP (Microsoft Dynamics 365).",
+          "url": "https://supplychaincloud.atlassian.net/wiki/spaces/SCC/pages/1448935425/ARC#Client-Stories"
+        }
+      ],
+      "contacts": {
+        "owner": "jeff.s.dahltorp@accenture.com",
+        "poc": "j.prescott.sanders@accenture.com;mason.e.rinks@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Aera Intelligent Execution Control Tower",
+      "uid": "1c86cbab-f78c-4ff1-a206-e11027549589",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": false,
+      "offerings": [
+        "E2E Visibility and Decision Making"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_ok4f6wl0",
+        "Stage 0": "https://aeratechnology.showpad.biz/s/hZlkd1NM/auth/login?redirect=%2FhZlkd1NM"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ok4f6wl0"
+          }
+        ],
+        "microsite": "https://aeratechnology.showpad.biz/s/hZlkd1NM"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "nikhil.k.goyal@accenture.com",
+        "poc": "ashish.kumar.rath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Kinaxis Solution Blocks",
+      "uid": "3fc8238e-9244-4548-ad05-e668e53c54c7",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": false,
+      "offerings": [],
+      "links": {
+        "Asset URL": "https://ts.accenture.com/:p:/s/KinaxisSolutionBlocks/Ee-ErclHTnpJlaMoNfBgMogBBw-ifs4c_ZXd1uuq8dLHXQ?e=98ef1m"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/d3911bd1-22cf-4be5-8eec-04131ffce83d"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "ramkumar.sivaraman@accenture.com",
+        "poc": "ashish.kumar.rath@accenture.com;kartik.puppala@accenture.com;mona.b.gupta@accenture.com;pranay.yenigandla@accenture.com;preetha.velayutham@accenture.com;ramkumar.sivaraman@accenture.com;sahithi.l.sripada@accenture.com;saket.chowdhary@accenture.com;s.reddy.mallidi@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Process Mining & Hierarchy (Celonis & Signavio)",
+      "uid": "4930b018-cec8-421d-a1c2-730250440200",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": false,
+      "offerings": [
+        "Solution Enablers"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_5v6tfpgv",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/fd13897e-60ba-46b3-a8d0-6e93c7481ab3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture-global-sandbox-sandbox-dcp.eu-1.celonis.cloud",
+            "url": "https://accenture-global-sandbox-sandbox-dcp.eu-1.celonis.cloud/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_93866d0f"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/fd13897e-60ba-46b3-a8d0-6e93c7481ab3",
+        "product_roadmap": "https://kxdocuments.accenture.com/Contribution/617212ce-bf9f-4d9c-b01c-35787b3044b2",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/699c2402-4235-474f-a33b-675905606441"
+      },
+      "client_stories": [
+        {
+          "client_name": "DSM",
+          "title": "Process Mining",
+          "description": "The client was interested in enhancing their cashflows by optimizing their processes and also wanted to analyze the automation rate in current P2P and Accounts Payable processes.",
+          "url": "https://kxdocuments.accenture.com/contribution/d9a3af88-0352-4144-b19d-ff78dac6f0b1"
+        }
+      ],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "aniket.dhadambe@accenture.com;pradeep.a.vasudevan@accenture.com;shwetha.s.bhadrappa@accenture.com;soumya.v.kamath@accenture.com;sriharnath.immaneni@accenture.com;vinay.agarkhed@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Google Supply Chain Suite of Assets",
+      "uid": "a54a345d-ad4e-45f2-a2ac-767845e05b61",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": false,
+      "offerings": [
+        "E2E Visibility and Decision Making"
+      ],
+      "links": {
+        "Demo URL": "https://kxdocuments.accenture.com/contribution/7cfecbc1-08f0-4fed-8cd1-5925ccbd0c52",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/b9e49ff6-357f-414f-95c9-0436d6dc529c"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "myoffice.accenture.com",
+            "url": "https://myoffice.accenture.com/:p:/g/personal/v_bo_balasubramanian_accenture_com/EZY5pwi-yOBHgX1Ti82ZfsYB9WhykEoG2HBHxjzeuYz18Q?e=A4ohLl"
+          },
+          {
+            "label": "route-now-demo-v3-dot-acn-agbg-life-science.appspot.com",
+            "url": "https://route-now-demo-v3-dot-acn-agbg-life-science.appspot.com"
+          },
+          {
+            "label": "scct-cpg-dot-acn-airp-sc-controltower.ue.r.appspot.com",
+            "url": "https://scct-cpg-dot-acn-airp-sc-controltower.ue.r.appspot.com/#/home/alerts"
+          },
+          {
+            "label": "scct-retail-dot-acn-airp-sc-controltower.ue.r.appspot.com",
+            "url": "https://scct-retail-dot-acn-airp-sc-controltower.ue.r.appspot.com/#/home/alerts"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/7cfecbc1-08f0-4fed-8cd1-5925ccbd0c52"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/b9e49ff6-357f-414f-95c9-0436d6dc529c",
+        "product_roadmap": "https://myoffice.accenture.com/:p:/g/personal/v_bo_balasubramanian_accenture_com/EY30skk04bhCqEt-92DtwSgBk-tYzR4OBk7Xp1GP8VyzVg?e=ibd6Zz",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/6bd0cf2e-4c72-4dcb-83dd-ce50e8f4c511"
+      },
+      "client_stories": [
+        {
+          "client_name": "Alberstons",
+          "title": "Inventory CT for US based Grocery Chain",
+          "description": "Google based Supply Chain Control Tower-_x000D_\nImplementing Inventory Control Tower capabilities to bring integrated visibility which will help unlock potential value levers for one of the largest grocery chains in the US",
+          "url": "https://myoffice.accenture.com/:p:/g/personal/v_bo_balasubramanian_accenture_com/EWtGJe5KgfBJvU0pemMDaCoBuQbZG-12LTZOKFz7c7KsCA?e=heGF3s"
+        },
+        {
+          "client_name": "Bofrost",
+          "title": "Route Optimization",
+          "description": "Accenture Google Logistics Optimization Platform - Value Addition of Optimized Routing for Bofrost",
+          "url": ""
+        },
+        {
+          "client_name": "DHL",
+          "title": "Route Optimization",
+          "description": "Accenture Google Logistics Optimization Platform - DHL",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "sudhindra.k.ghanathe@accenture.com",
+        "poc": "prince.a.kumar@accenture.com;ritu.rajpal@accenture.com;sameer.sharda@accenture.com;s.bonomali.ghosh@accenture.com;v.bo.balasubramanian@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Supply Chain Control Tower",
+      "uid": "a595afe4-4531-4d29-a4a2-1600c42280a0",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": false,
+      "offerings": [
+        "E2E Visibility and Decision Making"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_x33w0aks"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_x33w0aks"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "asmita.bhattacharya@accenture.com",
+        "poc": "ankit.rex@accenture.com;ashok.m.d@accenture.com;joel.manoj.mudumala@accenture.com;ricky.bawa@accenture.com;r.sri.sai.sathwika@accenture.com;sameer.sharda@accenture.com;sharanga.a.bora@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Supply Chain Platform_ISCP",
+      "uid": "d91d3416-ece5-4540-8a53-d5179906086e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": true,
+      "offerings": [
+        "E2E Visibility and Decision Making"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/playlist/dedicated/123437541/1_139v927g/1_m72o2y81",
+        "Stage 0": "https://kxdocuments.accenture.com/Contribution/939556df-bc73-4780-875e-34fe178b3d0a"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/939556df-bc73-4780-875e-34fe178b3d0a"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/123437541/1_139v927g/1_nctl4mud"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/08b38d1b-9136-456b-bf11-16f0d58cae31"
+      },
+      "client_stories": [
+        {
+          "client_name": "Fulfillment Analytics",
+          "title": "AI-Driven Ship Routing Optimization",
+          "description": "We helped a major oil company optimize vessel routes to offshore rigs using our proprietary Genetic Algorithm. The system accounted for cargo needs, weather, and operational constraints, cutting CO₂ emissions by 16% and reducing vessel idle time. It delivered cost savings, higher efficiency, and supported decarbonization goals.",
+          "url": ""
+        },
+        {
+          "client_name": "Manufacturing Analytics",
+          "title": "Chocolate Quality Analytics",
+          "description": "We helped a top food manufacturer reduce defects in chocolate ice cream production using Machine Learning to predict when batches would go out of spec. A light optimization model then suggested adjustments, leading to 40%+ less scrap, lower waste, and improved consistency.",
+          "url": "https://collections.accenture.com/fileViewer/63ed04b0-4c7f-4b37-9836-7064bad2a997"
+        },
+        {
+          "client_name": "Other Client Stories",
+          "title": "SCO Data&AI",
+          "description": "Explore more Client Stories",
+          "url": "https://collections.accenture.com/collections/8f527c7e-62c3-e511-8148-005056b167e3?tagText=Customer-Centric%20Supply%20Chain"
+        },
+        {
+          "client_name": "Planning Analytics",
+          "title": "Predicting In-Flight meals with Transformers",
+          "description": "We improved over 20% the passengers forecast accuracy of one of the world’s largest airlines, in order to predict in-flight meal demand. The Machine Learning solution supported both short-term and long-term forecasting._x000D_\nThe model leveraged historical data, including passenger bookings, route characteristics, seasonality trends, and special events.",
+          "url": "https://collections.accenture.com/fileViewer/398855f4-362a-401b-af8a-9b9ae47268e6"
+        }
+      ],
+      "contacts": {
+        "owner": "jaime.r.lagunas@accenture.com",
+        "poc": "ana.jusdado.marquez@accenture.com;anna.costa@accenture.com;elsa.m.sans@accenture.com;joan.gomez.arias@accenture.com;monica.alsina@accenture.com;p.galera.pastor@accenture.com;rajesh.a.rangaswamy@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Energy Optimization Scanner",
+      "uid": "87734b4e-6a21-48b8-92e6-648c39addc09",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Foundational Capabilities"
+      ],
+      "links": {
+        "Stage 0": "https://www.figma.com/email_only"
+      },
+      "catalog_links": {
+        "microsite": "https://www.figma.com/proto/EWNQR9m7gWbLFq4s6akfVO/Energy-Optimization-Scanner-%23sustainability-%23EOS?page-id=110%3A24699&type=design&node-id=118-26349&viewport=-2737%2C-1131%2C0.28&t=wItfee79gxdlmJqL-1&scaling=min-zoom&starting-point-node-id=118%3A26349"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "auri.p.munivelu@accenture.com",
+        "poc": "abhishek.ch@accenture.com;baptiste.pecresse@accenture.com;ghanshyam.devnani@accenture.com;nandini.sachdev@accenture.com;shikha.bt.singh@accenture.com;sidd.singh@accenture.com;teymour.bourial@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Solution Enablers"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Solution Enablers"
+      ],
+      "links": {
+        "Demo": "https://login.microsoftonline.com/e0793d39-0939-496d-b129-198edd916feb/saml2?SAMLRequest=jZJPTwIxEMW%2Fyqb3Zf%2Bxy7YBEoQYSVAJoAcvptvOQpPdFjtdxW9vAY14IV56mM6vb97rDJG3zZ5NOrfTK3jrAF1waBuN7HQxIp3VzHBUyDRvAZkTbD25X7C0F7O9Nc4I05AL5DrBEcE6ZTQJ5rMReYWyXwooshKKtKy5qCXneZzSqspSWfA6rzIqIB9UGQmewaInR8Q%2F5HHEDuYaHdfOl%2BI0D%2BMyTJNNXLCkYPnghQQz70Zp7k7Uzrk9sihqzFbpXquENWhqZ3SjNPSEaSOIBzSTGQ1j6o8%2BLWRYJSkNE1qClDQpaqiio8eUBJMfI1OjsWvBrsG%2BKwFPq8WvVAtScTiIHddb6HEhQLvOnsU6z0fcx%2B5rSnAHJFh%2Bx3mjtFR6ez3J6tyE7G6zWYbLx%2FWGjIfH4dgpGTv%2BzxDD6JIYnnfhwWvNZ0vTKPEZ3Brbcnd9lGNFybA%2BtbL98ZvQeRWfUtOYj6kFb29EnO2AROOz5t%2BVG38B&RelayState=%2Fmedia%2Ft%2F1_0v0352ql",
+        "URL": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "INTELI - Digitally Connected Supply Chain",
+      "uid": "1311ec7f-fb16-44ca-a071-b9277e327ec7",
+      "category": "Solution Specific Assets",
+      "sub_category": "Metaverse",
+      "is_featured": false,
+      "offerings": [
+        "Solution Enablers"
+      ],
+      "links": {
+        "Infrastructure Deployment Guide": "https://ts.accenture.com/sites/INTELI-DemonstrationVideosFiles/_layouts/15/AccessDenied.aspx?Source=https%3A%2F%2Fts%2Eaccenture%2Ecom%2F%3Aw%3A%2Fr%2Fsites%2FINTELI%2DDemonstrationVideosFiles%2FShared%20Documents%2FGeneral%2FHandover%20Documents%2FInfrastructure%20and%20Deployment%2Edocx%3Fd%3Dw9582994f17e44245b56a0fe963501adc%26csf%3D1%26web%3D1%26e%3DwYZCUP&correlation=3c959fa1%2D9086%2D8000%2Dfbac%2D3469ebf97dc8&Type=item&name=fa609974%2Dc044%2D4537%2Daae4%2Db1a6500abe33&listItemId=26&listItemUniqueId=9582994f%2D17e4%2D4245%2Db56a%2D0fe963501adc",
+        "Stage 0": "https://ts.accenture.com/sites/INTELI-DemonstrationVideosFiles/_layouts/15/AccessDenied.aspx?Source=https%3A%2F%2Fts%2Eaccenture%2Ecom%2Fsites%2FINTELI%2DDemonstrationVideosFiles%2FShared%20Documents%2FGeneral%2FINTELI%20Stage%200%2Epdf%3Fcsf%3D1%26web%3D1%26e%3DRVAcX8%26CID%3D3dfeb8f9%2D67b0%2D4b23%2Db8d9%2D6350cacfd998&correlation=30959fa1%2Dc063%2D9000%2D134b%2Db47ee7e045c5&Type=item&name=fa609974%2Dc044%2D4537%2Daae4%2Db1a6500abe33&listItemId=38&listItemUniqueId=e4add0fe%2D5ed1%2D4fcb%2D9341%2D84631e22f830"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:v:/r/sites/INTELI-DemonstrationVideosFiles/Shared%20Documents/General/Handover%20Documents/Project%20Reporting/Recorded%20Demos/%27N-Tier%27%20Supplier%20Tracking%20Demos/PoC%20Demo%20(1%20of%202).mp4?csf=1&web=1&e=TNePXu"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:v:/r/sites/INTELI-DemonstrationVideosFiles/Shared%20Documents/General/Handover%20Documents/Project%20Reporting/Recorded%20Demos/%27N-Tier%27%20Supplier%20Tracking%20Demos/PoC%20Demo%20(2%20of%202).mp4?csf=1&web=1&e=8axAJs"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:w:/r/sites/INTELI-DemonstrationVideosFiles/Shared%20Documents/General/Handover%20Documents/Infrastructure%20and%20Deployment.docx?d=w9582994f17e44245b56a0fe963501adc&csf=1&web=1&e=wYZCUP"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:w:/r/sites/INTELI-DemonstrationVideosFiles/Shared%20Documents/General/Handover%20Documents/Process%20Flow%20Documentation.docx?d=w2c21d64facf649bb91ab11672e42e4e8&csf=1&web=1&e=2Rmdyi"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:w:/r/sites/INTELI-DemonstrationVideosFiles/Shared%20Documents/General/INTELI%20Context%20-%20READ%20FIRST.docx?d=w7e012a46ffb149f18b1efe275d2d475e&csf=1&web=1&e=sTSmxu"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:b:/r/sites/INTELI-DemonstrationVideosFiles/Shared%20Documents/General/INTELI%20Stage%200.pdf?csf=1&web=1&e=RVAcX8"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "simon.thacker@accenture.com",
+        "poc": "graham.malley@accenture.com;robert.blamire@accenture.com;shaun.driscoll@accenture.com;sownak.roy@accenture.com",
+        "sponsor": "s.crosnier"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "GenWizard - Platform Implementation",
+      "uid": "67d85747-b69a-44ca-9eca-49c9934939ef",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "E2E Visibility and Decision Making"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_g1slxd4t",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "genwizard.accenture.com",
+            "url": "https://genwizard.accenture.com/genwizardai/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "genwizard-demo1.accenture.com",
+            "url": "https://genwizard-demo1.accenture.com/genwizardai/"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/ba6bcbee-5f10-4aba-9bdb-fb0e0f6d35f9",
+        "additional_docs": "https://apps.powerapps.com/play/e/default-e0793d39-0939-496d-b129-198edd916feb/a/8518b66b-609e-4b57-a837-8120ea1737ea?tenantId=e0793d39-0939-496d-b129-198edd916feb&hint=afde54fe-8015-47d4-bd40-5dcc76c36435&source=sharebutton&sourcetime=1740137104256"
+      },
+      "client_stories": [
+        {
+          "client_name": "Aldi Sud",
+          "title": "Generating Functional and Technical Designs and Functional Test cases",
+          "description": "Developed AI-powered solutions such as tools for generating functional and technical designs, functional unit test cases, and user stories based on process hierarchies to address these. These tools streamline design processes, reduce errors, and accelerate project delivery, reinforcing the retailer's leadership in the industry",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzE0MjE4NjA4NDYzODcyMCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Astellas",
+          "title": "Automating Functional Test Cases",
+          "description": "SAP business users invest considerable time in the testing phase, manually generating functional test cases and identifying test data. Automating these processes has resulted in significant efficiency gains, achieving a 50-70% improvement in functional test case generation and a 75-95% enhancement in identifying test data use cases.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzEzNTA0MTI4Mzg1MDI0MCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "BFS (Builders First Source)",
+          "title": "Automating Documentation and Testing  Processes",
+          "description": "A Generative AI-based Design Deliverable Creator automates functional and technical design creation, achieving 31% efficiency gains. Additionally, the Generate Functional Unit Test Case tool automates test case generation from functional designs, delivering 75% efficiency improvements.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjk4MzY4OTA0NTk1MDQ2NCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Clorox",
+          "title": "Leveraging Generative AI for documentation, testing and code generation",
+          "description": "Powered by Generative AI, SAP use cases automate the generation of functional design and technical document creation. Generate Functional Test Cases and an ABAP Code Generation Tool to accelerate workflows, reduce effort, and enhance delivery efficiency through AI-driven automation.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzEzNjE1NzYwODM0NTYwMCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Hilcorp",
+          "title": "Reducing effort in creating testcase/code generation",
+          "description": "Deployed a generative AI tool to automate ABAP code generation based on technical design inputs, streamlining the development process and accelerating delivery. Additionally, an AI-driven solution was introduced to rapidly transform functional designs into detailed test cases, enhancing efficiency.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzE3MjE2NjI3NTA4ODM4NCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Kubota",
+          "title": "Revolutionizing Test case and Test Data Generation",
+          "description": "A Generative AI-powered solution to automate test cases and data generation. This approach generates functional test cases from design documents, automating diverse test data creation, streamlining processes, improving accuracy, reducing manual effort, and accelerating project timelines.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzE0MDY5MzgxMjQ4NjE0NCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Lipton",
+          "title": "Faster document and code generation with consistent accuracies and validation",
+          "description": "AI-powered tools generated functional designs and ABAP code, improving efficiency by 22%, accelerating project timelines, and enhancing product innovation.",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMzEzMTYyNzE4MDg4Mzk2OCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "PVM",
+          "title": "Streamlining Design Process creation and increase implementation cycle speed",
+          "description": "A Generative AI-based solution called the Design Deliverable Creator,which takes the business context as input and generates functional and technical designs. This innovative tool streamlines the design process by leveraging AI to rapidly produce detailed & customized design documents, reducing turnaround time with 25% to 30% efficiency improvement",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjkyMDM5NDA4MzQ1MDg4MCJ9?trk_copy_link=V2"
+        },
+        {
+          "client_name": "Shiseido",
+          "title": "Significant Jump Start for Design documents creation",
+          "description": "A Generative AI-based reverse engineering solution that inputs source code and quickly generates functional and technical documentation. This solution can analyze all functional modules, classes, methods, their associated functions and logic,code explanations, and other features based on specified prompts with 30 to 45% efficiency improvement",
+          "url": "https://engage.cloud.microsoft/main/org/accenture.com/threads/eyJfdHlwZSI6IlRocmVhZCIsImlkIjoiMjkxMTcxNTE1Njg5MzY5NiJ9?trk_copy_link=V2"
+        }
+      ],
+      "contacts": {
+        "owner": "deepa.yendigeri@accenture.com",
+        "poc": "prachi.b.bhardwaj@accenture.com;priya.nayar@accenture.com;sonalina.majumder@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenWizard - Application & Infrastructure Mgmt",
+      "uid": "f8d7d0e5-b145-4c04-80d6-b0affe0e1252",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "E2E Visibility and Decision Making"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0o5x44p8",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "genwizard.accenture.com",
+            "url": "https://genwizard.accenture.com/genwizardai/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_0o5x44p8"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+        "product_roadmap": "https://ts.accenture.com/sites/GenWizard_AppStore/AppStore/Forms/AllItems.aspx?sortField=Modified&isAscending=false&id=%2Fsites%2FGenWizard%5FAppStore%2FAppStore%2FRoadmap%2FFY25%20GenWizard%20Roadmap%2Epdf&viewid=b8c1903f%2D5de9%2D4c40%2D95c4%2D8383fb8c96ad&parent=%2Fsites%2FGenWizard%5FAppStore%2FAppStore%2FRoadmap",
+        "additional_docs": "https://genwizardsd.accenture.com/"
+      },
+      "client_stories": [
+        {
+          "client_name": "Leading CDMO Firm",
+          "title": "GenWizard Enhances Operations through Automation, Reducing FTE and Delivering Major Savings",
+          "description": "GenWizard monitoring and automation tools have enabled the client to streamline operations by providing comprehensive ticket analysis, alerting for URL breaches, and automating ticket assignment, which reduced 3.25 FTE resulting $165K annual total savings.",
+          "url": "https://kxdocuments.accenture.com/contribution/da8b23eb-4ca6-4ab2-971a-52fc5438b69a"
+        },
+        {
+          "client_name": "Multinational Construction and Real Estate Client Automation",
+          "title": "GenWizard Revolutionizes Sales with GenAI: Reduced Time, Automated Workflows, Boosted Efficiency",
+          "description": "GenWizard leveraged GenAI to automate workflows, including P1/P2 bridge calls and transforming email alerts into actionable events. By forward-engineering PowerBI dashboards and streamlining processes, sales processing time was reduced drastically, driving efficiency and cost savings, including FTE reductions.",
+          "url": "https://kxdocuments.accenture.com/contribution/92edfd63-9fa3-4ef7-a92a-af9e5d260fce"
+        },
+        {
+          "client_name": "Multinational French Luxury Group",
+          "title": "GenWizard Powers Kering with 80% More Knowledge, Boosting Efficiency and Productivity",
+          "description": "GenWizard significantly boosts client's efficiency by increasing available Knowledge Articles by 80%, enhancing ticket resolution and driving greater productivity across the organization.",
+          "url": "https://kxdocuments.accenture.com/contribution/3af9d1c5-12c5-407c-8656-727d2108b239"
+        }
+      ],
+      "contacts": {
+        "owner": "sanjay.mittal@accenture.com",
+        "poc": "asha.a.krishna@accenture.com;sonalina.majumder@accenture.com;sriram.l.krishna@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Supply Chain",
+      "uid": "60f4da09-0fcb-46b9-9e34-3afbdff8ca88",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": true,
+      "offerings": [
+        "Segmented Customers & Service Strategy",
+        "E2E Visibility and Decision Making"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/playlist/dedicated/123437541/1_139v927g/1_m72o2y81",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/79c7bd58-ad83-4b7d-9d54-e899c8c3177d"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mysynopsdemo-sc.accenture.com",
+            "url": "https://mysynopsdemo-sc.accenture.com/index.html"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/JzGrlazGyoKqrSTBoWdA9h/SS-Synops-Supply-Chain-Demo?page-id=150%3A14336&node-id=152-14079&viewport=5272%2C22%2C0.14&t=g69uqIwQ4ZcvHmHm-8&scaling=scale-down-width&starting-point-node-id=152%3A14079&hide-ui=1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/79c7bd58-ad83-4b7d-9d54-e899c8c3177d",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/c5438f25-531c-4410-8d48-b58f9d706a13"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "latika.aggarwal@accenture.com",
+        "poc": "arvind.maheswaran@accenture.com;darren.omeara@accenture.com;k.anil@accenture.com;litha.dhananjayan@accenture.com;tushar.abhay.pandey@accenture.com;ujjala.chattopadhyay@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Industry X",
+      "uid": "96d42b78-a844-46a6-8587-4cd90054bf4f",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Aftersales Service Management"
+      ],
+      "links": {
+        "Demo URL": "https://www.figma.com/proto/CcYC6iJSZvu5tE9VKn5CjW/IndustryX---HA--Chevron-?node-id=40-63370&node-type=frame&t=vJGDqmWmGJfBIvda-0&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=40%3A63370&show-proto-sidebar=1&hide-ui=1",
+        "Stage 0": "https://ts.accenture.com/sites/SCIXOperations/_layouts/15/"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/CcYC6iJSZvu5tE9VKn5CjW/IndustryX---HA-(Chevron)?node-id=40-63370&node-type=frame&t=vJGDqmWmGJfBIvda-0&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=40%3A63370&show-proto-sidebar=1&hide-ui=1"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/r/sites/SCIXOperations/Shared Documents/General/06 Offerings Working Space/IX Operations Stage 0/IX Operations overview.pptx?d=w8c0f53ac2a0a4f369eb23fefff51a535&csf=1&web=1&e=RX60Ln",
+        "product_roadmap": "https://ts.accenture.com/:p:/s/SCIXOperations/EWnS-idOXelMjxATMhnfCEcBeQkxkH7h7LF8JqPixtKonA?CID=503D554D-0785-444E-BECC-F9F5811CED7A&wdLOR=c89248522-326F-4EBB-8CE4-090C77FEEEE1"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "ritu.chandra@accenture.com",
+        "poc": "milind.p.kharat@accenture.com;shiben.das@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Sourcing & Procurement",
+      "uid": "fe8d8e5f-570e-4f66-87d5-600ca8468131",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Flexible Procurement"
+      ],
+      "links": {
+        "Demo URL": "https://www.figma.com/proto/stSvCY8QTAymplpEPdHxuG/Procurement---HA?type=design&node-id=597-29646&t=dCMcqgYRmrTf68PE-1&scaling=scale-down-width&page-id=0%3A1&starting-point-node-id=479%3A26022&hide-ui=1",
+        "Stage 0": "https://kxdocuments.accenture.com/Contribution/7ccdcc5b-4457-459a-a4b5-fc4448c35006"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/stSvCY8QTAymplpEPdHxuG/Procurement---HA?type=design&node-id=597-29646&t=dCMcqgYRmrTf68PE-1&scaling=scale-down-width&page-id=0%3A1&starting-point-node-id=479%3A26022&hide-ui=1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/7ccdcc5b-4457-459a-a4b5-fc4448c35006",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/5e4e4c0a-1e7b-4b60-a917-1ea7132e35be",
+        "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/Ef6aEZ64pixIgjHHxtK8SxwB876oZiLWqCQsdknX5JfD5g?e=q4bTlS&CID=1C7AFDD2-0E9C-4C4F-9925-E47BDAE52CC1&wdLOR=cD0E51314-A743-4B1D-98F5-79EE669956E6"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "robert.g.korbeck.jr@accenture.com",
+        "poc": "lee.m.geller@accenture.com;oana.e.cozianu@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "SynOps for Work Orchestration(Client)",
+  "slug": "synops-for-work-orchestration-client",
+  "em_slug": "synops-for-work-orchestration-client",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/id/1_kfycdn3r"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Process execution"
+  ],
+  "description": {
+    "description": "These asset support core business process execution, workflow, etc. May assign transactional tasks to robots, leverage AI, provide data-based insights to assist people performing a task.",
+    "short_description": "This is suite of assets whcih covers the WO tools that is deployed by client - e.g. SAP, ARIBA, Oracle, JDE, Blue Yonder etc. They are from various offering and are considered as Work orchestration elements for adoption calculation in SynOps.",
+    "use_case": "<p>Applications that support core business process execution, workflow, etc. May assign transactional tasks to robots, leverage AI, provide data-based insights to assist people performing a task.</p>"
+  },
+  "contacts": {
+    "owner": "manoj.kumar.mandal@accenture.com",
+    "poc": "g.sadanand@accenture.com",
+    "sponsor": "sekhar.j.s"
+  },
+  "solutions": [
+    "intelligent-finance-operations"
+  ],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "916be42f-fbdf-46e9-8a59-99243c8b0f2c"
+  }
+}

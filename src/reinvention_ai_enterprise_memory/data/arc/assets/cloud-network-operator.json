@@ -1,0 +1,47 @@
+{
+  "name": "Cloud Network Operator",
+  "slug": "cloud-network-operator",
+  "em_slug": "cloud-network-operator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_abh3ofu6"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/95db8a00-3164-485f-b817-61c0194fb60e"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduce security risks by applying a global standardized security segmentation across the network",
+    "Reduce risk of operational and human error by providing a complete global network automation and management",
+    "Increase compliance targets by deploying architectures designed to meet organizational standards and requirements",
+    "Accelerate your journey to cloud and adapt to cloud based networking",
+    "Reduce cost of running global networks by eliminating the need for MPLS"
+  ],
+  "description": {
+    "description": "Provides a platform to automate the deployment, management and monitoring of multi-hybrid cloud networks across AWS, Azure & GCP. Allows deployments and  automation of Cloud WAN, Spoke Networks, Firewalls, DNS, SASE & Zero Trust, SD WANs, VPNs, Private Networks, Cloud Interconnect Routers. Provides mechanisms to manage Unified cloud security policy, disaster recovery, alerts and compliance.",
+    "short_description": "Deploy multi-hybrid cloud networks using zero touch provisioning, complete with cloud wan, spoke networks, firewalls, dns and more to meet every enterprise need!",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "vahagn.madatyan@accenture.com",
+    "poc": "phylicia.mcfaddin@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "infrastructure-capital-projects",
+    "network-services"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "e480edf3-d860-4cd8-8ced-40be04b7fa8b"
+  }
+}

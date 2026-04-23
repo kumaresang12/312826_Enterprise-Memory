@@ -1,0 +1,456 @@
+{
+  "slug": "commerce-media-and-data-monetization",
+  "name": "Commerce Media and Data Monetization",
+  "uid": "9012c023-9c48-43f1-aeb3-24e230ced5ee",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/9012c023-9c48-43f1-aeb3-24e230ced5ee/preview-briefcase?mode=reader",
+  "last_modified": "2025-10-08",
+  "journey_title": "Commerce for Retail Asset-led Journey",
+  "industries": [
+    "Comms & Media",
+    "Cross Industry",
+    "Retail",
+    "Software & Platforms"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Commerce Media/Monetization",
+    "Data Foundation"
+  ],
+  "experts": [
+    "alexandria.lee@accenture.com",
+    "cara.m.smyth@accenture.com",
+    "celine.dumas@accenture.com",
+    "eike.haas@accenture.com",
+    "frank.zambrelli@accenture.com",
+    "fiona.bennie@accenture.com",
+    "alexander.holst@accenture.com",
+    "stephanie.a.jamison@accenture.com",
+    "sanjay.podder@accenture.com",
+    "amy.m.callahan@accenture.com",
+    "tj.lightwala@accenture.com",
+    "les.abernethy@accenture.com",
+    "alessandro.zanotti@accenture.com",
+    "james.sheppard.ii@accenture.com",
+    "stephen.m.wroblewski@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/9012c023-9c48-43f1-aeb3-24e230ced5ee/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 10,
+    "by_category": {
+      "Foundation Assets": 2,
+      "Solution Specific Assets": 8
+    },
+    "genai_count": 4,
+    "featured_count": 4
+  },
+  "assets": [
+    {
+      "name": "Digital Commerce Command Center (DC3)",
+      "uid": "773b40e6-c7d0-48ea-a1fe-2d21774ded86",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Data Foundation"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_agol9qlz",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/69db4df8-4e13-4d96-ae90-1fddd53e7d9f"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "digitalc3.accenture.com",
+            "url": "https://digitalc3.accenture.com"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "connectedlearning.accenture.com",
+            "url": "https://connectedlearning.accenture.com/learningboard/1194448-commerce-assets-and-accelerators"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/b30e5286-2a6d-4ce8-a099-ffb2a8f3c18d?referrer=https://search.accenture.com/search?k=digital%20commerce%20command%20center&page=1&aid=genai&0007=Global%24India"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "shivi.shelley@accenture.com",
+        "poc": "rahul.ac.kumar@accenture.com;sreeharsha.tetali@accenture.com;swati.k.arora@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Retail",
+      "uid": "b815aa50-4eab-4c73-a5f2-fa690da69998",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Data Foundation"
+      ],
+      "links": {
+        "Enterprise Technology Blueprint": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/9ab879b0-6d03-447c-8e01-da150deb8b6f"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/9ab879b0-6d03-447c-8e01-da150deb8b6f"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture Multimedia Advertising Platform (AMAP)",
+      "uid": "91549a4b-4dff-4d76-a76b-309d1c9cb972",
+      "category": "Solution Specific Assets",
+      "sub_category": "Communications, Media and Technology",
+      "is_featured": false,
+      "offerings": [
+        "Commerce Media/Monetization"
+      ],
+      "links": {
+        "Demo": "https://mediaexchange.accenture.com/media/t/1_fu178m6o"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture.com",
+            "url": "https://accenture.com/us-en/services/communications-media/multimedia-advertising-platform"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_turtwbjb"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/4d1197f9-c90e-4e0c-9122-9a2b7ba9a2f7",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/2b811b78-6306-4d7d-8a7d-7b3155716d75",
+        "additional_docs": "https://collections.accenture.com/collections/dbebad15-f582-ea11-818f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "Foxtel",
+          "title": "Foxtel purusing new goals with AMAP",
+          "description": "Foxtel, one of the largest broadcasters in Australia, has set an ambitious goal to significantly increase digital advertising revenue amidst intense pressure from the market. They chose Accenture and Accenture Multimedia Advertising Platform (AMAP) to help navigate this transformation.",
+          "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=21690"
+        }
+      ],
+      "contacts": {
+        "owner": "carlo.iacoboni@accenture.com",
+        "poc": "anna.c.iaffaldano@accenture.com;beatrice.carovana@accenture.com;dana.a.morrison@accenture.com;jenny.gerbi@accenture.com;kumar.k.vikas@accenture.com;luca.ninivaggi@accenture.com;margaret.p.b.burns@accenture.com;matteo.orsenigo@accenture.com;m.yordanova.decheva@accenture.com;patrizio.pontecorvi@accenture.com;pierluca.de.maria@accenture.com;ramya.venkataraman@accenture.com;s.gudivada@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "AI Refinery",
+      "uid": "16ab21d5-7be5-44d7-8e0d-6b1d6ccccf52",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Data Foundation"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "airefinery.accenture.com",
+            "url": "https://airefinery.accenture.com/#/home"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6d60f384-ea25-4f3f-ab24-edbb7a60cdd5",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/be7db381-164f-453a-9045-7ba6ecd6479a",
+        "additional_docs": "https://collections.accenture.com/collections/4924b239-78e0-46d5-b6f0-6907c60fed7d"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "radhai.sivaraman@accenture.com",
+        "poc": "betty.n.yu@accenture.com;donna.lewin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "ai.Retail",
+      "uid": "9cdcafca-89df-4abf-b96f-4744b8184f4c",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": true,
+      "offerings": [
+        "Data Foundation",
+        "Commerce Media/Monetization"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/channel/ai.RETAIL/141476391",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/7a5df37e-deb5-4627-9f21-188c490bc73a"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "airetaildemohub.azurewebsites.net",
+            "url": "https://airetaildemohub.azurewebsites.net/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/channel/ai.RETAIL/141476391"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/7a5df37e-deb5-4627-9f21-188c490bc73a",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/69696580-3f58-44e6-97a8-8c704706b009",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_x9jn39j9"
+      },
+      "client_stories": [
+        {
+          "client_name": "Customer Insights Platform and retail media monetization",
+          "title": "CIP & RTD",
+          "description": "Customer insights across loyalty, next best actions, product/price propensity, and brand affinity. Understand customer behavior, needs, and context using internal and external data for personalized real-time experiences. Creates dynamic campaign audiences, activation across AdTech platforms, and detailed analytics.",
+          "url": ""
+        },
+        {
+          "client_name": "Dynamic Merchandizing and Assortment",
+          "title": "DMA",
+          "description": "AI-driven solution optimizes category, assortment, and space management, providing data-driven insights for retail decisions. Assortment optimization considers customer needs, product attributes, and transferability. Macro space optimization adjusts category space based on incremental sales impact.",
+          "url": ""
+        },
+        {
+          "client_name": "Supply Network Analytics and Profitability (SNAP)",
+          "title": "SNAP",
+          "description": "Intelligent Response System offers end-to-end supply chain visibility, identifying and resolving disruptions. The Supply Chain Control Tower anticipates issues, simulates scenarios, and prevents operational impacts. Supply Planning & Forecasting helps forecast demand and assess readiness to meet customer service levels.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "anoop.k.gopinatha@accenture.com",
+        "poc": "abhishek.ch@accenture.com;akshay.tutika@accenture.com;amarendar.r.andhe@accenture.com;andrea.souter@accenture.com;dhruv.bajpai@accenture.com;m.pasrija@accenture.com;nandini.sachdev@accenture.com;tyler.davis@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Composable Commerce on Cloud (C3)",
+      "uid": "c4ed603f-763e-4a39-8b84-43809b6bb474",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": true,
+      "offerings": [
+        "Data Foundation"
+      ],
+      "links": {
+        "Composable Commerce - Collections": "https://collections.accenture.com/collections/aa16ceeb-5671-434c-bbeb-199404bceba7",
+        "Composable Commerce - Demo": "https://mediaexchange.accenture.com/media/t/1_rgcm1m9o"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/89aa27b5-00bd-4ddb-ad20-6998620bf3c4"
+          },
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/aa16ceeb-5671-434c-bbeb-199404bceba7"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_cwbxd77a"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/b56abc31-a75b-483b-a985-2944996dec11"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sanjeev.munjal@accenture.com",
+        "poc": "bipul.a.singh@accenture.com;giacomo.musicco@accenture.com;parul.narain@accenture.com;ramya.v.sanjeevi@accenture.com;siva.kumar.chitta@accenture.com;sudhakar.bhumana@accenture.com;sunjay.singh@accenture.com;v.m.pandey@accenture.com",
+        "sponsor": "rajat.agarwal"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Composable Experience Engine",
+      "uid": "f5bfd535-3211-4a91-9df0-75ebb10d0de3",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": true,
+      "offerings": [
+        "Data Foundation",
+        "Commerce Media/Monetization"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_o4v8z961"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_o4v8z961"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "michael.j.odonnell@accenture.com",
+        "poc": "c.a.beckworth@accenture.com;inderjit.b.singh@accenture.com;neha.a.mahajan@accenture.com;parikshit.maniar@accenture.com",
+        "sponsor": "c.a.beckworth"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Green Software Suite",
+      "uid": "00835648-9067-4c40-9652-d821ecf23a74",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Data Foundation"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/dbe743f5-f153-4d5f-b173-47169d89caee"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/contribution/dbe743f5-f153-4d5f-b173-47169d89caee",
+        "press_release": "https://kxdocuments.accenture.com/Contribution/097c97f6-bee7-4c01-9473-b4041c2943f0",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/a92cc42d-1bfe-4e50-bed9-d25b1d92f263"
+      },
+      "client_stories": [
+        {
+          "client_name": "Embedding Green AMS",
+          "title": "Internal",
+          "description": "Embedding Green AMS in one of the largest metal and mining company",
+          "url": "https://kxdocuments.accenture.com/contribution/6892b08f-a131-4245-9e45-bf905e08616b"
+        },
+        {
+          "client_name": "Green User Experience Delivery",
+          "title": "External Restricted",
+          "description": "The necessity of digital presence leads to huge sustainability implications – for instance, annual interactions just with the top 100 websites lead to emissions equal to those produced by half a million gasoline-powered passenger vehicles.",
+          "url": "https://kxdocuments.accenture.com/contribution/c40af414-cf10-4176-93ee-2d6924da164a"
+        }
+      ],
+      "contacts": {
+        "owner": "naveen.balani@accenture.com",
+        "poc": "sunanda.mitra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Reinvention Navigator",
+      "uid": "0ee04441-b9fb-4b92-8a16-8a45336a639e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Data Foundation"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_82jkzytv",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/31e0336a-f62c-4293-b393-745e35f85900"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/1fc77061-8e8d-4372-a639-e55e87debdbc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/f9eaf107-5fea-4879-8c14-10c5c187de4d"
+          },
+          {
+            "label": "reinvention-navigator-demo.accenture.com",
+            "url": "https://reinvention-navigator-demo.accenture.com/insights-dashboard"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_82jkzytv"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/31e0336a-f62c-4293-b393-745e35f85900",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/cfc555e5-2e78-42c2-b41a-83d32340e3d2",
+        "additional_docs": "https://collections.accenture.com/collections/025866cd-cb4e-4047-aaf4-18084085b372?tagText=Training"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "jeffson.dsouza@accenture.com",
+        "poc": "alexander.schaper@accenture.com;dipak.prasad@accenture.com;kathy.h.krumpe@accenture.com;veronica.giuliani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": true,
+      "offerings": [
+        "Commerce Media/Monetization"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Overview": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

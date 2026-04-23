@@ -1,0 +1,52 @@
+{
+  "name": "Public Safety Agency Transformation",
+  "slug": "public-safety-agency-transformation",
+  "em_slug": "public-safety-agency-transformation",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_foy7o3ru"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_cg5i4wo8"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/dd428256-86d1-4ba5-8fe3-802f4197f83b",
+    "product_roadmap": "https://ts.accenture.com/:p:/s/Int-PSInnovations2/EWD_c6eHmFtFnvfnr3YV7L0B8TDUk3mroZDggMNNnVb92A?e=Lq7rvZ"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Improved Resource Utilization - Boosts utilization rates by 10–15% through real-time visibility of available resources and forecasted demand. Helps avoid under- or over-allocation across teams and geographies.",
+    "Cost Reductions in Staffing - Cuts unplanned hiring and bench costs by 8–12%, thanks to accurate forecasting and early identification of skill gaps. Reduces overtime and overstaffing by optimizing resource deployment.",
+    "Faster Response Readiness: Enables deployment planning 20–30% faster by identifying and securing critical personnel in advance. Minimizes delays caused by last-minute staffing shortages during high-demand periods (e.g., emergencies, events).",
+    "Time Savings in Resource Allocation - Up to 40% reduction in time spent on manual resource planning and coordination. Automated matching skills for project needs enables faster staffing decisions (from days to hours)."
+  ],
+  "description": {
+    "description": "Public Safety Agency Transformation - Operational Impact Assessment tool (alias Capacity Planning Tool) is an advanced benefits analysis tool developed using Power BI, designed to facilitate data-driven decision-making within Public Safety organizations. The OIA/CPT was created to comprehensively understand and analyze the benefits and disbenefits associated with two or more situations or scenarios, going beyond mere resource allocation to evaluate costing, workforce requirements, and overall organizational performance._x000D_\nData on activities and processes are collected during workshops, time and motion studies, and thorough analyses of legacy systems. These efforts collect valuable data on various processes executed across the organization. Integrated with incident and HR data enriched the dataset, enabling the OIA model to provide more accurate and insightful results._x000D_\nThe OIA/CPT leverages Power BI, to transform the gathered data into a suite of interactive dashboards. These dashboards present a comprehensive visualization of the flow of demand throughout an organization, offering an in-depth understanding of the organization's performance and allowing stakeholders to assess the impact of different scenarios on people, processes, and technology._x000D_\nThe OIA/CPT equips the organization with insights derived from the dashboards, offering heightened confidence in predicting and planning for potential changes. The OIA/CPT can be used to optimize resource allocation and workforce requirements to enhance organizational efficiency effectively. The OIA/CPT empowers decision-makers to evaluate the consequences of various changes and make informed choices, aligning the organization with its strategic objectives.",
+    "short_description": "Public Safety Agency Transformation - Operational Impact Assessment tool (alias Capacity Planning Tool) that analyzes process, activity & HR data, offering comprehensive dashboards for data-driven decision-making in scenario transitions.",
+    "use_case": "<p>In collaboration with the Metropolitan Police (UK), Accenture undertook a data-driven approach to comprehensively understand the impact of the new command and control system on FTE requirements, costing, and organizational performance. Our solution involved building the Public Safety Agency Transformation asset which is an Operational Impact Assessment tool (Capacity Planning Tool), a powerful statistical model in Microsoft Power BI. Through workshops, time and motion studies, and analyzing legacy systems, Accenture collected valuable data on processes executed across the organization. By combining this information with incident and HR data, the OIA/CPT model accurately calculates resources needed under different scenarios. We transformed this data into eight interactive dashboards, incorporating over 21,000 data points. These dashboards visualize the flow of more than 4 million annual service calls throughout the organization. Equipped with these dashboards, the senior leadership team within command and control can confidently predict the impact of changes to people, processes, and technology, leveraging data-driven insights to drive organizational efficiency. The analysis led to discussions with technical team designing and building solutions to demonstrate the impact of new functionality and led to a number of design changes that promoted efficiency and benefited users</p>"
+  },
+  "contacts": {
+    "owner": "james.w.slessor@accenture.com",
+    "poc": "c.patil.gopalkrishna@accenture.com;rohan.tomar@accenture.com;r.raghavendrasc@accenture.com;sreyas.subramaniam.s@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "workforce-transformation-for-public-service"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "1f4abe48-3254-4aa7-9fa6-802694e0b446"
+  }
+}

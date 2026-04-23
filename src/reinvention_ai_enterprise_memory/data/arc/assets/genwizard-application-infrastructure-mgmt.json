@@ -1,0 +1,92 @@
+{
+  "name": "GenWizard - Application & Infrastructure Mgmt",
+  "slug": "genwizard-application-infrastructure-mgmt",
+  "em_slug": "genwizard-application-infrastructure-mgmt",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "genwizard.accenture.com",
+        "url": "https://genwizard.accenture.com/genwizardai/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_0o5x44p8"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+    "product_roadmap": "https://ts.accenture.com/sites/GenWizard_AppStore/AppStore/Forms/AllItems.aspx?sortField=Modified&isAscending=false&id=%2Fsites%2FGenWizard%5FAppStore%2FAppStore%2FRoadmap%2FFY25%20GenWizard%20Roadmap%2Epdf&viewid=b8c1903f%2D5de9%2D4c40%2D95c4%2D8383fb8c96ad&parent=%2Fsites%2FGenWizard%5FAppStore%2FAppStore%2FRoadmap",
+    "additional_docs": "https://genwizardsd.accenture.com/"
+  },
+  "client_stories": [
+    {
+      "client_name": "Leading CDMO Firm",
+      "title": "GenWizard Enhances Operations through Automation, Reducing FTE and Delivering Major Savings",
+      "description": "GenWizard monitoring and automation tools have enabled the client to streamline operations by providing comprehensive ticket analysis, alerting for URL breaches, and automating ticket assignment, which reduced 3.25 FTE resulting $165K annual total savings.",
+      "url": "https://kxdocuments.accenture.com/contribution/da8b23eb-4ca6-4ab2-971a-52fc5438b69a"
+    },
+    {
+      "client_name": "Multinational Construction and Real Estate Client Automation",
+      "title": "GenWizard Revolutionizes Sales with GenAI: Reduced Time, Automated Workflows, Boosted Efficiency",
+      "description": "GenWizard leveraged GenAI to automate workflows, including P1/P2 bridge calls and transforming email alerts into actionable events. By forward-engineering PowerBI dashboards and streamlining processes, sales processing time was reduced drastically, driving efficiency and cost savings, including FTE reductions.",
+      "url": "https://kxdocuments.accenture.com/contribution/92edfd63-9fa3-4ef7-a92a-af9e5d260fce"
+    },
+    {
+      "client_name": "Multinational French Luxury Group",
+      "title": "GenWizard Powers Kering with 80% More Knowledge, Boosting Efficiency and Productivity",
+      "description": "GenWizard significantly boosts client's efficiency by increasing available Knowledge Articles by 80%, enhancing ticket resolution and driving greater productivity across the organization.",
+      "url": "https://kxdocuments.accenture.com/contribution/3af9d1c5-12c5-407c-8656-727d2108b239"
+    }
+  ],
+  "benefits": [
+    "Potential reduction of 40% in repeated incidents through proactive problem identification and management - AI-enabled Problem Manager detects recurring incidents, enriched with GenWizard technology for deeper root cause analysis. Smart Correlation and Anomaly Detection proactively prevent repeated issues before they impact operations.",
+    "Improved Turnaround Time of Ticket Resolution - 60 - 65% - Intelligent Ticket Assignment dynamically allocates tickets based on workload, availability, and priority, while automated routing and reassignment prevent SLA breaches. Split Shift Roster and Resource Workload Allocation optimize shift planning for 24/7 coverage.",
+    "Summarized ticket templates from user calls result in 80% improved efficiency - AI-guided workflows, NLP-based multilingual support, and automation-driven ticket processing ensure faster documentation of user issues, reducing manual workload and enhancing ticket accuracy",
+    "80% accuracy in ticket assignment - Machine Learning-powered assignment models consider shift schedules, team workloads, SLA priority, and historical trends, reducing misassignments. Two-way integration with ServiceNow, Jira, and other ticketing systems ensures seamless operations.",
+    "70% Faster Incident Resolution - Real-time event monitoring with OpenSearch Dashboards, Chatbot notifications, and Twilio SMS/Calls ensures immediate response to high-priority incidents. Automated self-service options allow end-users to resolve simple issues instantly.",
+    "Automated ML-based ticket triaging reduces incident investigation time by 80% - AI-driven classification instantly routes tickets to the right teams, reducing investigation time. Email Event Parsing automates ticket creation from emails, while GenWizard’s AI insights speed up triaging."
+  ],
+  "description": {
+    "description": "GenWizard offers a suite of AI-driven solutions that transform how organizations manage applications, IT operations, and enterprise knowledge. These tools are built to drive efficiency, enhance service quality, and unlock new business value through automation, analytics, and intelligent insights._x000D_\nGenWizard AMS (Application Management Services) enhances the end-to-end application management lifecycle by automating repetitive tasks, accelerating ticket resolution, and enabling proactive monitoring. It helps reduce operational costs, boost application uptime, and improve service delivery quality. AMS supports IT support teams with intelligent triaging, trend analysis, and operational dashboards, ultimately driving improved client satisfaction and business differentiation._x000D_\nGenWizard IMS (Infrastructure Management Services) streamlines IT operations by automating incident management, service request fulfillment, and knowledge management tasks. Leveraging AI and centralized monitoring, IMS ensures real-time visibility into critical infrastructure, enabling faster resolution times, greater standardization, and minimized service disruptions.",
+    "short_description": "GenWizard efficiently manages applications and infrastructure with low costs, reduced technical debt, and a high degree of automation, all while prioritizing business value drivers through improved resolution and response. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sanjay.mittal@accenture.com",
+    "poc": "asha.a.krishna@accenture.com;sonalina.majumder@accenture.com;sriram.l.krishna@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-led-insurance-transformation-for-claims",
+    "ai-led-insurance-transformation-for-underwriting",
+    "application-transformation",
+    "back-office-transformation-for-public-service",
+    "chemicals-enterprise-transformation-on-sap-technologies",
+    "cloud-strategy-design",
+    "connect-and-optimize-operations-for-energy",
+    "consumer-centric-supply-chain-ccsc-for-cg-s",
+    "consumer-goods-services-enterprise-transformation-on-sap-technologies",
+    "critical-public-infrastructure-solutions",
+    "customer-centric-supply-chain-ccsc",
+    "customer-centric-supply-chain-ccsc-for-retail",
+    "direct-materials-supply-chain",
+    "infrastructure-engineering",
+    "insurance-future-ready-technology-and-operations",
+    "managed-services-for-applications-run-to-new",
+    "net-zero-infrastructure",
+    "traveler-experience",
+    "utilities-smart-grid-of-the-future"
+  ],
+  "metadata": {
+    "platform": "myWizard",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "648c31fc-d9d1-4e2c-922a-4190482ffab2"
+  }
+}

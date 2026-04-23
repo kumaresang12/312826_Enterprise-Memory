@@ -1,0 +1,53 @@
+{
+  "name": "SynOps for Industry X",
+  "slug": "synops-for-industry-x",
+  "em_slug": "synops-for-industry-x",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/CcYC6iJSZvu5tE9VKn5CjW/IndustryX---HA-(Chevron)?node-id=40-63370&node-type=frame&t=vJGDqmWmGJfBIvda-0&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=40%3A63370&show-proto-sidebar=1&hide-ui=1"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/r/sites/SCIXOperations/Shared Documents/General/06 Offerings Working Space/IX Operations Stage 0/IX Operations overview.pptx?d=w8c0f53ac2a0a4f369eb23fefff51a535&csf=1&web=1&e=RX60Ln",
+    "product_roadmap": "https://ts.accenture.com/:p:/s/SCIXOperations/EWnS-idOXelMjxATMhnfCEcBeQkxkH7h7LF8JqPixtKonA?CID=503D554D-0785-444E-BECC-F9F5811CED7A&wdLOR=c89248522-326F-4EBB-8CE4-090C77FEEEE1"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Product engineering services: Product engineering efficiency improved by 30-40% with 100% first-time accuracy. Lead time was reduced by 20%, enabling faster time to market, while product development costs decreased by 5-15%.",
+    "Intelligent Asset Management Operations: Asset downtime was reduced by 5-15% and unplanned downtime by 15-20%. Maintenance costs and MRO inventory dropped by 10-15%. Workforce productivity improved by 20-25%, and maintenance coordination efforts decreased by 25-30%.",
+    "Capital projects operations: Schedule adherence improved by 5-15%, with CAPEX & OPEX savings of 1-5% annually. Project visibility reached 95%+, enabling agile execution and a 5-15% cost reduction. PO processing was automated up to 80%, and documentation efforts were reduced by 60-80%.",
+    "Aftersales services: were reduced by 15-20%. Over 90% of warranty claims were automated, and field technician efficiency improved by 30-50%.",
+    "Intelligent e-mobility operations: CAPEX for charging infrastructure projects decreased by 5-15%, with build time reduced by 15-20%. Fleet operating costs dropped by 10-20%, maintenance and repair costs fell by 15-20%, and customer retention improved by 5-10%.",
+    "Manufacturing/ Production and Operations: Manufacturing engineering efficiency improved by 10-15%, with productivity up by 20-30% and operations costs down by 5-10%. Non-quality costs decreased by 15-20%, quality issues dropped by 10-30%, and inspection time was reduced by over 80%."
+  ],
+  "description": {
+    "description": "SynOps for Industry X connects engineering, manufacturing, aftersales, infrastructure, and capital projects operations to transform products and processes. Industry X offers BPMS services to digitize R&D, engineering, manufacturing, capital projects, and asset operations. By combining technology, data, AI, human-machine collaboration, and best practices, we help businesses become more resilient, productive, and sustainable._x000D_\n_x000D_\n1. Aftersales Services: We optimize claims processing, reduce warranty costs, address field quality issues, and offer scalable tech-pub solutions to help OEMs transform their aftersales operations - improving supplier recovery, dealer success, and providing technical repair support._x000D_\n2. Capital Projects Operations: We enable the agile execution of capital projects by leveraging integrated digital capabilities and platform-based intelligent operations services powered by SynOps._x000D_\n3. Intelligent Asset Management Operations: We offer end-to-end managed services to transform asset operations using the latest tools and technologies, enhancing asset  performance, maintenance, and data management, ensuring operational excellence while reducing costs._x000D_\n4. Intelligent e-Mobility Operations: We help clients set up, roll out, automate, and manage e-Mobility operations with pre-developed automation, AI/analytics assets, and the SynOps platform, enabling them to scale quickly and achieve strong business outcomes._x000D_\n5. Manufacturing/Production and Operations: We optimize manufacturing throughput by combining Human+Machine talent with cutting-edge technologies. Our services include production planning, scheduling, optimization, and workforce & safety management._x000D_\n6. Product Engineering Services: We enable clients to lower development costs and bring products to market faster via process excellence and cutting-edge technologies like model-based design, digital twins, and hyper-automation throughout the product design and development life cycle.",
+    "short_description": "SynOps for Industry X is the digitization of engineering, manufacturing & aftersales. We use data and digital to help our clients reimagine the products and processes.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "ritu.chandra@accenture.com",
+    "poc": "milind.p.kharat@accenture.com;shiben.das@accenture.com;tabish.siddique@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "after-sales-service-reinvention",
+    "customer-centric-supply-chain-ccsc",
+    "digital-engineering-and-r-d",
+    "industrial-enterprise-transformation-on-sap-technologies",
+    "net-zero-transition",
+    "traveler-experience"
+  ],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "c420e9a3-cf62-4356-8670-4c18b93b5c7a"
+  }
+}

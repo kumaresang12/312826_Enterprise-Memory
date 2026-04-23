@@ -1,0 +1,55 @@
+{
+  "name": "EVI - SAP S/4 HANA Value Case | Life Sciences",
+  "slug": "evi-sap-s-4-hana-value-case-life-sciences",
+  "em_slug": "evi-sap-s-4-hana-value-case-life-sciences",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "app.powerbi.com",
+        "url": "https://app.powerbi.com/groups/me/reports/8ce6fe06-fe09-4c1d-8448-820f6d06f50a/ReportSection?ctid=e0793d39-0939-496d-b129-198edd916feb&experience=power-bi"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/fe1c46c4-9bb7-4abb-a8be-b9bd06016047"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_92dx8skm"
+      },
+      {
+        "label": "Presentation",
+        "url": "https://wspresentations.reinventionconsole.accenture.com/portals/clientportal/Pages/ClientPortalScenario.aspx?segmentId=101322&techId=10003&serviceofferingId=45748&projectId=27130"
+      }
+    ],
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/1b002a29-f4de-485a-8c8c-d0c40b16bee1"
+  },
+  "client_stories": [],
+  "benefits": [
+    "EVI asset for Life Sciences accelerates business case development, using a library of proven opportunities, value drivers and potential benefit ranges drawn from real Accenture engagements, enabling teams to deliver faster without starting from scratch.",
+    "EVI asset for Life Sciences enables structured deep dive into client challenges by linking life sciences pain points to SAP solutions, with detailed bifurcation along E2E and business processes offering high granularity in accordance with Accenture's 360 degree value framework."
+  ],
+  "description": {
+    "description": "Enterprise Value Identification (EVI) asset for Life Sciences is a strategic asset designed to accelerate value discovery and business case development for life sciences SAP S/4HANA transformations. It provides life sciences-specific insights into potential value outcomes based on Accenture’s deep experience in delivering SAP-enabled transformations._x000D_\n_x000D_\nThe asset is used in both sales and delivery contexts to help clients quickly understand the business impact of SAP S/4HANA adoption. Users input client-specific parameters such as revenue size, sub-industry, and functional scope to tailor value estimates that reflect the client’s operating environment and transformation goals._x000D_\n_x000D_\nEVI asset for Life Sciences translates industry benchmarks, known pain points, and functional transformation opportunities into quantifiable business benefits. It maps these opportunities to S/4HANA capabilities, delivering a structured, client-relevant value case aligned to business outcomes such as cost optimization, process efficiency, and revenue uplift._x000D_\n_x000D_\nEVI asset delivers a comprehensive view of - _x000D_\n_x000D_\n1) Industry challenges and opportunities_x000D_\n_x000D_\n2) Impacted value levers and drivers_x000D_\n_x000D_\n3) Potential impacted KPIs_x000D_\n_x000D_\n4) Potential sources of values and business process_x000D_\n_x000D_\nThe life sciences narrative connects SAP transformation to real-world challenges and business priorities, driving strategic value while enabling outcome-focused discussions with C-suite stakeholders centered on business impact rather than requirements and technology features._x000D_\n_x000D_\nEVI asset differentiates itself from other generic estimators by enabling Accenture teams to bring a pre-built, data-driven value framework to the table early in the client journey. It provides tailored, experience-backed benefit ranges grounded in actual life sciences client engagements. This accelerates alignment, reduces effort, and elevates Accenture’s position as a trusted transformation partner with a track record of delivering measurable value through SAP.",
+    "short_description": "The Enterprise Value Identification (EVI) asset for Life Sciences accelerates the Discover and Envision phase by showcasing the potential value range that can be realized through an SAP S/4HANA implementation, tailored to the client's specific scope.",
+    "use_case": "<p><span style=\"color:black;\">1. The EVI tool is a fit for purpose tool for conveying Accenture’s industry relevant SAP S/4 value creation experience with clients during Sales and Pursuit cycles.&nbsp; The tool can be leveraged in Orals or other client conversations to demonstrate our deep experience and understanding of SAP S/4 in industry specific contexts.</span></p><p><span style=\"color:black;\">2. The EVI tool can also be leveraged to provide insight during D&amp;E to inform the client specific benefit ranges.&nbsp;The industry specific EVI tools highlight the likely sources of value and serves an important reference point (in addition to EVT Benchmarks, client specific pain points, client data, and degree of transformation) to support the development of the client’s business case.</span></p>"
+  },
+  "contacts": {
+    "owner": "neha.sobti@accenture.com",
+    "poc": "a.m.jha@accenture.com;arun.mano@accenture.com;kapil.kukreja@accenture.com;mark.broski@accenture.com;paul.d.prendergast@accenture.com;s.d.suryawanshi@accenture.com;shreya.sen@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "life-sciences-enterprise-transformation-on-sap-technologies"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "e3a1313e-226c-4ef5-87ad-480dd311fe45"
+  }
+}

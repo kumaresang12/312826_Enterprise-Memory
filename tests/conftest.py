@@ -97,6 +97,7 @@ def client() -> TestClient:  # type: ignore[type-arg]
 
     # Override JWT dependency so tests work without a real Keycloak server
     app.dependency_overrides[get_token_claims] = _stub_token_claims
+    app.state.auth_shim_bypass = True
 
     with patch.object(Base.metadata, "create_all"):
         with TestClient(app) as test_client:
@@ -104,3 +105,4 @@ def client() -> TestClient:  # type: ignore[type-arg]
 
     # Clean up overrides after the session
     app.dependency_overrides.clear()
+    app.state.auth_shim_bypass = False

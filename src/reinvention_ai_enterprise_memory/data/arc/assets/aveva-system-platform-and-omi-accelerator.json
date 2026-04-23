@@ -1,0 +1,48 @@
+{
+  "name": "AVEVA System Platform and OMI Accelerator",
+  "slug": "aveva-system-platform-and-omi-accelerator",
+  "em_slug": "aveva-system-platform-and-omi-accelerator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/17f2daa6-e721-4859-9b8a-c653baffb3f8"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "High Initial Quality: Reuse of pre-designed architecture and best practices ensures high quality.",
+    "Enhanced Operational Efficiency: Better understanding and action on process status and issues.",
+    "Standardization: Enforces standardization across various levels, improving consistency and efficiency.",
+    "Scalability: Highly scalable to expand system templates and devices.",
+    "Improved Time-to-Value: Accelerates the development and deployment process.",
+    "Reduced Costs: Significant reductions in defining requirements, design time, development, and unit testing.",
+    "Less Effort and Risk: Mitigates traditional risks and reduces the effort required for system integration."
+  ],
+  "description": {
+    "description": "The AVEVA System Platform and OMI Accelerator is a comprehensive solution designed to modernize SCADA systems by integrating standardized templates, best practices, and scalable configurations. It offers tight integration with Rockwell PLCs, enabling seamless connectivity and data transactions between SCADA, MES, and other business systems. The platform supports rapid prototyping, efficient testing, and deployment, reducing development time and costs while enhancing operational efficiency. Key features include contextual navigation, standardized device faceplates, auto I/O assignment, and robust alarm management, all aimed at accelerating time-to-value and improving return on investment for industrial automation projects.",
+    "short_description": "AVEVA System Platform & OMI Accelerator by Accenture enhances industrial automation through standardized SCADA, PLC solutions. It provides templates, documentation, best practices & a demo app to reduce development time & costs while improving value.",
+    "use_case": "<p><strong>Food Manufacturer Modernization</strong>: A bread and bun manufacturer faced challenges with high demand, staff turnover, and outdated equipment. The AVEVA System Platform and OMI Accelerator helped modernize their plant, improving just-in-time delivery and process visibility while reducing downtime and training time.</p>"
+  },
+  "contacts": {
+    "owner": "dario.rossi@accenture.com",
+    "poc": "gregory.macfarlane@accenture.com;patrick.kerigan@accenture.com;satyavathi.narni@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "digital-production-and-operations",
+    "net-zero-infrastructure"
+  ],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "d208cae5-8708-43b6-9c4b-a7c36ee77a5a"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "name": "CUBE - Core & Universal Banking Evaluation",
+  "slug": "cube-core-universal-banking-evaluation",
+  "em_slug": "cube-core-universal-banking-evaluation",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/34c62188-e340-4d64-9feb-45d444b7210c"
+  },
+  "client_stories": [],
+  "benefits": [
+    "CUBE provides an inventory of 2000+ functional requirements covering the areas like  CIF, CASA, Teller, Deposit, Remittance, Letter of credits, Bills, Loans, General Ledger, Standing Instruction, Islamic Banking etc. and 400+ technical requirements for ready use for Banks._x000D_\nCUBE framework also provides a list of Banking Glossary which has more than 1000+ key jargons in Banking landscape."
+  ],
+  "description": {
+    "description": "The tool evaluates various Vendors using frameworks like various functional and non-functional parameters , Application Demos Scoring, Reference Site Visit and Commercial evaluation_x000D_\nCUBE provides a templatized Evaluation framework which can lead to better evaluation result, provides optimum transparency, eliminates any kind of subjectivity and helps banks to find suitable and cost-effective vendor._x000D_\nCUBE has an AI driven framework for core banking evaluation which will lead to cost effectiveness and reduce manual operation._x000D_\nA highly configurable asset, CUBE also provides more than 2000+ functional inventories and 400+ technical inventories for ready use for Banks._x000D_\nCUBE is a flexible asset and can incorporate any custom criteria asked by Bank._x000D_\nCUBE provides a visual dashboard on scoring parameters and has an ability to send the dashboard to the relevant decision makers which again is configurable. _x000D_\n",
+    "short_description": "CORE & UNIVERSAL BANKING EVALUATION Framework (CUBE) is an asset built to augment the capabilities of Banks using AI enabled framework._x000D_\n",
+    "use_case": "Core banking Platform evaluation criteria were referred in KTB, Natwest._x000D_\nFunctional Requirement coverage being used in BOQ, KTB"
+  },
+  "contacts": {
+    "owner": "koushik.goswami@accenture.com",
+    "poc": null,
+    "sponsor": "rajeev.d.nair"
+  },
+  "solutions": [
+    "core-banking-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "5d6c29ec-c4b0-4cdc-a7a8-eb22592f2d17"
+  }
+}

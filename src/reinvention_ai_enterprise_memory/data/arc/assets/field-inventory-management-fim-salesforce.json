@@ -1,0 +1,47 @@
+{
+  "name": "Field Inventory Management(FIM) (Salesforce)",
+  "slug": "field-inventory-management-fim-salesforce",
+  "em_slug": "field-inventory-management-fim-salesforce",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myaccenture.my.salesforce-sites.com",
+        "url": "https://myaccenture.my.salesforce-sites.com/ara?urlType=Ara&enterpriseId=userEntId&type=Industry Solutions&assetName=Field Inventory Management(FIM)"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_1ftojbio"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Saving maintenance cost and FTEs",
+    "Increased Inventory Accuracy",
+    "Reduction in audit duration"
+  ],
+  "description": {
+    "description": "This is a packaged solution to help organizations performing inventory audits on warehouses, trunk stocks and consignment locations by scanning barcodes, reconciling mismatched products, capturing customer signatures._x000D_\n_x000D_\nAs a first step, sales reps creates inventory audit or bulk audit can be uploaded by Admin. On audit start date, sales rep visits consignment location and starts audit from salesforce one app or salesforce application through browser. _x000D_\nThey can use the mobile app to scan product barcodes or add/update counts directly for non-serialized products. _x000D_\nAfter counting all available products in the location, they can capture signature of the customer available in the audit location. _x000D_\nThey have the capability to provide reconciliation reason and comments on mismatched products._x000D_\n_x000D_\nBy centralizing the overall inventory audit process in one app, we help organizations to reduce audit duration and number of resources required around this process. It also helps to achieve higher frequency of audits, as mandated by in some countries. This also provides increased accuracy on inventory data.",
+    "short_description": "An automated solution to complete inventory audits by scanning barcodes, reconciling mismatched products, capturing customer signatures. It reduces manual effort, support agent FTEs, saves cost by eliminating standalone cycle counting apps.",
+    "use_case": "<p>Cycle counting is a method of checks and balances by which companies confirm physical inventory counts match their inventory records. This method involves performing a regular count and recording the adjustment of specific products.&nbsp;</p><p><span style=\"background-color:rgb(255,255,255);color:rgb(35,31,32);\">Physical inventory counts are when you physically count all the products in your store and/or warehouse and compare it to what’s recorded in your inventory software. Cycle count is different than physical,it is completed in manageable pieces on a regular basis throughout the year, focusing only on a limited number of products at a time.</span></p><p><span style=\"background-color:rgb(255,255,255);color:rgb(35,31,32);\">The steps followed during cycle count are as below.</span></p><ul><li><span style=\"background-color:rgb(255,255,255);color:rgb(35,31,32);\">Review Records</span></li><li><span style=\"background-color:rgb(255,255,255);color:rgb(35,31,32);\">Create or Upload the Cycle Count plan</span></li><li><span style=\"background-color:rgb(255,255,255);color:rgb(35,31,32);\">Begin the count</span></li><li><span style=\"background-color:rgb(255,255,255);color:rgb(35,31,32);\">Investigate and Reconcile</span></li><li><span style=\"background-color:rgb(255,255,255);color:rgb(35,31,32);\">Adjust records</span></li><li><span style=\"background-color:rgb(255,255,255);color:rgb(35,31,32);\">Calculate and repeat</span></li></ul><p>Companies usually are looking to automate their cycle counting process, which can improve inventory accuracy with less maintenance cost. By replacing Excel spreadsheets or other manual inventory control systems with one centralized application, companies can more efficiently track their stock — all while reducing human error and saving time, money and valuable man-hours.</p>"
+  },
+  "contacts": {
+    "owner": "u.ghosh@accenture.com",
+    "poc": "akhilesh.sks@accenture.com;mani.r.yechuri@accenture.com;vendoti.sravanthi@accenture.com",
+    "sponsor": "rupa.bhattacharjee"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "d60cf1fd-fe0d-44ee-b5fa-4cfccbccf0bc"
+  }
+}

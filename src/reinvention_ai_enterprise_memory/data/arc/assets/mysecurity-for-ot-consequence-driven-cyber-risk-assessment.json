@@ -1,0 +1,38 @@
+{
+  "name": "mySecurity for OT: Consequence Driven Cyber Risk Assessment",
+  "slug": "mysecurity-for-ot-consequence-driven-cyber-risk-assessment",
+  "em_slug": "mysecurity-for-ot-consequence-driven-cyber-risk-assessment",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/4814b34f-b86d-4c3f-b0dd-319bad92644f"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Higher degree of automation than typical risk assessment methodologies",
+    "Reduces the experience and  knowledge required from the assessors."
+  ],
+  "description": {
+    "description": "The methodology calculates risk as a function of the potential impact and the cybersecurity posture of the systems under consideration (SuC), thus avoiding the use of subjective data such as probabilistic estimations. At the core of the methodology there is a control effectiveness assessment that is used to determine how well (or bad) are the SuCs defended against cyber-attacks. The methodology includes a catalogue of security controls that includes recommended tests for the assessment of each control as well as typical evidences required to demonstrate their effectiveness. The catalogue has also a mapping of the controls to typical threats which is used to identify relevant threats avoiding the upfront definition of risk scenarios. Once the potential impact is known and the control effectiveness is calculated, the methodology provides a numerical method to automatically calculate the initial and final (after applying security controls) risk._x000D_\nThe methodology allows for easy adaptation of the risk parameter scales and results to those used by the corporate risk management framework, allowing this way easy comparison of OT cyber-risk to other corporate risks.",
+    "short_description": "This consequence-driven cyber-risk assessment methodology, minimizes the subjectivity of the assessment and allows a high degree of automation making it suitable for its use on cyber-physical environments.",
+    "use_case": "<p>Identification of cyber risks as part of the corporate risk management process, or as ad-hoc assessments.</p>"
+  },
+  "contacts": {
+    "owner": "ignacio.paredes@accenture.com",
+    "poc": "luis.luque@accenture.com;luis.parrondo@accenture.com;pablo.andres.vaquero@accenture.com;p.marin.fernandes@accenture.com;richard.piggin@accenture.com;silke.t.larson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cyber-physical-security",
+    "digital-core-transformation-for-high-tech"
+  ],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "e3e4d00c-661e-403a-8008-c8e40c3b9a97"
+  }
+}

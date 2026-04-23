@@ -1,0 +1,36 @@
+{
+  "name": "Microsoft CAT 15 Tool",
+  "slug": "microsoft-cat-15-tool",
+  "em_slug": "microsoft-cat-15-tool",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/a0252273-15ca-41a0-9116-e4843dea022d"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Automatization and direct ESG platform integration (e.g., MSM) makes financed emissions calculations more efficient and can be executed more frequently",
+    "Financed emissions calculations enable carbon hot-spot analysis, monitoring, tracking of progress towards net zero targets and reporting in line with frameworks like CSRD",
+    "Standardized tool-based solution reduces risk of human error in calculations and data inputs and can handle larger datasets than excel, enhancing reliability on emissions data"
+  ],
+  "description": {
+    "description": "As of now asset is developed for 3 out of 5 assets classes, Where Corporate bonds, Equity & Sovereign bonds are completed.",
+    "short_description": "This is the Initial Version of Asset. ",
+    "use_case": "<p><span style=\"background-color:rgb(245,245,245);color:rgb(0,0,0);\">The financial institution needs a robust, automated, and integrated tool to calculate audit-ready financed emissions (our lion’s share of emissions!) while coping with low data availability. This tool will help in calculating the metrics based on PCAF Standards.&nbsp;</span></p>"
+  },
+  "contacts": {
+    "owner": "v.devanathan@accenture.com",
+    "poc": "eshan.c.sharma@accenture.com;goutam.a.das@accenture.com;raman.b.bhatia@accenture.com;vanita.visvanath@accenture.com;v.v.kumar.singh@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "3c40d367-e3c5-461c-97ee-297026e0142e"
+  }
+}

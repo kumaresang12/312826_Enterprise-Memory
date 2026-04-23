@@ -1,0 +1,48 @@
+{
+  "name": "Transformation Office Capability Assessment",
+  "slug": "transformation-office-capability-assessment",
+  "em_slug": "transformation-office-capability-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabE1kd1lTRk9pK3BCVSs3cjZ1d292c05sMlRaK0s0PQ=="
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/0d6eb6b7-79a8-43b8-b035-0671210af631"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/0d6eb6b7-79a8-43b8-b035-0671210af631"
+  },
+  "client_stories": [],
+  "benefits": [
+    "The assessment usually takes place either during the sales process or as a part of the Discovery phase of a project."
+  ],
+  "description": {
+    "description": "The Transformation Office Capability Assessment supports the Transformation Office (TO) offering. There are approximately 20 questions in the assessment, and it should not take more than 30 minutes to complete. The purpose of conducing the Assessment with the client is to create a shared understanding of the current presence and maturity of the client’s TO capability, and identify areas of future focus across the five key areas: Vision, Value, Governance, Integration, and Talent. Transformation Office is a must-have for all large transformation deals.",
+    "short_description": "The Transformation Office Capability Assessment supports the Transformation Office (TO) offering. There are approximately 20 questions in the assessment, and it should not take more than 30 minutes to complete. ",
+    "use_case": "<p><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">The assessment usually takes place either during the sales process or as a part of the Discovery phase of a project. It is meant for Transformation lead, Solution architect and Transformation office lead.</span></p>"
+  },
+  "contacts": {
+    "owner": "alex.moore@accenture.com",
+    "poc": "g.a.manikumar@accenture.com;irene.rozman@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "18092487-0e5b-46b5-9b2f-e5f20d1fa6ce"
+  }
+}

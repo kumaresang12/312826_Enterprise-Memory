@@ -1,0 +1,42 @@
+{
+  "name": "Business Health Index",
+  "slug": "business-health-index",
+  "em_slug": "business-health-index",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace//products/insight-details/81369088-f0ae-40af-81c5-e6c5fd77dbb3"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/e2ff7e46-3151-47d4-8a9c-d8401e234c6a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Comprehensive framework provides holistic measure of an organizations health to drive impactful enterprise reinvention",
+    "Deep dive with contextual Insights and underlying KPIs to understand reason for over/ under performance to identify whitespace to drive transformation initiatives",
+    "Peer benchmarking to compare organization performance vis-à-vis selected industry peers across 6 areas and 20+ sub areas"
+  ],
+  "description": {
+    "description": "BHI provides a holistic view of organization's performance by:_x000D_\n1. Client Health Monitoring - Periodic monitoring of client’s health and identify triggers that might pose a risk to the business using external sources_x000D_\n2. In-depth Diagnosis - BHI can also be used to identify underlying reasons for the current health of a client using data-driven approach_x000D_\n3. Benchmark Performance - Compare performance against key peers to identify areas of over/ under performance",
+    "short_description": "Business Health Index provides a holistic view of the organization’s performance and health from an outside in perspective. It goes above and beyond the traditional financials, and looks at 6 dimensions covering business and operating model.",
+    "use_case": "Org Monitoring - Monitor and react to changes in internal and external environments to keep pace with consistently changing landscape_x000D_\n_x000D_\nUnderstand the Competition- Harvest client data to update benchmarks and provide a “Live” view of the industry _x000D_\n_x000D_\nOptimization Opportunities- Identify opportunities, set targets and track benefits for transformation programs to improve performance_x000D_\n_x000D_\n"
+  },
+  "contacts": {
+    "owner": "sidd.singh@accenture.com",
+    "poc": "abhay.g.gupta@accenture.com;abhishek.ch@accenture.com;nandini.sachdev@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "5ff0de1f-e268-43dc-ab39-398fb3620b44"
+  }
+}

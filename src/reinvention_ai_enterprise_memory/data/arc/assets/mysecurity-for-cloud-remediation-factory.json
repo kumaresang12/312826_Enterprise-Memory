@@ -1,0 +1,49 @@
+{
+  "name": "mySecurity for Cloud: Remediation Factory",
+  "slug": "mysecurity-for-cloud-remediation-factory",
+  "em_slug": "mysecurity-for-cloud-remediation-factory",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:p:/r/sites/CSO/RemediationFactory/Shared%20Documents/Remediation%20Factory%20Stage%201.pptx?d=w4c476e6d2b3a460386037f1156c0f3cf&csf=1&web=1&e=08CNVA"
+      },
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/sites/CSO/RemediationFactory"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/r/sites/CSO/RemediationFactory/Shared%20Documents/Remediation%20Factory%20Stage%200.pptx?d=wf2644eece85241dd8e335489cbf16f50&csf=1&web=1&e=oQZ5GM"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduce remediation time by up to 60% with AI-assisted automation.",
+    "Cut repeat misconfigurations by 70% with preventative guardrails.",
+    "Improve compliance scores by 40% within the first remediation wave.",
+    "Free up 30 - 40% of internal team capacity by offloading risk fixes."
+  ],
+  "description": {
+    "description": "Remediation Factory is an end-to-end solution designed to help organizations quickly and efficiently address misconfigurations, vulnerabilities, and compliance gaps found in cloud environments and application workloads. It enables clients to offload risk remediation efforts without disrupting their core delivery teams, ensuring security improvements are made with minimal operational impact._x000D_\nRemediation Factory follows a phased, wave-based remediation methodology that prioritizes fixes by risk, cost, and workload impact. Findings from CSPM tools, SAST/DAST scans, and vulnerability reports are dissected, grouped, and scheduled in collaboration with application owners. Automated scripts are deployed where feasible by using AI capabilities to auto-remediate, reducing time-to-fix and ensuring faster compliance._x000D_\nRemediation Factory is equipped with reactive and preventative guardrails, including tailored scripts, IAM controls, configuration baselines, and policy enforcement, which help prevent risks from accumulating in the future. The solution also includes training and handoff sessions, enabling clients to sustain security improvements independently after engagement ends._x000D_\nKey problems solved:_x000D_\n•\tBacklogged vulnerabilities and misconfigurations_x000D_\n•\tOverburdened dev and platform teams_x000D_\n•\tSlow manual remediation cycles_x000D_\n•\tInconsistent or incomplete cloud security practices_x000D_\nDifferentiators:_x000D_\n•\tAI-assisted auto-remediation for common risks_x000D_\n•\tModular and customizable approach by cloud provider or application stack_x000D_\n•\tExperienced remediation engineers who minimize downtime_x000D_\n•\tBuilt-in accelerators and guardrails to speed remediation and prevent recurrence_x000D_\nRemediation Factory not only fixes what’s broken- it lays the groundwork for long-term cloud resilience.",
+    "short_description": "Remediation Factory accelerates cloud risk mitigation using automation, AI, and Accenture talent to reduce workload on account teams while improving security posture through smart scripts, wave based remediation and long term guardrails. ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "chase.sylvester@accenture.com",
+    "poc": "parisa.koochack@accenture.com;sahil.mamgain@accenture.com;silke.t.larson@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cybersecurity"
+  ],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "d8a0307c-a87a-4d17-90b3-f2797c76a2e3"
+  }
+}

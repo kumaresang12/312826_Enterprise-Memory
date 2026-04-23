@@ -1,0 +1,45 @@
+{
+  "name": "mySecurity Diagnostic for Cyber Resilience (CRD)",
+  "slug": "mysecurity-diagnostic-for-cyber-resilience-crd",
+  "em_slug": "mysecurity-diagnostic-for-cyber-resilience-crd",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_s6oq8zkl"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/6fa89079-93fe-4936-b163-518e479c8014"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Measurement of Attack Surface & Exposure.",
+    "Security Tooling consolidation insights (ROI)",
+    "Insights into M&A targets or pre-merger risk diagnostics.",
+    "Cyber Risk Validation."
+  ],
+  "description": {
+    "description": "MySecurity Diagnostic for CRD version 2.0 includes Accenture's methodology and technical accelerators for data collection across various technology environments. Version 2.0 has been tailored to support accelerated analysis for M&D due diligence and post-legal day 1 reviews.",
+    "short_description": "An inside-out view of the internal attack surface, cyber risks, and control validation using real threat tradecraft and techniques, industry frameworks, and the technical landscape across on-prem, OT, and cloud.",
+    "use_case": "<ol><li>\"help me understand my full attack surface and prioritize remediation plans\" - Full diagnostic to understand a holistic review of the attack surface and cyber risk insights.</li><li>\"I need to quickly assess the level of risk of an M&amp;A target or acquisition\" M&amp;A Due Diligence or post legal day 1 review.</li><li>\"I need to understand the level of cyber risk with my multi-cloud environment\" Multi-Cloud security posture review.</li><li>\"We just had an incident\" Post-breach review to understand the extent of a particular exposure or vulnerability.</li></ol>"
+  },
+  "contacts": {
+    "owner": "ryan.leininger@accenture.com",
+    "poc": "heather.larrieu@accenture.com;jeffrey.beley@accenture.com;silke.t.larson@accenture.com;taylor.e.roth@accenture.com",
+    "sponsor": "stefano.v.ciminelli"
+  },
+  "solutions": [
+    "operational-technology-reinvention-for-mining"
+  ],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "df54561a-77a4-4f89-ab51-6ea3142995e5"
+  }
+}

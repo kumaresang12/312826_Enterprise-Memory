@@ -1,0 +1,57 @@
+{
+  "name": "Financial Projections & Insights",
+  "slug": "financial-projections-insights",
+  "em_slug": "financial-projections-insights",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "fpi.accenture.com",
+        "url": "https://fpi.accenture.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_mmnxzll2"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/e4665b8a-403a-468f-82fc-538f3c39047e",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/c51b3eac-32e7-4fd3-adb0-c954d4bd2eec"
+  },
+  "client_stories": [
+    {
+      "client_name": "FPI -AI-Enabled Forecasting",
+      "title": "Technology",
+      "description": "The Financial Projections & Insights (FPI) platform revolutionizes forecasting by transitioning from manual methods to an AI-enabled digital solution. It enhances accuracy and consistency in financial projections, supports scenario modeling, and provides actionable insights.",
+      "url": "https://kxdocuments.accenture.com/Contribution/bb31d992-ad90-40bf-b33f-8847484e46d2"
+    }
+  ],
+  "benefits": [
+    "Working across all nodes of the business consistently, from Market to Client Group",
+    "Improvement in Revenue Projection",
+    "Data Science predictions supported by on ground experience and real time inputs",
+    "Improvement in CCI Projection Accuracy greater than 95% at Client Group"
+  ],
+  "description": {
+    "description": "Key features of the FPI tool include:_x000D_\n- Generate multi-month out Revenue and profitability data science projections, at multiple levels in the corporate hierarchy that are bottom-up and top-down consistent_x000D_\n- Provide actionable Insights at multiple levels in the hierarchy_x000D_\n- Digitization of Revenue PoVs_x000D_\n- UI to facilitate the inputs from end users_x000D_\n_x000D_\n",
+    "short_description": "AI enabled tool for projections and actionable insights catering to finance stakeholders across Markets, MU, CG, Services.",
+    "use_case": "<p>Phase 1 of the platform has been deployed for Accenture finance teams from global to client group level</p>"
+  },
+  "contacts": {
+    "owner": "alok.d.sharma@accenture.com",
+    "poc": "maninder.kaur.madaan@accenture.com;priyankar.bhowal@accenture.com;vijay.gumbar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "0517356f-6078-42cb-9d5e-2897593e92d6"
+  }
+}

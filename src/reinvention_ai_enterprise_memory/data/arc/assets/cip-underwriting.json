@@ -1,0 +1,49 @@
+{
+  "name": "CIP Underwriting",
+  "slug": "cip-underwriting",
+  "em_slug": "cip-underwriting",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "uw.cognitiveinsurance.accenture.com",
+        "url": "https://uw.cognitiveinsurance.accenture.com/pc/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_9i75kpx0"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/r/sites/OneAccenture-AssetDrivenTransformation-FY23_GTM_SalesCampaign/_layouts/15/Doc.aspx?sourcedoc=%7B253EE0E2-52BD-44DC-B8C4-657E1E1E5D77%7D&file=ACN_AWS_Insurance_Intelligent%20UW%20Solution_Generic_Stage_0_Refreshed.pptx&action=edit&mobileredirect=true"
+  },
+  "client_stories": [],
+  "benefits": [
+    "SPEED & EFFORT TO QUOTE REDUCTION",
+    "UW QUALITY IMPROVEMENT",
+    "CYCLE TIME REDUCTION",
+    "RETENTION IMPROVEMENT"
+  ],
+  "description": {
+    "description": "Completely transform your underwriting with 3rd Generation platform capabilities that can connect to any existing systems, to accelerate growth and process efficiencies. _x000D_\n_x000D_\nAccenture provides a 3rd generation, modular platform driven by analytics and AI, that powers each step across the digital underwriting journey. The platform is offered through flexible delivery and commercial models and can be deployed end-to-end or customized with individual solutions  that seamlessly connect to existing client systems. ​_x000D_\n",
+    "short_description": "Cognitive Insurance Platform (CIP) Underwriting is an end-to-end solution that looks to enable the new generation of underwriting. The solution simplifies the entire underwriting life cycle across intake through to policy issuance.",
+    "use_case": "Supporting P&C, Group Benefit & Life lines of businesses:_x000D_\n1. Intelligent Ingestion ​- Perform Intelligent intake of broker submissions and seamlessly extract information from submission documents to capture and store all available data.​_x000D_\n2. UW Portal ​- Efficiently navigate the submission process, with clear and intuitive views and displays of information, in one place. Enrich internal data through connectivity to 3rd party data sources, and easily access comparative analytics insights for an in-depth and holistic view into broker submissions.​_x000D_\n3. E2E Data Management​ - Pull together internal and external data all in one central location in order to evaluate broker submissions.​_x000D_\nPipeline Improvement​ - Combine Intelligent Ingestion capabilities to intake broker submissions and seamlessly extract information from submission documents, with a rules engine that identifies submissions that meet broker appetite using pre-selected rules, and a win propensity model that automatically displays the win potential of a submission.​_x000D_\n4. E2E Comprehensive Platform​ - One comprehensive offering that brings together all the individual units above to completely transform your underwriting processes.​"
+  },
+  "contacts": {
+    "owner": "lalit.bansal@accenture.com",
+    "poc": "amol.m.patnaik@accenture.com;aubrey.heilman@accenture.com;manoo.sharma@accenture.com;rohit.mahendra.sapra@accenture.com;sunil.konanki@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "cfbfe9d2-f673-4aea-b3ed-a0926d81db29"
+  }
+}

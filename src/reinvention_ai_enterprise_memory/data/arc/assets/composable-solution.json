@@ -1,0 +1,30 @@
+{
+  "name": "Composable Solution",
+  "slug": "composable-solution",
+  "em_slug": "composable-solution",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "The Composable Solutions section on myConcerto highlights modular, reusable offerings that extend beyond standard SAP S/4HANA capabilities. It typically includes Business Technology Platform (BTP) apps, low-code/no-code customization options, automation tools like IRPA bots, and analytics dashboards (e.g., SAC) to accelerate delivery and enable flexibility for industry-specific needs.",
+    "short_description": "Composable Solutions deliver modular, reusable components—such as BTP apps, automation tools, and analytics dashboards—that extend SAP S/4HANA and enable rapid, flexible industry-specific innovation",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "sree.latha.kollipara@accenture.com",
+    "poc": "i.o.sharma@accenture.com;s.a.setia@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "1d79493a-9d44-455f-a6ff-ae87c4a11cad"
+  }
+}

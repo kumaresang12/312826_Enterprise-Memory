@@ -1,0 +1,42 @@
+{
+  "name": "Gen AI Future Contact Center",
+  "slug": "gen-ai-future-contact-center",
+  "em_slug": "gen-ai-future-contact-center",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_wm5hvidi"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/9f75177f-a73c-492e-959c-64f8c0929d56"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Tracks metrics in call center. _x000D_\nTranscribes, analyzes, and evaluates quality assurance on 100% of customer calls.",
+    "Improves efficiency, drives behavioral changes, reduces cost by reducing wait time._x000D_\nIncreases productivity, automates menial tasks (chat summarization) so that agents can focus on customers.",
+    "Increase engagement & customer experience. Promotes brand reputation & loyalty"
+  ],
+  "description": {
+    "description": "Live Assist Buddy:_x000D_\nSolutioned live call transcription & diarization to help agent distinguish between multiple speakers_x000D_\nProvides complete QnA support using RAG technique to provide accurate and up-to-date information that they can access in real time._x000D_\nPost Call Analysis:_x000D_\nGenerates call summary with PII identification, agent notes, email gen, QnA with metrics associated with conversation _x000D_\nSpeech diarization to identify agent vs customer, monitor sentiments and provide feedback",
+    "short_description": "Live Assist Buddy_x000D_\nPost Call Analysis",
+    "use_case": "<ul><li><span style=\"color:black;\"><strong>Post Call Intelligence</strong></span><br><span style=\"color:#333333;\">Analyzes call data and transcript of agent and customer interaction including:</span><br><span style=\"color:#333333;\">Call Tagging &amp; Classification</span><br><span style=\"color:#333333;\">Customer and Agent Sentiment</span><br><span style=\"color:#333333;\">Call Summarization</span><br><span style=\"color:#333333;\">Speaker Diarization</span></li><li><span style=\"color:#333333;\"><strong>Agent Performance Intelligence</strong></span><br><span style=\"color:#333333;\">Analyze call data to ensure protocol is followed and information is secure and protected</span><br><span style=\"color:#333333;\">PII Masking</span><br><span style=\"color:#333333;\">Voice ID as Correlation ID</span></li><li><span style=\"color:#333333;\"><strong>Trust.AI</strong></span><br><span style=\"color:#333333;\">Evaluate and gauge the link between human behaviors and trust outcomes by leveraging Artificial Intelligence and Behavioral Science, including:</span><br><span style=\"color:#333333;\">Real-time agent assist</span><br><span style=\"color:#333333;\">Agent performance</span></li><li><span style=\"color:#333333;\"><strong>Live AI Assisted Agent</strong></span><br><span style=\"color:#333333;\">Equips agents with AI powered tools during a conversation to&nbsp;improve customer outcomes:</span><br><span style=\"color:#333333;\">Q&amp;A Knowledge Assist</span><br><span style=\"color:#333333;\">Real-time transcription</span><br><span style=\"color:#333333;\">Live Sentiment</span></li></ul>"
+  },
+  "contacts": {
+    "owner": "asit.agarwal@accenture.com",
+    "poc": "akshay.tutika@accenture.com;g.krishna.c.s@accenture.com;m.o.chandrashekar@accenture.com;zarina.moosa.juneja@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Applied Intelligence Platform",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "3d6a18aa-94ce-4260-bc2d-8a9fcdc1b7f3"
+  }
+}

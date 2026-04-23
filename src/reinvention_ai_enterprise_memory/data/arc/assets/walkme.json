@@ -1,0 +1,54 @@
+{
+  "name": "WalkMe",
+  "slug": "walkme",
+  "em_slug": "walkme",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "auth.walkme.com",
+        "url": "https://auth.walkme.com"
+      },
+      {
+        "label": "www.walkme.com",
+        "url": "https://www.walkme.com/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_q3jlcp3s"
+      }
+    ],
+    "microsite": "https://in.accenture.com/cioorganization/journey-change-management-walkme/",
+    "product_roadmap": "https://ts.accenture.com/:p:/s/WalkMeCoE/Ec3GptuMW1BJlOfIu1E5sT8BO7LNxB8zJqq_-W_s7TkqEw?e=gdr9uh"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Cost savings: Accelerate training duration and reduce support cost.",
+    "Simplified user experience: Via automation of tedious/complex tasks.",
+    "Productivity: Improve productivity and process adherence for agents.",
+    "Quality: Users can successfully and accurately complete complex processes."
+  ],
+  "description": {
+    "description": "WalkMe provides a reliable, secure, and scalable solution that is easy to set up without requiring deep integration with target applications. It has a cross-application ability to guide users as they move through multiple screens and applications to perform a process. It helps automate mundane tasks to ensure accurate and faster process completion.",
+    "short_description": "A cloud-based digital adoption platform that provides comprehensive and contextual step-by-step guidance to users while using online applications.",
+    "use_case": "<p><strong>PROBLEM AREAS…</strong><br>1. Complex rules govern data entry, leading to mistakes, rework and rejection of completed forms.<br>2. Agents spend significant time and effort referring to knowledge repository to check specific business rules that apply.<br>3. Agents have limited hands-on process practice / training or might have missed parts of knowledge sessions.<br>4. Virtual Training and the New Normal.<br>5. Process involves repetitive clicks and entering repetitive information across multiple fields manually, from one webpage to another.<br>6. Process evolution, or new work instructions need to be generated.<br><strong>SOLUTIONS USING WALKME</strong><br>1. Assisted users with WalkMe guidance and validations while they perform actions and fill forms.<br>2. Use of Resources to create Cheat sheet or how-to-docs along with navigational support made available in one place inside web applications for easy access.<br>3. Course materials and lessons on the Learning board (TeachMe) to re-enforce learning, assess knowledge retention and performance management.<br>4. Automated repetitive actions such as moving data from a screen to screen and navigating between web-pages and forms.<br>5. Easy updates or modifications to WalkMe guidance; WalkMe content downloaded as PDF or Word docs if needed for review.<br>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "sagar.raj@accenture.com",
+    "poc": "anantha.krishna@accenture.com;dan.j.linsky@accenture.com;rajesh.sambangi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified",
+    "version_uid": "e36c6f78-381c-465c-85b5-7db908aed841"
+  }
+}

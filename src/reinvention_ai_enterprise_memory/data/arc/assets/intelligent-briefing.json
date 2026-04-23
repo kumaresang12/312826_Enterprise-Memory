@@ -1,0 +1,55 @@
+{
+  "name": "Intelligent briefing",
+  "slug": "intelligent-briefing",
+  "em_slug": "intelligent-briefing",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/technologyforoperations/toolsnavigator/marketing_operations/intelligent-briefing/"
+      },
+      {
+        "label": "synopsformarketing.accenture.com",
+        "url": "https://synopsformarketing.accenture.com"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "go.accenture.com",
+        "url": "https://go.accenture.com/S4MOverviewVideo"
+      }
+    ],
+    "microsite": "https://go.accenture.com/understandingS4M",
+    "additional_docs": "https://go.accenture.com/S4MInfoRequest"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Data driven content recommendations",
+    "Standardizes briefing",
+    "Intuitive user interface",
+    "This asset transforms the way marketing campaigns are planned and brought to life. It improves speed to briefing and eases the creation, coordination and implementation of all these campaigns.",
+    "Predictive CRM insights"
+  ],
+  "description": {
+    "description": "Intelligent Briefing is an application built on the SynOps for Marketing platform designed to streamline and enhance the process of creating marketing briefs. It allows client marketing teams to submit detailed information about the campaigns they want to run and content to create, whether they are simple single channel or complex multi-channel with multiple deliveries per channel. It provides a user-friendly interface that facilitates smart decision-making by offering all the necessary details in an organized manner._x000D_\nMarketing teams can use Intelligent Briefing to efficiently plan and execute their campaigns. It supports the submission of campaign details, enabling teams to outline their objectives, target audience, and desired outcomes. It integrates seamlessly with clients' own data models or third-party data sources, provided they share the API details. This integration ensures that all relevant data is available for making informed decisions._x000D_\nIntelligent Briefing offers several key functionalities, including campaign planning, data integration, a user-friendly interface, and smart decision-making. It addresses several common challenges faced by marketing teams, such as complex campaign management, data integration, efficiency, and decision-making. It stands out due to its unique combination of features and capabilities, including integration with the SynOps platform, a user-friendly design, comprehensive functionality, and data-driven decisions._x000D_\nIntelligent Briefing is a powerful tool that enhances the efficiency and effectiveness of marketing campaign & content planning and execution, providing a competitive edge to businesses.",
+    "short_description": "Intelligent Briefing leverages advanced tech and data integration to enhance the briefing process with relevant data. It simplifies complex campaign management, enhances decision-making, and boosts efficiency, providing a competitive edge.",
+    "use_case": "Loreal, GSK                                                                                  "
+  },
+  "contacts": {
+    "owner": "kamlesh.chaudhari@accenture.com",
+    "poc": "elizabeth.eckard@accenture.com;sawani.bade@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "ae1c4058-6233-417e-b142-caa89401e454"
+  }
+}

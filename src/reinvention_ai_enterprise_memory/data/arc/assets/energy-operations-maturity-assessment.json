@@ -1,0 +1,41 @@
+{
+  "name": "Energy Operations Maturity Assessment",
+  "slug": "energy-operations-maturity-assessment",
+  "em_slug": "energy-operations-maturity-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa01mdzVmYWNoMDZKOEVmSVBNVjVoRk1ueWhSSFE9PQ=="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "To create ways of engaging with clients by providing a definition of energy operations maturity such that clients can quickly understand their AS IS maturity levels, and take the appropriate next steps."
+  ],
+  "description": {
+    "description": "Energy Operations Maturity Assessment toll aims at evaluating the digital maturity across the organization by identifying the degree of implementation of different digital technologies along with providing a framework to select right areas to implement digital initiatives.",
+    "short_description": "The Assessment aims at evaluating the digital maturity across the organization by identifying the degree of implementation of different digital technologies along with providing a framework to select right areas to implement digital initiatives.",
+    "use_case": "<p>The Assessment can be rolled out to Client Leads and Excellence Leads. <span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">Energy Operations Maturity Assessment toll aims at evaluating the digital maturity across the organization by identifying the degree of implementation of different digital technologies along with providing a framework to select right areas to implement digital initiatives. To create ways of engaging with clients by providing a definition of energy operations maturity such that clients can quickly understand their AS IS maturity levels, and take the appropriate next steps.</span></p>"
+  },
+  "contacts": {
+    "owner": "gregor.koziol@accenture.com",
+    "poc": "a.predian@accenture.com;g.a.manikumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "operational-technology-reinvention-for-mining"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "208b3d3a-6731-4e21-977d-fe20795046e9"
+  }
+}

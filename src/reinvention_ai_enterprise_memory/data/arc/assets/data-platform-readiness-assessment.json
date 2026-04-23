@@ -1,0 +1,46 @@
+{
+  "name": "Data Platform Readiness Assessment",
+  "slug": "data-platform-readiness-assessment",
+  "em_slug": "data-platform-readiness-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa01DMEpmYWJkaWtTRXRIYW84RDV6aW5SRklkUEE9PQ=="
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/b773480a-1043-4b52-b8f1-b9dc265b0346"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/b773480a-1043-4b52-b8f1-b9dc265b0346"
+  },
+  "client_stories": [],
+  "benefits": [
+    "This assessment is used during the Discover Phase of Data Led Transformation. Its purpose is to enrich the understanding of the operational readiness of the client's production enterprise data platform for the Accenture team and client business owner of the data platform."
+  ],
+  "description": {
+    "description": "The Data Platform Readiness Assessment is a Discover Phase thorough exploration consisting of 127 bundles of related questions to discover and articulate the operational readiness of an enterprise data platform. The assessment probes for enterprise data platform sustainability and scalability in production. The assessment uncovers gaps in functional capabilities and establishes direct connections to people, process, technology and data.",
+    "short_description": "The Data Platform Readiness Assessment is a Discover Phase thorough exploration consisting of 127 bundles of related questions to discover and articulate the operational readiness of an enterprise data platform. ",
+    "use_case": "<p><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">The descriptive insights from the assessment are intended for use in a readout to the business owner of the enterprise data platform, usually at the VP-level or division president level. The insights are also valuable to Data Led Transformation Accenture teams to define the current state capabilities and gaps of the client enterprise data platform to enable targeting future state across people, process, technology and data.</span></p>"
+  },
+  "contacts": {
+    "owner": "vincent.j.sellner@accenture.com",
+    "poc": "g.a.manikumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "ad2d4a32-d911-4d06-91c7-fa030b3e0206"
+  }
+}

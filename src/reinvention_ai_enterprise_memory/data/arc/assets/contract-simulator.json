@@ -1,0 +1,58 @@
+{
+  "name": "Contract Simulator",
+  "slug": "contract-simulator",
+  "em_slug": "contract-simulator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "fe-contract-simulator.accenture.com",
+        "url": "https://fe-contract-simulator.accenture.com"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "in.accenture.com",
+        "url": "https://in.accenture.com/commercialclientservices/contractsimulator/"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3f77f6f4-bb20-4c68-8b86-227ffac045e5",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/61d7027c-c7ec-4324-8759-2f8263d632bc"
+  },
+  "client_stories": [
+    {
+      "client_name": "CS-Platinum Client",
+      "title": "CS-Platinum Client",
+      "description": "CS-Platinum Client",
+      "url": "https://kxdocuments.accenture.com/contribution/c8da880d-da4a-479b-9d3a-a7a707b701da"
+    }
+  ],
+  "benefits": [
+    "Improvement in CCI Projections",
+    "Automated data extracts from MME save time and eliminate processing errors",
+    "Repository to save and share scenarios and Scenario comparisons for best outcomes",
+    "Intuitive and standardized interface with immediate impact analysis on ETC and EAC margins",
+    "Drive optimal business decisions by quickly testing multiple strategies to prevent CCI leakage, or improve CCI"
+  ],
+  "description": {
+    "description": "The Contract Simulator (Scenario-modeling )tool allows users to assess how different factors affect the profitability of a contract. This application assists users in determining the most favorable outcome for contract profitability, saving them from the tedious and error-prone process of manual scenario analysis using spreadsheets. The tool incorporates several relevant \"What-If\" variables that can be adjusted to generate multiple scenarios for a specific contract. These scenarios can be shared with others and compared to similar scenarios.",
+    "short_description": "The Contract level Simulator enables users to find the best-case scenario for Revenue, Cost, CCI at a contract level in an intuitive way using relevant What-if levers to simulate impact of change on key KPIs",
+    "use_case": "<ol><li>After gaining insights into the drivers of profitability degradation for a contract, user/delivery team(s) can use the Contract Simulator to improve profitability by using any combination of following levers: Payroll costs, Non-payroll costs, Revenue, Solution Contingency for any range of future months.</li><li>For a contract with an unusual Pyramid mix value, the user/delivery team(s) can use the Contract Simulator by simulating to reduce the number of FTEs at a higher career level and backfilling with an equivalent number of FTEs at a lower career level. User(s) can also simulate to transfer FTE roles from high-cost locations to cost-effective locations to improve the Pyramid mix</li></ol>"
+  },
+  "contacts": {
+    "owner": "prabhu.mathiah@accenture.com",
+    "poc": "anup.verghese@accenture.com;dhirendra.sahani@accenture.com;leena.n.nair@accenture.com;manoj.kumar.mandal@accenture.com;yuvraj.h.singh@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "cd14c1b4-bc08-4703-9807-d104195d922d"
+  }
+}

@@ -6,6 +6,11 @@ from typing import Any, Optional
 
 from pydantic import BaseModel, Field, field_validator, model_serializer
 
+from src.reinvention_ai_enterprise_memory.models.arc_retrieval import (
+    ArcEntity,
+    PipelineMetadata,
+)
+
 
 class FilterCriteria(BaseModel):
     """Filter criteria for retrieval"""
@@ -36,9 +41,13 @@ class RetrievalRequest(BaseModel):
             "more than 100 pages, reduce chunk_limit or narrow the search query."
         ),
     )
-    ingestion_id: str | None = Field(
+    ingestion_id: str | list[str] | None = Field(
         default=None,
-        description="Optional upload-level ingestion_id to filter by all documents in that upload/batch",
+        description=(
+            "Optional ingestion ID(s) to filter retrieval. "
+            "Accepts either a single string or a list of strings. "
+            "When multiple IDs are provided, retrieves documents from ANY of the specified ingestions."
+        ),
     )
     document_id: str | None = Field(
         default=None,
@@ -70,15 +79,33 @@ class RetrievalRequest(BaseModel):
         ),
     )
 
-    @field_validator("next_token")
-    @classmethod
-    def validate_next_token(cls, v: int | None) -> int | None:
-        if v is not None and v > 100:
-            raise ValueError(
-                f"next_token={v} exceeds the maximum allowed page number of 100. "
-                "Please reduce chunk_limit or refine the search query to narrow results."
-            )
-        return v
+    # ARC enriched retrieval fields
+    arc_retrieval: bool = Field(
+        default=False,
+        description=(
+            "Enable ARC enriched retrieval pipeline. "
+            "When true, triggers entity-aware retrieval with companion data loading "
+            "for Accenture solutions and assets. Mutually exclusive with method_one_retrieval."
+        ),
+    )
+    requested_sections: list[str] | None = Field(
+        default=None,
+        description=(
+            "Companion data sections to load. None = all sections. "
+            "Solution sections: kx_documents, experts, experts_deep_link, offerings, "
+            "asset_summary, assets, industries, services. "
+            "Asset sections: catalog_links, client_stories, benefits, description, "
+            "contacts, solutions, metadata."
+        ),
+    )
+    skip_query_optimization: bool = Field(
+        default=False,
+        description=(
+            "Skip LLM query optimization (Step 1). "
+            "When true, the raw search_query is used as-is for Milvus retrieval. "
+            "Only applicable when arc_retrieval=true."
+        ),
+    )
 
 
 class ChunkResult(BaseModel):
@@ -92,15 +119,18 @@ class ChunkResult(BaseModel):
     cosine_similarity: float
     similarity_percentage: float
     ingestion_id: str
+    embedding: list[float] | None = None  # Optional embedding for deduplication (not serialized in response)
 
     @model_serializer(mode="wrap")
     def _serialize(self, handler):
-        """Omit source_id and topic_name from the response when they are None."""
+        """Omit source_id, topic_name, and embedding from the response when they are None."""
         data = handler(self)
         if data.get("source_id") is None:
             data.pop("source_id", None)
         if data.get("topic_name") is None:
             data.pop("topic_name", None)
+        # Always omit embedding from API response (internal use only)
+        data.pop("embedding", None)
         return data
 
 
@@ -109,9 +139,6 @@ class RetrievalResponse(BaseModel):
 
     search_query: str
     total_results: int
-    current_page: int
-    chunks_per_page: int
-    total_pages: int
     chunks: list[ChunkResult]
     metadata: dict[str, Any] = {}
     llm_response: str | None = Field(
@@ -134,9 +161,23 @@ class RetrievalResponse(BaseModel):
         ),
     )
 
+    # ARC enriched retrieval fields
+    entities: list[ArcEntity] | None = Field(
+        default=None,
+        description="Selected entities with companion data. Only present when arc_retrieval=true.",
+    )
+    pipeline_metadata: PipelineMetadata | None = Field(
+        default=None,
+        description="ARC pipeline execution metadata. Only present when arc_retrieval=true.",
+    )
+    warnings: list[str] | None = Field(
+        default=None,
+        description="Soft failure messages from the ARC pipeline. Only present when arc_retrieval=true.",
+    )
+
     @model_serializer(mode="wrap")
     def _serialize(self, handler):
-        """Include selected_sa and sa_plan only when method_one_retrieval is active."""
+        """Conditionally include method_one and ARC fields based on metadata flags."""
         data = handler(self)
         if self.metadata.get("method_one_retrieval"):
             data["selected_sa"] = self.selected_sa
@@ -144,4 +185,13 @@ class RetrievalResponse(BaseModel):
         else:
             data.pop("selected_sa", None)
             data.pop("sa_plan", None)
+
+        if self.metadata.get("arc_retrieval"):
+            data["entities"] = [e.model_dump() for e in self.entities] if self.entities else []
+            data["pipeline_metadata"] = self.pipeline_metadata.model_dump() if self.pipeline_metadata else None
+            data["warnings"] = self.warnings if self.warnings else []
+        else:
+            data.pop("entities", None)
+            data.pop("pipeline_metadata", None)
+            data.pop("warnings", None)
         return data

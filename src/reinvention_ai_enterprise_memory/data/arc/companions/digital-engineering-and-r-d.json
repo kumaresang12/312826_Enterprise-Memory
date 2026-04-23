@@ -1,0 +1,784 @@
+{
+  "slug": "digital-engineering-and-r-d",
+  "name": "Digital Engineering and R&D",
+  "uid": "252cffb8-eb4e-4288-a923-29d642b0c45c",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/252cffb8-eb4e-4288-a923-29d642b0c45c/preview-briefcase?mode=reader",
+  "last_modified": "2025-08-21",
+  "journey_title": "Industry X - Engineering and R&D Digitization Asset led journey",
+  "industries": [
+    "Aerospace & Defense",
+    "Automotive",
+    "Capital Markets",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Energy",
+    "High Tech",
+    "Industrial",
+    "Life Sciences",
+    "Retail",
+    "Utilities"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Digital Thread & Twin",
+    "Engineering and R&D Services",
+    "Engineering and R&D Strategy"
+  ],
+  "experts": [
+    "christophe.mouille@accenture.com",
+    "steven.madge@accenture.com",
+    "madan.rangabasyam@accenture.com",
+    "c.prost@accenture.com",
+    "chelsea.ackerman@accenture.com",
+    "brett.ade@accenture.com",
+    "philippe.gautreau@accenture.com",
+    "timmo.sturm@accenture.com",
+    "nigel.x.court@accenture.com",
+    "marc.monier@accenture.com",
+    "jonathan.l.tipper@accenture.com",
+    "lisa.g.crawford@accenture.com",
+    "anshuman.johri@accenture.com",
+    "david.rush@accenture.com",
+    "srinivasa.karlapati@accenture.com",
+    "joel.minot@accenture.com",
+    "robert.pavkovic@accenture.com",
+    "christoph.r.loeffler@accenture.com",
+    "inge.b.oosterhuis@accenture.com",
+    "samuel.linares@accenture.com",
+    "lucas.kempe@accenture.com",
+    "aurelien.clemente@accenture.com",
+    "joachim.scholz@accenture.com",
+    "pablo.andres.vaquero@accenture.com",
+    "hassan.yaacoubagha@accenture.com",
+    "lucas.heckmann@accenture.com",
+    "jorma.schulte@accenture.com",
+    "laurent.remondini@accenture.com",
+    "emily.e.pensak@accenture.com",
+    "soeren.frerich@accenture.com",
+    "john.t.warlick@accenture.com",
+    "jeffrey.r.brehm@accenture.com",
+    "kerstin.stapelmann@accenture.com",
+    "michael.schleuss@accenture.com",
+    "janivo.springborn@accenture.com",
+    "j.depetiville@accenture.com",
+    "juergen.wittmann@accenture.com",
+    "attila.janos@accenture.com",
+    "pierre.laforgue@accenture.com",
+    "srikiran.servepalli@accenture.com",
+    "ariano.arboletti@accenture.com",
+    "daniel.spiess@accenture.com",
+    "wadjikar.ashish@accenture.com",
+    "prerna.prashar@accenture.com",
+    "taranpreet.khambay@accenture.com",
+    "x.s.wang@accenture.com",
+    "umesh.j.inamdar@accenture.com",
+    "sidharth.gambhir@accenture.com",
+    "j.davy@accenture.com",
+    "vivek.b.kaushik@accenture.com",
+    "matthew.thomas@accenture.com",
+    "sudhirkumar.singh@accenture.com",
+    "n.mehta@accenture.com",
+    "d.mitterbuchner@accenture.com",
+    "tobias.geissinger@accenture.com",
+    "thomas.reisenweber@accenture.com",
+    "zhili.chen@accenture.com",
+    "teun.van.wetten@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/252cffb8-eb4e-4288-a923-29d642b0c45c/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Siemens to SAP Integration",
+      "url": "https://kxdocuments.accenture.com/contribution/acb4ea2a-753b-4908-b1b5-ba5c537519a8",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Siemens on Azure Business Case Calculator",
+      "url": "https://kxdocuments.accenture.com/contribution/cdc0f33d-04e1-48ad-b791-557a7944f903",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Siemens on AWS Business Case Calculator",
+      "url": "https://kxdocuments.accenture.com/contribution/fdff543f-2ffe-451a-8d3a-1d8dd870f2d2",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Global governance structure",
+      "url": "https://kxdocuments.accenture.com/contribution/2ebe6c9b-0b3a-425c-8445-0874d69404c2",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Several co-development initiatives across industries, e.g.&nbsp;Target Driven Recipe Development",
+      "url": "https://kxdocuments.accenture.com/contribution/3c3695ed-001d-457e-8ded-dc0f5e458abb",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 16,
+    "by_category": {
+      "Foundation Assets": 4,
+      "Solution Specific Assets": 11,
+      "Delivery Platforms": 1
+    },
+    "genai_count": 3,
+    "featured_count": 5
+  },
+  "assets": [
+    {
+      "name": "Industry X - NPI Rapid Assessment",
+      "uid": "0f4237e1-d91d-41fc-b3e1-f6c4d1ba1d6e",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Engineering and R&D Strategy"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaaklXdC9TWGY2NG11UXhaZk9ldEc2VWpMQnlNakhTbU1iaGo=",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/87f52f47-756a-46f6-b7e0-94991892bfad"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaaklXdC9TWGY2NG11UXhaZk9ldEc2VWpMQnlNakhTbU1iaGo="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/87f52f47-756a-46f6-b7e0-94991892bfad"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "d.mitterbuchner@accenture.com",
+        "poc": "g.a.manikumar@accenture.com;nidhi.c.prakash@accenture.com;ravi.k.madappawale@accenture.com;s.jayashree@accenture.com;sumit.s.pethwadajkar@accenture.com;tushar.shukla@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Cloud Engineering & Strategy Capability Maturity Assessment",
+      "uid": "1958168d-9e32-4b6f-9c64-34170c8f9a4f",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Engineering and R&D Strategy"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa05reC9TZkFhOVN1UXg2dk1GSGlUbzFkZE1FUTR6cThKRVg=",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/fcae58d0-6c49-471c-a0dc-4059b01be26a"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa05reC9TZkFhOVN1UXg2dk1GSGlUbzFkZE1FUTR6cThKRVg="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/fcae58d0-6c49-471c-a0dc-4059b01be26a"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "rajesh.madala@accenture.com",
+        "poc": "ayushi.d.pandey@accenture.com;sumit.s.pethwadajkar@accenture.com;v.shanker.mathur@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "MBSE Maturity Framework and Assessment",
+      "uid": "2ce6ff3e-a7d3-44b5-9e5b-ed2a201a9890",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Engineering and R&D Strategy"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa29RMGZEeGNyMXUzMGhJTEZsSXVia3d0eWtuYlcrTUFBPT0=",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/90b57155-be1c-496f-9f57-ef78f40bfb35"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa29RMGZEeGNyMXUzMGhJTEZsSXVia3d0eWtuYlcrTUFBPT0="
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "prashant.b.chouhan@accenture.com",
+        "poc": "a.girish.dubey@accenture.com;anurag.tola@accenture.com;g.a.manikumar@accenture.com;himanshu.v.upadhyay@accenture.com;tushar.shukla@accenture.com;yatin.jayawant@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Engineering and R&D Capability Maturity Assessment (ECMA)",
+      "uid": "4b336529-6d8a-4296-b3ed-cb3930c84167",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Engineering and R&D Strategy"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_518kr58h",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/36ea3b7f-6f56-450a-8a51-8069128e7280"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0lBeHZIeGY3MXVvQ1NhRzgzTCtvNHNteHVvM1MrY1BRPT0="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/36ea3b7f-6f56-450a-8a51-8069128e7280"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "d.mitterbuchner@accenture.com",
+        "poc": "deepthi.gopinathan@accenture.com;nidhi.c.prakash@accenture.com;prarthana.charkha@accenture.com;ravi.k.madappawale@accenture.com;seema.karve@accenture.com;sumit.s.pethwadajkar@accenture.com;taranpreet.khambay@accenture.com;tejas.khadilkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "PTC Engineering Accelerators",
+      "uid": "2182037d-f7e3-4c07-bcda-74e472642bf7",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": true,
+      "offerings": [
+        "Digital Thread & Twin"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_msodrvup",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/d87f3cdb-f916-4de2-a561-63ebc223575e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_0u78g0jb"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_7wsnugc9"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_854jlwy9"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_msodrvup"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_nklybvu7"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_t4kwnjli"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/d87f3cdb-f916-4de2-a561-63ebc223575e"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "srinivasa.lanka@accenture.com",
+        "poc": "joerg.fiedler@accenture.com;nileshkumar.joshi@accenture.com;nitin.bk.kumar@accenture.com;s.rodriguez.alzuru@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "PLM Data Migration Toolkit for Engineering",
+      "uid": "608d3f1b-c8b3-42b5-bb84-1f26716c3d29",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": true,
+      "offerings": [
+        "Digital Thread & Twin"
+      ],
+      "links": {
+        "Asset URL": "https://ts.accenture.com/sites/PLMDataMigrationFactory/SitePages/Getting-Started.aspx?csf=1&web=1&share=EYCT8F_b-9xOptzVk8D6ez4B4iM0Zx05RaxNQk7bE72nPg&e=BbY2Rp&cid=baf230c1-5b69-4d05-a942-3b5f9eee96bf",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/aceee9d4-769d-4348-b08d-4dbd441af333"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:o:/s/PLMDataMigrationFactory/EmNhg0dKCcpOoAJgv0btEnoB-QC9QPwv0LN5x8rU6ot9Ng"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:u:/r/sites/PLMDataMigrationFactory/SitePages/Getting-Started.aspx?csf=1&web=1&share=EYCT8F_b-9xOptzVk8D6ez4B4iM0Zx05RaxNQk7bE72nPg&e=BbY2Rp"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/aceee9d4-769d-4348-b08d-4dbd441af333"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "john.t.warlick@accenture.com",
+        "poc": "aurelien.odinot@accenture.com;jim.capps@accenture.com;megan.piet@accenture.com;s.rodriguez.alzuru@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Siemens Accelerators for Engineering",
+      "uid": "a1b93650-8b2c-4ea1-a8b0-ed5155230e75",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": true,
+      "offerings": [
+        "Digital Thread & Twin"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_u6ddzkbj",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/57ddfe23-ee10-4dd8-88de-cd4367bd80cc"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/17e8820d-7b80-430f-b0ba-4eba4c634c76"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_tmvusdr8/"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/s/AABGSiemensAccelerator/ESUk7VFJo_5Pu7rxnBCx8ZsBW3csPpj35od5n8IQ3FzKcg?e=OUIQtW"
+      },
+      "client_stories": [
+        {
+          "client_name": "Lu-Ve",
+          "title": "Heating Up Product Design and Production",
+          "description": "_x000D_\nWorld's third largest manufacturer of air heat exchangers. _x000D_\nSought to transform design, development and launch of products that include refrigeration, process cooling and air conditioning._x000D_\nNeeded to improve coordination among different plants and technical offices around the world in order to avoid redundancies and speed products to market._x000D_",
+          "url": "https://ts.accenture.com/:p:/s/AABGSiemensAccelerator/EYxm7W_Fz-BJkBedVn_AR7ABuVg0bzAAyRXGTNrLToLi-g?e=mi300c"
+        }
+      ],
+      "contacts": {
+        "owner": "preeti.mehendale@accenture.com",
+        "poc": "aman.sehra@accenture.com;d.mitterbuchner@accenture.com;ekta.kuwatada@accenture.com;jayesh.phulphagar@accenture.com;meenakshi.g.gupta@accenture.com;sidharth.gambhir@accenture.com;srikiran.servepalli@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "IX Digital Thread Foundations",
+      "uid": "bf508062-1464-646f-11c1-727b2a4806d8",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": true,
+      "offerings": [
+        "Digital Thread & Twin"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_89zocpd0",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/70351531-018c-4921-be1f-9a5a47e46c63"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "industryxdevhub.accenture.com",
+            "url": "https://industryxdevhub.accenture.com/assetdetails/84"
+          },
+          {
+            "label": "industryxdevhub.accenture.com",
+            "url": "https://industryxdevhub.accenture.com/assetdetails/85"
+          },
+          {
+            "label": "industryxdevhub.accenture.com",
+            "url": "https://industryxdevhub.accenture.com/asset-home;search_text=digital%20thread"
+          },
+          {
+            "label": "ix-digitalthread-components-qa.accenture.com",
+            "url": "https://ix-digitalthread-components-qa.accenture.com/partClassification/dashboard"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/44f4a34c-4c13-4762-8142-ad1e00966b85"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/d4fe04e2-3a4a-48ff-9e82-d533cd7fd293"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/sites/IXThread/_layouts/15/AccessDenied.aspx?Source=https%3A%2F%2Fts%2Eaccenture%2Ecom%2F%3Aw%3A%2Fr%2Fsites%2FIXThread%2FShared%20Documents%2FGeneral%2FDocuments%2FQA%20Docs%2FIX%20Digital%20Thread%20Foundations%20%2D%20Test%20Closure%20Memo%20%2D%20GA%20Release%201%2E0%2Edocx%3Fd%3Dw4719002dac104d9ab0e6f93f511eaff3%26csf%3D1%26web%3D1%26e%3DWrWj1Y&correlation=ee1165a1%2D000a%2D6000%2Df30d%2D77ceac0e8e4a&Type=item&name=a8c53334%2D6175%2D4e46%2D936c%2D333809660a1c&listItemId=24231&listItemUniqueId=4719002d%2Dac10%2D4d9a%2Db0e6%2Df93f511eaff3"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_89zocpd0"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/70351531-018c-4921-be1f-9a5a47e46c63"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "florian.tournier@accenture.com",
+        "poc": "karthik.ramachandra@accenture.com;kashish.kathuria@accenture.com;laura.mosconi@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Dassault PLM Accelerators for Engineering",
+      "uid": "e494c9aa-d5a8-4f89-91ca-4722ba164192",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": true,
+      "offerings": [
+        "Digital Thread & Twin"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/86728414-dfd2-48ae-b928-41c9c7da392f"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "dsinnovationhub.accenture.com",
+            "url": "https://dsinnovationhub.accenture.com/"
+          }
+        ]
+      },
+      "client_stories": [
+        {
+          "client_name": "Alstom",
+          "title": "Document Hub in PLM4A",
+          "description": "Successful deployment of Document Hub",
+          "url": ""
+        },
+        {
+          "client_name": "Alstom",
+          "title": "Engineering Hub in PLM4A",
+          "description": "Successful deployment of Engineering Hub",
+          "url": ""
+        },
+        {
+          "client_name": "Alstom",
+          "title": "IXAC in PLM4A",
+          "description": "Successful deployment of IXAC",
+          "url": ""
+        },
+        {
+          "client_name": "Safran Aircraft Engines",
+          "title": "Digital Thread Hub in CNUM",
+          "description": "Successful deployment of Digital Thread Hub",
+          "url": ""
+        },
+        {
+          "client_name": "Safran Aircraft Engines",
+          "title": "Engineering Hub in CNUM",
+          "description": "Successful deployment of Engineering Hub",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "taha.debbache@accenture.com",
+        "poc": "amar.tirchi@accenture.com;ashfak.biradar@accenture.com;benoit.wellele@accenture.com;devraj.mukherjee@accenture.com;florian.escourrou@accenture.com;hitesh.bhole@accenture.com;m.islahi@accenture.com;pierre.laforgue@accenture.com;vijay.mukkala@accenture.com;wael.sabra@accenture.com;w.rafei@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Digital Thread for Life Sciences in SAP",
+      "uid": "438426ed-f4dc-4401-ac2f-44ac53743e01",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Digital Thread & Twin"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/cc9168dd-7bba-49cc-977d-018b319c5545"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/Contribution/cc9168dd-7bba-49cc-977d-018b319c5545"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "david.twohig@accenture.com",
+        "poc": "devyani.pande@accenture.com;laurent.autebert@accenture.com;n.ganta@accenture.com;noori.ali@accenture.com;vidhi.bhalla@accenture.com;vineet.kashyap@accenture.com",
+        "sponsor": "youssef.d.tuma"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "CPG.AI",
+      "uid": "a408206e-3b21-4892-b81e-316e654be3c8",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Engineering and R&D Strategy"
+      ],
+      "links": {
+        "New Product Ideation - Confectionery": "https://reinventionconsole.accenture.com/explore/asset-details/ZTk2ZGEyYjYtYmFkYi00YjYwLTg4ZjQtMDc5MjMzNTVjMzAz/bnVsbA%3D%3D",
+        "New Product Innovation for Beauty Industry": "https://reinventionconsole.accenture.com/explore/asset-details/NDZjYjVlYzEtYWE2My00MGJlLTljMGEtMDA1NTg1NzczODk5/bnVsbA%3D%3D"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "teams.microsoft.com",
+            "url": "https://teams.microsoft.com/l/channel/19%3af2ccaca25291402da9efead879740c9b%40thread.tacv2/4_Marketing%2520Materials?groupId=cf87101c-2ee0-42cb-a0d9-0d1b3e2e71eb&tenantId=e0793d39-0939-496d-b129-198edd916feb"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "web.microsoftstream.com",
+            "url": "https://web.microsoftstream.com/video/b3f0086a-993d-4450-af6a-43ace83d59a1?list=studio"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "fabio.liuzza@accenture.com",
+        "poc": "a.ag.subramanian@accenture.com;abhishek.ch@accenture.com;akshay.tutika@accenture.com;nandini.sachdev@accenture.com;per.rosen@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Green Software Suite",
+      "uid": "00835648-9067-4c40-9652-d821ecf23a74",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Digital Thread & Twin"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_a8spflg9",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/dbe743f5-f153-4d5f-b173-47169d89caee"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/contribution/dbe743f5-f153-4d5f-b173-47169d89caee",
+        "press_release": "https://kxdocuments.accenture.com/Contribution/097c97f6-bee7-4c01-9473-b4041c2943f0",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/a92cc42d-1bfe-4e50-bed9-d25b1d92f263"
+      },
+      "client_stories": [
+        {
+          "client_name": "Embedding Green AMS",
+          "title": "Internal",
+          "description": "Embedding Green AMS in one of the largest metal and mining company",
+          "url": "https://kxdocuments.accenture.com/contribution/6892b08f-a131-4245-9e45-bf905e08616b"
+        },
+        {
+          "client_name": "Green User Experience Delivery",
+          "title": "External Restricted",
+          "description": "The necessity of digital presence leads to huge sustainability implications – for instance, annual interactions just with the top 100 websites lead to emissions equal to those produced by half a million gasoline-powered passenger vehicles.",
+          "url": "https://kxdocuments.accenture.com/contribution/c40af414-cf10-4176-93ee-2d6924da164a"
+        }
+      ],
+      "contacts": {
+        "owner": "naveen.balani@accenture.com",
+        "poc": "sunanda.mitra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Engineering and R&D Strategy"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_3swfnvqd",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Engineering and R&D Strategy"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accenture HPC Accelerator",
+      "uid": "471aed2d-b1c6-4a0d-b1f4-a34d6f420cc2",
+      "category": "Solution Specific Assets",
+      "sub_category": "Tech - Infra Engineering",
+      "is_featured": false,
+      "offerings": [
+        "Engineering and R&D Services"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/21f7ed7d-be76-4ec8-9062-f0483d17f4c6"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "nextira.com",
+            "url": "https://nextira.com/solutions/accenture-hpc-accelerator/"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/21f7ed7d-be76-4ec8-9062-f0483d17f4c6"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "cory.y.kim@accenture.com",
+        "poc": "drew.g.jones@accenture.com;kathleen.h.singh@accenture.com;riley.haldrup@accenture.com",
+        "sponsor": "jason.cutrer"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Industry X",
+      "uid": "96d42b78-a844-46a6-8587-4cd90054bf4f",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Engineering and R&D Services"
+      ],
+      "links": {
+        "Demo Video": "https://mediaexchange.accenture.com/media/t/1_ecy5v32o",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/6c496f50-d9b4-43fd-b7ec-5c5eb5a7f52d"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/CcYC6iJSZvu5tE9VKn5CjW/IndustryX---HA-(Chevron)?node-id=40-63370&node-type=frame&t=vJGDqmWmGJfBIvda-0&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=40%3A63370&show-proto-sidebar=1&hide-ui=1"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/r/sites/SCIXOperations/Shared Documents/General/06 Offerings Working Space/IX Operations Stage 0/IX Operations overview.pptx?d=w8c0f53ac2a0a4f369eb23fefff51a535&csf=1&web=1&e=RX60Ln",
+        "product_roadmap": "https://ts.accenture.com/:p:/s/SCIXOperations/EWnS-idOXelMjxATMhnfCEcBeQkxkH7h7LF8JqPixtKonA?CID=503D554D-0785-444E-BECC-F9F5811CED7A&wdLOR=c89248522-326F-4EBB-8CE4-090C77FEEEE1"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "ritu.chandra@accenture.com",
+        "poc": "milind.p.kharat@accenture.com;shiben.das@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

@@ -1,0 +1,950 @@
+{
+  "slug": "traveler-experience",
+  "name": "Traveler Experience",
+  "uid": "1a3bdb8a-7fcd-4eaa-9ad0-677eaad3f87d",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/1a3bdb8a-7fcd-4eaa-9ad0-677eaad3f87d/preview-briefcase?mode=reader",
+  "last_modified": "2025-08-29",
+  "journey_title": "Traveler Experience Asset-led Journey",
+  "industries": [
+    "Aerospace & Defense",
+    "Automotive",
+    "Banking",
+    "Capital Markets",
+    "Chemicals",
+    "Comms & Media",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Energy",
+    "Health",
+    "High Tech",
+    "Industrial",
+    "Insurance",
+    "Life Sciences",
+    "Natural Resources",
+    "Public Service",
+    "Retail",
+    "Software & Platforms",
+    "Travel",
+    "Utilities"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Accelerate your Business with Retailing (Commerce)",
+    "Improve the Foundations (Tech and Data/AI)",
+    "Meet New Traveler Needs (Service)",
+    "Raise Awareness and Inspiration (Marketing)"
+  ],
+  "experts": [
+    "anshul.u.gupta@accenture.com",
+    "daniel.t.kowalewski@accenture.com",
+    "liselotte.de.maar@accenture.com",
+    "harish.ranganath@accenture.com",
+    "tuba.n.guclu@accenture.com",
+    "philipp.moeller@accenture.com",
+    "emily.k.weiss@accenture.com",
+    "carsten.weisse@accenture.com",
+    "jesko.neuenburg@accenture.com",
+    "hernandez.silvia@accenture.com",
+    "satish.viswanathan@accenture.com",
+    "henry.h.chiu@accenture.com",
+    "arnaud.ferra@accenture.com",
+    "christian.winter@accenture.com",
+    "daniel.giles@accenture.com",
+    "kenneth.z.donaldson@accenture.com",
+    "jacq.loh@accenture.com",
+    "kenneth.teo@accenture.com",
+    "nelson.s.smith@accenture.com",
+    "andy.c.so@accenture.com",
+    "aaron.yuqi@accenture.com",
+    "mike.tansey@accenture.com",
+    "philippe.gallois@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/1a3bdb8a-7fcd-4eaa-9ad0-677eaad3f87d/preview-who/experts?mode=reader",
+  "kx_documents": [],
+  "asset_summary": {
+    "total": 25,
+    "by_category": {
+      "Foundation Assets": 4,
+      "Solution Specific Assets": 19,
+      "Delivery Platforms": 2
+    },
+    "genai_count": 10,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "CDI Data Marketplace",
+      "uid": "1ae47397-4317-47e7-86af-8012935efe6f",
+      "category": "Foundation Assets",
+      "sub_category": "Data & Benchmarks",
+      "is_featured": false,
+      "offerings": [
+        "Meet New Traveler Needs (Service)"
+      ],
+      "links": {
+        "Demo URL": "https://cdi.accenture.com/datamarketplace/home"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/home"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "rastogi.ashish@accenture.com",
+        "poc": "abhishek.ch@accenture.com;amardeep.a.singh@accenture.com;kapil.barve@accenture.com;ritika.kalra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Travel AUDM",
+      "uid": "a2b1219a-176d-1c05-8e89-f9bbdc590b36",
+      "category": "Foundation Assets",
+      "sub_category": "Data Models (AUDM)",
+      "is_featured": false,
+      "offerings": [
+        "Meet New Traveler Needs (Service)"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/datamodel-details/v4y_KIsBi_qNeook55CO"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_xt7xypa6"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "timothy.pickering@accenture.com",
+        "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com",
+        "sponsor": "amit.chander.gupta"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Technology Blueprint for Travel",
+      "uid": "b35bb2b7-439e-4d62-be60-7d7c8caedabc",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Improve the Foundations (Tech and Data/AI)"
+      ],
+      "links": {
+        "Demo URL": "https://kxdocuments.accenture.com/contribution/6059dd34-5236-41a5-b425-5beb1b17b126"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/67158674-07bd-4232-8698-d142b8f06c2f"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Industry Agnostic Enterprise Technology Blueprint for AI, Cloud, Infrastructure, Integration Digital Foundation and Data Architecture",
+      "uid": "d46f4530-5bce-4e7b-971c-bd8173e2c2e9",
+      "category": "Foundation Assets",
+      "sub_category": "Enterprise Technology Blueprints (ETB)",
+      "is_featured": false,
+      "offerings": [
+        "Improve the Foundations (Tech and Data/AI)"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/294e72f4-100a-4117-8e06-3a854c5b5bf8"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/51f50545-c590-4caf-9d33-ffd7ceb31ac7"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/a8ad42e1-cbff-46d0-9899-1842dd81e738"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d93ebbf9-f503-47e0-bd7a-29c8041cc680"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/ec5b2edc-cf8f-484a-92e9-8d109b53ce6b"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/fda3801e-756b-443c-b8c5-31f6f97c7096"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_i83l428u"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "andrew.g.long@accenture.com",
+        "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Gen AI Co-Pilot - Annual Report Creation",
+      "uid": "0269e94c-0787-496f-8b66-d34540beb32c",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Accelerate your Business with Retailing (Commerce)"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/1_4smqm0ak"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/gen-ai-cfoev/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_4smqm0ak"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sidd.singh@accenture.com",
+        "poc": "abhay.g.gupta@accenture.com;abhishek.ch@accenture.com;benny.du@accenture.com;nandini.sachdev@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Gen AI - Financial Variance Analysis",
+      "uid": "25566540-c8fa-47ed-aa83-17186fda2a17",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Accelerate your Business with Retailing (Commerce)"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_7bhzpl2u"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/gen-ai-cfoev/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_7bhzpl2u"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sidd.singh@accenture.com",
+        "poc": "abhay.g.gupta@accenture.com;abhishek.ch@accenture.com;benny.du@accenture.com;nandini.sachdev@accenture.com;parthajit.a.mishra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Future of KYC using GenAI",
+      "uid": "4a0b0453-e68e-4d93-8b97-cfdbd3f5c72b",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Improve the Foundations (Tech and Data/AI)"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/1_hah5u7jb"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/11af4ef5-177e-4921-af41-1501beeecbb6"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/b1aa6c05-456a-4749-ad9a-c303fa915d31"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/f808469c-dd75-47f8-be64-382318266a0e"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_4tn6xkel"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_urblqgx3"
+          },
+          {
+            "label": "prod-hera-demo-kyc-2.azurewebsites.net",
+            "url": "https://prod-hera-demo-kyc-2.azurewebsites.net/"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:v:/s/GenAIKYCDemo/EcYC1okfv81LqyoD1WlDGbABMh83O9qUF185_fqL--EPoQ?e=y1yypZ"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_hah5u7jb"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "g.sdraffa@accenture.com",
+        "poc": "annie.y.you@accenture.com;brian.mclernon@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Enterprise Performance Management : Sustainabiliy Use Case",
+      "uid": "65a41576-5bf7-41fa-b957-da28a047a8db",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Meet New Traveler Needs (Service)"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "us1a.app.anaplan.com",
+            "url": "https://us1a.app.anaplan.com/a/apps/app/9e0b88b7-5c4a-4246-8f2e-a5f53802bc87/boards/bb122636-37e0-483c-83bc-540f8c953034"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "nisha.subramoniam@accenture.com",
+        "poc": "nirakar.mishra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GAIA - Generative AI Application framework",
+      "uid": "1d5eb691-32e3-4ac4-bec0-3bc0e26093fb",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Improve the Foundations (Tech and Data/AI)"
+      ],
+      "links": {
+        "Asset Overview": "https://contentanalytics.digital.accenture.com/display/SEARCHAPI/Overview"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "contentanalytics.digital.accenture.com",
+            "url": "https://contentanalytics.digital.accenture.com/display/SEARCHAPI/Overview"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/72d866a1-bade-472a-9eb9-4f5dc1d3eb42"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "paul.e.nelson@accenture.com",
+        "poc": "david.wiggin@accenture.com;dayana.badawy.reyes@accenture.com;ksenia.zheltoukhova@accenture.com;luis.soler.martinez@accenture.com;maynor.alvarado@accenture.com;ronny.ortega.ugalde@accenture.com;thanuja.swami@accenture.com;tonmoy.kumar.maiti@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Gen AI Copilot Management Reporting",
+      "uid": "ad5b42ae-0c26-48b2-a6d9-1efda9630a95",
+      "category": "Solution Specific Assets",
+      "sub_category": "Data/AI",
+      "is_featured": false,
+      "offerings": [
+        "Raise Awareness and Inspiration (Marketing)"
+      ],
+      "links": {
+        "Asset URL": "https://cdi.accenture.com/gen-ai-cfoev/#/home"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/gen-ai-cfoev/#/home"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/1d83d449-fadb-41a3-932c-01c7410cf217"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sidd.singh@accenture.com",
+        "poc": "abhay.g.gupta@accenture.com;abhishek.ch@accenture.com;benny.du@accenture.com;nandini.sachdev@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Customer Experience Analyzer",
+      "uid": "2388bcc9-5131-a6bb-6d0c-b5b919d36d93",
+      "category": "Solution Specific Assets",
+      "sub_category": "Financial Services",
+      "is_featured": true,
+      "offerings": [
+        "Meet New Traveler Needs (Service)"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_tlbv11d8"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace//products/insight-details/ef4969ab-5d3e-47bd-96d8-b536284e4883"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tlbv11d8"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "saloni.chawla@accenture.com",
+        "poc": "abhishek.ch@accenture.com;anjali.a.chandra@accenture.com;nandini.sachdev@accenture.com",
+        "sponsor": "ajay.vasal"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Intelligent Fleet Management",
+      "uid": "6c104698-cc33-4b76-bf20-1c59fab9a999",
+      "category": "Solution Specific Assets",
+      "sub_category": "Industry X",
+      "is_featured": false,
+      "offerings": [
+        "Meet New Traveler Needs (Service)"
+      ],
+      "links": {},
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_o09bgnj2"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/5fd11e27-5098-45a9-9d28-71155580c9bf"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "raffaele.menolascino@accenture.com",
+        "poc": "gener.neil.i.t.aviso@accenture.com;krishnan.sn@accenture.com;mhervin.j.v.agcaoili@accenture.com",
+        "sponsor": "raffaele.menolascino"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Baggage Weight Predictor",
+      "uid": "2e436cd4-eea4-40ca-9a29-856372e71619",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Meet New Traveler Needs (Service)"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_x4dcmvc0"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_x4dcmvc0"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/s/BWP_Stage0_Video/ERZQCSa5WNhLmOfISOApq3EB2BFTMbE3CU5_85vNU77p5w?e=TdLP5R"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "anshul.u.gupta@accenture.com",
+        "poc": "akshay.tutika@accenture.com;ashish.b.singh@accenture.com;meeta.lal.budhrani@accenture.com;rahul.umesh.kumar@accenture.com",
+        "sponsor": "anshul.u.gupta"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Connected Crew",
+      "uid": "7f3fa008-22a0-4144-8563-a35c1e5eecff",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Meet New Traveler Needs (Service)"
+      ],
+      "links": {
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/2cdb2088-49fc-43be-a254-03905d81f61e"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "myindustry.accenture.com",
+            "url": "https://myindustry.accenture.com/Industries/Travel/Aviation/Offerings/Connected-Crew?sc=lob"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/2cdb2088-49fc-43be-a254-03905d81f61e"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "zarina.moosa.juneja@accenture.com",
+        "poc": "richa.g.sinha@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Accelerate",
+      "uid": "889f4444-16b5-442a-afb9-9321ecbc56e5",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Meet New Traveler Needs (Service)"
+      ],
+      "links": {
+        "Demo URL": "https://ts.accenture.com/sites/Accelerate279/_layouts/15/stream.aspx?id=%2Fsites%2FAccelerate279%2FShared%20Documents%2FGeneral%2FAccelerate%5FDemo%5FEdit%5F2%2Emp4&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2E9c3507b8%2Dd1fb%2D41a2%2D88bc%2De9f84eb0b1c3"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:v:/s/Accelerate279/Ee2YduaAX09IlyCsUTlithABcCtli6pNjDCg3FIwScGkmQ?e=ruReKO"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/s/Accelerate279/EVvyagsuRe1PrI4PhIrZzCMBueQaAxeNHV7I9LiyMiRd-g?e=0iYtYP"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "anshul.u.gupta@accenture.com",
+        "poc": "akshay.tutika@accenture.com;ashish.b.singh@accenture.com;meeta.lal.budhrani@accenture.com;rahul.umesh.kumar@accenture.com",
+        "sponsor": "anshul.u.gupta"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Journey Experience Framework",
+      "uid": "e95760fb-a2fc-4f3a-a085-51fcbcbde181",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": true,
+      "offerings": [
+        "Meet New Traveler Needs (Service)"
+      ],
+      "links": {
+        "Demo": "https://ts.accenture.com/sites/JourneyExperienceFramework13/Shared%20Documents/Forms/AllItems.aspx?id=%2Fsites%2FJourneyExperienceFramework13%2FShared%20Documents%2FGeneral%2FStage0%2FJourney%20Experience%20%2D%20Stage0%2Epdf&parent=%2Fsites%2FJourneyExperienceFramework13%2FShared%20Documents%2FGeneral%2FStage0&p=true&ga=1"
+      },
+      "catalog_links": {
+        "microsite": "https://ts.accenture.com/:b:/s/JourneyExperienceFramework13/EU5C7vp8lPlMqnaGvCIdCtQB6n7uisPE0ukReo1R8aUFAQ?e=hR5yMt"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "anshul.u.gupta@accenture.com",
+        "poc": "ashish.b.singh@accenture.com;g.krishna.c.s@accenture.com;rahul.umesh.kumar@accenture.com;rupali.bhargava@accenture.com;zarina.moosa.juneja@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Travel Ancillary Pricing",
+      "uid": "ec4fc549-79be-4c54-a2fa-e68c8335364e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": true,
+      "offerings": [
+        "Accelerate your Business with Retailing (Commerce)"
+      ],
+      "links": {
+        "Demo URL": "https://aeh-ihap.web.app/ihap/index/"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "aeh-ihap.web.app",
+            "url": "https://aeh-ihap.web.app/ihap/index/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "aeh-ihap.web.app",
+            "url": "https://aeh-ihap.web.app/ihap/index/"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "zarina.moosa.juneja@accenture.com",
+        "poc": "akshay.tutika@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Aviation Carbon Calculator",
+      "uid": "f3b76f54-7176-48a9-bc0b-2ad7c80de08f",
+      "category": "Solution Specific Assets",
+      "sub_category": "Products",
+      "is_featured": false,
+      "offerings": [
+        "Meet New Traveler Needs (Service)"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_rdhqcvxu"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "orange-pond-05852bd03.azurestaticapps.net",
+            "url": "https://orange-pond-05852bd03.azurestaticapps.net/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_rdhqcvxu"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "maximiliano.rojo@accenture.com",
+        "poc": "david.walfisch@accenture.com;lucas.revereault@accenture.com",
+        "sponsor": "jesko.neuenburg"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Agent Ally",
+      "uid": "8b193194-6002-4774-a80a-82f9e8af9f47",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": false,
+      "offerings": [
+        "Meet New Traveler Needs (Service)",
+        "Improve the Foundations (Tech and Data/AI)"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_rqwswv1r"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/adce8e27-f0d7-4b9f-8a0b-461b593bed4c"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_rqwswv1r"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "neha.wadhwa@accenture.com",
+        "poc": "asmita.khaneja@accenture.com;nikita.rajgopal@accenture.com;raghav.vadlamani@accenture.com;ranga.subramanian@accenture.com;vijay.w.singh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "AI Product Expert",
+      "uid": "2529e495-8e2e-4abc-aa9a-d49370808393",
+      "category": "Solution Specific Assets",
+      "sub_category": "Strategy & Consulting at Large",
+      "is_featured": false,
+      "offerings": [
+        "Meet New Traveler Needs (Service)",
+        "Improve the Foundations (Tech and Data/AI)"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/951846c9-2c78-4d82-91e3-20e2183b09d4"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/contribution/951846c9-2c78-4d82-91e3-20e2183b09d4"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bo.i.zhang@accenture.com",
+        "poc": "akshay.tutika@accenture.com;amarendar.r.andhe@accenture.com;brandon.simmons@accenture.com;dhruv.bajpai@accenture.com;paul.bruffett@accenture.com;stephen.bistline@accenture.com",
+        "sponsor": "lan.guan"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Improve the Foundations (Tech and Data/AI)"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_uymsz249"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Reinvention Navigator",
+      "uid": "0ee04441-b9fb-4b92-8a16-8a45336a639e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Raise Awareness and Inspiration (Marketing)"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/1fc77061-8e8d-4372-a639-e55e87debdbc"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/f9eaf107-5fea-4879-8c14-10c5c187de4d"
+          },
+          {
+            "label": "reinvention-navigator-demo.accenture.com",
+            "url": "https://reinvention-navigator-demo.accenture.com/insights-dashboard"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_82jkzytv"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/31e0336a-f62c-4293-b393-745e35f85900",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/cfc555e5-2e78-42c2-b41a-83d32340e3d2",
+        "additional_docs": "https://collections.accenture.com/collections/025866cd-cb4e-4047-aaf4-18084085b372?tagText=Training"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "jeffson.dsouza@accenture.com",
+        "poc": "alexander.schaper@accenture.com;dipak.prasad@accenture.com;kathy.h.krumpe@accenture.com;veronica.giuliani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "People & Culture Navigator (YSCQ)",
+      "uid": "bb4f828e-d5d0-4122-87cf-57e5755f4802",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Raise Awareness and Inspiration (Marketing)"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_g4i0z7dv"
+          },
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/sites/YSCQ/SitePages/WelcomeKnowledge-Network.aspx"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/0e67e52f-eb78-4f89-84f9-60bdc8daeca6",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/10eafcf4-40c4-4ae4-8f16-674c4f87d2d9"
+      },
+      "client_stories": [
+        {
+          "client_name": "Driving Impact",
+          "title": "Client Stories",
+          "description": "We have collated a range of client examples.  Follow the link below to access these in our knowledge network.",
+          "url": "https://ts.accenture.com/sites/YSCQ/SitePages/Client-Value.aspx"
+        }
+      ],
+      "contacts": {
+        "owner": "tom.gibbs@accenture.com",
+        "poc": "l.butterworth@accenture.com;lucy.cade@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GenWizard - Application & Infrastructure Mgmt",
+      "uid": "f8d7d0e5-b145-4c04-80d6-b0affe0e1252",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Improve the Foundations (Tech and Data/AI)"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0o5x44p8"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "genwizard.accenture.com",
+            "url": "https://genwizard.accenture.com/genwizardai/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_0o5x44p8"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8c2eadfa-4ab2-46ce-940b-ae01a5a1af43",
+        "product_roadmap": "https://ts.accenture.com/sites/GenWizard_AppStore/AppStore/Forms/AllItems.aspx?sortField=Modified&isAscending=false&id=%2Fsites%2FGenWizard%5FAppStore%2FAppStore%2FRoadmap%2FFY25%20GenWizard%20Roadmap%2Epdf&viewid=b8c1903f%2D5de9%2D4c40%2D95c4%2D8383fb8c96ad&parent=%2Fsites%2FGenWizard%5FAppStore%2FAppStore%2FRoadmap",
+        "additional_docs": "https://genwizardsd.accenture.com/"
+      },
+      "client_stories": [
+        {
+          "client_name": "Leading CDMO Firm",
+          "title": "GenWizard Enhances Operations through Automation, Reducing FTE and Delivering Major Savings",
+          "description": "GenWizard monitoring and automation tools have enabled the client to streamline operations by providing comprehensive ticket analysis, alerting for URL breaches, and automating ticket assignment, which reduced 3.25 FTE resulting $165K annual total savings.",
+          "url": "https://kxdocuments.accenture.com/contribution/da8b23eb-4ca6-4ab2-971a-52fc5438b69a"
+        },
+        {
+          "client_name": "Multinational Construction and Real Estate Client Automation",
+          "title": "GenWizard Revolutionizes Sales with GenAI: Reduced Time, Automated Workflows, Boosted Efficiency",
+          "description": "GenWizard leveraged GenAI to automate workflows, including P1/P2 bridge calls and transforming email alerts into actionable events. By forward-engineering PowerBI dashboards and streamlining processes, sales processing time was reduced drastically, driving efficiency and cost savings, including FTE reductions.",
+          "url": "https://kxdocuments.accenture.com/contribution/92edfd63-9fa3-4ef7-a92a-af9e5d260fce"
+        },
+        {
+          "client_name": "Multinational French Luxury Group",
+          "title": "GenWizard Powers Kering with 80% More Knowledge, Boosting Efficiency and Productivity",
+          "description": "GenWizard significantly boosts client's efficiency by increasing available Knowledge Articles by 80%, enhancing ticket resolution and driving greater productivity across the organization.",
+          "url": "https://kxdocuments.accenture.com/contribution/3af9d1c5-12c5-407c-8656-727d2108b239"
+        }
+      ],
+      "contacts": {
+        "owner": "sanjay.mittal@accenture.com",
+        "poc": "asha.a.krishna@accenture.com;sonalina.majumder@accenture.com;sriram.l.krishna@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Industry X",
+      "uid": "96d42b78-a844-46a6-8587-4cd90054bf4f",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Improve the Foundations (Tech and Data/AI)"
+      ],
+      "links": {
+        "Demo URL": "https://www.figma.com/email_only"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/CcYC6iJSZvu5tE9VKn5CjW/IndustryX---HA-(Chevron)?node-id=40-63370&node-type=frame&t=vJGDqmWmGJfBIvda-0&scaling=scale-down-width&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=40%3A63370&show-proto-sidebar=1&hide-ui=1"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/r/sites/SCIXOperations/Shared Documents/General/06 Offerings Working Space/IX Operations Stage 0/IX Operations overview.pptx?d=w8c0f53ac2a0a4f369eb23fefff51a535&csf=1&web=1&e=RX60Ln",
+        "product_roadmap": "https://ts.accenture.com/:p:/s/SCIXOperations/EWnS-idOXelMjxATMhnfCEcBeQkxkH7h7LF8JqPixtKonA?CID=503D554D-0785-444E-BECC-F9F5811CED7A&wdLOR=c89248522-326F-4EBB-8CE4-090C77FEEEE1"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "ritu.chandra@accenture.com",
+        "poc": "milind.p.kharat@accenture.com;shiben.das@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

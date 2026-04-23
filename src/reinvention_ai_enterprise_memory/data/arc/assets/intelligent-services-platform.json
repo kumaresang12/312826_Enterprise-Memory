@@ -1,0 +1,44 @@
+{
+  "name": "Intelligent Services Platform",
+  "slug": "intelligent-services-platform",
+  "em_slug": "intelligent-services-platform",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ra7xxdb5"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/223f24eb-3314-49dd-92b0-b711214517f0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduced operational and inventory costs",
+    "Reusable, scalable platform enabling service‑led business models",
+    "Improved customer experience in post‑sales and service operations",
+    "End‑to‑end visibility across Plan–Deliver–Recover service supply chain",
+    "Faster, data‑driven decision‑making by eliminating data silos"
+  ],
+  "description": {
+    "description": "Businesses today are shifting from selling products to providing integrated services that increasingly target customer outcomes. To enable such strategic shifts, Intelligent Services offers to set up the framework to be able to manage their services end-to-end to deliver the best-in-class value to their customers. ",
+    "short_description": "The Intelligent Services Platform (ISP) addresses the challenge of fragmented and disconnected service and supply‑chain data that limits visibility, agility, and decision‑making in post‑sales and service operations._x000D_\n",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "abhineet.kumar.sinha@accenture.com",
+    "poc": "bhavya.a.mathur@accenture.com;priya.c.bhardwaj@accenture.com;rojalina.das@accenture.com;shweta.chandrasekar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "e3ee5abc-a288-41f1-a34a-7224668d4b89"
+  }
+}

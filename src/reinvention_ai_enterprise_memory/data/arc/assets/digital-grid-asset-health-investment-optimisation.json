@@ -1,0 +1,41 @@
+{
+  "name": "Digital Grid - Asset Health & Investment Optimisation",
+  "slug": "digital-grid-asset-health-investment-optimisation",
+  "em_slug": "digital-grid-asset-health-investment-optimisation",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_pv7s5ke8"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduction in outages"
+  ],
+  "description": {
+    "description": "Digital Grid - Asset Health is designed to give a system wide overview of the network risk based on industry analytical models, enabling a utility to achieve regulatory targets, improve reliability and increase capital effectiveness. It brings together data from across the utility to give users a single application in which to view asset health and conduct asset investigation based on all the data that makes up the risk calculations. It enables asset management planners to easily assess existing state of assets and plan for future investment decisions. _x000D_\n",
+    "short_description": "Digital grid application including asset health for substation assets, consequences modelling and investment optimisation.",
+    "use_case": "Digital Grid consist of three modules which helps different stakeholders to take informed business decisions. _x000D_\n_x000D_\nAsset Health - A highly visual analytics application that aggregates and filters data from multiple sources to provide insights and clear calls to action. This will present the current state of transformer and breakers within a substation with various measurement parameters, risk profile & likelihood of failure. _x000D_\n_x000D_\nConsequence Modelling- It enables the Risk & Investment Manager to create and modify the consequence of failure and recalculate the risk based on different views. It uses complex analytics algorithm to generate consequence model based on various consequence categories like Cost, Reliability and Safety. _x000D_\n_x000D_\nInvestment Optimization: It enables the Risk & Investment Manager to review existing project/maintenance planning to address variety of different problems that have been identified on the network to reduce the overall risk on the network, clone planning scenarios and optimize the investment plan based on define set of rules around portfolio & project level constraints."
+  },
+  "contacts": {
+    "owner": "gary.boyle@accenture.com",
+    "poc": "i.ramos@accenture.com;milind.bapu.gaonkar@accenture.com;rajesh.shetty@accenture.com",
+    "sponsor": "pim.spierenburg"
+  },
+  "solutions": [
+    "industrial-ai"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "f31eb0bb-7704-4b91-9885-6be4143485c8"
+  }
+}

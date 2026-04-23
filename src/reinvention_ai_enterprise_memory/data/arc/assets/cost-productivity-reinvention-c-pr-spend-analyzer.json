@@ -1,0 +1,64 @@
+{
+  "name": "Cost & Productivity Reinvention (C&PR) - Spend Analyzer",
+  "slug": "cost-productivity-reinvention-c-pr-spend-analyzer",
+  "em_slug": "cost-productivity-reinvention-c-pr-spend-analyzer",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Reinvention Console",
+        "url": "https://reinventionconsole.accenture.com/cnpr/home"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_we90x9hs"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3cf74470-e5f8-486b-b7b3-6baaa9e4226e",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/125c1f9f-bf91-4321-9a6e-15bdee7ccc8f",
+    "additional_docs": "https://mediaexchange.accenture.com/media/t/1_32sljdnz"
+  },
+  "client_stories": [
+    {
+      "client_name": "Client References",
+      "title": "Financial telecommunitcaion network provider",
+      "description": "Standard SG&A category definition book and the tool were used to define the client spend taxonomy_x000D_\nTool was leveraged to accelerate and minimize manual effort in spend classification_x000D_\nSpend mapping is carried out by considering multiple data columns – PO line item, GL description, material group, supplier name with a quick turnaround",
+      "url": "https://kxdocuments.accenture.com/contribution/98090479-f03f-4596-bd17-6c0206ca69db"
+    }
+  ],
+  "benefits": [
+    "Minimize manual intervention in spend categorization, freeing up resources for strategic, value-driven initiatives",
+    "Can handle any type of large and complex data files (AP/GL/PO/SG&A/COGS)",
+    "Strengthen data integrity and eliminate redundancies with advanced data and vendor normalization capabilities",
+    "Accelerate taxonomy creation for COGS and SG&A, significantly reducing the time required to develop Category Definition Books (CDBs) from scratch",
+    "Ability to interpret data in non-English languages",
+    "Achieve up to 50% efficiency gains in the visibility phase, enhancing overall productivity",
+    "Ensure consistent spend classification by minimizing manual mapping errors and improving accuracy"
+  ],
+  "description": {
+    "description": "Current version of the tool has the following features:_x000D_\n- Client/project creation and role-based approach_x000D_\n- Ability to upload multiple files within a client project_x000D_\n- Option to use standard or client-specific custom CDB for mapping_x000D_\n- Ability to generate descriptions for direct and indirect taxonomy_x000D_\n- User-Defined selection criteria (based on a combination of columns) for default/detailed mapping_x000D_\n- Ability to view, edit and confirm the system generated report_x000D_\n- Extract the mapped file in Excel format_x000D_\n- Summarize the mapped output file in the tool",
+    "short_description": "Spend Analyzer, powered by Gen AI, automates spend classification process, enhancing accuracy and reducing time to value in spend visibility process. The tool efficiently processes large and complex spend data, aligning with standard/custom CDBs",
+    "use_case": "<p><strong>Client Use Case</strong></p><ul><li>Objective - To quickly and accurately categorize a large and complex spend data for a chemical industry client</li><li>Solution - The team leveraged spend analyzer tool to for spend categorization.&nbsp;</li><li>Outcome - The tool provided output within 1-2 business days with accuracy of more than 60%</li><li>Note - This tool will also be used for client deliverables and demo purposes&nbsp;</li></ul>"
+  },
+  "contacts": {
+    "owner": "suyash.sharma@accenture.com",
+    "poc": "aditi.behal@accenture.com;divya.poddar@accenture.com;harleen.kaur.sohi@accenture.com;khushboo.p.chovatia@accenture.com;neetika.gupta@accenture.com;rohit.ragupal@accenture.com;sri.p.vimjamuri@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cost-productivity-reinvention",
+    "intelligent-marketing-performance"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified",
+    "version_uid": "ed486eea-f151-465f-8032-9b65e111adba"
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "name": "TITAN (Salesforce)",
+  "slug": "titan-salesforce",
+  "em_slug": "titan-salesforce",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/99ebd6ec-05ac-4bb8-a485-19aa9db8e0f3"
+      }
+    ],
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/99ebd6ec-05ac-4bb8-a485-19aa9db8e0f3"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Shows the security model of Sandbox/Production_x000D_\nProvides the recommendation based on your Org health by which you can act and improve it_x000D_\nBuilt in Salesforce, ensuring compatibility and security and optimizing your org with ease"
+  ],
+  "description": {
+    "description": "TITAN_x000D_\nOne Stop solution for complete Org Governance.Salesforce is a powerful tool, but as veteran administrators know, maintaining a suite of features can be cumbersome. Titan takes the guesswork out of how to best maintain features so that they can be optimized to help your users get work done._x000D_\nSmart Haealth Reports –  It provides smart health reports that analyze all aspects of your organization, including schema, security, unused code, exceptions, data and backend jobs._x000D_\nComprehensive Governance –  It aggregates all relevant data in a single platform for a 360-degree view of your organization._x000D_\nSeamless Integration –  It is built in Salesforce, ensuring compatibility and security and optimizing your org with ease._x000D_\n•        Provides the overall health of Sandbox/Production_x000D_\n•\t Recommend to clean up unused schemas._x000D_\n•\t Shows the security model of Sandbox/Production_x000D_\n•\t Shows the unused code which is no longer being used_x000D_\n•\t Shows the most frequently occurring errors_x000D_\n",
+    "short_description": "TITAN_x000D_\nOne Stop solution for complete Org Governance.Salesforce is a powerful tool, but as veteran administrators know, maintaining a suite of features can be cumbersome. Titan takes the guesswork out of how to best maintain features so that they can ",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "a.c.gupt@accenture.com",
+    "poc": "abarna.abarna@accenture.com;akhilesh.sks@accenture.com;swamy.a.v.s@accenture.com;vishakha.minocha@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "0303c26d-820c-4100-8d0d-18b35064104f"
+  }
+}

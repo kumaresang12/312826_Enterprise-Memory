@@ -1,0 +1,57 @@
+{
+  "name": "Enterprise Technology Blueprint for Insurance",
+  "slug": "enterprise-technology-blueprint-for-insurance",
+  "em_slug": "enterprise-technology-blueprint-for-insurance",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/12e73a43-558d-4026-a48e-d5d3eb3125bd"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/80757c23-7228-41fe-b8f0-d48bc9500ec4"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Enhances delivery quality and certainty through the use of standard frameworks developed and refined with latest research materials and from recent client engagements as practitioners gets a set of information at one place",
+    "Enhances sales & delivery team knowledge and support practitioners in building the skills in enterprise architecture which can help in technology transformation within industries and functions",
+    "Supports client conversation and helps in demand generation & sales by providing industry/function and technical insights highlighting technology trends impacting the clients and how enterprise architecture approach can support technology transformation"
+  ],
+  "description": {
+    "description": "The Enterprise Technology Blueprint Assets, developed jointly by Technology Strategy & Advisory and Insurance Industry practices, offer Life Insurance and Property & Casualty clients a comprehensive framework to navigate the complexities of the rapidly evolving technological landscape. The Insurance industry is undergoing a significant transformation driven by the adoption of digital technologies, changing customer behaviors, and the need for personalized insurance products. This blueprint provides valuable insights into the Insurance industry context, technology trends, architectural capabilities, and application landscapes, along with guiding principles that serve as inputs for a future state reference architecture. By leveraging this blueprint, Insurance clients can overcome challenges such as legacy system modernization, data analytics, and cybersecurity threats, ultimately enhancing operational efficiency, improving customer engagement, and driving business growth. The Enterprise Technology Blueprint can help insurers address these challenges by providing a roadmap for technology adoption, enabling them to stay competitive in a rapidly evolving market and capitalize on emerging opportunities in areas such as InsurTech, data-driven decision-making, and risk management.",
+    "short_description": "Enterprise Tech Blueprint for Insurance provides industry context, key challenges, tech trends, EA approach with L1–L3 capabilities, guiding principles, and an ecosystem partner view across Insurance subsegments like Life and Property & Casualty.",
+    "use_case": "<p>1. Define CEO Strategy for Insurance Firms: ETB contains latest industry trends, technology trends and benchmarks that help identify growth opportunities and investment roadmap aligned with the growth agenda of a CEO.<br>2. Define Insurance CIO / CDO strategy and transformation roadmap: The latest industry and technology trends along with point of views on leading technology enablers can help identify investment areas for a CIO to create a multi-year IT strategy / Digital strategy and roadmap aligned with the business strategy of the insurance firm<br>3. Application Assessment and Application Portfolio Rationalization: The insurance ETB contains the Reference Application Architecture Blueprint that can help in mapping the applications to lie insurance business capabilities and carry out functional and technical assessment of the applications. It can also help identify duplicate applications mapped to a common capability that can be rationalized resulting in IT cost savings.<br>4. Technology Architecture: Insurance ETB contains a list of leading technologies and packaged applications in the market that are used by some of the leading insurers and can be considered while defining the target architecture for an insurance firm.&nbsp;<br>5. Cloud strategy: The leading technologies listed in Insurance ETB also contain a list of leading cloud technologies (SaaS / PaaS) solutions that can be used by the clients to improve cloud adoption and accelerate their transformation journey.&nbsp;<br>6. Enterprise Architecture Strategy: The insurance ETB contains a repository of architecture principles that can be considered and adopted by Enterprise Architects to drive architecture modernization agenda.&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "andrew.g.long@accenture.com",
+    "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-led-insurance-transformation-for-claims",
+    "ai-led-insurance-transformation-for-underwriting",
+    "cloud-strategy-design",
+    "customer-engagement-for-financial-services",
+    "insurance-future-ready-technology-and-operations",
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Enterprise Technology Blueprints (ETB)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "5a949401-2a17-4bed-991f-519b3cdbefb2"
+  }
+}

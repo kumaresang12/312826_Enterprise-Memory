@@ -1,0 +1,56 @@
+{
+  "name": "Enterprise Technology Blueprint for Health",
+  "slug": "enterprise-technology-blueprint-for-health",
+  "em_slug": "enterprise-technology-blueprint-for-health",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/3ecca329-08a4-41f6-a706-93ffb982b9ca"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/d31c4f3f-1803-4e61-84c3-21f89d08a1fc"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/db291db0-c092-4efc-90f2-af7d24a6e1b5"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3f2e92b1-ce4c-4ed1-8ec6-748cce714fa0"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Supports client conversation and helps in demand generation & sales by providing industry/function and technical insights highlighting technology trends impacting the clients and how enterprise architecture approach can support technology transformation",
+    "Enhances sales & delivery team knowledge and support practitioners in building the skills in enterprise architecture which can help in technology transformation within industries and functions",
+    "Enhances delivery quality and certainty through the use of standard frameworks developed and refined with latest research materials and from recent client engagements as practitioners gets a set of information at one place"
+  ],
+  "description": {
+    "description": "The Enterprise Technology Blueprint Assets, developed jointly by Technology Strategy & Advisory and Health Industry practices, offer Health Payer and Provider clients a comprehensive framework to navigate the complexities of the rapidly evolving technological landscape. This blueprint combines Accenture's enterprise architecture expertise with deep industry knowledge, providing insights into the Health industry context, key technology trends such as the adoption of telemedicine and virtual care, AI-driven healthcare analytics for improved patient outcomes, and the integration of personalized medicine through genomics and precision health. As Health companies face challenges such as ensuring data security and interoperability, navigating complex regulatory requirements, managing the financial pressures of healthcare reform, and enhancing patient engagement through digital channels, this blueprint is particularly relevant. It includes guiding principles that serve as inputs for developing a future state reference architecture tailored to clients' needs, enabling them to address industry challenges such as improving care coordination, reducing administrative burdens, and leveraging data analytics for informed decision-making. This blueprint helps clients leverage technology to drive innovation, enhance operational efficiency, and stay competitive in a market characterized by rapid technological advancements and shifting business models.",
+    "short_description": "Enterprise Tech Blueprint for Health provides industry context, latest challenges, tech trends, EA approach with L1–L3 capabilities and guiding principles with ecosystem partner overlay for Health subsegments Health Payer and Health Provider.",
+    "use_case": "<p>Provider- 1. Inpatient Readmissions- Inpatient visits/readmissions, are often preventable high-cost events. once admitted to an inpatient facility, analysts use the patient’s medical history to create predictive models, identifies risk of subsequent readmission to determine which flags are causing a patient to be high risk for a readmission helps to create preventative care strategies for different patient types &amp; decreases hospital's readmission rates. 2.Bed Utilization Forecasting- Hospitals enlist the help of data scientists to both predict future demand of hospital beds &amp; availability. 3.Comorbidity Predictions- Hospitals/insurers use data mining/machine learning to identify which combinations of comorbidities have the greatest impact on a patient’s health or are at the greatest risk of developing those combinations. Hospitals uses this information to create preventative care strategies tailored to their at-risk population, helps in quality of care their patients receive &amp; mitigate risk of further complications. &nbsp;</p><p>Payer - 1.Insurance Claims KPI Dashboards- Health organizations across the world depend on data scientists to analyze treasure trove of medical records &amp; highlight past/present/future trends, needs, &amp; obstacles. 2.Medical Claims Fraud- fraud, waste, &amp; abuse are challenging for hospitals/insurers to manage. Through outlier detection &amp; prediction models, data scientists can use claims data to determine areas of potential fraud. By identifying small clusters of outlier claims, auditors can single out which claims to focus on and identify the parties participating in the fraudulent activity. Fraud in healthcare can range from genuine billing errors to false claims that result in wrong payments. Detecting fraud/collecting evidence for legal action takes a long time that results in huge financial losses for the organization. Big data analytics helps in significantly reducing the potential for healthcare fraud.</p>"
+  },
+  "contacts": {
+    "owner": "andrew.g.long@accenture.com",
+    "poc": "amar.k.mehta@accenture.com;devyani.anil.atkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cloud-strategy-design",
+    "enterprise-transformation-on-oracle",
+    "health-clinical-platforms-provider",
+    "health-digital-core-non-clinical-apps",
+    "technology-led-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Enterprise Technology Blueprints (ETB)",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "0039ecc6-1e0b-47fb-93b4-23c834c5340f"
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "name": "Accenture Video Solution (AVS)",
+  "slug": "accenture-video-solution-avs",
+  "em_slug": "accenture-video-solution-avs",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/us-en/services/communications-media/digital-video-solutions"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_qqtudjrt"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/e7688bf5-27d1-4f14-bb5a-9c43f7082709",
+    "press_release": "https://newsroom.accenture.com/news/2024/accenture-teams-with-proximus-on-next-generation-digital-tv-platform-proximus-pickx",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/9483f2b2-cfdb-49dd-bcd6-fc7ce1752e78",
+    "additional_docs": "https://collections.accenture.com/collections/dbebad15-f582-ea11-818f-0a360102099e"
+  },
+  "client_stories": [
+    {
+      "client_name": "Caracol",
+      "title": "Caracol modernizing their TV business with Accenture VIdeo Solution",
+      "description": "Caracol is chose Accenture and AVS to enable their digital transformation.",
+      "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=20806"
+    },
+    {
+      "client_name": "Formula 1",
+      "title": "On the fast track to success",
+      "description": "Formula 1 revs up fan engagement.",
+      "url": "https://www.accenture.com/us-en/case-studies/communications-media/formula1-fast-track-success"
+    },
+    {
+      "client_name": "Proximus",
+      "title": "Proximus reinvents digital TV platform with AVS",
+      "description": "Belgian telco and media company, Proximus, is reinventing its on-demand and streaming entertainment service with Accenture Video Solution.",
+      "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=310&p=41720&caturl=aHR0cHM6Ly9pbi5hY2NlbnR1cmUuY29tL2FjY2VudHVyZXByb2R1Y3RzcGxhdGZvcm1zL25ld3Mv"
+    }
+  ],
+  "benefits": [
+    "Reduction in infra and operational costs",
+    "Reduction in Innovation Effort",
+    "Increase in customer tenure and amount of time spent on the platform",
+    "Increase in amount of the content within catalogue that is viewed"
+  ],
+  "description": {
+    "description": "Accenture Video Solution (AVS) is the foundation behind many of today’s most successful IPTV and OTT TV video streaming platforms. AVS powers digital video businesses from content management to end-user experience._x000D_\n_x000D_\nAVS enables content monetization and digital services at scale, with a modular multi-cloud compatible architecture that can be configured to meet business needs without the need to involve multiple vendors together. An agile suite of container-based micro-services speeds implementation of new features, reduces development effort, and provides a nimble platform for continuous innovation – all on one premium video service platform. AVS is more than OVP subscription video-on-demand (SVOD) solution, its end-to-end architecture is designed to provide a smooth path for migration from legacy IPTV to a modern platform, providing a launchpad for new digital B2B and B2C services such as smart home, to increase revenues and customer loyalty._x000D_\n_x000D_\nThe UI Builder module enables on the fly content configuration and hyper-personalized consumer experiences across many devices, while reducing TCO on app development and editorial teams._x000D_\n_x000D_\nAdvanced multi-service analytics provide ready insights into business operations and performance from content to customer care, allowing businesses to act quickly to give users more of the services and content while maintaining a control on costs. An extensive API library integrates with a wide range of devices to increase streaming service platform stickiness, content monetization and customer lifecycle value._x000D_\n",
+    "short_description": "A cloud-based digital video platform to build and sustain a profitable B2C OTT-TV/IPTV business and extend to smart home use cases. Consists of CMS, UI Builder, API Gateway, Container Micro-Services, Video Analytics, Automated DevOps.",
+    "use_case": "<p><strong>Supported Client Use Cases</strong></p><ul><li>Migrate from monolithic architecture</li><li>Shed tech debt, simplify/align ecosystem</li><li>Enable innovation with tech-agile culture</li><li>Unite STB/OTTV strategy</li><li>Aggregate services to one CX</li><li>Enable new B2B2C digital life business</li><li>Enable multi-country/brand deployment while maintaining control costs</li></ul><p><strong>Business Outcomes</strong></p><ul><li>Reduce total cost of ownership 20-30%</li><li>Increase effective catalog size 20-30%</li><li>Improve customer retention 20%</li><li>Reduce app dev effort 30%</li></ul>"
+  },
+  "contacts": {
+    "owner": "marco.varsi@accenture.com",
+    "poc": "agostino.falco@accenture.com;andis.aizpurietis@accenture.com;antonella.accogli@accenture.com;antoon.van.woensel@accenture.com;bhanu.reddy@accenture.com;dana.a.morrison@accenture.com;f.bernardini@accenture.com;jemima.ashley@accenture.com;manuela.taglieri@accenture.com;sagar.gordhan@accenture.com;salvatore.sergi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "advertising-attention-monetization",
+    "b2c-growth-for-comms",
+    "digital-core-transformation-for-media"
+  ],
+  "metadata": {
+    "platform": "Accenture Products and Platforms",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "6647c3f8-9d4e-41ab-bb29-33600d7d417e"
+  }
+}

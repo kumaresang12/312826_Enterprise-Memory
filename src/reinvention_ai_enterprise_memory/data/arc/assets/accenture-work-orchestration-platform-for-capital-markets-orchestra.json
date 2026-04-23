@@ -1,0 +1,57 @@
+{
+  "name": "Accenture Work Orchestration Platform for Capital Markets (Orchestra)",
+  "slug": "accenture-work-orchestration-platform-for-capital-markets-orchestra",
+  "em_slug": "accenture-work-orchestration-platform-for-capital-markets-orchestra",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_7g2dbg8o"
+      },
+      {
+        "label": "ven06708.service-now.com",
+        "url": "https://ven06708.service-now.com"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_jwia33he"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Robust and tested vendor ecosystem",
+    "Rapid speed to market",
+    "Standardized implementation factory",
+    "Abstracts across complex technical architectures and operating models",
+    "Enabler for operating model rationalization",
+    "Leverages deep Industry knowledge"
+  ],
+  "description": {
+    "description": "The Capital Markets industry is under increasing pressure to reduce operations run cost. Accenture Work Orchestration Platform for Capital Markets, built with ServiceNow, is a new innovative product which aims to unlock Operations efficiency through leveraging workflow with pre-configured process flows, intelligent email automation and consolidating Operations processing systems into a single platform.",
+    "short_description": "Accenture Work Orchestration Platform for Capital Markets centers on adopting a manufacturing approach to post-trade ops. From fragmented, manual production reliant on intuition to visible and measurable production with proactive decision-making.",
+    "use_case": "<p><span style=\"color:#7500C0;\">Production line management-style control, focus on automation &amp; optimization, advanced email &amp; chat-based communication</span></p>"
+  },
+  "contacts": {
+    "owner": "dominic.s.stanyer@accenture.com",
+    "poc": "g.r.chandrasekaran@accenture.com;timothy.m.wiffen@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "capital-markets-trading-technology-modernization",
+    "middle-and-back-office-transformation-for-capital-markets"
+  ],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "db9094d4-2d3a-45bb-b814-dabb3f91f5f2"
+  }
+}

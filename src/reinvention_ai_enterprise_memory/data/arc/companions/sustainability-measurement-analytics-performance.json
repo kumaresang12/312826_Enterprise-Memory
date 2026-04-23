@@ -1,0 +1,1244 @@
+{
+  "slug": "sustainability-measurement-analytics-performance",
+  "name": "Sustainability Measurement, Analytics & Performance",
+  "uid": "a94b19b9-22c4-4aa7-a58f-8787c482b578",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/a94b19b9-22c4-4aa7-a58f-8787c482b578/preview-briefcase?mode=reader",
+  "last_modified": "2025-04-16",
+  "journey_title": "Sustainability Measurement, Analytics & Performance Asset-led Journey",
+  "industries": [
+    "Automotive",
+    "Banking",
+    "Capital Markets",
+    "Chemicals",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Insurance",
+    "Retail",
+    "Travel"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "ESG Data, Tools and Platforms",
+    "ESG Governance and Operating Model",
+    "ESG Operations",
+    "ESG Regulatory Reporting"
+  ],
+  "experts": [
+    "i.musina@accenture.com",
+    "marie.georges@accenture.com",
+    "lauren.ing@accenture.com",
+    "ben.murray@accenture.com",
+    "carl.hamod@accenture.com",
+    "silvia.rigato@accenture.com",
+    "sayyed.gulzaib.miyan@accenture.com",
+    "julien.fanon@accenture.com",
+    "vinay.ramanathan@accenture.com",
+    "sergi.calvet@accenture.com",
+    "lazaro.hermoso@accenture.com",
+    "gaia.betti@accenture.com",
+    "amy.m.callahan@accenture.com",
+    "niranjali.brandt@accenture.com",
+    "natasha.hausmann@accenture.com",
+    "marina.povolo@accenture.com",
+    "priyanka.abbi@accenture.com",
+    "ruhee.singh@accenture.com",
+    "dhruv.a.malik@accenture.com",
+    "marco.matrisciano@accenture.com",
+    "sundeep.singh@accenture.com",
+    "wytse.kaastra@accenture.com",
+    "jens.laue@accenture.com",
+    "xiaopeng.fan@accenture.com",
+    "atsuko.watanabe@accenture.com",
+    "saranya.hari@accenture.com",
+    "shalini.rs@accenture.com",
+    "akshita.a.srivastava@accenture.com",
+    "s.orneli@accenture.com",
+    "julien.butter@accenture.com",
+    "karin.klinkenberg@accenture.com",
+    "luis.f.navarro@accenture.com",
+    "belen.arce@accenture.com",
+    "dhruv.raina@accenture.com",
+    "john.oswald@accenture.com",
+    "kate.white@accenture.com",
+    "arushi.g.garg@accenture.com",
+    "alberto.regis@accenture.com",
+    "norbert.sommer@accenture.com",
+    "leon.boere@accenture.com",
+    "jesper.hedegard@accenture.com",
+    "leonie.reulecke@accenture.com",
+    "thomas.melde@accenture.com",
+    "kate.sikavica@accenture.com",
+    "tarek.haddad@accenture.com",
+    "anna.b.tondevold@accenture.com",
+    "aurora.simon@accenture.com",
+    "caroline.clarke@accenture.com",
+    "r.howes@accenture.com",
+    "chloe.tartan@accenture.com",
+    "shruti.goel@accenture.com",
+    "diane.black@accenture.com",
+    "laura.villaggio@accenture.com",
+    "dannetta.bland@accenture.com",
+    "les.abernethy@accenture.com",
+    "nilesh.ashok.bhosle@accenture.com",
+    "pramudita.mishra@accenture.com",
+    "prithika.priyanshi@accenture.com",
+    "paul.e.jeruchimowitz@accenture.com",
+    "roopender.dhania@accenture.com",
+    "rushal.singh.arora@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "john.prendergast@accenture.com",
+    "marcell.frater@accenture.com",
+    "harroop.g.kaur@accenture.com",
+    "rachel.m.casini@accenture.com",
+    "stephanie.guimbellot@accenture.com",
+    "luke.olson@accenture.com",
+    "natalia.e.bonfils@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/a94b19b9-22c4-4aa7-a58f-8787c482b578/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "&nbsp;recognized and certified&nbsp;",
+      "url": "https://kxdocuments.accenture.com/contribution/18d83b6c-21c3-4d0e-a4b4-415dc0849c1d",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 29,
+    "by_category": {
+      "Foundation Assets": 5,
+      "Solution Specific Assets": 23,
+      "Delivery Platforms": 1
+    },
+    "genai_count": 9,
+    "featured_count": 3
+  },
+  "assets": [
+    {
+      "name": "Sustainability Software Selection Accelerator",
+      "uid": "1b2f1d9c-90fb-432b-b21a-5281f77210ea",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "ESG Data, Tools and Platforms"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/107b9866-13a4-4ea7-9cdc-d498c37af588"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1ZteG9LUWRha251UXpjNkw0bCs2bXpmWEYwSW9ZcExUWlo="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajhUeDRDZUJheFd1UXpsUjlzNTFNejdPQ0JoSTVoc3pUYWU="
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalFVdGZPV2Q2Y2h1UXd6TXNRYzhIRjNqNXRhTlV1VVJycXc%3D"
+          },
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalFYc1BlVWZ0dFh1UXdPdHcyaG4wTUJMc2ZHQm1HZnZmdmo="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/107b9866-13a4-4ea7-9cdc-d498c37af588"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "david.velez@accenture.com",
+        "poc": "aqeel.hussain@accenture.com;bangaly.macalou@accenture.com;sarah.a.hansen@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Sustainability Maturity Assessment - Water Management Tool",
+      "uid": "55e2bbe7-8e54-4c4b-bd8d-9e4abdacdc24",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "ESG Governance and Operating Model"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabEFmczVmYU9KM3R6N0hDbkEvbUM0ZmwzYmFHQUE9PQ=="
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabEFmczVmYU9KM3R6N0hDbkEvbUM0ZmwzYmFHQUE9PQ=="
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "gopichand.gurada@accenture.com",
+        "poc": "amshini.thana.balan@accenture.com;kashish.bhan@accenture.com;paurush.godhar@accenture.com;praveen.kumar.angadi@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Sustainability Accounting Standards Board Assessment (SASB)",
+      "uid": "5736385e-f4b4-4640-878a-9f0109426d2a",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "ESG Regulatory Reporting"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabFFUMGZlRk9qUVN6YTJQREUwSW5rdUpORGJ4UUZvPQ==",
+        "SASB Assessment - Stage 0": "https://kxdocuments.accenture.com/contribution/30a3e8b6-653d-42d0-9aba-e43f467728cb"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabFFUMGZlRk9qUVN6YTJQREUwSW5rdUpORGJ4UUZvPQ=="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/30a3e8b6-653d-42d0-9aba-e43f467728cb"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "surbhi.shridhar@accenture.com",
+        "poc": null,
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "ESG Measurement Capabilities Diagnostics",
+      "uid": "8f1d30ce-d4fc-4c5a-ad7c-dfaf6506bdb9",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "ESG Governance and Operating Model"
+      ],
+      "links": {
+        "Asset Demo": "https://mydiagnostic-portal.accenture.com/Gallery?group=5&item=EA5AAB4F-488F-43D3-9E4E-E6B060F01ACE",
+        "Asset - Stage 0": "https://kxdocuments.accenture.com/contribution/708068d1-efdd-4696-8a06-e4117b01b30f"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0lCeFpmYUErN21iTCtGK2RuYW5IRk5XaFRuVVE9PQ=="
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/708068d1-efdd-4696-8a06-e4117b01b30f"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "terry.hammond@accenture.com",
+        "poc": "alex.l.littlechild@accenture.com;ben.x.smith@accenture.com;g.a.manikumar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Sustainability ESG GRI 300 Assessment",
+      "uid": "b794fad2-5f2b-4a5e-8975-70ce14ef8434",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "ESG Governance and Operating Model"
+      ],
+      "links": {
+        "Asset URL": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0FBeS9UVU5QcGc2QndLRHM0bUltTzl6MmVPcHp0bWgyRjZyWWZNV3o4PQ=="
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa0FBeS9UVU5QcGc2QndLRHM0bUltTzl6MmVPcHp0bWgyRjZyWWZNV3o4PQ=="
+          }
+        ],
+        "microsite": "https://mydiagnostic-portal.accenture.com/Gallery?group=27&item=80E4FC34-FDCF-4A0B-A4AB-03C50A552FBE"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "surbhi.shridhar@accenture.com",
+        "poc": "nabila.rumane@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Climate.MAP",
+      "uid": "3477a7a9-0beb-4f5b-9b64-8cf87d78f40d",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "ESG Governance and Operating Model",
+        "ESG Operations"
+      ],
+      "links": {
+        "Asset URL": "https://cdi.accenture.com/climate-map/#/home",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/1b220b30-f0ad-4155-abc8-229a76fe7599"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/climate-map/"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1b220b30-f0ad-4155-abc8-229a76fe7599"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "vrushali.gaud@accenture.com",
+        "poc": "abhishek.ch@accenture.com;kenneth.wee@accenture.com;nandini.sachdev@accenture.com;natasha.hausmann@accenture.com;prithika.priyanshi@accenture.com",
+        "sponsor": "jason.dess"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Product Carbon Footprint Manager (Salesforce)",
+      "uid": "3d04eefe-5576-4729-a3f1-47e9b58cd5f5",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Enterprise Platforms",
+      "is_featured": false,
+      "offerings": [
+        "ESG Operations"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/e3433e42-31a6-48c0-857a-f3c97b055f4b"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/e3433e42-31a6-48c0-857a-f3c97b055f4b"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "luke.olson@accenture.com",
+        "poc": "akhilesh.sks@accenture.com;ashish.k.arora@accenture.com;katelyn.gibson@accenture.com;namratha.c.shekar@accenture.com;sudharshana.rahul@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "SAP - ESGenie (LLM Model for ESG  Reporting)",
+      "uid": "4494b57d-2507-406a-b67f-9f02ed53e24f",
+      "category": "Solution Specific Assets",
+      "sub_category": "Technology - Enterprise Platforms",
+      "is_featured": false,
+      "offerings": [
+        "ESG Data, Tools and Platforms"
+      ],
+      "links": {
+        "Asset Overview": "https://kxdocuments.accenture.com/contribution/65c1e701-e03f-4039-937e-9f14ebc39488",
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_ghc6t9d6"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/65c1e701-e03f-4039-937e-9f14ebc39488"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ghc6t9d6"
+          }
+        ],
+        "microsite": "https://collections.accenture.com/collections/32a4e894-a5f8-ea11-b11d-0a0b3d281f9d?tagText=ESG%20reporting"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "i.musina@accenture.com",
+        "poc": "ankit.b.mehta@accenture.com;carole.a.a.mislang@accenture.com;david.a.sanders@accenture.com;julie.coutellier@accenture.com;nikita.ovsiannikov@accenture.com;paritosh.rai@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Accenture AI Accelerator for Investment Management",
+      "uid": "0b5df859-4306-4da5-9d33-b4ad7e983b5a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Financial Services",
+      "is_featured": false,
+      "offerings": [
+        "ESG Governance and Operating Model"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_rcuv2bvh",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/05dec492-d23f-45e6-84e3-2237812f2d38"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/05dec492-d23f-45e6-84e3-2237812f2d38"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_rcuv2bvh"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "r.patibanda@accenture.com",
+        "poc": "g.r.chandrasekaran@accenture.com;shakti.naik@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Carbon Intelligence",
+      "uid": "f7986c09-249f-43af-be4d-04eee371344c",
+      "category": "Solution Specific Assets",
+      "sub_category": "Resources",
+      "is_featured": false,
+      "offerings": [
+        "ESG Operations"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_hob3ck0q",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/1879fabc-39b5-46d7-b65d-724dca6b2cbb"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "demo.myindustry-energy.com",
+            "url": "https://demo.myindustry-energy.com/carbonintelligence/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_hob3ck0q"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1879fabc-39b5-46d7-b65d-724dca6b2cbb"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "kavita.yogesh.raut@accenture.com",
+        "poc": "shivaraj.kumar@accenture.com;vishwa.bhatt@accenture.com",
+        "sponsor": "muqsit.ashraf"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "ESGen.AI Reporting Accelerator",
+      "uid": "03940a10-0bfa-45da-ad19-853592d30f1a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": true,
+      "offerings": [
+        "ESG Regulatory Reporting"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_at9auxqs",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/6589f7cf-245a-4750-a75f-ee2f2e83f3c2"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "csrdwebapp03.azurewebsites.net",
+            "url": "https://csrdwebapp03.azurewebsites.net/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_at9auxqs"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/6589f7cf-245a-4750-a75f-ee2f2e83f3c2"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sundeep.singh@accenture.com",
+        "poc": "arushi.g.garg@accenture.com;dhruv.a.malik@accenture.com;pranav.purohit@accenture.com;saket.keshav@accenture.com;shreyans.f.jain@accenture.com;somya.k.gupta@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Integrated ESG-EPM planning",
+      "uid": "1e6541b6-519a-490f-bf4d-fea1e9885b60",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "ESG Governance and Operating Model"
+      ],
+      "links": {
+        "Anaplan Model": "https://iam.anaplan.com/login?state=hKFo2SB6NWROMm1oSm9RbkNPZV9RWnRNSm1ZREdRamhsQUpFU6FupWxvZ2luo3RpZNkgYlVxOC0zQUpFTnlPNTFsR2tCdHZnd29rTHY0b3AtZ2ujY2lk2SBCUlF4dm5GdElDUHQxdTl6MTVhNjdBZzdEVHg3dXZEMQ&client=BRQxvnFtICPt1u9z15a67Ag7DTx7uvD1&protocol=oauth2&redirect_uri=https%3A%2F%2Fus1a.app.anaplan.com%2Fauth%2Fcallback&scope=openid%20email%20offline_access&response_type=code&connection=DB-proxy&nonce=V1Q5Nm9scVl2YURpYXlhNjZWMitPZz09LldTdlJydGN3K0J6T1JHSWVLcmFhK2I1NlNOOTUxK2dJNjlaRzBRTWQxOE5RNDBJbDdVY1JCcTRlc2MydWY0UlNYOXNzSmM3dVFVWGFHTlhmcGppMUhOSHlUODdIZXg2bWwrOVpNL1F5aTBLSFFKU2VSZWV6Z21LUTRsZldic0FObUcyMWFnYVp4VXRrS0VsR2VaazhmTXZ4elBleWpJVitqb2EyWUF1R0xZM1BpNW5ZUVFqNDlsektUYXBmOU9Lcm5aenBnM25tcTFNMVU5RU5iOGJqNnJWeUl3UVNnaVFXcmdjMDZ6Ry9ST3M9LnBRZWN6VGhpSmZrN3ZvNG1XV0dab0VRVzQyNWNqWEJtV3pJWHBId2lTREE9",
+        "Embedding ESG in EPM - Stage 0": "https://kxdocuments.accenture.com/contribution/69746171-abf1-4dd1-8317-3d27bfee1f29"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/69746171-abf1-4dd1-8317-3d27bfee1f29"
+          },
+          {
+            "label": "us1a.app.anaplan.com",
+            "url": "https://us1a.app.anaplan.com/a/apps/app/23b2252e-dd25-4009-b996-7e931f09810e/boards/7fe6b6db-d6c9-4c73-965b-440462a9e4a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/69746171-abf1-4dd1-8317-3d27bfee1f29"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "falguni.thakkar@accenture.com",
+        "poc": "devrath.ahuja@accenture.com;jens.laue@accenture.com;madhumitha.a.shankar@accenture.com;pankaj.nagar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Sustainable - Enterprise Performance Management(S-EPM)",
+      "uid": "45d86b06-d9f4-4dc6-9f50-ee0353857a01",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "ESG Data, Tools and Platforms"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_76b5tc98",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/8050d42e-0cc5-4ae2-9d0e-c1faece1ed30"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/44f578ff-79b0-4a47-b508-f3f893389089"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_76b5tc98"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8050d42e-0cc5-4ae2-9d0e-c1faece1ed30"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "christine.molloy@accenture.com",
+        "poc": "atul.salunkhe@accenture.com;ramakrishna.dhavala@accenture.com;shailesh.shashi@accenture.com",
+        "sponsor": "laurence.bellenguez"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "ESG for SynOps",
+      "uid": "773649b4-e4d1-44ce-b9bc-aab46638b86e",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "ESG Governance and Operating Model",
+        "ESG Operations"
+      ],
+      "links": {
+        "Asset Overview": "https://kxdocuments.accenture.com/contribution/efbfd3ae-09b3-487c-9d7e-94c3154b56ca"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/efbfd3ae-09b3-487c-9d7e-94c3154b56ca"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/efbfd3ae-09b3-487c-9d7e-94c3154b56ca"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/62a66a3d-08f2-4271-a1ca-e8e3f0eba3d4"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "vinay.ramanathan@accenture.com",
+        "poc": "abhishek.kumar.mehra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Sustainability Data Models & Visualization",
+      "uid": "78e114bd-4573-4bd3-ae96-d73da48d709f",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "ESG Governance and Operating Model"
+      ],
+      "links": {
+        "Demo URL": "https://ts.accenture.com/sites/GHGIntelligenceScope3DataModelVisualization/_layouts/15/stream.aspx?id=%2Fsites%2FGHGIntelligenceScope3DataModelVisualization%2FShared%20Documents%2FGeneral%2FARC%20Upload%20%2D%20DO%20NOT%20EDIT%20or%20DELETE%2FDemo%20Video%20%2D%20Scope%203%20Data%20Model%20%26%20Visualization%2Emp4&ga=1&referrer=StreamWebApp%2EWeb&referrerScenario=AddressBarCopied%2Eview%2Eb112f9fa%2Dea63%2D4a92%2D9787%2D85eae5467f90",
+        "Stage 0": "https://ts.accenture.com/:p:/s/GHGIntelligenceScope3DataModelVisualization/Ebt3IMdDBNxMufKEGdVunIIB_2k8c2xbZG37RpSvd-mTdw?e=gj9p0k"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "ts.accenture.com",
+            "url": "https://ts.accenture.com/:v:/s/GHGIntelligenceScope3DataModelVisualization/EUjF8I2nxsNPosenZepgu48Bx4_-hKC9A6PhohILIpLYgA?e=4jzzU4"
+          }
+        ],
+        "microsite": "https://ts.accenture.com/:p:/s/GHGIntelligenceScope3DataModelVisualization/Ebt3IMdDBNxMufKEGdVunIIB_2k8c2xbZG37RpSvd-mTdw?e=gj9p0k"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "raghav.ravichandran@accenture.com",
+        "poc": "mithilesh.b.kumar@accenture.com;p.iyengar@accenture.com;utkarsh.roy@accenture.com;yuvrajsinh.yadav@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "GAP (Goals Against Performance) Analyzer",
+      "uid": "8bed2f70-409e-48b1-9f40-4174325c8cb9",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "ESG Governance and Operating Model"
+      ],
+      "links": {
+        "Asset URL": "https://cdi.accenture.com/gap-analyzer/#/home",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/a7c62f92-17d8-4598-92f6-247a6243908e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/gap-analyzer/#/home"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/a7c62f92-17d8-4598-92f6-247a6243908e"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "kapil.a.mahajan@accenture.com",
+        "poc": "abhishek.ch@accenture.com;kenneth.wee@accenture.com;mayank.swaroop@accenture.com;nandini.sachdev@accenture.com;prithika.priyanshi@accenture.com;saket.malpani@accenture.com",
+        "sponsor": "ajay.vasal"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "SAP Sustainability Control Tower (SAP - SCT) CSRD Accelerator",
+      "uid": "8c62c0a2-0bef-4c66-a763-0466b9eee752",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": true,
+      "offerings": [
+        "ESG Data, Tools and Platforms",
+        "ESG Operations"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_pajeumwf",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/d2458524-1795-4fce-a539-a47f2ed4dfac"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/128e77b2-1bf4-49ba-a5fb-9ce48c7f8ea0"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/273dab68-3d9c-475c-94e2-5bc8ae585c6c"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/508553b4-bdb8-41fc-a9c5-43d8137740a5"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/56025d10-3a29-48a5-8232-2cc551569a16"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/a7e03e9e-de2a-4e91-aad6-4b679e85b36f"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/c6fe80d0-f7ed-4560-aeb7-bf69425b97f7"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/d2458524-1795-4fce-a539-a47f2ed4dfac"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_pajeumwf"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/32a4e894-a5f8-ea11-b11d-0a0b3d281f9d?tagText=ESG%20reporting,Demo"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/c063d5a6-93d9-4347-b690-197ca480bdca",
+        "product_roadmap": "https://roadmaps.sap.com/board?PRODUCT=73555000100800003523&range=CURRENT-LAST#Q3%202025",
+        "additional_docs": "https://collections.accenture.com/collections/32a4e894-a5f8-ea11-b11d-0a0b3d281f9d?tagText=ESG%20reporting"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "gorka.otaduy@accenture.com",
+        "poc": "carole.a.a.mislang@accenture.com;carole.a.lam-i-song@accenture.com;julie.coutellier@accenture.com;soma.bharati@accenture.com;stephanie.guimbellot@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Decarbonization Accelerator",
+      "uid": "93a8b6f7-0c38-4f59-97c0-4db9772a8a65",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "ESG Operations"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_zw1mhhei",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/f2f061fa-76ec-4bd2-a8f2-3d4fe78d556e"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "eusustainabilitymanager.crm.dynamics.com",
+            "url": "https://eusustainabilitymanager.crm.dynamics.com/main.aspx?appid=b2516330-577c-ed11-81ad-00224824e812&forceUCI=1&pagetype=entityrecord&etn=avasa_companydetails&id=9422a94c-b74b-ee11-be6f-0022482272ba"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_zw1mhhei"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/f2f061fa-76ec-4bd2-a8f2-3d4fe78d556e"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "manvi.a.arora@accenture.com",
+        "poc": "lokesh.reddy.muli@accenture.com;piyush.ab.jain@accenture.com;saajan.dhall@accenture.com;vignesh.i.ravi@accenture.com;v.v.kumar.singh@accenture.com;yogesh.palavalli@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Scope 3 Engage - Supplier Portal (Salesforce)",
+      "uid": "b9c3048b-fa42-4d4b-b12f-46c957812cb8",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "ESG Operations"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_p60lu8hp",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/14c03605-08f6-4bfd-bcc3-e65c171d6ec7"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "myconcerto-prod.secure.force.com",
+            "url": "https://myconcerto-prod.secure.force.com/ara?urlType=Ara&enterpriseId={userEntId}&type=Functional Plays&assetName=Scope 3 Engage - Supplier Portal"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_p60lu8hp"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/14c03605-08f6-4bfd-bcc3-e65c171d6ec7"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "katelyn.gibson@accenture.com",
+        "poc": "akhilesh.sks@accenture.com;akshaya.gurumoorthy@accenture.com;ashish.k.arora@accenture.com;dylan.vas@accenture.com;harroop.g.kaur@accenture.com;luke.olson@accenture.com;prajakta.r.kharat@accenture.com;sudharshana.rahul@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Gen AI Co-Pilot ESG Report Generation",
+      "uid": "ba97d36a-f97b-4e55-8309-a67d4633c50f",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "ESG Regulatory Reporting"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/1_93wewh19",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/9b69c7e0-0435-4ddc-bd0c-8857de4e8fd0"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/gen-ai-cfoev/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_93wewh19"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/9b69c7e0-0435-4ddc-bd0c-8857de4e8fd0"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sidd.singh@accenture.com",
+        "poc": "abhay.g.gupta@accenture.com;abhishek.ch@accenture.com;benny.du@accenture.com;nandini.sachdev@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "ESG Reporting & Compliance Accelerators",
+      "uid": "c25f4430-605d-4767-8fc7-382183ccfd02",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": true,
+      "offerings": [
+        "ESG Regulatory Reporting"
+      ],
+      "links": {
+        "Asset Demo": "https://csrd.preprod.accenture.com/prweb/PRServlet/app/CSRDT",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/133d9a69-e5d1-4bac-ada6-10900c8ad235"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "csrd.preprod.accenture.com",
+            "url": "https://csrd.preprod.accenture.com/prweb/PRServlet/app/default/uaZR1ANQQ63me6DAxV9KEDKPdvZbQL-1*/!STANDARD"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/133d9a69-e5d1-4bac-ada6-10900c8ad235",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/f6d8ae69-960f-4bd6-a5b8-a82798ca2df1",
+        "additional_docs": "https://reinventionconsole.accenture.com/explore/asset-details/ZjZjMzZkMmYtYWE0NC00YmYyLWFmZDgtZDVjYzc3MzhiMDgy/bnVsbA%3D%3D"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Construction Company",
+          "title": "Automated IRO Pre-Assessment​",
+          "description": "- Double Materiality Assessment was enhanced with Gen AI to streamline and accelerate the process with quality outputs​._x000D_\n_x000D_\n- The tool generated various reports (e.g., based on stakeholders, case status, etc..), which the project team used to effectively steer and manage the project​.",
+          "url": ""
+        },
+        {
+          "client_name": "Global Education Company",
+          "title": "Data Gap Assessment​",
+          "description": "- The tool facilitated a comprehensive gap assessment for CSRD and IFRS regulations incorporating the overlap between both the regulations​._x000D_\n_x000D_\n- This streamlined approach minimized duplication and achieved significant time savings across over 800 cases.",
+          "url": ""
+        },
+        {
+          "client_name": "UK-based Law FirmClients",
+          "title": "Automated IRO Pre-Assessment​",
+          "description": "- Over 150 IROs were pre-assessed using Gen-AI, significantly reducing time, cost, and effort for the client while ensuring accuracy and traceability​._x000D_\n_x000D_\n- The tool enabled effective stakeholder mobilization across the organization to facilitate Double Materiality Assessment of over 2,800 IRO cases​.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "john.prendergast@accenture.com",
+        "poc": "pavan.d.sharma@accenture.com;shivani.b.batra@accenture.com;sparshita.verma@accenture.com;suparna.havelia@accenture.com;tanishk.a.gupta@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SAP Climate action - Sustainability Footprint Management reference template",
+      "uid": "cfd62678-cc25-4bbd-93b4-381ce0d189e7",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "ESG Data, Tools and Platforms"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_de8od27i",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/413d6604-9458-41fc-91e1-a849226be91b"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/32a4e894-a5f8-ea11-b11d-0a0b3d281f9d?tagText=Climate%20Action"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/03f13109-d477-4524-9e3c-88c59a38530e"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/0669b30f-ef81-466a-8ae0-79726de6ceb8"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/2d3e57dc-a98b-4dc3-a2b4-3e00667390d3"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/6a419aac-615f-4b16-813d-506c4d71d908"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_4f0ldtuu"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tyh3whgb"
+          },
+          {
+            "label": "myConcerto Portal",
+            "url": "https://myconcerto.accenture.com/portals/core/Pages/Scenario.aspx?segmentId=209&techId=10003&type=8&tabmodulename=Sustainability"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tyh3whgb"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/413d6604-9458-41fc-91e1-a849226be91b"
+      },
+      "client_stories": [
+        {
+          "client_name": "Matsumoto precision",
+          "title": "SFM implementation",
+          "description": "Matsumoto Precision Inc., a precision machine parts processing company, has adopted SAP Sustainability Footprint Management to provide information on CO2 emissions per product to its business partners.",
+          "url": "https://news.sap.com/sea/2024/03/matsumoto-precision-adopts-sap-sustainability-footprint-management-to-provide-product-level-emissions-tracking/"
+        }
+      ],
+      "contacts": {
+        "owner": "y.furon@accenture.com",
+        "poc": "carole.a.a.mislang@accenture.com;ganesh.mullapudi@accenture.com;julie.coutellier@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GreenFInT - Green Financial Institution Tool",
+      "uid": "db9cddd7-9efb-4db5-b6e3-1d6e1512fce3",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "ESG Data, Tools and Platforms"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/de710228-96c3-437d-8616-dcfca893a17f"
+      },
+      "catalog_links": {
+        "microsite": "https://kxdocuments.accenture.com/contribution/de710228-96c3-437d-8616-dcfca893a17f"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "achal.singhal@accenture.com",
+        "poc": "abhishek.ch@accenture.com;megha.g.agrawal@accenture.com;mohnish.jaiswal@accenture.com;nandini.sachdev@accenture.com;sabrina.vieweg@accenture.com;saket.malpani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Vendor Sustainability Governance",
+      "uid": "e671b568-af4f-4445-bd79-9e986706c970",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "ESG Data, Tools and Platforms"
+      ],
+      "links": {
+        "Stage 0": "https://ts.accenture.com/:p:/s/SustainableProcurementHarvest/EaC5imp93ZNDj3ZFa9qrZZcB82bBkgL4j2QEZQIYJ1aIcA?e=QCSAfE"
+      },
+      "catalog_links": {
+        "microsite": "https://ts.accenture.com/:p:/s/SustainableProcurementHarvest/EaC5imp93ZNDj3ZFa9qrZZcB82bBkgL4j2QEZQIYJ1aIcA?e=QCSAfE"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "raghav.ravichandran@accenture.com",
+        "poc": "mithilesh.b.kumar@accenture.com;p.iyengar@accenture.com;yuvrajsinh.yadav@accenture.com",
+        "sponsor": "shridevi.bale"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "ESG Governance and Operating Model"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_rh4mn7iy",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/bb62c659-50c1-4389-bdf7-4e291e339e81"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Transformation GPS",
+      "uid": "00100070-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "ESG Governance and Operating Model"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_uymsz249",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_ci77v6a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/62da891d-3ab7-4d0f-a172-23d4664046fb",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b0f932c2-2460-4204-9ac8-868ffafcc229"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Food and Beverage Company",
+          "title": "Transformation GPS for an ERP Program",
+          "description": "Transformation GPS (TGPS) was used to drive the change strategy, change readiness, and change adoption of a large SAP S/4 HANA transformation program at a major food and beverage company. TGPS was run five times over multiple years of the transformation, with key insights along the way to keep the transformation on track to achieve its benefits.",
+          "url": "https://kxdocuments.accenture.com/contribution/6bfa2d81-d5b5-4f52-8d69-fad7a2f14f02"
+        }
+      ],
+      "contacts": {
+        "owner": "timothy.i.gobran@accenture.com",
+        "poc": "cameron.peake@accenture.com;medhavi.mathur@accenture.com;m.robin.mangalath@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "ESG Governance and Operating Model"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "OM & OD Advisor",
+      "uid": "99667f4e-8f85-43c0-a244-6bb75bcdcacc",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "ESG Governance and Operating Model"
+      ],
+      "links": {
+        "Asset Overview": "https://kxdocuments.accenture.com/contribution/fce51955-79bd-471f-b086-737c9143ff94",
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_i2l4dvu0"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_i2l4dvu0"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "paul.e.jeruchimowitz@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;karan.jaidka@accenture.com;mithuna.bhatt@accenture.com;siddhant.c.jain@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Genwizard for Salesforce",
+      "uid": "eb800748-5b49-49d3-a36c-fb5b6f9407d6",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "ESG Data, Tools and Platforms"
+      ],
+      "links": {
+        "Asset URL": "https://reinventionconsole.accenture.com/explore/asset-details/MzQ1MjlhYjItNjc0YS00ZDk0LWJkNmYtMGIzYjU5YTFiMjYy/bnVsbA%3D%3D",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/b428fe58-0dc7-4c6c-a61a-48d803c2e6fd"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/channel/channelid/358389552"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/b428fe58-0dc7-4c6c-a61a-48d803c2e6fd",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b428fe58-0dc7-4c6c-a61a-48d803c2e6fd"
+      },
+      "client_stories": [
+        {
+          "client_name": "Australian Utlities Major",
+          "title": "Transformation using Gen AI",
+          "description": "Pilot client - This engagement centered on early-stage solution and validation design. We created user stories, prepared functional test cases, and delivered formal designs (FDD & TDD) to guide subsequent build phases.",
+          "url": ""
+        },
+        {
+          "client_name": "Banking major in Ireland",
+          "title": "Transformation using Gen AI",
+          "description": "Pilot client - We generated user stories and design documents for this client, along with code generation in Apex.",
+          "url": ""
+        },
+        {
+          "client_name": "Pharma Major in US",
+          "title": "Transformation using Gen AI",
+          "description": "Pilot client - We generated user stories, formal designs (FDD & TDD), and performed code generation. Our scope extended into functional test case creation, authoring detailed test scripts, producing test data.",
+          "url": ""
+        },
+        {
+          "client_name": "Portuguese technology and telecommunications major",
+          "title": "Transformation using Gen AI",
+          "description": "Pilot client - Our work for this client focused on solution definition and quality enablement. We generated user stories to capture requirements, prepared functional test cases, developed executable test scripts, and created relevant test data to ensure robust validation.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "deepa.yendigeri@accenture.com",
+        "poc": "c.bhaskar.borkar@accenture.com;priyankar.chaudhuri@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

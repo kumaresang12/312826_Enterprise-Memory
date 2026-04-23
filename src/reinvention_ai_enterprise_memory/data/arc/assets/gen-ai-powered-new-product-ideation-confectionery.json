@@ -1,0 +1,44 @@
+{
+  "name": "Gen AI-powered New Product Ideation - Confectionery",
+  "slug": "gen-ai-powered-new-product-ideation-confectionery",
+  "em_slug": "gen-ai-powered-new-product-ideation-confectionery",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_kdmhrh3p"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/cf5185a8-91e0-4f62-aa92-e42e62f04728"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Increase in Innovation-led Revenue",
+    "NPD success rate due to new offerings in-line with consumer expectation",
+    "Reduction in R&D cost due to efficiency gain",
+    "Increase in Gross Margin",
+    "Lower time to market due to rapid prototyping"
+  ],
+  "description": {
+    "description": "AI is revolutionizing product innovation by optimizing the journey from “idea-to-impact\" and organizations that adopt AI in their innovation process can unlock value & drive unparalleled success. Our co-creation & co-innovation led approach paves this journey for transforming product innovation fueled by Gen AI to map components (e.g., ingredients) and iterate through formulations & variants, to discover products aligned with brand messaging and enhanced through market intelligence & consumer preferences powered by outside-in intelligence from our third-party data powerhouse within Centre for Data & Insights and our proprietary NLP-driven AI asset for trend spotting.",
+    "short_description": "Revolutionizing industry & consumer-centric product innovation, with the power of Gen AI, for enhancing speed to market, driving cost efficiencies, and improving brand portfolio. Generate new product ideas and prototypes within product categories.",
+    "use_case": "<ul><li>Opportunity Identification: NLP-driven market intelligence &amp; consumer insights to capture the emerging opportunities</li><li>Product Formulation: Using Gen AI, create unique recipes, formulation, ensuring alignment with regulatory guidelines and consumer preferences.</li><li>Recipe Transformation: With Gen AI, adapt recipes to meet consumer needs, simulating variation, based on user inputs and success rate assessment</li><li>Packaging Design: Gen AI-driven effective pack design generation based on market trends</li></ul>"
+  },
+  "contacts": {
+    "owner": "pallavi.g.bhowmick@accenture.com",
+    "poc": "ashish.a.palve@accenture.com;avinash.unni.nair@accenture.com;melita.menezes@accenture.com;sombit.sarkar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "4785ae04-c3a7-4a57-97d8-9b4ed30e4b1d"
+  }
+}

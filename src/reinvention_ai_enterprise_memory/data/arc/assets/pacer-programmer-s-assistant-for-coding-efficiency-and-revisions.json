@@ -1,0 +1,43 @@
+{
+  "name": "PACER (Programmer's Assistant for Coding Efficiency and Revisions)",
+  "slug": "pacer-programmer-s-assistant-for-coding-efficiency-and-revisions",
+  "em_slug": "pacer-programmer-s-assistant-for-coding-efficiency-and-revisions",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "myoffice.accenture.com",
+        "url": "https://myoffice.accenture.com/:v:/g/personal/aarti_shesh_accenture_com/ESerXyiOtbROqmA6aVkUNRYBvXBOj9n88a2WAdPJhTxstw?e=n6DQOj"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Security and reliability",
+    "Efficiency through integration (time reduction, minimizing manual errors)",
+    "Enhanced collaboration between various departments",
+    "Empowering Design innovation",
+    "Easy access to relevant requirements and information"
+  ],
+  "description": {
+    "description": "PACER integrates seamlessly with CATIA for design, HyperMesh for finite element analysis preparation, and HyperView for simulation results visualization. It uses specialized \"Brains\" for each software to enhance efficiency and innovation, guided by the overarching orchestrator, GLoDD. _x000D_\n",
+    "short_description": "PACER integrates seamlessly with CATIA for design, HyperMesh for finite element analysis preparation, and HyperView for simulation results visualization. ",
+    "use_case": "<ul><li>can be deployed on-premises or on a cloud (eg. AWS)</li><li>intuitive chat interface</li><li>design based solution suggestions on the given requirements</li></ul>"
+  },
+  "contacts": {
+    "owner": "lucas.kempe@accenture.com",
+    "poc": "aarti.shesh@accenture.com;anja.delfabbro@accenture.com;jana.roerup@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "0216d928-2213-42f7-bdd6-0a6c138f878d"
+  }
+}

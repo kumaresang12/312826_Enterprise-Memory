@@ -1,0 +1,30 @@
+{
+  "name": "data_masking_utility",
+  "slug": "data-masking-utility",
+  "em_slug": "data-masking-utility",
+  "catalog_links": {},
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "First version - One to one dask masking utility using Oracle procedural sql language extensions",
+    "short_description": "First version - One to one dask masking",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "saravanan.x.krishnan@accenture.com",
+    "poc": null,
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Draft",
+    "version_uid": "04f82e81-85c4-432d-bfc7-bd26e28da44f"
+  }
+}

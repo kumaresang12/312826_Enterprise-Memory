@@ -1,0 +1,66 @@
+{
+  "name": "cPPM",
+  "slug": "cppm",
+  "em_slug": "cppm",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/collections/992f2cc6-80c6-4049-a313-c5c240bc82b8"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/HierarchyV2.aspx?segmentId=87&techId=10040&view=Non-PH#?nodeno=18"
+      },
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/LandingPage.aspx?segmentid=87&techid=10040&fill=2"
+      },
+      {
+        "label": "Asset Detail Page",
+        "url": "https://reinventionconsole.accenture.com/explore/asset-details/NjUzYzhkYzktMGQ2My00MjAzLWI4YzEtMTljYjdkZmU4MjMy/M2U2NWJhMzctMzRhNy00ZjlmLWJmNzktMTA2ZTUxOGUxNDM3/S25vd2xlZGdlIEdyYXBo"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/1_1yrs8mb7"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/05809781-8189-46de-a7c6-a16a387f407a"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduced TCO due to reducing the number of applications required for an integrated project & portfolio management solution",
+    "Accelerated Implementation time due to implementation methods, tools and accelerators. We also offer pre-configured business processes in Primavera Unifier that helps our clients to quickly establish an MVP.",
+    "cPPM is an approved beneficiary on the Accenture / Oracle Cloud Catalyst program which offers investment dollars to a clients implementation when the annual recurring revenue related to cloud SaaS licenses is $1m and above.",
+    "Preferential license pricing discounts from Oracle through our strategic partnership with the Oracle Construction and Engineering Global Business Unit."
+  ],
+  "description": {
+    "description": "Connected Project & Portfolio Management (cPPM) is an offering that includes all the methods, tools, accelerators related to implementing Oracle Construction and Engineering applications to help our clients deliver major capital portfolios, programs and projects in a more integrated manner across people, process, technology and data dimensions._x000D_\n_x000D_\ncPPM offers the following:_x000D_\nA strategic partnership with Oracle CEGBU and a unique investment program between Accenture and Oracle._x000D_\n_x000D_\nA Modular PMIS solution that leverages Oracles Construction and Engineering suite of applications such as:_x000D_\nOracle Primavera Cloud (OPC)_x000D_\nOracle Primavera Unifier_x000D_\nOracle Primavera P6_x000D_\nOracle Aconex_x000D_\nOracle Construction Intelligence Cloud Analytics / Advisor_x000D_\nOracle Project Integration Framework_x000D_\n_x000D_\nImplementation accelerators such: implementation methodology & approach with plan, analysis, design, build, test and deploy artifacts from previous engagements such as: configuration workbook, functional design documents and training materials._x000D_\n_x000D_\nApplication maintenance support services to manage the solution post implementation_x000D_\n_x000D_\nLicenses resell agreements in place to sell on Oracle CEGBU licenses to our clients. _x000D_\n_x000D_\nA dedicated Oracle CEGBU PMIS CoE  offshore that consists of over 80 skilled specialists and in-country experienced practitioners with capital projects and project controls expertise_x000D_\n_x000D_\nA managed service that can be tailored to our clients' needs_x000D_\n_x000D_\nAs-Is discovery and assessments  to help our clients take stock of what they currently have, identify any gaps they may have and to help develop a roadmap and implementation plan_x000D_\n_x000D_\n_x000D_\n_x000D_\n",
+    "short_description": "Connected Project & Portfolio Management (cPPM) is an offering that includes all the methods, tools and accelerators to sell, implement and support an Oracle Construction and Engineering based solution such as Primavera Unifier, P6 and others.",
+    "use_case": "<p><strong>Queensland Department of Transport and Main Roads: </strong>A Public Transportation entity in Australia that needed to reduce cost and complexity in their IT landscape as well as provide their business users with an integrated Portfolio, Program, Project and Contract Management solution (3PCM). We implemented Primavera Portfolio Management, Primavera Unifier, Primavera P6 with integration to SAP.</p><p><strong>Gauteng Department of Infrastructure Development:</strong> A Public Works entity in South Africa that needed an organizational transformation across people, process and technology. We implemented Primavera Unifier, Primavera P6, Primavera Analytics with integration to SAP.</p><p><strong>Neste: </strong>A Petrochemcial company in Finland. We helped them to migrate their Primavera P6 on-premise environment to cloud and integrated with SAP.&nbsp;<strong>&nbsp;</strong></p><p>Other client use cases available via the links provided</p>"
+  },
+  "contacts": {
+    "owner": "vernon.c.harley@accenture.com",
+    "poc": "aravindan.bk@accenture.com;aurora.zaganelli@accenture.com;daniele.a.mazzoni@accenture.com;gopala.k.palaniappan@accenture.com;stefano.granzotto@accenture.com",
+    "sponsor": "jennifer.t.holmes"
+  },
+  "solutions": [
+    "critical-public-infrastructure-solutions",
+    "enterprise-transformation-on-oracle",
+    "infrastructure-capital-projects",
+    "net-zero-infrastructure"
+  ],
+  "metadata": {
+    "platform": "Intelligent Engineering and Manufacturing Platform",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified",
+    "version_uid": "af425cb2-0d8c-42b9-b9e2-7de7a26b4e35"
+  }
+}

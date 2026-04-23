@@ -1,0 +1,44 @@
+{
+  "name": "People Value Proposition Outside-In Assessment",
+  "slug": "people-value-proposition-outside-in-assessment",
+  "em_slug": "people-value-proposition-outside-in-assessment",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/32743d22-42f8-4317-a9b4-f97efb1b2eab"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Calculates Net Sentiment Score (NSS) from -1 to +1 overall, and on multiple dimensions of employee value proposition (e.g., Organization, Work, etc.).",
+    "Helps client teams and clients understand the external marketplace perception of their employee value proposition compared to a peer group"
+  ],
+  "description": {
+    "description": "People Value Proposition Outside-In Assessment is an analytics asset using text analytics on publicly available data to assess the public perception of a company's employee value proposition.",
+    "short_description": "People Value Proposition Outside-In Assessment is an analytics asset using text analytics on publicly available data to assess the public perception of a company's employee value proposition.",
+    "use_case": "- Client dealing with attrition/employee retention/employee experience issues in the marketplace_x000D_\n- Client looking to strengthen its employee value proposition to potential candidates/talent for its organization"
+  },
+  "contacts": {
+    "owner": "timothy.i.gobran@accenture.com",
+    "poc": "lili.duan@accenture.com;s.mohan.udagani@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "change-human-experience",
+    "employee-experience",
+    "frontline-workforce-management-for-retail",
+    "infrastructure-engineering",
+    "network-services",
+    "payments-transformation",
+    "talent-transformation-for-public-services",
+    "workforce-transformation-for-public-service"
+  ],
+  "metadata": {
+    "platform": "Intelligent Consulting Suite",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified",
+    "version_uid": "84617ffa-25e8-4187-854a-6095f790acef"
+  }
+}

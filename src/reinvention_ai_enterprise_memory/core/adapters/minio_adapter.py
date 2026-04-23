@@ -62,6 +62,7 @@ class MinIOAdapter:
     
     _instance: Optional['MinIOAdapter'] = None
     _client: Optional[Minio] = None
+    _presign_client: Optional[Minio] = None
     _endpoint: Optional[str] = None
     
     def __new__(cls):
@@ -93,7 +94,26 @@ class MinIOAdapter:
                 
                 # Ensure required buckets exist
                 self._ensure_buckets_exist()
-                
+
+                # Create a separate client for presigned URL generation using the
+                # external endpoint. The region is set explicitly to avoid a
+                # network call for region discovery (the external endpoint is
+                # not reachable from inside the cluster).
+                external_endpoint = os.getenv('MINIO_EXTERNAL_ENDPOINT')
+                if external_endpoint:
+                    external_ssl = os.getenv('MINIO_EXTERNAL_USE_SSL', 'true').lower() == 'true'
+                    self._presign_client = Minio(
+                        external_endpoint,
+                        access_key=access_key,
+                        secret_key=secret_key,
+                        secure=external_ssl,
+                        region=os.getenv('MINIO_REGION')
+                    )
+                    logger.info(f"MinIO presign client configured with external endpoint")
+                else:
+                    self._presign_client = self._client
+                    logger.info("No MINIO_EXTERNAL_ENDPOINT set, presigned URLs will use internal endpoint")
+
             except Exception as e:
                 logger.error(f"Failed to connect to MinIO: {e}")
                 raise
@@ -121,7 +141,8 @@ class MinIOAdapter:
         object_name: str,
         file_data: BinaryIO,
         file_size: int,
-        content_type: Optional[str] = None
+        content_type: Optional[str] = None,
+        part_size: Optional[int] = None,
     ) -> bool:
         """
         Upload document to MinIO
@@ -132,6 +153,7 @@ class MinIOAdapter:
             file_data: File data stream
             file_size: File size in bytes
             content_type: MIME type
+            part_size: Multipart part size in bytes for large files
             
         Returns:
             Success status
@@ -141,15 +163,24 @@ class MinIOAdapter:
                 content_type, _ = mimetypes.guess_type(object_name)
                 content_type = content_type or 'application/octet-stream'
             
+            put_kwargs = {
+                "content_type": content_type,
+            }
+            if part_size:
+                put_kwargs["part_size"] = part_size
+
             self._client.put_object(
                 bucket,
                 object_name,
                 file_data,
                 file_size,
-                content_type=content_type
+                **put_kwargs,
             )
             
-            logger.info(f"Document uploaded: {bucket}/{object_name} ({file_size} bytes)")
+            logger.info(
+                f"Document uploaded: {bucket}/{object_name} ({file_size} bytes), "
+                f"multipart={'enabled' if part_size else 'disabled'}, part_size={part_size}"
+            )
             return True
             
         except S3Error as e:
@@ -270,8 +301,8 @@ class MinIOAdapter:
             except S3Error:
                 logger.warning(f"Could not retrieve object stats for {bucket}/{object_name}")
             
-            # Generate pre-signed URL
-            url = self._client.get_presigned_url(
+            # Generate pre-signed URL using the presign client (external endpoint)
+            url = self._presign_client.get_presigned_url(
                 "GET",
                 bucket,
                 object_name,

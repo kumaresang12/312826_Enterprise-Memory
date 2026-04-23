@@ -1,0 +1,275 @@
+{
+  "slug": "design-digital-products",
+  "name": "Design & Digital Products",
+  "uid": "22d844bc-921e-4c6f-8d92-4e8a21ab1843",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/22d844bc-921e-4c6f-8d92-4e8a21ab1843/preview-briefcase?mode=reader",
+  "last_modified": "2025-03-21",
+  "journey_title": "Design & Digital Products Asset-led Journey",
+  "industries": [
+    "Aerospace & Defense",
+    "Automotive",
+    "Chemicals",
+    "Comms & Media",
+    "Con Goods & Services",
+    "Cross Industry",
+    "High Tech",
+    "Industrial"
+  ],
+  "services": [
+    "Consulting",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Product & Experience Creation",
+    "Product Capability Build & Scale",
+    "Product and Service Strategy"
+  ],
+  "experts": [
+    "les.abernethy@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "paul.e.jeruchimowitz@accenture.com",
+    "fiona.bennie@accenture.com",
+    "mary.catherine.fixel@accenture.com",
+    "mark.curtis@accenture.com",
+    "john.oswald@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/22d844bc-921e-4c6f-8d92-4e8a21ab1843/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Source: The Generative Growth Edge, Accenture Song Research-2023",
+      "url": "https://kxdocuments.accenture.com/contribution/a3d602f0-c34d-48d6-86ed-5f4e23bfd533",
+      "source": "STCSuite"
+    }
+  ],
+  "asset_summary": {
+    "total": 6,
+    "by_category": {
+      "Foundation Assets": 1,
+      "Solution Specific Assets": 4,
+      "Delivery Platforms": 1
+    },
+    "genai_count": 3,
+    "featured_count": 2
+  },
+  "assets": [
+    {
+      "name": "Green Software Suite - Green UI/UX Assessment",
+      "uid": "29fb9c10-63bd-46ef-b487-a7791bd8165e",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "Product & Experience Creation",
+        "Product and Service Strategy",
+        "Product Capability Build & Scale"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_frpnr4q7"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "mydiagnostic-portal.accenture.com",
+            "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabElicmVEL0dPOTY5eDRiUU93MGNlRWEydGlsZmFJV3ppV3FlMDdZU3R3dnJkdz0="
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_frpnr4q7"
+          }
+        ],
+        "microsite": "https://collections.accenture.com/collection.aspx?b=9b3eb35c-a8d2-ec11-b136-0a0b3d281f9d",
+        "additional_docs": "https://reinventionconsole.accenture.com/explore/asset-details/MDA4MzU2NDgtOTA2Ny00YzQwLTk2NTItZDgyMWVjZjIzYTc0/ZjVlMzdmYmItOTNhNy00ZTczLWEzNmEtODA3NzExZDg5ZGM4/c29sdXRpb250YWJsZXQ/YjQ1NjUxZTAtMDdiMi00YjYyLWE3ZjAtODUyOGU3N2RkMjBj/U29sdXRpb25Db21wb25lbnRWaWV3"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "nisha.ramachandra@accenture.com",
+        "poc": "naveen.balani@accenture.com;sunanda.mitra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Machine Creative Studio (MCS)",
+      "uid": "2c927427-15a6-47a5-bc87-1a461c5c881a",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": true,
+      "offerings": [
+        "Product & Experience Creation",
+        "Product and Service Strategy",
+        "Product Capability Build & Scale"
+      ],
+      "links": {
+        "Machine Creative Studio (MCS) Stage 0": "https://kxdocuments.accenture.com/Contribution/6e1fe00c-5419-49ac-a6a4-a742648e5994"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/6e1fe00c-5419-49ac-a6a4-a742648e5994"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_qgl3wkn2"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "neha.wadhwa@accenture.com",
+        "poc": "nikita.rajgopal@accenture.com;raghav.vadlamani@accenture.com;ranga.subramanian@accenture.com;r.bb.kumar@accenture.com;vijay.w.singh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "GrowthOS",
+      "uid": "4f9d0a0e-5f64-4518-b5e2-6a59659b396f",
+      "category": "Solution Specific Assets",
+      "sub_category": "Song",
+      "is_featured": true,
+      "offerings": [
+        "Product & Experience Creation",
+        "Product and Service Strategy",
+        "Product Capability Build & Scale"
+      ],
+      "links": {
+        "Asset URL": "https://thegrowthos.com/",
+        "Stage 0": "https://kxdocuments.accenture.com/contribution/b55d1d0f-a703-4920-9549-fa9e053be1ca"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "songhub.accenture.com",
+            "url": "https://songhub.accenture.com/gfd"
+          },
+          {
+            "label": "thegrowthos.com",
+            "url": "https://thegrowthos.com"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "myoffice.accenture.com",
+            "url": "https://myoffice.accenture.com/:v:/g/personal/jordan_kerzee_accenture_com/EY2O9cZenA1BoMGh4QnB4GcBmn3bgAYJp52zQUw8Z0ty8Q?e=ajVtVA&nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJTdHJlYW1XZWJBcHAiLCJyZWZlcnJhbFZpZXciOiJTaGFyZURpYWxvZy1MaW5rIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXcifX0%3D"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/b55d1d0f-a703-4920-9549-fa9e053be1ca",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/e4f30356-9de0-4dda-be56-822c8d4ad8ad"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "jordan.kerzee@accenture.com",
+        "poc": "anoushka.asthana@accenture.com;bharat.mohta@accenture.com;cecilia.nguyen@accenture.com;coryn.maher@accenture.com;hili.banjo@accenture.com;jason.mcdonald@accenture.com;jessica.richardson@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Product Carbon Footprint (PCF) Analyzer",
+      "uid": "17f6fb94-29be-414a-aa8e-0c34c36ee1cf",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Product and Service Strategy"
+      ],
+      "links": {
+        "Asset URL": "https://cdi-staging.accenture.com/pcf-analyzer/#/home"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "cdi-staging.accenture.com",
+            "url": "https://cdi-staging.accenture.com/pcf-analyzer/#/home"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/api/Content/Contribution/b3749c62-5067-4e48-ae71-a087e06f58a6/File/1203819"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "r.bhangale@accenture.com",
+        "poc": "abhishek.ch@accenture.com;chinmaya.d.mishra@accenture.com;kapil.a.mahajan@accenture.com;kenneth.wee@accenture.com;mayank.swaroop@accenture.com;nandini.sachdev@accenture.com;prithika.priyanshi@accenture.com;saket.malpani@accenture.com;shruti.goel@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Product & Experience Creation",
+        "Product and Service Strategy",
+        "Product Capability Build & Scale"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_0v0352ql",
+        "Stage 0 URL": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Diagnostics",
+      "uid": "3baa96f2-d496-4d28-bb46-3304a67cbbb7",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": false,
+      "offerings": [
+        "Product and Service Strategy"
+      ],
+      "links": {
+        "Know More": "https://in.accenture.com/technologyforoperations/toolsnavigator/foundation-tools/"
+      },
+      "catalog_links": {
+        "microsite": "https://in.accenture.com/technologyforoperations/toolsnavigator/foundation-tools/"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "tushar.chothani@accenture.com",
+        "poc": "barnali.adhikari@accenture.com;mehul.kamath@accenture.com;rohit.sunkara@accenture.com;shanthala.n.murthy@accenture.com;subodh.kumar.sarangi@accenture.com;tabish.siddique@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

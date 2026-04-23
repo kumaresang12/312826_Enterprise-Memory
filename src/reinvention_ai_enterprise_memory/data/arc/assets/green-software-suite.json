@@ -1,0 +1,72 @@
+{
+  "name": "Green Software Suite",
+  "slug": "green-software-suite",
+  "em_slug": "green-software-suite",
+  "catalog_links": {
+    "microsite": "https://kxdocuments.accenture.com/contribution/dbe743f5-f153-4d5f-b173-47169d89caee",
+    "press_release": "https://kxdocuments.accenture.com/Contribution/097c97f6-bee7-4c01-9473-b4041c2943f0",
+    "additional_docs": "https://kxdocuments.accenture.com/contribution/a92cc42d-1bfe-4e50-bed9-d25b1d92f263"
+  },
+  "client_stories": [
+    {
+      "client_name": "Embedding Green AMS",
+      "title": "Internal",
+      "description": "Embedding Green AMS in one of the largest metal and mining company",
+      "url": "https://kxdocuments.accenture.com/contribution/6892b08f-a131-4245-9e45-bf905e08616b"
+    },
+    {
+      "client_name": "Green User Experience Delivery",
+      "title": "External Restricted",
+      "description": "The necessity of digital presence leads to huge sustainability implications – for instance, annual interactions just with the top 100 websites lead to emissions equal to those produced by half a million gasoline-powered passenger vehicles.",
+      "url": "https://kxdocuments.accenture.com/contribution/c40af414-cf10-4176-93ee-2d6924da164a"
+    }
+  ],
+  "benefits": [
+    "Train employees on Sustainable IT / Green Software and set standards",
+    "Measure and reduce the environmental impact of AI / GenAI",
+    "Measure the environmental footprint of Applications and IT",
+    "Reduce the operating costs and environmental footprint of Applications and IT"
+  ],
+  "description": {
+    "description": "Green Software Suite five phase approach offers end-to-end Green Software Journey._x000D_\n_x000D_\n1. Vision (Vision & Goal Setting): Aligning with the Board, C-Suite and IT Executives to create strategy, vision and goals to drive sustainability in technology. Also, enable Delivery teams embed Green Software practices in their projects. _x000D_\n_x000D_\n2. Analysis (Footprint Assessment): Baselining emissions analyzing sustainability maturity for the relevant impact area._x000D_\n_x000D_\n3. Strategy & Action Plan (Carbon, Energy and E-waste): Formulating strategy for Green Infrastructure, Data, AI, etc. with a focus on carbon (GHG emissions)/energy (efficiency) / e-waste as per the requirement, which includes: (a) Identification of Levers- through client workshops or based on our analysis (b) Impact assessment – across identified levers through various scenario creations (c) Roadmap & initiatives – for achieving desired milestones and KPIs._x000D_\n_x000D_\n4. Control & Monitoring (Measurement): Monitoring the progress of identified sustainability KPIs by performance management and Leveraging sustainable IT task force to execute sustainable IT actions in a time-effective manner._x000D_\n_x000D_\n5. Scaling (Governance): Setting up a well-defined CoE Governance framework for the implementation of the initiatives and define business metrics, and KPIs for measuring value realization. The CoE also comprises talent and change management, ensuring that the adoption plan of all Green Tech measures is managed in a streamlined fashion. Fostering innovation by improving the sustainability of existing tech by co-innovating with clients_x000D_\n_x000D_\n_x000D_\n_x000D_\n_x000D_\n_x000D_\n_x000D_\n_x000D_\n",
+    "short_description": "The drive towards becoming a Green Software Organization is a multi-year, multi-step journey .Green Software Suite is a set of tools that offer support across all the impact areas for Client's Green Software Journey.",
+    "use_case": "<figure class=\"table\"><table><tbody><tr><td>Tool</td><td>Description</td></tr><tr><td>Green Software Navigator &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp; &nbsp;</td><td>The myDiagnostic® Green Software Navigator is targeted for software practitioners/delivery teams to discover green software principles and measure carbon emissions through various green software metrics and tools.</td></tr><tr><td>Green UI/UX Assessment</td><td>The myDiagnostic® Green UI/UX Advisor helps clients understand the application's ECOUI Index maturity level and enables them to optimize the emissions from UI/UX through a set of actionable recommendations</td></tr><tr><td>Green AI Advisor</td><td>&nbsp;Green AI Advisor follows a non-intrusive questionnaire-based assessment approach that helps project teams engaged across the AI Lifecycle to quickly gauge an overall sustainability rating (between 0 and 1) of their MLOPs choices.</td></tr><tr><td>Green Data Advisor</td><td>Green Data Advisor helps clients understand the application's Green Data maturity index and enable them to optimize their emissions through a set of actionable recommendations across the various stages of Data lifecycle.</td></tr><tr><td>Green Cloud Advisor</td><td>myNav Green Cloud Advisor &nbsp;helps clients reduce the DC emission footprint and identifies green cloud providers and locations which will provide a roadmap towards emission reduction opportunities</td></tr><tr><td>Green Cloud Advisor- Sustainability IT Advisor</td><td>&nbsp;SITA helps to decarbonize the IT landscape by baselining the current IT carbon footprint, identify emission hotspots, identify levers and create a decarbonization roadmap</td></tr></tbody></table></figure><p>&nbsp;</p>"
+  },
+  "contacts": {
+    "owner": "naveen.balani@accenture.com",
+    "poc": "sunanda.mitra@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "ai-led-insurance-transformation-for-underwriting",
+    "ai-powered-marketing-sales-and-service-for-communications",
+    "back-office-transformation-for-public-service",
+    "cloud-for-public-service",
+    "commerce-execution",
+    "commerce-media-and-data-monetization",
+    "commerce-platform-design",
+    "comms-media-enterprise-transformation-on-sap-technologies",
+    "communications-network-transformation",
+    "critical-public-infrastructure-solutions",
+    "digital-engineering-and-r-d",
+    "energy-enterprise-transformation-on-sap-technologies",
+    "green-software-ai-cloud",
+    "grow-digital-commerce",
+    "infrastructure-engineering",
+    "integrated-eligibility",
+    "managed-services-for-applications-run-to-new",
+    "mining-enterprise-transformation-on-sap-technologies",
+    "sustainability-for-h-ps"
+  ],
+  "metadata": {
+    "platform": "myNav",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "f5e37fbb-93a7-4e73-a36a-807711d89dc8"
+  }
+}

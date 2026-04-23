@@ -1,0 +1,43 @@
+{
+  "name": "INSIGHT (Integrated Schema and Information Generation Tool)",
+  "slug": "insight-integrated-schema-and-information-generation-tool",
+  "em_slug": "insight-integrated-schema-and-information-generation-tool",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "myoffice.accenture.com",
+        "url": "https://myoffice.accenture.com/:v:/g/personal/aarti_shesh_accenture_com/ESluyvAyD8ZPuXb9a2MQTMwB9HO9A_FqzArd0ele1MBLvg?e=3wL9P6"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "automatic data extraction from SAP",
+    "about 50% effort reduction",
+    "increased quality & reliability",
+    "Cost reduction",
+    "Lead time reduction"
+  ],
+  "description": {
+    "description": "Tool empowers users to efficiently generate high-quality SOI documents by leveraging data from SAP ERP, automated image generation, and a modular architecture that supports flexibility and scalability._x000D_\n",
+    "short_description": "Overall, tool empowers users to efficiently generate high-quality SOI documents by leveraging data from SAP ERP, automated image generation, and a modular architecture that supports flexibility and scalability._x000D_\n",
+    "use_case": "<ul><li>Create Documentation based on different sources like project data</li><li>Convert Documents based on a template</li><li>Assisting creation of SOI documents with knowledge from SAP</li></ul>"
+  },
+  "contacts": {
+    "owner": "lucas.kempe@accenture.com",
+    "poc": "aarti.shesh@accenture.com;anja.delfabbro@accenture.com;jana.roerup@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "c0ed99fa-37b0-45bb-895e-0c3dda7231de"
+  }
+}

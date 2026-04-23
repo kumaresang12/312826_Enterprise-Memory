@@ -1,0 +1,49 @@
+{
+  "name": "Global Trend Watcher (GTW)",
+  "slug": "global-trend-watcher-gtw",
+  "em_slug": "global-trend-watcher-gtw",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "gtw.accenture.com",
+        "url": "https://gtw.accenture.com"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ctt7rfnf"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/a14549c6-8f73-48ee-93d1-6105447da527",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/00ceb8fa-a8af-4c6f-813f-998f9b9becb8"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Greater than 40% Trust & Safety resources use Global trend Watcher everyday",
+    "55% additional trends captured v/s Manual Processes",
+    "53% reduced research time through AI- based scanning of news and social channels"
+  ],
+  "description": {
+    "description": "Global Trend Watcher uses advanced AI models to Automate Social Sensing, crawls through all major news and social media channels. It is a one stop solution for gathering trends and news across globe.. It unearths relationships between news articles to detect trending themes and help identify which emerging candidates are making noise and allows our team to prioritize the news that will impact delivery. ",
+    "short_description": "GTW is a web-based AI enabled tool that aggregates news feeds across configured domains and social media shares to scale coverage.",
+    "use_case": "<ul><li>Clients need to detect emerging trends at an early stage, so that content moderators are well prepared on how to respond to the surge in volumes of these topics that they will see.&nbsp;</li><li>Client &amp; Accenture had jointly set up a team that manually monitored 300-400 websites, news sources and social media to identify emerging trends. This arrangement was not scalable.&nbsp;</li><li>Global Trend Watcher - an AI powered solution was therefore developed &amp; deployed to crawl through configured news sites and social media channels to gather global trends and news.&nbsp;</li><li>It is also leveraged to monitor political &amp; social events, and tracks individuals with significant media coverage.</li></ul>"
+  },
+  "contacts": {
+    "owner": "pradeep.a.john@accenture.com",
+    "poc": "aasheesh.sharma@accenture.com;s.sundarakrishnan@accenture.com;supriya.b.ghanekar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "fa7a0274-ba96-4ff0-94b2-31569498fefc"
+  }
+}

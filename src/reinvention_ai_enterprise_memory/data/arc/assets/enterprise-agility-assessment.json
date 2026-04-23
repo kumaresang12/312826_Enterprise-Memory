@@ -1,0 +1,45 @@
+{
+  "name": "Enterprise Agility Assessment",
+  "slug": "enterprise-agility-assessment",
+  "em_slug": "enterprise-agility-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1lWeDVmYTVySGRKSTdoTVp3TVdoYTdKSTJBNUE9PQ=="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "This can be taken as a deep dive assessment to complement other umbrella assessments like Agile/DevOps transformation, Operating model transformation, Tech transformation, Value Led IT Ops",
+    "This assessment can be taken as a starting point of your Agile journey by baselining quantitative metrics like increase in revenue, reduction in cost, customer value delivered, and lead time to identify the gaps and prepare for Agile transformation",
+    "Every single portfolio within an enterprise and also the respective programs underneath those portfolio are recommended to take-up this enterprise level assessment to know their Agile maturity level",
+    "The teams in the Programs/Portfolios should also take up the Agile Team level / Agile for Package Level assessment based on the technology they use",
+    "It is recommended that this assessment should be taken periodically (every Release/ Quarter) throughout the product/project lifetime to improve agility",
+    "This can also be taken at any time to understand the current challenges as well as to improve different areas of agile practices and techniques",
+    "OUTCOMES_x000D_\nCurrent Agile maturity level thru data-driven insights and discussions_x000D_\nContext/Project specific recommendations by Agile SMEs_x000D_\nPrioritized Recommendations and roadmap for Quantitative improvement"
+  ],
+  "description": {
+    "description": "The purpose of this assessment is to gauge the current Agile maturity level for a Large project or program and provide recommendations to improve business agility._x000D_\nThis assessment provides the benchmark of where you stand as a team on the scale of 1-5 in the Agile Maturity Model_x000D_\nWe will assess the project/program under below competencies and sub-competencies",
+    "short_description": "The purpose of this assessment is to gauge the current Agile maturity level for a Large project or program and provide recommendations to improve business agility.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "parvinder.bajwa@accenture.com",
+    "poc": "bhushan.pingle@accenture.com;g.a.manikumar@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "9e281e3e-055a-4f9b-9056-93fd49d8f9be"
+  }
+}

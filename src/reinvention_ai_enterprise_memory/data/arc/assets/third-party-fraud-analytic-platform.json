@@ -1,0 +1,54 @@
+{
+  "name": "Third Party Fraud Analytic platform",
+  "slug": "third-party-fraud-analytic-platform",
+  "em_slug": "third-party-fraud-analytic-platform",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "proj-404b.metered-swe.accentureanalytics.com",
+        "url": "https://proj-404b.metered-swe.accentureanalytics.com/app/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "proj-404b.metered-swe.accentureanalytics.com",
+        "url": "https://proj-404b.metered-swe.accentureanalytics.com/app/"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Back-testing of business rules",
+    "Creation of a deterministic or predictive model through the use of a no-coding interface",
+    "Easiness of setting new business rules through a visual, no-coding, environment",
+    "Versioning and archiving of strategies",
+    "Pre-built library of business rules to be used as starting point for fraud detection engine creation",
+    "Possibility to hold business rules in “unused” status and to archive them (or use them later)",
+    "Possibility of coding to customize the analytic models",
+    "Comparison of performance of different predictive models"
+  ],
+  "description": {
+    "description": "Risk solution for supporting Fraud Management over Procure-2-Pay processes. It provides i. structured data-mart, enriched by entity resolution models for building Network Analysis; ii. out of the box library of rules for the detection of the more relevant fraud schemes/scenarios; iii. risk scoring models for alert prioritization and hibernation; iv. investigation dashboards and case management tool; v. oversight reporting views to monitor risk trends and operations.",
+    "short_description": "AIP-based engine that leverages on a set of pre-defined business and a combination of deterministic and probabilistic models to allow the early discovery of frauds.",
+    "use_case": "<p>The asset is scalable to a variety of industries and has been presented to Telecommunication, Infrastructure, Metallurgical, Financial Services and Public companies. It helps the user define an analytic engine for fraud/anomalies detection and generates risk scores according to the provided rules/models.</p>"
+  },
+  "contacts": {
+    "owner": "luigi.andrea.de.nale@accenture.com",
+    "poc": "vikesh.thakrar@accenture.com",
+    "sponsor": "heather.d.adams"
+  },
+  "solutions": [
+    "risk-compliance"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "6ac2dc2e-28cc-4852-8b42-ed7cee14100b"
+  }
+}

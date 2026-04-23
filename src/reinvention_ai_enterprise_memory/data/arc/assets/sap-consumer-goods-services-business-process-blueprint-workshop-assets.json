@@ -1,0 +1,46 @@
+{
+  "name": "SAP Consumer Goods & Services Business Process Blueprint Workshop Assets",
+  "slug": "sap-consumer-goods-services-business-process-blueprint-workshop-assets",
+  "em_slug": "sap-consumer-goods-services-business-process-blueprint-workshop-assets",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/portals/core/Pages/Scenario.aspx?segmentId=209&techId=10003&type=2&tabmodulename=Finance"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_vwmfqidq"
+      }
+    ],
+    "microsite": "https://ts.accenture.com/:p:/r/sites/ProductsMyConcerto/_layouts/15/Doc.aspx?sourcedoc=%7B70CEFB06-B01B-415E-829C-21FDC3AC9439%7D&file=Stage0_myConcerto_CGS.pptx&_DSL=2&action=edit&mobileredirect=true&cid=e36e1080-e08a-49a9-84c5-d6d026579a8d"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reduction in implementation time, thereby increasing the business value of new Compressed Transformation"
+  ],
+  "description": {
+    "description": "End to End Business Process design starts with the process heat maps, review each process step, validate the current business processes and conclude with Key Design Decisions proposing new structure and plan the agile way including the user stories. These Assets helps the Consumer Good & Services clients to review the existing end to end business processes and drive standardization with the new CGS S4 HANA features and also decide the Key Design Decisions bringing the most optimal way of processing and ensuring high value realization.",
+    "short_description": "End-to-End Business Process design starts with the process heat maps, review each process, validate current business processes and conclude with key design decisions proposing new structure and agile way including the user stories for CG&S Clients",
+    "use_case": "<p>The objective is to develop and validate the detailed future processes that will bring the target operating model to life and meet the business needs.</p><p>Blueprint is a series of workshops, facilitated by the tower leads and supported by business experts.</p><p>Outcome: A documented and validated business process which will form the basis for ‘Design &amp; Build’ and an in-depth understanding of the change impact of those business processes.</p>"
+  },
+  "contacts": {
+    "owner": "sree.latha.kollipara@accenture.com",
+    "poc": "i.o.sharma@accenture.com;j.j.chandrasekaran@accenture.com;s.a.setia@accenture.com;shruti.o.jain@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "9974cad8-c407-40f4-b2f9-7d2f3731b63c"
+  }
+}

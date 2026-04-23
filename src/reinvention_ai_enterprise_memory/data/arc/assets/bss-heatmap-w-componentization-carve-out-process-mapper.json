@@ -1,0 +1,38 @@
+{
+  "name": "BSS heatmap w. Componentization carve-out - Process Mapper",
+  "slug": "bss-heatmap-w-componentization-carve-out-process-mapper",
+  "em_slug": "bss-heatmap-w-componentization-carve-out-process-mapper",
+  "catalog_links": {
+    "microsite": "https://collections.accenture.com/FileViewer.aspx?f=caada1c0-41a8-445a-892b-fecfa26e939f"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Solution & Design Phase reduction",
+    "Automatize Siebel process data assessment to componentize Siebel and evaluate composable architecture options with augmentation and/or carve-out"
+  ],
+  "description": {
+    "description": "Analysis of current processes in the Siebel running instance to identify for each Business Objects and Business Component (eventually modified/customized) the corresponding eTOM process (L1-L7) among the following functional domains: Customer mgmt. & Mastership, Lead & Opportunity mgmt., Service & Process mgmt., Order Processing.",
+    "short_description": "Industry’s standardized process, data model and assessment tools to identify gaps and shape the solution components.",
+    "use_case": "Technical dept of the existing Client's Siebel set up in terms of business processes and functionalities."
+  },
+  "contacts": {
+    "owner": "gaetano.biancardi@accenture.com",
+    "poc": "debora.checcucci@accenture.com;mohita.vyas@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "digital-core-transformation-for-comms",
+    "enterprise-transformation-on-oracle"
+  ],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "821ece1b-9c7f-4111-af6a-74a9d80dd54a"
+  }
+}

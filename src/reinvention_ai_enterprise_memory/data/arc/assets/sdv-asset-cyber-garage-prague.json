@@ -1,0 +1,39 @@
+{
+  "name": "SDV Asset - Cyber Garage Prague",
+  "slug": "sdv-asset-cyber-garage-prague",
+  "em_slug": "sdv-asset-cyber-garage-prague",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "go.accenture.com",
+        "url": "https://go.accenture.com/productsecurity"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Cyber garage is a one-stop shop for connected vehicle and vehicle component cybersecurity."
+  ],
+  "description": {
+    "description": "One stop shop for vehicle security, and penetration testing for the SW-defined vehicle and it's components._x000D_\nIn the cyber garage we're able to test all vehicle electronic components, for their cyber security risks, and simulate threats of real attack scenarios.",
+    "short_description": "One stop shop for vehicle security, and penetration testing for the SW-defined vehicle and it's components.",
+    "use_case": "<p>We provide services for vehicle manufacturers, we test cybersecurity with the scope of UNECE R155 Annex 5, which is part of a mandatory vehicle homologation before the car manufacturer can sell a new type of a vehicle. This provides an early result for the OEM as well as a deliverable that is part of the homologation documentation package hte car manufacturer submits to the authorities.</p><p>For Tier 1 automotive suppliers we provide ECU penetration testing (individual projects or as-a-service) to discover cyber issues early, make the client aware of the cybersecurity resilience. This can be also used for Tier 1 to demonstrate cybersecurity due diligence to their customers, car manufacturers, that their devices come with low risk of being hacked.</p>"
+  },
+  "contacts": {
+    "owner": "tomas.smid@accenture.com",
+    "poc": "elad.segev@accenture.com;krishna.bsharma@accenture.com;michal.petran@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "951eb78f-2a0b-48a2-b85d-9fdb1112ac87"
+  }
+}

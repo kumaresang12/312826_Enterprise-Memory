@@ -1,0 +1,56 @@
+{
+  "name": "mySecurity for Cloud: Secure Cloud Foundation",
+  "slug": "mysecurity-for-cloud-secure-cloud-foundation",
+  "em_slug": "mysecurity-for-cloud-secure-cloud-foundation",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/1037e15e-0b4b-4984-a242-5dd5bdd78165"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/1037e15e-0b4b-4984-a242-5dd5bdd78165"
+  },
+  "client_stories": [
+    {
+      "client_name": "Digital Banking Transformation for Forbright Bank",
+      "title": "Security",
+      "description": "Velocity Secure Cloud Foundation powers digital banking transformation for Forbright",
+      "url": "https://in.accenture.com/accentureproductsplatforms/?site=1&blog=540&p=20632"
+    }
+  ],
+  "benefits": [
+    "Speed - Leverages pre-approved AWS services integrated with service catalog and other provisioning processes. Process redesign and automated approach enable application deployment in days rather than weeks",
+    "Security & Compliance - SCF incorporates AWS-native security controls (~15) as applicable and is extensible to use upcoming AWS-native capabilities (Just-released AWS Network Firewall, upcoming Compliance Service, etc.).",
+    "Target state includes every provisioned account to have transparent and frictionless security in the form of AWS native capability enablement & configuration, provisioning of applicable network routes, baseline encryption keys, enforcement of compliance requirements, etc.",
+    "Cost-Effectiveness - Elimination of manual processes takes out cost through timely and consistent application of preapproved policies, security guardrails, and change control. Increased visibility, AWS-native capability utilization, and no regrets auto-remediation reduce assessment, integration, and 3rd party licensing costs",
+    "Supportability at Scale - Ability to provision hundreds of preconfigured accounts with integrated tools/controls, approved configurations, and minimal drift. This is required to host thousand of applications under consideration for migration.",
+    "Cost-Effectiveness - Elimination of manual processes (spreadsheets, emails, ITSM tickets, etc.) takes out cost through timely and consistent application of preapproved policies, security guardrails, and change control"
+  ],
+  "description": {
+    "description": "The solutions support both greenfield and brownfield for a quick and secure cloud migration._x000D_\nThese foundational elements enable organizations to build a secure, scalable, and resilient cloud infrastructure, safeguarding the confidentiality, integrity, and availability of systems and data.",
+    "short_description": "The solution  consists of a collection of blocks which are designed to establish a strong and secure environment for deploying and managing cloud applications and infrastructure. ",
+    "use_case": "<p>1. Dangerous Proximity. 2. Pathway Obstruction. 3. Unmanned Critical Zone 4. PPE Compliance (Safety Gear: Helmet, Safety Jacket, Eyewar etc.)</p>"
+  },
+  "contacts": {
+    "owner": "j.r.holt@accenture.com",
+    "poc": "aravind.ganji@accenture.com;k.manuprasad@accenture.com;monalisa.kaur@accenture.com;sanjay.a.kalra@accenture.com;silke.t.larson@accenture.com;vahagn.madatyan@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cloud-for-public-service",
+    "cybersecurity",
+    "software-defined-vehicle"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "68a37925-c8d2-4b94-b39c-facb060d70fd"
+  }
+}

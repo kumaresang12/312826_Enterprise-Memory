@@ -1,0 +1,62 @@
+{
+  "name": "Sustainability Software Selection Accelerator",
+  "slug": "sustainability-software-selection-accelerator",
+  "em_slug": "sustainability-software-selection-accelerator",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaa1ZteG9LUWRha251UXpjNkw0bCs2bXpmWEYwSW9ZcExUWlo="
+      },
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaajhUeDRDZUJheFd1UXpsUjlzNTFNejdPQ0JoSTVoc3pUYWU="
+      },
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalFVdGZPV2Q2Y2h1UXd6TXNRYzhIRjNqNXRhTlV1VVJycXc%3D"
+      },
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaalFYc1BlVWZ0dFh1UXdPdHcyaG4wTUJMc2ZHQm1HZnZmdmo="
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/107b9866-13a4-4ea7-9cdc-d498c37af588"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Client project delivery timelines reduced by 3-4 weeks & around 2 weeks when responding to an RFP.",
+    "Access to information about capabilities of several sustainability softwares in the market, thus saving project team's efforts and time of researching and assessing softwares during a project.",
+    "Predefined set of 200+ functional, tech and business requirements for each assessment, with option to add custom requirements.",
+    "Client tested assessment framework that can be customized as per client’s present needs & future ambitions."
+  ],
+  "description": {
+    "description": "The latest covers ESG measurement & reporting, carbon intelligence (GHG accounting), supplier engagement & risk management, and life cycle assessment software assessments.",
+    "short_description": "The latest version covers 4 assessments.",
+    "use_case": "<p>While there are several client use cases for the software selection accelerator, some of the most common ones are:</p><ol><li><span style=\"color:hsl(0, 0%, 0%);\">How can we address the changing regulatory requirements as well as internal reporting&nbsp;needs through sustainability software requirements?</span></li><li><span style=\"color:hsl(0, 0%, 0%);\">How can we incorporate bespoke business, technological and functional requirements into the sustainability software solution assessment criteria considering the complex tech and data architecture of our organization?</span></li><li><span style=\"color:hsl(0, 0%, 0%);\">Is there a list of pre-selected software solutions to meet our requirements, based on ease of deployment, operational usability,&nbsp;challenges addressed by&nbsp;peers or organizations from the same sector/industry?</span></li><li><span style=\"color:hsl(0, 0%, 0%);\">How can recommend a sustainability software package(s) that meets multiple sustainability use cases such as carbon intelligence, supplier engagement, PCF/LCA etc.?</span></li><li><span style=\"color:hsl(0, 0%, 0%);\">How can we integrate new &amp; advanced sustainability software solution with industry-wide existing solutions such as Microsoft, SAP, Workday or Salesforce Net Zero Cloud?</span></li></ol>"
+  },
+  "contacts": {
+    "owner": "david.velez@accenture.com",
+    "poc": "aqeel.hussain@accenture.com;bangaly.macalou@accenture.com;sarah.a.hansen@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "back-office-transformation-for-public-service",
+    "cloud-for-public-service",
+    "digital-core-transformation-for-media",
+    "green-software-ai-cloud",
+    "integrated-eligibility",
+    "sustainability-measurement-analytics-performance"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "bba95f18-7453-4244-a296-04e198df50e2"
+  }
+}

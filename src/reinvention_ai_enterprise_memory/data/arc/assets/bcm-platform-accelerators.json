@@ -1,0 +1,175 @@
+{
+  "name": "BCM Platform Accelerators",
+  "slug": "bcm-platform-accelerators",
+  "em_slug": "bcm-platform-accelerators",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "atom.accenture.com",
+        "url": "https://atom.accenture.com/"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/Contribution/12472e2b-c236-4c1d-8b49-b2202ed85229"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/19510ce4-a3db-4597-8b22-1562bc83532e"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/196dbdf3-eece-476b-be3c-c9b2439b3468"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/2936f6a9-ed61-4db6-a3ec-446b11c21e59"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/53901d89-07c2-4066-9fe3-70f57e92d405"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/cf0d1a95-5eb8-4b3b-b3fc-e3e84f52cc74"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/ddaf9024-34a1-4dd1-baef-bfe37308d901"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/e6bb9364-8cb8-43be-b15a-1321dc842c3f"
+      },
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/f23a31bc-ab40-4132-84f7-5649ea624103"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_4cj35pm7"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_7dm15go5"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_g7l3wls8"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_gxn64mn7"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_ig8b18fb"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_rpr8djxj"
+      },
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/playlist/dedicated/1_i1yd9dhu/1_txzdayza"
+      },
+      {
+        "label": "test.goliat.online",
+        "url": "https://test.goliat.online/"
+      },
+      {
+        "label": "wd103.myworkday.com",
+        "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$1001337.htmld#TABTASKID=2998%2440311"
+      },
+      {
+        "label": "wd103.myworkday.com",
+        "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$1089525.htmld#TABTASKID=2998%2440311"
+      },
+      {
+        "label": "wd103.myworkday.com",
+        "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$1145736.htmld#TABTASKID=2998%2440311"
+      },
+      {
+        "label": "wd103.myworkday.com",
+        "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$1322054.htmld#TABTASKID=2998%2440311"
+      },
+      {
+        "label": "wd103.myworkday.com",
+        "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$1446867.htmld#TABTASKID=2998%2440311"
+      },
+      {
+        "label": "wd103.myworkday.com",
+        "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$1466172.htmld#TABTASKID=2998%2440311"
+      },
+      {
+        "label": "wd103.myworkday.com",
+        "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$1867815.htmld#TABTASKID=2998%2440311"
+      },
+      {
+        "label": "wd103.myworkday.com",
+        "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$698898.htmld#TABTASKID=2998%2440311"
+      },
+      {
+        "label": "wd103.myworkday.com",
+        "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$807090.htmld#TABTASKID=2998%2440311"
+      },
+      {
+        "label": "wd103.myworkday.com",
+        "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$865084.htmld#TABTASKID=2998%2440311"
+      },
+      {
+        "label": "wd103.myworkday.com",
+        "url": "https://wd103.myworkday.com/accenture/d/inst/1$247/247$888996.htmld#TABTASKID=2998%2440311"
+      },
+      {
+        "label": "wd103.myworkday.com",
+        "url": "https://wd103.myworkday.com/accenture/d/inst/autocompletesearch/247$1327165.htmld#TABTASKID=2998%2440311"
+      },
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/content/dam/accenture/final/a-com-migration/pdf/pdf-54/accenture-configuration-tool-for-calypso.pdf"
+      }
+    ],
+    "press_release": "https://kxdocuments.accenture.com/Contribution/8386c3e2-5e6e-48d9-8137-eabbc183f026"
+  },
+  "client_stories": [],
+  "benefits": [
+    "A vital aid for any Calypso development project, the Accenture Configuration Tool for Calypso makes configuring Calypso simple and straightforward from start to finish. It is a powerful, comprehensive and sophisticated end-to-end configuration management tool which provides completely automated version control.",
+    "GoLiAT: Globally utilized in coordinating projects characterized by complex plans, multiple executors and execution across varios locations under strict time constraints. The tool has been instrumental in enhancing i.a. Post Merger Integrations , Core Banking Transformations , Data Migrations , and Complex Deployments.",
+    "Pega Customer 360: A 360 degree view of a Customer which includes relevant web, email, social, and other data. This can be leveraged to instrument engagement, inform follow-up activities, and understanding if the moment is right to sell or to service. This data also helps drive the next best offers and actions for the contact.",
+    "Banking Digital Core also called as Banking cloud platform is an asset to enable comprehensive cloud foundation for an enterprise-class transformation to customer-centric banking",
+    "UtIF: UtIF helps organizations create and deploy container native, Java integration services, aligned to Enterprise Integration Patterns. It allows companies to pivot to container native platform architectures faster, reducing time-to-market, utilising a DevOps by Default approach with CI/CD bundled into the accelerator.",
+    "GCP-hosted sandbox provides integrations between Thought Machine and other key vendors including Backbase and Mantl. The sandbox serves as an accelerator as clients look to implement Thought Machine, as Accenture brings proven integrations and experience integrating them, which de-risks integration and accelerates timeline to launch.",
+    "Temenos Transact (T24) Banking Automated Testing Solution: Temenos Transact (T24) Automated Regression Pack is a pre-defined and verified regression test suite for the latest version of T24 Core banking solutions reduces the time to market and cost of implementation and upgrades. Applicable for Temenos Transact R21 model bank.",
+    "Temenos Transact (T24)  Private and Retail Banking Test Repository: Temenos T24 Private and Retail Banking Test Repository in Excel and JIRA is a comprehensive quality assurance solution for all banks implementing or upgrading their Core Banking Solution to Temenos Transact core banking application.",
+    "Temenos Transact (T24) Data Migration Asset: Proven framework to perform Migration & Reconciliation processes as a part of the Temenos Transact (T24) implementation. Set of DM tools to perform data loading, data extraction from Transact, technical field-level reconciliation.",
+    "The Accenture Data Migration Platform (\"ADMP\") is an adjustable, scalable and highly compatible tool with proven methodology in use for over 20 years for insurance migrations. In partnership with Thought Machine, Accenture developed the Vault Migration Accelerator, testing custom Thought Machine scenarios in the existing and proven ADMP.",
+    "Mambu Estimator: The tool provides the overall effort to implement Mambu, including the process & orchestration layer (MPO) and excluding the implementation of the surrounding ecosystem applications.",
+    "Digital Twin: The asset is about the modernization of core banking systems to transform banks into more agile, customer-focused, and future-proof institutions. It emphasizes addressing technology obsolescence, enabling open banking, reducing costs, and meeting evolving customer expectations.",
+    "Accenture Banking Test Suite for Core Banking across different modules. ABTS (Accenture Banking Test Suite) has been designed to provide common set of requirements published by across different modules and line of Business which are comprised of a library of Test Scenarios and Test cases Pool that support.",
+    "nCino-AFSVision Straight Through Processing: Integrate the SalesForce nCino loan origination system to the AFSVision loan servicing platform with an end-to-end commercial loan booking solution. Can process standalone loans or a hierarachy, with or without collateral, handle complex pricing options, fees and repayment schedules."
+  ],
+  "description": {
+    "description": "The BCM Delivery Accelerator is a vital suite of 14 assets and a comprehensive framework designed to drive accelerated growth and innovation in the banking and capital markets portfolio. It serves as a cornerstone for financial institutions worldwide, enabling them to meet the diverse and evolving needs of the global financial landscape. By leveraging the BCM Accelerator, these institutions can stay ahead of the curve, foster a culture of innovation, and remain competitive in an increasingly dynamic and technology-driven market. The suite factors in different ecosystem partners and addresses various stages of core banking, wealth management, and capital markets lifecycles.",
+    "short_description": "The BCM Delivery Accelerator is a vital suite of assets and framework that drives accelerated growth and innovation for banking and capital markets portfolios, helping financial institutions stay competitive globally.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "v.venkataraghavan@accenture.com",
+    "poc": "ankit.suneja@accenture.com;anna.k.kropf@accenture.com;aritro.a.sarkar@accenture.com;ashwin.r.manepalli@accenture.com;dominic.gawron@accenture.com;duncan.bowring@accenture.com;g.r.chandrasekaran@accenture.com;hitesh.joshi@accenture.com;koushik.goswami@accenture.com;mani.muthu@accenture.com;m.rodriguez.castro@accenture.com;namitha.pishe@accenture.com;sarvar.usmanov@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "core-banking-transformation"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "efb4106a-467c-4516-800a-61b8d5ebacb4"
+  }
+}

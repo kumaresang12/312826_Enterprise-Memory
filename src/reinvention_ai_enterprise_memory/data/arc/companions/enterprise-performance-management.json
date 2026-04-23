@@ -1,0 +1,1037 @@
+{
+  "slug": "enterprise-performance-management",
+  "name": "Enterprise Performance Management",
+  "uid": "66dd1e0f-e08a-49ee-b3a7-1514e30356e0",
+  "deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/66dd1e0f-e08a-49ee-b3a7-1514e30356e0/preview-briefcase?mode=reader",
+  "last_modified": "2025-09-24",
+  "journey_title": "Enterprise Performance Management Asset-led Journey",
+  "industries": [
+    "Automotive",
+    "Con Goods & Services",
+    "Cross Industry",
+    "Retail",
+    "Software & Platforms",
+    "Travel"
+  ],
+  "services": [
+    "Consulting",
+    "Multi Service",
+    "Operations",
+    "Song",
+    "Strategy",
+    "Technology"
+  ],
+  "offerings": [
+    "Dynamic Planning and Predictive Forecasting",
+    "EPM Vision and Blueprint",
+    "Financial Consolidation and Statutory Reporting",
+    "Integrated Enterprise Planning",
+    "Management Reporting and Analytics",
+    "Strategic Planning"
+  ],
+  "experts": [
+    "rachel.m.casini@accenture.com",
+    "r.c.chawla@accenture.com",
+    "stephen.m.wroblewski@accenture.com",
+    "roopender.dhania@accenture.com",
+    "b.g.smith@accenture.com",
+    "shane.hayes@accenture.com",
+    "siva.k.prathapagiri@accenture.com",
+    "paul.d.prendergast@accenture.com",
+    "morris.treadway@accenture.com",
+    "hitesh.telwala@accenture.com",
+    "liron.hadar@accenture.com",
+    "olu.jolaoso@accenture.com",
+    "sudeep.a.sharma@accenture.com",
+    "neil.maclean@accenture.com",
+    "antonio.masilla@accenture.com",
+    "deawaika.dolo@accenture.com",
+    "prashant.govil@accenture.com",
+    "karen.h.chung@accenture.com",
+    "john.conlee@accenture.com",
+    "s.lyon@accenture.com",
+    "paul.zanker@accenture.com",
+    "steven.joffe@accenture.com",
+    "marco.g.limito@accenture.com",
+    "clotilde.guizani@accenture.com",
+    "luigi.solbiati@accenture.com",
+    "giammarco.ariozzi@accenture.com",
+    "ketki.tendolkar@accenture.com",
+    "yasunori.tomita@accenture.com",
+    "sumit.a.malhotra@accenture.com",
+    "falguni.thakkar@accenture.com",
+    "lelia.lawrence@accenture.com",
+    "b.schaffer@accenture.com",
+    "micaela.v.alvarez@accenture.com"
+  ],
+  "experts_deep_link": "https://reinventionconsole.accenture.com/digitalbriefcase/new/briefcase/66dd1e0f-e08a-49ee-b3a7-1514e30356e0/preview-who/experts?mode=reader",
+  "kx_documents": [
+    {
+      "title": "Source: \"Accenture CFO Forward Study: 2024 Edition\", Accenture, 2024",
+      "url": "https://kxdocuments.accenture.com/contribution/36f09c85-6773-4d52-bc43-445711f240f8",
+      "source": "STCSuite"
+    },
+    {
+      "title": "Accenture named a Leader in The\nForrester Wave™: Oracle Services, Q1 2025",
+      "url": "https://kxdocuments.accenture.com/contribution/acd2d3a4-a24a-422a-80c6-a166ca800bb6",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Accenture Named a leader in The Forrester Wave: WORKDAY Services, Q2 2024",
+      "url": "https://kxdocuments.accenture.com/contribution/08409649-e185-45e6-b062-6d675059052b",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Integrated\nPlanning for",
+      "url": "https://kxdocuments.accenture.com/contribution/e188c806-2616-4a9e-af10-cc332de42d8a?preview=1",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Retail",
+      "url": "https://kxdocuments.accenture.com/contribution/e188c806-2616-4a9e-af10-cc332de42d8a",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Integrated Planning for Consumer Goods &amp; Services",
+      "url": "https://kxdocuments.accenture.com/contribution/f351bfc6-5195-4ee5-a9d1-8ade86adb5b4?preview=1",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Integrated Planning for SaaS",
+      "url": "https://kxdocuments.accenture.com/contribution/692f7995-ceed-481b-a417-c2bca60d6df6?preview=1",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Integrated Planning for Banking",
+      "url": "https://kxdocuments.accenture.com/contribution/6a72c6c5-8164-4a8e-abf3-8d3100ff44d0?preview=1",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "Integrated&nbsp;Planning for Energy / Oil &amp; Gas",
+      "url": "https://kxdocuments.accenture.com/contribution/b166e556-16a8-46cf-b134-bbe37640b397?preview=1",
+      "source": "STEcoSystem"
+    },
+    {
+      "title": "awards",
+      "url": "https://kxdocuments.accenture.com/contribution/b14dc3eb-6e99-49b9-9acb-edc5729321f7",
+      "source": "STEcoSystem"
+    }
+  ],
+  "asset_summary": {
+    "total": 22,
+    "by_category": {
+      "Foundation Assets": 5,
+      "Enterprise Assets": 1,
+      "Solution Specific Assets": 14,
+      "Delivery Platforms": 2
+    },
+    "genai_count": 5,
+    "featured_count": 5
+  },
+  "assets": [
+    {
+      "name": "Capability Assessment Model for CFO & Enterprise Value",
+      "uid": "1b92dfca-11f3-40c6-bdde-7523d7355005",
+      "category": "Foundation Assets",
+      "sub_category": "Assessments",
+      "is_featured": false,
+      "offerings": [
+        "EPM Vision and Blueprint"
+      ],
+      "links": {
+        "Asset URL": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=97"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/cams.aspx?SegmentId=97"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "richa.c.pandey@accenture.com;sneh.k.srivastava@accenture.com;subhasri.behera@accenture.com",
+        "sponsor": "pietro.pieretti"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "EVT Benchmarking Tool",
+      "uid": "ed6cafb3-5adf-42eb-a6b3-d83d5de48a77",
+      "category": "Foundation Assets",
+      "sub_category": "Data & Benchmarks",
+      "is_featured": false,
+      "offerings": [
+        "Strategic Planning",
+        "EPM Vision and Blueprint"
+      ],
+      "links": {
+        "Stage 0 deck": "https://kxdocuments.accenture.com/contribution/09ac1bf7-4e94-44c5-bd5b-cb3b793e0f25"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "analyticappsevt.accenture.com",
+            "url": "https://analyticappsevt.accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_44h3v9b7"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/09ac1bf7-4e94-44c5-bd5b-cb3b793e0f25",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/350612d2-22c7-431f-bdc9-130f625f1944",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/09ac1bf7-4e94-44c5-bd5b-cb3b793e0f25"
+      },
+      "client_stories": [
+        {
+          "client_name": "Large Private CMT Client",
+          "title": "Multi-function benchmarking",
+          "description": "A leading private CMT client utilized the self-service benchmarking tool to create a comprehensive value proposition across nine functions, identifying over $500 million in potential savings. This actionable insight was then integrated into their proposal, showcasing substantial cost-saving opportunities.",
+          "url": "https://kxdocuments.accenture.com/contribution/2f3741d2-8ca1-46ad-a48a-0bcfa453c2b6"
+        },
+        {
+          "client_name": "North America Financial and Retail Technology Client",
+          "title": "Revamping the organizational model",
+          "description": "A North American financial and retail technology client leveraged the Advanced Self-Service App to model the value proposition for a new organizational model proposal. The tool provided detailed insights, helping shape a data-driven approach to the client’s transformation strategy.",
+          "url": "https://kxdocuments.accenture.com/contribution/115afa6a-31a6-4020-be08-15a1361d37ce"
+        }
+      ],
+      "contacts": {
+        "owner": "sabrina.a.chou@accenture.com",
+        "poc": "lubos.rabcan@accenture.com;rushil.bhutani@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "CFO and Enterprise Value AUDM",
+      "uid": "8a534c7b-0243-4b4b-6280-328c1c474acc",
+      "category": "Foundation Assets",
+      "sub_category": "Data Models (AUDM)",
+      "is_featured": false,
+      "offerings": [
+        "Integrated Enterprise Planning",
+        "Management Reporting and Analytics"
+      ],
+      "links": {
+        "Accounting and Budgeting": "https://cdi.accenture.com/datamarketplace/products/datamodel-details/5wTCKIsBsUQMYemQQi87",
+        "Invoice and Payments": "https://cdi.accenture.com/datamarketplace/products/datamodel-details"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/datamodel-details/5wTCKIsBsUQMYemQQi87"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/datamodel-details/wYzAKIsBi_qNeookxZBW"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "timothy.pickering@accenture.com",
+        "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;shibananda.mishra@accenture.com",
+        "sponsor": "amit.chander.gupta"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "BPM Assets for Finance",
+      "uid": "f62bbd9c-21ae-4185-af62-3dacba4988c4",
+      "category": "Foundation Assets",
+      "sub_category": "Business Process Models (BPM)",
+      "is_featured": false,
+      "offerings": [
+        "Strategic Planning",
+        "EPM Vision and Blueprint"
+      ],
+      "links": {
+        "Finance": "https://accenturebpmassets.mavimcloud.com/Portal/Topics?webdcv1=w176d3174144c601305v202001&view1=Chart&source1=d3174144c601306v202001&page1=0&webdcv2=w176d3174144c599216v202001&view2=Chart&source2=d3174144c777451v202001&page2=0&maximize=false&latest=true&focus=false"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?function=Finance&fatype=Canvas&entityid=be359524-bbb4-43ee-9a4b-dc87e96c3da2&lomoverlay=yes"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "reshu.a.sharma@accenture.com;richa.c.pandey@accenture.com;sneh.k.srivastava@accenture.com;subhasri.behera@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Value Tree and KPIs for CFO&EV",
+      "uid": "3b5eeaa8-c90b-4cee-b174-da17d64350c3",
+      "category": "Foundation Assets",
+      "sub_category": "Value Cases (Value Trees, KPIs, EVI)",
+      "is_featured": false,
+      "offerings": [
+        "Strategic Planning",
+        "Integrated Enterprise Planning",
+        "Dynamic Planning and Predictive Forecasting",
+        "Management Reporting and Analytics",
+        "Financial Consolidation and Statutory Reporting",
+        "EPM Vision and Blueprint"
+      ],
+      "links": {
+        "CFO&EV - Value Trees": "https://collections.accenture.com/collections/c4efc167-8ffc-488f-adfc-5e84cf652733"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "BPM Navigator",
+            "url": "https://bpmnavigator.accenture.com/Pages/kpi.aspx?SegmentId=97"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/searchResult/c7tmk4sBZ_gyP8QF-zVi/bm"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/searchResult/dLtnk4sBZ_gyP8QFPzXh/bm"
+          },
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/datamarketplace/products/searchResult/XwBmk4sBkvoSQsejh9vH/bm"
+          },
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/collections/c4efc167-8ffc-488f-adfc-5e84cf652733"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?fatype=ValueTreeFull&entityid=3d2b244f-1b41-4681-94cc-c1c67f262c64&segmentname=Finance"
+          },
+          {
+            "label": "Asset Data Hub",
+            "url": "https://reinventionconsole.accenture.com/assetdatahub/explorer?fatype=ValueTreeFull&entityid=430aa2a6-fd2b-426e-a046-8d4d0b66524e&segmentname=Finance"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "david.m.pugmire@accenture.com",
+        "poc": "aditi.be.sharma@accenture.com;k.peshin@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Process Value Explorer",
+      "uid": "2a249c51-9f7f-4c53-8615-490a2eec4a48",
+      "category": "Enterprise Assets",
+      "sub_category": null,
+      "is_featured": false,
+      "offerings": [
+        "Strategic Planning",
+        "Integrated Enterprise Planning",
+        "Dynamic Planning and Predictive Forecasting",
+        "Management Reporting and Analytics",
+        "Financial Consolidation and Statutory Reporting",
+        "EPM Vision and Blueprint"
+      ],
+      "links": {
+        "Stage 0": "https://kxdocuments.accenture.com/Contribution/3d98faac-4b9e-4012-835c-6177038a1f33?preview=1&referrer=https://reinventionconsole.accenture.com/digitalbriefcase"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/2793714f-b605-4f69-b54f-a0d2f4f1a2ca"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/99e335d8-9376-4726-b670-ad126d586619"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/a156e63f-f65a-49b5-8206-1c7450c53e70"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/b0cc1d4a-c9ad-4c96-a4c4-4cee2f2acf93"
+          },
+          {
+            "label": "pve.accenture.com",
+            "url": "https://pve.accenture.com"
+          },
+          {
+            "label": "pve.demo.accenture.com",
+            "url": "https://pve.demo.accenture.com/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_09mlcs3f"
+          }
+        ],
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/d5d6be4a-2aea-4f65-b925-fd4c5086a98d",
+        "additional_docs": "https://in.accenture.com/technologyforoperations/toolsnavigator/caas/process_mining_using_celonis/"
+      },
+      "client_stories": [
+        {
+          "client_name": "Global Communication, Media & Technology Company",
+          "title": "Increase scalability, reduce cost, enhance customer service",
+          "description": "The PVE-led analysis of the supply chain operations found that 18-34% of FTEs were engaged in non-value adding activities that could be eliminated or automated. The study identified root causes for over 250,000 annual customer order cancellations, valued at recurring $60+ million.",
+          "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+        },
+        {
+          "client_name": "Global Confectionary Company",
+          "title": "Unlocking efficiency to complement a platform transformation",
+          "description": "Embedding PVE part of the Discovery approach for a Kinaxis-led blueprint transformation helped to unlock 2X incremental ROI through Intelligent Automation & Managed Services. Over 30 identified opportunities are expected to drive a 5-year benefit of over $60M with an effort of $13M, improving KPIs like forecast accuracy and planner efficiency.",
+          "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+        },
+        {
+          "client_name": "Global Consumer Goods Company",
+          "title": "Digital Process Reimagination of Logistics Operations",
+          "description": "PVE-led discovery of logistics operations identified over 40 opportunities for process improvement and intelligent automation to achieve a superior network, agile operations, and better collaboration with supply chain leaders and partners. Tier 1 opportunities could boost productivity by 5-8% and generate a GOGS impact of $13M - $28M.",
+          "url": "https://kxdocuments.accenture.com/contribution/ebe5a610-66f0-4154-a980-eddb8885eb5c"
+        }
+      ],
+      "contacts": {
+        "owner": "mark.o.george@accenture.com",
+        "poc": "alana.j.eyster@accenture.com;elise.van.lierde@accenture.com;gandhar.dharashivkar@accenture.com;ken.v.buxton@accenture.com;mark.o.george@accenture.com;sameep.desai@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Predictive Forecasting using Statistical Methods & PlanIQ in Anaplan",
+      "uid": "0d3b4dbd-83e9-43b8-94d3-5351eb144130",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": true,
+      "offerings": [
+        "Dynamic Planning and Predictive Forecasting"
+      ],
+      "links": {
+        "Anaplan Model": "https://us1a.app.anaplan.com/auth/prelogin?service=https%3A%2F%2Fus1a.app.anaplan.com%2Fa%2Fapps%2Fapp%2F9eda7755-1214-4566-b4cd-79a1edc1fb32%2Fboards%2Fed2cd15f-8aa7-4c50-ac7e-c6201e64ea0b&useCas=false",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/14d689ab-70dc-4d39-85fb-aacc45be50e3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "us1a.app.anaplan.com",
+            "url": "https://us1a.app.anaplan.com/a/apps/app/9eda7755-1214-4566-b4cd-79a1edc1fb32/boards/ed2cd15f-8aa7-4c50-ac7e-c6201e64ea0b"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/14d689ab-70dc-4d39-85fb-aacc45be50e3"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "falguni.thakkar@accenture.com",
+        "poc": "ankur.r.sonthalia@accenture.com;arpit.b.bansal@accenture.com;aryak.mohapatra@accenture.com;nishant.samir.zaveri@accenture.com;pronoy.ghosh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Gen AI - Financial Variance Analysis",
+      "uid": "25566540-c8fa-47ed-aa83-17186fda2a17",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": true,
+      "offerings": [
+        "Management Reporting and Analytics"
+      ],
+      "links": {
+        "Asset URL": "https://cdi.accenture.com/gen-ai-cfoev/#/home",
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_7bhzpl2u"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/gen-ai-cfoev/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_7bhzpl2u"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sidd.singh@accenture.com",
+        "poc": "abhay.g.gupta@accenture.com;abhishek.ch@accenture.com;benny.du@accenture.com;nandini.sachdev@accenture.com;parthajit.a.mishra@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "SAP Group Reporting (GR) - Financial Close and Consolidation",
+      "uid": "287f9dc5-a186-4972-8e32-2819d22e8d85",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Financial Consolidation and Statutory Reporting"
+      ],
+      "links": {
+        "Intelligent Finance Closing": "https://kxdocuments.accenture.com/Contribution/d918f0b3-2d79-4774-b3ab-cbe527c708b6"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/d918f0b3-2d79-4774-b3ab-cbe527c708b6"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "giammarco.ariozzi@accenture.com",
+        "poc": "bondana.bordoloi@accenture.com;ivan.salodini@accenture.com",
+        "sponsor": "patrick.f.picha"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "OneStream E2E Planning",
+      "uid": "51a148e2-3512-411f-8307-82a9fff64603",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Integrated Enterprise Planning",
+        "Dynamic Planning and Predictive Forecasting"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/1_gab99juo",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/7384a505-c692-44a0-b73f-9e4389240b97"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture.onestreamcloud.com",
+            "url": "https://accenture.onestreamcloud.com/OneStreamWeb/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_gab99juo"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/7384a505-c692-44a0-b73f-9e4389240b97"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "b.schaffer@accenture.com",
+        "poc": "harsh.dedhia@accenture.com;swati.maskara@accenture.com",
+        "sponsor": "hitesh.telwala"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "OneStream People Planning (Workforce) solution",
+      "uid": "98b3ff78-76af-4ccc-b3b9-8335fc99d9d1",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Integrated Enterprise Planning"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/1_y8i6v24v",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/Contribution/7384a505-c692-44a0-b73f-9e4389240b97"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture.onestreamcloud.com",
+            "url": "https://accenture.onestreamcloud.com/OneStreamWeb/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/1_y8i6v24v"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/Contribution/7384a505-c692-44a0-b73f-9e4389240b97"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "b.schaffer@accenture.com",
+        "poc": "harsh.dedhia@accenture.com;swati.maskara@accenture.com",
+        "sponsor": "hitesh.telwala"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SAP Analytics Cloud (SAC) - Collaborative Enterprise Planning",
+      "uid": "c93f7015-7f48-415f-a2e9-59479bc62bb6",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Strategic Planning",
+        "Integrated Enterprise Planning"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_tm5wp3cr",
+        "KX Document": "https://kxdocuments.accenture.com/Contribution/6cce30a2-52f6-46ae-82a9-3f28daeb6a93"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/6cce30a2-52f6-46ae-82a9-3f28daeb6a93"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/Contribution/99eefbd7-5e0f-4df0-9e07-e1fc1f1b14e0"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tm5wp3cr"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tm5wp3cr"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "giammarco.ariozzi@accenture.com",
+        "poc": "ivan.salodini@accenture.com;valeria.bokun@accenture.com",
+        "sponsor": "patrick.f.picha"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Enterprise Value Digital Twin",
+      "uid": "d8ea5e41-18c8-482f-acf5-a438599b6d24",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": false,
+      "offerings": [
+        "Strategic Planning",
+        "Integrated Enterprise Planning",
+        "Dynamic Planning and Predictive Forecasting",
+        "Management Reporting and Analytics",
+        "Financial Consolidation and Statutory Reporting",
+        "EPM Vision and Blueprint"
+      ],
+      "links": {
+        "Enterprise Value Digital Twin": "https://cdi.accenture.com/EVDigitalTwin/#/home",
+        "KX Document": "https://kxdocuments.accenture.com/contribution/afe50d00-4b84-434b-9e75-fb9004c02dbb"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/EVDigitalTwin/#/home"
+          },
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/afe50d00-4b84-434b-9e75-fb9004c02dbb"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "liron.hadar@accenture.com",
+        "poc": "abhay.g.gupta@accenture.com;abhishek.ch@accenture.com;amit.a.singhal@accenture.com;ashish.a.dhawan@accenture.com;nandini.sachdev@accenture.com;sidd.singh@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Gen AI - Financial Sensitivity Analysis",
+      "uid": "fb2ebe32-82e6-47d7-816a-a5bc76d25a11",
+      "category": "Solution Specific Assets",
+      "sub_category": "CFO & Enterprise Value",
+      "is_featured": true,
+      "offerings": [
+        "Dynamic Planning and Predictive Forecasting"
+      ],
+      "links": {
+        "Asset URL": "https://cdi.accenture.com/gen-ai-cfoev/#/home",
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_he9vqpqd"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "CDI Tool",
+            "url": "https://cdi.accenture.com/gen-ai-cfoev/#/home"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_he9vqpqd"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "sidd.singh@accenture.com",
+        "poc": "abhay.g.gupta@accenture.com;abhishek.ch@accenture.com;benny.du@accenture.com;nandini.sachdev@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Plan IQ",
+      "uid": "6ad46acd-9869-4c71-b2e0-698b92df48c0",
+      "category": "Solution Specific Assets",
+      "sub_category": "Strategy & Consulting at Large",
+      "is_featured": true,
+      "offerings": [
+        "Integrated Enterprise Planning",
+        "Dynamic Planning and Predictive Forecasting"
+      ],
+      "links": {
+        "App": "https://us1a.app.anaplan.com/auth/prelogin?service=https%3A%2F%2Fus1a.app.anaplan.com%2Fa%2Fapps%2Fapp%2Fb7669a3b-bbca-46e1-a8b1-5df3583a7d4f%2Fboards%2F53ff9532-b671-48a5-a469-c97961a14180&useCas=false",
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_tp3zsi4z"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "us1a.app.anaplan.com",
+            "url": "https://us1a.app.anaplan.com/a/apps/app/b7669a3b-bbca-46e1-a8b1-5df3583a7d4f/boards/53ff9532-b671-48a5-a469-c97961a14180"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_tp3zsi4z"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "a.madhusudhanan@accenture.com",
+        "poc": "sreelakshmi.sujatha@accenture.com",
+        "sponsor": "prashant.govil"
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Process Mining & Hierarchy (Celonis & Signavio)",
+      "uid": "4930b018-cec8-421d-a1c2-730250440200",
+      "category": "Solution Specific Assets",
+      "sub_category": "Supply Chain & Operations",
+      "is_featured": false,
+      "offerings": [
+        "Strategic Planning",
+        "EPM Vision and Blueprint"
+      ],
+      "links": {
+        "Celonis Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/fd13897e-60ba-46b3-a8d0-6e93c7481ab3"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture-global-sandbox-sandbox-dcp.eu-1.celonis.cloud",
+            "url": "https://accenture-global-sandbox-sandbox-dcp.eu-1.celonis.cloud/"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_93866d0f"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/fd13897e-60ba-46b3-a8d0-6e93c7481ab3",
+        "product_roadmap": "https://kxdocuments.accenture.com/Contribution/617212ce-bf9f-4d9c-b01c-35787b3044b2",
+        "additional_docs": "https://kxdocuments.accenture.com/contribution/699c2402-4235-474f-a33b-675905606441"
+      },
+      "client_stories": [
+        {
+          "client_name": "DSM",
+          "title": "Process Mining",
+          "description": "The client was interested in enhancing their cashflows by optimizing their processes and also wanted to analyze the automation rate in current P2P and Accounts Payable processes.",
+          "url": "https://kxdocuments.accenture.com/contribution/d9a3af88-0352-4144-b19d-ff78dac6f0b1"
+        }
+      ],
+      "contacts": {
+        "owner": "bibek.kumar@accenture.com",
+        "poc": "aniket.dhadambe@accenture.com;pradeep.a.vasudevan@accenture.com;shwetha.s.bhadrappa@accenture.com;soumya.v.kamath@accenture.com;sriharnath.immaneni@accenture.com;vinay.agarkhed@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Integrated ESG-EPM planning",
+      "uid": "1e6541b6-519a-490f-bf4d-fea1e9885b60",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Financial Consolidation and Statutory Reporting"
+      ],
+      "links": {
+        "Anaplan Model": "https://us1a.app.anaplan.com/auth/prelogin?service=https%3A%2F%2Fus1a.app.anaplan.com%2Fa%2Fapps%2Fapp%2F23b2252e-dd25-4009-b996-7e931f09810e%2Fboards%2F7fe6b6db-d6c9-4c73-965b-440462a9e4a3&useCas=false",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/69746171-abf1-4dd1-8317-3d27bfee1f29"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/69746171-abf1-4dd1-8317-3d27bfee1f29"
+          },
+          {
+            "label": "us1a.app.anaplan.com",
+            "url": "https://us1a.app.anaplan.com/a/apps/app/23b2252e-dd25-4009-b996-7e931f09810e/boards/7fe6b6db-d6c9-4c73-965b-440462a9e4a3"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/69746171-abf1-4dd1-8317-3d27bfee1f29"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "falguni.thakkar@accenture.com",
+        "poc": "devrath.ahuja@accenture.com;jens.laue@accenture.com;madhumitha.a.shankar@accenture.com;pankaj.nagar@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": true
+    },
+    {
+      "name": "Sustainable - Enterprise Performance Management(S-EPM)",
+      "uid": "45d86b06-d9f4-4dc6-9f50-ee0353857a01",
+      "category": "Solution Specific Assets",
+      "sub_category": "Sustainability Services",
+      "is_featured": false,
+      "offerings": [
+        "Financial Consolidation and Statutory Reporting"
+      ],
+      "links": {
+        "Demo URL": "https://mediaexchange.accenture.com/media/t/1_76b5tc98",
+        "Stage 0 Deck": "https://kxdocuments.accenture.com/contribution/8050d42e-0cc5-4ae2-9d0e-c1faece1ed30"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "KX Document",
+            "url": "https://kxdocuments.accenture.com/contribution/44f578ff-79b0-4a47-b508-f3f893389089"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_76b5tc98"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/8050d42e-0cc5-4ae2-9d0e-c1faece1ed30"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "christine.molloy@accenture.com",
+        "poc": "atul.salunkhe@accenture.com;ramakrishna.dhavala@accenture.com;shailesh.shashi@accenture.com",
+        "sponsor": "laurence.bellenguez"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Intelligent Org Accelerator",
+      "uid": "00100060-0000-0000-0000-000000000000",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "EPM Vision and Blueprint"
+      ],
+      "links": {
+        "Intelligent Organization Accelerator Stage 0": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "OM & OD Advisor Chatbot": "https://reinventionconsole.accenture.com/omod/ioa"
+      },
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "Collection",
+            "url": "https://collections.accenture.com/fileviewer/4aba4030-fa74-4096-a37f-db683745ba3b?pinid=93a83239-bfab-41e3-a65a-08e1de744a71"
+          },
+          {
+            "label": "loi-uat.orgaccelerator.accentureanalytics.com",
+            "url": "https://loi-uat.orgaccelerator.accentureanalytics.com/loi-uat/"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/id/1_553q7e8k"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_kw2jgmra"
+          },
+          {
+            "label": "Reinvention Console",
+            "url": "https://reinventionconsole.accenture.com/omod/?params=QN3XRIQTIDdltdTCaqkqohBCVIs0as1L2asBkT52dz8HnqwyzT6omiTPTPbPjVwuszpk4ehKKxrOkyYgB2bAzQWp1L2u"
+          },
+          {
+            "label": "Demo Video",
+            "url": "https://www.youtube.com/watch?v=AdmAPg550Qk&t=1s"
+          }
+        ],
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_c5lvugyw"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/1be22727-75d2-486f-ac51-94a946f73370",
+        "product_roadmap": "https://collections.accenture.com/fileviewer/1b4d364c-ce55-465f-b18c-fb7e6d9bcb08?pinid=702b4377-198d-4f78-bc2c-8ec057ee5504",
+        "additional_docs": "https://collections.accenture.com/collections/a760a0d0-6c6a-e911-817f-0a360102099e"
+      },
+      "client_stories": [
+        {
+          "client_name": "A Major American Cruise Line Company",
+          "title": "Org Assessment",
+          "description": "The client is undergoing a transformation aimed at reducing its G&A expenses to create a leaner, more efficient organization. Accenture has been engaged to assess potential strategies, including the use of low-cost locations for back-office functions, to enhance overall operational efficiency.",
+          "url": ""
+        },
+        {
+          "client_name": "A Snacking Company",
+          "title": "Total Enterprise Reinvention",
+          "description": "The Snacking Division of company, engaged us to enhance their processes and systems by building industry-leading capabilities and reducing overhead costs through process improvements. This partnership aimed to drive operational excellence and accelerate profitability.",
+          "url": ""
+        },
+        {
+          "client_name": "Multinational food and beverages chain",
+          "title": "Outside-in Analysis through OM&OD ADVISOR",
+          "description": "Leverage OM & OD Advisor to assess the client’s operating model and workforce distribution, identifying opportunities to optimize costs and enhance organizational performance",
+          "url": ""
+        },
+        {
+          "client_name": "Netherlands based MedTech Organization",
+          "title": "Job And Skills Architecture",
+          "description": "The IOA capability JPA tool was used to generate skills-driven job descriptions at scale, developing a taxonomy for market-relevant technical and functional skills, aligning with the client’s objective of creating a new Job Architecture.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "mithuna.bhatt@accenture.com",
+        "poc": "aniruddha.x.gupta@accenture.com;arijit.sur@accenture.com;deepika.bharadia@accenture.com;guido.carricato@accenture.com;karan.jaidka@accenture.com;lakshmi.rajesh@accenture.com;shalini.b.srivastava@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "Skills.AI For Talent & Skilling",
+      "uid": "397a5739-aa07-499a-ab3f-dd60ba3082ae",
+      "category": "Solution Specific Assets",
+      "sub_category": "Talent & Organization",
+      "is_featured": false,
+      "offerings": [
+        "Integrated Enterprise Planning"
+      ],
+      "links": {
+        "Skills.AI Overview": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "Demo Video",
+            "url": "https://mediaexchange.accenture.com/media/t/1_yra6tidi"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/ae0587a4-6879-48de-944b-82e4a1a0ef69",
+        "product_roadmap": "https://ts.accenture.com/:b:/s/Skills.aiBuild/EdGKKptPnoVHqXP2t00HwUQBJi_2wLmhAPjXYJ1KFII7Gg?e=cpBfpi",
+        "additional_docs": "https://mediaexchange.accenture.com/media/t/1_rjpkogtc"
+      },
+      "client_stories": [
+        {
+          "client_name": "Canadian Bank",
+          "title": "Talent Strategy and Skills Gap Assessment",
+          "description": "Skills.AI conducted an outside-in assessment of the company’s corporate finance function to determine the skills the client has and needs to modernize its workforce and focus on the future of finance.",
+          "url": ""
+        },
+        {
+          "client_name": "Health Insurer",
+          "title": "Learning Recommendation Engine",
+          "description": "To help the client meet its cybersecurity talent imperatives, Accenture's Skills.AI solution mapped cyber roles and skills to existing learning content to support development of cyber learning pathways.",
+          "url": ""
+        }
+      ],
+      "contacts": {
+        "owner": "nitu.nivedita@accenture.com",
+        "poc": "sally.lin@accenture.com;terry.huang@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SAP BTP Analytics",
+      "uid": "13214a0f-f1c3-4181-9d2b-d14deae525d4",
+      "category": "Delivery Platforms",
+      "sub_category": "GenWizard",
+      "is_featured": false,
+      "offerings": [
+        "Integrated Enterprise Planning",
+        "Dynamic Planning and Predictive Forecasting",
+        "Management Reporting and Analytics"
+      ],
+      "links": {},
+      "catalog_links": {
+        "direct_links": [
+          {
+            "label": "accenture-3.us10.hanacloudservices.cloud.sap",
+            "url": "https://accenture-3.us10.hanacloudservices.cloud.sap/sap/fpa/ui/app.html"
+          }
+        ]
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "aditya.narayan@accenture.com",
+        "poc": "kamal.kant.kapoor@accenture.com;mani.r.yechuri@accenture.com",
+        "sponsor": "anil.vohra"
+      },
+      "is_demo": false
+    },
+    {
+      "name": "SynOps for Finance & Accounting - Financial Planning & Analysis",
+      "uid": "3ba23c7e-7ad7-4862-b4dd-af3dd9bae763",
+      "category": "Delivery Platforms",
+      "sub_category": "SynOps",
+      "is_featured": true,
+      "offerings": [
+        "Strategic Planning",
+        "Integrated Enterprise Planning",
+        "Dynamic Planning and Predictive Forecasting",
+        "Management Reporting and Analytics",
+        "Financial Consolidation and Statutory Reporting",
+        "EPM Vision and Blueprint"
+      ],
+      "links": {
+        "FPA Stage 0": "https://kxdocuments.accenture.com/contribution/9fae4cfe-91ad-4ea8-997f-28c53379bc23"
+      },
+      "catalog_links": {
+        "demo_videos": [
+          {
+            "label": "www.figma.com",
+            "url": "https://www.figma.com/proto/WZBuF2lYwbHyjvPno8mCtU/IFO---HA?type=design&node-id=42-154&t=ToNUm8t0Jvi042Ay-1&scaling=scale-down-width&page-id=0%3A1&starting-point-node-id=52%3A3070&hide-ui=1"
+          }
+        ],
+        "microsite": "https://kxdocuments.accenture.com/contribution/9fae4cfe-91ad-4ea8-997f-28c53379bc23",
+        "product_roadmap": "https://kxdocuments.accenture.com/contribution/b25ea237-d28a-4daf-b1a3-457281788139",
+        "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/EQLRlmEeXTdPgOPOHSwlh_wBk8kUim1xSxPS1nxhUL5XSg?e=23Yczc&CID=E1A6E1F9-065E-45F6-943B-60D14B3532DC&wdLOR=cBE3878E2-DA0F-4781-920E-AE49C3BBD3B7"
+      },
+      "client_stories": [],
+      "contacts": {
+        "owner": "rajat.goyel@accenture.com",
+        "poc": "amit.maggu@accenture.com;priyanka.d.gupta@accenture.com;ritdhwara.jain@accenture.com;sreevidya.prasad@accenture.com;subodh.kumar.sarangi@accenture.com",
+        "sponsor": null
+      },
+      "is_demo": false
+    }
+  ]
+}

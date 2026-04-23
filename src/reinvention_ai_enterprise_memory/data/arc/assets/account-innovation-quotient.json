@@ -1,0 +1,45 @@
+{
+  "name": "Account Innovation Quotient",
+  "slug": "account-innovation-quotient",
+  "em_slug": "account-innovation-quotient",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVaak5ydTRIbEFxWWh1UXlvSHJBR2RHNFhodGNrNDhOaW0yZHc="
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/Gallery?group=31&item=6C6F9EEA-3446-4CC6-8AD2-936B7D5CE1F5"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Measure and benchmark the degree of innovation in the client account and provide recommendations on what can be done to improve the level of client co-innovation."
+  ],
+  "description": {
+    "description": "The assessment scores accounts and indicates the degree of progress made with respect to the Team’s Innovation capabilities and Ability to co-innovate with client’s key stakeholders.",
+    "short_description": "The Account Innovation Quotient (AIQ) assessment helps account team identify how mature they are in our innovation agenda and what they can do to improve their level of innovation",
+    "use_case": "Measure and benchmark the degree of innovation in the client account and provide recommendations on what can be done to improve the level of client co-innovation."
+  },
+  "contacts": {
+    "owner": "anita.kembhavi@accenture.com",
+    "poc": "k.sahni@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Qualified & Config Ready",
+    "version_uid": "473b05b4-a4ec-4193-81bf-b9a4631c679f"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "name": "Intelligent Field Sales Coach for Conversation-driven Channel Interaction",
+  "slug": "intelligent-field-sales-coach-for-conversation-driven-channel-interaction",
+  "em_slug": "intelligent-field-sales-coach-for-conversation-driven-channel-interaction",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace/products/insight-details/4395c0f8-9832-4f8d-8f67-b42e9d39c3b7"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_dttmhgtv"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/284f4341-01f0-4a23-a21a-d826fc7c9fe8",
+    "product_roadmap": "https://kxdocuments.accenture.com/Contribution/ab2a8d69-ad04-4172-99d2-31fc4bb29e61"
+  },
+  "client_stories": [
+    {
+      "client_name": "Salesman of the Future",
+      "title": "Global Beer Company",
+      "description": "Client needed a Solution to realize the “salesman of the future” – providing prescriptive actions through simplified conversations to Improve sales effectiveness, Improve retailer experience, and Enhance overall productivity.",
+      "url": ""
+    }
+  ],
+  "benefits": [
+    "Intelligent Field Sales Coach for Conversation-driven Channel Interaction leverage Gen AI to improved sales effectiveness through prescriptive actions for the field sales team before they step into each outlet.",
+    "Intelligent Field Sales Coach for Conversation-driven Channel Interaction leverage Gen AI for enhanced retailer experience via consultative selling, increased salesman productivity with on-demand coaching & access to information."
+  ],
+  "description": {
+    "description": "The current version of Intelligent Sales Coach addresses the most critical challenges in a field sales rep’s routine by integrating four key features into a single, Gen AI-driven platform:_x000D_\n_x000D_\nPerformance Review_x000D_\nSales reps receive timely alerts and automated summaries from their SFA (Sales Force Automation) tool, making it easier to track daily performance metrics, identify execution gaps, and prioritize next steps._x000D_\n_x000D_\nInsights Summary_x000D_\nA Gen AI–powered module analyzes sales drivers, market trends, and product promotions. It then delivers actionable insights—such as high-potential outlets and tailored product recommendations—to guide data-informed decision-making._x000D_\n_x000D_\nSales Coaching_x000D_\nPersonalized scripts and coaching materials help users strengthen pitches, handle objections, and build confidence. Reps benefit from continuous learning, whether through real-time feedback or scenario-based practice sessions._x000D_\nField Execution_x000D_\n_x000D_\nIntelligent Sales Coach streamlines on-the-go tasks by integrating with the SFA workflow. A built-in chatbot answers queries about product details, competitor data, and outlet needs, while also enabling reps to download relevant sales materials instantly._x000D_\n_x000D_\nBy combining proactive notifications, Gen AI-powered analysis, tailored coaching content, and field-ready tools, this version of Intelligent Sales Coach empowers sales teams to focus on building customer relationships, closing deals, and driving revenue.   ",
+    "short_description": "Intelligent Sales Coach uses Gen AI to deliver tailored performance reviews, generate insights, provide personalized coaching, and guide field execution—helping sales reps optimize each stage and improve outcomes",
+    "use_case": "<p>Gen AI for enabling the “salesman of the future” by providing prescriptive actions through simplified conversations, personalized &amp; consultative selling, objection handling etc. to improve salesman-retailer relationship</p>"
+  },
+  "contacts": {
+    "owner": "pallavi.g.bhowmick@accenture.com",
+    "poc": "akshita.dubey@accenture.com;arjun.ct@accenture.com;arunima.b.sarkar@accenture.com;sarthak.dube@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "b2b-customer-engagement-for-industrial",
+    "sales-strategy-design-enablement"
+  ],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": true,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "9d4f3ccf-007f-4ce3-a883-6909c96af40a"
+  }
+}

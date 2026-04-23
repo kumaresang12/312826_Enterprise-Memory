@@ -1,0 +1,41 @@
+{
+  "name": "Waste Management Maturity Assessment",
+  "slug": "waste-management-maturity-assessment",
+  "em_slug": "waste-management-maturity-assessment",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "mydiagnostic-portal.accenture.com",
+        "url": "https://mydiagnostic-portal.accenture.com/GalleryDetails?atk=YkxiNkhaSWVabEF6OGNIQ0VhNHg1ZzFIODFqRkhjK1pidHVqYXluNXhsQT0="
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Waste Management Maturity Assessment helps our clients reimagine their organizational policy, processes, data and technology, by providing them insights on capability needs and gaps through an informative and subjective approach."
+  ],
+  "description": {
+    "description": "Waste Management Maturity Assessment is a cloud-based evaluation of the core waste management capabilities at an enterprise level to understand client’s current vs. desired waste management capabilities.",
+    "short_description": "Waste Management Maturity Assessment is a cloud-based evaluation of the core waste management capabilities at an enterprise level to understand client’s current vs. desired waste management capabilities.",
+    "use_case": "<p><span style=\"background-color:rgb(255,255,255);color:rgb(0,0,0);\">Waste Management Maturity Assessment helps our clients reimagine their organizational policy, processes, data and technology, by providing them insights on capability needs and gaps through an informative and subjective approach.</span></p>"
+  },
+  "contacts": {
+    "owner": "kashish.bhan@accenture.com",
+    "poc": "amshini.thana.balan@accenture.com;gopichand.gurada@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "operational-technology-reinvention-for-mining"
+  ],
+  "metadata": {
+    "platform": "myDiagnostic",
+    "asset_type": "Foundation Assets",
+    "asset_sub_type": "Assessments",
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "41609d17-53ef-4fa5-800a-bd3d29ec6198"
+  }
+}

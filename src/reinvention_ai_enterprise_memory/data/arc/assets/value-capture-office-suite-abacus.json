@@ -1,0 +1,43 @@
+{
+  "name": "Value Capture Office Suite - Abacus",
+  "slug": "value-capture-office-suite-abacus",
+  "em_slug": "value-capture-office-suite-abacus",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "KX Document",
+        "url": "https://kxdocuments.accenture.com/contribution/0da5c2ed-66cb-42a1-b625-f80b3bfcaeb2"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Reporting and insights relevant to a senior VCO and finance leaders that focuses on top-of-mind questions and synergy reporting",
+    "Strategic guidance and standardized approach with linked tools and automation.",
+    "Standardized tools across value capture and integration teams. Freedom from reinventing spreadsheet creating breathing room for teams to advise clients and test hypothesis."
+  ],
+  "description": {
+    "description": "Abacus is a suite of approaches, tools, and visualizations designed to drive efficiency and insight for VCOs. It provides and end-to-end management of the value capture lifecycle from deal strategy through integration and it takes a P&L focused approach–back testing the integration against deal thesis and EBITDA. The Abacus toolset is comprised of 11 modules supporting the VCO lifecycle and combines Accenture’s leading practices, traditional models, and next-gen visualization to drive results. Dashboards provide data tracking to inform integration decisions, while advanced reporting delivers value insights. Abacus also leverages client and propriety Accenture data to drive value capture planning and execution. ",
+    "short_description": "Abacus is a suite of best-in-class approaches, tools, and visualizations designed to drive efficiency and insight for Value Capture Office (VCO). It enables end-to-end management of the value capture lifecycle from deal strategy through integration.",
+    "use_case": "<p>Robust financial tracking during M&amp;A is critical to meeting synergy targets and capturing savings on-time. Top integrators leverage their Value Capture Office to provide insights that drive forward-looking decision making._x000B_Value creation requires the VCO to coordinate across multiple stakeholder groups. This includes:&nbsp;</p><p>1) Defining a financial baseline used to measure and report financial performance for the Value Capture teams&nbsp;</p><p>2) Translate high-level value creation targets from due diligence into actionable targets for integration teams&nbsp;</p><p>3) Create bottoms up value creation initiatives using assumptions and target discovery&nbsp;</p><p>4) Roll up value creation initiatives across the program and review returns at the program, workstream and initiative level.&nbsp;</p><p>5) Update integration and business leadership on actual and forecast value creation</p>"
+  },
+  "contacts": {
+    "owner": "matthew.mcclelland@accenture.com",
+    "poc": "andrew.r.moreno@accenture.com;arun.anantharaman@accenture.com;maciej.maliszewski@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "transaction-advisory"
+  ],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Deployable",
+    "version_uid": "386058f2-8dc2-42a6-a414-d38e4a2c1004"
+  }
+}

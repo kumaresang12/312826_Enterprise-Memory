@@ -1,0 +1,39 @@
+{
+  "name": "Referral Storyboard",
+  "slug": "referral-storyboard",
+  "em_slug": "referral-storyboard",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/YlGiUQGree8yYL8qzj042b/Defender-Trophy?node-id=10-52&p=f&t=96XxKa41GMXYBrh5-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1"
+      }
+    ],
+    "product_roadmap": "https://www.figma.com/proto/YlGiUQGree8yYL8qzj042b/Defender-Trophy?node-id=10-52&p=f&t=96XxKa41GMXYBrh5-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1",
+    "additional_docs": "https://www.figma.com/proto/YlGiUQGree8yYL8qzj042b/Defender-Trophy?node-id=10-52&p=f&t=96XxKa41GMXYBrh5-0&scaling=min-zoom&content-scaling=fixed&page-id=0%3A1"
+  },
+  "client_stories": [],
+  "benefits": [],
+  "description": {
+    "description": "Storyboard co-created with client using genAI to show user journey, with these User Stories: _x000D_\nUser-Stories identified in a preliminary discovery phase: _x000D_\nAs CRM market user, I need to login into site to manage campaigns_x000D_\nAs CRM market user, I want to manage campaigns (add/view/edit/cancel options)_x000D_\nAs CRM market user, I want to search retailers and share campaign with them_x000D_\nAs CRM market user, I want to delete invitees from an event._x000D_\nAs CRM market user, I want to edit and fulfill campaign attributes. Specific attributes will be defined in the initial _x000D_\nstage of the project (User Stories definition)_x000D_\nAs CRM market user, I need to see campaign list view, with an option to share link with retailer (one link per _x000D_\nretailer) vía SFMC. Same text and format for each campaign._x000D_\n• eDM will contain main basic data: When, Where, how many attendees, description, photo._x000D_\n25th February_x000D_\nBernabeu Stadium_x000D_\nDinner for 10 _x000D_\nEnjoy our dinner…_x000D_\nLink_x000D_\nRegistration form:_x000D_\nAs Customer/potential, I want to register into event, by providing my contact data and consent._x000D_\nRetailerID will be captured and linked to each customer registered._x000D_\nAs customer/potential, once registered, I will see a ThankYou Page confirmation + alternative messages (no seats _x000D_\navailable, contact your retailer, share this link! ) : These messages will be defined in the initial stage of the project _x000D_\n(User Stories definition)_x000D_\nAs CRM market user, I will be able to “close event” and confirm attendees. _x000D_\nWhat to do with each lead? Upload to Sm@rt. Analytics will be captured in Sm@rt (out of scope of this SoW)_x000D_\nAs JRL business owner, this site will provide the list of campaigns event data, customers involved, and retailers _x000D_\nwho made the invitation. _x000D_\nNFR: List of CRM market user will be loaded directly into database. No back-office management in scope. _x000D_\nNFR: List of retailers will be loaded into the database. No back-office for retailer’s management in scope._x000D_\nNFR: Will be one campaign in SV per market (like “referral_ES_2025”, as SV-ID)",
+    "short_description": "Storyboard co-created with client using genAI to show user journey",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "gonzalo.ocio.laorga@accenture.com",
+    "poc": "abraham.diaz.bodas@accenture.com;pietro.galue@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Ecosystem Partners",
+    "asset_type": null,
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": false,
+    "onboarding_status": "Submitted for Approval",
+    "version_uid": "583a5107-9b67-410f-956a-63b5fd7d84b0"
+  }
+}

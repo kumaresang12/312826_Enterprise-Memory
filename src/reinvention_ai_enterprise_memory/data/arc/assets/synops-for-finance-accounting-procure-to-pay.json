@@ -1,0 +1,49 @@
+{
+  "name": "SynOps for Finance & Accounting - Procure to Pay",
+  "slug": "synops-for-finance-accounting-procure-to-pay",
+  "em_slug": "synops-for-finance-accounting-procure-to-pay",
+  "catalog_links": {
+    "demo_videos": [
+      {
+        "label": "www.figma.com",
+        "url": "https://www.figma.com/proto/WZBuF2lYwbHyjvPno8mCtU/IFO---HA?type=design&node-id=42-154&t=ToNUm8t0Jvi042Ay-1&scaling=scale-down-width&page-id=0%3A1&starting-point-node-id=52%3A3070&hide-ui=1"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/3696825d-0b1c-4fae-8236-37673203a0a2",
+    "product_roadmap": "https://kxdocuments.accenture.com/contribution/3792b677-6dea-4893-88c3-c6bdf50b54c6",
+    "additional_docs": "https://ts.accenture.com/:p:/s/SynOpsARCAssets/EdnGhATo15BCgHYnufHg6zwBDH-8V1bVCepbNJikRmEfPA?e=Th1uuT&CID=2B616730-6B20-441F-9701-C7272F2880BF&wdLOR=c92B3EE22-B204-4CE8-9F07-4729C703C08E"
+  },
+  "client_stories": [],
+  "benefits": [
+    "60-80% Increased touchless transactions rate; SynOps for Finance & Accounting – PTP enables an integrated Accounts Payables solution powered by Hyper automation driving touchless processing through dynamic workflow, Rule based automation, Artificial Intelligence and Machine Learning.",
+    "10-15% DPO optimization; SynOps for Finance & Accounting – PTP enables improvement of Working capital & Days Payable Outstanding by providing actionable recommendations on payment strategy to optimize early payments, rationalize payment terms, improve compliance & other levers",
+    "20-50% reduction in operating cost; SynOps for Finance & Accounting – PTP through an intelligent finance operating model that draws upon data, applied intelligence, digital tech, and human talent",
+    "80-90% T&E violations identified; SynOps for Finance & Accounting – PTP leveraging AI and machine intelligence to automatically evaluate and predict a holistic score that identifies non-compliance, waste and abuse for every T&E claim"
+  ],
+  "description": {
+    "description": "SynOps for Finance & Accounting is an intelligent platform powered by data, AI and Technology to reinvent business processes and deliver improved business performance. Our mission is to give clients access to a new performance frontier, empowering clients with real-time insights and agility to serve as a strategic business partner while managing and optimizing core finance operations. This is how clients achieve profitable, sustainable growth; spark continuous innovation; bolster resilience; and create 360° value for all stakeholders._x000D_\n_x000D_\nPTP also known as procure-to-pay, is the business process starts with the first steps of purchasing a good or service to the final steps involved in paying for it. Our teams support with the process of accounting for goods and services, resolving discrepancy between Invoice and Purchase order, paying for it, and managing Vendor inquires relating a payment status.  PTP process is now evolving from a cost center function into a strategic finance capability powered by digital finance talent, intelligent technologies, data insights and industry trends.",
+    "short_description": "SynOps for Finance & Accounting - PTP assets are focused on autonomous AP, vendor compliance, reduced savings erosion, improved discount capture, payment term compliance and minimizing helpdesk queries.",
+    "use_case": ""
+  },
+  "contacts": {
+    "owner": "saravanan.mj@accenture.com",
+    "poc": "amit.maggu@accenture.com;priyanka.d.gupta@accenture.com;ritdhwara.jain@accenture.com;subodh.kumar.sarangi@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "indirect-spend-management",
+    "intelligent-finance-operations",
+    "payments-transformation"
+  ],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": true,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "2d17cb55-8d42-4e85-b95d-8ec31195fb13"
+  }
+}

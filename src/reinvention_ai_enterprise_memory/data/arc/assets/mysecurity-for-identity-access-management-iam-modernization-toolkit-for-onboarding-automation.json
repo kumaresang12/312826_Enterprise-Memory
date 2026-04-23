@@ -1,0 +1,69 @@
+{
+  "name": "mySecurity for Identity & Access Management: IAM Modernization Toolkit for Onboarding & Automation",
+  "slug": "mysecurity-for-identity-access-management-iam-modernization-toolkit-for-onboarding-automation",
+  "em_slug": "mysecurity-for-identity-access-management-iam-modernization-toolkit-for-onboarding-automation",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/collections/45d4ca20-6d5c-4e56-9932-dbad223ae124"
+      },
+      {
+        "label": "Collection",
+        "url": "https://collections.accenture.com/collections/f3c95b39-f74b-4495-ad49-9ff30d3ea621"
+      },
+      {
+        "label": "go.accenture.com",
+        "url": "https://go.accenture.com/cyberarkcollection"
+      },
+      {
+        "label": "go.accenture.com",
+        "url": "https://go.accenture.com/forgerockcollection"
+      },
+      {
+        "label": "go.accenture.com",
+        "url": "https://go.accenture.com/IAM"
+      },
+      {
+        "label": "go.accenture.com",
+        "url": "https://go.accenture.com/saviyntcollection"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_01gsm9g4"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/19a5129a-d4a3-4d5e-9d14-9bfce436c2f4"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Accelerate time to implement and deliver IAM transformation",
+    "Accelerate time to build a comprehensive roadmap and strategy for client"
+  ],
+  "description": {
+    "description": "The mySecurity for Identity & Access Management: IAM Modernization Toolkit can be used to accelerate and drive valuable outputs through every step of Identity & Access Management delivery. It enables Accenture teams to accelerate, drive efficiency, and delivery with better and more consistent results. The toolkit brings embedded capabilities including Gen AI plan and strategy, intelligent operations with AI, advanced application & account onboarding acceleration, extensible test automation, and more. With mySecurity for Identity & Access Management, teams can bring the very best of Accenture’s identity services to the organizations they serve.",
+    "short_description": "The mySecurity for Identity & Access Management: IAM Modernization Toolkit drives the Accenture approach to end-to-end Identity & Access Management delivery - from strategy, to transformation, and through confident operations.",
+    "use_case": "<p>The IAM Modernization Toolkit powers delivery from end-to-end. Strategy, Implementation, and Operations. The toolkit has been used successfully through the Identity &amp; Access Management practice to drive efficiency and quality.</p>"
+  },
+  "contacts": {
+    "owner": "lawrence.r.tengan@accenture.com",
+    "poc": "lee.a.walsh@accenture.com;silke.t.larson@accenture.com;taylor.e.roth@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [
+    "cybersecurity"
+  ],
+  "metadata": {
+    "platform": "mySecurity",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "a1f16169-e42c-4433-8e12-6ee7290ffe65"
+  }
+}

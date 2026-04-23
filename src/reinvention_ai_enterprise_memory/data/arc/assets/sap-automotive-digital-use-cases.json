@@ -1,0 +1,45 @@
+{
+  "name": "SAP Automotive Digital Use cases",
+  "slug": "sap-automotive-digital-use-cases",
+  "em_slug": "sap-automotive-digital-use-cases",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "myConcerto Portal",
+        "url": "https://myconcerto.accenture.com/usecases/Pages/usecases.aspx?query=5kLrepF+c7o="
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_bodkfxfm"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Deliver faster since you know where everything is_x000D_\n_x000D_\nIntegrate a new acquisition in as little as 30 days_x000D_\n_x000D_\nOptimize pricing to base on a segmented customer strategy in real time_x000D_\n_x000D_\nGet the right talent to the right place at the right time_x000D_\n_x000D_\nPredict with accuracy when your assets are bound to fail"
+  ],
+  "description": {
+    "description": "Business continue to face intrinsic challenges, along with technology and business disruptions that put pressure on traditional enterprise systems and can’t be handled by traditional approaches._x000D_\n_x000D_\nThe dual velocity approach looks at innovating the core of the business to bring efficiencies while accelerating to the speed of business by Digitizing IT and at the same time taking on emerging technologies and platforms to Digitalize business and outperform._x000D_\n_x000D_\nBusiness Value & Benefits_x000D_\nOur template documentation will accelerate the preparation of the core template definition workshops. For those processes to be standardized, we will use our existing documentation with minimal or no changes, along with demos of the S/4 preconfigured solution when needed._x000D_\n_x000D_\nOther phases of the project will also leverage our process repository in the same way. Our configuration designs and test scripts will also require minimal changes for Enterprise first's core processes.",
+    "short_description": "The Digital Use Cases is a repository of industry specific use cases that combine ERP, emerging technology and Digital that are targeted towards achieving a business value proposition.",
+    "use_case": "<p>Org Monitoring - Monitor and react to changes in internal and external environments to keep pace with consistently changing landscape Understand the Competition - Harvest client data to update benchmarks and provide a \"Live\" view of the industry Optimization Opportunities - Identify opportunities, set targets and track benefits for transformation programs to improve performance</p>"
+  },
+  "contacts": {
+    "owner": "muthu.ramakrishnan@accenture.com",
+    "poc": "aparna.ev@accenture.com;chaitra.puttaswamy@accenture.com;nalin.kumar.ramkumar@accenture.com",
+    "sponsor": "massimo.bailo"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "myConcerto",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "ea12dbd8-c0fd-4063-b7f0-a38f97fdcd69"
+  }
+}

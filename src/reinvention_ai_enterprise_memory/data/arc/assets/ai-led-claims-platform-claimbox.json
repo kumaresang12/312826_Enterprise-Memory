@@ -1,0 +1,59 @@
+{
+  "name": "AI Led Claims Platform - Claimbox",
+  "slug": "ai-led-claims-platform-claimbox",
+  "em_slug": "ai-led-claims-platform-claimbox",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "www.accenture.com",
+        "url": "https://www.accenture.com/pl-pl/services/insurance/aiclaims"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "ts.accenture.com",
+        "url": "https://ts.accenture.com/:f:/r/sites/ClaimBox/Shared%20Documents/General/Demos?csf=1&web=1&e=Lw29Dv"
+      }
+    ],
+    "microsite": "https://www.accenture.com/pl-pl/services/insurance/aiclaims"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Business User satisfaction:_x000B_Integrated platform with AI lead automation allowing to focus on most important claims",
+    "Smart assistance: foster smart assistance at the customer and agent / back-office site by providing automation, smart decision and simplified integration of partners ecosystem.",
+    "Savings of 7-11% OF TOTAL CLAIM COST. Assuming average insurer's 2021 motor GWP at EUR 1 580 m, and claims insured at 813 m,  the gross* savings potential is EUR 40 – 62 m yearly.",
+    "Client Priorities_x000D_\nBusiness Efficiency:  increase digitalization of processes, focus on full automation of claims handing processes leveraging AI/Analytics services. This leads to positive impact on business efficiency and consequently increased customer experience.",
+    "Agile development model: New type of delivering work embedded into transformation",
+    "Garages:  integrated repair platform with spare parts availability and automated claim view",
+    "Change: Operating Model alignment and operational in 3-6 months",
+    "Security: achieve high security of solution leveraging modern infrastructure technology and security capabilities on Cloud services. Cloud security has very high maturity as it was No.1 topic for cloud providers many years.",
+    "Customer: 30-50% reduction in claims settlement time, multichannel experience and claims status. Improve NPS",
+    "Decrease ESG carbon footprint: Cloud usage can help you reduce the carbon footprint of your IT today by 20-40%.",
+    "User friendly UX: depends on level of integration, platform components front-end for customers or straight-forward UI for agents",
+    "Governance_x000D_\nCompliance: increases data granularity and process and SLA monitoring; supports fraud prevention",
+    "Sustainable Value: platform supports seamless integration and orchestration/management of partners ecosystem bringing value for insurer and clients",
+    "Capital & Revenue_x000D_\nPositive impact on net promoter score (NPS), Improving revenue by providing new set of digital services or promote new modern insurance products by creating and effectively orchestrating sustainable ecosystem of partners."
+  ],
+  "description": {
+    "description": "Al-Led Claims Platform is a comprehensive tool helping insurers realize substantial cost savings across the entire claims value chain, from optimization of fees to payouts. Al-Led Claims Platform ensures a consistent, positive customer experience, with innovative and relevant customer-facing services tailored to their needs. _x000D_\nAl-Led Claims Platform is on a mission to support insurers in embracing innovation as part of their everyday business. Firstly, it allows insurers to gain an understanding of the insurtech landscape, without the need of organizing time-consuming research and scouting activities. Secondly, it runs its own acceleration and incubator programs, supporting the development of the best-in-class solutions in claims. And thirdly, it partners with the most innovative companies, handling all the contracts and managing relations. _x000D_\nThe Al-Led Claims Platform helps to alleviate the stress, both for the customer and the insurer. With customer-centered innovation, omnichannel services, and Al-powered solutions, it helps insurers provide the best possible, customer-centric service starting from FNOL to statusing the Client. It navigates each step of the customer journey through relevant touchpoints, while providing access to all the third-party services involved in the process. This benefits both the customers and insurers with a variety of the state-of-the-art solutions, from speech-to-text, through picture recognition (used in AI based technical cost preparation), to predictive analytics solutions._x000D_\nAI-Led Claims Platform can bring savings in following claim processes:_x000D_\n- FNOL - First Notice of Loss - using the segmentation engine and scoring mechanism to choose the best partner for Insurer Client;_x000D_\n- Claim Handling Process - automated workflow to decrease manual work;_x000D_\n- AI based technical inspection - to maximize accuracy on cost estimate,_x000D_\n- Ecosystem of partner - scoring mechanism to always choose the best partner. ",
+    "short_description": "The Al-Led Claims Platform enables enterprises to reap the value from their technology investments, without radical in-house transformation. All our best-in-class solutions are available in a cloud-based claims-as-a-service model.",
+    "use_case": "1. Implementation OF VA/Digital FNOL tool results in a significant reduction of CC time for FNOL_x000D_\n2. AI on invoice/remote path - Usage of Hector and HectorEye in production _x000D_\nenvironment_x000D_\n3. AI on express path - Usage of Hector and HectorEye in PoC for one of the leading Polish insurer_x000D_\n4. AI in total loss processing - Usage of Hector and HectorEye in PoC for _x000D_\none of the auction platform"
+  },
+  "contacts": {
+    "owner": "lukasz.marczyk@accenture.com",
+    "poc": "jakub.zarebski@accenture.com;julia.czubala@accenture.com;krzysztof.gemser@accenture.com;michal.suminski@accenture.com;weronika.szczesniak@accenture.com",
+    "sponsor": "lukasz.marczyk"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Other Assets",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "db603376-e5b0-4add-8ba9-daa65294ed97"
+  }
+}

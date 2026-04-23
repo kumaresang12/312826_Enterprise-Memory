@@ -1,0 +1,43 @@
+{
+  "name": "Clinical Trials Control Tower",
+  "slug": "clinical-trials-control-tower",
+  "em_slug": "clinical-trials-control-tower",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi.accenture.com/datamarketplace/products/insight-details/0fe54d88-6dd8-44d6-822a-2ba1467c7561"
+      },
+      {
+        "label": "CDI Tool",
+        "url": "https://cdi-insights.accenture.com/views/ClinicalTrialsControlTower/Home?%3Aembed=y&%3Atoolbar=n&%3Atabs=n#2"
+      }
+    ]
+  },
+  "client_stories": [],
+  "benefits": [
+    "Clinical Trials Control Tower can deliver cost savings with comprehensive KPIs, benchmarks and insights through an interactive medium. It brings transparency in the entire process and improves on end-to-end efficiency."
+  ],
+  "description": {
+    "description": "Clinical trials control tower is an interactive business case application to provide holistic view around trial related activities. This insight widget combines publicly available data with operational benchmarks to recommend clinical trial sites, patient availability, risk factors and mitigation to improve on cost savings. The solution incorporates various advanced analytics use cases such as Site Performance Analytics, Patient Enrolment and Segmentation, Risk Based Monitoring, and Root Cause Analysis to provide the next generation Clinical Trial Management experience. _x000D_\n_x000D_\nClinical Trials Control Tower can deliver cost savings with comprehensive KPIs, benchmarks and insights through an interactive medium. It brings transparency in the entire process and improves on end-to-end efficiency. _x000D_\n_x000D_\n•Enables users to plan enrolments across countries and sites_x000D_\n•Enables study managers to monitor the risk factors of a site_x000D_\n•Helps in the decision-making activities related to CROs on an ongoing basis_x000D_\n_x000D_\nWhile the insight widget enables a holistic view around clinical trials and informs users about the risk associated, it cannot trigger an action from the insight widget itself._x000D_\n_x000D_\nUsers: Principal Investigator, Clinical Trial Office, Study Sponsor",
+    "short_description": "A comprehensive solution which provides predictions around the performance of clinical trials helping clients in taking informed decisions, e.g. in which location should a company run a particular trial? what resources would be needed? ",
+    "use_case": "•Managed services for clinical trial acceleration and adoption_x000D_\n•Cost savings by enabling a user interface on comprehensive KPIs and benchmarks for clinical trial monitoring"
+  },
+  "contacts": {
+    "owner": "shobhit.x.sinha@accenture.com",
+    "poc": "abhishek.ch@accenture.com;nandini.sachdev@accenture.com;sarthak.dube@accenture.com;tanay.vora@accenture.com",
+    "sponsor": "ajay.vasal"
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "Center for Data Insights",
+    "asset_type": "Solution Specific Assets",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": true,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Catalogued",
+    "version_uid": "35d01308-0626-495d-ae4f-010c022b61a4"
+  }
+}

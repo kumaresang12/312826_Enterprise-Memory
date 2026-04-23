@@ -1,0 +1,51 @@
+{
+  "name": "Intelligent Alerts Management",
+  "slug": "intelligent-alerts-management",
+  "em_slug": "intelligent-alerts-management",
+  "catalog_links": {
+    "direct_links": [
+      {
+        "label": "ai.ops.accenture.com",
+        "url": "https://ai.ops.accenture.com/IAM_Demo/"
+      }
+    ],
+    "demo_videos": [
+      {
+        "label": "Demo Video",
+        "url": "https://mediaexchange.accenture.com/media/t/1_nupk7s76"
+      }
+    ],
+    "microsite": "https://kxdocuments.accenture.com/contribution/b5d8ced7-c838-4d3b-a4f9-872edf0b5b6d",
+    "additional_docs": "https://www.figma.com/proto/t6RDz4Zkcvmp4dcSSlxAyR/2024-SS-Risk-%26-Compliance-Demo-Refresh?page-id=2%3A15&node-id=4000-119537&viewport=2167%2C-340%2C0.02&t=5mFqYSe3vuJyhSBv-8&scaling=scale-down-width&content-scaling=fixed&starting-point-node-id=302%3A19401&hide-ui=1"
+  },
+  "client_stories": [],
+  "benefits": [
+    "Achieve a 10-15% boost in operational efficiency with advanced alert prioritization. Scoring alerts by risk and relevance enables teams to focus on high-priority cases, reducing time spent on low-risk or false positives and streamlining the investigation process.",
+    "Improve resource allocation by upto 5% using data-driven insights and predictive models to direct personnel and tools to high-priority tasks. This reduces waste, minimizes downtime, and boosts operational efficiency across the organization.",
+    "Reduction in false positive by upto 20% (post measurement and client signoff on autoclosure) by auto-closing bottom ranked alerts.",
+    "Ensure 100% SLA adherence with effective alert monitoring, prioritization, and escalation to guarantee timely responses. Meeting SLA commitments enhances customer satisfaction, operational reliability, and trust in service delivery.",
+    "Achieve 100% regulatory compliance through a governance framework that aligns processes with laws and standards. Continuous monitoring and auditing help mitigate risks, avoid penalties, and foster transparency, accountability, and stakeholder trust"
+  ],
+  "description": {
+    "description": "AI led engine that enables:_x000D_\nInformation collation across sources to create Alert Analytics Record,_x000D_\nAlert prioritization to send alerts to L2 directly, process through L1 and discard for review,_x000D_\nForecast of cases to be reviewed in future weeks,_x000D_\nResource simulation tool to plan resources for future case review,_x000D_\nAutomated information reconciliation for sanction screening,_x000D_\nNLG led narrative for AML investigator.",
+    "short_description": "Helps in alert prioritization (TM/Fraud/Sanctions) & reduction of false positives, forecasting of case volumes to facilitate efficient resource planning via  simulation, single pane view to assist in investigation & investigation summary generation.",
+    "use_case": "<p><span style=\"color:#A100FF;\"><strong>CLIENT CHALLENGE</strong></span></p><ol><li><span style=\"color:black;\">AML Investigators need to access multiple systems for manual information reconciliation during a case review.&nbsp;</span></li><li><span style=\"color:black;\">High number of false positives (&gt;90% is industry avg.) among the initially triggered alerts make the review inefficient and inaccurate.&nbsp;</span></li><li><span style=\"color:black;\">Additionally, manual capacity management calculations hinder SLA adherence.&nbsp;</span></li><li><span style=\"color:black;\">This tool helps automate sanction screening activities if applicable.&nbsp;</span></li></ol><p><span style=\"color:#A100FF;\"><strong>SOLUTION</strong></span></p><ol><li><span style=\"color:black;\">An AI/ML led solution that automates data aggregation from various sources and creates an Alert Analytic Record, prioritizes alerts using ML so that they can be segmented into red, amber, green with red being escalated to L2 directly, amber being reviewed by L1, and green being discarded as alerts that does not need review.&nbsp;</span></li><li><span style=\"color:black;\">Additionally, the tool can forecast volume of cases expected in future and provide resource simulation scenarios to suggest number of&nbsp;additional headcounts needed.&nbsp;</span></li><li><span style=\"color:black;\">It also provides alert profiling helping in strategic decision making by senior management.</span></li></ol>"
+  },
+  "contacts": {
+    "owner": "lalitha.satheesh@accenture.com",
+    "poc": "ankita.a.sachan@accenture.com;jhilam.dutta@accenture.com;sajitha.mc@accenture.com",
+    "sponsor": null
+  },
+  "solutions": [],
+  "metadata": {
+    "platform": "SynOps",
+    "asset_type": "Delivery Platforms",
+    "asset_sub_type": null,
+    "is_genai": false,
+    "is_demo": false,
+    "is_monetized": false,
+    "is_catalogued": true,
+    "onboarding_status": "Config Ready",
+    "version_uid": "0ad5ab5b-4d47-4c55-8a4d-145ac1c7235a"
+  }
+}
