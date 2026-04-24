@@ -91,6 +91,11 @@ class BatchIngestionService:
         litellm_team_key: str = None,
         embedding_model: str = None,
         chunking_strategy: str = None,
+        embedding_batch_size: int = None,
+        embedding_max_text_chars: int = None,
+        embedding_request_connect_timeout: int = None,
+        embedding_request_read_timeout: int = None,
+        embedding_request_timeout_retries: int = None,
         should_generate_presigned_url: bool = False,
         presigned_url_expiry_minutes: int = 60,
     ) -> IngestionResponse:
@@ -120,6 +125,11 @@ class BatchIngestionService:
             litellm_team_key: Tenant's LiteLLM API key
             embedding_model: Model to use for embeddings
             chunking_strategy: Document chunking strategy
+            embedding_batch_size: Number of embeddings to process in a single batch request
+            embedding_max_text_chars: Maximum characters per text chunk for embedding generation
+            embedding_request_connect_timeout: Connection timeout in seconds for embedding API requests
+            embedding_request_read_timeout: Read timeout in seconds for embedding API responses
+            embedding_request_timeout_retries: Number of retry attempts for failed embedding requests
             should_generate_presigned_url: Whether to generate presigned URLs
             presigned_url_expiry_minutes: Presigned URL expiry time
             metadata: Additional metadata for all documents
@@ -210,6 +220,11 @@ class BatchIngestionService:
                     litellm_team_key=litellm_team_key,
                     embedding_model=embedding_model,
                     chunking_strategy=chunking_strategy,
+                    embedding_batch_size=embedding_batch_size,
+                    embedding_max_text_chars=embedding_max_text_chars,
+                    embedding_request_connect_timeout=embedding_request_connect_timeout,
+                    embedding_request_read_timeout=embedding_request_read_timeout,
+                    embedding_request_timeout_retries=embedding_request_timeout_retries,
                     should_generate_presigned_url=should_generate_presigned_url,
                     presigned_url_expiry_minutes=presigned_url_expiry_minutes,
                     metadata=metadata,
@@ -471,6 +486,11 @@ class BatchIngestionService:
         litellm_team_key: str | None,
         embedding_model: str | None,
         chunking_strategy: str | None,
+        embedding_batch_size: int | None,
+        embedding_max_text_chars: int | None,
+        embedding_request_connect_timeout: int | None,
+        embedding_request_read_timeout: int | None,
+        embedding_request_timeout_retries: int | None,
         should_generate_presigned_url: bool,
         presigned_url_expiry_minutes: int,
         metadata: dict[str, Any] | None,
@@ -624,6 +644,11 @@ class BatchIngestionService:
                 "litellm_team_key": litellm_team_key,
                 "embedding_model": embedding_model,
                 "chunking_strategy": chunking_strategy,
+                "embedding_batch_size": embedding_batch_size,
+                "embedding_max_text_chars": embedding_max_text_chars,
+                "embedding_request_connect_timeout": embedding_request_connect_timeout,
+                "embedding_request_read_timeout": embedding_request_read_timeout,
+                "embedding_request_timeout_retries": embedding_request_timeout_retries,
                 "trace_id": trace_id,
                 "source_id": source_id,
                 "metadata": metadata or {},

@@ -494,7 +494,7 @@ async def create_ingestion(
 
         litellm_proxy_url = os.getenv("LITELLM_PROXY_URL")
         embedding_model = "cohere.embed-multilingual-v3"
-        chunking_strategy = "paragraph"
+        chunking_strategy = None  # Will be set from tenant config
         team_id = None
         team_key = None
 
@@ -537,8 +537,12 @@ async def create_ingestion(
             presigned_url_expiry_minutes = getattr(
                 tenant_config, "presigned_url_expiry_minutes", 1440
             )
+            
+            # Get chunking strategy from tenant config (with fallback to paragraph)
+            chunking_strategy = getattr(tenant_config, "chunking_strategy", "paragraph")
 
             logger.info(f"Using tenant credentials - tenant: {tenant_id}, team_id: {team_id}")
+            logger.info(f"Using chunking strategy from tenant config: {chunking_strategy}")
 
         except HTTPException:
             raise
@@ -569,6 +573,11 @@ async def create_ingestion(
                 litellm_team_key=team_key,
                 embedding_model=embedding_model,
                 chunking_strategy=chunking_strategy,
+                embedding_batch_size=tenant_config.embedding_batch_size,
+                embedding_max_text_chars=tenant_config.embedding_max_text_chars,
+                embedding_request_connect_timeout=tenant_config.embedding_request_connect_timeout,
+                embedding_request_read_timeout=tenant_config.embedding_request_read_timeout,
+                embedding_request_timeout_retries=tenant_config.embedding_request_timeout_retries,
                 should_generate_presigned_url=should_generate_presigned_url,
                 presigned_url_expiry_minutes=presigned_url_expiry_minutes,
             )

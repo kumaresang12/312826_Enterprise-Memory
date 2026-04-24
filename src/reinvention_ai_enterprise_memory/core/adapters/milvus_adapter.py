@@ -446,11 +446,49 @@ class MilvusAdapter:
                     row[sparse_field_name] = sparse_vector
                 rows.append(row)
             
-            # Insert rows
-            collection.insert(rows)
+            # Insert rows in batches to avoid gRPC message size limit (64 MB)
+            # Each batch typically contains ~1000-2000 vectors to stay well under limit
+            MILVUS_INSERT_BATCH_SIZE = int(os.getenv("MILVUS_INSERT_BATCH_SIZE", "1000"))
+            total_rows = len(rows)
+            
+            if total_rows == 0:
+                logger.warning(f"No rows to insert into {collection_name}")
+                return True
+            
+            logger.info(
+                f"Inserting {total_rows} embeddings into {collection_name} "
+                f"in batches of {MILVUS_INSERT_BATCH_SIZE}"
+            )
+            
+            # Insert in batches
+            for i in range(0, total_rows, MILVUS_INSERT_BATCH_SIZE):
+                batch = rows[i:i + MILVUS_INSERT_BATCH_SIZE]
+                batch_num = (i // MILVUS_INSERT_BATCH_SIZE) + 1
+                total_batches = (total_rows + MILVUS_INSERT_BATCH_SIZE - 1) // MILVUS_INSERT_BATCH_SIZE
+                
+                logger.info(
+                    f"Inserting batch {batch_num}/{total_batches}: "
+                    f"{len(batch)} rows into {collection_name}"
+                )
+                
+                try:
+                    collection.insert(batch)
+                    logger.info(f"Successfully inserted batch {batch_num}/{total_batches}")
+                except Exception as batch_error:
+                    logger.error(
+                        f"Failed to insert batch {batch_num}/{total_batches}: {batch_error}",
+                        exc_info=True
+                    )
+                    raise
+            
+            # Flush once after all batches are inserted
+            logger.info(f"Flushing collection {collection_name}...")
             collection.flush()
             
-            logger.info(f"Inserted {len(embeddings_data)} embeddings into {collection_name}")
+            logger.info(
+                f"✅ Successfully inserted all {total_rows} embeddings into {collection_name} "
+                f"across {total_batches} batch(es)"
+            )
             return True
             
         except Exception as e:
