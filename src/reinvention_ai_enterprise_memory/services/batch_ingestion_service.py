@@ -125,6 +125,11 @@ class BatchIngestionService:
             litellm_team_key: Tenant's LiteLLM API key
             embedding_model: Model to use for embeddings
             chunking_strategy: Document chunking strategy
+            embedding_batch_size: Number of embeddings to process in a single batch request
+            embedding_max_text_chars: Maximum characters per text chunk for embedding generation
+            embedding_request_connect_timeout: Connection timeout in seconds for embedding API requests
+            embedding_request_read_timeout: Read timeout in seconds for embedding API responses
+            embedding_request_timeout_retries: Number of retry attempts for failed embedding requests
             should_generate_presigned_url: Whether to generate presigned URLs
             presigned_url_expiry_minutes: Presigned URL expiry time
             metadata: Additional metadata for all documents
