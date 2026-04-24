@@ -8,19 +8,32 @@ metadata:
     app.kubernetes.io/component: api
     app.kubernetes.io/part-of: enterprise-memory
   annotations:
+    "nginx.ingress.kubernetes.io/backend-protocol": "HTTP"
+    "nginx.ingress.kubernetes.io/client-body-buffer-size": "10m"
+    "nginx.ingress.kubernetes.io/limit-connections": "100"
+    "nginx.ingress.kubernetes.io/limit-rps": "100"
+    "nginx.ingress.kubernetes.io/load-balance": "least_conn"
+    "nginx.ingress.kubernetes.io/proxy-body-size": "10m"
+    "nginx.ingress.kubernetes.io/proxy-buffer-size": "128k"
+    "nginx.ingress.kubernetes.io/proxy-read-timeout": "300"
+    "nginx.ingress.kubernetes.io/proxy-request-buffering": "off"
+    "nginx.ingress.kubernetes.io/proxy-send-timeout": "300"
+    "nginx.ingress.kubernetes.io/rewrite-target": "/$2"
+    "nginx.ingress.kubernetes.io/ssl-redirect": "true"
+    "nginx.ingress.kubernetes.io/use-regex": "true"
     # NGINX Ingress Controller annotations
-    # Rewrite /riai/enterprise-memory/... to /... before reaching the app
-    nginx.ingress.kubernetes.io/rewrite-target: /$2
-    # Use regex-based path matching
-    nginx.ingress.kubernetes.io/use-regex: 'true'
-    nginx.ingress.kubernetes.io/ssl-redirect: 'true'
-    nginx.ingress.kubernetes.io/proxy-body-size: '50m'
-    nginx.ingress.kubernetes.io/proxy-read-timeout: '120'
-    nginx.ingress.kubernetes.io/proxy-send-timeout: '120'
+    # # Rewrite /riai/enterprise-memory/... to /... before reaching the app
+    # nginx.ingress.kubernetes.io/rewrite-target: /$2
+    # # Use regex-based path matching
+    # nginx.ingress.kubernetes.io/use-regex: 'true'
+    # nginx.ingress.kubernetes.io/ssl-redirect: 'true'
+    # nginx.ingress.kubernetes.io/proxy-body-size: '50m'
+    # nginx.ingress.kubernetes.io/proxy-read-timeout: '120'
+    # nginx.ingress.kubernetes.io/proxy-send-timeout: '120'
 
-    # Rate limiting
-    nginx.ingress.kubernetes.io/limit-rps: '100'
-    nginx.ingress.kubernetes.io/limit-connections: '50'
+    # # Rate limiting
+    # nginx.ingress.kubernetes.io/limit-rps: '100'
+    # nginx.ingress.kubernetes.io/limit-connections: '50'
 
     # CORS headers (if needed)
     # nginx.ingress.kubernetes.io/enable-cors: "true"
