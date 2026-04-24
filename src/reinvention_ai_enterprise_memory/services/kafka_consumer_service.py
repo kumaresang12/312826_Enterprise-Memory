@@ -50,7 +50,7 @@ class KafkaConsumerService:
         self.consumer_group = os.getenv("KAFKA_CONSUMER_GROUP", "enterprise-memory-ingestion-group")
         self.max_poll_records = int(os.getenv("KAFKA_MAX_POLL_RECORDS", "5"))
         self.session_timeout_ms = int(os.getenv("KAFKA_SESSION_TIMEOUT_MS", "30000"))
-        self.max_poll_interval_ms = int(os.getenv("KAFKA_MAX_POLL_INTERVAL_MS", "600000"))
+        self.max_poll_interval_ms = int(os.getenv("KAFKA_MAX_POLL_INTERVAL_MS", "900000"))
 
         # Processing configuration
         self.max_retries = 3
@@ -159,6 +159,13 @@ class KafkaConsumerService:
         litellm_team_key = event.get("litellm_team_key")
         embedding_model = event.get("embedding_model", "cohere.embed-multilingual-v3")
         chunking_strategy = event.get("chunking_strategy", "paragraph")
+        
+        # Tenant embedding configuration from event
+        embedding_batch_size = event.get("embedding_batch_size")
+        embedding_max_text_chars = event.get("embedding_max_text_chars")
+        embedding_request_connect_timeout = event.get("embedding_request_connect_timeout")
+        embedding_request_read_timeout = event.get("embedding_request_read_timeout")
+        embedding_request_timeout_retries = event.get("embedding_request_timeout_retries")
 
         start_time = datetime.utcnow()
 
@@ -243,6 +250,11 @@ class KafkaConsumerService:
                 api_key=litellm_team_key,  # Team-specific key (mandatory)
                 model=embedding_model,
                 team_id=litellm_team_id,  # Team isolation
+                embedding_batch_size=embedding_batch_size,
+                embedding_max_text_chars=embedding_max_text_chars,
+                embedding_request_connect_timeout=embedding_request_connect_timeout,
+                embedding_request_read_timeout=embedding_request_read_timeout,
+                embedding_request_timeout_retries=embedding_request_timeout_retries,
             )
 
             chunk_texts = [chunk["chunk_text"] for chunk in chunks]
@@ -420,11 +432,15 @@ class KafkaConsumerService:
                 logger.info(
                     f"[{self.consumer_id}] Republished {ingestion_id} with retry_count={event['retry_count']}"
                 )
+                # Return True to mark this event as "handled" and commit offset
+                # This prevents re-polling the original event on consumer restart
+                # The retry will happen via the republished event
+                return True
             except Exception as republish_error:
                 logger.error(f"Failed to republish event for retry: {republish_error}")
-
-            # Event will be reprocessed from Kafka with updated retry_count
-            return False
+                # Republish failed - return False so offset is not committed
+                # and event will be retried on restart
+                return False
         # Max retries exceeded - move to DLQ
         logger.error(
             f"[{self.consumer_id}] Max retries exceeded for {ingestion_id}. Moving to DLQ."
@@ -440,10 +456,14 @@ class KafkaConsumerService:
                 event=event,
                 error_message=f"Failed after {retry_count} retries (max: {self.max_retries})"
             )
+            # Return True to mark as "handled" and commit offset
+            # Event is now in DLQ and should not be re-polled
+            return True
         except Exception as dlq_error:
             logger.error(f"   CRITICAL: Failed to publish to DLQ: {dlq_error}")
-
-        return False
+            # DLQ publish failed - return False so offset is not committed
+            # and event will be retried on restart
+            return False
 
     async def run(self):
         """Main consumer loop"""
@@ -495,14 +515,18 @@ class KafkaConsumerService:
                             f"{successful} successful, {failed} failed"
                         )
 
-                        # Commit offsets only when all messages in the batch succeeded
-                        # This prevents permanent message loss - if any message fails, it will be re-polled after restart
+                        # Commit offsets when all messages are successfully handled
+                        # Messages are considered "handled" if they:
+                        # 1. Completed successfully, OR
+                        # 2. Were republished for retry, OR
+                        # 3. Were sent to DLQ after max retries
+                        # Only messages that fail to republish/DLQ will be re-polled on restart
                         if failed == 0 and successful > 0:
                             self.consumer.commit()
-                            logger.info(f"[{self.consumer_id}] Offsets committed for all {successful} messages")
+                            logger.info(f"[{self.consumer_id}] Offsets committed for {successful} handled messages")
                         elif failed > 0:
                             logger.warning(
-                                f"[{self.consumer_id}] Not committing offsets - {failed} messages failed. "
+                                f"[{self.consumer_id}] Not committing offsets - {failed} messages failed to handle. "
                                 f"Failed messages will be re-polled after consumer restart."
                             )
 
