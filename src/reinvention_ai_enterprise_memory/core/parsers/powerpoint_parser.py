@@ -2,6 +2,9 @@
 
 import logging
 import base64
+import re
+import string
+import zipfile
 from importlib import import_module
 from io import BytesIO
 from typing import Any, List, Tuple
@@ -95,7 +98,20 @@ class PowerPointDocumentParser(BaseDocumentParser):
                     "Install with: pip install python-pptx"
                 ) from import_error
 
-            # Load presentation from bytes
+
+            # Legacy .ppt files are OLE compound files, not zip containers.
+            # python-pptx supports only .pptx (Open XML zip format).
+            if filename.lower().endswith('.ppt') and not zipfile.is_zipfile(BytesIO(file_bytes)):
+                legacy_text = self._parse_legacy_ppt(file_bytes, filename)
+                if legacy_text.strip():
+                    logger.info(
+                        "Extracted %s characters from legacy .ppt via fallback parser",
+                        len(legacy_text),
+                    )
+                    return legacy_text
+                raise ValueError(f"No text content extracted from legacy PowerPoint: {filename}")
+
+            # Load modern pptx presentation from bytes
             presentation = Presentation(BytesIO(file_bytes))
             
             logger.info(f"Processing PowerPoint with {len(presentation.slides)} slides")
@@ -134,6 +150,68 @@ class PowerPointDocumentParser(BaseDocumentParser):
         except Exception as e:
             logger.error(f"Error parsing PowerPoint document: {str(e)}", exc_info=True)
             raise ValueError(f"Error parsing PowerPoint document: {str(e)}")
+
+    def _parse_legacy_ppt(self, file_bytes: bytes, filename: str) -> str:
+        """
+        Best-effort text extraction for legacy binary .ppt files.
+
+        Strategy:
+        - Extract readable UTF-16LE runs (common in OLE-backed Office docs)
+        - Extract readable ASCII runs
+        - De-duplicate and preserve order
+
+        This intentionally trades formatting fidelity for broad compatibility.
+        """
+        text_candidates: List[str] = []
+
+        # UTF-16LE heuristic: decode with replacement and keep readable runs.
+        try:
+            utf16_text = file_bytes.decode('utf-16le', errors='ignore')
+            utf16_matches = re.findall(r"[\x20-\x7E\u00A0-\u024F]{4,}", utf16_text)
+            text_candidates.extend(match.strip() for match in utf16_matches if match.strip())
+        except Exception:
+            pass
+
+        # ASCII heuristic: extract printable runs from raw bytes.
+        ascii_buffer: List[str] = []
+        for byte_value in file_bytes:
+            char = chr(byte_value)
+            if char in string.printable and char not in {'\x0b', '\x0c'}:
+                ascii_buffer.append(char)
+            else:
+                if len(ascii_buffer) >= 4:
+                    candidate = "".join(ascii_buffer).strip()
+                    if candidate:
+                        text_candidates.append(candidate)
+                ascii_buffer = []
+
+        if len(ascii_buffer) >= 4:
+            candidate = "".join(ascii_buffer).strip()
+            if candidate:
+                text_candidates.append(candidate)
+
+        # Preserve order while removing duplicates/noisy control fragments.
+        seen = set()
+        cleaned_parts: List[str] = []
+        for part in text_candidates:
+            normalized = " ".join(part.split())
+            if len(normalized) < 3:
+                continue
+            if normalized in seen:
+                continue
+            seen.add(normalized)
+            cleaned_parts.append(f"{self.TEXT_SOURCE_MARKER}{normalized}")
+
+        if not cleaned_parts:
+            logger.warning("Legacy .ppt fallback produced no text for %s", filename)
+            return ""
+
+        logger.info(
+            "Legacy .ppt fallback extracted %s text fragments for %s",
+            len(cleaned_parts),
+            filename,
+        )
+        return "\n\n".join(cleaned_parts)
     
     def _extract_metadata(self, presentation) -> str:
         """
@@ -220,20 +298,37 @@ class PowerPointDocumentParser(BaseDocumentParser):
     def _extract_shape_contents(self, shape: Any) -> List[str]:
         parts: List[str] = []
 
-        if hasattr(shape, "text") and shape.text:
-            text_value = shape.text.strip()
+        try:
+            text_value = (shape.text or "").strip()
             if text_value:
                 parts.append(f"{self.TEXT_SOURCE_MARKER}{text_value}")
+        except Exception:
+            # Some pptx shape types do not expose text safely.
+            pass
 
-        if self.extract_tables and hasattr(shape, "table"):
-            table_text = self._extract_table_text(shape.table)
-            if table_text:
-                parts.append(f"{self.TEXT_SOURCE_MARKER}{table_text}")
+        if self.extract_tables:
+            try:
+                has_table = bool(getattr(shape, "has_table", False))
+            except Exception:
+                has_table = False
 
-        if self.use_image_ocr and self._ocr_parser and hasattr(shape, "image"):
-            image_source, image_text = self._extract_image_text_from_shape(shape)
-            if image_text:
-                parts.append(f"{self.IMAGE_OCR_SOURCE_MARKER}{image_text}")
+            if has_table:
+                table_text = self._extract_table_text(shape.table)
+                if table_text:
+                    parts.append(f"{self.TEXT_SOURCE_MARKER}{table_text}")
+
+        if self.use_image_ocr and self._ocr_parser:
+            has_image = False
+            try:
+                _ = shape.image
+                has_image = True
+            except Exception:
+                has_image = False
+
+            if has_image:
+                image_source, image_text = self._extract_image_text_from_shape(shape)
+                if image_text:
+                    parts.append(f"{self.IMAGE_OCR_SOURCE_MARKER}{image_text}")
 
         if hasattr(shape, "shapes"):
             for sub_shape in shape.shapes:
@@ -370,9 +465,12 @@ class PowerPointDocumentParser(BaseDocumentParser):
             
             for slide_num, slide in enumerate(presentation.slides, start=1):
                 for shape in slide.shapes:
-                    if hasattr(shape, "image"):
-                        image_name = getattr(shape.image, 'filename', f'image_{slide_num}')
+                    try:
+                        image_obj = shape.image
+                        image_name = getattr(image_obj, 'filename', f'image_{slide_num}')
                         images.append((image_name, slide_num))
+                    except Exception:
+                        continue
             
             return images
             
