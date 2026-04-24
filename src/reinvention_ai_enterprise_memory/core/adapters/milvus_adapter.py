@@ -448,7 +448,7 @@ class MilvusAdapter:
             
             # Insert rows in batches to avoid gRPC message size limit (64 MB)
             # Each batch typically contains ~1000-2000 vectors to stay well under limit
-            MILVUS_INSERT_BATCH_SIZE = 1000
+            MILVUS_INSERT_BATCH_SIZE = int(os.getenv("MILVUS_INSERT_BATCH_SIZE", "1000"))
             total_rows = len(rows)
             
             if total_rows == 0:
