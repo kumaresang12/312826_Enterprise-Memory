@@ -120,18 +120,29 @@ app.add_middleware(
 @app.on_event("startup")
 async def startup_event():
     """Initialize resources on startup"""
+    # Allow local dev to bypass Keycloak JWT validation
+    if os.getenv("EM_SKIP_AUTH", "false").lower() == "true":
+        app.state.auth_shim_bypass = True
+        logger.warning("⚠️  EM_SKIP_AUTH=true — Keycloak auth is DISABLED (local dev only)")
+
     logger.info("Starting Enterprise Memory ETL System...")
     logger.info("Connecting to RDS PostgreSQL...")
 
     # Create tables if they don't exist
     try:
         from src.reinvention_ai_enterprise_memory.config.database import Base, engine
+        import psycopg2.errors
 
         Base.metadata.create_all(bind=engine)
         logger.info("✓ Database tables initialized successfully")
     except Exception as e:
-        logger.error(f"Failed to initialize database tables: {e}")
-        raise
+        # DuplicateTable means the schema is already in place from a previous run – safe to continue
+        cause = getattr(e, "__cause__", None) or getattr(e, "orig", None)
+        if isinstance(cause, psycopg2.errors.DuplicateTable):
+            logger.info("✓ Database tables already exist, continuing startup")
+        else:
+            logger.error(f"Failed to initialize database tables: {e}")
+            raise
 
     # Validate critical environment variables early
     minio_bucket_documents = os.getenv("MINIO_BUCKET_DOCUMENTS")

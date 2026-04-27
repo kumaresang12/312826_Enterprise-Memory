@@ -289,6 +289,8 @@ services:
       # Stabilize watchfiles behavior on mounted volumes (especially on Windows)
       WATCHFILES_FORCE_POLLING: 'true'
       WATCHFILES_POLL_DELAY_MS: '700'
+      # Local dev auth bypass
+      EM_SKIP_AUTH: 'true'
 
     ports:
       - '8000:8000'

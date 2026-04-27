@@ -101,6 +101,10 @@ def get_token_claims(
     if isinstance(existing_claims, TokenClaims):
         return existing_claims
 
+    # Local dev bypass: return a stub if auth is disabled
+    if getattr(request.app.state, "auth_shim_bypass", False):
+        return TokenClaims(realm_id="local-dev", user_id="local-dev-user", raw={})
+
     if credentials is None or not credentials.credentials.strip():
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
