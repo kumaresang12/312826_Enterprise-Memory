@@ -26,9 +26,9 @@ spec:
             - uvicorn
             - src.reinvention_ai_enterprise_memory.app:app
             - --host
-            - '0.0.0.0'
+            - "0.0.0.0"
             - --port
-            - '8000'
+            - "8000"
           envFrom:
             - configMapRef:
                 name: enterprise-memory-config
@@ -44,24 +44,24 @@ spec:
             httpGet:
               path: /
               port: 8000
-            initialDelaySeconds: 15
+            initialDelaySeconds: 30
             periodSeconds: 10
-            timeoutSeconds: 5
-            failureThreshold: 5
+            timeoutSeconds: 10
+            failureThreshold: 8
           livenessProbe:
             httpGet:
               path: /
               port: 8000
-            initialDelaySeconds: 30
+            initialDelaySeconds: 60
             periodSeconds: 15
-            timeoutSeconds: 5
-            failureThreshold: 5
+            timeoutSeconds: 10
+            failureThreshold: 8
           resources:
             requests:
               cpu: 250m
               memory: 512Mi
             limits:
-              cpu: '1'
+              cpu: "1"
               memory: 2Gi
 
         # ====================================================================
@@ -135,5 +135,3 @@ spec:
         #     limits:
         #       cpu: 500m
         #       memory: 1Gi
-        
-
