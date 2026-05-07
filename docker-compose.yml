@@ -129,6 +129,26 @@ services:
       start_period: 40s
 
   # ============================================================================
+  # Kafka Topic Initializer - Explicit topic creation for local testing
+  # ============================================================================
+  kafka-topic-init:
+    image: confluentinc/cp-kafka:7.9.0
+    container_name: em_kafka_topic_init
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: 'no'
+    command:
+      - /bin/bash
+      - -c
+      - |
+        echo "Creating Kafka topic: memory"
+        kafka-topics --bootstrap-server kafka:9092 --create --if-not-exists --topic memory --partitions 3 --replication-factor 1
+        echo "Kafka topic initialization complete"
+    networks:
+      - em_network
+
+  # ============================================================================
   # Kafka - Event streaming for document injection
   # ============================================================================
   # Kafka and Zookeeper services removed (not required for now)
@@ -286,6 +306,7 @@ services:
       KAFKA_BROKERS: kafka:9092
       KAFKA_TOPIC_INGESTION: document.ingestion.events
       KAFKA_TOPIC_DLQ: document.ingestion.dlq
+      KAFKA_TOPIC_EM_EVENTS: memory
       # Stabilize watchfiles behavior on mounted volumes (especially on Windows)
       WATCHFILES_FORCE_POLLING: 'true'
       WATCHFILES_POLL_DELAY_MS: '700'

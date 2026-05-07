@@ -12,8 +12,68 @@ from typing import Callable
 from fastapi import Request, Response
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.types import ASGIApp
+from event_library import EventContext, send_event
 
 logger = logging.getLogger(__name__)
+
+
+def _extract_bearer_token(request: Request) -> str | None:
+    """Extract bearer token from Authorization header if present."""
+    auth_header = request.headers.get("authorization", "")
+    if auth_header.lower().startswith("bearer "):
+        return auth_header.split(" ", 1)[1].strip() or None
+    return None
+
+
+def _build_event_context(
+    request: Request,
+    *,
+    trace_id: str,
+    status: str,
+) -> EventContext:
+    """Build event context for API-layer request/response events."""
+    tenant_id = request.headers.get("tenant-id")
+    region = request.headers.get("region") or request.headers.get("x-region")
+    user_id = request.headers.get("x-user-id") or request.headers.get("user-id")
+    transaction_id = request.headers.get("x-transactionid") or request.headers.get(
+        "x-transaction-id"
+    )
+    return EventContext(
+        tenant_id=tenant_id,
+        region=region,
+        user_id=user_id,
+        memory_id=None,
+        trace_id=trace_id,
+        run_id=transaction_id,
+        actor_type="user",
+        status=status,
+        source="enterprise-memory-api",
+        jwt_token=_extract_bearer_token(request),
+    )
+
+
+async def _emit_api_event(
+    *,
+    event_type: str,
+    context: EventContext,
+    payload: dict,
+    key: str,
+) -> None:
+    """Emit API event without disrupting request processing."""
+    try:
+        await send_event(
+            event_type=event_type,
+            context=context,
+            payload=payload,
+            key=key,
+        )
+    except Exception as emit_error:  # noqa: BLE001
+        logger.warning(
+            "Failed to emit API event '%s': %s",
+            event_type,
+            emit_error,
+            exc_info=True,
+        )
 
 
 class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
@@ -77,12 +137,54 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
             f"transaction_id={transaction_id or 'N/A'}"
         )
 
+        request_context = _build_event_context(
+            request,
+            trace_id=trace_id,
+            status="success",
+        )
+        await _emit_api_event(
+            event_type="memory.api.request.received",
+            context=request_context,
+            payload={
+                "description": "Incoming HTTP request received by the API",
+                "severity": "info",
+                "http_method": request.method,
+                "path": request.url.path,
+                "trace_id": trace_id,
+                "product_caller": product_caller,
+                "transaction_id": transaction_id,
+            },
+            key=trace_id,
+        )
+
         # Process the request
         try:
             response = await call_next(request)
         except Exception as e:
             # Calculate duration even for errors
             duration_ms = (time.time() - start_time) * 1000
+
+            failure_context = _build_event_context(
+                request,
+                trace_id=trace_id,
+                status="failure",
+            )
+            await _emit_api_event(
+                event_type="memory.api.response.sent",
+                context=failure_context,
+                payload={
+                    "description": "HTTP response sent to the client",
+                    "severity": "info",
+                    "http_method": request.method,
+                    "path": request.url.path,
+                    "status_code": 500,
+                    "duration_ms": round(duration_ms),
+                    "trace_id": trace_id,
+                    "product_caller": product_caller,
+                    "transaction_id": transaction_id,
+                },
+                key=trace_id,
+            )
 
             # Log failed request
             logger.error(
@@ -109,6 +211,28 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
             f"trace_id={trace_id} | "
             f"product_caller={product_caller or 'N/A'} | "
             f"transaction_id={transaction_id or 'N/A'}",
+        )
+
+        response_context = _build_event_context(
+            request,
+            trace_id=trace_id,
+            status="success" if response.status_code < 400 else "failure",
+        )
+        await _emit_api_event(
+            event_type="memory.api.response.sent",
+            context=response_context,
+            payload={
+                "description": "HTTP response sent to the client",
+                "severity": "info",
+                "http_method": request.method,
+                "path": request.url.path,
+                "status_code": response.status_code,
+                "duration_ms": round(duration_ms),
+                "trace_id": trace_id,
+                "product_caller": product_caller,
+                "transaction_id": transaction_id,
+            },
+            key=trace_id,
         )
 
         return response
