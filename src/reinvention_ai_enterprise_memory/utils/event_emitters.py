@@ -50,6 +50,7 @@ def build_event_context(
     region: str | None = None,
     user_id: str | None = None,
     run_id: str | None = None,
+    memory_id: str | None = None,
 ) -> EventContext:
     """Build a default EventContext from request headers or explicit values."""
     jwt_token = None
@@ -66,7 +67,7 @@ def build_event_context(
         tenant_id=tenant_id,
         region=region,
         user_id=user_id,
-        memory_id=None,
+        memory_id=memory_id,
         trace_id=trace_id,
         run_id=run_id,
         actor_type=actor_type,
@@ -98,3 +99,672 @@ async def emit_event(
             emit_error,
             exc_info=True,
         )
+
+
+async def _emit_ingestion_lifecycle_event(
+    *,
+    event_type: str,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    status: str,
+    actor_type: str,
+    payload: dict[str, Any],
+    key: str | None = None,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit ingestion lifecycle event with consistent context contract."""
+    await emit_event(
+        event_type=event_type,
+        context=build_event_context(
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            run_id=transaction_id,
+            actor_type=actor_type,
+            status=status,
+            source="enterprise-memory-api",
+            region=region,
+            user_id=user_id,
+            memory_id=memory_id,
+        ),
+        payload=payload,
+        key=key or trace_id or transaction_id or ingestion_id_or_default(payload),
+    )
+
+
+def ingestion_id_or_default(payload: dict[str, Any]) -> str:
+    """Resolve a stable message key fallback from payload."""
+    return str(payload.get("ingestion_id") or "unknown-ingestion")
+
+
+def _build_ingestion_payload(
+    *,
+    description: str,
+    severity: str,
+    **fields: Any,
+) -> dict[str, Any]:
+    """Build a consistent event payload envelope for ingestion events."""
+    return {
+        "description": description,
+        "severity": severity,
+        **fields,
+    }
+
+
+def _build_event_payload(
+    *,
+    description: str,
+    severity: str,
+    **fields: Any,
+) -> dict[str, Any]:
+    """Build a consistent payload envelope for non-ingestion events."""
+    return {
+        "description": description,
+        "severity": severity,
+        **fields,
+    }
+
+
+async def emit_ingestion_custom_event(
+    *,
+    event_type: str,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    status: str,
+    payload: dict[str, Any],
+    actor_type: str = "user",
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+    key: str | None = None,
+) -> None:
+    """Emit an ingestion-scoped event using the shared ingestion lifecycle path."""
+    await _emit_ingestion_lifecycle_event(
+        event_type=event_type,
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status=status,
+        actor_type=actor_type,
+        payload=payload,
+        key=key,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+    )
+
+
+async def emit_tenant_config_not_found_event(
+    *,
+    tenant_id: str,
+    classification_context: str,
+    language: str,
+    trace_id: str,
+    transaction_id: str | None = None,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit tenant configuration not found event."""
+    await emit_ingestion_custom_event(
+        event_type="memory.tenant.config.not_found",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="failure",
+        actor_type="user",
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="No tenant configuration found for given tenant_id and classification_context",
+            severity="error",
+            classification_context=classification_context,
+            language=language,
+        ),
+    )
+
+
+async def emit_api_request_received_event(
+    *,
+    request: Request,
+    trace_id: str,
+    product_caller: str | None,
+) -> None:
+    """Emit API request received event from middleware."""
+    await emit_event(
+        event_type="memory.api.request.received",
+        context=build_event_context(
+            request,
+            trace_id=trace_id,
+            status="success",
+        ),
+        payload=_build_event_payload(
+            description="Incoming HTTP request received by the API",
+            severity="info",
+            http_method=request.method,
+            path=request.url.path,
+            product_caller=product_caller,
+        ),
+        key=trace_id,
+    )
+
+
+async def emit_api_response_sent_event(
+    *,
+    request: Request,
+    trace_id: str,
+    product_caller: str | None,
+    status_code: int,
+    duration_ms: int,
+) -> None:
+    """Emit API response sent event from middleware."""
+    await emit_event(
+        event_type="memory.api.response.sent",
+        context=build_event_context(
+            request,
+            trace_id=trace_id,
+            status="success" if status_code < 400 else "failure",
+        ),
+        payload=_build_event_payload(
+            description="HTTP response sent to the client",
+            severity="info",
+            http_method=request.method,
+            path=request.url.path,
+            status_code=status_code,
+            duration_ms=duration_ms,
+            product_caller=product_caller,
+        ),
+        key=trace_id,
+    )
+
+
+async def emit_auth_token_failed_event(
+    *,
+    request: Request,
+    trace_id: str,
+    error_reason: str,
+) -> None:
+    """Emit auth token validation failure event."""
+    await emit_event(
+        event_type="memory.auth.token.failed",
+        context=build_event_context(
+            request,
+            trace_id=trace_id,
+            status="failure",
+        ),
+        payload=_build_event_payload(
+            description="JWT/OAuth token validation failed",
+            severity="error",
+            endpoint=request.url.path,
+            error_reason=error_reason,
+            trace_id=trace_id,
+        ),
+        key=trace_id,
+    )
+
+
+async def emit_minio_upload_completed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    ingestion_id: str,
+    minio_path: str,
+    file_size_bytes: int,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit MinIO upload completed event for ingestion pipeline observability."""
+    await _emit_ingestion_lifecycle_event(
+        event_type="memory.ingestion.minio.upload.completed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="success",
+        actor_type="user",
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_ingestion_payload(
+            description="Document file successfully uploaded to MinIO object storage",
+            severity="info",
+            ingestion_id=ingestion_id,
+            minio_path=minio_path,
+            file_size_bytes=file_size_bytes,
+        ),
+    )
+
+
+async def emit_kafka_event_published_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    ingestion_id: str,
+    kafka_topic: str,
+    partition: int,
+    offset: int,
+    retry_count: int,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit successful Kafka publish event for async ingestion dispatch."""
+    await _emit_ingestion_lifecycle_event(
+        event_type="memory.ingestion.kafka.event.published",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="success",
+        actor_type="system",
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_ingestion_payload(
+            description="DOCUMENT_INGESTION event published to Kafka topic for async processing",
+            severity="info",
+            ingestion_id=ingestion_id,
+            kafka_topic=kafka_topic,
+            partition=partition,
+            offset=offset,
+            retry_count=retry_count,
+        ),
+    )
+
+
+async def emit_kafka_publish_failed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    ingestion_id: str,
+    kafka_topic: str,
+    error: str,
+    fallback_mode: str,
+    retry_count: int,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit Kafka publish failure event for ingestion dispatch failures."""
+    await _emit_ingestion_lifecycle_event(
+        event_type="memory.ingestion.kafka.publish.failed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="failure",
+        actor_type="system",
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_ingestion_payload(
+            description="Failed to publish ingestion event to Kafka due to broker unavailability or timeout",
+            severity="error",
+            ingestion_id=ingestion_id,
+            kafka_topic=kafka_topic,
+            error=error,
+            fallback_mode=fallback_mode,
+            retry_count=retry_count,
+        ),
+    )
+
+
+async def emit_kafka_event_consumed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    ingestion_id: str,
+    kafka_topic: str,
+    consumer_group: str,
+    retry_count: int,
+    partition: int | None = None,
+    offset: int | None = None,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit Kafka consumer pickup event before document processing begins."""
+    payload: dict[str, Any] = _build_ingestion_payload(
+        description="Kafka consumer picked up DOCUMENT_INGESTION event for processing",
+        severity="info",
+        ingestion_id=ingestion_id,
+        kafka_topic=kafka_topic,
+        consumer_group=consumer_group,
+        retry_count=retry_count,
+    )
+    if partition is not None:
+        payload["partition"] = partition
+    if offset is not None:
+        payload["offset"] = offset
+
+    await _emit_ingestion_lifecycle_event(
+        event_type="memory.ingestion.kafka.event.consumed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="success",
+        actor_type="system",
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=payload,
+    )
+
+
+async def emit_document_parsing_completed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    ingestion_id: str,
+    file_format: str,
+    page_count: int,
+    char_count: int,
+    region: str | None = None,
+    user_id: str | None = "system",
+    memory_id: str | None = None,
+) -> None:
+    """Emit successful document parsing event with extraction statistics."""
+    await _emit_ingestion_lifecycle_event(
+        event_type="memory.ingestion.document.parsing.completed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="success",
+        actor_type="system",
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_ingestion_payload(
+            description="Text successfully extracted from document",
+            severity="info",
+            ingestion_id=ingestion_id,
+            file_format=file_format,
+            page_count=page_count,
+            char_count=char_count,
+        ),
+    )
+
+
+async def emit_document_parsing_failed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    ingestion_id: str,
+    filename: str,
+    file_format: str,
+    error: str,
+    region: str | None = None,
+    user_id: str | None = "system",
+    memory_id: str | None = None,
+) -> None:
+    """Emit failed document parsing event with parse error details."""
+    await _emit_ingestion_lifecycle_event(
+        event_type="memory.ingestion.document.parsing.failed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="failure",
+        actor_type="system",
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_ingestion_payload(
+            description="Document parsing failed due to format error or corrupted file",
+            severity="error",
+            ingestion_id=ingestion_id,
+            filename=filename,
+            file_format=file_format,
+            error=error,
+        ),
+    )
+
+
+async def emit_chunking_completed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    ingestion_id: str,
+    chunking_strategy: str,
+    chunk_count: int,
+    region: str | None = None,
+    user_id: str | None = "system",
+    memory_id: str | None = None,
+) -> None:
+    """Emit completed chunking event with strategy and chunk count."""
+    await _emit_ingestion_lifecycle_event(
+        event_type="memory.ingestion.chunking.completed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="success",
+        actor_type="system",
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_ingestion_payload(
+            description="Document text split into chunks using configured chunking strategy",
+            severity="info",
+            ingestion_id=ingestion_id,
+            chunking_strategy=chunking_strategy,
+            chunk_count=chunk_count,
+        ),
+    )
+
+
+async def emit_embedding_completed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    ingestion_id: str,
+    chunk_count: int,
+    embedding_model: str,
+    latency_ms: int,
+    region: str | None = None,
+    user_id: str | None = "system",
+    memory_id: str | None = None,
+) -> None:
+    """Emit successful embedding generation event with latency metric."""
+    await _emit_ingestion_lifecycle_event(
+        event_type="memory.ingestion.embedding.completed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="success",
+        actor_type="system",
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_ingestion_payload(
+            description="Vector embeddings generated for all document chunks via LiteLLM",
+            severity="info",
+            ingestion_id=ingestion_id,
+            chunk_count=chunk_count,
+            embedding_model=embedding_model,
+            latency_ms=latency_ms,
+        ),
+    )
+
+
+async def emit_embedding_failed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    ingestion_id: str,
+    embedding_model: str,
+    error: str,
+    region: str | None = None,
+    user_id: str | None = "system",
+    memory_id: str | None = None,
+) -> None:
+    """Emit failed embedding generation event with LiteLLM error details."""
+    await _emit_ingestion_lifecycle_event(
+        event_type="memory.ingestion.embedding.failed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="failure",
+        actor_type="system",
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_ingestion_payload(
+            description="Embedding generation failed due to LiteLLM proxy error",
+            severity="error",
+            ingestion_id=ingestion_id,
+            embedding_model=embedding_model,
+            error=error,
+        ),
+    )
+
+
+async def emit_ingestion_completed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    ingestion_id: str,
+    chunk_count: int,
+    total_latency_ms: int,
+    classification_context: str,
+    language: str,
+    region: str | None = None,
+    user_id: str | None = "system",
+    memory_id: str | None = None,
+) -> None:
+    """Emit full ingestion pipeline completion event."""
+    await _emit_ingestion_lifecycle_event(
+        event_type="memory.ingestion.completed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="success",
+        actor_type="system",
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_ingestion_payload(
+            description="Document fully processed and stored in vector store",
+            severity="info",
+            ingestion_id=ingestion_id,
+            chunk_count=chunk_count,
+            total_latency_ms=total_latency_ms,
+            classification_context=classification_context,
+            language=language,
+        ),
+    )
+
+
+async def emit_ingestion_failed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    ingestion_id: str,
+    failed_step: str,
+    error: str,
+    retry_count: int,
+    region: str | None = None,
+    user_id: str | None = "system",
+    memory_id: str | None = None,
+) -> None:
+    """Emit ingestion pipeline failure event with failed step details."""
+    await _emit_ingestion_lifecycle_event(
+        event_type="memory.ingestion.failed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="failure",
+        actor_type="system",
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_ingestion_payload(
+            description="Document ingestion pipeline failed at a processing step",
+            severity="error",
+            ingestion_id=ingestion_id,
+            failed_step=failed_step,
+            error=error,
+            retry_count=retry_count,
+        ),
+    )
+
+
+async def emit_ingestion_dlq_routed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    ingestion_id: str,
+    retry_count: int,
+    max_retries: int,
+    dlq_topic: str,
+    last_error: str,
+    region: str | None = None,
+    user_id: str | None = "system",
+    memory_id: str | None = None,
+) -> None:
+    """Emit event when ingestion is moved to DLQ after max retries."""
+    await _emit_ingestion_lifecycle_event(
+        event_type="memory.ingestion.dlq.routed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="failure",
+        actor_type="system",
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_ingestion_payload(
+            description="Ingestion event moved to Dead Letter Queue after max retries exceeded",
+            severity="error",
+            ingestion_id=ingestion_id,
+            retry_count=retry_count,
+            max_retries=max_retries,
+            dlq_topic=dlq_topic,
+            last_error=last_error,
+        ),
+    )
+
+
+async def emit_ingestion_amendment_detected_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    ingestion_id: str,
+    document_id: str,
+    new_version: int,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit event when ingestion is identified as amendment flow."""
+    await _emit_ingestion_lifecycle_event(
+        event_type="memory.ingestion.amendment.detected",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="success",
+        actor_type="user",
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_ingestion_payload(
+            description="Ingestion identified as an amendment to an existing document",
+            severity="info",
+            ingestion_id=ingestion_id,
+            document_id=document_id,
+            new_version=new_version,
+        ),
+    )

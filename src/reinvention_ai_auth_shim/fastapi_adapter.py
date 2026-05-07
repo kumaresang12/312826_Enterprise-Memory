@@ -8,8 +8,7 @@ from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from starlette.middleware.base import BaseHTTPMiddleware
 from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
-    build_event_context,
-    emit_event,
+    emit_auth_token_failed_event,
 )
 
 from .decision_client import check_decision
@@ -61,34 +60,6 @@ def _derive_error_reason(exc: Exception) -> str:
     return "token_invalid"
 
 
-async def _emit_auth_token_failed_event(
-    *,
-    request: Request,
-    trace_id: str,
-    error_reason: str,
-) -> None:
-    """Emit auth failure event without impacting auth response flow."""
-    try:
-        await emit_event(
-            event_type="memory.auth.token.failed",
-            context=build_event_context(
-                request,
-                trace_id=trace_id,
-                status="failure",
-            ),
-            payload={
-                "description": "JWT/OAuth token validation failed",
-                "severity": "error",
-                "endpoint": request.url.path,
-                "error_reason": error_reason,
-                "trace_id": trace_id,
-            },
-            key=trace_id,
-        )
-    except Exception as emit_exc:  # noqa: BLE001
-        logger.warning("Failed to emit memory.auth.token.failed event: %s", emit_exc, exc_info=True)
-
-
 class AuthShimMiddleware(BaseHTTPMiddleware):
     def __init__(self, app, exempt_paths: Iterable[str] | None = None):
         super().__init__(app)
@@ -130,7 +101,7 @@ class AuthShimMiddleware(BaseHTTPMiddleware):
         except HTTPException as exc:
             return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
         except ValueError as exc:
-            await _emit_auth_token_failed_event(
+            await emit_auth_token_failed_event(
                 request=request,
                 trace_id=trace_id,
                 error_reason=_derive_error_reason(exc),

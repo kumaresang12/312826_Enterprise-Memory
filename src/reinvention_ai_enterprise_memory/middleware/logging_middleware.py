@@ -12,8 +12,8 @@ from fastapi import Request, Response
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.types import ASGIApp
 from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
-    build_event_context,
-    emit_event,
+    emit_api_request_received_event,
+    emit_api_response_sent_event,
     extract_tracking_headers,
 )
 
@@ -74,21 +74,10 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
             f"transaction_id={transaction_id or 'N/A'}"
         )
 
-        await emit_event(
-            event_type="memory.api.request.received",
-            context=build_event_context(
-                request,
-                trace_id=trace_id,
-                status="success",
-            ),
-            payload={
-                "description": "Incoming HTTP request received by the API",
-                "severity": "info",
-                "http_method": request.method,
-                "path": request.url.path,
-                "product_caller": product_caller,
-            },
-            key=trace_id,
+        await emit_api_request_received_event(
+            request=request,
+            trace_id=trace_id,
+            product_caller=product_caller,
         )
 
         # Process the request
@@ -98,23 +87,12 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
             # Calculate duration even for errors
             duration_ms = (time.time() - start_time) * 1000
 
-            await emit_event(
-                event_type="memory.api.response.sent",
-                context=build_event_context(
-                    request,
-                    trace_id=trace_id,
-                    status="failure",
-                ),
-                payload={
-                    "description": "HTTP response sent to the client",
-                    "severity": "info",
-                    "http_method": request.method,
-                    "path": request.url.path,
-                    "status_code": 500,
-                    "duration_ms": round(duration_ms),
-                    "product_caller": product_caller,
-                },
-                key=trace_id,
+            await emit_api_response_sent_event(
+                request=request,
+                trace_id=trace_id,
+                product_caller=product_caller,
+                status_code=500,
+                duration_ms=round(duration_ms),
             )
 
             # Log failed request
@@ -144,23 +122,12 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
             f"transaction_id={transaction_id or 'N/A'}",
         )
 
-        await emit_event(
-            event_type="memory.api.response.sent",
-            context=build_event_context(
-                request,
-                trace_id=trace_id,
-                status="success" if response.status_code < 400 else "failure",
-            ),
-            payload={
-                "description": "HTTP response sent to the client",
-                "severity": "info",
-                "http_method": request.method,
-                "path": request.url.path,
-                "status_code": response.status_code,
-                "duration_ms": round(duration_ms),
-                "product_caller": product_caller,
-            },
-            key=trace_id,
+        await emit_api_response_sent_event(
+            request=request,
+            trace_id=trace_id,
+            product_caller=product_caller,
+            status_code=response.status_code,
+            duration_ms=round(duration_ms),
         )
 
         return response

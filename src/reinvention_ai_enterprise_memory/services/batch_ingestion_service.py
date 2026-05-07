@@ -25,6 +25,12 @@ from ..models.ingestion import (
 )
 from ..repositories.ingestion_repository import IngestionRepository
 from .document_version_service import DocumentVersionService
+from ..utils.event_emitters import (
+    emit_ingestion_amendment_detected_event,
+    emit_kafka_event_published_event,
+    emit_kafka_publish_failed_event,
+    emit_minio_upload_completed_event,
+)
 
 try:
     import psutil
@@ -83,6 +89,7 @@ class BatchIngestionService:
         language: str,
         ingestion_id: str = None,
         trace_id: str = None,
+        transaction_id: str | None = None,
         source_id: str = None,
         document_ids: list[str] = None,
         metadata: dict[str, Any] = None,
@@ -215,6 +222,7 @@ class BatchIngestionService:
                     batch_version=batch_version,
                     source_id=source_id,
                     trace_id=trace_id,
+                    transaction_id=transaction_id,
                     litellm_proxy_url=litellm_proxy_url,
                     litellm_team_id=litellm_team_id,
                     litellm_team_key=litellm_team_key,
@@ -418,6 +426,30 @@ class BatchIngestionService:
                             kafka_published=True,
                         )
 
+            for published_event in kafka_summary.get("published_events", []):
+                await emit_kafka_event_published_event(
+                    tenant_id=published_event.get("tenant_id") or tenant_id,
+                    trace_id=published_event.get("trace_id") or trace_id,
+                    transaction_id=published_event.get("transaction_id") or transaction_id,
+                    ingestion_id=published_event.get("ingestion_id") or ingestion_id,
+                    kafka_topic=published_event.get("kafka_topic") or self.orchestrator.kafka_producer.topic,
+                    partition=int(published_event.get("partition", 0)),
+                    offset=int(published_event.get("offset", 0)),
+                    retry_count=int(published_event.get("retry_count", 0)),
+                )
+
+            for failed_event in kafka_summary.get("failed_events", []):
+                await emit_kafka_publish_failed_event(
+                    tenant_id=failed_event.get("tenant_id") or tenant_id,
+                    trace_id=failed_event.get("trace_id") or trace_id,
+                    transaction_id=failed_event.get("transaction_id") or transaction_id,
+                    ingestion_id=failed_event.get("ingestion_id") or ingestion_id,
+                    kafka_topic=failed_event.get("kafka_topic") or self.orchestrator.kafka_producer.topic,
+                    error=str(failed_event.get("error") or "Kafka publish failed"),
+                    fallback_mode=str(failed_event.get("fallback_mode") or "sync_processing"),
+                    retry_count=int(failed_event.get("retry_count", 0)),
+                )
+
         # Cache ingestion-level summary for status queries
         ingestion_cache_key = f"ingestion:{ingestion_id}"
         self.orchestrator.redis.set(
@@ -481,6 +513,7 @@ class BatchIngestionService:
         batch_version: int,
         source_id: str | None,
         trace_id: str | None,
+        transaction_id: str | None,
         litellm_proxy_url: str | None,
         litellm_team_id: str | None,
         litellm_team_key: str | None,
@@ -561,6 +594,15 @@ class BatchIngestionService:
             if not upload_success:
                 raise Exception("MinIO upload failed")
 
+            await emit_minio_upload_completed_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                ingestion_id=ingestion_id,
+                minio_path=minio_path,
+                file_size_bytes=file_size,
+            )
+
             presigned_url_info = None
             if should_generate_presigned_url:
                 try:
@@ -610,6 +652,16 @@ class BatchIngestionService:
             except Exception as ve_error:
                 raise Exception(f"Failed to prepare document version: {str(ve_error)}")
 
+            if document_id_for_amendment:
+                await emit_ingestion_amendment_detected_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    ingestion_id=ingestion_id,
+                    document_id=document_id,
+                    new_version=version,
+                )
+
             cache_key = f"document:{document_id}"
             self.orchestrator.redis.set(
                 cache_key,
@@ -655,6 +707,7 @@ class BatchIngestionService:
                 "timestamp": datetime.utcnow().isoformat(),
                 "status": "PENDING",
                 "retry_count": 0,
+                "transaction_id": transaction_id,
                 "presigned_url": presigned_url_info.url if presigned_url_info else None,
                 "presigned_url_expires_at": presigned_url_info.expires_at.isoformat()
                 if presigned_url_info

@@ -71,8 +71,8 @@ from src.reinvention_ai_enterprise_memory.utils.validation_dependencies import (
 from src.reinvention_ai_enterprise_memory.utils.validator import InputValidator
 from src.reinvention_ai_enterprise_memory.utils.query_normalizer import QueryNormalizer
 from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
-    build_event_context,
-    emit_event,
+    emit_ingestion_custom_event,
+    emit_tenant_config_not_found_event,
 )
 from src.reinvention_ai_enterprise_memory.utils.cache_metrics import (
     get_cache_metrics_tracker,
@@ -218,31 +218,46 @@ async def _emit_tenant_config_not_found_event(
     transaction_id: str | None = None,
 ) -> None:
     """Emit tenant-config-not-found event without impacting API flow."""
-    try:
-        await emit_event(
-            event_type="memory.tenant.config.not_found",
-            context=build_event_context(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                run_id=transaction_id,
-                actor_type="user",
-                status="failure",
-                source="enterprise-memory-api",
-            ),
-            payload={
-                "description": "No tenant configuration found for given tenant_id and classification_context",
-                "severity": "error",
-                "classification_context": classification_context,
-                "language": language,
-            },
-            key=trace_id,
-        )
-    except Exception as emit_error:  # noqa: BLE001
-        logger.warning(
-            "Failed to emit memory.tenant.config.not_found event: %s",
-            emit_error,
-            exc_info=True,
-        )
+    await emit_tenant_config_not_found_event(
+        tenant_id=tenant_id,
+        classification_context=classification_context,
+        language=language,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+    )
+
+
+def _normalize_rejection_reason(rejected: dict) -> str:
+    """Map rejection text into stable reason codes for event payloads."""
+    reason = str(rejected.get("reason", "")).lower()
+    if rejected.get("source_zip"):
+        return "zip_issue"
+    if "exceeds" in reason and "size" in reason:
+        return "size_exceeded"
+    if "file type" in reason or "extension" in reason or "format" in reason:
+        return "unsupported_file_format"
+    return "validation_rejected"
+
+
+async def _emit_ingestion_event(
+    *,
+    event_type: str,
+    tenant_id: str,
+    trace_id: str,
+    transaction_id: str | None,
+    status: str,
+    payload: dict,
+) -> None:
+    """Emit ingestion events using shared reusable event emitter helpers."""
+    await emit_ingestion_custom_event(
+        event_type=event_type,
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status=status,
+        payload=payload,
+        actor_type="user",
+    )
 
 
 @app.post("/v1/ingestions", response_model=IngestionResponse)
@@ -329,6 +344,24 @@ async def create_ingestion(
         product_caller = headers.get("product_caller")
         transaction_id = headers.get("transaction_id")
 
+        original_file_count = len(files or [])
+        await _emit_ingestion_event(
+            event_type="memory.ingestion.request.received",
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            status="success",
+            payload={
+                "description": "Document upload request received at ingestion endpoint",
+                "severity": "info",
+                "classification_context": classification_context,
+                "language": language,
+                "file_count": original_file_count,
+                "transaction_id": transaction_id,
+                "product_caller": product_caller,
+            },
+        )
+
         if ingestion_id:
             ingestion_id = InputValidator.validate_ingestion_id(ingestion_id)
 
@@ -391,8 +424,32 @@ async def create_ingestion(
                 InputValidator.validate_ingestion_id(doc_id)
 
         # === EXPENSIVE ZIP EXPANSION (now safe, request shape is validated) ===
+        zip_upload_filenames = [
+            upload.filename
+            for upload in files
+            if upload.filename and ZipIngestion.is_zip_file(upload.filename, upload.content_type)
+        ]
+        non_zip_upload_count = len(files) - len(zip_upload_filenames)
+
         zip_ingestion = ZipIngestion()
         files, rejected_files = await zip_ingestion.expand_and_validate_uploads(files)
+
+        if zip_upload_filenames:
+            extracted_file_count = max(0, len(files) - non_zip_upload_count)
+            for zip_filename in zip_upload_filenames:
+                await _emit_ingestion_event(
+                    event_type="memory.ingestion.zip.extracted",
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    status="success",
+                    payload={
+                        "description": "ZIP file extracted and contents validated",
+                        "severity": "info",
+                        "zip_filename": zip_filename,
+                        "extracted_file_count": extracted_file_count,
+                    },
+                )
 
         if len(files) > InputValidator.MAX_FILES_PER_REQUEST:
             raise HTTPException(
@@ -423,6 +480,21 @@ async def create_ingestion(
                 rejected_name = str(rejected.get("filename") or rejected.get("source_zip") or "unknown")
                 actual_size = rejected.get("actual_size_bytes")
                 rejected_size = actual_size if isinstance(actual_size, int) else 0
+
+                await _emit_ingestion_event(
+                    event_type="memory.ingestion.file.rejected",
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    status="failure",
+                    payload={
+                        "description": _standardize_rejection_reason(rejected),
+                        "severity": "warning",
+                        "filename": rejected_name,
+                        "file_size_bytes": rejected_size,
+                        "rejection_reason": _normalize_rejection_reason(rejected),
+                    },
+                )
 
                 rejected_document_entries.append(
                     DocumentInfo(
@@ -615,6 +687,7 @@ async def create_ingestion(
                 files=files,
                 ingestion_id=ingestion_id,
                 trace_id=trace_id,
+                transaction_id=transaction_id,
                 source_id=source_id,
                 document_ids=document_id_list if document_id_list else None,
                 litellm_proxy_url=litellm_proxy_url,

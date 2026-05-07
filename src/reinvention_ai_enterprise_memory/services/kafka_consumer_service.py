@@ -16,16 +16,36 @@ import logging
 import os
 import signal
 import sys
+import time
 from datetime import datetime
 from typing import Any
 
 from kafka import KafkaConsumer
 from kafka.errors import KafkaError
+from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
+    emit_chunking_completed_event,
+    emit_document_parsing_completed_event,
+    emit_document_parsing_failed_event,
+    emit_embedding_completed_event,
+    emit_embedding_failed_event,
+    emit_ingestion_completed_event,
+    emit_ingestion_dlq_routed_event,
+    emit_ingestion_failed_event,
+    emit_kafka_event_consumed_event,
+)
 
 # Add project root to Python path
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../")))
 
 logger = logging.getLogger(__name__)
+
+
+def _extract_file_format(filename: str | None) -> str:
+    """Extract lowercase extension without dot; return unknown for missing extension."""
+    if not filename:
+        return "unknown"
+    _, ext = os.path.splitext(filename)
+    return ext.lower().lstrip(".") or "unknown"
 
 
 class KafkaConsumerService:
@@ -152,6 +172,11 @@ class KafkaConsumerService:
         minio_path = event.get("minio_path")
         filename = event.get("filename")
         source_id = event.get("source_id")  # Project ID for collection routing
+        trace_id = event.get("trace_id")
+        transaction_id = event.get("transaction_id")
+        file_format = _extract_file_format(filename)
+        retry_count = int(event.get("retry_count", 0) or 0)
+        failed_step = "validation"
 
         # Tenant credentials from event (CRITICAL)
         litellm_proxy_url = event.get("litellm_proxy_url")
@@ -180,6 +205,7 @@ class KafkaConsumerService:
             )
 
             # Validate tenant credentials
+            failed_step = "tenant_credentials_validation"
             if not all([litellm_proxy_url, litellm_team_id, litellm_team_key]):
                 raise ValueError(
                     f"Missing tenant credentials: proxy={bool(litellm_proxy_url)}, "
@@ -187,6 +213,7 @@ class KafkaConsumerService:
                 )
 
             # Step 1: Keep status as PENDING while work is in-flight
+            failed_step = "status_update_pending"
             await self.repository.update_ingestion_status_simple(
                 ingestion_id=ingestion_id,
                 document_id=document_id or ingestion_id,
@@ -198,6 +225,7 @@ class KafkaConsumerService:
             logger.info("   Status updated: PENDING")
 
             # Step 2: Download document from MinIO (non-blocking)
+            failed_step = "minio_download"
             logger.info(f"   Downloading from MinIO: {minio_path}")
             bucket = os.getenv("MINIO_BUCKET_DOCUMENTS", "enterprise-memory-documents")
             file_stream = await asyncio.to_thread(
@@ -211,16 +239,47 @@ class KafkaConsumerService:
             logger.info(f"   Downloaded: {len(file_content)} bytes")
 
             # Step 3: Parse and chunk document using ETL processor (non-blocking)
+            failed_step = "document_parsing"
             logger.info(f"Processing document with strategy: {chunking_strategy}")
 
             from src.reinvention_ai_enterprise_memory.core.processors import ETLProcessor
 
             etl_processor = ETLProcessor()
-            chunks = await asyncio.to_thread(
-                etl_processor.process_document,
-                file_content=file_content,
-                filename=filename,
-                chunking_strategy=chunking_strategy,
+            try:
+                chunks = await asyncio.to_thread(
+                    etl_processor.process_document,
+                    file_content=file_content,
+                    filename=filename,
+                    chunking_strategy=chunking_strategy,
+                )
+            except Exception as parsing_error:
+                await emit_document_parsing_failed_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    ingestion_id=ingestion_id,
+                    filename=filename or "unknown",
+                    file_format=file_format,
+                    error=f"{type(parsing_error).__name__}: {parsing_error}",
+                )
+                raise
+
+            extracted_char_count = sum(len(str(chunk.get("chunk_text", ""))) for chunk in chunks)
+            page_numbers = {
+                chunk.get("page_number")
+                for chunk in chunks
+                if chunk.get("page_number") is not None
+            }
+            page_count = len(page_numbers) if page_numbers else 0
+
+            await emit_document_parsing_completed_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                ingestion_id=ingestion_id,
+                file_format=file_format,
+                page_count=page_count,
+                char_count=extracted_char_count,
             )
 
             if not chunks:
@@ -239,7 +298,17 @@ class KafkaConsumerService:
 
             logger.info(f"   Created {len(chunks)} chunks")
 
+            await emit_chunking_completed_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                ingestion_id=ingestion_id,
+                chunking_strategy=chunking_strategy,
+                chunk_count=len(chunks),
+            )
+
             # Step 4: Generate embeddings using tenant credentials (CRITICAL FIX)
+            failed_step = "embedding_generation"
             logger.info(f"   Generating embeddings with model: {embedding_model}")
             logger.info(f"   Using team credentials - team_id: {litellm_team_id}")
 
@@ -258,16 +327,51 @@ class KafkaConsumerService:
             )
 
             chunk_texts = [chunk["chunk_text"] for chunk in chunks]
-            embeddings = await asyncio.to_thread(
-                embedding_service.generate_embeddings, texts=chunk_texts
-            )
+            embedding_start = time.perf_counter()
+            try:
+                embeddings = await asyncio.to_thread(
+                    embedding_service.generate_embeddings, texts=chunk_texts
+                )
+            except Exception as embedding_error:
+                await emit_embedding_failed_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    ingestion_id=ingestion_id,
+                    embedding_model=embedding_model,
+                    error=f"{type(embedding_error).__name__}: {embedding_error}",
+                )
+                raise
+
+            embedding_latency_ms = int((time.perf_counter() - embedding_start) * 1000)
 
             if not embeddings or len(embeddings) != len(chunks):
+                await emit_embedding_failed_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    ingestion_id=ingestion_id,
+                    embedding_model=embedding_model,
+                    error=(
+                        f"Embedding generation failed: expected {len(chunks)} "
+                        f"but got {len(embeddings) if embeddings else 0}"
+                    ),
+                )
                 raise Exception(
                     f"Embedding generation failed: expected {len(chunks)} but got {len(embeddings)}"
                 )
 
             logger.info(f"   Generated {len(embeddings)} embeddings")
+
+            await emit_embedding_completed_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                ingestion_id=ingestion_id,
+                chunk_count=len(chunks),
+                embedding_model=embedding_model,
+                latency_ms=embedding_latency_ms,
+            )
 
             # Step 5: Attach embeddings to chunks and add metadata
             for chunk, embedding in zip(chunks, embeddings, strict=True):
@@ -275,6 +379,7 @@ class KafkaConsumerService:
                 chunk["topic_id"] = 0
 
             # Step 6: Store embeddings in Milvus (CRITICAL FIX - actually store!)
+            failed_step = "vector_store_write"
             logger.info(f"   Storing {len(chunks)} chunks with embeddings in Milvus...")
 
             from src.reinvention_ai_enterprise_memory.core.vectorstores import VectorStoreFactory
@@ -312,6 +417,7 @@ class KafkaConsumerService:
 
             # Step 7: Update status to COMPLETED
             # Use document_id if available (batch), otherwise ingestion_id (single file)
+            failed_step = "status_update_completed"
             status_id = document_id if document_id else ingestion_id
 
             await self.repository.update_ingestion_status_simple(
@@ -362,6 +468,19 @@ class KafkaConsumerService:
                     )
 
             processing_time = (datetime.utcnow() - start_time).total_seconds()
+            total_latency_ms = int(processing_time * 1000)
+
+            await emit_ingestion_completed_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                ingestion_id=ingestion_id,
+                chunk_count=len(chunks),
+                total_latency_ms=total_latency_ms,
+                classification_context=classification_context,
+                language=language,
+            )
+
             logger.info(
                 f"   [{self.consumer_id}] Completed: {ingestion_id} "
                 f"({processing_time:.2f}s, {len(chunks)} chunks, {len(embeddings)} vectors STORED IN MILVUS)"
@@ -371,6 +490,17 @@ class KafkaConsumerService:
         except Exception as e:
             logger.error(
                 f"[{self.consumer_id}] Error processing {ingestion_id}: {e}", exc_info=True
+            )
+            event["last_error"] = f"{type(e).__name__}: {e}"
+
+            await emit_ingestion_failed_event(
+                tenant_id=tenant_id or "unknown-tenant",
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                ingestion_id=ingestion_id or "unknown-ingestion",
+                failed_step=failed_step,
+                error=event["last_error"],
+                retry_count=retry_count,
             )
 
             # Update status to FAILED
@@ -389,7 +519,14 @@ class KafkaConsumerService:
 
             return False
 
-    async def process_with_retry(self, event: dict[str, Any]) -> bool:
+    async def process_with_retry(
+        self,
+        event: dict[str, Any],
+        *,
+        topic: str | None = None,
+        partition: int | None = None,
+        offset: int | None = None,
+    ) -> bool:
         """
         Process event with retry logic and DLQ routing
 
@@ -401,6 +538,25 @@ class KafkaConsumerService:
         """
         ingestion_id = event.get("ingestion_id")
         retry_count = event.get("retry_count", 0)
+
+        try:
+            await emit_kafka_event_consumed_event(
+                tenant_id=event.get("tenant_id") or "unknown-tenant",
+                trace_id=event.get("trace_id"),
+                transaction_id=event.get("transaction_id"),
+                ingestion_id=ingestion_id or "unknown-ingestion",
+                kafka_topic=topic or self.topic,
+                consumer_group=self.consumer_group,
+                retry_count=int(retry_count or 0),
+                partition=partition,
+                offset=offset,
+            )
+        except Exception as emit_error:
+            logger.warning(
+                "Failed to emit memory.ingestion.kafka.event.consumed for ingestion_id=%s: %s",
+                ingestion_id,
+                emit_error,
+            )
 
         # Process event
         success = await self.process_event(event)
@@ -456,6 +612,21 @@ class KafkaConsumerService:
                 event=event,
                 error_message=f"Failed after {retry_count} retries (max: {self.max_retries})"
             )
+
+            await emit_ingestion_dlq_routed_event(
+                tenant_id=event.get("tenant_id") or "unknown-tenant",
+                trace_id=event.get("trace_id"),
+                transaction_id=event.get("transaction_id"),
+                ingestion_id=ingestion_id or "unknown-ingestion",
+                retry_count=int(retry_count),
+                max_retries=int(self.max_retries),
+                dlq_topic=self.dlq_topic,
+                last_error=str(
+                    event.get("last_error")
+                    or f"Failed after {retry_count} retries (max: {self.max_retries})"
+                ),
+            )
+
             # Return True to mark as "handled" and commit offset
             # Event is now in DLQ and should not be re-polled
             return True
@@ -498,7 +669,14 @@ class KafkaConsumerService:
 
                         for message in messages:
                             event = message.value
-                            task = asyncio.create_task(self.process_with_retry(event))
+                            task = asyncio.create_task(
+                                self.process_with_retry(
+                                    event,
+                                    topic=topic_partition.topic,
+                                    partition=topic_partition.partition,
+                                    offset=message.offset,
+                                )
+                            )
                             tasks.append((task, event.get("ingestion_id")))
 
                     # Wait for all tasks to complete
