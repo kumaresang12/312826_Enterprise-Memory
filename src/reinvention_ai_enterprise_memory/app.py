@@ -70,6 +70,10 @@ from src.reinvention_ai_enterprise_memory.utils.validation_dependencies import (
 )
 from src.reinvention_ai_enterprise_memory.utils.validator import InputValidator
 from src.reinvention_ai_enterprise_memory.utils.query_normalizer import QueryNormalizer
+from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
+    build_event_context,
+    emit_event,
+)
 from src.reinvention_ai_enterprise_memory.utils.cache_metrics import (
     get_cache_metrics_tracker,
     CacheTimer,
@@ -205,6 +209,42 @@ def _validate_no_duplicate_document_ids(document_ids: list[str], source_field: s
         )
 
 
+async def _emit_tenant_config_not_found_event(
+    *,
+    tenant_id: str,
+    classification_context: str,
+    language: str,
+    trace_id: str,
+    transaction_id: str | None = None,
+) -> None:
+    """Emit tenant-config-not-found event without impacting API flow."""
+    try:
+        await emit_event(
+            event_type="memory.tenant.config.not_found",
+            context=build_event_context(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                run_id=transaction_id,
+                actor_type="user",
+                status="failure",
+                source="enterprise-memory-api",
+            ),
+            payload={
+                "description": "No tenant configuration found for given tenant_id and classification_context",
+                "severity": "error",
+                "classification_context": classification_context,
+                "language": language,
+            },
+            key=trace_id,
+        )
+    except Exception as emit_error:  # noqa: BLE001
+        logger.warning(
+            "Failed to emit memory.tenant.config.not_found event: %s",
+            emit_error,
+            exc_info=True,
+        )
+
+
 @app.post("/v1/ingestions", response_model=IngestionResponse)
 async def create_ingestion(
     background_tasks: BackgroundTasks,
@@ -281,6 +321,7 @@ async def create_ingestion(
             - Total count of successful/failed uploads to MinIO
     """
     try:
+        tenant_config_not_found_emitted = False
         tenant_id = headers["tenant_id"]
         classification_context = headers["classification_context"]
         language = headers["language"]
@@ -511,6 +552,14 @@ async def create_ingestion(
 
             if not tenant_config:
                 logger.error(f"Tenant config not found for {tenant_id}/{classification_context}")
+                await _emit_tenant_config_not_found_event(
+                    tenant_id=tenant_id,
+                    classification_context=classification_context,
+                    language=language,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                )
+                tenant_config_not_found_emitted = True
                 raise HTTPException(
                     status_code=404,
                     detail=f"Tenant configuration not found for {tenant_id}/{classification_context}. Please configure tenant settings in database before ingestion.",
@@ -605,7 +654,19 @@ async def create_ingestion(
             raise HTTPException(status_code=500, detail=f"Internal server error: {e!s}")
         finally:
             batch_service.close()
-    except HTTPException:
+    except HTTPException as he:
+        if (
+            not tenant_config_not_found_emitted
+            and he.status_code == 404
+            and "Tenant configuration not found" in str(he.detail)
+        ):
+            await _emit_tenant_config_not_found_event(
+                tenant_id=headers.get("tenant_id", "unknown-tenant"),
+                classification_context=headers.get("classification_context", "unknown"),
+                language=headers.get("language", "unknown"),
+                trace_id=headers.get("trace_id") or str(uuid.uuid4()),
+                transaction_id=headers.get("transaction_id"),
+            )
         raise
     except Exception as e:
         logger.error(f"Error in create_ingestion: {e!s}", exc_info=True)
@@ -727,6 +788,7 @@ async def retrieve_documents(
         The LLM model is configured per tenant in tenant_config.model_name field.
     """
     try:
+        tenant_config_not_found_emitted = False
         # Extract and validate headers
         tenant_id = headers["tenant_id"]
         classification_context = headers["classification_context"]
@@ -875,6 +937,14 @@ async def retrieve_documents(
             tenant_config = tenant_repo.get_tenant_config(tenant_id, classification_context)
             if not tenant_config:
                 logger.error(f"Tenant config not found for {tenant_id}/{classification_context}")
+                await _emit_tenant_config_not_found_event(
+                    tenant_id=tenant_id,
+                    classification_context=classification_context,
+                    language=language,
+                    trace_id=trace_id,
+                    transaction_id=headers.get("transaction_id"),
+                )
+                tenant_config_not_found_emitted = True
                 raise HTTPException(
                     status_code=404,
                     detail=f"Tenant configuration not found for {tenant_id}/{classification_context}. Please configure tenant settings in database.",
@@ -1444,6 +1514,20 @@ async def retrieve_documents(
             },
         )
 
+    except HTTPException as he:
+        if (
+            not tenant_config_not_found_emitted
+            and he.status_code == 404
+            and "Tenant configuration not found" in str(he.detail)
+        ):
+            await _emit_tenant_config_not_found_event(
+                tenant_id=headers.get("tenant_id", "unknown-tenant"),
+                classification_context=headers.get("classification_context", "unknown"),
+                language=headers.get("language", "unknown"),
+                trace_id=headers.get("trace_id") or str(uuid.uuid4()),
+                transaction_id=headers.get("transaction_id"),
+            )
+        raise
     except Exception as e:
         logger.error(f"Error in retrieve_documents: {e!s}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))
@@ -1535,6 +1619,13 @@ async def initialize_project(
         error_msg = str(ve)
         # Distinguish FK / tenant-not-found errors (422) from duplicate project errors (409)
         if "does not exist in em_tenant_configs" in error_msg:
+            await _emit_tenant_config_not_found_event(
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                trace_id=trace_id or str(uuid.uuid4()),
+                transaction_id=x_transaction_id,
+            )
             logger.error(f"FK violation in project init: {error_msg}")
             raise HTTPException(status_code=422, detail=error_msg)
         logger.error(f"Duplicate project error in project init: {error_msg}")

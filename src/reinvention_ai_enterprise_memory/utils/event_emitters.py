@@ -40,20 +40,27 @@ def extract_bearer_token(request: Request) -> str | None:
 
 
 def build_event_context(
-    request: Request,
+    request: Request | None = None,
     *,
-    trace_id: str,
-    status: str,
+    trace_id: str | None = None,
+    status: str | None = None,
     actor_type: str = "user",
     source: str = "enterprise-memory-api",
+    tenant_id: str | None = None,
+    region: str | None = None,
+    user_id: str | None = None,
+    run_id: str | None = None,
 ) -> EventContext:
-    """Build a default EventContext from request headers."""
-    tenant_id = request.headers.get("tenant-id")
-    region = request.headers.get("region") or request.headers.get("x-region")
-    user_id = request.headers.get("x-user-id") or request.headers.get("user-id")
-    transaction_id = request.headers.get("x-transactionid") or request.headers.get(
-        "x-transaction-id"
-    )
+    """Build a default EventContext from request headers or explicit values."""
+    jwt_token = None
+    if request is not None:
+        tenant_id = tenant_id or request.headers.get("tenant-id")
+        region = region or request.headers.get("region") or request.headers.get("x-region")
+        user_id = user_id or request.headers.get("x-user-id") or request.headers.get("user-id")
+        run_id = run_id or request.headers.get("x-transactionid") or request.headers.get(
+            "x-transaction-id"
+        )
+        jwt_token = extract_bearer_token(request)
 
     return EventContext(
         tenant_id=tenant_id,
@@ -61,11 +68,11 @@ def build_event_context(
         user_id=user_id,
         memory_id=None,
         trace_id=trace_id,
-        run_id=transaction_id,
+        run_id=run_id,
         actor_type=actor_type,
         status=status,
         source=source,
-        jwt_token=extract_bearer_token(request),
+        jwt_token=jwt_token,
     )
 
 

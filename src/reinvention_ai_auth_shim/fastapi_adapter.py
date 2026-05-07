@@ -1,11 +1,16 @@
 import logging
 import os
+import uuid
 from typing import Iterable
 
 from fastapi import Depends, HTTPException, Request, status
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from starlette.middleware.base import BaseHTTPMiddleware
+from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
+    build_event_context,
+    emit_event,
+)
 
 from .decision_client import check_decision
 from .jwt_validator import validate_token
@@ -48,6 +53,42 @@ def _authenticate_token(token: str) -> TokenClaims:
     return token_claims
 
 
+def _derive_error_reason(exc: Exception) -> str:
+    """Map auth validation exceptions to stable error reason codes."""
+    message = str(exc).lower()
+    if "expired" in message:
+        return "token_expired"
+    return "token_invalid"
+
+
+async def _emit_auth_token_failed_event(
+    *,
+    request: Request,
+    trace_id: str,
+    error_reason: str,
+) -> None:
+    """Emit auth failure event without impacting auth response flow."""
+    try:
+        await emit_event(
+            event_type="memory.auth.token.failed",
+            context=build_event_context(
+                request,
+                trace_id=trace_id,
+                status="failure",
+            ),
+            payload={
+                "description": "JWT/OAuth token validation failed",
+                "severity": "error",
+                "endpoint": request.url.path,
+                "error_reason": error_reason,
+                "trace_id": trace_id,
+            },
+            key=trace_id,
+        )
+    except Exception as emit_exc:  # noqa: BLE001
+        logger.warning("Failed to emit memory.auth.token.failed event: %s", emit_exc, exc_info=True)
+
+
 class AuthShimMiddleware(BaseHTTPMiddleware):
     def __init__(self, app, exempt_paths: Iterable[str] | None = None):
         super().__init__(app)
@@ -78,11 +119,22 @@ class AuthShimMiddleware(BaseHTTPMiddleware):
                 headers={"WWW-Authenticate": "Bearer"},
             )
 
+        trace_id = (
+            request.headers.get("trace-id")
+            or request.headers.get("x-trace-id")
+            or str(uuid.uuid4())
+        )
+
         try:
             request.state.token_claims = _authenticate_token(token)
         except HTTPException as exc:
             return JSONResponse(status_code=exc.status_code, content={"detail": exc.detail})
         except ValueError as exc:
+            await _emit_auth_token_failed_event(
+                request=request,
+                trace_id=trace_id,
+                error_reason=_derive_error_reason(exc),
+            )
             logger.exception("Token validation failed in AuthShimMiddleware")
             return JSONResponse(
                 status_code=status.HTTP_401_UNAUTHORIZED,
