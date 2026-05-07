@@ -97,6 +97,7 @@ app = FastAPI(
 
 # Add SHIM middleware first so CORS remains outermost and can decorate
 # early 401/403 responses with CORS headers.
+
 app.add_middleware(AuthShimMiddleware)
 
 # Add CORS middleware to allow frontend requests
@@ -427,15 +428,34 @@ async def create_ingestion(
             missing_in_mapping = uploaded_filenames - mapped_filenames
             extra_in_mapping = mapped_filenames - uploaded_filenames
             if missing_in_mapping:
-                raise HTTPException(
-                    status_code=400,
-                    detail=f"Files missing from document_list: {list(missing_in_mapping)}"
-                )
+                logger.warning(f"Files missing from document_list mapping: {list(missing_in_mapping)}")
             if extra_in_mapping:
-                raise HTTPException(
-                    status_code=400,
-                    detail=f"document_list contains filenames not in upload: {list(extra_in_mapping)}"
+                logger.warning(f"document_list contains filenames not in upload: {list(extra_in_mapping)}")
+
+            matched_files = []
+            skipped_files = []
+            for upload_file in files:
+                if upload_file.filename in mapping_dict_for_validation:
+                    matched_files.append(upload_file)
+                else:
+                    skipped_files.append(upload_file)
+
+            for skipped_file in skipped_files:
+                rejected_document_entries.append(
+                    DocumentInfo(
+                        document_id=str(uuid.uuid4()),
+                        filename=skipped_file.filename,
+                        file_size=0,
+                        status=IngestionStatus.FAILED,
+                        version=0,
+                        is_latest=False,
+                        minio_path="",
+                        kafka_published=False,
+                        error_message="File missing from document_list mapping",
+                    )
                 )
+
+            files = matched_files
             document_id_list = [mapping_dict_for_validation.get(f.filename) for f in files]
             _validate_no_duplicate_document_ids(
                 [doc_id for doc_id in document_id_list if doc_id is not None],
