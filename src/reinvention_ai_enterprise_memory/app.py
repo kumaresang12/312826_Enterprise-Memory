@@ -72,6 +72,12 @@ from src.reinvention_ai_enterprise_memory.utils.validator import InputValidator
 from src.reinvention_ai_enterprise_memory.utils.query_normalizer import QueryNormalizer
 from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
     emit_ingestion_custom_event,
+    emit_retrieval_cache_hit_event,
+    emit_retrieval_cache_miss_event,
+    emit_retrieval_deduplication_completed_event,
+    emit_retrieval_llm_summary_generated_event,
+    emit_retrieval_reranking_executed_event,
+    emit_retrieval_vector_search_executed_event,
     emit_tenant_config_not_found_event,
 )
 from src.reinvention_ai_enterprise_memory.utils.cache_metrics import (
@@ -867,11 +873,14 @@ async def retrieve_documents(
         classification_context = headers["classification_context"]
         language = headers["language"]
         trace_id = headers.get("trace_id") or str(uuid.uuid4())
+        product_caller = headers.get("product_caller")
+        transaction_id = headers.get("transaction_id")
 
         # Validate request parameters
         search_query = InputValidator.validate_search_query(request.search_query)
 
         normalized_query = QueryNormalizer.normalize_query(search_query)
+        query_hash = f"sha256:{hashlib.sha256(normalized_query.encode('utf-8')).hexdigest()}"
         logger.info(
             f"Query normalization - Original: '{search_query[:50]}...' -> "
             f"Normalized: '{normalized_query[:50]}...' (length: {len(search_query)} -> {len(normalized_query)})"
@@ -1070,6 +1079,26 @@ async def retrieve_documents(
 
         effective_top_k = request.chunk_limit if request.chunk_limit is not None else default_top_k
         candidate_k = max(effective_top_k, int(round(effective_top_k * multiplication_factor)))
+
+        await emit_ingestion_custom_event(
+            event_type="memory.retrieval.request.received",
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            status="success",
+            actor_type="user",
+            payload={
+                "description": "Search/retrieval request received at retrieval endpoint",
+                "severity": "info",
+                "query_hash": query_hash,
+                "classification_context": classification_context,
+                "language": language,
+                "retrieval_method": retrieval_method,
+                "top_k": effective_top_k,
+                "transaction_id": transaction_id,
+                "product_caller": product_caller,
+            },
+        )
 
         similarity_threshold = (
             request.filter_criteria.similarity_percentage / 100.0
@@ -1315,6 +1344,15 @@ async def retrieve_documents(
         
         if cached_results is not None:
             logger.info(f"Cache hit for query: {request.search_query[:50]}...")
+
+            await emit_retrieval_cache_hit_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                query_hash=query_hash,
+                cache_latency_ms=round(cache_lookup_timer.elapsed_ms),
+                user_id=authorization.user_id,
+            )
             
             cached_chunks = [ChunkResult(**chunk_data) for chunk_data in cached_results]
             
@@ -1327,12 +1365,23 @@ async def retrieve_documents(
             result_chunks = cached_chunks[:effective_top_k]
             
             answer_service = LLMAnswerService()
-            llm_answer = answer_service.generate_answer(
-                llm_service=embedding_service,
-                llm_model_name=llm_model,
-                query=search_query,
-                chunks=result_chunks,
-                total_results=total_results,
+            with CacheTimer() as llm_summary_timer:
+                llm_answer = answer_service.generate_answer(
+                    llm_service=embedding_service,
+                    llm_model_name=llm_model,
+                    query=search_query,
+                    chunks=result_chunks,
+                    total_results=total_results,
+                )
+
+            await emit_retrieval_llm_summary_generated_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                chunk_count=len(result_chunks),
+                llm_model=llm_model,
+                latency_ms=round(llm_summary_timer.elapsed_ms),
+                user_id=authorization.user_id,
             )
 
             # Keep retrieval activity timestamps fresh for purge eligibility.
@@ -1405,6 +1454,14 @@ async def retrieve_documents(
                 )
         
         logger.info(f"Cache miss - performing Milvus retrieval for query: {request.search_query[:50]}...")
+
+        await emit_retrieval_cache_miss_event(
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            query_hash=query_hash,
+            user_id=authorization.user_id,
+        )
         
         # Time the retrieval operation
         with CacheTimer() as retrieval_timer:
@@ -1443,6 +1500,18 @@ async def retrieve_documents(
                 )
 
             initial_chunk_results = [build_chunk_result(row, score_key=score_key) for row in candidates_scored]
+
+        await emit_retrieval_vector_search_executed_event(
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            collection_name=collection_name,
+            retrieval_method=retrieval_method,
+            top_k=effective_top_k,
+            result_count=len(initial_chunk_results),
+            latency_ms=round(retrieval_timer.elapsed_ms),
+            user_id=authorization.user_id,
+        )
         
         # Apply hybrid deduplication (exact + semantic) to remove duplicate chunks
         original_chunk_count = len(initial_chunk_results)
@@ -1461,6 +1530,16 @@ async def retrieve_documents(
             f"{len(initial_chunk_results)} chunks "
             f"({total_removed} total duplicates removed)"
         )
+
+        await emit_retrieval_deduplication_completed_event(
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            input_chunk_count=original_chunk_count,
+            output_chunk_count=len(initial_chunk_results),
+            removed_count=total_removed,
+            user_id=authorization.user_id,
+        )
         
         # Record cache miss with latencies
         metrics_tracker.record_cache_miss(
@@ -1477,18 +1556,29 @@ async def retrieve_documents(
                 "Before reranking - candidate pool: %s",
                 [chunk.chunk_id for chunk in candidate_pool],
             )
-            reranked_candidates = rerank_service.rerank_chunks(
-                llm_service=embedding_service,
-                llm_model_name=llm_model,
-                query=search_query,  # Use original query for reranking (better semantic understanding)
-                chunks=candidate_pool,
-                top_k=len(candidate_pool),
-            )
+            with CacheTimer() as reranking_timer:
+                reranked_candidates = rerank_service.rerank_chunks(
+                    llm_service=embedding_service,
+                    llm_model_name=llm_model,
+                    query=search_query,  # Use original query for reranking (better semantic understanding)
+                    chunks=candidate_pool,
+                    top_k=len(candidate_pool),
+                )
             # Store reranked results for caching
             results_to_cache = reranked_candidates
             final_chunks = reranked_candidates[:effective_top_k]
             logger.info(
                 "After reranking - final chunks: %s", [chunk.chunk_id for chunk in final_chunks]
+            )
+
+            await emit_retrieval_reranking_executed_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                input_chunk_count=len(candidate_pool),
+                output_chunk_count=len(final_chunks),
+                latency_ms=round(reranking_timer.elapsed_ms),
+                user_id=authorization.user_id,
             )
         else:
             # Store non-reranked results for caching
@@ -1502,12 +1592,23 @@ async def retrieve_documents(
 
         total_results = len(initial_chunk_results)
         answer_service = LLMAnswerService()
-        llm_answer = answer_service.generate_answer(
-            llm_service=embedding_service,
-            llm_model_name=llm_model,
-            query=search_query,  # Use original query for LLM answer generation (better context)
-            chunks=final_chunks,
-            total_results=total_results,
+        with CacheTimer() as llm_summary_timer:
+            llm_answer = answer_service.generate_answer(
+                llm_service=embedding_service,
+                llm_model_name=llm_model,
+                query=search_query,  # Use original query for LLM answer generation (better context)
+                chunks=final_chunks,
+                total_results=total_results,
+            )
+
+        await emit_retrieval_llm_summary_generated_event(
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            chunk_count=len(final_chunks),
+            llm_model=llm_model,
+            latency_ms=round(llm_summary_timer.elapsed_ms),
+            user_id=authorization.user_id,
         )
 
         # Method One two-phase SA selection (Phase 2)

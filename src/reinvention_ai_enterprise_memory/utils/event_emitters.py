@@ -768,3 +768,220 @@ async def emit_ingestion_amendment_detected_event(
             new_version=new_version,
         ),
     )
+
+
+async def emit_retrieval_custom_event(
+    *,
+    event_type: str,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    payload: dict[str, Any],
+    status: str = "success",
+    actor_type: str = "user",
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+    key: str | None = None,
+) -> None:
+    """Emit retrieval-scoped event using shared context and guarded event emission."""
+    await emit_event(
+        event_type=event_type,
+        context=build_event_context(
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            run_id=transaction_id,
+            actor_type=actor_type,
+            status=status,
+            source="enterprise-memory-api",
+            region=region,
+            user_id=user_id,
+            memory_id=memory_id,
+        ),
+        payload=payload,
+        key=key or trace_id or transaction_id or "retrieval",
+    )
+
+
+async def emit_retrieval_cache_hit_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    query_hash: str,
+    cache_latency_ms: int,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit retrieval cache hit event."""
+    await emit_retrieval_custom_event(
+        event_type="memory.retrieval.cache.hit",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="Redis cache returned results for query, skipping Milvus search",
+            severity="info",
+            query_hash=query_hash,
+            cache_latency_ms=cache_latency_ms,
+        ),
+    )
+
+
+async def emit_retrieval_cache_miss_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    query_hash: str,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit retrieval cache miss event."""
+    await emit_retrieval_custom_event(
+        event_type="memory.retrieval.cache.miss",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="No cached result found for query, triggering Milvus vector search",
+            severity="info",
+            query_hash=query_hash,
+        ),
+    )
+
+
+async def emit_retrieval_vector_search_executed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    collection_name: str,
+    retrieval_method: str,
+    top_k: int,
+    result_count: int,
+    latency_ms: int,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit retrieval vector search executed event."""
+    await emit_retrieval_custom_event(
+        event_type="memory.retrieval.vector_search.executed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="Milvus vector search executed against the resolved collection",
+            severity="info",
+            collection_name=collection_name,
+            retrieval_method=retrieval_method,
+            top_k=top_k,
+            result_count=result_count,
+            latency_ms=latency_ms,
+        ),
+    )
+
+
+async def emit_retrieval_deduplication_completed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    input_chunk_count: int,
+    output_chunk_count: int,
+    removed_count: int,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit retrieval deduplication completed event."""
+    await emit_retrieval_custom_event(
+        event_type="memory.retrieval.deduplication.completed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="Near-duplicate chunks removed from retrieval results",
+            severity="info",
+            input_chunk_count=input_chunk_count,
+            output_chunk_count=output_chunk_count,
+            removed_count=removed_count,
+        ),
+    )
+
+
+async def emit_retrieval_reranking_executed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    input_chunk_count: int,
+    output_chunk_count: int,
+    latency_ms: int,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit retrieval reranking executed event."""
+    await emit_retrieval_custom_event(
+        event_type="memory.retrieval.reranking.executed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="LLM-based relevance reranking applied to retrieval results",
+            severity="info",
+            input_chunk_count=input_chunk_count,
+            output_chunk_count=output_chunk_count,
+            latency_ms=latency_ms,
+        ),
+    )
+
+
+async def emit_retrieval_llm_summary_generated_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    chunk_count: int,
+    llm_model: str,
+    latency_ms: int,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit retrieval LLM summary generated event."""
+    await emit_retrieval_custom_event(
+        event_type="memory.retrieval.llm_summary.generated",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="LLM synthesized an answer from top retrieved chunks",
+            severity="info",
+            chunk_count=chunk_count,
+            llm_model=llm_model,
+            latency_ms=latency_ms,
+        ),
+    )
