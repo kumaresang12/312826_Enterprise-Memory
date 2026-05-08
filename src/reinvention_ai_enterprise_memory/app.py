@@ -7,6 +7,7 @@ import hashlib
 import json
 import logging
 import os
+import time
 import uuid
 from typing import Optional
 from datetime import datetime
@@ -73,8 +74,10 @@ from src.reinvention_ai_enterprise_memory.utils.query_normalizer import QueryNor
 from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
     emit_ingestion_custom_event,
     emit_retrieval_cache_hit_event,
+    emit_retrieval_completed_event,
     emit_retrieval_cache_miss_event,
     emit_retrieval_deduplication_completed_event,
+    emit_retrieval_failed_event,
     emit_retrieval_llm_summary_generated_event,
     emit_retrieval_reranking_executed_event,
     emit_retrieval_vector_search_executed_event,
@@ -868,6 +871,9 @@ async def retrieve_documents(
     """
     try:
         tenant_config_not_found_emitted = False
+        retrieval_started_at = time.perf_counter()
+        failed_step = "header_extraction"
+        query_hash = "unknown"
         # Extract and validate headers
         tenant_id = headers["tenant_id"]
         classification_context = headers["classification_context"]
@@ -877,6 +883,7 @@ async def retrieve_documents(
         transaction_id = headers.get("transaction_id")
 
         # Validate request parameters
+        failed_step = "request_validation"
         search_query = InputValidator.validate_search_query(request.search_query)
 
         normalized_query = QueryNormalizer.normalize_query(search_query)
@@ -925,6 +932,7 @@ async def retrieve_documents(
         # This ensures retrieval searches in the same collection where documents were ingested
         # Database source_id takes precedence over request source_id for consistency
         if ingestion_ids:
+            failed_step = "source_id_resolution"
             ingestion_repo = IngestionRepository()
             try:
                 # Validate that all ingestion IDs have the same source_id
@@ -1016,6 +1024,7 @@ async def retrieve_documents(
         tenant_repo = TenantConfigRepository()
 
         try:
+            failed_step = "tenant_config_lookup"
             tenant_config = tenant_repo.get_tenant_config(tenant_id, classification_context)
             if not tenant_config:
                 logger.error(f"Tenant config not found for {tenant_id}/{classification_context}")
@@ -1186,6 +1195,16 @@ async def retrieve_documents(
                     arc_cache_lookup_ms,
                     arc_total_ms,
                 )
+                await emit_retrieval_completed_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    query_hash=query_hash,
+                    result_count=int(cached_arc_result.get("total_results", 0) or 0),
+                    total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
+                    cache_used=True,
+                    user_id=authorization.user_id,
+                )
                 return RetrievalResponse(**cached_arc_result)
 
             logger.info(
@@ -1194,6 +1213,7 @@ async def retrieve_documents(
             )
 
             arc_pipeline_start = _time.time()
+            failed_step = "arc_pipeline"
             arc_result = run_arc_pipeline(
                 search_query=search_query,
                 chunk_limit=request.chunk_limit,
@@ -1249,10 +1269,22 @@ async def retrieve_documents(
                 arc_cache_store_ms,
             )
 
+            await emit_retrieval_completed_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                query_hash=query_hash,
+                result_count=arc_response.total_results,
+                total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
+                cache_used=False,
+                user_id=authorization.user_id,
+            )
+
             return arc_response
 
         # ── Non-ARC Retrieval Flow ──
         logger.info("Generating query embedding using team credentials...")
+        failed_step = "embedding_generation"
         query_embedding = embedding_service.generate_embedding(normalized_query)
 
         # Resolve collection name using unified routing logic
@@ -1422,6 +1454,17 @@ async def retrieve_documents(
                 if selected_sa:
                     sa_plan = get_sa_plan(selected_sa)
                     logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
+
+            await emit_retrieval_completed_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                query_hash=query_hash,
+                result_count=total_results,
+                total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
+                cache_used=True,
+                user_id=authorization.user_id,
+            )
             
             return RetrievalResponse(
                 search_query=request.search_query,
@@ -1464,6 +1507,7 @@ async def retrieve_documents(
         )
         
         # Time the retrieval operation
+        failed_step = "vector_search"
         with CacheTimer() as retrieval_timer:
             if retrieval_method == "hybrid":
                 bm25_adapter = MilvusBM25SearchAdapter()
@@ -1516,6 +1560,7 @@ async def retrieve_documents(
         # Apply hybrid deduplication (exact + semantic) to remove duplicate chunks
         original_chunk_count = len(initial_chunk_results)
         logger.info(f"Applying hybrid deduplication to {original_chunk_count} chunks")
+        failed_step = "deduplication"
         deduplicator = HybridDeduplicator()
         initial_chunk_results, dedup_stats = deduplicator.deduplicate(
             chunks=initial_chunk_results,
@@ -1557,6 +1602,7 @@ async def retrieve_documents(
                 [chunk.chunk_id for chunk in candidate_pool],
             )
             with CacheTimer() as reranking_timer:
+                failed_step = "reranking"
                 reranked_candidates = rerank_service.rerank_chunks(
                     llm_service=embedding_service,
                     llm_model_name=llm_model,
@@ -1592,6 +1638,7 @@ async def retrieve_documents(
 
         total_results = len(initial_chunk_results)
         answer_service = LLMAnswerService()
+        failed_step = "llm_summary"
         with CacheTimer() as llm_summary_timer:
             llm_answer = answer_service.generate_answer(
                 llm_service=embedding_service,
@@ -1649,6 +1696,7 @@ async def retrieve_documents(
         
         # Cache the results (post-reranking if enabled) for consistent retrieval behavior
         try:
+            failed_step = "cache_store"
             cache_data = [chunk.model_dump() for chunk in results_to_cache]
             cache_success = cache_service.set(cache_key, cache_data)
             if cache_success:
@@ -1659,6 +1707,17 @@ async def retrieve_documents(
         except Exception as cache_error:
             logger.error(f"Error caching results: {cache_error}", exc_info=True)
             metrics_tracker.record_cache_error(tenant_id=tenant_id)
+
+        await emit_retrieval_completed_event(
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            query_hash=query_hash,
+            result_count=total_results,
+            total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
+            cache_used=False,
+            user_id=authorization.user_id,
+        )
 
         return RetrievalResponse(
             search_query=search_query,
@@ -1703,6 +1762,15 @@ async def retrieve_documents(
             )
         raise
     except Exception as e:
+        await emit_retrieval_failed_event(
+            tenant_id=locals().get("tenant_id", headers.get("tenant_id", "unknown-tenant")),
+            trace_id=locals().get("trace_id", headers.get("trace_id") or str(uuid.uuid4())),
+            transaction_id=locals().get("transaction_id", headers.get("transaction_id")),
+            query_hash=locals().get("query_hash", "unknown"),
+            failed_step=locals().get("failed_step", "unknown"),
+            error=str(e),
+            user_id=getattr(authorization, "user_id", None),
+        )
         logger.error(f"Error in retrieve_documents: {e!s}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))
 

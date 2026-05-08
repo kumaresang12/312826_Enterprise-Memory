@@ -985,3 +985,68 @@ async def emit_retrieval_llm_summary_generated_event(
             latency_ms=latency_ms,
         ),
     )
+
+
+async def emit_retrieval_completed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    query_hash: str,
+    result_count: int,
+    total_latency_ms: int,
+    cache_used: bool,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit retrieval completed event for successful end-to-end pipeline execution."""
+    await emit_retrieval_custom_event(
+        event_type="memory.retrieval.completed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="Full retrieval pipeline completed successfully",
+            severity="info",
+            query_hash=query_hash,
+            result_count=result_count,
+            cache_used=cache_used,
+            total_latency_ms=total_latency_ms,
+        ),
+    )
+
+
+async def emit_retrieval_failed_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    query_hash: str,
+    failed_step: str,
+    error: str,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit retrieval failed event when any retrieval step errors out."""
+    await emit_retrieval_custom_event(
+        event_type="memory.retrieval.failed",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="failure",
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="Retrieval pipeline failed at a processing step",
+            severity="error",
+            query_hash=query_hash,
+            failed_step=failed_step,
+            error=error,
+        ),
+    )
