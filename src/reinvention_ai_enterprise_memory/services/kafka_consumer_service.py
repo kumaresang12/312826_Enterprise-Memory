@@ -28,6 +28,7 @@ from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
     emit_document_parsing_failed_event,
     emit_embedding_completed_event,
     emit_embedding_failed_event,
+    emit_embedding_token_usage_event,
     emit_ingestion_completed_event,
     emit_ingestion_dlq_routed_event,
     emit_ingestion_failed_event,
@@ -371,6 +372,24 @@ class KafkaConsumerService:
                 chunk_count=len(chunks),
                 embedding_model=embedding_model,
                 latency_ms=embedding_latency_ms,
+            )
+
+            embedding_usage = getattr(embedding_service, "last_embedding_usage", None) or {}
+            await emit_embedding_token_usage_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                embedding_model=embedding_model,
+                prompt_tokens=int(embedding_usage.get("prompt_tokens", 0) or 0),
+                total_tokens=int(embedding_usage.get("total_tokens", 0) or 0),
+                prompt_cost_usd=float(embedding_usage.get("prompt_cost_usd", 0.0) or 0.0),
+                completion_cost_usd=float(embedding_usage.get("completion_cost_usd", 0.0) or 0.0),
+                total_cost_usd=float(embedding_usage.get("total_cost_usd", 0.0) or 0.0),
+                batch_count=int(embedding_usage.get("batch_count", 0) or 0),
+                chunk_count=len(chunks),
+                latency_ms=embedding_latency_ms,
+                purpose="ingestion_embedding",
+                user_id="system",
             )
 
             # Step 5: Attach embeddings to chunks and add metadata

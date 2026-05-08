@@ -117,6 +117,11 @@ class LiteLLMEmbeddingService:
             log_msg += ", NO team_id specified"
         logger.info(log_msg)
 
+        # Usage snapshots populated after successful provider calls.
+        self.last_llm_usage: dict[str, int | float | str] | None = None
+        self.last_embedding_usage: dict[str, int | float | str] | None = None
+        self.llm_usage_history: list[dict[str, int | float | str]] = []
+
     def _resolve_int_setting(
         self,
         value: Optional[int],
@@ -158,6 +163,88 @@ class LiteLLMEmbeddingService:
                 "LITELLM proxy URL is required for LLM requests. "
                 "Set proxy_url or LITELLM_PROXY_URL."
             )
+
+    @staticmethod
+    def _safe_int(value: object, default: int = 0) -> int:
+        try:
+            if value is None:
+                return default
+            return int(value)
+        except (TypeError, ValueError):
+            return default
+
+    @staticmethod
+    def _safe_float(value: object, default: float = 0.0) -> float:
+        try:
+            if value is None:
+                return default
+            return float(value)
+        except (TypeError, ValueError):
+            return default
+
+    @staticmethod
+    def _first_positive_float(*values: object) -> float:
+        for value in values:
+            parsed = LiteLLMEmbeddingService._safe_float(value, 0.0)
+            if parsed > 0:
+                return parsed
+        return 0.0
+
+    def _extract_usage_metrics(
+        self,
+        result: dict,
+        response_headers: dict[str, str] | None = None,
+    ) -> dict[str, int | float]:
+        usage = result.get("usage") or {}
+        if not isinstance(usage, dict):
+            usage = {}
+
+        prompt_tokens = self._safe_int(usage.get("prompt_tokens"), 0)
+        completion_tokens = self._safe_int(usage.get("completion_tokens"), 0)
+        total_tokens = self._safe_int(usage.get("total_tokens"), 0)
+
+        if total_tokens == 0:
+            total_tokens = prompt_tokens + completion_tokens
+
+        headers = {k.lower(): v for k, v in (response_headers or {}).items()}
+
+        prompt_cost_usd = self._first_positive_float(
+            usage.get("prompt_cost"),
+            usage.get("prompt_cost_usd"),
+            result.get("prompt_cost"),
+            result.get("prompt_cost_usd"),
+        )
+        completion_cost_usd = self._first_positive_float(
+            usage.get("completion_cost"),
+            usage.get("completion_cost_usd"),
+            result.get("completion_cost"),
+            result.get("completion_cost_usd"),
+        )
+        total_cost_usd = self._first_positive_float(
+            usage.get("total_cost"),
+            usage.get("cost"),
+            usage.get("response_cost"),
+            usage.get("total_cost_usd"),
+            result.get("total_cost"),
+            result.get("cost"),
+            result.get("response_cost"),
+            result.get("_response_cost"),
+            result.get("litellm_response_cost"),
+            headers.get("x-litellm-response-cost"),
+            headers.get("x-response-cost"),
+        )
+
+        if total_cost_usd == 0.0:
+            total_cost_usd = prompt_cost_usd + completion_cost_usd
+
+        return {
+            "prompt_tokens": prompt_tokens,
+            "completion_tokens": completion_tokens,
+            "total_tokens": total_tokens,
+            "prompt_cost_usd": prompt_cost_usd,
+            "completion_cost_usd": completion_cost_usd,
+            "total_cost_usd": total_cost_usd,
+        }
     
     def generate_embeddings(self, texts: List[str]) -> List[List[float]]:
         """
@@ -200,6 +287,12 @@ class LiteLLMEmbeddingService:
             batch_size = self.embedding_batch_size
             all_embeddings: List[List[float]] = []
             total_batches = (len(normalized_texts) + batch_size - 1) // batch_size
+            total_prompt_tokens = 0
+            total_completion_tokens = 0
+            total_tokens = 0
+            total_prompt_cost_usd = 0.0
+            total_completion_cost_usd = 0.0
+            total_cost_usd = 0.0
 
             logger.info(
                 f"Generating embeddings for {len(texts)} texts using batch_size={batch_size}, total_batches={total_batches}"
@@ -228,6 +321,7 @@ class LiteLLMEmbeddingService:
                     }
 
                     result = {}
+                    response_headers: dict[str, str] = {}
                     last_exception = None
                     last_response_text = ""
 
@@ -244,6 +338,7 @@ class LiteLLMEmbeddingService:
                             )
                             response.raise_for_status()
                             result = response.json()
+                            response_headers = dict(response.headers or {})
                             if timeout_attempt > 1:
                                 logger.info(
                                     f"Embedding batch {batch_number}/{total_batches}: succeeded after timeout retry "
@@ -291,6 +386,7 @@ class LiteLLMEmbeddingService:
                                     )
                                     legacy_response.raise_for_status()
                                     result = legacy_response.json()
+                                    response_headers = dict(legacy_response.headers or {})
                                     break
                                 except requests.exceptions.RequestException as legacy_request_error:
                                     if isinstance(legacy_request_error, requests.exceptions.ReadTimeout):
@@ -331,6 +427,14 @@ class LiteLLMEmbeddingService:
                             break
 
                     if result:
+                        usage_metrics = self._extract_usage_metrics(result, response_headers)
+                        total_prompt_tokens += int(usage_metrics["prompt_tokens"])
+                        total_completion_tokens += int(usage_metrics["completion_tokens"])
+                        total_tokens += int(usage_metrics["total_tokens"])
+                        total_prompt_cost_usd += float(usage_metrics["prompt_cost_usd"])
+                        total_completion_cost_usd += float(usage_metrics["completion_cost_usd"])
+                        total_cost_usd += float(usage_metrics["total_cost_usd"])
+
                         # Extract embeddings from response in index order
                         batch_data = result.get("data", [])
                         if not isinstance(batch_data, list):
@@ -427,6 +531,18 @@ class LiteLLMEmbeddingService:
 
                 all_embeddings.extend(batch_embeddings)
 
+            self.last_embedding_usage = {
+                "model": str(self.model or ""),
+                "prompt_tokens": total_prompt_tokens,
+                "completion_tokens": total_completion_tokens,
+                "total_tokens": total_tokens,
+                "prompt_cost_usd": round(total_prompt_cost_usd, 8),
+                "completion_cost_usd": round(total_completion_cost_usd, 8),
+                "total_cost_usd": round(total_cost_usd, 8),
+                "batch_count": total_batches,
+                "input_count": len(normalized_texts),
+            }
+
             logger.info(f"Successfully generated {len(all_embeddings)} embeddings")
             return all_embeddings
             
@@ -515,6 +631,18 @@ class LiteLLMEmbeddingService:
 
             # Parse response
             result = response.json()
+            usage_metrics = self._extract_usage_metrics(result, dict(response.headers or {}))
+
+            self.last_llm_usage = {
+                "model": str(model),
+                "prompt_tokens": int(usage_metrics["prompt_tokens"]),
+                "completion_tokens": int(usage_metrics["completion_tokens"]),
+                "total_tokens": int(usage_metrics["total_tokens"]),
+                "prompt_cost_usd": round(float(usage_metrics["prompt_cost_usd"]), 8),
+                "completion_cost_usd": round(float(usage_metrics["completion_cost_usd"]), 8),
+                "total_cost_usd": round(float(usage_metrics["total_cost_usd"]), 8),
+            }
+            self.llm_usage_history.append(dict(self.last_llm_usage))
 
             # Extract response text
             if "choices" in result and len(result["choices"]) > 0:

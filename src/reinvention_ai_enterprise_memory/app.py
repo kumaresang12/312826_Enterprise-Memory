@@ -72,7 +72,12 @@ from src.reinvention_ai_enterprise_memory.utils.validation_dependencies import (
 from src.reinvention_ai_enterprise_memory.utils.validator import InputValidator
 from src.reinvention_ai_enterprise_memory.utils.query_normalizer import QueryNormalizer
 from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
+    emit_arc_entity_selector_token_usage_event,
+    emit_arc_query_optimizer_token_usage_event,
     emit_ingestion_custom_event,
+    emit_llm_answer_token_usage_event,
+    emit_llm_rerank_token_usage_event,
+    emit_method_one_sa_token_usage_event,
     emit_retrieval_cache_hit_event,
     emit_retrieval_completed_event,
     emit_retrieval_cache_miss_event,
@@ -1157,6 +1162,7 @@ async def retrieve_documents(
             import time as _time
             arc_start_time = _time.time()
             logger.info("ARC retrieval enabled — routing to ARC pipeline")
+            arc_llm_usage_start = len(getattr(embedding_service, "llm_usage_history", []))
 
             arc_collection_name = resolve_collection_name(
                 tenant_id=tenant_id,
@@ -1230,6 +1236,62 @@ async def retrieve_documents(
             )
             arc_pipeline_ms = (_time.time() - arc_pipeline_start) * 1000
             logger.info("ARC pipeline execution completed — latency=%.1fms", arc_pipeline_ms)
+
+            arc_usage_entries = getattr(embedding_service, "llm_usage_history", [])[arc_llm_usage_start:]
+            pipeline_metadata = arc_result.get("pipeline_metadata")
+            query_opt_status = getattr(pipeline_metadata, "query_optimization", None)
+            entity_selection_status = getattr(pipeline_metadata, "entity_selection", None)
+            step_latencies = getattr(pipeline_metadata, "step_latencies_ms", None) or {}
+
+            def _usage_field(entry: dict, key: str) -> int:
+                try:
+                    return int(entry.get(key, 0) or 0)
+                except (TypeError, ValueError):
+                    return 0
+
+            def _usage_cost_field(entry: dict, key: str) -> float:
+                try:
+                    return float(entry.get(key, 0.0) or 0.0)
+                except (TypeError, ValueError):
+                    return 0.0
+
+            if query_opt_status not in {"skipped", "error_used_original"} and arc_usage_entries:
+                usage_entry = arc_usage_entries[0]
+                await emit_arc_query_optimizer_token_usage_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    llm_model=llm_model,
+                    prompt_tokens=_usage_field(usage_entry, "prompt_tokens"),
+                    completion_tokens=_usage_field(usage_entry, "completion_tokens"),
+                    total_tokens=_usage_field(usage_entry, "total_tokens"),
+                    prompt_cost_usd=_usage_cost_field(usage_entry, "prompt_cost_usd"),
+                    completion_cost_usd=_usage_cost_field(usage_entry, "completion_cost_usd"),
+                    total_cost_usd=_usage_cost_field(usage_entry, "total_cost_usd"),
+                    latency_ms=round(float(step_latencies.get("step1_query_optimization", 0.0) or 0.0)),
+                    user_id=authorization.user_id,
+                )
+
+            if entity_selection_status == "llm":
+                usage_index = 1 if query_opt_status not in {"skipped", "error_used_original"} else 0
+                if usage_index < len(arc_usage_entries):
+                    usage_entry = arc_usage_entries[usage_index]
+                    await emit_arc_entity_selector_token_usage_event(
+                        tenant_id=tenant_id,
+                        trace_id=trace_id,
+                        transaction_id=transaction_id,
+                        llm_model=llm_model,
+                        prompt_tokens=_usage_field(usage_entry, "prompt_tokens"),
+                        completion_tokens=_usage_field(usage_entry, "completion_tokens"),
+                        total_tokens=_usage_field(usage_entry, "total_tokens"),
+                        prompt_cost_usd=_usage_cost_field(usage_entry, "prompt_cost_usd"),
+                        completion_cost_usd=_usage_cost_field(usage_entry, "completion_cost_usd"),
+                        total_cost_usd=_usage_cost_field(usage_entry, "total_cost_usd"),
+                        candidate_count=getattr(pipeline_metadata, "total_candidates", 0),
+                        selected_count=len(arc_result.get("entities", []) or []),
+                        latency_ms=round(float(step_latencies.get("step4_entity_selection", 0.0) or 0.0)),
+                        user_id=authorization.user_id,
+                    )
 
             arc_response = RetrievalResponse(
                 search_query=search_query,
@@ -1406,6 +1468,22 @@ async def retrieve_documents(
                     total_results=total_results,
                 )
 
+            llm_usage = getattr(embedding_service, "last_llm_usage", None) or {}
+            await emit_llm_answer_token_usage_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                llm_model=llm_model,
+                prompt_tokens=int(llm_usage.get("prompt_tokens", 0) or 0),
+                completion_tokens=int(llm_usage.get("completion_tokens", 0) or 0),
+                total_tokens=int(llm_usage.get("total_tokens", 0) or 0),
+                prompt_cost_usd=float(llm_usage.get("prompt_cost_usd", 0.0) or 0.0),
+                completion_cost_usd=float(llm_usage.get("completion_cost_usd", 0.0) or 0.0),
+                total_cost_usd=float(llm_usage.get("total_cost_usd", 0.0) or 0.0),
+                latency_ms=round(llm_summary_timer.elapsed_ms),
+                user_id=authorization.user_id,
+            )
+
             await emit_retrieval_llm_summary_generated_event(
                 tenant_id=tenant_id,
                 trace_id=trace_id,
@@ -1445,11 +1523,28 @@ async def retrieve_documents(
             if validated_request.method_one_retrieval:
                 logger.info("Method One retrieval (cache hit) — running Phase 2 SA selection")
                 method_one_service = MethodOneSASelectionService()
+                method_one_start = time.perf_counter()
                 selected_sa = method_one_service.select_sa(
                     query=search_query,
                     chunks=result_chunks,
                     llm_service=embedding_service,
                     llm_model=llm_model,
+                )
+                method_one_latency_ms = round((time.perf_counter() - method_one_start) * 1000)
+                method_one_usage = getattr(embedding_service, "last_llm_usage", None) or {}
+                await emit_method_one_sa_token_usage_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    llm_model=llm_model,
+                    prompt_tokens=int(method_one_usage.get("prompt_tokens", 0) or 0),
+                    completion_tokens=int(method_one_usage.get("completion_tokens", 0) or 0),
+                    total_tokens=int(method_one_usage.get("total_tokens", 0) or 0),
+                    prompt_cost_usd=float(method_one_usage.get("prompt_cost_usd", 0.0) or 0.0),
+                    completion_cost_usd=float(method_one_usage.get("completion_cost_usd", 0.0) or 0.0),
+                    total_cost_usd=float(method_one_usage.get("total_cost_usd", 0.0) or 0.0),
+                    latency_ms=method_one_latency_ms,
+                    user_id=authorization.user_id,
                 )
                 if selected_sa:
                     sa_plan = get_sa_plan(selected_sa)
@@ -1610,6 +1705,21 @@ async def retrieve_documents(
                     chunks=candidate_pool,
                     top_k=len(candidate_pool),
                 )
+            rerank_usage = getattr(embedding_service, "last_llm_usage", None) or {}
+            await emit_llm_rerank_token_usage_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                llm_model=llm_model,
+                prompt_tokens=int(rerank_usage.get("prompt_tokens", 0) or 0),
+                completion_tokens=int(rerank_usage.get("completion_tokens", 0) or 0),
+                total_tokens=int(rerank_usage.get("total_tokens", 0) or 0),
+                prompt_cost_usd=float(rerank_usage.get("prompt_cost_usd", 0.0) or 0.0),
+                completion_cost_usd=float(rerank_usage.get("completion_cost_usd", 0.0) or 0.0),
+                total_cost_usd=float(rerank_usage.get("total_cost_usd", 0.0) or 0.0),
+                latency_ms=round(reranking_timer.elapsed_ms),
+                user_id=authorization.user_id,
+            )
             # Store reranked results for caching
             results_to_cache = reranked_candidates
             final_chunks = reranked_candidates[:effective_top_k]
@@ -1648,6 +1758,22 @@ async def retrieve_documents(
                 total_results=total_results,
             )
 
+        llm_usage = getattr(embedding_service, "last_llm_usage", None) or {}
+        await emit_llm_answer_token_usage_event(
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            llm_model=llm_model,
+            prompt_tokens=int(llm_usage.get("prompt_tokens", 0) or 0),
+            completion_tokens=int(llm_usage.get("completion_tokens", 0) or 0),
+            total_tokens=int(llm_usage.get("total_tokens", 0) or 0),
+            prompt_cost_usd=float(llm_usage.get("prompt_cost_usd", 0.0) or 0.0),
+            completion_cost_usd=float(llm_usage.get("completion_cost_usd", 0.0) or 0.0),
+            total_cost_usd=float(llm_usage.get("total_cost_usd", 0.0) or 0.0),
+            latency_ms=round(llm_summary_timer.elapsed_ms),
+            user_id=authorization.user_id,
+        )
+
         await emit_retrieval_llm_summary_generated_event(
             tenant_id=tenant_id,
             trace_id=trace_id,
@@ -1664,11 +1790,28 @@ async def retrieve_documents(
         if validated_request.method_one_retrieval:
             logger.info("Method One retrieval — running Phase 2 SA selection")
             method_one_service = MethodOneSASelectionService()
+            method_one_start = time.perf_counter()
             selected_sa = method_one_service.select_sa(
                 query=search_query,
                 chunks=candidate_pool,
                 llm_service=embedding_service,
                 llm_model=llm_model,
+            )
+            method_one_latency_ms = round((time.perf_counter() - method_one_start) * 1000)
+            method_one_usage = getattr(embedding_service, "last_llm_usage", None) or {}
+            await emit_method_one_sa_token_usage_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                llm_model=llm_model,
+                prompt_tokens=int(method_one_usage.get("prompt_tokens", 0) or 0),
+                completion_tokens=int(method_one_usage.get("completion_tokens", 0) or 0),
+                total_tokens=int(method_one_usage.get("total_tokens", 0) or 0),
+                prompt_cost_usd=float(method_one_usage.get("prompt_cost_usd", 0.0) or 0.0),
+                completion_cost_usd=float(method_one_usage.get("completion_cost_usd", 0.0) or 0.0),
+                total_cost_usd=float(method_one_usage.get("total_cost_usd", 0.0) or 0.0),
+                latency_ms=method_one_latency_ms,
+                user_id=authorization.user_id,
             )
             if selected_sa:
                 sa_plan = get_sa_plan(selected_sa)
