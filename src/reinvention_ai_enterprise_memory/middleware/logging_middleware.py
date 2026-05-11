@@ -7,13 +7,14 @@ Logs all incoming requests and outgoing responses with trace_id, product_caller,
 import logging
 import time
 from typing import Callable
-
 from fastapi import Request, Response
 from starlette.middleware.base import BaseHTTPMiddleware
 from starlette.types import ASGIApp
 from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
     emit_api_request_received_event,
     emit_api_response_sent_event,
+    emit_project_init_requested_event,
+    emit_project_init_response_event,
     extract_tracking_headers,
 )
 
@@ -65,7 +66,6 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
         trace_id = tracking["trace_id"] or ""
         product_caller = tracking["product_caller"]
         transaction_id = tracking["transaction_id"]
-
         # Log incoming request
         logger.info(
             f"REQUEST - {request.method} {request.url.path} | "
@@ -131,3 +131,47 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
         )
 
         return response
+class ProjectManagementEventLoggingMiddleware(BaseHTTPMiddleware):
+    def __init__(self, app: ASGIApp):
+        super().__init__(app)
+
+    async def dispatch(self, request: Request, call_next: Callable) -> Response:
+        if request.url.path=="/v1/projects/init":
+            start_time = time.time()
+
+            tracking = extract_tracking_headers(request)
+            trace_id = tracking["trace_id"]
+            product_caller = tracking["product_caller"]
+            transaction_id = tracking["transaction_id"]
+            classification_context = tracking["classification_context"]
+            language = request.headers.get("language")
+
+            logger.info(
+                f"PROJECT INIT REQUEST - {request.method} {request.url.path} | "
+                f"trace_id={trace_id} | "
+                f"product_caller={product_caller or 'N/A'} | "
+                f"transaction_id={transaction_id or 'N/A'} | "
+                f"classification_context={classification_context or 'N/A'}"
+            )
+            await emit_project_init_requested_event(
+                request=request,
+                trace_id=trace_id,
+                product_caller=product_caller,
+                transaction_id=transaction_id,
+                classification_context=classification_context,
+                language=language
+            )
+            response = await call_next(request)
+            response = await emit_project_init_response_event(
+                response=response,
+                request=request,
+                start_time=start_time,
+                trace_id=trace_id,
+                product_caller=product_caller,
+                transaction_id=transaction_id,
+                classification_context=classification_context,
+                language=language
+            )
+            return response
+        else:
+            return await call_next(request)

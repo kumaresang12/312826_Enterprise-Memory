@@ -54,7 +54,11 @@ from src.reinvention_ai_enterprise_memory.services.llm_answer_service import LLM
 from src.reinvention_ai_enterprise_memory.services.llm_rerank_service import LLMRerankService
 from src.reinvention_ai_enterprise_memory.services.method_one_selection_service import MethodOneSASelectionService
 from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_plan
-from src.reinvention_ai_enterprise_memory.services.project_service import ProjectService
+from src.reinvention_ai_enterprise_memory.services.project_service import (
+    ProjectInitRollbackError,
+    ProjectInitRuntimeRollbackError,
+    ProjectService,
+)
 from src.reinvention_ai_enterprise_memory.services.redis_cache_service import get_redis_cache_service
 from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import IngestionRepository
 from src.reinvention_ai_enterprise_memory.models.retrieval import ChunkResult
@@ -96,6 +100,7 @@ from src.reinvention_ai_enterprise_memory.utils.deduplication import HybridDedup
 from src.reinvention_ai_enterprise_memory.core.auth import TokenClaims, get_token_claims
 from src.reinvention_ai_auth_shim.fastapi_adapter import AuthShimMiddleware
 from src.reinvention_ai_enterprise_memory.middleware.logging_middleware import (
+    ProjectManagementEventLoggingMiddleware,
     RequestResponseLoggingMiddleware,
 )
 
@@ -132,6 +137,7 @@ app.add_middleware(
     RequestResponseLoggingMiddleware,
     skip_paths={"/"},  # Skip health check endpoint to reduce noise
 )
+app.add_middleware(ProjectManagementEventLoggingMiddleware)
 
 
 # Startup event
@@ -1984,6 +1990,17 @@ async def initialize_project(
         finally:
             project_service.close()
 
+    except ProjectInitRollbackError as pe:
+        error_msg = str(pe)
+        logger.error(f"Project init duplicate with rollback: {error_msg}")
+        raise HTTPException(
+            status_code=409,
+            detail={
+                "message": error_msg,
+                "rollback_triggered": True,
+                "milvus_collection_name": pe.milvus_collection_name,
+            },
+        )
     except ValueError as ve:
         error_msg = str(ve)
         # Distinguish FK / tenant-not-found errors (422) from duplicate project errors (409)
@@ -1999,6 +2016,17 @@ async def initialize_project(
             raise HTTPException(status_code=422, detail=error_msg)
         logger.error(f"Duplicate project error in project init: {error_msg}")
         raise HTTPException(status_code=409, detail=error_msg)
+    except ProjectInitRuntimeRollbackError as pre:
+        error_msg = str(pre)
+        logger.error(f"Project init failure with rollback: {error_msg}")
+        raise HTTPException(
+            status_code=500,
+            detail={
+                "message": error_msg,
+                "rollback_triggered": True,
+                "milvus_collection_name": pre.milvus_collection_name,
+            },
+        )
     except RuntimeError as re:
         logger.error(f"Runtime error in project init: {re!s}")
         raise HTTPException(status_code=500, detail=str(re))

@@ -3,8 +3,10 @@
 import logging
 import uuid
 from typing import Any
-
-from fastapi import Request
+import json
+import time
+from fastapi import Request,Response
+from starlette.responses import Response as StarletteResponse
 from event_library import EventContext, send_event
 
 logger = logging.getLogger(__name__)
@@ -23,11 +25,15 @@ def extract_tracking_headers(request: Request) -> dict[str, str | None]:
     transaction_id = request.headers.get("x-transactionid") or request.headers.get(
         "x-transaction-id"
     )
-
+    classification_context = request.headers.get("classification-context") or request.headers.get("classification_context")
+    language = request.headers.get("language")
     return {
         "trace_id": trace_id,
         "product_caller": product_caller,
         "transaction_id": transaction_id,
+        "classification_context": classification_context,
+        "language": language,
+        "tenant_id": request.headers.get("tenant-id") or request.headers.get("tenant_id")
     }
 
 
@@ -38,6 +44,19 @@ def extract_bearer_token(request: Request) -> str | None:
         return auth_header.split(" ", 1)[1].strip() or None
     return None
 
+async def _read_response_body(response) -> tuple[bytes, object]:
+    """Consume the streaming body and return (raw_bytes, rebuilt_response)."""
+    body_bytes = b""
+    async for chunk in response.body_iterator:
+        body_bytes += chunk
+    # Rebuild the response so it can still be returned to the client
+    rebuilt = StarletteResponse(
+        content=body_bytes,
+        status_code=response.status_code,
+        headers=dict(response.headers),
+        media_type=response.media_type,
+    )
+    return body_bytes, rebuilt
 
 def build_event_context(
     request: Request | None = None,
@@ -1052,6 +1071,7 @@ async def emit_retrieval_failed_event(
     )
 
 
+
 async def emit_llm_answer_token_usage_event(
     *,
     tenant_id: str,
@@ -1280,3 +1300,295 @@ async def emit_embedding_token_usage_event(
             latency_ms=latency_ms,
         ),
     )
+
+
+async def emit_project_init_requested_event(*,
+    request: Request,
+    trace_id: str,
+    product_caller: str | None,
+    classification_context:str |None,
+    transaction_id: str |None,
+    language: str |None):
+    tenant_id = request.headers.get("tenant-id")
+    try:
+        project_name = (await request.json()).get("project_name")
+    except Exception as e:
+        logger.warning(f"Failed to extract project_name from request body in logging: {e}")
+        project_name = None
+    await _emit_ingestion_lifecycle_event(
+        event_type="memory.project.init.requested",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status="success",
+        actor_type="user",
+        payload={
+            "description": "Project Initialization requested with a dedicated Milvus collection",
+            "severity": "info",
+            "project_name": project_name,
+            "classification_context": classification_context,
+            "language": language,
+            "product_caller": product_caller,
+            "transaction_id": transaction_id,
+        },
+        key=trace_id,
+    )
+async def emit_project_init_response_event(*,
+    response: Response,
+    request: Request,
+    start_time: float,
+    trace_id: str,
+    product_caller: str | None,
+    transaction_id: str | None,
+    classification_context: str | None,
+    language: str | None) -> Response:
+    tenant_id = request.headers.get("tenant-id")
+    body_bytes, response = await _read_response_body(response)
+    response_payload = json.loads(body_bytes.decode("utf-8")) if body_bytes else {}
+    if response.status_code>=400:
+        duration_ms = (time.time() - start_time) * 1000
+        logger.error(
+                f"PROJECT INIT RESPONSE - {request.method} {request.url.path} | "
+                f"status={response.status_code} | "
+                f"duration={duration_ms:.2f}ms | "
+                f"trace_id={trace_id} | "
+                f"product_caller={product_caller or 'N/A'} | "
+                f"transaction_id={transaction_id or 'N/A'}"
+            )
+        if response.status_code==409:
+            project_dup_context= build_event_context(
+                request,
+                trace_id=trace_id,
+                status="failure",
+            )
+            detail_data = response_payload.get("detail")
+            if isinstance(detail_data, dict):
+                error_message = detail_data.get("message", "")
+                rollback_triggered = bool(detail_data.get("rollback_triggered"))
+                rolled_back_collection_name = detail_data.get("milvus_collection_name")
+            else:
+                error_message = str(detail_data or "")
+                rollback_triggered = "Milvus collection has been rolled back" in error_message
+                rolled_back_collection_name = None
+
+            if rollback_triggered:
+                await _emit_ingestion_lifecycle_event(
+                    event_type="memory.project.milvus_collection.dropped",
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    status="failure",
+                    actor_type="user",
+                    payload={
+                        "description": "Milvus collection dropped during project init rollback",
+                        "severity": "warning",
+                        "project_name": response_payload.get("project_name"),
+                        "classification_context": classification_context,
+                        "language": request.headers.get("language"),
+                        "product_caller": product_caller,
+                        "transaction_id": transaction_id,
+                        "collection_name": rolled_back_collection_name,
+                        "error": error_message,
+                    },
+                    key=trace_id,
+                )
+
+            await _emit_ingestion_lifecycle_event(
+                event_type="memory.project.duplicate.detected",
+                tenant_id=tenant_id,
+
+                trace_id=trace_id,
+
+                transaction_id=transaction_id,
+
+                status="failure",
+
+                actor_type="user",
+                payload={
+                    "description": "Project name already exists for this tenant and context",
+                    "severity": "warning",
+                    "project_name": response_payload.get("project_name"),
+                    "classification_context": classification_context,
+                    "language": request.headers.get("language"),
+                    "product_caller": product_caller,
+                    "transaction_id": transaction_id,
+                },
+                key=trace_id,
+            )
+            
+        else:
+            project_init_fail_context= build_event_context(
+                request,
+                trace_id=trace_id,
+                status="failure",
+            )
+            detail_data = response_payload.get("detail")
+            if isinstance(detail_data, dict):
+                error_message = detail_data.get("message", "")
+                rollback_triggered = bool(detail_data.get("rollback_triggered"))
+                rolled_back_collection_name = detail_data.get("milvus_collection_name")
+            else:
+                error_message = str(detail_data or "")
+                rollback_triggered = "Milvus collection has been rolled back" in error_message
+                rolled_back_collection_name = None
+
+            if rollback_triggered:
+                await _emit_ingestion_lifecycle_event(
+                    event_type="memory.project.milvus_collection.dropped",
+                    tenant_id=tenant_id,
+
+                    trace_id=trace_id,
+
+                    transaction_id=transaction_id,
+
+                    status="failure",
+
+                    actor_type="user",
+                    payload={
+                        "description": "Milvus collection dropped during project init rollback",
+                        "severity": "warning",
+                        "project_name": response_payload.get("project_name"),
+                        "classification_context": classification_context,
+                        "language": request.headers.get("language"),
+                        "product_caller": product_caller,
+                        "transaction_id": transaction_id,
+                        "collection_name": rolled_back_collection_name,
+                        "error": error_message,
+                    },
+                    key=trace_id,
+                )
+
+            await _emit_ingestion_lifecycle_event(
+                event_type="memory.project.init.failed",
+                tenant_id=tenant_id,
+
+                trace_id=trace_id,
+
+                transaction_id=transaction_id,
+
+                status="failure",
+
+                actor_type="user",
+                payload={
+                    "description": "Project initialization failed",
+                    "severity": "error",
+                    "project_name": response_payload.get("project_name"),
+                    "classification_context": classification_context,
+                    "language": request.headers.get("language"),
+                    "product_caller": product_caller,
+                    "transaction_id": transaction_id,
+                    "error": error_message,
+                    "rollback_triggered": rollback_triggered,
+                    "rolled_back_collection_name": rolled_back_collection_name,
+                },
+                key=trace_id,
+            )
+            
+    else:
+        # response_payload = json.loads(body_bytes.decode("utf-8")) if body_bytes else {}
+        if response_payload.get("milvus_collection_name"):
+            duration_ms = (time.time() - start_time) * 1000
+            logger.info(
+                    f"PROJECT INIT RESPONSE - {request.method} {request.url.path} | "
+                    f"status={response.status_code} | "
+                    f"duration={duration_ms:.2f}ms | "
+                    f"trace_id={trace_id} | "
+                    f"product_caller={product_caller or 'N/A'} | "
+                    f"transaction_id={transaction_id or 'N/A'}"
+                )
+            project_init_success_context= build_event_context(
+                request,
+                trace_id=trace_id,
+                status="success",
+            )
+            
+            collection_name=response_payload.get("milvus_collection_name")
+            try:
+                success_project_name = (await request.json()).get("project_name")
+            except Exception as e:
+                logger.warning(f"Failed to extract project_name in success event: {e}")
+                success_project_name = None
+            await _emit_ingestion_lifecycle_event(
+                event_type="memory.project.milvus_collection.created",
+                tenant_id=tenant_id,
+
+                trace_id=trace_id,
+
+                transaction_id=transaction_id,
+
+                status="success",
+
+                actor_type="user",
+                payload={
+                    "description": "Dedicated Milvus collection created for project isolation",
+                    "severity": "info",
+                    "project_name": success_project_name,
+                    "classification_context": classification_context,
+                    "language": request.headers.get("language"),
+                    "product_caller": product_caller,
+                    "transaction_id": transaction_id,
+                    "collection_name": collection_name,
+                    "project_id": response_payload.get("project_id"),
+                },
+                key=trace_id,
+            )
+    return response
+
+async def emit_method_one_retrieval_started_event(*,
+    request: Request,
+    trace_id: str,
+    tenant_id:str,
+    product_caller: str | None,
+    transaction_id: str | None,):
+    logger.info(
+        f"METHOD ONE RETRIEVAL STARTED - {request.method} {request.url.path} | "
+        f"trace_id={trace_id} | "
+        f"product_caller={product_caller or 'N/A'} | "
+        f"transaction_id={transaction_id or 'N/A'}",
+    )
+    await emit_retrieval_custom_event(
+        event_type="memory.method_one.retrieval.started",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        product_caller=product_caller,
+        payload={
+            "description": "Two phase standard approach (SA) selection initiated",
+            "severity": "info",
+            "product_caller": product_caller,
+            "transaction_id": transaction_id,
+        },
+        key=trace_id,
+    )
+async def emit_method_one_sa_selected_event(*,
+    request: Request,
+    response: Response,
+    trace_id: str,
+    tenant_id: str,
+    product_caller: str | None,
+    transaction_id: str | None,
+):
+    logger.info(
+        f"METHOD ONE SA SELECTED - {request.method} {request.url.path} | "
+        f"trace_id={trace_id} | "
+        f"product_caller={product_caller or 'N/A'} | "
+        f"transaction_id={transaction_id or 'N/A'}",
+    )
+    body_bytes, response = await _read_response_body(response)
+    response_payload = json.loads(body_bytes.decode("utf-8")) if body_bytes else {}
+    if response_payload.get("selected_sa"):
+        await emit_retrieval_custom_event(
+            event_type="memory.method_one.sa.selected",
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            product_caller=product_caller,
+            payload={
+                "description":"Standard approach selected from candidates for methodOne retrieval",
+                "severity": "info",
+                "product_caller": product_caller,
+                "transaction_id": transaction_id,
+            },
+            key=trace_id,
+        )
+    
