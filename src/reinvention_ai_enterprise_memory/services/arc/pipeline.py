@@ -138,6 +138,7 @@ def run_arc_pipeline(
         elapsed_ms = (time.time() - start_time) * 1000
         return _build_empty_result(
             optimization_status, optimized_query, elapsed_ms, warnings,
+            sub_query_count=len(sub_queries),
             step_latencies=step_latencies,
         )
 
@@ -154,6 +155,7 @@ def run_arc_pipeline(
         return _build_empty_result(
             optimization_status, optimized_query, elapsed_ms, warnings,
             total_candidates=0,
+            sub_query_count=len(sub_queries),
             step_latencies=step_latencies,
         )
 
@@ -278,6 +280,7 @@ def run_arc_pipeline(
     pipeline_metadata = PipelineMetadata(
         query_optimization=optimization_status,
         optimized_query=optimized_query,
+        sub_query_count=len(sub_queries),
         entity_selection=entity_selection_status,
         selected_sections=requested_sections,
         total_candidates=total_candidates,
@@ -392,6 +395,7 @@ def _build_empty_result(
     elapsed_ms: float,
     warnings: list[str],
     total_candidates: int = 0,
+    sub_query_count: int = 1,
     step_latencies: dict[str, float] | None = None,
 ) -> dict:
     """Build an empty ARC pipeline result."""
@@ -401,6 +405,7 @@ def _build_empty_result(
         "pipeline_metadata": PipelineMetadata(
             query_optimization=optimization_status,
             optimized_query=optimized_query,
+            sub_query_count=sub_query_count,
             entity_selection="skipped",
             selected_sections=None,
             total_candidates=total_candidates,

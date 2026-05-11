@@ -33,6 +33,8 @@ from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
     emit_ingestion_dlq_routed_event,
     emit_ingestion_failed_event,
     emit_kafka_event_consumed_event,
+    reset_event_jwt_token,
+    set_event_jwt_token,
 )
 
 # Add project root to Python path
@@ -554,103 +556,107 @@ class KafkaConsumerService:
         """
         ingestion_id = event.get("ingestion_id")
         retry_count = event.get("retry_count", 0)
+        jwt_ctx_token = set_event_jwt_token(event.get("jwt_token"))
 
         try:
-            await emit_kafka_event_consumed_event(
-                tenant_id=event.get("tenant_id") or "unknown-tenant",
-                trace_id=event.get("trace_id"),
-                transaction_id=event.get("transaction_id"),
-                ingestion_id=ingestion_id or "unknown-ingestion",
-                kafka_topic=topic or self.topic,
-                consumer_group=self.consumer_group,
-                retry_count=int(retry_count or 0),
-                partition=partition,
-                offset=offset,
-            )
-        except Exception as emit_error:
-            logger.warning(
-                "Failed to emit memory.ingestion.kafka.event.consumed for ingestion_id=%s: %s",
-                ingestion_id,
-                emit_error,
-            )
-
-        # Process event
-        success = await self.process_event(event)
-
-        if success:
-            return True
-
-        # Failed - check if should retry
-        if retry_count < self.max_retries:
-            # Increment retry count for next attempt
-            event["retry_count"] = retry_count + 1
-
-            # Apply exponential backoff before retrying to avoid hot-looping
-            backoff_delay = min(2 ** retry_count, 60)
-            logger.warning(
-                f"[{self.consumer_id}] Will retry {ingestion_id} "
-                f"(attempt {retry_count + 1}/{self.max_retries}) "
-                f"after {backoff_delay} seconds"
-            )
-            await asyncio.sleep(backoff_delay)
-
-            # Republish event with updated retry count to Kafka
             try:
-                self.kafka_producer._producer.send(
-                    self.kafka_producer.topic,
-                    key=event.get("tenant_id"),
-                    value=event
+                await emit_kafka_event_consumed_event(
+                    tenant_id=event.get("tenant_id") or "unknown-tenant",
+                    trace_id=event.get("trace_id"),
+                    transaction_id=event.get("transaction_id"),
+                    ingestion_id=ingestion_id or "unknown-ingestion",
+                    kafka_topic=topic or self.topic,
+                    consumer_group=self.consumer_group,
+                    retry_count=int(retry_count or 0),
+                    partition=partition,
+                    offset=offset,
                 )
-                logger.info(
-                    f"[{self.consumer_id}] Republished {ingestion_id} with retry_count={event['retry_count']}"
+            except Exception as emit_error:
+                logger.warning(
+                    "Failed to emit memory.ingestion.kafka.event.consumed for ingestion_id=%s: %s",
+                    ingestion_id,
+                    emit_error,
                 )
-                # Return True to mark this event as "handled" and commit offset
-                # This prevents re-polling the original event on consumer restart
-                # The retry will happen via the republished event
+
+            # Process event
+            success = await self.process_event(event)
+
+            if success:
                 return True
-            except Exception as republish_error:
-                logger.error(f"Failed to republish event for retry: {republish_error}")
-                # Republish failed - return False so offset is not committed
+
+            # Failed - check if should retry
+            if retry_count < self.max_retries:
+                # Increment retry count for next attempt
+                event["retry_count"] = retry_count + 1
+
+                # Apply exponential backoff before retrying to avoid hot-looping
+                backoff_delay = min(2 ** retry_count, 60)
+                logger.warning(
+                    f"[{self.consumer_id}] Will retry {ingestion_id} "
+                    f"(attempt {retry_count + 1}/{self.max_retries}) "
+                    f"after {backoff_delay} seconds"
+                )
+                await asyncio.sleep(backoff_delay)
+
+                # Republish event with updated retry count to Kafka
+                try:
+                    self.kafka_producer._producer.send(
+                        self.kafka_producer.topic,
+                        key=event.get("tenant_id"),
+                        value=event
+                    )
+                    logger.info(
+                        f"[{self.consumer_id}] Republished {ingestion_id} with retry_count={event['retry_count']}"
+                    )
+                    # Return True to mark this event as "handled" and commit offset
+                    # This prevents re-polling the original event on consumer restart
+                    # The retry will happen via the republished event
+                    return True
+                except Exception as republish_error:
+                    logger.error(f"Failed to republish event for retry: {republish_error}")
+                    # Republish failed - return False so offset is not committed
+                    # and event will be retried on restart
+                    return False
+            # Max retries exceeded - move to DLQ
+            logger.error(
+                f"[{self.consumer_id}] Max retries exceeded for {ingestion_id}. Moving to DLQ."
+            )
+
+            # Include final retry count in DLQ event
+            event["retry_count"] = retry_count
+            event["final_retry_count"] = retry_count
+
+            # Publish to DLQ
+            try:
+                self.kafka_producer.publish_to_dlq(
+                    event=event,
+                    error_message=f"Failed after {retry_count} retries (max: {self.max_retries})"
+                )
+
+                await emit_ingestion_dlq_routed_event(
+                    tenant_id=event.get("tenant_id") or "unknown-tenant",
+                    trace_id=event.get("trace_id"),
+                    transaction_id=event.get("transaction_id"),
+                    ingestion_id=ingestion_id or "unknown-ingestion",
+                    retry_count=int(retry_count),
+                    max_retries=int(self.max_retries),
+                    dlq_topic=self.dlq_topic,
+                    last_error=str(
+                        event.get("last_error")
+                        or f"Failed after {retry_count} retries (max: {self.max_retries})"
+                    ),
+                )
+
+                # Return True to mark as "handled" and commit offset
+                # Event is now in DLQ and should not be re-polled
+                return True
+            except Exception as dlq_error:
+                logger.error(f"   CRITICAL: Failed to publish to DLQ: {dlq_error}")
+                # DLQ publish failed - return False so offset is not committed
                 # and event will be retried on restart
                 return False
-        # Max retries exceeded - move to DLQ
-        logger.error(
-            f"[{self.consumer_id}] Max retries exceeded for {ingestion_id}. Moving to DLQ."
-        )
-
-        # Include final retry count in DLQ event
-        event["retry_count"] = retry_count
-        event["final_retry_count"] = retry_count
-
-        # Publish to DLQ
-        try:
-            self.kafka_producer.publish_to_dlq(
-                event=event,
-                error_message=f"Failed after {retry_count} retries (max: {self.max_retries})"
-            )
-
-            await emit_ingestion_dlq_routed_event(
-                tenant_id=event.get("tenant_id") or "unknown-tenant",
-                trace_id=event.get("trace_id"),
-                transaction_id=event.get("transaction_id"),
-                ingestion_id=ingestion_id or "unknown-ingestion",
-                retry_count=int(retry_count),
-                max_retries=int(self.max_retries),
-                dlq_topic=self.dlq_topic,
-                last_error=str(
-                    event.get("last_error")
-                    or f"Failed after {retry_count} retries (max: {self.max_retries})"
-                ),
-            )
-
-            # Return True to mark as "handled" and commit offset
-            # Event is now in DLQ and should not be re-polled
-            return True
-        except Exception as dlq_error:
-            logger.error(f"   CRITICAL: Failed to publish to DLQ: {dlq_error}")
-            # DLQ publish failed - return False so offset is not committed
-            # and event will be retried on restart
-            return False
+        finally:
+            reset_event_jwt_token(jwt_ctx_token)
 
     async def run(self):
         """Main consumer loop"""

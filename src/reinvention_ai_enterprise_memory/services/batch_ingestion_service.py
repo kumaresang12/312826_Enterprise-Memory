@@ -27,6 +27,7 @@ from ..repositories.ingestion_repository import IngestionRepository
 from .document_version_service import DocumentVersionService
 from ..utils.event_emitters import (
     emit_ingestion_amendment_detected_event,
+    get_event_jwt_token,
     emit_kafka_event_published_event,
     emit_kafka_publish_failed_event,
     emit_minio_upload_completed_event,
@@ -90,6 +91,7 @@ class BatchIngestionService:
         ingestion_id: str = None,
         trace_id: str = None,
         transaction_id: str | None = None,
+        jwt_token: str | None = None,
         source_id: str = None,
         document_ids: list[str] = None,
         metadata: dict[str, Any] = None,
@@ -223,6 +225,7 @@ class BatchIngestionService:
                     source_id=source_id,
                     trace_id=trace_id,
                     transaction_id=transaction_id,
+                    jwt_token=jwt_token,
                     litellm_proxy_url=litellm_proxy_url,
                     litellm_team_id=litellm_team_id,
                     litellm_team_key=litellm_team_key,
@@ -514,6 +517,7 @@ class BatchIngestionService:
         source_id: str | None,
         trace_id: str | None,
         transaction_id: str | None,
+        jwt_token: str | None,
         litellm_proxy_url: str | None,
         litellm_team_id: str | None,
         litellm_team_key: str | None,
@@ -708,6 +712,7 @@ class BatchIngestionService:
                 "status": "PENDING",
                 "retry_count": 0,
                 "transaction_id": transaction_id,
+                "jwt_token": jwt_token or get_event_jwt_token(),
                 "presigned_url": presigned_url_info.url if presigned_url_info else None,
                 "presigned_url_expires_at": presigned_url_info.expires_at.isoformat()
                 if presigned_url_info

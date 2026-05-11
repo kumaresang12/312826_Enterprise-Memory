@@ -24,6 +24,11 @@ def reset_event_jwt_token(token: ContextToken) -> None:
     _EVENT_JWT_TOKEN.reset(token)
 
 
+def get_event_jwt_token() -> str | None:
+    """Get the currently scoped JWT token for event propagation."""
+    return _EVENT_JWT_TOKEN.get()
+
+
 def extract_tracking_headers(request: Request) -> dict[str, str | None]:
     """Extract common tracking values from incoming request headers."""
     trace_id = (
@@ -1088,6 +1093,241 @@ async def emit_retrieval_failed_event(
             query_hash=query_hash,
             failed_step=failed_step,
             error=error,
+        ),
+    )
+
+
+async def emit_arc_query_optimized_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    original_query_hash: str,
+    optimized_query_count: int,
+    latency_ms: int,
+    optimization_status: str,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit ARC Step 1 query optimization event."""
+    await emit_retrieval_custom_event(
+        event_type="memory.arc.query.optimized",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="ARC Step 1: LLM rewrote query to improve entity matching",
+            severity="info",
+            original_query_hash=original_query_hash,
+            optimized_query_count=optimized_query_count,
+            optimization_status=optimization_status,
+            latency_ms=latency_ms,
+        ),
+    )
+
+
+async def emit_arc_vector_retrieved_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    sub_query_count: int,
+    collection_count: int,
+    result_count: int,
+    latency_ms: int,
+    collection_name: str,
+    retrieval_method: str,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit ARC Step 2 vector retrieval event."""
+    await emit_retrieval_custom_event(
+        event_type="memory.arc.vector.retrieved",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="ARC Step 2: Batch embedding and parallel Milvus search across sub-queries",
+            severity="info",
+            sub_query_count=sub_query_count,
+            collection_count=collection_count,
+            collection_name=collection_name,
+            retrieval_method=retrieval_method,
+            result_count=result_count,
+            latency_ms=latency_ms,
+        ),
+    )
+
+
+async def emit_arc_entity_identified_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    entity_count: int,
+    source_ids: list[str],
+    latency_ms: int,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit ARC Step 3 entity identification event."""
+    await emit_retrieval_custom_event(
+        event_type="memory.arc.entity.identified",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="ARC Step 3: Chunks grouped by source_id to identify candidate solutions/assets",
+            severity="info",
+            entity_count=entity_count,
+            source_ids=source_ids,
+            latency_ms=latency_ms,
+        ),
+    )
+
+
+async def emit_arc_entity_selected_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    candidate_count: int,
+    selected_count: int,
+    selected_entity_ids: list[str],
+    selection_method: str,
+    latency_ms: int,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit ARC Step 4 entity selection event."""
+    await emit_retrieval_custom_event(
+        event_type="memory.arc.entity.selected",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="ARC Step 4: LLM selected best-matching entities from candidates",
+            severity="info",
+            candidate_count=candidate_count,
+            selected_count=selected_count,
+            selected_entity_ids=selected_entity_ids,
+            selection_method=selection_method,
+            latency_ms=latency_ms,
+        ),
+    )
+
+
+async def emit_arc_companion_loaded_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    entity_count: int,
+    loaded_fields: list[str],
+    total_tokens_loaded: int,
+    latency_ms: int,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit ARC Step 5 companion data loading event."""
+    await emit_retrieval_custom_event(
+        event_type="memory.arc.companion.loaded",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="ARC Step 5: Solution metadata, offerings, and contacts loaded for selected entities",
+            severity="info",
+            entity_count=entity_count,
+            loaded_fields=loaded_fields,
+            total_tokens_loaded=total_tokens_loaded,
+            latency_ms=latency_ms,
+        ),
+    )
+
+
+async def emit_arc_companion_summarized_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    summary_char_length: int,
+    summarized_entity_count: int,
+    latency_ms: int,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit ARC Step 6 companion summary event."""
+    await emit_retrieval_custom_event(
+        event_type="memory.arc.companion.summarized",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="ARC Step 6: LLM synthesized companion data into a structured summary",
+            severity="info",
+            summary_char_length=summary_char_length,
+            summarized_entity_count=summarized_entity_count,
+            latency_ms=latency_ms,
+        ),
+    )
+
+
+async def emit_arc_result_packaged_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    entity_count: int,
+    total_pipeline_latency_ms: int,
+    result_size_bytes: int,
+    warnings_count: int,
+    latency_ms: int,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit ARC Step 7 result packaging event."""
+    await emit_retrieval_custom_event(
+        event_type="memory.arc.result.packaged",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="ARC Step 7: Final result assembled with full pipeline metadata",
+            severity="info",
+            entity_count=entity_count,
+            total_pipeline_latency_ms=total_pipeline_latency_ms,
+            result_size_bytes=result_size_bytes,
+            warnings_count=warnings_count,
+            latency_ms=latency_ms,
         ),
     )
 
