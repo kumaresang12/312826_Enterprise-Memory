@@ -22,6 +22,22 @@ logger = logging.getLogger(__name__)
 PROJECT_ID_PATTERN = re.compile(r'^PR_\d{6}_\d{2}$')
 
 
+class ProjectInitRollbackError(ValueError):
+    """Raised when project init fails after Milvus collection creation and rollback is attempted."""
+
+    def __init__(self, message: str, milvus_collection_name: str):
+        super().__init__(message)
+        self.milvus_collection_name = milvus_collection_name
+
+
+class ProjectInitRuntimeRollbackError(RuntimeError):
+    """Raised when a non-duplicate project init failure triggers Milvus rollback."""
+
+    def __init__(self, message: str, milvus_collection_name: str):
+        super().__init__(message)
+        self.milvus_collection_name = milvus_collection_name
+
+
 class ProjectService:
     """Service for project initialization and management"""
 
@@ -209,7 +225,7 @@ class ProjectService:
                 embedding_dimension=dimension,
                 description=request.description
             )
-        except ValueError:
+        except ValueError as exc:
             # Duplicate detected at DB level (race condition) — roll back Milvus and propagate.
             logger.warning(
                 f"[trace_id={trace_id}] Race-condition duplicate detected for project "
@@ -221,7 +237,12 @@ class ProjectService:
                     f"CRITICAL: Failed to drop orphaned Milvus collection {collection_name} "
                     f"after race-condition duplicate. Manual cleanup required."
                 )
-            raise
+            raise ProjectInitRollbackError(
+                message=(
+                    f"{str(exc)} Milvus collection has been rolled back."
+                ),
+                milvus_collection_name=collection_name,
+            ) from exc
 
         if not db_success:
             # Step 5: Rollback - drop orphaned Milvus collection
@@ -235,9 +256,12 @@ class ProjectService:
                     f"CRITICAL: Failed to drop orphaned Milvus collection {collection_name}. "
                     f"Manual cleanup required."
                 )
-            raise RuntimeError(
-                f"Failed to save project '{request.project_name}' to database. "
-                f"Milvus collection has been rolled back."
+            raise ProjectInitRuntimeRollbackError(
+                message=(
+                    f"Failed to save project '{request.project_name}' to database. "
+                    f"Milvus collection has been rolled back."
+                ),
+                milvus_collection_name=collection_name,
             )
 
         logger.info(f"[trace_id={trace_id}] Project persisted to database: {project_id}")
