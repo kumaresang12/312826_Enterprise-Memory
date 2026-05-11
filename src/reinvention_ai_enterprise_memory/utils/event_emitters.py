@@ -3,6 +3,7 @@
 import logging
 import uuid
 from typing import Any
+from contextvars import ContextVar, Token as ContextToken
 import json
 import time
 from fastapi import Request,Response
@@ -10,6 +11,17 @@ from starlette.responses import Response as StarletteResponse
 from event_library import EventContext, send_event
 
 logger = logging.getLogger(__name__)
+_EVENT_JWT_TOKEN: ContextVar[str | None] = ContextVar("event_jwt_token", default=None)
+
+
+def set_event_jwt_token(jwt_token: str | None) -> ContextToken:
+    """Set request-scoped JWT token for downstream event emissions."""
+    return _EVENT_JWT_TOKEN.set(jwt_token)
+
+
+def reset_event_jwt_token(token: ContextToken) -> None:
+    """Reset request-scoped JWT token context after request completion."""
+    _EVENT_JWT_TOKEN.reset(token)
 
 
 def extract_tracking_headers(request: Request) -> dict[str, str | None]:
@@ -70,9 +82,9 @@ def build_event_context(
     user_id: str | None = None,
     run_id: str | None = None,
     memory_id: str | None = None,
+    jwt_token: str | None = None,
 ) -> EventContext:
     """Build a default EventContext from request headers or explicit values."""
-    jwt_token = None
     if request is not None:
         tenant_id = tenant_id or request.headers.get("tenant-id")
         region = region or request.headers.get("region") or request.headers.get("x-region")
@@ -80,7 +92,10 @@ def build_event_context(
         run_id = run_id or request.headers.get("x-transactionid") or request.headers.get(
             "x-transaction-id"
         )
-        jwt_token = extract_bearer_token(request)
+        jwt_token = jwt_token or extract_bearer_token(request)
+
+    if jwt_token is None:
+        jwt_token = _EVENT_JWT_TOKEN.get()
 
     return EventContext(
         tenant_id=tenant_id,
@@ -133,6 +148,7 @@ async def _emit_ingestion_lifecycle_event(
     region: str | None = None,
     user_id: str | None = None,
     memory_id: str | None = None,
+    jwt_token: str | None = None,
 ) -> None:
     """Emit ingestion lifecycle event with consistent context contract."""
     await emit_event(
@@ -147,6 +163,7 @@ async def _emit_ingestion_lifecycle_event(
             region=region,
             user_id=user_id,
             memory_id=memory_id,
+            jwt_token=jwt_token,
         ),
         payload=payload,
         key=key or trace_id or transaction_id or ingestion_id_or_default(payload),
@@ -198,6 +215,7 @@ async def emit_ingestion_custom_event(
     region: str | None = None,
     user_id: str | None = None,
     memory_id: str | None = None,
+    jwt_token: str | None = None,
     key: str | None = None,
 ) -> None:
     """Emit an ingestion-scoped event using the shared ingestion lifecycle path."""
@@ -213,6 +231,7 @@ async def emit_ingestion_custom_event(
         region=region,
         user_id=user_id,
         memory_id=memory_id,
+        jwt_token=jwt_token,
     )
 
 
@@ -801,6 +820,7 @@ async def emit_retrieval_custom_event(
     region: str | None = None,
     user_id: str | None = None,
     memory_id: str | None = None,
+    jwt_token: str | None = None,
     key: str | None = None,
 ) -> None:
     """Emit retrieval-scoped event using shared context and guarded event emission."""
@@ -816,6 +836,7 @@ async def emit_retrieval_custom_event(
             region=region,
             user_id=user_id,
             memory_id=memory_id,
+            jwt_token=jwt_token,
         ),
         payload=payload,
         key=key or trace_id or transaction_id or "retrieval",

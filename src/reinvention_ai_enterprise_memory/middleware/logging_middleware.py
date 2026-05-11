@@ -15,7 +15,10 @@ from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
     emit_api_response_sent_event,
     emit_project_init_requested_event,
     emit_project_init_response_event,
+    extract_bearer_token,
     extract_tracking_headers,
+    reset_event_jwt_token,
+    set_event_jwt_token,
 )
 
 logger = logging.getLogger(__name__)
@@ -54,124 +57,133 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
         Returns:
             Response: The HTTP response
         """
-        # Skip logging for certain paths (e.g., health checks)
-        if request.url.path in self.skip_paths:
-            return await call_next(request)
-
-        # Start timing the request
-        start_time = time.time()
-
-        # Extract tracking headers (case-insensitive)
-        tracking = extract_tracking_headers(request)
-        trace_id = tracking["trace_id"] or ""
-        product_caller = tracking["product_caller"]
-        transaction_id = tracking["transaction_id"]
-        # Log incoming request
-        logger.info(
-            f"REQUEST - {request.method} {request.url.path} | "
-            f"trace_id={trace_id} | "
-            f"product_caller={product_caller or 'N/A'} | "
-            f"transaction_id={transaction_id or 'N/A'}"
-        )
-
-        await emit_api_request_received_event(
-            request=request,
-            trace_id=trace_id,
-            product_caller=product_caller,
-        )
-
-        # Process the request
+        jwt_ctx_token = set_event_jwt_token(extract_bearer_token(request))
         try:
-            response = await call_next(request)
-        except Exception as e:
-            # Calculate duration even for errors
+            # Skip logging for certain paths (e.g., health checks)
+            if request.url.path in self.skip_paths:
+                return await call_next(request)
+
+            # Start timing the request
+            start_time = time.time()
+
+            # Extract tracking headers (case-insensitive)
+            tracking = extract_tracking_headers(request)
+            trace_id = tracking["trace_id"] or ""
+            product_caller = tracking["product_caller"]
+            transaction_id = tracking["transaction_id"]
+            # Log incoming request
+            logger.info(
+                f"REQUEST - {request.method} {request.url.path} | "
+                f"trace_id={trace_id} | "
+                f"product_caller={product_caller or 'N/A'} | "
+                f"transaction_id={transaction_id or 'N/A'}"
+            )
+
+            await emit_api_request_received_event(
+                request=request,
+                trace_id=trace_id,
+                product_caller=product_caller,
+            )
+
+            # Process the request
+            try:
+                response = await call_next(request)
+            except Exception as e:
+                # Calculate duration even for errors
+                duration_ms = (time.time() - start_time) * 1000
+
+                await emit_api_response_sent_event(
+                    request=request,
+                    trace_id=trace_id,
+                    product_caller=product_caller,
+                    status_code=500,
+                    duration_ms=round(duration_ms),
+                )
+
+                # Log failed request
+                logger.error(
+                    f"RESPONSE - {request.method} {request.url.path} | "
+                    f"status=500 | "
+                    f"duration={duration_ms:.2f}ms | "
+                    f"trace_id={trace_id} | "
+                    f"product_caller={product_caller or 'N/A'} | "
+                    f"transaction_id={transaction_id or 'N/A'} | "
+                    f"error={str(e)}"
+                )
+                raise
+
+            # Calculate request duration
             duration_ms = (time.time() - start_time) * 1000
+
+            # Log outgoing response
+            log_level = logging.INFO if response.status_code < 400 else logging.WARNING
+            logger.log(
+                log_level,
+                f"RESPONSE - {request.method} {request.url.path} | "
+                f"status={response.status_code} | "
+                f"duration={duration_ms:.2f}ms | "
+                f"trace_id={trace_id} | "
+                f"product_caller={product_caller or 'N/A'} | "
+                f"transaction_id={transaction_id or 'N/A'}",
+            )
 
             await emit_api_response_sent_event(
                 request=request,
                 trace_id=trace_id,
                 product_caller=product_caller,
-                status_code=500,
+                status_code=response.status_code,
                 duration_ms=round(duration_ms),
             )
 
-            # Log failed request
-            logger.error(
-                f"RESPONSE - {request.method} {request.url.path} | "
-                f"status=500 | "
-                f"duration={duration_ms:.2f}ms | "
-                f"trace_id={trace_id} | "
-                f"product_caller={product_caller or 'N/A'} | "
-                f"transaction_id={transaction_id or 'N/A'} | "
-                f"error={str(e)}"
-            )
-            raise
+            return response
+        finally:
+            reset_event_jwt_token(jwt_ctx_token)
 
-        # Calculate request duration
-        duration_ms = (time.time() - start_time) * 1000
 
-        # Log outgoing response
-        log_level = logging.INFO if response.status_code < 400 else logging.WARNING
-        logger.log(
-            log_level,
-            f"RESPONSE - {request.method} {request.url.path} | "
-            f"status={response.status_code} | "
-            f"duration={duration_ms:.2f}ms | "
-            f"trace_id={trace_id} | "
-            f"product_caller={product_caller or 'N/A'} | "
-            f"transaction_id={transaction_id or 'N/A'}",
-        )
-
-        await emit_api_response_sent_event(
-            request=request,
-            trace_id=trace_id,
-            product_caller=product_caller,
-            status_code=response.status_code,
-            duration_ms=round(duration_ms),
-        )
-
-        return response
 class ProjectManagementEventLoggingMiddleware(BaseHTTPMiddleware):
     def __init__(self, app: ASGIApp):
         super().__init__(app)
 
     async def dispatch(self, request: Request, call_next: Callable) -> Response:
-        if request.url.path=="/v1/projects/init":
-            start_time = time.time()
+        jwt_ctx_token = set_event_jwt_token(extract_bearer_token(request))
+        try:
+            if request.url.path == "/v1/projects/init":
+                start_time = time.time()
 
-            tracking = extract_tracking_headers(request)
-            trace_id = tracking["trace_id"]
-            product_caller = tracking["product_caller"]
-            transaction_id = tracking["transaction_id"]
-            classification_context = tracking["classification_context"]
-            language = request.headers.get("language")
+                tracking = extract_tracking_headers(request)
+                trace_id = tracking["trace_id"]
+                product_caller = tracking["product_caller"]
+                transaction_id = tracking["transaction_id"]
+                classification_context = tracking["classification_context"]
+                language = request.headers.get("language")
 
-            logger.info(
-                f"PROJECT INIT REQUEST - {request.method} {request.url.path} | "
-                f"trace_id={trace_id} | "
-                f"product_caller={product_caller or 'N/A'} | "
-                f"transaction_id={transaction_id or 'N/A'} | "
-                f"classification_context={classification_context or 'N/A'}"
-            )
-            await emit_project_init_requested_event(
-                request=request,
-                trace_id=trace_id,
-                product_caller=product_caller,
-                transaction_id=transaction_id,
-                classification_context=classification_context,
-                language=language
-            )
-            response = await call_next(request)
-            response = await emit_project_init_response_event(
-                response=response,
-                request=request,
-                start_time=start_time,
-                trace_id=trace_id,
-                product_caller=product_caller,
-                transaction_id=transaction_id,
-                classification_context=classification_context,
-                language=language
-            )
-            return response
-        else:
+                logger.info(
+                    f"PROJECT INIT REQUEST - {request.method} {request.url.path} | "
+                    f"trace_id={trace_id} | "
+                    f"product_caller={product_caller or 'N/A'} | "
+                    f"transaction_id={transaction_id or 'N/A'} | "
+                    f"classification_context={classification_context or 'N/A'}"
+                )
+                await emit_project_init_requested_event(
+                    request=request,
+                    trace_id=trace_id,
+                    product_caller=product_caller,
+                    transaction_id=transaction_id,
+                    classification_context=classification_context,
+                    language=language,
+                )
+                response = await call_next(request)
+                response = await emit_project_init_response_event(
+                    response=response,
+                    request=request,
+                    start_time=start_time,
+                    trace_id=trace_id,
+                    product_caller=product_caller,
+                    transaction_id=transaction_id,
+                    classification_context=classification_context,
+                    language=language,
+                )
+                return response
             return await call_next(request)
+        finally:
+            reset_event_jwt_token(jwt_ctx_token)
