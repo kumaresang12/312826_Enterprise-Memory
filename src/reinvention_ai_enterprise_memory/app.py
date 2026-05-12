@@ -101,6 +101,7 @@ from src.reinvention_ai_enterprise_memory.core.auth import TokenClaims, get_toke
 from src.reinvention_ai_auth_shim.fastapi_adapter import AuthShimMiddleware
 from src.reinvention_ai_enterprise_memory.middleware.logging_middleware import (
     ProjectManagementEventLoggingMiddleware,
+    MethodOneEventLoggingMiddleware,
     RequestResponseLoggingMiddleware,
 )
 
@@ -117,7 +118,6 @@ app = FastAPI(
     version="2.0.0",
     root_path=os.getenv("ROOT_PATH", ""),
 )
-
 # Add SHIM middleware first so CORS remains outermost and can decorate
 # early 401/403 responses with CORS headers.
 app.add_middleware(AuthShimMiddleware)
@@ -138,7 +138,7 @@ app.add_middleware(
     skip_paths={"/"},  # Skip health check endpoint to reduce noise
 )
 app.add_middleware(ProjectManagementEventLoggingMiddleware)
-
+app.add_middleware(MethodOneEventLoggingMiddleware)
 
 # Startup event
 @app.on_event("startup")
@@ -1164,6 +1164,8 @@ async def retrieve_documents(
         )
 
         # ── ARC Enriched Retrieval Pipeline ──
+        # When both arc_retrieval and method_one_retrieval are true, ARC takes precedence.
+        # Method One will run after ARC completes only if ARC is not enabled.
         if request.arc_retrieval:
             import time as _time
             arc_start_time = _time.time()
