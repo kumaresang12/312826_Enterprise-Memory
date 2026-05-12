@@ -76,8 +76,15 @@ from src.reinvention_ai_enterprise_memory.utils.validation_dependencies import (
 from src.reinvention_ai_enterprise_memory.utils.validator import InputValidator
 from src.reinvention_ai_enterprise_memory.utils.query_normalizer import QueryNormalizer
 from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
+    emit_arc_companion_loaded_event,
+    emit_arc_companion_summarized_event,
+    emit_arc_entity_identified_event,
+    emit_arc_entity_selected_event,
     emit_arc_entity_selector_token_usage_event,
+    emit_arc_query_optimized_event,
     emit_arc_query_optimizer_token_usage_event,
+    emit_arc_result_packaged_event,
+    emit_arc_vector_retrieved_event,
     emit_ingestion_custom_event,
     emit_llm_answer_token_usage_event,
     emit_llm_rerank_token_usage_event,
@@ -1250,6 +1257,100 @@ async def retrieve_documents(
             query_opt_status = getattr(pipeline_metadata, "query_optimization", None)
             entity_selection_status = getattr(pipeline_metadata, "entity_selection", None)
             step_latencies = getattr(pipeline_metadata, "step_latencies_ms", None) or {}
+            sub_query_count = int(getattr(pipeline_metadata, "sub_query_count", 1) or 1)
+            arc_chunks = arc_result.get("chunks") or []
+            arc_entities = arc_result.get("entities") or []
+
+            source_ids = sorted(
+                {
+                    str(source_id)
+                    for source_id in (
+                        chunk.source_id if hasattr(chunk, "source_id") else chunk.get("source_id")
+                        for chunk in arc_chunks
+                    )
+                    if source_id
+                }
+            )
+            selected_entity_ids = [str(entity.slug) for entity in arc_entities if getattr(entity, "slug", None)]
+            loaded_fields = sorted(
+                {
+                    str(field)
+                    for entity in arc_entities
+                    for field in (getattr(entity, "companion_data", None) or {}).keys()
+                    if field
+                }
+            )
+            summary_char_length = sum(
+                len(str(getattr(entity, "companion_summary", "") or ""))
+                for entity in arc_entities
+            )
+
+            await emit_arc_query_optimized_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                original_query_hash=query_hash,
+                optimized_query_count=sub_query_count,
+                optimization_status=str(query_opt_status or "unknown"),
+                latency_ms=round(float(step_latencies.get("step1_query_optimization", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
+
+            await emit_arc_vector_retrieved_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                sub_query_count=sub_query_count,
+                collection_count=1,
+                collection_name=arc_collection_name,
+                retrieval_method=retrieval_method,
+                result_count=len(arc_chunks),
+                latency_ms=round(float(step_latencies.get("step2_vector_retrieval", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
+
+            await emit_arc_entity_identified_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                entity_count=int(getattr(pipeline_metadata, "total_candidates", 0) or 0),
+                source_ids=source_ids,
+                latency_ms=round(float(step_latencies.get("step3_entity_identification", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
+
+            await emit_arc_entity_selected_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                candidate_count=int(getattr(pipeline_metadata, "total_candidates", 0) or 0),
+                selected_count=len(selected_entity_ids),
+                selected_entity_ids=selected_entity_ids,
+                selection_method=str(entity_selection_status or "unknown"),
+                latency_ms=round(float(step_latencies.get("step4_entity_selection", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
+
+            await emit_arc_companion_loaded_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                entity_count=len([e for e in arc_entities if getattr(e, "companion_data", None)]),
+                loaded_fields=loaded_fields,
+                total_tokens_loaded=int(getattr(pipeline_metadata, "companion_budget_chars", 0) or 0),
+                latency_ms=round(float(step_latencies.get("step5_companion_loading", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
+
+            await emit_arc_companion_summarized_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                summary_char_length=summary_char_length,
+                summarized_entity_count=len([e for e in arc_entities if getattr(e, "companion_summary", None)]),
+                latency_ms=round(float(step_latencies.get("step6_companion_summary", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
 
             def _usage_field(entry: dict, key: str) -> int:
                 try:
@@ -1310,6 +1411,22 @@ async def retrieve_documents(
                     "retrieval_method": retrieval_method,
                     "arc_retrieval": True,
                 },
+            )
+
+            arc_response_size_bytes = len(
+                json.dumps(arc_response.model_dump(), default=str).encode("utf-8")
+            )
+
+            await emit_arc_result_packaged_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                entity_count=len(arc_entities),
+                total_pipeline_latency_ms=round(float(getattr(pipeline_metadata, "latency_ms", 0.0) or 0.0)),
+                result_size_bytes=arc_response_size_bytes,
+                warnings_count=len(arc_result.get("warnings") or []),
+                latency_ms=round(float(step_latencies.get("step7_package_result", 0.0) or 0.0)),
+                user_id=authorization.user_id,
             )
 
             # Cache the ARC result
