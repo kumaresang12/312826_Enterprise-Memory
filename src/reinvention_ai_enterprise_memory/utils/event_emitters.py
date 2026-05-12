@@ -4,6 +4,7 @@ import logging
 import uuid
 from typing import Any
 from contextvars import ContextVar, Token as ContextToken
+from decimal import Decimal, InvalidOperation
 import json
 import time
 from fastapi import Request,Response
@@ -206,6 +207,19 @@ def _build_event_payload(
         "severity": severity,
         **fields,
     }
+
+
+def _format_token_cost(value: Any) -> str:
+    """Return a plain decimal string for token cost values (no scientific notation)."""
+    try:
+        decimal_value = Decimal(str(value if value is not None else 0))
+    except (InvalidOperation, ValueError, TypeError):
+        decimal_value = Decimal("0")
+
+    plain = format(decimal_value, "f")
+    if "." in plain:
+        plain = plain.rstrip("0").rstrip(".")
+    return plain or "0"
 
 
 async def emit_ingestion_custom_event(
@@ -1365,7 +1379,7 @@ async def emit_llm_answer_token_usage_event(
             prompt_tokens=prompt_tokens,
             completion_tokens=completion_tokens,
             total_tokens=total_tokens,
-            total_token_cost=str(total_token_cost),
+            total_token_cost=_format_token_cost(total_token_cost),
             latency_ms=latency_ms,
         ),
     )
@@ -1403,7 +1417,7 @@ async def emit_llm_rerank_token_usage_event(
             prompt_tokens=prompt_tokens,
             completion_tokens=completion_tokens,
             total_tokens=total_tokens,
-            total_token_cost=str(total_token_cost),
+            total_token_cost=_format_token_cost(total_token_cost),
             latency_ms=latency_ms,
         ),
     )
@@ -1441,7 +1455,7 @@ async def emit_arc_query_optimizer_token_usage_event(
             prompt_tokens=prompt_tokens,
             completion_tokens=completion_tokens,
             total_tokens=total_tokens,
-            total_token_cost=str(total_token_cost),
+            total_token_cost=_format_token_cost(total_token_cost),
             latency_ms=latency_ms,
         ),
     )
@@ -1479,7 +1493,7 @@ async def emit_arc_entity_selector_token_usage_event(
             prompt_tokens=prompt_tokens,
             completion_tokens=completion_tokens,
             total_tokens=total_tokens,
-            total_token_cost=str(total_token_cost),
+            total_token_cost=_format_token_cost(total_token_cost),
             latency_ms=latency_ms,
         ),
     )
@@ -1517,7 +1531,7 @@ async def emit_method_one_sa_token_usage_event(
             prompt_tokens=prompt_tokens,
             completion_tokens=completion_tokens,
             total_tokens=total_tokens,
-            total_token_cost=str(total_token_cost),
+            total_token_cost=_format_token_cost(total_token_cost),
             latency_ms=latency_ms,
         ),
     )
@@ -1557,7 +1571,7 @@ async def emit_embedding_token_usage_event(
             prompt_tokens=prompt_tokens,
             completion_tokens=completion_tokens,
             total_tokens=total_tokens,
-            total_token_cost=str(total_token_cost),
+            total_token_cost=_format_token_cost(total_token_cost),
             latency_ms=latency_ms,
         ),
     )
