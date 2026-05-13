@@ -65,8 +65,17 @@ def extract_bearer_token(request: Request) -> str | None:
 async def _read_response_body(response) -> tuple[bytes, object]:
     """Consume the streaming body and return (raw_bytes, rebuilt_response)."""
     body_bytes = b""
-    async for chunk in response.body_iterator:
-        body_bytes += chunk
+
+    # Streaming responses expose body_iterator (e.g., StreamingResponse).
+    # Rebuilt plain Response instances expose body bytes directly.
+    if hasattr(response, "body_iterator") and response.body_iterator is not None:
+        async for chunk in response.body_iterator:
+            body_bytes += chunk
+    elif hasattr(response, "body"):
+        existing_body = response.body
+        if existing_body:
+            body_bytes = bytes(existing_body)
+
     # Rebuild the response so it can still be returned to the client
     rebuilt = StarletteResponse(
         content=body_bytes,
@@ -1826,7 +1835,6 @@ async def emit_method_one_retrieval_started_event(*,
         tenant_id=tenant_id,
         trace_id=trace_id,
         transaction_id=transaction_id,
-        product_caller=product_caller,
         payload={
             "description": "Two phase standard approach (SA) selection initiated",
             "severity": "info",
@@ -1857,7 +1865,6 @@ async def emit_method_one_sa_selected_event(*,
             tenant_id=tenant_id,
             trace_id=trace_id,
             transaction_id=transaction_id,
-            product_caller=product_caller,
             payload={
                 "description":"Standard approach selected from candidates for methodOne retrieval",
                 "severity": "info",
@@ -1866,4 +1873,40 @@ async def emit_method_one_sa_selected_event(*,
             },
             key=trace_id,
         )
+    return response
     
+async def emit_method_one_retrieval_completed_event(*,
+    request: Request,
+    response: Response,
+    trace_id: str,
+    tenant_id: str,
+    product_caller: str | None,
+    transaction_id: str | None,
+):
+    logger.info(
+        f"METHOD ONE RETRIEVAL COMPLETED - {request.method} {request.url.path} | "
+        f"trace_id={trace_id} | "
+        f"product_caller={product_caller or 'N/A'} | "
+        f"transaction_id={transaction_id or 'N/A'}",
+    )
+    body_bytes, response = await _read_response_body(response)
+    response_payload = json.loads(body_bytes.decode("utf-8")) if body_bytes else {}
+    retrieval_latency_ms = (response_payload.get("metadata") or {}).get("retrieval_latency_ms")
+    result_count = response_payload.get("total_results")
+    if response_payload.get("selected_sa") and response_payload.get("sa_plan"):
+        await emit_retrieval_custom_event(
+            event_type="memory.method_one.retrieval.completed",
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            payload={
+                "description":"Method One full pipeline retrieval completed",
+                "severity": "info",
+                "product_caller": product_caller,
+                "transaction_id": transaction_id,
+                "retrieval_latency_ms": retrieval_latency_ms,
+                "result_count": result_count,
+            },
+            key=trace_id,
+        )
+    return response
