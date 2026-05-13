@@ -63,7 +63,8 @@ CH2 --> CH3[Generate LLM answer]
 CH3 --> CH4{method_one_retrieval enabled?}
 CH4 -->|Yes| CH5[Phase 2 SA selection + load SA plan]
 CH4 -->|No| CH6[Skip SA selection]
-CH5 --> CH7[Return RetrievalResponse cache_hit=true]
+CH5 --> CH5A[Condense plan: LLM selects 20 key steps from full plan]
+CH5A --> CH7[Return RetrievalResponse cache_hit=true]
 CH6 --> CH7
 
 W -->|No| CM1[Record cache miss path]
@@ -86,7 +87,8 @@ CM7 --> CM8[Generate LLM answer]
 CM8 --> CM9{method_one_retrieval enabled?}
 CM9 -->|Yes| M11[Phase 2 SA selection + load SA plan]
 CM9 -->|No| M12[Skip SA selection]
-M11 --> CM10[Cache results and record cache set/error metrics]
+M11 --> M11A[Condense plan: LLM selects 20 key steps from full plan]
+M11A --> CM10[Cache results and record cache set/error metrics]
 M12 --> CM10
 CM10 --> CM11[Return RetrievalResponse cache_hit=false]
 

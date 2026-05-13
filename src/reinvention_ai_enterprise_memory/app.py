@@ -52,6 +52,7 @@ from src.reinvention_ai_enterprise_memory.utils.zip_ingestion import ZipIngestio
 from src.reinvention_ai_enterprise_memory.services.llm_answer_service import LLMAnswerService
 from src.reinvention_ai_enterprise_memory.services.llm_rerank_service import LLMRerankService
 from src.reinvention_ai_enterprise_memory.services.method_one_selection_service import MethodOneSASelectionService
+from src.reinvention_ai_enterprise_memory.services.sa_plan_condensation_service import SAPlannCondensationService
 from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_plan
 from src.reinvention_ai_enterprise_memory.services.project_service import ProjectService
 from src.reinvention_ai_enterprise_memory.services.redis_cache_service import get_redis_cache_service
@@ -1228,8 +1229,18 @@ async def retrieve_documents(
                     llm_model=llm_model,
                 )
                 if selected_sa:
-                    sa_plan = get_sa_plan(selected_sa)
-                    logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
+                    full_plan = get_sa_plan(selected_sa)
+                    logger.info("Loaded %d plan steps for SA '%s'", len(full_plan), selected_sa)
+                    
+                    # Condense plan to key steps using LLM
+                    condensation_service = SAPlannCondensationService()
+                    sa_plan = condensation_service.condense_plan(
+                        full_plan=full_plan,
+                        llm_service=embedding_service,
+                        llm_model=llm_model,
+                        target_steps=20,
+                    )
+                    logger.info("Condensed plan from %d to %d steps", len(full_plan), len(sa_plan))
             
             return RetrievalResponse(
                 search_query=request.search_query,
@@ -1380,8 +1391,18 @@ async def retrieve_documents(
                 llm_model=llm_model,
             )
             if selected_sa:
-                sa_plan = get_sa_plan(selected_sa)
-                logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
+                full_plan = get_sa_plan(selected_sa)
+                logger.info("Loaded %d plan steps for SA '%s'", len(full_plan), selected_sa)
+                
+                # Condense plan to key steps using LLM
+                condensation_service = SAPlannCondensationService()
+                sa_plan = condensation_service.condense_plan(
+                    full_plan=full_plan,
+                    llm_service=embedding_service,
+                    llm_model=llm_model,
+                    target_steps=20,
+                )
+                logger.info("Condensed plan from %d to %d steps", len(full_plan), len(sa_plan))
 
         if final_chunks:
             ingestion_pairs = list(
