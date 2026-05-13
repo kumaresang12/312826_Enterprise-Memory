@@ -60,6 +60,18 @@ python-json-logger>=2.0.7
 structlog>=24.4.0
 psutil>=6.0.0
 
+# OpenTelemetry (Requested)
+opentelemetry-distro>=0.51b0
+opentelemetry-exporter-otlp-proto-grpc>=1.30.0
+opentelemetry-instrumentation-fastapi>=0.51b0
+opentelemetry-instrumentation-httpx>=0.51b0
+opentelemetry-instrumentation-sqlalchemy>=0.51b0
+opentelemetry-instrumentation-asyncpg>=0.51b0
+opentelemetry-instrumentation-redis>=0.51b0
+opentelemetry-instrumentation-confluent-kafka>=0.51b0
+opentelemetry-instrumentation-botocore>=0.51b0
+opentelemetry-instrumentation-logging>=0.51b0
+
 # Utilities
 python-dotenv>=1.0.0
 

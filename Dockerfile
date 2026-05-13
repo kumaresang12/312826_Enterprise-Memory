@@ -37,4 +37,4 @@ ENV PYTHONUNBUFFERED=1
 ENV PYTHONPATH=/app
 
 # Run the application
-CMD ["uvicorn", "src.reinvention_ai_enterprise_memory.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+CMD ["opentelemetry-instrument", "uvicorn", "src.reinvention_ai_enterprise_memory.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
