@@ -1,6 +1,26 @@
 # Retrieval Pipeline Flow (Tenant-Aware, Black and White)
 
 ```mermaid
+sequenceDiagram
+    participant User
+    participant ServiceA as Service A
+    participant ServiceB as Service B
+    participant Component1 as Component 1
+    participant Component2 as Component 2
+
+    User->>ServiceA: Request
+    ServiceA->>Component1: Process Request
+    Component1-->>ServiceA: Response
+    ServiceA->>ServiceB: Forward Request
+    ServiceB->>Component2: Further Processing
+    Component2-->>ServiceB: Result
+    ServiceB-->>User: Final Response
+
+    Note over ServiceA,Component1: Service A uses Component 1 for processing.
+    Note over ServiceB,Component2: Service B interacts with Component 2 for additional tasks.
+```
+
+```mermaid
 %%{init: {
   'theme': 'base',
   'themeVariables': {
