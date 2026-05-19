@@ -1367,6 +1367,7 @@ async def emit_llm_answer_token_usage_event(
     total_tokens: int,
     total_token_cost: str,
     latency_ms: int,
+    confidence_score: float | None = None,
     region: str | None = None,
     user_id: str | None = None,
     memory_id: str | None = None,
@@ -1390,6 +1391,7 @@ async def emit_llm_answer_token_usage_event(
             total_tokens=total_tokens,
             total_token_cost=_format_token_cost(total_token_cost),
             latency_ms=latency_ms,
+            confidence_score=round(confidence_score, 2) if confidence_score is not None else None,
         ),
     )
 

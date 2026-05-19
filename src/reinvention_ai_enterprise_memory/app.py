@@ -1588,6 +1588,8 @@ async def retrieve_documents(
                 )
 
             llm_usage = getattr(embedding_service, "last_llm_usage", None) or {}
+            _cache_hit_scores = [c.similarity_percentage for c in result_chunks if c.similarity_percentage]
+            _cache_hit_confidence = max(_cache_hit_scores) if _cache_hit_scores else None
             await emit_llm_answer_token_usage_event(
                 tenant_id=tenant_id,
                 trace_id=trace_id,
@@ -1598,6 +1600,7 @@ async def retrieve_documents(
                 total_tokens=int(llm_usage.get("total_tokens", 0) or 0),
                 total_token_cost=str(float(llm_usage.get("total_cost_usd", 0.0) or 0.0)),
                 latency_ms=round(llm_summary_timer.elapsed_ms),
+                confidence_score=_cache_hit_confidence,
                 user_id=authorization.user_id,
             )
 
@@ -1872,6 +1875,8 @@ async def retrieve_documents(
             )
 
         llm_usage = getattr(embedding_service, "last_llm_usage", None) or {}
+        _final_scores = [c.similarity_percentage for c in final_chunks if c.similarity_percentage]
+        _final_confidence = max(_final_scores) if _final_scores else None
         await emit_llm_answer_token_usage_event(
             tenant_id=tenant_id,
             trace_id=trace_id,
@@ -1882,6 +1887,7 @@ async def retrieve_documents(
             total_tokens=int(llm_usage.get("total_tokens", 0) or 0),
             total_token_cost=str(float(llm_usage.get("total_cost_usd", 0.0) or 0.0)),
             latency_ms=round(llm_summary_timer.elapsed_ms),
+            confidence_score=_final_confidence,
             user_id=authorization.user_id,
         )
 
