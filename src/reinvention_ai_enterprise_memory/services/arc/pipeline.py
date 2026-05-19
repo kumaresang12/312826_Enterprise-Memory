@@ -127,6 +127,7 @@ def run_arc_pipeline(
         retrieval_method=retrieval_method,
         embedding_service=embedding_service,
         collection_name=collection_name,
+        tenant_id=tenant_id,
     )
 
     step2_ms = (time.time() - step2_start) * 1000
@@ -150,12 +151,25 @@ def run_arc_pipeline(
     logger.info("ARC Step 3 complete — %d candidate entities identified, latency=%.1fms", total_candidates, step3_ms)
 
     if not candidates:
+        warnings.append("No ARC entities identified from retrieved chunks; returning chunk-only response")
+        chunk_results = [build_chunk_result(chunk, score_key="score") for chunk in all_chunks]
         elapsed_ms = (time.time() - start_time) * 1000
-        return _build_empty_result(
-            optimization_status, optimized_query, elapsed_ms, warnings,
-            total_candidates=0,
-            step_latencies=step_latencies,
-        )
+        return {
+            "entities": [],
+            "chunks": chunk_results,
+            "pipeline_metadata": PipelineMetadata(
+                query_optimization=optimization_status,
+                optimized_query=optimized_query,
+                entity_selection="skipped",
+                selected_sections=requested_sections,
+                total_candidates=0,
+                companion_budget_chars=0,
+                companion_budget_limit=COMPANION_BUDGET_TOKENS,
+                latency_ms=round(elapsed_ms, 1),
+                step_latencies_ms=step_latencies,
+            ),
+            "warnings": warnings,
+        }
 
     # ── Step 4: LLM Entity Selection ──
     step4_start = time.time()
@@ -313,6 +327,7 @@ def _retrieve_chunks(
     retrieval_method: str,
     embedding_service: LiteLLMEmbeddingService,
     collection_name: str,
+    tenant_id: str,
 ) -> tuple[list[dict], set[str]]:
     """Step 2: Batch embed sub-queries and run parallel Milvus searches.
 
@@ -353,6 +368,7 @@ def _retrieve_chunks(
             results = milvus.search_similar_semantic(
                 collection_name=collection_name,
                 query_embedding=embedding,
+                tenant_id=tenant_id,
                 top_k=chunk_limit,
             )
             return [
