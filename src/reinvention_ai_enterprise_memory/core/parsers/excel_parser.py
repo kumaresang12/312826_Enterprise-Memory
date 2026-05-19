@@ -16,6 +16,11 @@ class ExcelDocumentParser(BaseDocumentParser):
     # File types supported by this parser
     SUPPORTED_EXTENSIONS = {'xlsx', 'xls', 'xlsm', 'xlsb', 'csv'}
     
+    @staticmethod
+    def _is_zip_container(file_bytes: bytes) -> bool:
+        """Return True when bytes indicate a ZIP/OpenXML workbook container."""
+        return file_bytes.startswith(b"PK\x03\x04")
+    
     def parse(self, file_bytes: bytes, filename: str, **kwargs) -> str:
         """
         Parse Excel or CSV document and extract text content.
@@ -43,47 +48,48 @@ class ExcelDocumentParser(BaseDocumentParser):
             return self._parse_csv(file_bytes, filename)
         
         try:
-            # Load workbook from bytes
-            workbook = load_workbook(BytesIO(file_bytes), data_only=True)
+            if self._is_zip_container(file_bytes):
+                # Load workbook from bytes
+                workbook = load_workbook(BytesIO(file_bytes), data_only=True)
             
-            # Extract text from all sheets
-            text_parts = []
-            
-            for sheet_name in workbook.sheetnames:
-                sheet = workbook[sheet_name]
+                # Extract text from all sheets
+                text_parts = []
                 
-                # Add sheet name as header
-                text_parts.append(f"=== Sheet: {sheet_name} ===")
+                for sheet_name in workbook.sheetnames:
+                    sheet = workbook[sheet_name]
+                    
+                    # Add sheet name as header
+                    text_parts.append(f"=== Sheet: {sheet_name} ===")
+                    
+                    # Extract all cell values
+                    sheet_text = []
+                    for row in sheet.iter_rows(values_only=True):
+                        # Filter out None values and convert to strings
+                        row_values = [
+                            str(cell) if cell is not None else ""
+                            for cell in row
+                        ]
+                        # Join row values with tab separator
+                        row_text = "\t".join(row_values).strip()
+                        if row_text:  # Only add non-empty rows
+                            sheet_text.append(row_text)
+                    
+                    # Add sheet content
+                    if sheet_text:
+                        text_parts.append("\n".join(sheet_text))
+                    
+                    # Add blank line between sheets
+                    text_parts.append("")
                 
-                # Extract all cell values
-                sheet_text = []
-                for row in sheet.iter_rows(values_only=True):
-                    # Filter out None values and convert to strings
-                    row_values = [
-                        str(cell) if cell is not None else ""
-                        for cell in row
-                    ]
-                    # Join row values with tab separator
-                    row_text = "\t".join(row_values).strip()
-                    if row_text:  # Only add non-empty rows
-                        sheet_text.append(row_text)
-                
-                # Add sheet content
-                if sheet_text:
-                    text_parts.append("\n".join(sheet_text))
-                
-                # Add blank line between sheets
-                text_parts.append("")
-            
-            # Close workbook
-            workbook.close()
-            
-            # Join all sheets with double newline
-            full_text = "\n\n".join(text_parts)
+                # Close workbook
+                workbook.close()
+                # Join all sheets with double newline
+                full_text = "\n\n".join(text_parts)
+            else:
+                full_text=self._parse_legacy_xls(file_bytes, filename)
             
             if not full_text.strip():
                 raise ValueError(f"No text content extracted from Excel file: {filename}")
-            
             return full_text
             
         except Exception as e:
@@ -157,3 +163,31 @@ class ExcelDocumentParser(BaseDocumentParser):
                 raise ValueError(f"Error parsing CSV with different encoding: {str(e)}")
         except Exception as e:
             raise ValueError(f"Error parsing CSV document: {str(e)}")
+    def _parse_legacy_xls(self, file_bytes: bytes, filename: str) -> str:
+        """
+        Parse legacy XLS file using olefile and extract text content.
+        """
+        import xlrd
+        book=xlrd.open_workbook(file_contents=file_bytes)
+        text_parts = []
+        for sheet in book.sheets():
+            text_parts.append(f"=== Sheet: {sheet.name} ===")
+            sheet_text = []
+            for row_idx in range(sheet.nrows):
+                row_values = [
+                    str(sheet.cell_value(row_idx, col_idx)).strip()
+                    for col_idx in range(sheet.ncols)
+                ]
+                row_text = "\t".join(row_values).strip()
+                if row_text:
+                    sheet_text.append(row_text)
+            if sheet_text:
+                text_parts.append("\n".join(sheet_text))
+            text_parts.append("")
+        if hasattr(book, 'release_resources'):
+            book.release_resources()
+        full_text="\n\n".join(text_parts).strip()
+        if not full_text:
+            raise ValueError(f"No text content extracted from legacy XLS file: {filename}")
+        return full_text
+

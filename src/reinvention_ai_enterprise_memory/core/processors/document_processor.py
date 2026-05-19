@@ -34,6 +34,9 @@ class DocumentProcessor:
         Supported formats:
         - PDF, DOCX, DOC, TXT (via Fitz parser)
         - XLSX, XLS, XLSM (via Excel parser)
+        - PPTX, PPT (via PowerPoint parser)
+        - HTML (via HTML parser)
+        - Image files (via OCR or image parser)
         
         Args:
             file_content: File content as bytes
@@ -50,49 +53,88 @@ class DocumentProcessor:
                 file_content,
                 filename,
             )
-            recommended_strategy = DocumentTypeDetector.recommend_parser_strategy(
-                doc_type,
-                content_format,
+            # Build parser attempts in priority order (magic type first on conflicts).
+            doc_types = doc_type if isinstance(doc_type, list) else [doc_type]
+            content_formats = content_format if isinstance(content_format, list) else [content_format]
+
+            if len(content_formats) < len(doc_types):
+                content_formats = content_formats + [content_formats[-1]] * (len(doc_types) - len(content_formats))
+
+            attempts = list(zip(doc_types, content_formats))
+            conflict_mode = len(attempts) > 1
+            errors: List[str] = []
+
+            for current_doc_type, current_content_format in attempts:
+                try:
+                    recommended_strategy = DocumentTypeDetector.recommend_parser_strategy(
+                        current_doc_type,
+                        current_content_format,
+                    )
+
+                    strategy_aliases = {
+                        "ocr": "tesseract",
+                    }
+                    parser_strategy = strategy_aliases.get(recommended_strategy, recommended_strategy)
+
+                    file_extension = filename.rsplit('.', 1)[1].lower() if '.' in filename else ''
+                    if file_extension in {'tif', 'tiff'}:
+                        parser_strategy = "tesseract"
+
+                    strategy_parser_kwargs = {
+                        "image": parser_kwargs,
+                        "multimodal": parser_kwargs,
+                        "fitz": parser_kwargs,
+                        "html": parser_kwargs,
+                        "powerpoint": parser_kwargs,
+                    }.get(parser_strategy, {})
+
+                    try:
+                        parser = DocumentParserFactory.create_parser(
+                            parser_strategy,
+                            **strategy_parser_kwargs,
+                        )
+                    except Exception as e:
+                        logger.exception(
+                            f"Parser creation failed for strategy {parser_strategy}, "
+                            f"falling back to 'fitz'. Exception: {e}"
+                        )
+                        parser = DocumentParserFactory.get_parser_for_file(
+                            filename,
+                            preferred_strategy='fitz',
+                            **parser_kwargs,
+                        )
+
+                    logger.info(
+                        f"Using parser: {parser.__class__.__name__} for {filename} "
+                        f"(doc_type={getattr(current_doc_type, 'value', current_doc_type)})"
+                    )
+
+                    full_text = parser.parse(file_content, filename)
+                    logger.info(f"Extracted {len(full_text)} characters from {filename}")
+                    return full_text
+                except Exception as parse_error:
+                    current_type_label = getattr(current_doc_type, 'value', str(current_doc_type))
+                    errors.append(f"{current_type_label}: {parse_error}")
+                    logger.warning(
+                        "Parsing failed for detected type %s on %s; trying next candidate if available. Error: %s",
+                        current_type_label,
+                        filename,
+                        parse_error,
+                    )
+
+            if conflict_mode:
+                raise ValueError(
+                    "Type conflict detected and parsing failed for all candidates. "
+                    f"Filename: {filename}. Candidates: "
+                    f"{[getattr(dt, 'value', str(dt)) for dt in doc_types]}. "
+                    f"Errors: {' | '.join(errors)}"
+                )
+
+            raise ValueError(
+                f"Failed to parse {filename} with detected type "
+                f"{getattr(doc_types[0], 'value', doc_types[0])}. "
+                f"Error: {errors[0] if errors else 'Unknown parsing error'}"
             )
-
-            strategy_aliases = {
-                "ocr": "tesseract",
-            }
-            parser_strategy = strategy_aliases.get(recommended_strategy, recommended_strategy)
-
-            file_extension = filename.rsplit('.', 1)[1].lower() if '.' in filename else ''
-            if file_extension in {'tif', 'tiff'}:
-                parser_strategy = "tesseract"
-
-            strategy_parser_kwargs = {
-                "image": parser_kwargs,
-                "multimodal": parser_kwargs,
-                "fitz": parser_kwargs,
-                "html": parser_kwargs,
-                "powerpoint": parser_kwargs,
-            }.get(parser_strategy, {})
-
-            try:
-                parser = DocumentParserFactory.create_parser(
-                    parser_strategy,
-                    **strategy_parser_kwargs,
-                )
-            except Exception as e:
-                logger.exception(f"Parser creation failed for strategy {parser_strategy}, falling back to 'fitz'. Exception: {e}")
-                parser = DocumentParserFactory.get_parser_for_file(
-                    filename,
-                    preferred_strategy='fitz',
-                    **parser_kwargs,
-                )
-
-            logger.info(f"Using parser: {parser.__class__.__name__} for {filename}")
-            
-            # Parse the document
-            full_text = parser.parse(file_content, filename)
-            
-            logger.info(f"Extracted {len(full_text)} characters from {filename}")
-            
-            return full_text
             
         except Exception as e:
             logger.error(f"Error reading document: {str(e)}", exc_info=True)

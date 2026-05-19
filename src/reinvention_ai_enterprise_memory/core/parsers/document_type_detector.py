@@ -91,6 +91,7 @@ class DocumentTypeDetector:
     MAGIC_BYTES = {
         b'%PDF-': DocumentType.PDF_TEXT,
         b'PK\x03\x04': None,  # ZIP-based (DOCX, XLSX, PPTX) - need further inspection
+        b'\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1': None, #for .ppt, .doc and .xls files - need further inspection
         b'\x89PNG': DocumentType.IMAGE,
         b'\xff\xd8\xff': DocumentType.IMAGE,  # JPEG
         b'II*\x00': DocumentType.IMAGE,  # TIFF (little-endian)
@@ -122,6 +123,7 @@ class DocumentTypeDetector:
         # First, try extension-based detection
         extension = cls._get_extension(filename)
         doc_type = cls.EXTENSION_MAP.get(extension, DocumentType.UNKNOWN)
+        type_conflict=False
         
         # Validate with magic bytes
         magic_type = cls._detect_from_magic_bytes(file_bytes)
@@ -130,10 +132,15 @@ class DocumentTypeDetector:
                 f"Extension mismatch: {filename} extension suggests {doc_type}, "
                 f"but magic bytes suggest {magic_type}. Using magic bytes."
             )
-            doc_type = magic_type
+            type_conflict=True
         
         # Detect content format
-        content_format = cls._detect_content_format(file_bytes, doc_type)
+        if type_conflict:
+            content_format=[]
+            content_format.append(cls._detect_content_format(file_bytes, magic_type))
+            content_format.append(cls._detect_content_format(file_bytes, doc_type))
+        else:
+            content_format = cls._detect_content_format(file_bytes, doc_type)
         
         # Refine PDF type (text, scanned, or mixed)
         if doc_type == DocumentType.PDF_TEXT:
@@ -141,9 +148,10 @@ class DocumentTypeDetector:
         
         logger.info(
             f"Detected document type: {doc_type.value}, "
-            f"content format: {content_format.value} for {filename}"
+            f"content format: {content_format.value if not type_conflict else [cf.value for cf in content_format]} for {filename}"
         )
-        
+        if type_conflict:
+            return [magic_type, doc_type], content_format
         return doc_type, content_format
     
     @classmethod
@@ -165,6 +173,8 @@ class DocumentTypeDetector:
                 # Special handling for ZIP-based formats
                 if magic == b'PK\x03\x04':
                     return cls._detect_zip_based_format(file_bytes)
+                if magic == b'\xD0\xCF\x11\xE0\xA1\xB1\x1A\xE1':
+                    return cls._old_microsoft_file_formats(file_bytes)
                 return doc_type
         
         return None
@@ -198,7 +208,28 @@ class DocumentTypeDetector:
             logger.debug(f"Error detecting ZIP-based format: {e}")
         
         return None
-    
+    @classmethod
+    def _old_microsoft_file_formats(cls, file_bytes: bytes) -> Optional[DocumentType]:
+        """
+        Detect specific old Microsoft file formats (DOC, XLS, PPT).
+        These all use the same OLE Compound File format.
+        """
+        try:
+            import olefile
+            from io import BytesIO
+            
+            with olefile.OleFileIO(BytesIO(file_bytes)) as ole:
+                if ole.exists('WordDocument'):
+                    return DocumentType.DOC
+                if ole.exists('Workbook'):
+                    return DocumentType.XLS
+                if ole.exists('PowerPoint Document'):
+                    return DocumentType.PPT
+            return None   
+        except Exception as e:
+            logger.debug(f"Error detecting old Microsoft file formats: {e}")
+            return None
+                
     @classmethod
     def _detect_content_format(
         cls, 
@@ -218,7 +249,7 @@ class DocumentTypeDetector:
         
         # For other formats, we'll detect during parsing
         # Default to mixed content for safety (enables all extraction methods)
-        if doc_type in (DocumentType.PDF_TEXT, DocumentType.DOCX, DocumentType.PPTX):
+        if doc_type in (DocumentType.PDF_TEXT, DocumentType.DOCX, DocumentType.PPTX, DocumentType.PPT):
             return ContentFormat.MIXED_CONTENT
         
         # Text files are text-only
