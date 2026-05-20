@@ -7,7 +7,7 @@ Logs all incoming requests and outgoing responses with trace_id, product_caller,
 import logging
 import time
 import uuid
-from typing import Callable
+from typing import Callable, Any
 
 from fastapi import Request, Response
 from starlette.middleware.base import BaseHTTPMiddleware
@@ -37,6 +37,42 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
         """
         super().__init__(app)
         self.skip_paths = skip_paths or {"/"}  # Skip health check by default
+        self.max_body_log_chars = 10000
+
+    @staticmethod
+    def _mask_sensitive_headers(headers: dict[str, str]) -> dict[str, str]:
+        sensitive = {"authorization", "cookie", "set-cookie", "x-api-key", "proxy-authorization"}
+        return {
+            key: ("***" if key.lower() in sensitive else value)
+            for key, value in headers.items()
+        }
+
+    def _truncate(self, value: str) -> str:
+        if len(value) <= self.max_body_log_chars:
+            return value
+        return f"{value[:self.max_body_log_chars]}... [truncated {len(value) - self.max_body_log_chars} chars]"
+
+    def _to_loggable_text(self, body: bytes, content_type: str | None) -> str:
+        if not body:
+            return ""
+
+        normalized_content_type = (content_type or "").lower()
+        is_text_like = any(
+            token in normalized_content_type
+            for token in ("application/json", "application/xml", "text/", "application/x-www-form-urlencoded")
+        )
+
+        if is_text_like:
+            return self._truncate(body.decode("utf-8", errors="replace"))
+
+        return self._truncate(f"<non-text body: {len(body)} bytes, content-type={content_type or 'unknown'}>")
+
+    @staticmethod
+    def _safe_headers(headers: Any) -> dict[str, str]:
+        try:
+            return dict(headers)
+        except Exception:
+            return {}
 
     async def dispatch(self, request: Request, call_next: Callable) -> Response:
         """
@@ -56,6 +92,18 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
         # Start timing the request
         start_time = time.time()
 
+        request_headers = self._mask_sensitive_headers(self._safe_headers(request.headers))
+        request_body_bytes = await request.body()
+        request_body_text = self._to_loggable_text(
+            request_body_bytes, request.headers.get("content-type")
+        )
+
+        # Re-inject request body so downstream handlers can still read it.
+        async def receive() -> dict[str, Any]:
+            return {"type": "http.request", "body": request_body_bytes, "more_body": False}
+
+        request._receive = receive  # type: ignore[attr-defined]
+
         # Extract tracking headers (case-insensitive)
         trace_id = (
             request.headers.get("trace-id")
@@ -74,7 +122,9 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
             f"REQUEST - {request.method} {request.url.path} | "
             f"trace_id={trace_id} | "
             f"product_caller={product_caller or 'N/A'} | "
-            f"transaction_id={transaction_id or 'N/A'}"
+            f"transaction_id={transaction_id or 'N/A'} | "
+            f"headers={request_headers} | "
+            f"body={request_body_text}"
         )
 
         # Process the request
@@ -99,6 +149,28 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
         # Calculate request duration
         duration_ms = (time.time() - start_time) * 1000
 
+        response_body_bytes = b""
+        if getattr(response, "body_iterator", None) is not None:
+            chunks = []
+            async for chunk in response.body_iterator:
+                chunks.append(chunk)
+            response_body_bytes = b"".join(chunks)
+        else:
+            response_body_bytes = getattr(response, "body", b"") or b""
+
+        response_body_text = self._to_loggable_text(
+            response_body_bytes, response.headers.get("content-type")
+        )
+        response_headers = self._mask_sensitive_headers(self._safe_headers(response.headers))
+
+        response = Response(
+            content=response_body_bytes,
+            status_code=response.status_code,
+            headers=dict(response.headers),
+            media_type=response.media_type,
+            background=response.background,
+        )
+
         # Log outgoing response
         log_level = logging.INFO if response.status_code < 400 else logging.WARNING
         logger.log(
@@ -108,7 +180,9 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
             f"duration={duration_ms:.2f}ms | "
             f"trace_id={trace_id} | "
             f"product_caller={product_caller or 'N/A'} | "
-            f"transaction_id={transaction_id or 'N/A'}",
+            f"transaction_id={transaction_id or 'N/A'} | "
+            f"headers={response_headers} | "
+            f"body={response_body_text}",
         )
 
         return response
