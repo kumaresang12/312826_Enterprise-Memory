@@ -50,6 +50,47 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
         super().__init__(app)
         self.skip_paths = skip_paths or {"/"}  # Skip health check by default
         self.max_body_log_chars = 10000
+        self.max_request_body_capture_bytes = 64 * 1024
+
+    @staticmethod
+    def _is_text_like_content_type(content_type: str | None) -> bool:
+        normalized_content_type = (content_type or "").lower()
+        return any(
+            token in normalized_content_type
+            for token in (
+                "application/json",
+                "application/xml",
+                "text/",
+                "application/x-www-form-urlencoded",
+            )
+        )
+
+    @staticmethod
+    def _parse_content_length(content_length: str | None) -> int | None:
+        if not content_length:
+            return None
+        try:
+            parsed = int(content_length)
+            return parsed if parsed >= 0 else None
+        except (TypeError, ValueError):
+            return None
+
+    def _should_capture_request_body(
+        self, content_type: str | None, content_length: int | None
+    ) -> tuple[bool, str]:
+        if not self._is_text_like_content_type(content_type):
+            return False, f"non-text content-type={content_type or 'unknown'}"
+
+        if content_length is None:
+            return False, "missing content-length"
+
+        if content_length > self.max_request_body_capture_bytes:
+            return (
+                False,
+                f"content-length {content_length} exceeds {self.max_request_body_capture_bytes} bytes",
+            )
+
+        return True, ""
 
     @staticmethod
     def _mask_sensitive_headers(headers: dict[str, str]) -> dict[str, str]:
@@ -105,15 +146,11 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
         start_time = time.time()
 
         request_headers = self._mask_sensitive_headers(self._safe_headers(request.headers))
+        content_type = request.headers.get("content-type")
+        content_length = self._parse_content_length(request.headers.get("content-length"))
+        should_capture_body, skip_reason = self._should_capture_request_body(content_type, content_length)
 
-        content_type = request.headers.get("content-type", "")
-        content_length_header = request.headers.get("content-length")
-        content_length = int(content_length_header) if content_length_header and content_length_header.isdigit() else None
-
-        is_text_like = any(token in content_type.lower() for token in self.TEXT_CONTENT_TYPES)
-        is_small_enough = content_length is None or content_length <= self.MAX_LOGGABLE_BODY_BYTES
-
-        if is_text_like and is_small_enough:
+        if should_capture_body:
             request_body_bytes = await request.body()
             request_body_text = self._to_loggable_text(request_body_bytes, content_type)
 
@@ -123,10 +160,7 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
 
             request._receive = receive  # type: ignore[attr-defined]
         else:
-            request_body_text = (
-                f"<body not logged: content-type={content_type or 'unknown'}, "
-                f"content-length={content_length if content_length is not None else 'unknown'}>"
-            )
+            request_body_text = f"<request body skipped: {skip_reason}>"
 
         # Extract tracking headers (case-insensitive)
         trace_id = (
@@ -173,27 +207,15 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
         # Calculate request duration
         duration_ms = (time.time() - start_time) * 1000
 
-        response_body_bytes = b""
         if getattr(response, "body_iterator", None) is not None:
-            chunks = []
-            async for chunk in response.body_iterator:
-                chunks.append(chunk)
-            response_body_bytes = b"".join(chunks)
+            response_body_text = "<streaming response body skipped>"
         else:
             response_body_bytes = getattr(response, "body", b"") or b""
+            response_body_text = self._to_loggable_text(
+                response_body_bytes, response.headers.get("content-type")
+            )
 
-        response_body_text = self._to_loggable_text(
-            response_body_bytes, response.headers.get("content-type")
-        )
         response_headers = self._mask_sensitive_headers(self._safe_headers(response.headers))
-
-        response = Response(
-            content=response_body_bytes,
-            status_code=response.status_code,
-            headers=dict(response.headers),
-            media_type=response.media_type,
-            background=response.background,
-        )
 
         # Log outgoing response
         log_level = logging.INFO if response.status_code < 400 else logging.WARNING

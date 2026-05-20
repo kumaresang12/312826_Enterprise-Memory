@@ -63,13 +63,17 @@ class MethodOneSASelectionService:
         sections = []
         valid_slugs = []
         ranked_listing = []
-        for index, (slug, score) in enumerate(ranked_candidates, start=1):
+        included_index = 0
+        for slug, score in ranked_candidates:
             summary = get_sa_summary(slug)
             if not summary:
                 logger.warning("No Method One summary for slug '%s' — skipping", slug)
                 continue
-            ranked_listing.append(f"{index}. {slug} (similarity={score:.2f}%)")
-            sections.append(f"### Candidate {index}: {slug}\nSimilarity: {score:.2f}%\nSummary: {summary}")
+            included_index += 1
+            ranked_listing.append(f"{included_index}. {slug} (similarity={score:.2f}%)")
+            sections.append(
+                f"### Candidate {included_index}: {slug}\nSimilarity: {score:.2f}%\nSummary: {summary}"
+            )
             valid_slugs.append(slug)
 
         if not valid_slugs:

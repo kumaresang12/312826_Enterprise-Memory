@@ -1056,20 +1056,31 @@ async def retrieve_documents(
             cached_arc_result = arc_cache_service.get(arc_cache_key)
             arc_cache_lookup_ms = (_time.time() - arc_cache_lookup_start) * 1000
             if cached_arc_result is not None:
-                answer_service = LLMAnswerService()
                 cached_arc_result = dict(cached_arc_result)
                 cached_chunks = cached_arc_result.get("chunks") or []
                 filtered_cached_chunks = _filter_arc_chunks_for_response(cached_chunks)
-                cached_chunk_results = _to_arc_chunk_results(filtered_cached_chunks)
+                chunks_changed = (
+                    len(filtered_cached_chunks) != len(cached_chunks)
+                    or filtered_cached_chunks != cached_chunks
+                )
+                cached_llm_response = cached_arc_result.get("llm_response")
+
                 cached_arc_result["chunks"] = filtered_cached_chunks
                 cached_arc_result["total_results"] = len(filtered_cached_chunks)
-                cached_arc_result["llm_response"] = answer_service.generate_answer(
-                    llm_service=embedding_service,
-                    llm_model_name=llm_model,
-                    query=search_query,
-                    chunks=cached_chunk_results,
-                    total_results=len(filtered_cached_chunks),
-                )
+
+                if chunks_changed or cached_llm_response is None:
+                    answer_service = LLMAnswerService()
+                    cached_chunk_results = _to_arc_chunk_results(filtered_cached_chunks)
+                    cached_arc_result["llm_response"] = answer_service.generate_answer(
+                        llm_service=embedding_service,
+                        llm_model_name=llm_model,
+                        query=search_query,
+                        chunks=cached_chunk_results,
+                        total_results=len(filtered_cached_chunks),
+                    )
+                else:
+                    cached_arc_result["llm_response"] = cached_llm_response
+
                 arc_total_ms = (_time.time() - arc_start_time) * 1000
                 logger.info(
                     "ARC cache hit for query: %s — cache_lookup=%.1fms, total=%.1fms",
