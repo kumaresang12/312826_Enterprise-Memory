@@ -1233,6 +1233,7 @@ async def retrieve_documents(
             version=specified_version,
             source_id=request.source_id,
             rerank_enabled=rerank_chunks_enabled,
+            similarity_threshold=similarity_threshold,
         )
         
         # Differentiate cache when method_one_retrieval is active
