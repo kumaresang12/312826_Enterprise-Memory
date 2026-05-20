@@ -27,6 +27,18 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
     Automatically generates trace_id if not provided in headers.
     """
 
+    # Maximum Content-Length (bytes) for which the request body will be read and logged.
+    # Requests larger than this threshold receive a placeholder instead.
+    MAX_LOGGABLE_BODY_BYTES: int = 65_536  # 64 KiB
+
+    # Content-type tokens considered safe/text-like for body logging.
+    TEXT_CONTENT_TYPES: tuple[str, ...] = (
+        "application/json",
+        "application/xml",
+        "text/",
+        "application/x-www-form-urlencoded",
+    )
+
     def __init__(self, app: ASGIApp, skip_paths: set[str] | None = None):
         """
         Initialize the logging middleware
@@ -93,16 +105,28 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
         start_time = time.time()
 
         request_headers = self._mask_sensitive_headers(self._safe_headers(request.headers))
-        request_body_bytes = await request.body()
-        request_body_text = self._to_loggable_text(
-            request_body_bytes, request.headers.get("content-type")
-        )
 
-        # Re-inject request body so downstream handlers can still read it.
-        async def receive() -> dict[str, Any]:
-            return {"type": "http.request", "body": request_body_bytes, "more_body": False}
+        content_type = request.headers.get("content-type", "")
+        content_length_header = request.headers.get("content-length")
+        content_length = int(content_length_header) if content_length_header and content_length_header.isdigit() else None
 
-        request._receive = receive  # type: ignore[attr-defined]
+        is_text_like = any(token in content_type.lower() for token in self.TEXT_CONTENT_TYPES)
+        is_small_enough = content_length is None or content_length <= self.MAX_LOGGABLE_BODY_BYTES
+
+        if is_text_like and is_small_enough:
+            request_body_bytes = await request.body()
+            request_body_text = self._to_loggable_text(request_body_bytes, content_type)
+
+            # Re-inject request body so downstream handlers can still read it.
+            async def receive() -> dict[str, Any]:
+                return {"type": "http.request", "body": request_body_bytes, "more_body": False}
+
+            request._receive = receive  # type: ignore[attr-defined]
+        else:
+            request_body_text = (
+                f"<body not logged: content-type={content_type or 'unknown'}, "
+                f"content-length={content_length if content_length is not None else 'unknown'}>"
+            )
 
         # Extract tracking headers (case-insensitive)
         trace_id = (
