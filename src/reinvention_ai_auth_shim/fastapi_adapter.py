@@ -97,6 +97,14 @@ def get_token_claims(
     request: Request,
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
 ) -> TokenClaims:
+    """Resolve token claims from request state or bearer token, with optional bypass mode."""
+    if getattr(request.app.state, "auth_shim_bypass", False):
+        return TokenClaims(
+            realm_id="sandbox",
+            user_id="sandbox-user",
+            raw={"bypass": True},
+        )
+
     existing_claims = getattr(request.state, "token_claims", None)
     if isinstance(existing_claims, TokenClaims):
         return existing_claims
