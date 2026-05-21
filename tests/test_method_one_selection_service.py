@@ -100,10 +100,10 @@ def test_build_user_prompt_includes_ranked_candidates_and_rules(monkeypatch) -> 
     )
 
     assert valid_slugs == ["cloud-migration", "sap-modernization"]
-    assert "## Ranked Candidates" in prompt
-    assert "1. cloud-migration (similarity=91.00%)" in prompt
-    assert "## Selection Rules" in prompt
-    assert "Prefer the candidate that best matches requested outcome and scope." in prompt
+    assert "## Client Request" in prompt
+    assert "## Candidates" in prompt
+    assert "### Candidate 1 (rank 1): cloud-migration" in prompt
+    assert "### Candidate 2 (rank 2): sap-modernization" in prompt
 
 
 def test_retrieval_response_contract_keeps_method_one_fields() -> None:
@@ -114,7 +114,7 @@ def test_retrieval_response_contract_keeps_method_one_fields() -> None:
         chunks=[],
         llm_response=None,
         selected_sa="cloud-migration",
-        sa_plan=[{"phase": "Assess", "stepNumber": 1, "stepName": "Discover", "stepDescription": "..."}],
+        sa_plan=[{"phases": ["Phase 1: Assess"], "stepNumber": 1, "stepName": "Discover", "stepDescription": "...", "methodGroup": "Discovery"}],
         metadata={"method_one_retrieval": True},
     )
 
