@@ -289,12 +289,15 @@ class MilvusAdapter:
             )
             # if not collection.is_loaded:
             # Create index on dense vector field
+            # M=32 for 1024-dim embeddings (text-embedding-3-large with
+            # Matryoshka truncation). efConstruction=256 is sufficient for
+            # corpora up to ~100k vectors.
             index_params = {
                 "metric_type": "IP",
                 "index_type": "HNSW",
                 "params": {
-                    "M": 16,
-                    "efConstruction": 256
+                    "M": 32,
+                    "efConstruction": 256,
                 }
             }
             collection.create_index(
@@ -682,7 +685,9 @@ class MilvusAdapter:
 
             # Execute search
             # Milvus requires ef >= k (search limit) for HNSW/IP search.
-            search_ef = max(64, int(limit))
+            # Wider search beam (2x limit, floor 128) improves recall for
+            # 1024-dim embeddings at negligible latency cost.
+            search_ef = max(128, int(limit) * 2)
             results = collection.search(
                 data=[query_embedding],
                 anns_field="dense_vector",
