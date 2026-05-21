@@ -90,20 +90,26 @@ class MilvusAdapter:
     def create_collection(
         self,
         collection_name: str,
-        dimension: int = 1024,
+        dimension: int = 0,
         description: str = ""
     ) -> bool:
         """
         Create a new collection for embeddings
-        
+
         Args:
             collection_name: Name of the collection
-            dimension: Embedding dimension (default: 1024 for Cohere)
+            dimension: Embedding dimension (required — derived from the actual embedding vectors)
             description: Collection description
-            
+
         Returns:
             Success status
         """
+        if dimension <= 0:
+            raise ValueError(
+                f"Embedding dimension must be a positive integer, got {dimension}. "
+                "Callers must derive this from the actual embedding vectors."
+            )
+
         try:
             # Check if collection already exists
             try:

@@ -553,7 +553,11 @@ class IngestionService:
             )
 
             chunk_texts = [chunk["chunk_text"] for chunk in chunks]
-            embeddings = embedding_service.generate_embeddings(texts=chunk_texts)
+            # "search_document" signals asymmetric embedding models to optimise vectors
+            # for retrieval (as opposed to "search_query" used at query time). Models
+            # that don't support this parameter will ignore it — see the retry logic
+            # in LiteLLMEmbeddingService.generate_embeddings().
+            embeddings = embedding_service.generate_embeddings(texts=chunk_texts, input_type="search_document")
 
             # Step 3: Add embeddings to chunks (following ReferenceETL pattern)
             for chunk, embedding in zip(chunks, embeddings):

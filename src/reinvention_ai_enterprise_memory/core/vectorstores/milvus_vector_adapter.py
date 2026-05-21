@@ -185,6 +185,19 @@ class MilvusVectorAdapter(VectorStoreAdapter):
                 logger.error(f"Failed to resolve collection name: {e}")
                 return False
 
+            # Derive collection dimension from the actual embedding vectors rather
+            # than configuration. This keeps the dimension model-agnostic — when the
+            # tenant's embedding model changes, the collection dimension follows
+            # automatically without needing a separate config update.
+            first_embedding = next(
+                (chunk["chunk_embedding"] for chunk in chunks if "chunk_embedding" in chunk),
+                None,
+            )
+            if first_embedding is None:
+                logger.error("No chunks contain embeddings — cannot determine collection dimension")
+                return False
+            embedding_dimension = len(first_embedding)
+
             # Create collection if it doesn't exist (idempotent operation)
             description = (
                 f"Project collection for project_id {source_id}"
@@ -193,7 +206,7 @@ class MilvusVectorAdapter(VectorStoreAdapter):
             )
             self.milvus.create_collection(
                 collection_name=collection_name,
-                dimension=1024,
+                dimension=embedding_dimension,
                 description=description,
             )
 

@@ -99,10 +99,10 @@ class QueryNormalizer:
     ) -> str:
         """
         Generate a tenant-aware, collision-safe cache key for retrieval results.
-        
+
         Cache key structure:
         em:cache:{tenant_id}:{classification_context}:{language}:{retrieval_method}:{top_k}:{query_hash}[:ingestion_id][:version][:source_id][:rerank][:threshold]
-        
+
         Args:
             tenant_id: Tenant identifier
             classification_context: Classification context (e.g., 'unclassified', 'confidential')
@@ -161,7 +161,7 @@ class QueryNormalizer:
         if similarity_threshold is not None:
             threshold_value = f"{float(similarity_threshold):.6f}".rstrip("0").rstrip(".")
             key_parts.append(f"thr:{threshold_value}")
-        
+
         cache_key = ":".join(key_parts)
         
         return cache_key
