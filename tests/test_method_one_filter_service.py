@@ -291,6 +291,50 @@ class TestApplyFilter:
         assert "Design" in excluded
         assert "Blueprint" not in excluded
 
+    def test_metadata_includes_excluded_steps(self):
+        selection = {
+            "selection": "filtered",
+            "include_groups": ["Data Migration"],
+            "phases": ["Phase 1: Design & Implement"],
+        }
+        result = _apply_filter(SAMPLE_PLAN, selection)
+        excluded_steps = result["filter_metadata"]["excluded_steps"]
+        excluded_names = [s["stepName"] for s in excluded_steps]
+        assert "Define Architecture Blueprint" in excluded_names
+        assert "Design Architecture" in excluded_names
+        # Included steps should NOT appear in excluded
+        assert "Plan Data Migration" not in excluded_names
+        assert "Execute Data Migration" not in excluded_names
+
+    def test_excluded_steps_contain_expected_fields(self):
+        selection = {
+            "selection": "filtered",
+            "include_groups": ["Blueprint"],
+            "phases": ["Phase 1: Design & Implement"],
+        }
+        result = _apply_filter(SAMPLE_PLAN, selection)
+        for step in result["filter_metadata"]["excluded_steps"]:
+            assert set(step.keys()) == {"stepName", "methodGroup", "stepDescription"}
+
+    def test_metadata_includes_all_groups(self):
+        selection = {
+            "selection": "filtered",
+            "include_groups": ["Blueprint"],
+            "phases": ["Phase 1: Design & Implement"],
+        }
+        result = _apply_filter(SAMPLE_PLAN, selection)
+        all_groups = result["filter_metadata"]["all_groups"]
+        assert "Blueprint" in all_groups
+        assert "Data Migration" in all_groups
+        assert "Design" in all_groups
+        assert "Engagement Management" in all_groups
+        assert "Post Go-Live Support" in all_groups
+
+    def test_selection_all_has_no_excluded_steps(self):
+        result = _apply_filter(SAMPLE_PLAN, {"selection": "all"})
+        assert "excluded_steps" not in result["filter_metadata"]
+        assert "all_groups" not in result["filter_metadata"]
+
 
 # ── run_filter (end-to-end with mock LLM) ─────────────────────────────────────
 

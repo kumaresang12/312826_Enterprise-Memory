@@ -172,10 +172,22 @@ def _apply_filter(plan: list[dict], selection: dict) -> dict:
         step["stepNumber"] = i
         renumbered.append(step)
 
-    # Build metadata
+    # Build metadata — include excluded steps so the IH can surface them
+    # during refinement if the user's scope expands beyond the filtered set.
     all_groups = {s["methodGroup"] for s in plan}
     included_groups = {s["methodGroup"] for s in renumbered}
     excluded_groups = all_groups - included_groups
+
+    filtered_set = {(s["stepName"], s["methodGroup"]) for s in renumbered}
+    excluded_steps = [
+        {
+            "stepName": s["stepName"],
+            "methodGroup": s["methodGroup"],
+            "stepDescription": s.get("stepDescription", ""),
+        }
+        for s in plan
+        if (s["stepName"], s["methodGroup"]) not in filtered_set
+    ]
 
     return {
         "filter_applied": True,
@@ -183,6 +195,8 @@ def _apply_filter(plan: list[dict], selection: dict) -> dict:
         "filter_metadata": {
             "excluded_groups": sorted(excluded_groups),
             "excluded_methods": sorted(exclude_methods) if exclude_methods else [],
+            "excluded_steps": excluded_steps,
+            "all_groups": sorted(all_groups),
             "selection_json": selection,
         },
     }
