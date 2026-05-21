@@ -35,6 +35,7 @@ on:
           - uat01
           - perf01
           - demo02
+          - train
         default: "devops11"
 
       deploy:
