@@ -7,12 +7,11 @@ import logging
 from typing import List, Dict, Any, Optional
 import random
 import string
-
 from src.reinvention_ai_enterprise_memory.core.chunkers import ChunkerFactory
 from src.reinvention_ai_enterprise_memory.core.topic_modelers import TopicModelerFactory
 from src.reinvention_ai_enterprise_memory.core.parsers import DocumentParserFactory
 from src.reinvention_ai_enterprise_memory.core.parsers.document_type_detector import (
-    DocumentTypeDetector,
+    DocumentTypeDetector, DocumentType
 )
 
 logger = logging.getLogger(__name__)
@@ -49,11 +48,14 @@ class DocumentProcessor:
             logger.info(f"Determining appropriate parser for: {filename}")
             parser_kwargs = parser_kwargs or {}
 
+            original_file_content = file_content
+            original_filename = filename
+
             doc_type, content_format = DocumentTypeDetector.detect_document_type(
                 file_content,
                 filename,
             )
-            # Build parser attempts in priority order (magic type first on conflicts).
+
             doc_types = doc_type if isinstance(doc_type, list) else [doc_type]
             content_formats = content_format if isinstance(content_format, list) else [content_format]
 
@@ -65,6 +67,8 @@ class DocumentProcessor:
             errors: List[str] = []
 
             for current_doc_type, current_content_format in attempts:
+                file_content = original_file_content
+                filename = original_filename
                 try:
                     recommended_strategy = DocumentTypeDetector.recommend_parser_strategy(
                         current_doc_type,
@@ -77,7 +81,7 @@ class DocumentProcessor:
                     parser_strategy = strategy_aliases.get(recommended_strategy, recommended_strategy)
 
                     file_extension = filename.rsplit('.', 1)[1].lower() if '.' in filename else ''
-                    if file_extension in {'tif', 'tiff'}:
+                    if file_extension in {"tif", "tiff"}:
                         parser_strategy = "tesseract"
 
                     strategy_parser_kwargs = {
@@ -100,7 +104,7 @@ class DocumentProcessor:
                         )
                         parser = DocumentParserFactory.get_parser_for_file(
                             filename,
-                            preferred_strategy='fitz',
+                            preferred_strategy="fitz",
                             **parser_kwargs,
                         )
 
@@ -113,7 +117,7 @@ class DocumentProcessor:
                     logger.info(f"Extracted {len(full_text)} characters from {filename}")
                     return full_text
                 except Exception as parse_error:
-                    current_type_label = getattr(current_doc_type, 'value', str(current_doc_type))
+                    current_type_label = getattr(current_doc_type, "value", str(current_doc_type))
                     errors.append(f"{current_type_label}: {parse_error}")
                     logger.warning(
                         "Parsing failed for detected type %s on %s; trying next candidate if available. Error: %s",
@@ -139,7 +143,8 @@ class DocumentProcessor:
         except Exception as e:
             logger.error(f"Error reading document: {str(e)}", exc_info=True)
             raise
-
+    
+    
 
 class TopicModeler:
     """Topic modeling wrapper (deprecated - use TopicModelerFactory)"""

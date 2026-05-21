@@ -1,11 +1,11 @@
 """Document Type Detector - Intelligently identifies document types and content."""
 
+from __future__ import annotations
+import os
 import logging
 from typing import Dict, Tuple, Optional
 from enum import Enum
-
 logger = logging.getLogger(__name__)
-
 
 class DocumentType(Enum):
     """Document type classifications."""
@@ -134,6 +134,7 @@ class DocumentTypeDetector:
             )
             type_conflict=True
         
+
         # Detect content format
         if type_conflict:
             content_format=[]
@@ -249,7 +250,7 @@ class DocumentTypeDetector:
         
         # For other formats, we'll detect during parsing
         # Default to mixed content for safety (enables all extraction methods)
-        if doc_type in (DocumentType.PDF_TEXT, DocumentType.DOCX, DocumentType.PPTX, DocumentType.PPT):
+        if doc_type in (DocumentType.PDF_TEXT, DocumentType.DOCX, DocumentType.DOC, DocumentType.PPTX, DocumentType.PPT):
             return ContentFormat.MIXED_CONTENT
         
         # Text files are text-only
@@ -339,9 +340,9 @@ class DocumentTypeDetector:
         if doc_type == DocumentType.PDF_SCANNED:
             return 'ocr'
         
-        # Mixed content DOCX should use multimodal extraction
-        if doc_type == DocumentType.DOCX and content_format == ContentFormat.MIXED_CONTENT:
-            return 'multimodal'
+        # DOCX/DOC use fitz in current parser registry
+        if doc_type in (DocumentType.DOCX, DocumentType.DOC):
+            return 'fitz'
 
         # PowerPoint files
         if doc_type in (DocumentType.PPTX, DocumentType.PPT):
@@ -359,13 +360,9 @@ class DocumentTypeDetector:
         if doc_type in (DocumentType.XLSX, DocumentType.XLS, DocumentType.CSV):
             return 'excel'
         
-        # Mixed content PDFs - use multimodal parser
+        # Mixed-content PDFs currently use fitz in this service
         if doc_type == DocumentType.PDF_MIXED:
-            return 'multimodal'
-        
-        # Word documents with potential images
-        if doc_type == DocumentType.DOCX and content_format == ContentFormat.MIXED_CONTENT:
-            return 'multimodal'
+            return 'fitz'
         
         # Default to fitz for general documents
         return 'fitz'

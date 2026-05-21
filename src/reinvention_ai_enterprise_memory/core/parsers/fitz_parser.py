@@ -6,6 +6,9 @@ from io import BytesIO
 from importlib import import_module
 from typing import Any
 import zipfile
+import tempfile
+import os
+import xml.etree.ElementTree as ET
 from src.reinvention_ai_enterprise_memory.core.parsers.base_parser import BaseDocumentParser
 
 logger = logging.getLogger(__name__)
@@ -45,6 +48,26 @@ class FitzDocumentParser(BaseDocumentParser):
                     "If the issue persists, remove conflicting package `fitz` and reinstall PyMuPDF. "
                     f"Original error: {first_error}"
                 )
+
+    @staticmethod
+    def _open_document(fitz: Any, file_bytes: bytes, file_type: str):
+        try:
+            return fitz.open(stream=file_bytes, filetype=file_type), None
+        except Exception as stream_error:
+            if file_type not in {"docx", "doc"}:
+                raise stream_error
+
+            suffix = f".{file_type}"
+            temp_path = None
+            try:
+                with tempfile.NamedTemporaryFile(delete=False, suffix=suffix) as temp_file:
+                    temp_file.write(file_bytes)
+                    temp_path = temp_file.name
+                return fitz.open(temp_path), temp_path
+            except Exception:
+                if temp_path and os.path.exists(temp_path):
+                    os.unlink(temp_path)
+                raise stream_error
     
     def parse(self, file_bytes: bytes, filename: str, **kwargs) -> str:
         """
@@ -83,9 +106,20 @@ class FitzDocumentParser(BaseDocumentParser):
                 except Exception as ocr_init_error:
                     logger.debug("OCR parser unavailable for PDF fallback: %s", ocr_init_error)
 
-            # Open document from bytes using context manager
-            with fitz.open(stream=file_bytes, filetype=file_type) as doc:
-                # Extract text from all pages
+            temp_path = None
+            try:
+                doc, temp_path = self._open_document(fitz, file_bytes, file_type)
+            except Exception as open_error:
+                if file_type == 'docx':
+                    logger.warning(
+                        "PyMuPDF failed to open DOCX %s (%s). Falling back to XML extraction.",
+                        filename,
+                        open_error,
+                    )
+                    return self._parse_docx_xml_fallback(file_bytes, filename, ocr_parser)
+                raise
+
+            with doc:
                 text_parts = []
                 for page_num, page in enumerate(doc, start=1):
                     page_parts = []
@@ -161,6 +195,12 @@ class FitzDocumentParser(BaseDocumentParser):
 
         except Exception as e:
             raise ValueError(f"Error parsing document with FitzParser: {str(e)}") from e
+        finally:
+            if 'temp_path' in locals() and temp_path and os.path.exists(temp_path):
+                try:
+                    os.unlink(temp_path)
+                except Exception:
+                    pass
     
     def supports_file_type(self, filename: str) -> bool:
         """
@@ -228,6 +268,47 @@ class FitzDocumentParser(BaseDocumentParser):
             )
         except Exception:
             return "", ""
+
+    
+    def _parse_docx_xml_fallback(
+        self,
+        file_bytes: bytes,
+        filename: str,
+        ocr_parser: Any,
+    ) -> str:
+        """Extract DOCX text from word/document.xml when PyMuPDF cannot open the file."""
+        paragraph_texts: list[str] = []
+
+        with zipfile.ZipFile(BytesIO(file_bytes)) as zf:
+            document_xml = zf.read("word/document.xml")
+
+        root = ET.fromstring(document_xml)
+        ns = {"w": "http://schemas.openxmlformats.org/wordprocessingml/2006/main"}
+
+        for paragraph in root.findall(".//w:body/w:p", ns):
+            runs = [node.text for node in paragraph.findall(".//w:t", ns) if node.text]
+            line = "".join(runs).strip()
+            if line:
+                paragraph_texts.append(f"{self.TEXT_SOURCE_MARKER}{line}")
+
+        full_text = "\n\n".join(paragraph_texts).strip()
+
+        if ocr_parser:
+            docx_image_texts = self._extract_docx_image_ocr_texts(
+                file_bytes=file_bytes,
+                filename=filename,
+                ocr_parser=ocr_parser,
+            )
+            if docx_image_texts:
+                if full_text:
+                    full_text = f"{full_text}\n\n" + "\n\n".join(docx_image_texts)
+                else:
+                    full_text = "\n\n".join(docx_image_texts)
+
+        if not full_text.strip():
+            raise ValueError(f"No text content extracted from document: {filename}")
+
+        return full_text
 
     def _extract_docx_image_ocr_texts(
         self,
