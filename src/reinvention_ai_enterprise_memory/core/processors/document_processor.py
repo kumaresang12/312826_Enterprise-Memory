@@ -11,7 +11,7 @@ from src.reinvention_ai_enterprise_memory.core.chunkers import ChunkerFactory
 from src.reinvention_ai_enterprise_memory.core.topic_modelers import TopicModelerFactory
 from src.reinvention_ai_enterprise_memory.core.parsers import DocumentParserFactory
 from src.reinvention_ai_enterprise_memory.core.parsers.document_type_detector import (
-    DocumentTypeDetector, DocumentType
+    DocumentTypeDetector,
 )
 
 logger = logging.getLogger(__name__)
