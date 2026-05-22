@@ -130,7 +130,7 @@ class DocumentTypeDetector:
         if magic_type and magic_type != doc_type:
             logger.warning(
                 f"Extension mismatch: {filename} extension suggests {doc_type}, "
-                f"but magic bytes suggest {magic_type}. Using magic bytes."
+                f"but magic bytes suggest {magic_type}."
             )
             type_conflict=True
         
@@ -146,6 +146,8 @@ class DocumentTypeDetector:
         # Refine PDF type (text, scanned, or mixed)
         if doc_type == DocumentType.PDF_TEXT:
             doc_type = cls._refine_pdf_type(file_bytes)
+        if magic_type ==DocumentType.PDF_TEXT:
+            magic_type=cls._refine_pdf_type(file_bytes)
         
         logger.info(
             f"Detected document type: {doc_type.value}, "
