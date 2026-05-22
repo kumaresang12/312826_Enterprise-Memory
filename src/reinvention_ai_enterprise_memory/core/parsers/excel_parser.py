@@ -83,8 +83,12 @@ class ExcelDocumentParser(BaseDocumentParser):
                 workbook.close()
                 # Join all sheets with double newline
                 full_text = "\n\n".join(text_parts)
+            elif file_extension == 'xls':
+                full_text = self._parse_legacy_xls(file_bytes, filename)
             else:
-                full_text=self._parse_legacy_xls(file_bytes, filename)
+                raise ValueError(
+                    f"Unsupported non-OpenXML Excel format for file: {filename}"
+                )
             
             if not full_text.strip():
                 raise ValueError(f"No text content extracted from Excel file: {filename}")

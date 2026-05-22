@@ -132,7 +132,7 @@ class DocumentProcessor:
                 )
 
             raise ValueError(
-                f"Failed to parse {filename} with detected type"
+                f"Failed to parse {filename} with detected type "
                 f"{getattr(doc_types[0], 'value', doc_types[0])}. "
             )
             
