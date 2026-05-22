@@ -8,7 +8,7 @@ import json
 import logging
 import os
 import uuid
-from typing import Optional
+from typing import Any, Optional
 from datetime import datetime
 from fastapi import (
     BackgroundTasks,
@@ -934,6 +934,50 @@ async def retrieve_documents(
             else 0.0
         )
 
+        def _arc_chunk_score(chunk: Any) -> float:
+            """Extract a normalized [0,1] similarity score from ARC chunk payloads."""
+            if isinstance(chunk, dict):
+                if chunk.get("score") is not None:
+                    return float(chunk.get("score", 0.0) or 0.0)
+                if chunk.get("cosine_similarity") is not None:
+                    return float(chunk.get("cosine_similarity", 0.0) or 0.0)
+                if chunk.get("similarity_percentage") is not None:
+                    return float(chunk.get("similarity_percentage", 0.0) or 0.0) / 100.0
+
+            score = getattr(chunk, "score", None)
+            if score is not None:
+                return float(score or 0.0)
+
+            cosine_similarity = getattr(chunk, "cosine_similarity", None)
+            if cosine_similarity is not None:
+                return float(cosine_similarity or 0.0)
+
+            similarity_percentage = getattr(chunk, "similarity_percentage", None)
+            if similarity_percentage is not None:
+                return float(similarity_percentage or 0.0) / 100.0
+
+            return 0.0
+
+        def _filter_arc_chunks_for_response(chunks: list[Any]) -> list[Any]:
+            filtered = [
+                chunk for chunk in chunks
+                if _arc_chunk_score(chunk) >= similarity_threshold
+            ]
+            return filtered[:effective_top_k]
+
+        def _to_arc_chunk_results(chunks: list[Any]) -> list[ChunkResult]:
+            converted: list[ChunkResult] = []
+            for chunk in chunks:
+                if isinstance(chunk, ChunkResult):
+                    converted.append(chunk)
+                    continue
+                if isinstance(chunk, dict):
+                    try:
+                        converted.append(ChunkResult(**chunk))
+                    except Exception:
+                        continue
+            return converted
+
         logger.info(
             f"Retrieval request - "
             f"query: '{search_query}', "
@@ -994,11 +1038,16 @@ async def retrieve_documents(
                 else "all"
             )
             skip_flags = f"QO{int(request.skip_query_optimization)}"
+            similarity_key = (
+                f"S{request.filter_criteria.similarity_percentage:.2f}"
+                if request.filter_criteria
+                else "S0.00"
+            )
             arc_cache_key = (
                 f"{tenant_id}:{classification_context}:{language}:"
                 f"{QueryNormalizer.hash_query(normalized_query)}:"
-                f"{retrieval_method}:{request.chunk_limit}:"
-                f"arc:{sections_hash}:{skip_flags}"
+                f"{retrieval_method}:{effective_top_k}:"
+                f"arc:{sections_hash}:{skip_flags}:{similarity_key}"
             )
             logger.info("ARC cache key: %s", arc_cache_key[:100])
 
@@ -1007,6 +1056,31 @@ async def retrieve_documents(
             cached_arc_result = arc_cache_service.get(arc_cache_key)
             arc_cache_lookup_ms = (_time.time() - arc_cache_lookup_start) * 1000
             if cached_arc_result is not None:
+                cached_arc_result = dict(cached_arc_result)
+                cached_chunks = cached_arc_result.get("chunks") or []
+                filtered_cached_chunks = _filter_arc_chunks_for_response(cached_chunks)
+                chunks_changed = (
+                    len(filtered_cached_chunks) != len(cached_chunks)
+                    or filtered_cached_chunks != cached_chunks
+                )
+                cached_llm_response = cached_arc_result.get("llm_response")
+
+                cached_arc_result["chunks"] = filtered_cached_chunks
+                cached_arc_result["total_results"] = len(filtered_cached_chunks)
+
+                if chunks_changed or cached_llm_response is None:
+                    answer_service = LLMAnswerService()
+                    cached_chunk_results = _to_arc_chunk_results(filtered_cached_chunks)
+                    cached_arc_result["llm_response"] = answer_service.generate_answer(
+                        llm_service=embedding_service,
+                        llm_model_name=llm_model,
+                        query=search_query,
+                        chunks=cached_chunk_results,
+                        total_results=len(filtered_cached_chunks),
+                    )
+                else:
+                    cached_arc_result["llm_response"] = cached_llm_response
+
                 arc_total_ms = (_time.time() - arc_start_time) * 1000
                 logger.info(
                     "ARC cache hit for query: %s — cache_lookup=%.1fms, total=%.1fms",
@@ -1024,7 +1098,7 @@ async def retrieve_documents(
             arc_pipeline_start = _time.time()
             arc_result = run_arc_pipeline(
                 search_query=search_query,
-                chunk_limit=request.chunk_limit,
+                chunk_limit=effective_top_k,
                 similarity_threshold=similarity_threshold,
                 tenant_id=tenant_id,
                 classification_context=classification_context,
@@ -1039,10 +1113,22 @@ async def retrieve_documents(
             arc_pipeline_ms = (_time.time() - arc_pipeline_start) * 1000
             logger.info("ARC pipeline execution completed — latency=%.1fms", arc_pipeline_ms)
 
+            answer_service = LLMAnswerService()
+            filtered_arc_chunks = _filter_arc_chunks_for_response(arc_result.get("chunks") or [])
+            arc_chunk_results = _to_arc_chunk_results(filtered_arc_chunks)
+            arc_llm_response = answer_service.generate_answer(
+                llm_service=embedding_service,
+                llm_model_name=llm_model,
+                query=search_query,
+                chunks=arc_chunk_results,
+                total_results=len(filtered_arc_chunks),
+            )
+
             arc_response = RetrievalResponse(
                 search_query=search_query,
-                total_results=len(arc_result["chunks"]),
-                chunks=arc_result["chunks"],
+                total_results=len(filtered_arc_chunks),
+                chunks=filtered_arc_chunks,
+                llm_response=arc_llm_response,
                 entities=arc_result["entities"],
                 pipeline_metadata=arc_result["pipeline_metadata"],
                 warnings=arc_result["warnings"],
@@ -1158,6 +1244,7 @@ async def retrieve_documents(
             version=specified_version,
             source_id=request.source_id,
             rerank_enabled=rerank_chunks_enabled,
+            similarity_threshold=similarity_threshold,
         )
         
         # Differentiate cache when method_one_retrieval is active

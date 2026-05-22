@@ -44,7 +44,8 @@ class InputValidator:
         "guidelines",
         "report",
         "method1",
-        "arc"
+        "arc",
+        "mmd",
     ]
 
     # SQL injection patterns to block
