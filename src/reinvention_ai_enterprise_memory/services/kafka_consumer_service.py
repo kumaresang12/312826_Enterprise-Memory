@@ -570,7 +570,7 @@ class KafkaConsumerService:
                     ingestion_id=ingestion_id or "unknown-ingestion",
                     kafka_topic=topic or self.topic,
                     consumer_group=self.consumer_group,
-                    retry_count=int(retry_count or 0),
+                    retry_count=retry_count,
                     partition=partition,
                     offset=offset,
                 )
