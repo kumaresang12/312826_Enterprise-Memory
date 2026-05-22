@@ -17,7 +17,7 @@ async def validate_tenant_headers(
     classification_context: str = Header(
         ...,
         alias="classification-context",
-        description="Classification context (sop, rfp, policy, etc.), currently supporting for 'sop'",
+        description="Classification context (sop, rfp, policy, method1, arc, mmd, etc.)",
         examples={"default": {"value": "sop"}},
     ),
     language: str = Header(

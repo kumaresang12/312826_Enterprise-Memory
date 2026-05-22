@@ -300,9 +300,19 @@ class MilvusVectorAdapter(VectorStoreAdapter):
                 logger.warning("Missing required parameters for searching")
                 return []
 
-            # Create collection name (remove hyphens from tenant_id for Milvus compatibility)
-            collection_name = (
-                f"_{tenant_id.replace('-', '')}_{classification_context}_{language}_embeddings"
+            # Resolve collection name using unified routing logic.
+            # This keeps behavior consistent with retrieval/ingestion services,
+            # including dedicated context flows (e.g., mmd).
+            from src.reinvention_ai_enterprise_memory.utils.retrieval_utils import (
+                resolve_collection_name,
+            )
+
+            source_id = kwargs.get("source_id")
+            collection_name = resolve_collection_name(
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                source_id=source_id,
             )
 
             logger.info(
