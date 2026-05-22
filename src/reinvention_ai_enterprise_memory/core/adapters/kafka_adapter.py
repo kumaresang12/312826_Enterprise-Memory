@@ -213,7 +213,7 @@ class KafkaEventProducer:
                 "successful": 0,
                 "failed": len(events),
                 "successful_ids": [],
-                "failed_ids": [e.get("ingestion_id") for e in events],
+                "failed_ids": [e.get("document_id") for e in events],
                 "error": "Kafka connection not available",
                 "published_events": [],
                 "failed_events": [

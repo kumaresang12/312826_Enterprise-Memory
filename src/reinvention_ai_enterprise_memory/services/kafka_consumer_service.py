@@ -361,7 +361,7 @@ class KafkaConsumerService:
                     ),
                 )
                 raise Exception(
-                    f"Embedding generation failed: expected {len(chunks)} but got {len(embeddings)}"
+                    f"Embedding generation failed: expected {len(chunks)} but got {len(embeddings) if embeddings else 0}"
                 )
 
             logger.info(f"   Generated {len(embeddings)} embeddings")

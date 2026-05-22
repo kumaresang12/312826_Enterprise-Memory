@@ -64,26 +64,52 @@ def extract_bearer_token(request: Request) -> str | None:
 
 async def _read_response_body(response) -> tuple[bytes, object]:
     """Consume the streaming body and return (raw_bytes, rebuilt_response)."""
-    body_bytes = b""
+    body_buffer = bytearray()
 
     # Streaming responses expose body_iterator (e.g., StreamingResponse).
     # Rebuilt plain Response instances expose body bytes directly.
     if hasattr(response, "body_iterator") and response.body_iterator is not None:
         async for chunk in response.body_iterator:
-            body_bytes += chunk
+            body_buffer.extend(chunk)
     elif hasattr(response, "body"):
         existing_body = response.body
         if existing_body:
-            body_bytes = bytes(existing_body)
+            body_buffer.extend(existing_body)
+
+    body_bytes = bytes(body_buffer)
 
     # Rebuild the response so it can still be returned to the client
     rebuilt = StarletteResponse(
         content=body_bytes,
         status_code=response.status_code,
-        headers=dict(response.headers),
         media_type=response.media_type,
     )
+    if hasattr(response, "raw_headers") and response.raw_headers is not None:
+        rebuilt.raw_headers = list(response.raw_headers)
+    elif hasattr(response, "headers") and response.headers is not None:
+        rebuilt.headers.update(dict(response.headers))
     return body_bytes, rebuilt
+
+
+def _safe_parse_response_payload(body_bytes: bytes, *, context: str) -> dict[str, Any]:
+    """Best-effort JSON parsing for response payloads used in event emission."""
+    if not body_bytes:
+        return {}
+
+    try:
+        parsed = json.loads(body_bytes.decode("utf-8"))
+    except (json.JSONDecodeError, UnicodeDecodeError, TypeError) as exc:
+        logger.warning(
+            "Failed to parse %s response body as JSON for event emission: %s",
+            context,
+            exc,
+        )
+        return {"raw_body": body_bytes.decode("utf-8", errors="replace")}
+
+    if isinstance(parsed, dict):
+        return parsed
+
+    return {"raw_body": body_bytes.decode("utf-8", errors="replace")}
 
 def build_event_context(
     request: Request | None = None,
@@ -1630,7 +1656,10 @@ async def emit_project_init_response_event(*,
     language: str | None) -> Response:
     tenant_id = request.headers.get("tenant-id")
     body_bytes, response = await _read_response_body(response)
-    response_payload = json.loads(body_bytes.decode("utf-8")) if body_bytes else {}
+    response_payload = _safe_parse_response_payload(
+        body_bytes,
+        context="project init",
+    )
     if response.status_code>=400:
         duration_ms = (time.time() - start_time) * 1000
         logger.error(
@@ -1642,11 +1671,6 @@ async def emit_project_init_response_event(*,
                 f"transaction_id={transaction_id or 'N/A'}"
             )
         if response.status_code==409:
-            project_dup_context= build_event_context(
-                request,
-                trace_id=trace_id,
-                status="failure",
-            )
             detail_data = response_payload.get("detail")
             if isinstance(detail_data, dict):
                 error_message = detail_data.get("message", "")
@@ -1703,11 +1727,6 @@ async def emit_project_init_response_event(*,
             )
             
         else:
-            project_init_fail_context= build_event_context(
-                request,
-                trace_id=trace_id,
-                status="failure",
-            )
             detail_data = response_payload.get("detail")
             if isinstance(detail_data, dict):
                 error_message = detail_data.get("message", "")
@@ -1782,12 +1801,6 @@ async def emit_project_init_response_event(*,
                     f"product_caller={product_caller or 'N/A'} | "
                     f"transaction_id={transaction_id or 'N/A'}"
                 )
-            project_init_success_context= build_event_context(
-                request,
-                trace_id=trace_id,
-                status="success",
-            )
-            
             collection_name=response_payload.get("milvus_collection_name")
             try:
                 success_project_name = (await request.json()).get("project_name")
@@ -1860,7 +1873,10 @@ async def emit_method_one_sa_selected_event(*,
         f"transaction_id={transaction_id or 'N/A'}",
     )
     body_bytes, response = await _read_response_body(response)
-    response_payload = json.loads(body_bytes.decode("utf-8")) if body_bytes else {}
+    response_payload = _safe_parse_response_payload(
+        body_bytes,
+        context="method one SA selection",
+    )
     if response_payload.get("selected_sa"):
         await emit_retrieval_custom_event(
             event_type="memory.method_one.sa.selected",
@@ -1892,7 +1908,10 @@ async def emit_method_one_retrieval_completed_event(*,
         f"transaction_id={transaction_id or 'N/A'}",
     )
     body_bytes, response = await _read_response_body(response)
-    response_payload = json.loads(body_bytes.decode("utf-8")) if body_bytes else {}
+    response_payload = _safe_parse_response_payload(
+        body_bytes,
+        context="method one retrieval completion",
+    )
     retrieval_latency_ms = (response_payload.get("metadata") or {}).get("retrieval_latency_ms")
     result_count = response_payload.get("total_results")
     if response_payload.get("selected_sa") and response_payload.get("sa_plan"):
