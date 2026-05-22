@@ -711,6 +711,7 @@ class BatchIngestionService:
                 "status": "PENDING",
                 "retry_count": 0,
                 "transaction_id": transaction_id,
+                "jwt_token": jwt_token,
                 "auth_context": {
                     "tenant_id": tenant_id,
                     "trace_id": trace_id,
