@@ -1,7 +1,6 @@
 """Document Type Detector - Intelligently identifies document types and content."""
 
 from __future__ import annotations
-import os
 import logging
 from typing import Dict, Tuple, Optional
 from enum import Enum
