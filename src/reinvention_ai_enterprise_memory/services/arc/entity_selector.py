@@ -6,6 +6,7 @@ Step 4: LLM-based selection of the most relevant entities.
 """
 
 import logging
+import json
 from dataclasses import dataclass, field
 
 from src.reinvention_ai_enterprise_memory.core.processors import LiteLLMEmbeddingService
@@ -65,7 +66,23 @@ def identify_entities(chunks: list[dict]) -> list[Entity]:
     entity_map: dict[str, Entity] = {}
 
     for chunk in chunks:
-        source_id = chunk.get("source_id") or chunk.get("file_name", "")
+        metadata_raw = chunk.get("metadata")
+        if isinstance(metadata_raw, str):
+            try:
+                metadata = json.loads(metadata_raw)
+            except (json.JSONDecodeError, TypeError, ValueError):
+                metadata = {}
+        elif isinstance(metadata_raw, dict):
+            metadata = metadata_raw
+        else:
+            metadata = {}
+
+        source_id = (
+            chunk.get("source_id")
+            or metadata.get("source_id")
+            or chunk.get("file_name", "")
+            or metadata.get("file_name", "")
+        )
         if not source_id:
             continue
 
@@ -81,7 +98,16 @@ def identify_entities(chunks: list[dict]) -> list[Entity]:
             continue
 
         # Extract content type from file_name (e.g., "slug--solution-narrative.txt")
-        file_name = chunk.get("file_name", "")
+        file_name = chunk.get("file_name") or metadata.get("file_name", "")
+
+        # If source_id is absent but we have a file_name like
+        # "<slug>--<content_type>.txt", derive slug from it.
+        if not slug and "--" in file_name:
+            slug = file_name.split("--", 1)[0].strip()
+
+        if not slug:
+            continue
+
         content_type = ""
         if "--" in file_name:
             content_type = file_name.rsplit("--", 1)[1].replace(".txt", "").strip()

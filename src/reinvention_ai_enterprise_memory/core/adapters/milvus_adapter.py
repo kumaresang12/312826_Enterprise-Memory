@@ -675,10 +675,12 @@ class MilvusAdapter:
                 output_fields.append("project_id")
 
             # Execute search
+            # Milvus requires ef >= k (search limit) for HNSW/IP search.
+            search_ef = max(64, int(limit))
             results = collection.search(
                 data=[query_embedding],
                 anns_field="dense_vector",
-                param={"metric_type": "IP", "params": {"ef": 64}},
+                param={"metric_type": "IP", "params": {"ef": search_ef}},
                 limit=limit,
                 expr=expr,
                 output_fields=output_fields
