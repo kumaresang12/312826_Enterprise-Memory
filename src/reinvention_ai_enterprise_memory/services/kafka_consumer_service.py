@@ -555,7 +555,10 @@ class KafkaConsumerService:
             bool: True if successful, False if failed after retries
         """
         ingestion_id = event.get("ingestion_id")
-        retry_count = event.get("retry_count", 0)
+        try:
+            retry_count = int(event.get("retry_count") or 0)
+        except (TypeError, ValueError):
+            retry_count = 0
         jwt_ctx_token = set_event_jwt_token(event.get("jwt_token"))
 
         try:
