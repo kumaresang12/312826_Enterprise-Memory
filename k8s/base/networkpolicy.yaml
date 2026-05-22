@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: enterprise-memory-app
+  namespace: enterprise-memory
+  labels:
+    app.kubernetes.io/name: enterprise-memory
+    app.kubernetes.io/part-of: enterprise-memory
+spec:
+  podSelector:
+    matchLabels:
+      app: enterprise-memory-app
+  policyTypes:
+    - Ingress
+    - Egress
+  ingress:
+    # Allow ingress from the ingress controller
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: ingress-nginx
+      ports:
+        - protocol: TCP
+          port: 8000
+    # Allow ingress from the same namespace (sidecars, debugging)
+    - from:
+        - podSelector: {}
+      ports:
+        - protocol: TCP
+          port: 8000
+  egress:
+    # Allow everything outbound (DB, Kafka, S3/MinIO, Milvus, Keycloak, LiteLLM)
+    - {}

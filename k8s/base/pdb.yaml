@@ -1,0 +1,13 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: enterprise-memory-app
+  namespace: enterprise-memory
+  labels:
+    app.kubernetes.io/name: enterprise-memory
+    app.kubernetes.io/part-of: enterprise-memory
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app: enterprise-memory-app

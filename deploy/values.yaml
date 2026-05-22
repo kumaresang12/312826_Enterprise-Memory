@@ -1,0 +1,76 @@
+# Placeholder Values Registry
+# ===========================
+# Declares where each ${PLACEHOLDER} in the k8s manifests is resolved from
+# at deploy time. Consumed by 312826_ci-cd/deploy-application.yml.
+#
+# Source prefixes:
+#   ssm://     -> AWS SSM Parameter Store (masked)
+#   secret://  -> GitHub Secrets (masked)
+#   var://     -> GitHub Variables (with optional ?default=)
+#   env://     -> Workflow environment variables (from environments/<type>.yaml)
+
+apiVersion: riai.accenture.com/v1
+kind: PlaceholderValues
+metadata:
+  name: enterprise-memory
+
+values:
+  # ── Workflow environment (from 312826_ci-cd environments/<type>.yaml) ──
+  ENVIRONMENT: "env://ENVIRONMENT"
+
+  # ── LiteLLM ────────────────────────────────────────────────────────────
+  LITELLM_API_KEY:   "ssm:///${ENVIRONMENT}/riai/litellm/master_key"
+  LITELLM_DB_URL:    "ssm:///${ENVIRONMENT}/riai/litellm/host"
+  LITELLM_PROXY_URL: "ssm:///${ENVIRONMENT}/riai/litellm/external_url"
+
+  # ── Redis ──────────────────────────────────────────────────────────────
+  REDIS_HOST:     "ssm:///${ENVIRONMENT}/riai/redis/host"
+  REDIS_PORT:     "ssm:///${ENVIRONMENT}/riai/redis/port"
+  REDIS_PASSWORD: "ssm:///${ENVIRONMENT}/riai/redis/password"
+
+  # ── MinIO (document storage) ───────────────────────────────────────────
+  MINIO_ENDPOINT:          "ssm:///${ENVIRONMENT}/riai/minio/endpoint"
+  MINIO_EXTERNAL_ENDPOINT: "ssm:///${ENVIRONMENT}/riai/minio/api_subdomain"
+  MINIO_REGION:            "ssm:///${ENVIRONMENT}/riai/environment/aws_region"
+  MINIO_ACCESS_KEY:        "ssm:///${ENVIRONMENT}/riai/minio/access_key"
+  MINIO_SECRET_KEY:        "ssm:///${ENVIRONMENT}/riai/minio/secret_key"
+
+  # ── Milvus ─────────────────────────────────────────────────────────────
+  MILVUS_ENDPOINT: "ssm:///${ENVIRONMENT}/riai/milvus/endpoint"
+
+  # ── PostgreSQL (Aurora RDS) ────────────────────────────────────────────
+  POSTGRES_HOST:     "ssm:///${ENVIRONMENT}/riai/aurora/cluster_endpoint"
+  POSTGRES_PORT:     "ssm:///${ENVIRONMENT}/riai/aurora/port"
+  POSTGRES_DB:       "ssm:///${ENVIRONMENT}/riai/aurora/database_name"
+  POSTGRES_USER:     "ssm:///${ENVIRONMENT}/riai/aurora/master_username"
+  POSTGRES_PASSWORD: "ssm:///${ENVIRONMENT}/riai/aurora/master_password"
+
+  # ── Environment / app ──────────────────────────────────────────────────
+  ENVIRONMENT_URL: "ssm:///${ENVIRONMENT}/riai/environment/base_url"
+
+  # ── Keycloak ───────────────────────────────────────────────────────────
+  KEYCLOAK_URL:           "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/url"
+  KEYCLOAK_REALM:         "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/realm"
+  KEYCLOAK_CLIENT_ID:     "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/backend_client_id"
+  KEYCLOAK_CLIENT_SECRET: "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/backend_client_secret"
+
+  # ── Kafka ──────────────────────────────────────────────────────────────
+  KAFKA_BROKERS: "ssm:///${ENVIRONMENT}/riai/kafka/bootstrap_servers"
+
+# Optional: suggested values for local development
+localDefaults:
+  ENVIRONMENT: "local"
+  LITELLM_PROXY_URL: "http://localhost:4000"
+  POSTGRES_HOST: "localhost"
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: "enterprise_memory"
+  POSTGRES_USER: "postgres"
+  POSTGRES_PASSWORD: "postgres"
+  REDIS_HOST: "localhost"
+  REDIS_PORT: "6379"
+  REDIS_PASSWORD: ""
+  MINIO_ENDPOINT: "localhost:9000"
+  MINIO_REGION: "us-east-1"
+  KEYCLOAK_URL: "http://localhost:8080"
+  KEYCLOAK_REALM: "enterprise-memory"
+  KAFKA_BROKERS: "localhost:9092"
