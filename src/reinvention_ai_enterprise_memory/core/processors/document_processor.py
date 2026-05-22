@@ -128,16 +128,12 @@ class DocumentProcessor:
 
             if conflict_mode:
                 raise ValueError(
-                    "Type conflict detected and parsing failed for all candidates. "
-                    f"Filename: {filename}. Candidates: "
-                    f"{[getattr(dt, 'value', str(dt)) for dt in doc_types]}. "
-                    f"Errors: {' | '.join(errors)}"
+                    f"File {filename} is corrupted and could not be parsed"
                 )
 
             raise ValueError(
-                f"Failed to parse {filename} with detected type "
+                f"Failed to parse {filename} with detected type"
                 f"{getattr(doc_types[0], 'value', doc_types[0])}. "
-                f"Error: {errors[0] if errors else 'Unknown parsing error'}"
             )
             
         except Exception as e:
