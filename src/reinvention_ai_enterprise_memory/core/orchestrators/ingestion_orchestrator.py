@@ -213,7 +213,7 @@ class IngestionOrchestrator:
         tenant_id: str,
         classification_context: str,
         language: str,
-        chunking_strategy: str = "paragraph",
+        chunking_strategy: str = "recursive",
     ) -> dict[str, Any]:
         """
         Step 4: Process document synchronously (can be called by Kafka consumer or directly)

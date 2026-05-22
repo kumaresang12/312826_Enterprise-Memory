@@ -493,10 +493,10 @@ class IngestionService:
                     f"Tenant {tenant_id} with classification_context {classification_context} not found"
                 )
 
-            # Determine chunking strategy with fallback to 'paragraph'
+            # Determine chunking strategy with fallback to 'recursive'
             chunking_strategy = getattr(tenant_config, "chunking_strategy", None)
             if not chunking_strategy or chunking_strategy.strip() == "":
-                chunking_strategy = "paragraph"
+                chunking_strategy = "recursive"
                 logger.warning(
                     f"No chunking strategy configured for tenant {tenant_id}, classification_context {classification_context}. "
                     f"Falling back to default 'paragraph' strategy. "

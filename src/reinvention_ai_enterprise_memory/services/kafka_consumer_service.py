@@ -163,7 +163,7 @@ class KafkaConsumerService:
                 f"Kafka event missing embedding_model for ingestion_id={ingestion_id}, "
                 f"document_id={document_id}. Tenant configuration is incomplete."
             )
-        chunking_strategy = event.get("chunking_strategy", "paragraph")
+        chunking_strategy = event.get("chunking_strategy", "recursive")
         
         # Tenant embedding configuration from event
         embedding_batch_size = event.get("embedding_batch_size")

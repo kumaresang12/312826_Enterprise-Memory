@@ -540,7 +540,7 @@ async def create_ingestion(
             )
             
             # Get chunking strategy from tenant config (with fallback to paragraph)
-            chunking_strategy = getattr(tenant_config, "chunking_strategy", "paragraph")
+            chunking_strategy = getattr(tenant_config, "chunking_strategy", "recursive")
 
             # Embedding model is required from tenant config with no fallback default.
             # A missing model must fail loudly — silently defaulting to a wrong model
