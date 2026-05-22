@@ -288,9 +288,10 @@ class MilvusAdapter:
                 using=self._connection_alias
             )
             # if not collection.is_loaded:
-            # Create index on dense vector field
-            # M=32 for 1024-dim embeddings (text-embedding-3-large with
-            # Matryoshka truncation). efConstruction=256 is sufficient for
+            # Create index on dense vector field.
+            # M=32: graph connectivity per node. Dimension-agnostic — controls
+            # recall vs index size, not sensitive to embedding dimension.
+            # efConstruction=256: build-time search beam. Sufficient for
             # corpora up to ~100k vectors.
             index_params = {
                 "metric_type": "IP",
@@ -562,7 +563,9 @@ class MilvusAdapter:
                 )
             except Exception as e:
                 logger.error(
-                    "Pymilvus search failed; returning empty result set",
+                    "[MILVUS_ERROR] Pymilvus search failed — returning empty result set. "
+                    "This is an INFRASTRUCTURE ERROR, not a genuine empty result. "
+                    "Check Milvus connectivity and collection health.",
                     exc_info=True,
                     extra={
                         "collection_name": collection_name,
@@ -576,9 +579,14 @@ class MilvusAdapter:
                     },
                 )
                 return []
-            
+
         except Exception as e:
-            logger.error(f"Failed to perform search: {e}", exc_info=True)
+            logger.error(
+                "[MILVUS_ERROR] Failed to perform search — returning empty result set. "
+                "Check Milvus connectivity. Error: %s",
+                e,
+                exc_info=True,
+            )
             return []
 
 
@@ -685,8 +693,8 @@ class MilvusAdapter:
 
             # Execute search
             # Milvus requires ef >= k (search limit) for HNSW/IP search.
-            # Wider search beam (2x limit, floor 128) improves recall for
-            # 1024-dim embeddings at negligible latency cost.
+            # Wider search beam (2x limit, floor 128) improves recall at
+            # negligible latency cost.
             search_ef = max(128, int(limit) * 2)
             results = collection.search(
                 data=[query_embedding],

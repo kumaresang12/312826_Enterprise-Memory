@@ -1269,6 +1269,7 @@ async def retrieve_documents(
             query=normalized_query,  # Use normalized query for cache key
             retrieval_method=retrieval_method,
             top_k=effective_top_k,
+            embedding_model=tenant_config.embedding_model_id,
             ingestion_id=request.ingestion_id,  # Batch-level identifier for cache invalidation
             version=specified_version,
             source_id=request.source_id,

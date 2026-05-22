@@ -306,11 +306,16 @@ class IngestionOrchestrator:
                 )
                 if first_embedding is None:
                     raise ValueError("No embeddings found in data — cannot determine collection dimension")
-                self.milvus.create_collection(
+                collection_ok = self.milvus.create_collection(
                     collection_name=collection_name,
                     dimension=len(first_embedding),
                     description=f"Embeddings collection: {collection_name}",
                 )
+                if not collection_ok:
+                    raise RuntimeError(
+                        f"Collection creation/validation failed for {collection_name} "
+                        f"(dim={len(first_embedding)})"
+                    )
 
             # Insert embeddings
             success = self.milvus.insert_embeddings(

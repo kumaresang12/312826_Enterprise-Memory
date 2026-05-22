@@ -91,6 +91,7 @@ class QueryNormalizer:
         query: str,
         retrieval_method: str,
         top_k: int,
+        embedding_model: Optional[str] = None,
         ingestion_id: Optional[str] = None,
         version: Optional[int] = None,
         source_id: Optional[str] = None,
@@ -101,7 +102,7 @@ class QueryNormalizer:
         Generate a tenant-aware, collision-safe cache key for retrieval results.
 
         Cache key structure:
-        em:cache:{tenant_id}:{classification_context}:{language}:{retrieval_method}:{top_k}:{query_hash}[:ingestion_id][:version][:source_id][:rerank][:threshold]
+        em:cache:{tenant_id}:{classification_context}:{language}:{retrieval_method}:{top_k}:{query_hash}[:model][:ingestion_id][:version][:source_id][:rerank][:threshold]
 
         Args:
             tenant_id: Tenant identifier
@@ -110,15 +111,18 @@ class QueryNormalizer:
             query: User query string (will be normalized and hashed)
             retrieval_method: Retrieval method ('semantic' or 'hybrid')
             top_k: Number of results to retrieve
+            embedding_model: Embedding model identifier — prevents cache collisions
+                when the tenant's model changes or different tenants on the same
+                context use different models.
             ingestion_id: Optional batch-level ingestion ID filter (used for cache invalidation)
             version: Optional specific version filter
             source_id: Optional source/project ID filter
             rerank_enabled: Optional reranking configuration (True/False/None)
             similarity_threshold: Optional retrieval similarity threshold
-            
+
         Returns:
             Cache key string
-            
+
         Examples:
             >>> QueryNormalizer.generate_cache_key(
             ...     tenant_id="tenant-123",
@@ -127,17 +131,18 @@ class QueryNormalizer:
             ...     query="What is AI?",
             ...     retrieval_method="hybrid",
             ...     top_k=10,
+            ...     embedding_model="text-embedding-3-large",
             ...     rerank_enabled=True
             ... )
-            'em:cache:tenant-123:unclassified:en:hybrid:10:a5f3c6b2...:rerank:1'
+            'em:cache:tenant-123:unclassified:en:hybrid:10:a5f3c6b2...:model:text-embedding-3-large:rerank:1'
         """
         normalized_query = QueryNormalizer.normalize_query(query)
         query_hash = QueryNormalizer.hash_query(normalized_query)
-        
+
         # Build base cache key
         key_parts = [
-            "em",  
-            "cache", 
+            "em",
+            "cache",
             tenant_id,
             classification_context,
             language,
@@ -146,6 +151,9 @@ class QueryNormalizer:
             query_hash,
         ]
         
+        if embedding_model:
+            key_parts.append(f"model:{embedding_model}")
+
         if ingestion_id:
             key_parts.append(f"ing:{ingestion_id}")
         

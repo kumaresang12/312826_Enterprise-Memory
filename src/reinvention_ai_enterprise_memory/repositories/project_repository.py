@@ -122,7 +122,7 @@ class ProjectRepository:
         classification_context: str,
         language: str,
         milvus_collection_name: str,
-        embedding_dimension: int = 1024,
+        embedding_dimension: int,
         description: Optional[str] = None
     ) -> bool:
         """
@@ -135,7 +135,7 @@ class ProjectRepository:
             classification_context: Classification context
             language: Language code
             milvus_collection_name: Name of the dedicated Milvus collection
-            embedding_dimension: Embedding vector dimension (default 1024)
+            embedding_dimension: Embedding vector dimension (required — must match embedding model)
             description: Optional project description
 
         Returns:

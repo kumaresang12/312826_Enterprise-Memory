@@ -144,3 +144,29 @@ def test_generate_cache_key_changes_when_similarity_threshold_changes() -> None:
     assert key_low != key_high
     assert "thr:15" in key_low
     assert "thr:25" in key_high
+
+
+def test_generate_cache_key_changes_when_embedding_model_changes() -> None:
+    """Cache keys should differ when only the embedding model differs."""
+    base_args = {
+        "tenant_id": "tenant-1",
+        "classification_context": "general",
+        "language": "en",
+        "query": "How do I migrate SAP workloads?",
+        "retrieval_method": "semantic",
+        "top_k": 10,
+    }
+
+    key_cohere = QueryNormalizer.generate_cache_key(
+        **base_args, embedding_model="cohere.embed-multilingual-v3"
+    )
+    key_openai = QueryNormalizer.generate_cache_key(
+        **base_args, embedding_model="text-embedding-3-large"
+    )
+    key_none = QueryNormalizer.generate_cache_key(**base_args)
+
+    assert key_cohere != key_openai
+    assert key_cohere != key_none
+    assert "model:cohere.embed-multilingual-v3" in key_cohere
+    assert "model:text-embedding-3-large" in key_openai
+    assert "model:" not in key_none
