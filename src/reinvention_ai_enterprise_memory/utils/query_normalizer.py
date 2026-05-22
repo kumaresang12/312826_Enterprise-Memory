@@ -92,7 +92,7 @@ class QueryNormalizer:
         retrieval_method: str,
         top_k: int,
         embedding_model: Optional[str] = None,
-        ingestion_id: Optional[str] = None,
+        ingestion_id: "str | list[str] | None" = None,
         version: Optional[int] = None,
         source_id: Optional[str] = None,
         rerank_enabled: Optional[bool] = None,
@@ -155,7 +155,13 @@ class QueryNormalizer:
             key_parts.append(f"model:{embedding_model}")
 
         if ingestion_id:
-            key_parts.append(f"ing:{ingestion_id}")
+            # ingestion_id can be a single string or a list of strings.
+            # Serialize deterministically so that the same set of IDs
+            # always produces the same cache key regardless of order.
+            if isinstance(ingestion_id, list):
+                key_parts.append(f"ing:{','.join(sorted(ingestion_id))}")
+            else:
+                key_parts.append(f"ing:{ingestion_id}")
         
         if version is not None:
             key_parts.append(f"ver:{version}")

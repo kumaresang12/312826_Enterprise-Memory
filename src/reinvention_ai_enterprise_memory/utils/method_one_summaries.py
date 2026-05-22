@@ -7,6 +7,7 @@ Each loader caches its data in memory on first access.
 import json
 import logging
 from pathlib import Path
+from typing import cast
 
 logger = logging.getLogger(__name__)
 
@@ -18,7 +19,7 @@ _caches: dict[str, dict[str, str | list]] = {}
 def _load_text_dir(name: str) -> dict[str, str]:
     """Load all .txt files from data/{name}/ into a slug -> text mapping. Cached."""
     if name in _caches:
-        return _caches[name]
+        return cast(dict[str, str], _caches[name])
 
     directory = _DATA_DIR / name
     result: dict[str, str] = {}
@@ -36,7 +37,7 @@ def _load_text_dir(name: str) -> dict[str, str]:
 def _load_json_dir(name: str) -> dict[str, list]:
     """Load all .json files from data/{name}/ into a slug -> list mapping. Cached."""
     if name in _caches:
-        return _caches[name]
+        return cast(dict[str, list], _caches[name])
 
     directory = _DATA_DIR / name
     result: dict[str, list] = {}

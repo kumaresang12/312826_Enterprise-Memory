@@ -17,8 +17,7 @@ from src.reinvention_ai_enterprise_memory.models.retrieval import ChunkResult
 logger = logging.getLogger(__name__)
 
 # Default balance between relevance (1.0) and diversity (0.0) for MMR
-# selection. 0.8 is conservative. It favours relevance, mild diversity.
-# Imported by app.py for the cache key so the two stay in sync.
+# selection. 0.8 is conservative — favours relevance, mild diversity.
 MMR_LAMBDA_DEFAULT = 0.8
 
 
