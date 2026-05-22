@@ -79,11 +79,16 @@ async def _read_response_body(response) -> tuple[bytes, object]:
     body_bytes = bytes(body_buffer)
 
     # Rebuild the response so it can still be returned to the client
+    # while preserving runtime-affecting attributes from the original
+    # response (for example background tasks).
     rebuilt = StarletteResponse(
         content=body_bytes,
         status_code=response.status_code,
-        media_type=response.media_type,
+        media_type=getattr(response, "media_type", None),
+        background=getattr(response, "background", None),
     )
+    if hasattr(response, "charset"):
+        rebuilt.charset = response.charset
     if hasattr(response, "raw_headers") and response.raw_headers is not None:
         rebuilt.raw_headers = list(response.raw_headers)
     elif hasattr(response, "headers") and response.headers is not None:
