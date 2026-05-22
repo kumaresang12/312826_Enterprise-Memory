@@ -18,6 +18,7 @@ from fastapi import (
     Form,
     Header,
     HTTPException,
+    Request,
     UploadFile,
 )
 from fastapi.middleware.cors import CORSMiddleware
@@ -87,6 +88,27 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+# Check if authentication is enabled
+KEYCLOAK_ENABLED = os.getenv("KEYCLOAK_ENABLED", "false").lower() == "true"
+
+# Custom dependency for optional authentication
+def get_optional_token_claims(request: Request) -> Optional[TokenClaims]:
+    """
+    Get token claims if authentication is enabled, otherwise return None.
+    When KEYCLOAK_ENABLED=false, this allows unauthenticated access.
+    """
+    if not KEYCLOAK_ENABLED:
+        # Authentication disabled - return a dummy TokenClaims or None
+        return None
+    
+    # Authentication enabled - use the real function
+    from src.reinvention_ai_auth_shim.fastapi_adapter import HTTPBearer, HTTPAuthorizationCredentials
+    from fastapi import Depends
+    
+    bearer = HTTPBearer(auto_error=True)
+    credentials: HTTPAuthorizationCredentials = Depends(bearer)
+    return get_token_claims(request, credentials)
+
 # Initialize FastAPI app
 app = FastAPI(
     title="Enterprise Memory ETL System",
@@ -95,9 +117,16 @@ app = FastAPI(
     root_path=os.getenv("ROOT_PATH", ""),
 )
 
-# Add SHIM middleware first so CORS remains outermost and can decorate
-# early 401/403 responses with CORS headers.
-app.add_middleware(AuthShimMiddleware)
+# Check if Keycloak authentication should be enabled
+keycloak_enabled = os.getenv("KEYCLOAK_ENABLED", "false").lower() == "true"
+
+if keycloak_enabled:
+    logger.info("Keycloak authentication is ENABLED")
+    # Add SHIM middleware first so CORS remains outermost
+    app.add_middleware(AuthShimMiddleware)
+else:
+    logger.info("⚠️  Keycloak authentication is DISABLED - running without authentication")
+
 
 # Add CORS middleware to allow frontend requests
 app.add_middleware(
@@ -212,7 +241,7 @@ async def create_ingestion(
         ..., description="Document file(s) to ingest - single or multiple"
     ),
     headers: dict = Depends(validate_ingestion_headers),
-    authorization: TokenClaims = Depends(get_token_claims),
+    authorization: Optional[TokenClaims] = Depends(get_optional_token_claims),
     ingestion_id: str | None = Form(
         None,
         description="Ingestion ID for batch tracking - auto-generated if not provided",
@@ -614,7 +643,7 @@ async def create_ingestion(
 async def get_ingestion_status(
     ingestion_id: str,
     headers: dict = Depends(validate_ingestion_headers),
-    authorization: TokenClaims = Depends(get_token_claims),
+    authorization: Optional[TokenClaims] = Depends(get_optional_token_claims),
     version: int | None = None,
 ):
     """
@@ -694,7 +723,7 @@ async def retrieve_documents(
     request: RetrievalRequest,
     background_tasks: BackgroundTasks,
     headers: dict = Depends(validate_retrieval_headers),
-    authorization: TokenClaims = Depends(get_token_claims),
+    authorization: Optional[TokenClaims] = Depends(get_optional_token_claims),
 ):
     """
     Unified retrieve endpoint supporting multiple retrieval methods
@@ -1549,7 +1578,7 @@ async def retrieve_documents(
 )
 async def initialize_project(
     request: ProjectInitRequest,
-    authorization: TokenClaims = Depends(get_token_claims),
+    authorization: Optional[TokenClaims] = Depends(get_optional_token_claims),
     tenant_id: str = Header(..., alias="tenant-id", description="Tenant ID (e.g., EMtenant1)"),
     classification_context: str = Header(
         ..., alias="classification-context", description="Classification context (e.g., SOP, RFP)"
@@ -1640,7 +1669,7 @@ async def initialize_project(
 
 @app.get("/metrics/cache")
 async def cache_metrics(
-    authorization: TokenClaims = Depends(get_token_claims),
+    authorization: Optional[TokenClaims] = Depends(get_optional_token_claims),
     tenant_id: Optional[str] = Header(None, alias="tenant-id", description="Optional tenant ID for tenant-specific metrics"),
     trace_id: str | None = Header(
         None, alias="trace-id", description="Trace ID for request tracking"
@@ -1710,7 +1739,7 @@ async def cache_metrics(
 
 @app.post("/metrics/cache/reset")
 async def reset_cache_metrics(
-    authorization: TokenClaims = Depends(get_token_claims),
+    authorization: Optional[TokenClaims] = Depends(get_optional_token_claims),
     tenant_id: Optional[str] = Header(None, alias="tenant-id", description="Optional tenant ID to reset tenant-specific metrics"),
     trace_id: str | None = Header(
         None, alias="trace-id", description="Trace ID for request tracking"
