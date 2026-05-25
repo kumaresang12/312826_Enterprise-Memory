@@ -344,6 +344,24 @@ class KafkaConsumerService:
                 embedding_service.generate_embeddings, texts=chunk_texts, input_type=embedding_input_type
             )
 
+            embedding_start = time.perf_counter()
+            try:
+                embeddings = await asyncio.to_thread(
+                    embedding_service.generate_embeddings, texts=chunk_texts
+                )
+            except Exception as embedding_error:
+                await emit_embedding_failed_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    ingestion_id=ingestion_id,
+                    embedding_model=embedding_model,
+                    error=f"{type(embedding_error).__name__}: {embedding_error}",
+                )
+                raise
+
+            embedding_latency_ms = int((time.perf_counter() - embedding_start) * 1000)
+
             if not embeddings or len(embeddings) != len(chunks):
                 await emit_embedding_failed_event(
                     tenant_id=tenant_id,
