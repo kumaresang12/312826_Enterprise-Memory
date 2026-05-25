@@ -1086,6 +1086,37 @@ async def emit_retrieval_llm_summary_generated_event(
     )
 
 
+async def emit_retrieval_result_cached_event(
+    *,
+    tenant_id: str,
+    trace_id: str | None,
+    transaction_id: str | None,
+    query_hash: str,
+    result_count: int,
+    cache_store_latency_ms: int,
+    region: str | None = None,
+    user_id: str | None = None,
+    memory_id: str | None = None,
+) -> None:
+    """Emit retrieval result cached event when results are stored in Redis."""
+    await emit_retrieval_custom_event(
+        event_type="memory.retrieval.result.cached",
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        region=region,
+        user_id=user_id,
+        memory_id=memory_id,
+        payload=_build_event_payload(
+            description="Retrieval results stored in Redis cache for future queries",
+            severity="info",
+            query_hash=query_hash,
+            result_count=result_count,
+            cache_store_latency_ms=cache_store_latency_ms,
+        ),
+    )
+
+
 async def emit_retrieval_completed_event(
     *,
     tenant_id: str,

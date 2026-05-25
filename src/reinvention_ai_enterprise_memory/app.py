@@ -97,6 +97,7 @@ from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
     emit_retrieval_llm_summary_generated_event,
     emit_retrieval_reranking_executed_event,
     emit_retrieval_vector_search_executed_event,
+    emit_retrieval_result_cached_event,
     emit_tenant_config_not_found_event,
 )
 from src.reinvention_ai_enterprise_memory.utils.cache_metrics import (
@@ -1273,12 +1274,22 @@ async def retrieve_documents(
                 if chunks_changed or cached_llm_response is None:
                     answer_service = LLMAnswerService()
                     cached_chunk_results = _to_arc_chunk_results(filtered_cached_chunks)
+                    _arc_hit_llm_start = _time.time()
                     cached_arc_result["llm_response"] = answer_service.generate_answer(
                         llm_service=embedding_service,
                         llm_model_name=llm_model,
                         query=search_query,
                         chunks=cached_chunk_results,
                         total_results=len(filtered_cached_chunks),
+                    )
+                    await emit_retrieval_llm_summary_generated_event(
+                        tenant_id=tenant_id,
+                        trace_id=trace_id,
+                        transaction_id=transaction_id,
+                        chunk_count=len(filtered_cached_chunks),
+                        llm_model=llm_model,
+                        latency_ms=round((_time.time() - _arc_hit_llm_start) * 1000),
+                        user_id=authorization.user_id,
                     )
                 else:
                     cached_arc_result["llm_response"] = cached_llm_response
@@ -1289,6 +1300,14 @@ async def retrieve_documents(
                     search_query[:50],
                     arc_cache_lookup_ms,
                     arc_total_ms,
+                )
+                await emit_retrieval_cache_hit_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    query_hash=query_hash,
+                    cache_latency_ms=round(arc_cache_lookup_ms),
+                    user_id=authorization.user_id,
                 )
                 await emit_retrieval_completed_event(
                     tenant_id=tenant_id,
@@ -1305,6 +1324,13 @@ async def retrieve_documents(
             logger.info(
                 "ARC cache miss — cache_lookup=%.1fms, running full ARC pipeline",
                 arc_cache_lookup_ms,
+            )
+            await emit_retrieval_cache_miss_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                query_hash=query_hash,
+                user_id=authorization.user_id,
             )
 
             arc_pipeline_start = _time.time()
@@ -1380,6 +1406,28 @@ async def retrieve_documents(
                 retrieval_method=retrieval_method,
                 result_count=len(arc_chunks),
                 latency_ms=round(float(step_latencies.get("step2_vector_retrieval", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
+
+            await emit_retrieval_vector_search_executed_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                collection_name=arc_collection_name,
+                retrieval_method=retrieval_method,
+                top_k=effective_top_k,
+                result_count=len(arc_chunks),
+                latency_ms=round(float(step_latencies.get("step2_vector_retrieval", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
+
+            await emit_retrieval_deduplication_completed_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                input_chunk_count=sub_query_count * effective_top_k,
+                output_chunk_count=len(arc_chunks),
+                removed_count=max(0, sub_query_count * effective_top_k - len(arc_chunks)),
                 user_id=authorization.user_id,
             )
 
@@ -1473,12 +1521,22 @@ async def retrieve_documents(
             answer_service = LLMAnswerService()
             filtered_arc_chunks = _filter_arc_chunks_for_response(arc_result.get("chunks") or [])
             arc_chunk_results = _to_arc_chunk_results(filtered_arc_chunks)
+            _arc_miss_llm_start = _time.time()
             arc_llm_response = answer_service.generate_answer(
                 llm_service=embedding_service,
                 llm_model_name=llm_model,
                 query=search_query,
                 chunks=arc_chunk_results,
                 total_results=len(filtered_arc_chunks),
+            )
+            await emit_retrieval_llm_summary_generated_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                chunk_count=len(arc_chunk_results),
+                llm_model=llm_model,
+                latency_ms=round((_time.time() - _arc_miss_llm_start) * 1000),
+                user_id=authorization.user_id,
             )
 
             arc_response = RetrievalResponse(
@@ -1523,6 +1581,15 @@ async def retrieve_documents(
                 arc_cache_service.set(arc_cache_key, arc_cache_data)
                 arc_cache_store_ms = (_time.time() - arc_cache_store_start) * 1000
                 logger.info("ARC result cached successfully — cache_store=%.1fms", arc_cache_store_ms)
+                await emit_retrieval_result_cached_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    query_hash=query_hash,
+                    result_count=arc_response.total_results,
+                    cache_store_latency_ms=round(arc_cache_store_ms),
+                    user_id=authorization.user_id,
+                )
             except Exception as cache_err:
                 arc_cache_store_ms = (_time.time() - arc_cache_store_start) * 1000
                 logger.warning("Failed to cache ARC result (%.1fms): %s", arc_cache_store_ms, cache_err)
