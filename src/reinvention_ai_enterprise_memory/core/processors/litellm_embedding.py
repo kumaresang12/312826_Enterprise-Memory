@@ -67,6 +67,10 @@ class LiteLLMEmbeddingService:
             )
 
         self.team_id = team_id
+        # Tracks whether the provider rejected input_type. Once set to True for
+        # this service instance, input_type is omitted from all subsequent requests.
+        # Temporary approach until LiteLLM supports dropping unsupported provider params.
+        self._input_type_unsupported = False
         self.embedding_batch_size = self._resolve_int_setting(
             embedding_batch_size,
             setting_name="embedding_batch_size",
@@ -159,13 +163,17 @@ class LiteLLMEmbeddingService:
                 "Set proxy_url or LITELLM_PROXY_URL."
             )
     
-    def generate_embeddings(self, texts: List[str]) -> List[List[float]]:
+    def generate_embeddings(self, texts: List[str], input_type: Optional[str] = None) -> List[List[float]]:
         """
         Generate embeddings for a list of texts using LiteLLM Proxy
-        
+
         Args:
             texts: List of text strings to embed
-            
+            input_type: Optional embedding input type for asymmetric models
+                (e.g. "search_document" for ingestion, "search_query" for retrieval).
+                Included in the request if the provider supports it; automatically
+                retried without if the provider rejects it.
+
         Returns:
             List of embedding vectors
         """
@@ -179,7 +187,6 @@ class LiteLLMEmbeddingService:
             (text.strip()[:self.embedding_max_text_chars] if isinstance(text, str) and text.strip() else "empty")
             for text in texts
         ]
-        
         try:
             # Prepare request headers (OpenAI-compatible LiteLLM API)
             headers = {
@@ -226,6 +233,8 @@ class LiteLLMEmbeddingService:
                         "model": self.model,
                         "input": current_group
                     }
+                    if input_type and not self._input_type_unsupported:
+                        payload["input_type"] = input_type
 
                     result = {}
                     last_exception = None
@@ -273,6 +282,25 @@ class LiteLLMEmbeddingService:
                             break
                         except requests.exceptions.RequestException as request_error:
                             status_code = getattr(getattr(request_error, "response", None), "status_code", None)
+
+                            # If the provider rejected input_type, mark it as
+                            # unsupported and re-queue this group. The while loop
+                            # rebuilds the payload without input_type and retries
+                            # with a fresh attempt budget.
+                            # Temporary until LiteLLM can drop unsupported
+                            # provider-specific params automatically.
+                            if (
+                                status_code == 400
+                                and "input_type" in payload
+                            ):
+                                logger.warning(
+                                    f"Embedding batch {batch_number}/{total_batches}: provider returned 400 "
+                                    f"with input_type={payload['input_type']!r}, retrying without input_type"
+                                )
+                                self._input_type_unsupported = True
+                                pending_text_groups.insert(0, current_group)
+                                break
+
                             supports_legacy_fallback = status_code in {404, 405, 501}
                             if supports_legacy_fallback:
                                 logger.warning(
@@ -442,17 +470,18 @@ class LiteLLMEmbeddingService:
             logger.error(f"Error generating embeddings: {str(e)}")
             raise
     
-    def generate_embedding(self, text: str) -> List[float]:
+    def generate_embedding(self, text: str, input_type: Optional[str] = None) -> List[float]:
         """
         Generate embedding for a single text
-        
+
         Args:
             text: Text string to embed
-            
+            input_type: Optional embedding input type (see generate_embeddings)
+
         Returns:
             Embedding vector
         """
-        embeddings = self.generate_embeddings([text])
+        embeddings = self.generate_embeddings([text], input_type=input_type)
         return embeddings[0] if embeddings else []
 
 

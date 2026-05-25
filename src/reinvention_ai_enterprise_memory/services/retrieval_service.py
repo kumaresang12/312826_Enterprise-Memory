@@ -86,7 +86,8 @@ class RetrievalService:
                 llm_request_timeout=tenant_config.litellm_llm_request_timeout,
             )
 
-            query_embedding = embedding_service.generate_embedding(request.search_query)
+            # "search_query" for asymmetric embedding — see LiteLLMEmbeddingService.generate_embeddings()
+            query_embedding = embedding_service.generate_embedding(request.search_query, input_type="search_query")
             logger.info(f"Generated query embedding: {len(query_embedding)} dimensions")
 
             # Step 3: Get vector store adapter from environment variable

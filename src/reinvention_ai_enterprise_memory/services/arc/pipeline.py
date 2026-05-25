@@ -336,7 +336,8 @@ def _retrieve_chunks(
     """
     # Batch embed all sub-queries in one call
     try:
-        embeddings = embedding_service.generate_embeddings(sub_queries)
+        # "search_query" for asymmetric embedding — see LiteLLMEmbeddingService.generate_embeddings()
+        embeddings = embedding_service.generate_embeddings(sub_queries, input_type="search_query")
     except Exception:
         logger.exception("Batch embedding failed for ARC sub-queries")
         return [], set()
