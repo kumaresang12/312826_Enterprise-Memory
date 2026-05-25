@@ -90,20 +90,26 @@ class MilvusAdapter:
     def create_collection(
         self,
         collection_name: str,
-        dimension: int = 1024,
+        dimension: int = 0,
         description: str = ""
     ) -> bool:
         """
         Create a new collection for embeddings
-        
+
         Args:
             collection_name: Name of the collection
-            dimension: Embedding dimension (default: 1024 for Cohere)
+            dimension: Embedding dimension (required — derived from the actual embedding vectors)
             description: Collection description
-            
+
         Returns:
             Success status
         """
+        if dimension <= 0:
+            raise ValueError(
+                f"Embedding dimension must be a positive integer, got {dimension}. "
+                "Callers must derive this from the actual embedding vectors."
+            )
+
         try:
             # Check if collection already exists
             try:
@@ -282,13 +288,17 @@ class MilvusAdapter:
                 using=self._connection_alias
             )
             # if not collection.is_loaded:
-            # Create index on dense vector field
+            # Create index on dense vector field.
+            # M=32: graph connectivity per node. Dimension-agnostic — controls
+            # recall vs index size, not sensitive to embedding dimension.
+            # efConstruction=256: build-time search beam. Sufficient for
+            # corpora up to ~100k vectors.
             index_params = {
                 "metric_type": "IP",
                 "index_type": "HNSW",
                 "params": {
-                    "M": 16,
-                    "efConstruction": 256
+                    "M": 32,
+                    "efConstruction": 256,
                 }
             }
             collection.create_index(
@@ -553,7 +563,9 @@ class MilvusAdapter:
                 )
             except Exception as e:
                 logger.error(
-                    "Pymilvus search failed; returning empty result set",
+                    "[MILVUS_ERROR] Pymilvus search failed — returning empty result set. "
+                    "This is an INFRASTRUCTURE ERROR, not a genuine empty result. "
+                    "Check Milvus connectivity and collection health.",
                     exc_info=True,
                     extra={
                         "collection_name": collection_name,
@@ -567,9 +579,14 @@ class MilvusAdapter:
                     },
                 )
                 return []
-            
+
         except Exception as e:
-            logger.error(f"Failed to perform search: {e}", exc_info=True)
+            logger.error(
+                "[MILVUS_ERROR] Failed to perform search — returning empty result set. "
+                "Check Milvus connectivity. Error: %s",
+                e,
+                exc_info=True,
+            )
             return []
 
 
@@ -676,7 +693,9 @@ class MilvusAdapter:
 
             # Execute search
             # Milvus requires ef >= k (search limit) for HNSW/IP search.
-            search_ef = max(64, int(limit))
+            # Wider search beam (2x limit, floor 128) improves recall at
+            # negligible latency cost.
+            search_ef = max(128, int(limit) * 2)
             results = collection.search(
                 data=[query_embedding],
                 anns_field="dense_vector",

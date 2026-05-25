@@ -1,0 +1,78 @@
+# operations-managed-services
+Phases: Phase 1: Discover & Envision -> Phase 2: Design & Implement -> Phase 3: Run & Evolve
+Unique methods: 57
+
+## Cybersecurity Management (1 methods, spans: Design & Implement, Run & Evolve)
+  - Manage Security Vulnerabilities [Design & Implement + Run & Evolve]
+
+## Discovery (6 methods, spans: Discover & Envision, Design & Implement)
+  - Conduct Assessment for Managed Services Transition Due Diligence
+  - Conduct Assessment for Managed Services Tools Deployment
+  - Conduct 360° Review Assessment for Operations
+  - Conduct Assessment for As-Is Service Management Process
+  - Capture Client Expectations
+  - Define Requirements [Discover & Envision + Design & Implement]
+
+## Engagement Definition (3 methods, spans: Discover & Envision)
+  - Define Engagement Scope
+  - Define Engagement Solution
+  - Negotiate Commercial Agreement
+
+## Engagement Management (20 methods, spans: Discover & Envision, Design & Implement, Run & Evolve)
+  - Measure Value Realization for Operations [all phases]
+  - Define Integrated Delivery Governance for Operations
+  - Direct Engagement [all phases]
+  - Define Engagement Financial Management
+  - Govern Engagement Financials [all phases]
+  - Define Engagement Scope & Work Management for Transition
+  - Govern Engagement Scope & Work for Transition [all phases]
+  - Define Engagement Scope & Work Management
+  - Govern Engagement Scope & Work [all phases]
+  - Define Risks, Issues, Actions, Decisions, Assumptions & Defects Management
+  - Govern Risks, Issues, Actions, Decisions, Assumptions & Defects [all phases]
+  - Define Talent Demand & Fulfillment Management for Operations
+  - Govern Talent Demand & Fulfillment Management for Operations [all phases]
+  - Define Work Environment, Connectivity & Access
+  - Establish Work Environment, Connectivity & Access [all phases]
+  - Deploy Engagement Management Tools for Operations
+  - Support Engagement Management Tools for Operations [all phases]
+  - Define Ecosystem Partner & Supplier Management
+  - Govern Ecosystem Partner & Supplier Relationships [all phases]
+  - Close Engagement
+
+## Managed Services Mobilization (Start Up) (8 methods, spans: Discover & Envision, Design & Implement)
+  - Plan Managed Services Transition
+  - Define Service Management Processes & Governance
+  - Define Knowledge Transfer for Transition
+  - Plan People Transition
+  - Execute Managed Services Transition
+  - Execute Service Management Training & Rehearsal
+  - Execute Knowledge Transfer for Transition
+  - Implement People Transition
+
+## Operations Execution & Transformation (9 methods, spans: Design & Implement, Run & Evolve)
+  - Plan Foundational Operations
+  - Plan Operations Delivery Excellence
+  - Plan Operations Risk & Compliance Control
+  - Execute Foundational Operations
+  - Execute Value Driven Operations
+  - Execute Automated Operations
+  - Execute Reinvented Operations
+  - Execute Operations Delivery Excellence
+  - Govern Operations Risk & Compliance Control
+
+## Program Management (1 methods, spans: Discover & Envision, Design & Implement, Run & Evolve)
+  - Direct Portfolio of Initiatives [all phases]
+
+## Quality & Success Management (4 methods, spans: Discover & Envision, Design & Implement, Run & Evolve)
+  - Plan Quality Management
+  - Govern Quality Management [all phases]
+  - Plan Client Success
+  - Govern Client Success [all phases]
+
+## Service Management (5 methods, spans: Design & Implement, Run & Evolve)
+  - Manage Incidents [Design & Implement + Run & Evolve]
+  - Manage Problems [Design & Implement + Run & Evolve]
+  - Manage Continual Improvements for Operations [Design & Implement + Run & Evolve]
+  - Manage Knowledge Base for Operations [Design & Implement + Run & Evolve]
+  - Manage Service Levels [Design & Implement + Run & Evolve]

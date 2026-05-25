@@ -1,0 +1,50 @@
+# transformation-strategy-integrated-roadmap
+Phases: Phase 1: Discover & Envision -> Phase 2: Design & Implement -> Phase 3: Run & Evolve
+Unique methods: 35
+
+## Discovery (3 methods, spans: Discover & Envision)
+  - Conduct Assessment
+  - Design & Execute Experiment (Proof-of-Concept)
+  - Capture Client Expectations
+
+## Engagement Management (18 methods, spans: Discover & Envision, Design & Implement, Run & Evolve)
+  - Measure Value Realization [all phases]
+  - Define Integrated Delivery Governance
+  - Direct Engagement for Transformation Strategy & Integrated Roadmap [all phases]
+  - Define Engagement Financial Management
+  - Govern Engagement Financials [all phases]
+  - Define Engagement Scope & Work Management
+  - Govern Engagement Scope & Work [all phases]
+  - Define Release Management
+  - Govern Releases [all phases]
+  - Define Risks, Issues, Actions, Decisions, Assumptions & Defects Management
+  - Govern Risks, Issues, Actions, Decisions, Assumptions & Defects [all phases]
+  - Define Talent Demand & Fulfillment Management
+  - Govern Talent Demand & Fulfillment Management [all phases]
+  - Deploy Engagement Management Tools
+  - Support Engagement Management Tools [all phases]
+  - Define Ecosystem Partner & Supplier Management
+  - Govern Ecosystem Partner & Supplier Relationships [all phases]
+  - Close Engagement
+
+## North Star Definition (6 methods, spans: Discover & Envision)
+  - Explore the Possible
+  - Define Transformation Ambition
+  - Define Performance Outcomes
+  - Define Transformation & Value Narratives
+  - Define Future Capabilities & Value Potential
+  - Define Business & Technology Blueprints
+
+## Program Definition (3 methods, spans: Discover & Envision)
+  - Define Initiatives
+  - Define Business & Technology Roadmaps
+  - Define Integrated Roadmap & Value Case
+
+## Program Management (1 methods, spans: Discover & Envision, Design & Implement, Run & Evolve)
+  - Direct Portfolio of Initiatives [all phases]
+
+## Quality & Success Management (4 methods, spans: Discover & Envision, Design & Implement, Run & Evolve)
+  - Plan Quality Management
+  - Govern Quality Management [all phases]
+  - Plan Client Success
+  - Govern Client Success [all phases]

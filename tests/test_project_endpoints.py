@@ -102,7 +102,7 @@ class TestInitializeProject:
             response = self.client.post(
                 "/v1/projects/init",
                 headers=INIT_HEADERS,
-                json={"project_name": "Test Project", "description": "A test project"},
+                json={"project_name": "Test Project", "description": "A test project", "embedding_dimension": 1024},
             )
 
         assert response.status_code == 200
@@ -155,7 +155,7 @@ class TestInitializeProject:
             response = self.client.post(
                 "/v1/projects/init",
                 headers=INIT_HEADERS,
-                json={"project_name": "Test Project"},
+                json={"project_name": "Test Project", "embedding_dimension": 1024},
             )
 
         assert response.status_code == 409
@@ -183,7 +183,7 @@ class TestInitializeProject:
             response = self.client.post(
                 "/v1/projects/init",
                 headers=INIT_HEADERS,
-                json={"project_name": "Test Project"},
+                json={"project_name": "Test Project", "embedding_dimension": 1024},
             )
 
         assert response.status_code == 422
@@ -210,7 +210,7 @@ class TestInitializeProject:
             response = self.client.post(
                 "/v1/projects/init",
                 headers=INIT_HEADERS,
-                json={"project_name": "Test Project"},
+                json={"project_name": "Test Project", "embedding_dimension": 1024},
             )
 
         assert response.status_code == 500
@@ -255,6 +255,16 @@ class TestInitializeProject:
             json={"description": "No name provided"},
         )
         assert response.status_code == 422
+
+    def test_missing_embedding_dimension_returns_422(self):
+        """Omitting ``embedding_dimension`` returns 422 — it is required."""
+        response = self.client.post(
+            "/v1/projects/init",
+            headers=INIT_HEADERS,
+            json={"project_name": "Test Project"},
+        )
+        assert response.status_code == 422
+        assert "embedding_dimension" in response.text
 
 
 # ---------------------------------------------------------------------------
@@ -367,7 +377,7 @@ class TestProjectServiceRollback:
         )
         from src.reinvention_ai_enterprise_memory.models.project import ProjectInitRequest
 
-        request = ProjectInitRequest(project_name="Existing Project")
+        request = ProjectInitRequest(project_name="Existing Project", embedding_dimension=1024)
 
         with (
             patch(

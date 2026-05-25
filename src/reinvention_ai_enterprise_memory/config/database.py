@@ -96,9 +96,9 @@ class TenantConfigTable(Base):
     litellm_llm_request_timeout = Column(Integer, default=60)
     
     # Chunking configuration
-    chunking_strategy = Column(String, default="paragraph", nullable=False)
-    max_chunk_size = Column(Integer, default=500)
-    chunk_overlap = Column(Integer, default=50)
+    chunking_strategy = Column(String, default="recursive", nullable=False)
+    max_chunk_size = Column(Integer, default=2000)
+    chunk_overlap = Column(Integer, default=200)
     paragraphs_per_chunk = Column(Integer, default=5)
     sentences_per_chunk = Column(Integer, default=10)
     min_chunk_size = Column(Integer, default=100)

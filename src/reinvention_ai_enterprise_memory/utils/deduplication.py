@@ -1,9 +1,10 @@
 """
-Deduplication utilities for removing duplicate chunks from retrieval results.
+Deduplication and diversity-selection utilities for retrieval results.
 
-Implements hybrid deduplication strategy:
-1. Exact deduplication: Fast text-based matching (O(n))
-2. Semantic deduplication: Embedding-based similarity using cosine distance (O(n²))
+- ExactDeduplicator: Fast text-based matching (O(n))
+- SemanticDeduplicator: Embedding-based similarity threshold (O(n^2))
+- HybridDeduplicator: Exact then semantic (legacy pipeline)
+- mmr_select: Maximal Marginal Relevance selection — balances relevance and diversity (O(n*k))
 
 """
 
@@ -14,6 +15,10 @@ import numpy as np
 from src.reinvention_ai_enterprise_memory.models.retrieval import ChunkResult
 
 logger = logging.getLogger(__name__)
+
+# Default balance between relevance (1.0) and diversity (0.0) for MMR
+# selection. 0.8 is conservative — favours relevance, mild diversity.
+MMR_LAMBDA_DEFAULT = 0.8
 
 
 class ExactDeduplicator:
@@ -448,3 +453,200 @@ class HybridDeduplicator:
             )
 
         return final_chunks, combined_stats
+
+
+def _build_mmr_matrices(
+    chunks_with_embeddings: List[Tuple[int, ChunkResult]],
+    query_embedding: Optional[List[float]],
+    retrieval_method: str,
+) -> Tuple[np.ndarray, np.ndarray]:
+    """Build the normalised embedding matrix and relevance score vector.
+
+    For semantic retrieval, relevance is the stored cosine_similarity
+    (true cosine similarity from Milvus inner-product search).  For
+    hybrid retrieval the stored score is a fused RRF value that mixes
+    dense and sparse signals — not a geometric quantity comparable to
+    embedding-space cosine similarity.  In that case relevance is
+    recomputed as the dot product of the normalised query and
+    candidate vectors.
+
+    Returns:
+        (candidate_vecs, relevance_scores) — both as numpy arrays,
+        candidate_vecs are L2-normalised so dot product == cosine similarity.
+    """
+    candidate_vecs = np.array(
+        [chunk.embedding for _, chunk in chunks_with_embeddings], dtype=np.float32
+    )
+    norms = np.linalg.norm(candidate_vecs, axis=1, keepdims=True)
+    norms[norms == 0] = 1.0
+    candidate_vecs = candidate_vecs / norms
+
+    is_hybrid = retrieval_method.lower() not in {"semantic", "dense"}
+    if is_hybrid:
+        if query_embedding is None:
+            raise ValueError(
+                "query_embedding is required for hybrid retrieval so that "
+                "MMR relevance can be computed in embedding space."
+            )
+        query_vec = np.array(query_embedding, dtype=np.float32)
+        query_norm = np.linalg.norm(query_vec)
+        if query_norm > 0:
+            query_vec = query_vec / query_norm
+        relevance_scores = candidate_vecs @ query_vec
+    else:
+        relevance_scores = np.array(
+            [chunk.cosine_similarity for _, chunk in chunks_with_embeddings],
+            dtype=np.float32,
+        )
+
+    return candidate_vecs, relevance_scores
+
+
+def _mmr_iterative_select(
+    candidate_vecs: np.ndarray,
+    relevance_scores: np.ndarray,
+    k: int,
+    lambda_param: float,
+) -> List[int]:
+    """Run the iterative MMR selection loop.
+
+    Each iteration picks the candidate that maximises
+    ``lambda * relevance - (1 - lambda) * max_similarity_to_selected``.
+
+    Args:
+        candidate_vecs: (n, dim) L2-normalised embedding matrix.
+        relevance_scores: (n,) relevance score per candidate.
+        k: Number of items to select.
+        lambda_param: Relevance vs diversity balance.
+
+    Returns:
+        List of selected indices into the candidate arrays.
+    """
+    n = len(relevance_scores)
+    slots = min(k, n)
+
+    selected_indices: List[int] = []
+    remaining = set(range(n))
+    max_sim_to_selected = np.full(n, -np.inf, dtype=np.float32)
+
+    for _ in range(slots):
+        if not remaining:
+            break
+
+        remaining_list = list(remaining)
+
+        if not selected_indices:
+            best = max(remaining_list, key=lambda i: relevance_scores[i])
+        else:
+            last_selected_vec = candidate_vecs[selected_indices[-1]]
+            sims_to_last = candidate_vecs @ last_selected_vec
+            max_sim_to_selected = np.maximum(max_sim_to_selected, sims_to_last)
+
+            best = -1
+            best_mmr = -float("inf")
+            for i in remaining_list:
+                redundancy = max_sim_to_selected[i] if max_sim_to_selected[i] != -np.inf else 0.0
+                mmr = lambda_param * relevance_scores[i] - (1 - lambda_param) * redundancy
+                if mmr > best_mmr:
+                    best_mmr = mmr
+                    best = i
+
+        selected_indices.append(best)
+        remaining.discard(best)
+
+    return selected_indices
+
+
+def mmr_select(
+    chunks: List[ChunkResult],
+    k: int,
+    query_embedding: Optional[List[float]] = None,
+    retrieval_method: str = "semantic",
+    lambda_param: float = MMR_LAMBDA_DEFAULT,
+) -> Tuple[List[ChunkResult], Dict[str, Any]]:
+    """Select top-k chunks using Maximal Marginal Relevance.
+
+    MMR balances relevance to the query against redundancy with
+    already-selected chunks.  For each iteration it picks the chunk
+    that maximises:
+
+        MMR = lambda * relevance - (1 - lambda) * max_similarity_to_selected
+
+    This produces a result set that is both relevant and diverse —
+    unlike threshold-based dedup which makes a binary keep/drop
+    decision with no awareness of the query or of how many items
+    have already been selected.
+
+    See ``_build_mmr_matrices`` for how relevance is scored
+    differently for semantic vs hybrid retrieval.
+
+    Args:
+        chunks: Chunks to select from (should already be exact-deduped).
+        k: Number of chunks to select.
+        query_embedding: The query vector.  Required when
+            ``retrieval_method`` is ``"hybrid"`` so that relevance
+            can be recomputed in embedding space.  Ignored for
+            semantic retrieval.
+        retrieval_method: ``"semantic"`` or ``"hybrid"``.  Controls
+            whether stored scores are trusted or recomputed.
+        lambda_param: Balance between relevance (1.0) and diversity
+            (0.0).  Defaults to 0.8 (conservative — favours relevance).
+            Clamped to [0, 1].
+
+    Returns:
+        Tuple of (selected_chunks, stats_dict).
+    """
+    lambda_param = max(0.0, min(1.0, lambda_param))
+
+    if not chunks or k <= 0:
+        return [], {"mmr_selected": 0, "mmr_lambda": lambda_param, "mmr_no_embedding_count": 0}
+
+    # Partition chunks: those with embeddings participate in MMR,
+    # those without are appended afterward in original rank order.
+    with_emb: List[Tuple[int, ChunkResult]] = []
+    without_emb: List[ChunkResult] = []
+    for idx, chunk in enumerate(chunks):
+        if chunk.embedding is not None and len(chunk.embedding) > 0:
+            with_emb.append((idx, chunk))
+        else:
+            without_emb.append(chunk)
+
+    if without_emb:
+        logger.warning(
+            "MMR: %d/%d chunks have no embedding — appended after selection in original rank order",
+            len(without_emb), len(chunks),
+        )
+
+    if not with_emb:
+        return chunks[:k], {
+            "mmr_selected": min(k, len(chunks)),
+            "mmr_lambda": lambda_param,
+            "mmr_no_embedding_count": len(without_emb),
+        }
+
+    # Score and select
+    candidate_vecs, relevance_scores = _build_mmr_matrices(
+        with_emb, query_embedding, retrieval_method,
+    )
+    selected_indices = _mmr_iterative_select(
+        candidate_vecs, relevance_scores, k, lambda_param,
+    )
+
+    # Assemble: MMR-selected chunks first, then chunks without
+    # embeddings up to the remaining budget.
+    selected_chunks = [with_emb[i][1] for i in selected_indices]
+    remaining_budget = k - len(selected_chunks)
+    if remaining_budget > 0 and without_emb:
+        selected_chunks.extend(without_emb[:remaining_budget])
+
+    stats = {
+        "mmr_selected": len(selected_chunks),
+        "mmr_lambda": lambda_param,
+        "mmr_no_embedding_count": len(without_emb),
+    }
+    logger.info(
+        "MMR selection: %d candidates → %d selected (lambda=%.2f, %d without embeddings)",
+        len(chunks), len(selected_chunks), lambda_param, len(without_emb),
+    )
+
+    return selected_chunks, stats

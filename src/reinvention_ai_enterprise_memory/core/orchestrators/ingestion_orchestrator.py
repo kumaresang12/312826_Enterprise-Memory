@@ -213,7 +213,7 @@ class IngestionOrchestrator:
         tenant_id: str,
         classification_context: str,
         language: str,
-        chunking_strategy: str = "paragraph",
+        chunking_strategy: str = "recursive",
     ) -> dict[str, Any]:
         """
         Step 4: Process document synchronously (can be called by Kafka consumer or directly)
@@ -244,7 +244,8 @@ class IngestionOrchestrator:
             # Generate embeddings for each chunk
             embeddings_data = []
             for chunk_idx, chunk_text in enumerate(chunks):
-                embedding = self.embedding_service.generate_embedding(chunk_text)
+                # "search_document" for asymmetric embedding — see LiteLLMEmbeddingService.generate_embeddings()
+                embedding = self.embedding_service.generate_embedding(chunk_text, input_type="search_document")
 
                 embeddings_data.append(
                     {
@@ -297,11 +298,24 @@ class IngestionOrchestrator:
         try:
             # Create collection if needed
             if create_if_missing:
-                self.milvus.create_collection(
+                # Derive dimension from the actual vectors — keeps the collection
+                # model-agnostic. See milvus_vector_adapter.py for full explanation.
+                first_embedding = next(
+                    (record["embedding"] for record in embeddings_data if "embedding" in record),
+                    None,
+                )
+                if first_embedding is None:
+                    raise ValueError("No embeddings found in data — cannot determine collection dimension")
+                collection_ok = self.milvus.create_collection(
                     collection_name=collection_name,
-                    dimension=1024,  # Bedrock Cohere dimension
+                    dimension=len(first_embedding),
                     description=f"Embeddings collection: {collection_name}",
                 )
+                if not collection_ok:
+                    raise RuntimeError(
+                        f"Collection creation/validation failed for {collection_name} "
+                        f"(dim={len(first_embedding)})"
+                    )
 
             # Insert embeddings
             success = self.milvus.insert_embeddings(

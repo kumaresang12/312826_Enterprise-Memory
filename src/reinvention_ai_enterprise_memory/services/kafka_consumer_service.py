@@ -185,8 +185,13 @@ class KafkaConsumerService:
         litellm_proxy_url = event.get("litellm_proxy_url")
         litellm_team_id = event.get("litellm_team_id")
         litellm_team_key = event.get("litellm_team_key")
-        embedding_model = event.get("embedding_model", "cohere.embed-multilingual-v3")
-        chunking_strategy = event.get("chunking_strategy", "paragraph")
+        embedding_model = event.get("embedding_model")
+        if not embedding_model:
+            raise ValueError(
+                f"Kafka event missing embedding_model for ingestion_id={ingestion_id}, "
+                f"document_id={document_id}. Tenant configuration is incomplete."
+            )
+        chunking_strategy = event.get("chunking_strategy", "recursive")
         
         # Tenant embedding configuration from event
         embedding_batch_size = event.get("embedding_batch_size")
@@ -194,6 +199,11 @@ class KafkaConsumerService:
         embedding_request_connect_timeout = event.get("embedding_request_connect_timeout")
         embedding_request_read_timeout = event.get("embedding_request_read_timeout")
         embedding_request_timeout_retries = event.get("embedding_request_timeout_retries")
+        # Asymmetric embedding input type (e.g. "search_document") — set by the
+        # ingestion endpoint and threaded through the Kafka event so the consumer
+        # passes it to LiteLLMEmbeddingService.generate_embeddings(). See the
+        # comment in app.py create_ingestion for full explanation.
+        embedding_input_type = event.get("embedding_input_type")
 
         start_time = datetime.utcnow()
 
@@ -330,23 +340,9 @@ class KafkaConsumerService:
             )
 
             chunk_texts = [chunk["chunk_text"] for chunk in chunks]
-            embedding_start = time.perf_counter()
-            try:
-                embeddings = await asyncio.to_thread(
-                    embedding_service.generate_embeddings, texts=chunk_texts
-                )
-            except Exception as embedding_error:
-                await emit_embedding_failed_event(
-                    tenant_id=tenant_id,
-                    trace_id=trace_id,
-                    transaction_id=transaction_id,
-                    ingestion_id=ingestion_id,
-                    embedding_model=embedding_model,
-                    error=f"{type(embedding_error).__name__}: {embedding_error}",
-                )
-                raise
-
-            embedding_latency_ms = int((time.perf_counter() - embedding_start) * 1000)
+            embeddings = await asyncio.to_thread(
+                embedding_service.generate_embeddings, texts=chunk_texts, input_type=embedding_input_type
+            )
 
             if not embeddings or len(embeddings) != len(chunks):
                 await emit_embedding_failed_event(

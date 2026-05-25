@@ -1,0 +1,118 @@
+# ecommerce-implementation
+Phases: Phase 1: Discover & Envision -> Phase 2: Design & Implement -> Phase 3: Run & Evolve
+Unique methods: 79
+
+## Blueprint (1 methods, spans: Discover & Envision, Design & Implement)
+  - Define Architecture Blueprint [Discover & Envision + Design & Implement]
+
+## Build & Configuration (4 methods, spans: Design & Implement, Run & Evolve)
+  - Establish Technology Environments & Tools for eCommerce
+  - Configure Packaged Software for eCommerce
+  - Build, Fix, Unit & Assembly Test Components for eCommerce
+  - Maintain Technology Environments & Tools [Design & Implement + Run & Evolve]
+
+## Change & Human Experience Definition (3 methods, spans: Discover & Envision)
+  - Define Change
+  - Define Communication
+  - Define Learning
+
+## Change & Human Experience Enablement (3 methods, spans: Design & Implement)
+  - Design Change, Learning & Communication Journey
+  - Develop Change, Learning & Communication Journey
+  - Deliver Change, Learning & Communication Journey
+
+## Data Migration (4 methods, spans: Design & Implement)
+  - Plan Data Migration
+  - Design & Build Data Migration Processes & Components
+  - Test Data Migration
+  - Execute Data Migration
+
+## Design (4 methods, spans: Design & Implement)
+  - Design Architecture for eCommerce
+  - Design & Model Business Processes
+  - Design User Experience
+  - Design Application
+
+## Discovery (2 methods, spans: Discover & Envision, Design & Implement)
+  - Capture Client Expectations
+  - Define Requirements [Discover & Envision + Design & Implement]
+
+## Engagement Definition (3 methods, spans: Discover & Envision)
+  - Define Engagement Scope
+  - Define Engagement Solution
+  - Negotiate Commercial Agreement
+
+## Engagement Management (20 methods, spans: Discover & Envision, Design & Implement, Run & Evolve)
+  - Measure Value Realization [all phases]
+  - Define Integrated Delivery Governance
+  - Direct Engagement for eCommerce [all phases]
+  - Define Engagement Financial Management
+  - Govern Engagement Financials [all phases]
+  - Define Engagement Scope & Work Management
+  - Govern Engagement Scope & Work [all phases]
+  - Define Release Management
+  - Govern Releases [all phases]
+  - Define Risks, Issues, Actions, Decisions, Assumptions & Defects Management
+  - Govern Risks, Issues, Actions, Decisions, Assumptions & Defects [all phases]
+  - Define Talent Demand & Fulfillment Management
+  - Govern Talent Demand & Fulfillment Management [all phases]
+  - Define Work Environment, Connectivity & Access
+  - Establish Work Environment, Connectivity & Access [all phases]
+  - Deploy Engagement Management Tools
+  - Support Engagement Management Tools [all phases]
+  - Define Ecosystem Partner & Supplier Management
+  - Govern Ecosystem Partner & Supplier Relationships [all phases]
+  - Close Engagement
+
+## Future Workforce Definition (8 methods, spans: Discover & Envision, Design & Implement)
+  - Define Future Talent
+  - Define Future Leadership
+  - Design Talent Journey
+  - Develop Talent Journey
+  - Deliver Talent Journey
+  - Design Leadership & Culture Journey
+  - Develop Leadership & Culture Journey
+  - Deliver Leadership & Culture Journey
+
+## Go-Live Management (4 methods, spans: Design & Implement)
+  - Plan Go-Live & Hypercare
+  - Prepare & Execute Technical Go-Live for eCommerce
+  - Prepare & Execute Business Go-Live
+  - Introduce Service to Client
+
+## Managed Services Mobilization (Start Up) (2 methods, spans: Discover & Envision, Design & Implement)
+  - Define Knowledge Transfer
+  - Execute Knowledge Transfer
+
+## North Star Definition (6 methods, spans: Discover & Envision)
+  - Explore the Possible
+  - Define Transformation Ambition
+  - Define Performance Outcomes
+  - Define Transformation & Value Narratives
+  - Define Future Capabilities & Value Potential
+  - Define Business & Technology Blueprints
+
+## Post Go-Live Support (2 methods, spans: Design & Implement, Run & Evolve)
+  - Prepare & Execute Hypercare
+  - Prepare & Execute Warranty
+
+## Program Definition (3 methods, spans: Discover & Envision)
+  - Define Initiatives
+  - Define Business & Technology Roadmaps
+  - Define Integrated Roadmap & Value Case
+
+## Program Management (1 methods, spans: Discover & Envision, Design & Implement, Run & Evolve)
+  - Direct Portfolio of Initiatives [all phases]
+
+## Quality & Success Management (4 methods, spans: Discover & Envision, Design & Implement, Run & Evolve)
+  - Plan Quality Management
+  - Govern Quality Management [all phases]
+  - Plan Client Success
+  - Govern Client Success [all phases]
+
+## Quality Engineering (5 methods, spans: Design & Implement)
+  - Plan Testing for eCommerce
+  - Prepare & Execute Functional Testing for eCommerce
+  - Prepare & Execute Technology Testing for eCommerce
+  - Prepare & Execute Security Testing for eCommerce
+  - Prepare & Execute Acceptance Testing for eCommerce

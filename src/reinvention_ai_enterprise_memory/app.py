@@ -53,7 +53,8 @@ from src.reinvention_ai_enterprise_memory.utils.zip_ingestion import ZipIngestio
 from src.reinvention_ai_enterprise_memory.services.llm_answer_service import LLMAnswerService
 from src.reinvention_ai_enterprise_memory.services.llm_rerank_service import LLMRerankService
 from src.reinvention_ai_enterprise_memory.services.method_one_selection_service import MethodOneSASelectionService
-from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_plan
+from src.reinvention_ai_enterprise_memory.services.method_one_filter_service import MethodOneFilterService
+from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_plan, get_selection_guide
 from src.reinvention_ai_enterprise_memory.services.project_service import (
     ProjectInitRollbackError,
     ProjectInitRuntimeRollbackError,
@@ -104,7 +105,10 @@ from src.reinvention_ai_enterprise_memory.utils.cache_metrics import (
     get_cache_metrics_tracker,
     CacheTimer,
 )
-from src.reinvention_ai_enterprise_memory.utils.deduplication import HybridDeduplicator
+from src.reinvention_ai_enterprise_memory.utils.deduplication import (
+    ExactDeduplicator,
+    mmr_select,
+)
 from src.reinvention_ai_enterprise_memory.core.auth import TokenClaims, get_token_claims
 from src.reinvention_ai_auth_shim.fastapi_adapter import AuthShimMiddleware
 from src.reinvention_ai_enterprise_memory.middleware.logging_middleware import (
@@ -634,12 +638,9 @@ async def create_ingestion(
         # Validate tenant configuration and get credentials
 
         litellm_proxy_url = os.getenv("LITELLM_PROXY_URL")
-        embedding_model = "cohere.embed-multilingual-v3"
         chunking_strategy = None  # Will be set from tenant config
         team_id = None
         team_key = None
-
-        logger.info(f"Using LiteLLM proxy: {litellm_proxy_url}, model: {embedding_model}")
 
         from src.reinvention_ai_enterprise_memory.repositories.tenant_config_repository import (
             TenantConfigRepository,
@@ -688,10 +689,22 @@ async def create_ingestion(
             )
             
             # Get chunking strategy from tenant config (with fallback to paragraph)
-            chunking_strategy = getattr(tenant_config, "chunking_strategy", "paragraph")
+            chunking_strategy = getattr(tenant_config, "chunking_strategy", "recursive")
+
+            # Embedding model is required from tenant config with no fallback default.
+            # A missing model must fail loudly — silently defaulting to a wrong model
+            # causes documents and queries to be embedded in different vector spaces.
+            embedding_model = getattr(tenant_config, "embedding_model_id", None)
+            if not embedding_model:
+                logger.error(f"Tenant {tenant_id} missing embedding_model_id")
+                raise HTTPException(
+                    status_code=400,
+                    detail="Tenant configuration incomplete: missing embedding_model_id. Please configure tenant properly.",
+                )
 
             logger.info(f"Using tenant credentials - tenant: {tenant_id}, team_id: {team_id}")
             logger.info(f"Using chunking strategy from tenant config: {chunking_strategy}")
+            logger.info(f"Using embedding model from tenant config: {embedding_model}")
 
         except HTTPException:
             raise
@@ -728,6 +741,12 @@ async def create_ingestion(
                 embedding_request_connect_timeout=tenant_config.embedding_request_connect_timeout,
                 embedding_request_read_timeout=tenant_config.embedding_request_read_timeout,
                 embedding_request_timeout_retries=tenant_config.embedding_request_timeout_retries,
+                # Asymmetric embedding: some models (e.g. Cohere) produce better results
+                # when told whether text is a document being stored or a query being searched.
+                # The model optimises the vector differently for each case. Documents use
+                # "search_document"; the retrieval path uses "search_query". If the model
+                # doesn't support this, LiteLLMEmbeddingService retries without it.
+                embedding_input_type="search_document",
                 should_generate_presigned_url=should_generate_presigned_url,
                 presigned_url_expiry_minutes=presigned_url_expiry_minutes,
             )
@@ -1067,6 +1086,14 @@ async def retrieve_documents(
                     detail="retrieval method must be one of: semantic, hybrid",
                 )
 
+            # Same validation as the ingestion endpoint — no fallback default.
+            if not getattr(tenant_config, "embedding_model_id", None):
+                logger.error(f"Tenant {tenant_id} missing embedding_model_id")
+                raise HTTPException(
+                    status_code=400,
+                    detail="Tenant configuration incomplete: missing embedding_model_id. Please configure tenant properly.",
+                )
+
             llm_model = tenant_config.model_name
             rerank_chunks_enabled = getattr(tenant_config, "rerank_chunks", False)
 
@@ -1205,7 +1232,7 @@ async def retrieve_documents(
         embedding_service = LiteLLMEmbeddingService(
             proxy_url=litellm_proxy_url,
             api_key=litellm_api_key,
-            model=getattr(tenant_config, "embedding_model_id", "cohere.embed-multilingual-v3"),
+            model=tenant_config.embedding_model_id,
             team_id=team_id,
             embedding_batch_size=tenant_config.embedding_batch_size,
             embedding_max_text_chars=tenant_config.embedding_max_text_chars,
@@ -1618,8 +1645,9 @@ async def retrieve_documents(
 
         # ── Non-ARC Retrieval Flow ──
         logger.info("Generating query embedding using team credentials...")
-        failed_step = "embedding_generation"
-        query_embedding = embedding_service.generate_embedding(normalized_query)
+        # "search_query" is the asymmetric counterpart to "search_document" used at
+        # ingestion time. See the comment in create_ingestion for full explanation.
+        query_embedding = embedding_service.generate_embedding(normalized_query, input_type="search_query")
 
         # Resolve collection name using unified routing logic
         collection_name = resolve_collection_name(
@@ -1692,6 +1720,7 @@ async def retrieve_documents(
             query=normalized_query,  # Use normalized query for cache key
             retrieval_method=retrieval_method,
             top_k=effective_top_k,
+            embedding_model=tenant_config.embedding_model_id,
             ingestion_id=request.ingestion_id,  # Batch-level identifier for cache invalidation
             version=specified_version,
             source_id=request.source_id,
@@ -1832,7 +1861,38 @@ async def retrieve_documents(
                 cache_used=True,
                 user_id=authorization.user_id,
             )
-            
+
+            # Phase relevance filtering — reduces plan to query-relevant
+            # phases and method groups via LLM (RIAI-4107)
+            filter_metadata = None
+            if selected_sa and sa_plan:
+                guide_text = get_selection_guide(selected_sa)
+                if guide_text:
+                    filter_service = MethodOneFilterService()
+                    filter_result = filter_service.run_filter(
+                        query=search_query,
+                        sa_slug=selected_sa,
+                        plan=sa_plan,
+                        guide_text=guide_text,
+                        llm_service=embedding_service,
+                        llm_model=llm_model,
+                    )
+                    sa_plan = filter_result["filtered_plan"]
+                    filter_metadata = filter_result.get("filter_metadata", {})
+                    filter_metadata["filter_applied"] = filter_result["filter_applied"]
+                    filter_metadata["total_steps"] = filter_result["total_steps"]
+                    filter_metadata["filtered_steps"] = filter_result["filtered_steps"]
+                    filter_metadata["latency_ms"] = filter_result["latency_ms"]
+                    logger.info(
+                        "Phase filter (cache hit): %s, %d -> %d steps (%.1f ms)",
+                        "applied" if filter_result["filter_applied"] else "skipped",
+                        filter_result["total_steps"],
+                        filter_result["filtered_steps"],
+                        filter_result["latency_ms"],
+                    )
+                else:
+                    logger.warning("Phase filter: no selection guide for '%s', skipping", selected_sa)
+
             return RetrievalResponse(
                 search_query=request.search_query,
                 chunks=result_chunks,
@@ -1860,6 +1920,7 @@ async def retrieve_documents(
                             "source_id": source_id,
                             "project_id": source_id
                         } if source_id else {}),
+                        **({"filter_metadata": filter_metadata} if filter_metadata else {}),
                     },
                 )
         
@@ -1924,23 +1985,28 @@ async def retrieve_documents(
             user_id=authorization.user_id,
         )
         
-        # Apply hybrid deduplication (exact + semantic) to remove duplicate chunks
+        # Phase 1: Exact deduplication — removes chunks with identical normalised
+        # text, keeping the highest-scored duplicate.  Fast (O(n)), always worth running.
         original_chunk_count = len(initial_chunk_results)
-        logger.info(f"Applying hybrid deduplication to {original_chunk_count} chunks")
-        failed_step = "deduplication"
-        deduplicator = HybridDeduplicator()
-        initial_chunk_results, dedup_stats = deduplicator.deduplicate(
-            chunks=initial_chunk_results,
-            embeddings=None,  # Embeddings extracted from chunks automatically
+        exact_deduped, exact_stats = ExactDeduplicator.deduplicate(initial_chunk_results)
+        logger.info(
+            "Exact dedup: %d → %d chunks (%d removed)",
+            original_chunk_count, len(exact_deduped), exact_stats.get("exact_duplicates_removed", 0),
         )
-        total_removed = (
-            dedup_stats.get('exact_duplicates_removed', 0) + 
-            dedup_stats.get('semantic_duplicates_removed', 0)
+
+        # Phase 2: MMR diversity selection — replaces the previous semantic-
+        # threshold dedup + top-k truncation with a single step that selects
+        # candidate_k chunks balancing relevance to the query against redundancy
+        # with already-selected chunks.
+        candidate_pool, mmr_stats = mmr_select(
+            chunks=exact_deduped,
+            k=candidate_k,
+            query_embedding=query_embedding,
+            retrieval_method=retrieval_method,
         )
         logger.info(
-            f"Deduplication complete: {original_chunk_count} → "
-            f"{len(initial_chunk_results)} chunks "
-            f"({total_removed} total duplicates removed)"
+            "MMR selection: %d → %d chunks (lambda=%.2f)",
+            len(exact_deduped), len(candidate_pool), mmr_stats.get("mmr_lambda", 0),
         )
 
         await emit_retrieval_deduplication_completed_event(
@@ -1952,15 +2018,15 @@ async def retrieve_documents(
             removed_count=total_removed,
             user_id=authorization.user_id,
         )
-        
+
+        dedup_stats = {**exact_stats, **mmr_stats}
+
         # Record cache miss with latencies
         metrics_tracker.record_cache_miss(
             cache_lookup_latency_ms=cache_lookup_timer.elapsed_ms,
             retrieval_latency_ms=retrieval_timer.elapsed_ms,
             tenant_id=tenant_id,
         )
-
-        candidate_pool = initial_chunk_results[:candidate_k]
 
         rerank_service = LLMRerankService()
         if rerank_chunks_enabled:
@@ -2008,15 +2074,15 @@ async def retrieve_documents(
             )
         else:
             # Store non-reranked results for caching
-            results_to_cache = initial_chunk_results
-            final_chunks = initial_chunk_results[:effective_top_k]
+            results_to_cache = candidate_pool
+            final_chunks = candidate_pool[:effective_top_k]
 
         if source_id:
             for chunk in final_chunks:
                 if not chunk.source_id:
                     chunk.source_id = source_id
 
-        total_results = len(initial_chunk_results)
+        total_results = len(candidate_pool)
         answer_service = LLMAnswerService()
         failed_step = "llm_summary"
         with CacheTimer() as llm_summary_timer:
@@ -2085,6 +2151,37 @@ async def retrieve_documents(
             if selected_sa:
                 sa_plan = get_sa_plan(selected_sa)
                 logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
+
+        # Phase relevance filtering — reduces plan to query-relevant
+        # phases and method groups via LLM (RIAI-4107)
+        filter_metadata = None
+        if selected_sa and sa_plan:
+            guide_text = get_selection_guide(selected_sa)
+            if guide_text:
+                filter_service = MethodOneFilterService()
+                filter_result = filter_service.run_filter(
+                    query=search_query,
+                    sa_slug=selected_sa,
+                    plan=sa_plan,
+                    guide_text=guide_text,
+                    llm_service=embedding_service,
+                    llm_model=llm_model,
+                )
+                sa_plan = filter_result["filtered_plan"]
+                filter_metadata = filter_result.get("filter_metadata", {})
+                filter_metadata["filter_applied"] = filter_result["filter_applied"]
+                filter_metadata["total_steps"] = filter_result["total_steps"]
+                filter_metadata["filtered_steps"] = filter_result["filtered_steps"]
+                filter_metadata["latency_ms"] = filter_result["latency_ms"]
+                logger.info(
+                    "Phase filter: %s, %d -> %d steps (%.1f ms)",
+                    "applied" if filter_result["filter_applied"] else "skipped",
+                    filter_result["total_steps"],
+                    filter_result["filtered_steps"],
+                    filter_result["latency_ms"],
+                )
+            else:
+                logger.warning("Phase filter: no selection guide for '%s', skipping", selected_sa)
 
         if final_chunks:
             ingestion_pairs = list(
@@ -2156,6 +2253,7 @@ async def retrieve_documents(
                 "method_one_retrieval": validated_request.method_one_retrieval,
                 "deduplication_stats": dedup_stats,  # Include deduplication statistics
                 **({"source_id": source_id, "project_id": source_id} if source_id else {}),
+                **({"filter_metadata": filter_metadata} if filter_metadata else {}),
             },
         )
 
