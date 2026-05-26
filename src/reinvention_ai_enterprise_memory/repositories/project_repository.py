@@ -122,7 +122,7 @@ class ProjectRepository:
         classification_context: str,
         language: str,
         milvus_collection_name: str,
-        embedding_dimension: int,
+        embedding_dimension: int = 1024,
         description: Optional[str] = None
     ) -> bool:
         """
