@@ -135,7 +135,7 @@ class ProjectRepository:
             classification_context: Classification context
             language: Language code
             milvus_collection_name: Name of the dedicated Milvus collection
-            embedding_dimension: Embedding vector dimension (required — must match embedding model)
+            embedding_dimension: Embedding vector dimension (default 1024)
             description: Optional project description
 
         Returns:
