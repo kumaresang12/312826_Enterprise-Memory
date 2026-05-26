@@ -213,12 +213,29 @@ class KafkaEventProducer:
                 "successful": 0,
                 "failed": len(events),
                 "successful_ids": [],
-                "failed_ids": [e.get("ingestion_id") for e in events],
+                "failed_ids": [e.get("document_id") for e in events],
                 "error": "Kafka connection not available",
+                "published_events": [],
+                "failed_events": [
+                    {
+                        "ingestion_id": event.get("ingestion_id"),
+                        "document_id": event.get("document_id"),
+                        "tenant_id": event.get("tenant_id"),
+                        "trace_id": event.get("trace_id"),
+                        "transaction_id": event.get("transaction_id"),
+                        "kafka_topic": self.topic,
+                        "retry_count": int(event.get("retry_count", 0) or 0),
+                        "error": "Kafka connection not available",
+                        "fallback_mode": "sync_processing",
+                    }
+                    for event in events
+                ],
             }
 
         successful_ids = []
         failed_ids = []
+        published_events = []
+        failed_events = []
         futures = []
 
         try:
@@ -264,6 +281,19 @@ class KafkaEventProducer:
                         f"Failed to queue event {event.get('ingestion_id')}: {e}", exc_info=True
                     )
                     failed_ids.append(event.get("document_id"))
+                    failed_events.append(
+                        {
+                            "ingestion_id": event.get("ingestion_id"),
+                            "document_id": event.get("document_id"),
+                            "tenant_id": event.get("tenant_id"),
+                            "trace_id": event.get("trace_id"),
+                            "transaction_id": event.get("transaction_id"),
+                            "kafka_topic": self.topic,
+                            "retry_count": int(event.get("retry_count", 0) or 0),
+                            "error": str(e),
+                            "fallback_mode": "sync_processing",
+                        }
+                    )
 
             # Wait for all futures to complete
             logger.info(f"⏳ Waiting for {len(futures)} events to be acknowledged...")
@@ -271,6 +301,19 @@ class KafkaEventProducer:
                 try:
                     record_metadata = item["future"].get(timeout=30)  # 30 second timeout
                     successful_ids.append(item["document_id"])
+                    published_events.append(
+                        {
+                            "ingestion_id": item["event"].get("ingestion_id"),
+                            "document_id": item["document_id"],
+                            "tenant_id": item["tenant_id"],
+                            "trace_id": item["event"].get("trace_id"),
+                            "transaction_id": item["event"].get("transaction_id"),
+                            "kafka_topic": record_metadata.topic,
+                            "partition": record_metadata.partition,
+                            "offset": record_metadata.offset,
+                            "retry_count": int(item["event"].get("retry_count", 0) or 0),
+                        }
+                    )
                     logger.debug(
                         f"Batch event published: {item['ingestion_id']} "
                         f"(document={item['document_id']}, tenant={item['tenant_id']}) -> "
@@ -279,6 +322,19 @@ class KafkaEventProducer:
                 except Exception as e:
                     logger.error(f"Failed to publish event {item['ingestion_id']}: {e}")
                     failed_ids.append(item["document_id"])
+                    failed_events.append(
+                        {
+                            "ingestion_id": item["event"].get("ingestion_id"),
+                            "document_id": item["document_id"],
+                            "tenant_id": item["tenant_id"],
+                            "trace_id": item["event"].get("trace_id"),
+                            "transaction_id": item["event"].get("transaction_id"),
+                            "kafka_topic": self.topic,
+                            "retry_count": int(item["event"].get("retry_count", 0) or 0),
+                            "error": str(e),
+                            "fallback_mode": "sync_processing",
+                        }
+                    )
 
             # Flush to ensure all messages sent
             KafkaEventProducer._producer.flush(timeout=10)
@@ -289,6 +345,8 @@ class KafkaEventProducer:
                 "failed": len(failed_ids),
                 "successful_ids": successful_ids,
                 "failed_ids": failed_ids,
+                "published_events": published_events,
+                "failed_events": failed_events,
             }
 
             logger.info(
@@ -310,6 +368,23 @@ class KafkaEventProducer:
                     if e.get("document_id") not in successful_ids
                 ],
                 "error": str(e),
+                "published_events": published_events,
+                "failed_events": failed_events
+                + [
+                    {
+                        "ingestion_id": event.get("ingestion_id"),
+                        "document_id": event.get("document_id"),
+                        "tenant_id": event.get("tenant_id"),
+                        "trace_id": event.get("trace_id"),
+                        "transaction_id": event.get("transaction_id"),
+                        "kafka_topic": self.topic,
+                        "retry_count": int(event.get("retry_count", 0) or 0),
+                        "error": str(e),
+                        "fallback_mode": "sync_processing",
+                    }
+                    for event in events
+                    if event.get("document_id") not in successful_ids
+                ],
             }
 
     def publish_to_dlq(self, event: dict[str, Any], error_message: str) -> bool:

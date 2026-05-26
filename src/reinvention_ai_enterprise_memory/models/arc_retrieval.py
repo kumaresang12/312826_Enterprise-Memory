@@ -36,6 +36,9 @@ class PipelineMetadata(BaseModel):
         default=None,
         description="Rewritten query (None if skipped/failed)",
     )
+    sub_query_count: int = Field(
+        description="Total sub-queries used for vector retrieval in ARC Step 2",
+    )
     entity_selection: str = Field(
         description="'llm' | 'score_based' | 'score_based_fallback'"
     )

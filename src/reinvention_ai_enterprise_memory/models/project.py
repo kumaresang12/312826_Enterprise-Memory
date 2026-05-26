@@ -35,7 +35,7 @@ class ProjectInitRequest(BaseModel):
         examples=["Project for customer support standard operating procedures"],
     )
     embedding_dimension: int = Field(
-        ...,
+        default=1024,
         ge=1,
         le=10_000,
         description="Embedding vector dimension — must match the tenant's embedding model output size",

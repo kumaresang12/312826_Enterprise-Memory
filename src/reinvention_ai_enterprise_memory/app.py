@@ -7,6 +7,7 @@ import hashlib
 import json
 import logging
 import os
+import time
 import uuid
 from typing import Any, Optional
 from datetime import datetime
@@ -54,7 +55,11 @@ from src.reinvention_ai_enterprise_memory.services.llm_rerank_service import LLM
 from src.reinvention_ai_enterprise_memory.services.method_one_selection_service import MethodOneSASelectionService
 from src.reinvention_ai_enterprise_memory.services.method_one_filter_service import MethodOneFilterService
 from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_plan, get_selection_guide
-from src.reinvention_ai_enterprise_memory.services.project_service import ProjectService
+from src.reinvention_ai_enterprise_memory.services.project_service import (
+    ProjectInitRollbackError,
+    ProjectInitRuntimeRollbackError,
+    ProjectService,
+)
 from src.reinvention_ai_enterprise_memory.services.redis_cache_service import get_redis_cache_service
 from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import IngestionRepository
 from src.reinvention_ai_enterprise_memory.models.retrieval import ChunkResult
@@ -71,6 +76,31 @@ from src.reinvention_ai_enterprise_memory.utils.validation_dependencies import (
 )
 from src.reinvention_ai_enterprise_memory.utils.validator import InputValidator
 from src.reinvention_ai_enterprise_memory.utils.query_normalizer import QueryNormalizer
+from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
+    emit_arc_companion_loaded_event,
+    emit_arc_companion_summarized_event,
+    emit_arc_entity_identified_event,
+    emit_arc_entity_selected_event,
+    emit_arc_entity_selector_token_usage_event,
+    emit_arc_query_optimized_event,
+    emit_arc_query_optimizer_token_usage_event,
+    emit_arc_result_packaged_event,
+    emit_arc_vector_retrieved_event,
+    emit_ingestion_custom_event,
+    emit_llm_answer_token_usage_event,
+    emit_llm_rerank_token_usage_event,
+    emit_method_one_sa_token_usage_event,
+    emit_retrieval_cache_hit_event,
+    emit_retrieval_completed_event,
+    emit_retrieval_cache_miss_event,
+    emit_retrieval_deduplication_completed_event,
+    emit_retrieval_failed_event,
+    emit_retrieval_llm_summary_generated_event,
+    emit_retrieval_reranking_executed_event,
+    emit_retrieval_vector_search_executed_event,
+    emit_retrieval_result_cached_event,
+    emit_tenant_config_not_found_event,
+)
 from src.reinvention_ai_enterprise_memory.utils.cache_metrics import (
     get_cache_metrics_tracker,
     CacheTimer,
@@ -82,6 +112,8 @@ from src.reinvention_ai_enterprise_memory.utils.deduplication import (
 from src.reinvention_ai_enterprise_memory.core.auth import TokenClaims, get_token_claims
 from src.reinvention_ai_auth_shim.fastapi_adapter import AuthShimMiddleware
 from src.reinvention_ai_enterprise_memory.middleware.logging_middleware import (
+    ProjectManagementEventLoggingMiddleware,
+    MethodOneEventLoggingMiddleware,
     RequestResponseLoggingMiddleware,
 )
 
@@ -98,7 +130,6 @@ app = FastAPI(
     version="2.0.0",
     root_path=os.getenv("ROOT_PATH", ""),
 )
-
 # Add SHIM middleware first so CORS remains outermost and can decorate
 # early 401/403 responses with CORS headers.
 app.add_middleware(AuthShimMiddleware)
@@ -118,7 +149,8 @@ app.add_middleware(
     RequestResponseLoggingMiddleware,
     skip_paths={"/"},  # Skip health check endpoint to reduce noise
 )
-
+app.add_middleware(ProjectManagementEventLoggingMiddleware)
+app.add_middleware(MethodOneEventLoggingMiddleware)
 
 # Startup event
 @app.on_event("startup")
@@ -209,6 +241,57 @@ def _validate_no_duplicate_document_ids(document_ids: list[str], source_field: s
         )
 
 
+async def _emit_tenant_config_not_found_event(
+    *,
+    tenant_id: str,
+    classification_context: str,
+    language: str,
+    trace_id: str,
+    transaction_id: str | None = None,
+) -> None:
+    """Emit tenant-config-not-found event without impacting API flow."""
+    await emit_tenant_config_not_found_event(
+        tenant_id=tenant_id,
+        classification_context=classification_context,
+        language=language,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+    )
+
+
+def _normalize_rejection_reason(rejected: dict) -> str:
+    """Map rejection text into stable reason codes for event payloads."""
+    reason = str(rejected.get("reason", "")).lower()
+    if rejected.get("source_zip"):
+        return "zip_issue"
+    if "exceeds" in reason and "size" in reason:
+        return "size_exceeded"
+    if "file type" in reason or "extension" in reason or "format" in reason:
+        return "unsupported_file_format"
+    return "validation_rejected"
+
+
+async def _emit_ingestion_event(
+    *,
+    event_type: str,
+    tenant_id: str,
+    trace_id: str,
+    transaction_id: str | None,
+    status: str,
+    payload: dict,
+) -> None:
+    """Emit ingestion events using shared reusable event emitter helpers."""
+    await emit_ingestion_custom_event(
+        event_type=event_type,
+        tenant_id=tenant_id,
+        trace_id=trace_id,
+        transaction_id=transaction_id,
+        status=status,
+        payload=payload,
+        actor_type="user",
+    )
+
+
 @app.post("/v1/ingestions", response_model=IngestionResponse)
 async def create_ingestion(
     background_tasks: BackgroundTasks,
@@ -285,12 +368,31 @@ async def create_ingestion(
             - Total count of successful/failed uploads to MinIO
     """
     try:
+        tenant_config_not_found_emitted = False
         tenant_id = headers["tenant_id"]
         classification_context = headers["classification_context"]
         language = headers["language"]
         trace_id = headers.get("trace_id") or str(uuid.uuid4())
         product_caller = headers.get("product_caller")
         transaction_id = headers.get("transaction_id")
+
+        original_file_count = len(files or [])
+        await _emit_ingestion_event(
+            event_type="memory.ingestion.request.received",
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            status="success",
+            payload={
+                "description": "Document upload request received at ingestion endpoint",
+                "severity": "info",
+                "classification_context": classification_context,
+                "language": language,
+                "file_count": original_file_count,
+                "transaction_id": transaction_id,
+                "product_caller": product_caller,
+            },
+        )
 
         if ingestion_id:
             ingestion_id = InputValidator.validate_ingestion_id(ingestion_id)
@@ -354,8 +456,32 @@ async def create_ingestion(
                 InputValidator.validate_ingestion_id(doc_id)
 
         # === EXPENSIVE ZIP EXPANSION (now safe, request shape is validated) ===
+        zip_upload_filenames = [
+            upload.filename
+            for upload in files
+            if upload.filename and ZipIngestion.is_zip_file(upload.filename, upload.content_type)
+        ]
+        non_zip_upload_count = len(files) - len(zip_upload_filenames)
+
         zip_ingestion = ZipIngestion()
         files, rejected_files = await zip_ingestion.expand_and_validate_uploads(files)
+
+        if zip_upload_filenames:
+            extracted_file_count = max(0, len(files) - non_zip_upload_count)
+            for zip_filename in zip_upload_filenames:
+                await _emit_ingestion_event(
+                    event_type="memory.ingestion.zip.extracted",
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    status="success",
+                    payload={
+                        "description": "ZIP file extracted and contents validated",
+                        "severity": "info",
+                        "zip_filename": zip_filename,
+                        "extracted_file_count": extracted_file_count,
+                    },
+                )
 
         if len(files) > InputValidator.MAX_FILES_PER_REQUEST:
             raise HTTPException(
@@ -386,6 +512,21 @@ async def create_ingestion(
                 rejected_name = str(rejected.get("filename") or rejected.get("source_zip") or "unknown")
                 actual_size = rejected.get("actual_size_bytes")
                 rejected_size = actual_size if isinstance(actual_size, int) else 0
+
+                await _emit_ingestion_event(
+                    event_type="memory.ingestion.file.rejected",
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    status="failure",
+                    payload={
+                        "description": _standardize_rejection_reason(rejected),
+                        "severity": "warning",
+                        "filename": rejected_name,
+                        "file_size_bytes": rejected_size,
+                        "rejection_reason": _normalize_rejection_reason(rejected),
+                    },
+                )
 
                 rejected_document_entries.append(
                     DocumentInfo(
@@ -512,6 +653,14 @@ async def create_ingestion(
 
             if not tenant_config:
                 logger.error(f"Tenant config not found for {tenant_id}/{classification_context}")
+                await _emit_tenant_config_not_found_event(
+                    tenant_id=tenant_id,
+                    classification_context=classification_context,
+                    language=language,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                )
+                tenant_config_not_found_emitted = True
                 raise HTTPException(
                     status_code=404,
                     detail=f"Tenant configuration not found for {tenant_id}/{classification_context}. Please configure tenant settings in database before ingestion.",
@@ -579,6 +728,7 @@ async def create_ingestion(
                 files=files,
                 ingestion_id=ingestion_id,
                 trace_id=trace_id,
+                transaction_id=transaction_id,
                 source_id=source_id,
                 document_ids=document_id_list if document_id_list else None,
                 litellm_proxy_url=litellm_proxy_url,
@@ -624,7 +774,19 @@ async def create_ingestion(
             raise HTTPException(status_code=500, detail=f"Internal server error: {e!s}")
         finally:
             batch_service.close()
-    except HTTPException:
+    except HTTPException as he:
+        if (
+            not tenant_config_not_found_emitted
+            and he.status_code == 404
+            and "Tenant configuration not found" in str(he.detail)
+        ):
+            await _emit_tenant_config_not_found_event(
+                tenant_id=headers.get("tenant_id", "unknown-tenant"),
+                classification_context=headers.get("classification_context", "unknown"),
+                language=headers.get("language", "unknown"),
+                trace_id=headers.get("trace_id") or str(uuid.uuid4()),
+                transaction_id=headers.get("transaction_id"),
+            )
         raise
     except Exception as e:
         logger.error(f"Error in create_ingestion: {e!s}", exc_info=True)
@@ -746,16 +908,24 @@ async def retrieve_documents(
         The LLM model is configured per tenant in tenant_config.model_name field.
     """
     try:
+        tenant_config_not_found_emitted = False
+        retrieval_started_at = time.perf_counter()
+        failed_step = "header_extraction"
+        query_hash = "unknown"
         # Extract and validate headers
         tenant_id = headers["tenant_id"]
         classification_context = headers["classification_context"]
         language = headers["language"]
         trace_id = headers.get("trace_id") or str(uuid.uuid4())
+        product_caller = headers.get("product_caller")
+        transaction_id = headers.get("transaction_id")
 
         # Validate request parameters
+        failed_step = "request_validation"
         search_query = InputValidator.validate_search_query(request.search_query)
 
         normalized_query = QueryNormalizer.normalize_query(search_query)
+        query_hash = f"sha256:{hashlib.sha256(normalized_query.encode('utf-8')).hexdigest()}"
         logger.info(
             f"Query normalization - Original: '{search_query[:50]}...' -> "
             f"Normalized: '{normalized_query[:50]}...' (length: {len(search_query)} -> {len(normalized_query)})"
@@ -800,6 +970,7 @@ async def retrieve_documents(
         # This ensures retrieval searches in the same collection where documents were ingested
         # Database source_id takes precedence over request source_id for consistency
         if ingestion_ids:
+            failed_step = "source_id_resolution"
             ingestion_repo = IngestionRepository()
             try:
                 # Validate that all ingestion IDs have the same source_id
@@ -891,9 +1062,18 @@ async def retrieve_documents(
         tenant_repo = TenantConfigRepository()
 
         try:
+            failed_step = "tenant_config_lookup"
             tenant_config = tenant_repo.get_tenant_config(tenant_id, classification_context)
             if not tenant_config:
                 logger.error(f"Tenant config not found for {tenant_id}/{classification_context}")
+                await _emit_tenant_config_not_found_event(
+                    tenant_id=tenant_id,
+                    classification_context=classification_context,
+                    language=language,
+                    trace_id=trace_id,
+                    transaction_id=headers.get("transaction_id"),
+                )
+                tenant_config_not_found_emitted = True
                 raise HTTPException(
                     status_code=404,
                     detail=f"Tenant configuration not found for {tenant_id}/{classification_context}. Please configure tenant settings in database.",
@@ -954,6 +1134,26 @@ async def retrieve_documents(
 
         effective_top_k = request.chunk_limit if request.chunk_limit is not None else default_top_k
         candidate_k = max(effective_top_k, int(round(effective_top_k * multiplication_factor)))
+
+        await emit_ingestion_custom_event(
+            event_type="memory.retrieval.request.received",
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            status="success",
+            actor_type="user",
+            payload={
+                "description": "Search/retrieval request received at retrieval endpoint",
+                "severity": "info",
+                "query_hash": query_hash,
+                "classification_context": classification_context,
+                "language": language,
+                "retrieval_method": retrieval_method,
+                "top_k": effective_top_k,
+                "transaction_id": transaction_id,
+                "product_caller": product_caller,
+            },
+        )
 
         similarity_threshold = (
             request.filter_criteria.similarity_percentage / 100.0
@@ -1043,10 +1243,13 @@ async def retrieve_documents(
         )
 
         # ── ARC Enriched Retrieval Pipeline ──
+        # When both arc_retrieval and method_one_retrieval are true, ARC takes precedence.
+        # Method One will run after ARC completes only if ARC is not enabled.
         if request.arc_retrieval:
             import time as _time
             arc_start_time = _time.time()
             logger.info("ARC retrieval enabled — routing to ARC pipeline")
+            arc_llm_usage_start = len(getattr(embedding_service, "llm_usage_history", []))
 
             arc_collection_name = resolve_collection_name(
                 tenant_id=tenant_id,
@@ -1098,12 +1301,22 @@ async def retrieve_documents(
                 if chunks_changed or cached_llm_response is None:
                     answer_service = LLMAnswerService()
                     cached_chunk_results = _to_arc_chunk_results(filtered_cached_chunks)
+                    _arc_hit_llm_start = _time.time()
                     cached_arc_result["llm_response"] = answer_service.generate_answer(
                         llm_service=embedding_service,
                         llm_model_name=llm_model,
                         query=search_query,
                         chunks=cached_chunk_results,
                         total_results=len(filtered_cached_chunks),
+                    )
+                    await emit_retrieval_llm_summary_generated_event(
+                        tenant_id=tenant_id,
+                        trace_id=trace_id,
+                        transaction_id=transaction_id,
+                        chunk_count=len(filtered_cached_chunks),
+                        llm_model=llm_model,
+                        latency_ms=round((_time.time() - _arc_hit_llm_start) * 1000),
+                        user_id=authorization.user_id,
                     )
                 else:
                     cached_arc_result["llm_response"] = cached_llm_response
@@ -1115,14 +1328,40 @@ async def retrieve_documents(
                     arc_cache_lookup_ms,
                     arc_total_ms,
                 )
+                await emit_retrieval_cache_hit_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    query_hash=query_hash,
+                    cache_latency_ms=round(arc_cache_lookup_ms),
+                    user_id=authorization.user_id,
+                )
+                await emit_retrieval_completed_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    query_hash=query_hash,
+                    result_count=int(cached_arc_result.get("total_results", 0) or 0),
+                    total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
+                    cache_used=True,
+                    user_id=authorization.user_id,
+                )
                 return RetrievalResponse(**cached_arc_result)
 
             logger.info(
                 "ARC cache miss — cache_lookup=%.1fms, running full ARC pipeline",
                 arc_cache_lookup_ms,
             )
+            await emit_retrieval_cache_miss_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                query_hash=query_hash,
+                user_id=authorization.user_id,
+            )
 
             arc_pipeline_start = _time.time()
+            failed_step = "arc_pipeline"
             arc_result = run_arc_pipeline(
                 search_query=search_query,
                 chunk_limit=effective_top_k,
@@ -1140,15 +1379,191 @@ async def retrieve_documents(
             arc_pipeline_ms = (_time.time() - arc_pipeline_start) * 1000
             logger.info("ARC pipeline execution completed — latency=%.1fms", arc_pipeline_ms)
 
+            arc_usage_entries = getattr(embedding_service, "llm_usage_history", [])[arc_llm_usage_start:]
+            pipeline_metadata = arc_result.get("pipeline_metadata")
+            query_opt_status = getattr(pipeline_metadata, "query_optimization", None)
+            entity_selection_status = getattr(pipeline_metadata, "entity_selection", None)
+            step_latencies = getattr(pipeline_metadata, "step_latencies_ms", None) or {}
+            sub_query_count = int(getattr(pipeline_metadata, "sub_query_count", 1) or 1)
+            arc_chunks = arc_result.get("chunks") or []
+            arc_entities = arc_result.get("entities") or []
+
+            source_ids = sorted(
+                {
+                    str(source_id)
+                    for source_id in (
+                        chunk.source_id if hasattr(chunk, "source_id") else chunk.get("source_id")
+                        for chunk in arc_chunks
+                    )
+                    if source_id
+                }
+            )
+            selected_entity_ids = [str(entity.slug) for entity in arc_entities if getattr(entity, "slug", None)]
+            loaded_fields = sorted(
+                {
+                    str(field)
+                    for entity in arc_entities
+                    for field in (getattr(entity, "companion_data", None) or {}).keys()
+                    if field
+                }
+            )
+            summary_char_length = sum(
+                len(str(getattr(entity, "companion_summary", "") or ""))
+                for entity in arc_entities
+            )
+
+            await emit_arc_query_optimized_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                original_query_hash=query_hash,
+                optimized_query_count=sub_query_count,
+                optimization_status=str(query_opt_status or "unknown"),
+                latency_ms=round(float(step_latencies.get("step1_query_optimization", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
+
+            await emit_arc_vector_retrieved_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                sub_query_count=sub_query_count,
+                collection_count=1,
+                collection_name=arc_collection_name,
+                retrieval_method=retrieval_method,
+                result_count=len(arc_chunks),
+                latency_ms=round(float(step_latencies.get("step2_vector_retrieval", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
+
+            await emit_retrieval_vector_search_executed_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                collection_name=arc_collection_name,
+                retrieval_method=retrieval_method,
+                top_k=effective_top_k,
+                result_count=len(arc_chunks),
+                latency_ms=round(float(step_latencies.get("step2_vector_retrieval", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
+
+            await emit_retrieval_deduplication_completed_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                input_chunk_count=sub_query_count * effective_top_k,
+                output_chunk_count=len(arc_chunks),
+                removed_count=max(0, sub_query_count * effective_top_k - len(arc_chunks)),
+                user_id=authorization.user_id,
+            )
+
+            await emit_arc_entity_identified_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                entity_count=int(getattr(pipeline_metadata, "total_candidates", 0) or 0),
+                source_ids=source_ids,
+                latency_ms=round(float(step_latencies.get("step3_entity_identification", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
+
+            await emit_arc_entity_selected_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                candidate_count=int(getattr(pipeline_metadata, "total_candidates", 0) or 0),
+                selected_count=len(selected_entity_ids),
+                selected_entity_ids=selected_entity_ids,
+                selection_method=str(entity_selection_status or "unknown"),
+                latency_ms=round(float(step_latencies.get("step4_entity_selection", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
+
+            await emit_arc_companion_loaded_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                entity_count=len([e for e in arc_entities if getattr(e, "companion_data", None)]),
+                loaded_fields=loaded_fields,
+                total_tokens_loaded=int(getattr(pipeline_metadata, "companion_budget_chars", 0) or 0),
+                latency_ms=round(float(step_latencies.get("step5_companion_loading", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
+
+            await emit_arc_companion_summarized_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                summary_char_length=summary_char_length,
+                summarized_entity_count=len([e for e in arc_entities if getattr(e, "companion_summary", None)]),
+                latency_ms=round(float(step_latencies.get("step6_companion_summary", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
+
+            def _usage_field(entry: dict, key: str) -> int:
+                try:
+                    return int(entry.get(key, 0) or 0)
+                except (TypeError, ValueError):
+                    return 0
+
+            def _usage_cost_field(entry: dict, key: str) -> float:
+                try:
+                    return float(entry.get(key, 0.0) or 0.0)
+                except (TypeError, ValueError):
+                    return 0.0
+
+            if query_opt_status not in {"skipped", "error_used_original"} and arc_usage_entries:
+                usage_entry = arc_usage_entries[0]
+                await emit_arc_query_optimizer_token_usage_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    llm_model=llm_model,
+                    prompt_tokens=_usage_field(usage_entry, "prompt_tokens"),
+                    completion_tokens=_usage_field(usage_entry, "completion_tokens"),
+                    total_tokens=_usage_field(usage_entry, "total_tokens"),
+                    total_token_cost=str(_usage_cost_field(usage_entry, "total_cost_usd")),
+                    latency_ms=round(float(step_latencies.get("step1_query_optimization", 0.0) or 0.0)),
+                    user_id=authorization.user_id,
+                )
+
+            if entity_selection_status == "llm":
+                usage_index = 1 if query_opt_status not in {"skipped", "error_used_original"} else 0
+                if usage_index < len(arc_usage_entries):
+                    usage_entry = arc_usage_entries[usage_index]
+                    await emit_arc_entity_selector_token_usage_event(
+                        tenant_id=tenant_id,
+                        trace_id=trace_id,
+                        transaction_id=transaction_id,
+                        llm_model=llm_model,
+                        prompt_tokens=_usage_field(usage_entry, "prompt_tokens"),
+                        completion_tokens=_usage_field(usage_entry, "completion_tokens"),
+                        total_tokens=_usage_field(usage_entry, "total_tokens"),
+                        total_token_cost=str(_usage_cost_field(usage_entry, "total_cost_usd")),
+                        latency_ms=round(float(step_latencies.get("step4_entity_selection", 0.0) or 0.0)),
+                        user_id=authorization.user_id,
+                    )
+
             answer_service = LLMAnswerService()
             filtered_arc_chunks = _filter_arc_chunks_for_response(arc_result.get("chunks") or [])
             arc_chunk_results = _to_arc_chunk_results(filtered_arc_chunks)
+            _arc_miss_llm_start = _time.time()
             arc_llm_response = answer_service.generate_answer(
                 llm_service=embedding_service,
                 llm_model_name=llm_model,
                 query=search_query,
                 chunks=arc_chunk_results,
                 total_results=len(filtered_arc_chunks),
+            )
+            await emit_retrieval_llm_summary_generated_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                chunk_count=len(arc_chunk_results),
+                llm_model=llm_model,
+                latency_ms=round((_time.time() - _arc_miss_llm_start) * 1000),
+                user_id=authorization.user_id,
             )
 
             arc_response = RetrievalResponse(
@@ -1169,6 +1584,22 @@ async def retrieve_documents(
                 },
             )
 
+            arc_response_size_bytes = len(
+                json.dumps(arc_response.model_dump(), default=str).encode("utf-8")
+            )
+
+            await emit_arc_result_packaged_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                entity_count=len(arc_entities),
+                total_pipeline_latency_ms=round(float(getattr(pipeline_metadata, "latency_ms", 0.0) or 0.0)),
+                result_size_bytes=arc_response_size_bytes,
+                warnings_count=len(arc_result.get("warnings") or []),
+                latency_ms=round(float(step_latencies.get("step7_package_result", 0.0) or 0.0)),
+                user_id=authorization.user_id,
+            )
+
             # Cache the ARC result
             arc_cache_store_start = _time.time()
             arc_cache_store_ms = 0.0
@@ -1177,6 +1608,15 @@ async def retrieve_documents(
                 arc_cache_service.set(arc_cache_key, arc_cache_data)
                 arc_cache_store_ms = (_time.time() - arc_cache_store_start) * 1000
                 logger.info("ARC result cached successfully — cache_store=%.1fms", arc_cache_store_ms)
+                await emit_retrieval_result_cached_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    query_hash=query_hash,
+                    result_count=arc_response.total_results,
+                    cache_store_latency_ms=round(arc_cache_store_ms),
+                    user_id=authorization.user_id,
+                )
             except Exception as cache_err:
                 arc_cache_store_ms = (_time.time() - arc_cache_store_start) * 1000
                 logger.warning("Failed to cache ARC result (%.1fms): %s", arc_cache_store_ms, cache_err)
@@ -1188,6 +1628,17 @@ async def retrieve_documents(
                 arc_cache_lookup_ms,
                 arc_pipeline_ms,
                 arc_cache_store_ms,
+            )
+
+            await emit_retrieval_completed_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                query_hash=query_hash,
+                result_count=arc_response.total_results,
+                total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
+                cache_used=False,
+                user_id=authorization.user_id,
             )
 
             return arc_response
@@ -1289,6 +1740,15 @@ async def retrieve_documents(
         
         if cached_results is not None:
             logger.info(f"Cache hit for query: {request.search_query[:50]}...")
+
+            await emit_retrieval_cache_hit_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                query_hash=query_hash,
+                cache_latency_ms=round(cache_lookup_timer.elapsed_ms),
+                user_id=authorization.user_id,
+            )
             
             cached_chunks = [ChunkResult(**chunk_data) for chunk_data in cached_results]
             
@@ -1301,12 +1761,40 @@ async def retrieve_documents(
             result_chunks = cached_chunks[:effective_top_k]
             
             answer_service = LLMAnswerService()
-            llm_answer = answer_service.generate_answer(
-                llm_service=embedding_service,
-                llm_model_name=llm_model,
-                query=search_query,
-                chunks=result_chunks,
-                total_results=total_results,
+            with CacheTimer() as llm_summary_timer:
+                llm_answer = answer_service.generate_answer(
+                    llm_service=embedding_service,
+                    llm_model_name=llm_model,
+                    query=search_query,
+                    chunks=result_chunks,
+                    total_results=total_results,
+                )
+
+            llm_usage = getattr(embedding_service, "last_llm_usage", None) or {}
+            _cache_hit_scores = [c.similarity_percentage for c in result_chunks if c.similarity_percentage]
+            _cache_hit_confidence = max(_cache_hit_scores) if _cache_hit_scores else None
+            await emit_llm_answer_token_usage_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                llm_model=llm_model,
+                prompt_tokens=int(llm_usage.get("prompt_tokens", 0) or 0),
+                completion_tokens=int(llm_usage.get("completion_tokens", 0) or 0),
+                total_tokens=int(llm_usage.get("total_tokens", 0) or 0),
+                total_token_cost=str(float(llm_usage.get("total_cost_usd", 0.0) or 0.0)),
+                latency_ms=round(llm_summary_timer.elapsed_ms),
+                confidence_score=_cache_hit_confidence,
+                user_id=authorization.user_id,
+            )
+
+            await emit_retrieval_llm_summary_generated_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                chunk_count=len(result_chunks),
+                llm_model=llm_model,
+                latency_ms=round(llm_summary_timer.elapsed_ms),
+                user_id=authorization.user_id,
             )
 
             # Keep retrieval activity timestamps fresh for purge eligibility.
@@ -1338,15 +1826,41 @@ async def retrieve_documents(
             if validated_request.method_one_retrieval:
                 logger.info("Method One retrieval (cache hit) — running Phase 2 SA selection")
                 method_one_service = MethodOneSASelectionService()
+                method_one_start = time.perf_counter()
                 selected_sa = method_one_service.select_sa(
                     query=search_query,
                     chunks=result_chunks,
                     llm_service=embedding_service,
                     llm_model=llm_model,
                 )
+                method_one_latency_ms = round((time.perf_counter() - method_one_start) * 1000)
+                method_one_usage = getattr(embedding_service, "last_llm_usage", None) or {}
+                await emit_method_one_sa_token_usage_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    llm_model=llm_model,
+                    prompt_tokens=int(method_one_usage.get("prompt_tokens", 0) or 0),
+                    completion_tokens=int(method_one_usage.get("completion_tokens", 0) or 0),
+                    total_tokens=int(method_one_usage.get("total_tokens", 0) or 0),
+                    total_token_cost=str(float(method_one_usage.get("total_cost_usd", 0.0) or 0.0)),
+                    latency_ms=method_one_latency_ms,
+                    user_id=authorization.user_id,
+                )
                 if selected_sa:
                     sa_plan = get_sa_plan(selected_sa)
                     logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
+
+            await emit_retrieval_completed_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                query_hash=query_hash,
+                result_count=total_results,
+                total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
+                cache_used=True,
+                user_id=authorization.user_id,
+            )
 
             # Phase relevance filtering — reduces plan to query-relevant
             # phases and method groups via LLM (RIAI-4107)
@@ -1411,8 +1925,17 @@ async def retrieve_documents(
                 )
         
         logger.info(f"Cache miss - performing Milvus retrieval for query: {request.search_query[:50]}...")
+
+        await emit_retrieval_cache_miss_event(
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            query_hash=query_hash,
+            user_id=authorization.user_id,
+        )
         
         # Time the retrieval operation
+        failed_step = "vector_search"
         with CacheTimer() as retrieval_timer:
             if retrieval_method == "hybrid":
                 bm25_adapter = MilvusBM25SearchAdapter()
@@ -1449,6 +1972,18 @@ async def retrieve_documents(
                 )
 
             initial_chunk_results = [build_chunk_result(row, score_key=score_key) for row in candidates_scored]
+
+        await emit_retrieval_vector_search_executed_event(
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            collection_name=collection_name,
+            retrieval_method=retrieval_method,
+            top_k=effective_top_k,
+            result_count=len(initial_chunk_results),
+            latency_ms=round(retrieval_timer.elapsed_ms),
+            user_id=authorization.user_id,
+        )
         
         # Phase 1: Exact deduplication — removes chunks with identical normalised
         # text, keeping the highest-scored duplicate.  Fast (O(n)), always worth running.
@@ -1474,6 +2009,16 @@ async def retrieve_documents(
             len(exact_deduped), len(candidate_pool), mmr_stats.get("mmr_lambda", 0),
         )
 
+        await emit_retrieval_deduplication_completed_event(
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            input_chunk_count=original_chunk_count,
+            output_chunk_count=len(initial_chunk_results),
+            removed_count=total_removed,
+            user_id=authorization.user_id,
+        )
+
         dedup_stats = {**exact_stats, **mmr_stats}
 
         # Record cache miss with latencies
@@ -1489,18 +2034,43 @@ async def retrieve_documents(
                 "Before reranking - candidate pool: %s",
                 [chunk.chunk_id for chunk in candidate_pool],
             )
-            reranked_candidates = rerank_service.rerank_chunks(
-                llm_service=embedding_service,
-                llm_model_name=llm_model,
-                query=search_query,  # Use original query for reranking (better semantic understanding)
-                chunks=candidate_pool,
-                top_k=len(candidate_pool),
+            with CacheTimer() as reranking_timer:
+                failed_step = "reranking"
+                reranked_candidates = rerank_service.rerank_chunks(
+                    llm_service=embedding_service,
+                    llm_model_name=llm_model,
+                    query=search_query,  # Use original query for reranking (better semantic understanding)
+                    chunks=candidate_pool,
+                    top_k=len(candidate_pool),
+                )
+            rerank_usage = getattr(embedding_service, "last_llm_usage", None) or {}
+            await emit_llm_rerank_token_usage_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                llm_model=llm_model,
+                prompt_tokens=int(rerank_usage.get("prompt_tokens", 0) or 0),
+                completion_tokens=int(rerank_usage.get("completion_tokens", 0) or 0),
+                total_tokens=int(rerank_usage.get("total_tokens", 0) or 0),
+                total_token_cost=str(float(rerank_usage.get("total_cost_usd", 0.0) or 0.0)),
+                latency_ms=round(reranking_timer.elapsed_ms),
+                user_id=authorization.user_id,
             )
             # Store reranked results for caching
             results_to_cache = reranked_candidates
             final_chunks = reranked_candidates[:effective_top_k]
             logger.info(
                 "After reranking - final chunks: %s", [chunk.chunk_id for chunk in final_chunks]
+            )
+
+            await emit_retrieval_reranking_executed_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                input_chunk_count=len(candidate_pool),
+                output_chunk_count=len(final_chunks),
+                latency_ms=round(reranking_timer.elapsed_ms),
+                user_id=authorization.user_id,
             )
         else:
             # Store non-reranked results for caching
@@ -1514,12 +2084,41 @@ async def retrieve_documents(
 
         total_results = len(candidate_pool)
         answer_service = LLMAnswerService()
-        llm_answer = answer_service.generate_answer(
-            llm_service=embedding_service,
-            llm_model_name=llm_model,
-            query=search_query,  # Use original query for LLM answer generation (better context)
-            chunks=final_chunks,
-            total_results=total_results,
+        failed_step = "llm_summary"
+        with CacheTimer() as llm_summary_timer:
+            llm_answer = answer_service.generate_answer(
+                llm_service=embedding_service,
+                llm_model_name=llm_model,
+                query=search_query,  # Use original query for LLM answer generation (better context)
+                chunks=final_chunks,
+                total_results=total_results,
+            )
+
+        llm_usage = getattr(embedding_service, "last_llm_usage", None) or {}
+        _final_scores = [c.similarity_percentage for c in final_chunks if c.similarity_percentage]
+        _final_confidence = max(_final_scores) if _final_scores else None
+        await emit_llm_answer_token_usage_event(
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            llm_model=llm_model,
+            prompt_tokens=int(llm_usage.get("prompt_tokens", 0) or 0),
+            completion_tokens=int(llm_usage.get("completion_tokens", 0) or 0),
+            total_tokens=int(llm_usage.get("total_tokens", 0) or 0),
+            total_token_cost=str(float(llm_usage.get("total_cost_usd", 0.0) or 0.0)),
+            latency_ms=round(llm_summary_timer.elapsed_ms),
+            confidence_score=_final_confidence,
+            user_id=authorization.user_id,
+        )
+
+        await emit_retrieval_llm_summary_generated_event(
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            chunk_count=len(final_chunks),
+            llm_model=llm_model,
+            latency_ms=round(llm_summary_timer.elapsed_ms),
+            user_id=authorization.user_id,
         )
 
         # Method One two-phase SA selection (Phase 2)
@@ -1528,11 +2127,26 @@ async def retrieve_documents(
         if validated_request.method_one_retrieval:
             logger.info("Method One retrieval — running Phase 2 SA selection")
             method_one_service = MethodOneSASelectionService()
+            method_one_start = time.perf_counter()
             selected_sa = method_one_service.select_sa(
                 query=search_query,
                 chunks=candidate_pool,
                 llm_service=embedding_service,
                 llm_model=llm_model,
+            )
+            method_one_latency_ms = round((time.perf_counter() - method_one_start) * 1000)
+            method_one_usage = getattr(embedding_service, "last_llm_usage", None) or {}
+            await emit_method_one_sa_token_usage_event(
+                tenant_id=tenant_id,
+                trace_id=trace_id,
+                transaction_id=transaction_id,
+                llm_model=llm_model,
+                prompt_tokens=int(method_one_usage.get("prompt_tokens", 0) or 0),
+                completion_tokens=int(method_one_usage.get("completion_tokens", 0) or 0),
+                total_tokens=int(method_one_usage.get("total_tokens", 0) or 0),
+                total_token_cost=str(float(method_one_usage.get("total_cost_usd", 0.0) or 0.0)),
+                latency_ms=method_one_latency_ms,
+                user_id=authorization.user_id,
             )
             if selected_sa:
                 sa_plan = get_sa_plan(selected_sa)
@@ -1591,6 +2205,7 @@ async def retrieve_documents(
         
         # Cache the results (post-reranking if enabled) for consistent retrieval behavior
         try:
+            failed_step = "cache_store"
             cache_data = [chunk.model_dump() for chunk in results_to_cache]
             cache_success = cache_service.set(cache_key, cache_data)
             if cache_success:
@@ -1601,6 +2216,17 @@ async def retrieve_documents(
         except Exception as cache_error:
             logger.error(f"Error caching results: {cache_error}", exc_info=True)
             metrics_tracker.record_cache_error(tenant_id=tenant_id)
+
+        await emit_retrieval_completed_event(
+            tenant_id=tenant_id,
+            trace_id=trace_id,
+            transaction_id=transaction_id,
+            query_hash=query_hash,
+            result_count=total_results,
+            total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
+            cache_used=False,
+            user_id=authorization.user_id,
+        )
 
         return RetrievalResponse(
             search_query=search_query,
@@ -1631,7 +2257,30 @@ async def retrieve_documents(
             },
         )
 
+    except HTTPException as he:
+        if (
+            not tenant_config_not_found_emitted
+            and he.status_code == 404
+            and "Tenant configuration not found" in str(he.detail)
+        ):
+            await _emit_tenant_config_not_found_event(
+                tenant_id=headers.get("tenant_id", "unknown-tenant"),
+                classification_context=headers.get("classification_context", "unknown"),
+                language=headers.get("language", "unknown"),
+                trace_id=headers.get("trace_id") or str(uuid.uuid4()),
+                transaction_id=headers.get("transaction_id"),
+            )
+        raise
     except Exception as e:
+        await emit_retrieval_failed_event(
+            tenant_id=locals().get("tenant_id", headers.get("tenant_id", "unknown-tenant")),
+            trace_id=locals().get("trace_id", headers.get("trace_id") or str(uuid.uuid4())),
+            transaction_id=locals().get("transaction_id", headers.get("transaction_id")),
+            query_hash=locals().get("query_hash", "unknown"),
+            failed_step=locals().get("failed_step", "unknown"),
+            error=str(e),
+            user_id=getattr(authorization, "user_id", None),
+        )
         logger.error(f"Error in retrieve_documents: {e!s}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))
 
@@ -1718,14 +2367,43 @@ async def initialize_project(
         finally:
             project_service.close()
 
+    except ProjectInitRollbackError as pe:
+        error_msg = str(pe)
+        logger.error(f"Project init duplicate with rollback: {error_msg}")
+        raise HTTPException(
+            status_code=409,
+            detail={
+                "message": error_msg,
+                "rollback_triggered": True,
+                "milvus_collection_name": pe.milvus_collection_name,
+            },
+        )
     except ValueError as ve:
         error_msg = str(ve)
         # Distinguish FK / tenant-not-found errors (422) from duplicate project errors (409)
         if "does not exist in em_tenant_configs" in error_msg:
+            await _emit_tenant_config_not_found_event(
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                trace_id=trace_id or str(uuid.uuid4()),
+                transaction_id=x_transaction_id,
+            )
             logger.error(f"FK violation in project init: {error_msg}")
             raise HTTPException(status_code=422, detail=error_msg)
         logger.error(f"Duplicate project error in project init: {error_msg}")
         raise HTTPException(status_code=409, detail=error_msg)
+    except ProjectInitRuntimeRollbackError as pre:
+        error_msg = str(pre)
+        logger.error(f"Project init failure with rollback: {error_msg}")
+        raise HTTPException(
+            status_code=500,
+            detail={
+                "message": error_msg,
+                "rollback_triggered": True,
+                "milvus_collection_name": pre.milvus_collection_name,
+            },
+        )
     except RuntimeError as re:
         logger.error(f"Runtime error in project init: {re!s}")
         raise HTTPException(status_code=500, detail=str(re))
