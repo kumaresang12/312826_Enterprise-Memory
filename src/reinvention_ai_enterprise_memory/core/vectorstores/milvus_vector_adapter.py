@@ -148,7 +148,8 @@ class MilvusVectorAdapter(VectorStoreAdapter):
         language: str,
         source_id: str | None,
     ) -> int:
-        if source_id:
+        # Use project-table dimension only for SOP context; all other contexts use env.
+        if source_id and (classification_context or "").lower() == "sop":
             from src.reinvention_ai_enterprise_memory.repositories.project_repository import (
                 ProjectRepository,
             )

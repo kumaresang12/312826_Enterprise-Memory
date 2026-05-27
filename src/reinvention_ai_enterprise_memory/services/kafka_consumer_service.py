@@ -326,7 +326,7 @@ class KafkaConsumerService:
             logger.info(f"   Using team credentials - team_id: {litellm_team_id}")
 
             project_embedding_dimension: int | None = None
-            if source_id:
+            if source_id and (classification_context or "").lower() == "sop":
                 from src.reinvention_ai_enterprise_memory.repositories.project_repository import (
                     ProjectRepository,
                 )
@@ -351,6 +351,11 @@ class KafkaConsumerService:
                 logger.info(
                     "   Project flow embedding dimension resolved from project table: %s",
                     project_embedding_dimension,
+                )
+            elif source_id:
+                logger.info(
+                    "   Non-SOP project flow: using env-based embedding dimension (context=%s)",
+                    classification_context,
                 )
 
             from src.reinvention_ai_enterprise_memory.core.processors import LiteLLMEmbeddingService

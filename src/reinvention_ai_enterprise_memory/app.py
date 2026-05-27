@@ -1231,7 +1231,7 @@ async def retrieve_documents(
                 logger.info(f"Retrieved team credentials for retrieval - team_id: {team_id}")
 
         project_embedding_dimension: int | None = None
-        if source_id:
+        if source_id and (classification_context or "").lower() == "sop":
             from src.reinvention_ai_enterprise_memory.repositories.project_repository import (
                 ProjectRepository,
             )
@@ -1259,6 +1259,11 @@ async def retrieve_documents(
             logger.info(
                 "Project flow retrieval using embedding dimension from project table: %s",
                 project_embedding_dimension,
+            )
+        elif source_id:
+            logger.info(
+                "Non-SOP project flow retrieval: using env-based embedding dimension (context=%s)",
+                classification_context,
             )
 
         embedding_service = LiteLLMEmbeddingService(
