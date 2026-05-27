@@ -29,8 +29,8 @@ jobs:
     name: Build & Publish
     uses: Accenture-NEU/312826_ci-cd/.github/workflows/py-build-publish.yml@dev
     with:
-      app-name: enterprise-memory
-      ecr-repository: reinvention-ai/enterprise-memory
+      app-name: ump-enterprise-memory
+      ecr-repository: reinvention-ai/ump-enterprise-memory
       working-directory: '.'
       python-version: '3.11'
       skip-tests: true
