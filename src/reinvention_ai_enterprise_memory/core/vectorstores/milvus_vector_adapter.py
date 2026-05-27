@@ -119,6 +119,61 @@ class MilvusVectorAdapter(VectorStoreAdapter):
             logger.error(f"Error querying ingestions table: {e}", exc_info=True)
             return {}
 
+    @staticmethod
+    def _resolve_non_project_embedding_dimension() -> int:
+        raw_value = os.getenv("EMBEDDING_DIMENSIONS") or os.getenv("LITELLM_EMBEDDING_DIMENSIONS")
+        if raw_value is None:
+            return 1024
+        try:
+            parsed = int(raw_value)
+        except ValueError:
+            logger.warning(
+                "Invalid EMBEDDING_DIMENSIONS value '%s'; defaulting to 1024",
+                raw_value,
+            )
+            return 1024
+        if parsed <= 0:
+            logger.warning(
+                "Non-positive EMBEDDING_DIMENSIONS value '%s'; defaulting to 1024",
+                raw_value,
+            )
+            return 1024
+        return parsed
+
+    def _resolve_collection_dimension(
+        self,
+        *,
+        tenant_id: str,
+        classification_context: str,
+        language: str,
+        source_id: str | None,
+    ) -> int:
+        if source_id:
+            from src.reinvention_ai_enterprise_memory.repositories.project_repository import (
+                ProjectRepository,
+            )
+
+            project_repo = ProjectRepository()
+            try:
+                project_dimension = project_repo.get_embedding_dimension_by_project_id(
+                    project_id=source_id,
+                    tenant_id=tenant_id,
+                    classification_context=classification_context,
+                    language=language,
+                )
+            finally:
+                project_repo.close()
+
+            if project_dimension is None:
+                raise ValueError(
+                    f"Project embedding dimension not found for source_id={source_id}, "
+                    f"tenant_id={tenant_id}, context={classification_context}, language={language}"
+                )
+
+            return int(project_dimension)
+
+        return self._resolve_non_project_embedding_dimension()
+
     def store_embeddings(
         self,
         ingested_chunks_id: str = None,
@@ -185,10 +240,16 @@ class MilvusVectorAdapter(VectorStoreAdapter):
                 logger.error(f"Failed to resolve collection name: {e}")
                 return False
 
-            # Derive collection dimension from the actual embedding vectors rather
-            # than configuration. This keeps the dimension model-agnostic — when the
-            # tenant's embedding model changes, the collection dimension follows
-            # automatically without needing a separate config update.
+            # Resolve collection dimension using the same routing rules as embedding generation:
+            # project flow uses em_projects.embedding_dimension; non-project flow uses env.
+            embedding_dimension = self._resolve_collection_dimension(
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                source_id=source_id,
+            )
+
+            # Validate embeddings match the resolved target dimension before create/insert.
             first_embedding = next(
                 (chunk["chunk_embedding"] for chunk in chunks if "chunk_embedding" in chunk),
                 None,
@@ -196,7 +257,15 @@ class MilvusVectorAdapter(VectorStoreAdapter):
             if first_embedding is None:
                 logger.error("No chunks contain embeddings — cannot determine collection dimension")
                 return False
-            embedding_dimension = len(first_embedding)
+            actual_dimension = len(first_embedding)
+            if actual_dimension != embedding_dimension:
+                logger.error(
+                    "Embedding dimension mismatch for collection %s: expected=%d, actual=%d",
+                    collection_name,
+                    embedding_dimension,
+                    actual_dimension,
+                )
+                return False
 
             # Create collection if it doesn't exist (idempotent operation)
             description = (

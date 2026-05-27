@@ -360,6 +360,58 @@ class ProjectRepository:
             logger.error(f"Error resolving collection name for project {project_id}: {str(e)}", exc_info=True)
             return None
 
+    def get_embedding_dimension_by_project_id(
+        self,
+        project_id: str,
+        tenant_id: Optional[str] = None,
+        classification_context: Optional[str] = None,
+        language: Optional[str] = None,
+    ) -> Optional[int]:
+        """
+        Resolve project_id to its embedding dimension for ACTIVE projects.
+
+        Optional tenant/context/language filters ensure project scope validation.
+
+        Args:
+            project_id: Project identifier
+            tenant_id: Optional tenant scope
+            classification_context: Optional context scope
+            language: Optional language scope
+
+        Returns:
+            Embedding dimension or None if not found / inactive / invalid.
+        """
+        try:
+            query = self.db.query(ProjectsTable).filter(
+                ProjectsTable.project_id == project_id,
+                ProjectsTable.project_status == "ACTIVE",
+            )
+
+            if tenant_id is not None:
+                query = query.filter(ProjectsTable.tenant_id == tenant_id)
+            if classification_context is not None:
+                query = query.filter(ProjectsTable.classification_context == classification_context)
+            if language is not None:
+                query = query.filter(ProjectsTable.language == language)
+
+            project = query.first()
+            if not project:
+                logger.warning(
+                    "No active project found for embedding dimension lookup: project_id=%s",
+                    project_id,
+                )
+                return None
+
+            return int(project.embedding_dimension)
+        except Exception as e:
+            logger.error(
+                "Error resolving embedding dimension for project %s: %s",
+                project_id,
+                str(e),
+                exc_info=True,
+            )
+            return None
+
     def close(self):
         """Close the database session"""
         try:

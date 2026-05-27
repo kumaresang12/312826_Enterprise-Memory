@@ -325,6 +325,34 @@ class KafkaConsumerService:
             logger.info(f"   Generating embeddings with model: {embedding_model}")
             logger.info(f"   Using team credentials - team_id: {litellm_team_id}")
 
+            project_embedding_dimension: int | None = None
+            if source_id:
+                from src.reinvention_ai_enterprise_memory.repositories.project_repository import (
+                    ProjectRepository,
+                )
+
+                project_repo = ProjectRepository()
+                try:
+                    project_embedding_dimension = project_repo.get_embedding_dimension_by_project_id(
+                        project_id=source_id,
+                        tenant_id=tenant_id,
+                        classification_context=classification_context,
+                        language=language,
+                    )
+                finally:
+                    project_repo.close()
+
+                if project_embedding_dimension is None:
+                    raise ValueError(
+                        f"Project embedding dimension not found for source_id={source_id}, "
+                        f"tenant_id={tenant_id}, context={classification_context}, language={language}"
+                    )
+
+                logger.info(
+                    "   Project flow embedding dimension resolved from project table: %s",
+                    project_embedding_dimension,
+                )
+
             from src.reinvention_ai_enterprise_memory.core.processors import LiteLLMEmbeddingService
 
             embedding_service = LiteLLMEmbeddingService(
@@ -332,6 +360,7 @@ class KafkaConsumerService:
                 api_key=litellm_team_key,  # Team-specific key (mandatory)
                 model=embedding_model,
                 team_id=litellm_team_id,  # Team isolation
+                embedding_dimensions=project_embedding_dimension,
                 embedding_batch_size=embedding_batch_size,
                 embedding_max_text_chars=embedding_max_text_chars,
                 embedding_request_connect_timeout=embedding_request_connect_timeout,
@@ -340,14 +369,12 @@ class KafkaConsumerService:
             )
 
             chunk_texts = [chunk["chunk_text"] for chunk in chunks]
-            embeddings = await asyncio.to_thread(
-                embedding_service.generate_embeddings, texts=chunk_texts, input_type=embedding_input_type
-            )
-
             embedding_start = time.perf_counter()
             try:
                 embeddings = await asyncio.to_thread(
-                    embedding_service.generate_embeddings, texts=chunk_texts
+                    embedding_service.generate_embeddings,
+                    texts=chunk_texts,
+                    input_type=embedding_input_type,
                 )
             except Exception as embedding_error:
                 await emit_embedding_failed_event(

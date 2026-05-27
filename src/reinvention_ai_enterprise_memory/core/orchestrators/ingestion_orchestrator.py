@@ -6,6 +6,7 @@ Minimal changes to existing code - works alongside current implementation
 
 import io
 import logging
+import os
 from datetime import datetime
 from typing import Any
 
@@ -42,6 +43,27 @@ class IngestionOrchestrator:
         self.postgres = get_postgres_raw_adapter()
         self.milvus = get_milvus_adapter()
         self.embedding_service = LiteLLMEmbeddingService()
+
+    @staticmethod
+    def _resolve_non_project_embedding_dimension() -> int:
+        raw_value = os.getenv("EMBEDDING_DIMENSIONS") or os.getenv("LITELLM_EMBEDDING_DIMENSIONS")
+        if raw_value is None:
+            return 1024
+        try:
+            parsed = int(raw_value)
+        except ValueError:
+            logger.warning(
+                "Invalid EMBEDDING_DIMENSIONS value '%s'; defaulting to 1024",
+                raw_value,
+            )
+            return 1024
+        if parsed <= 0:
+            logger.warning(
+                "Non-positive EMBEDDING_DIMENSIONS value '%s'; defaulting to 1024",
+                raw_value,
+            )
+            return 1024
+        return parsed
 
     def upload_document_to_backend(
         self,
@@ -298,23 +320,28 @@ class IngestionOrchestrator:
         try:
             # Create collection if needed
             if create_if_missing:
-                # Derive dimension from the actual vectors — keeps the collection
-                # model-agnostic. See milvus_vector_adapter.py for full explanation.
+                expected_dimension = self._resolve_non_project_embedding_dimension()
                 first_embedding = next(
                     (record["embedding"] for record in embeddings_data if "embedding" in record),
                     None,
                 )
                 if first_embedding is None:
                     raise ValueError("No embeddings found in data — cannot determine collection dimension")
+                actual_dimension = len(first_embedding)
+                if actual_dimension != expected_dimension:
+                    raise ValueError(
+                        f"Embedding dimension mismatch for {collection_name}: "
+                        f"expected={expected_dimension}, actual={actual_dimension}"
+                    )
                 collection_ok = self.milvus.create_collection(
                     collection_name=collection_name,
-                    dimension=len(first_embedding),
+                    dimension=expected_dimension,
                     description=f"Embeddings collection: {collection_name}",
                 )
                 if not collection_ok:
                     raise RuntimeError(
                         f"Collection creation/validation failed for {collection_name} "
-                        f"(dim={len(first_embedding)})"
+                        f"(dim={expected_dimension})"
                     )
 
             # Insert embeddings

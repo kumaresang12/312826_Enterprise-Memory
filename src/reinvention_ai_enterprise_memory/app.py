@@ -1229,11 +1229,44 @@ async def retrieve_documents(
             if team_id and team_key:
                 litellm_api_key = team_key
                 logger.info(f"Retrieved team credentials for retrieval - team_id: {team_id}")
+
+        project_embedding_dimension: int | None = None
+        if source_id:
+            from src.reinvention_ai_enterprise_memory.repositories.project_repository import (
+                ProjectRepository,
+            )
+
+            project_repo = ProjectRepository()
+            try:
+                project_embedding_dimension = project_repo.get_embedding_dimension_by_project_id(
+                    project_id=source_id,
+                    tenant_id=tenant_id,
+                    classification_context=classification_context,
+                    language=language,
+                )
+            finally:
+                project_repo.close()
+
+            if project_embedding_dimension is None:
+                raise HTTPException(
+                    status_code=400,
+                    detail=(
+                        f"Invalid source_id '{source_id}': active project embedding dimension "
+                        f"not found for tenant/context/language"
+                    ),
+                )
+
+            logger.info(
+                "Project flow retrieval using embedding dimension from project table: %s",
+                project_embedding_dimension,
+            )
+
         embedding_service = LiteLLMEmbeddingService(
             proxy_url=litellm_proxy_url,
             api_key=litellm_api_key,
             model=tenant_config.embedding_model_id,
             team_id=team_id,
+            embedding_dimensions=project_embedding_dimension,
             embedding_batch_size=tenant_config.embedding_batch_size,
             embedding_max_text_chars=tenant_config.embedding_max_text_chars,
             embedding_request_connect_timeout=tenant_config.embedding_request_connect_timeout,
@@ -2014,8 +2047,8 @@ async def retrieve_documents(
             trace_id=trace_id,
             transaction_id=transaction_id,
             input_chunk_count=original_chunk_count,
-            output_chunk_count=len(initial_chunk_results),
-            removed_count=total_removed,
+            output_chunk_count=len(candidate_pool),
+            removed_count=max(0, original_chunk_count - len(candidate_pool)),
             user_id=authorization.user_id,
         )
 
