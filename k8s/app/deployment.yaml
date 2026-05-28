@@ -18,7 +18,7 @@ spec:
     spec:
       containers:
         - name: app
-          image: reinvention-ai/enterprise-memory:latest # Replace with your registry image
+          image: reinvention-ai/ump-enterprise-memory:latest
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
@@ -68,7 +68,7 @@ spec:
         # Sidecar: Kafka Consumer 1 - Background document processing
         # ====================================================================
         - name: kafka-consumer-1
-          image: reinvention-ai/enterprise-memory:latest # Replace with your registry image
+          image: reinvention-ai/ump-enterprise-memory:latest
           imagePullPolicy: IfNotPresent
           command:
             - python

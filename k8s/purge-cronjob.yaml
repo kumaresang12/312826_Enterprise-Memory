@@ -18,7 +18,7 @@ spec:
           restartPolicy: OnFailure
           containers:
             - name: purge-job
-              image: reinvention-ai/enterprise-memory:latest
+              image: reinvention-ai/ump-enterprise-memory:latest
               imagePullPolicy: IfNotPresent
               command: ["python", "-m", "src.reinvention_ai_enterprise_memory.jobs.purge_runner"]
               envFrom:
