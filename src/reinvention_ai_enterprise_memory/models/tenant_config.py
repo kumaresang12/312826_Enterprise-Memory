@@ -62,6 +62,9 @@ class TenantConfig(BaseModel):
         description="Maximum number of ingestion IDs allowed per retrieval request (tenant-specific limit)"
     )
     
+    # Language configuration
+    language: str = Field(default="en", description="Language code for tenant (e.g., en, es, fr)")
+    
     # Presigned URL configuration
     generate_presigned_url: bool = Field(default=False, description="Whether to generate presigned URLs for raw documents upon ingestion")
     presigned_url_expiry_minutes: Optional[int] = Field(default=1440, description="Presigned URL expiration time in minutes (default: 1440 = 24 hours)")

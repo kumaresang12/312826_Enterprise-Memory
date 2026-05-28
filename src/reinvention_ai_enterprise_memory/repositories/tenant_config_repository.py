@@ -4,8 +4,6 @@ Repository for tenant configuration database operations
 
 import logging
 from typing import Optional
-from sqlalchemy import text
-from sqlalchemy.exc import OperationalError, ProgrammingError
 from sqlalchemy.orm import Session
 from src.reinvention_ai_enterprise_memory.config.database import SessionLocal, TenantConfigTable
 from src.reinvention_ai_enterprise_memory.models.tenant_config import TenantConfig
@@ -25,58 +23,6 @@ class TenantConfigRepository:
             self.db.rollback()
         except Exception:
             logger.debug("Session rollback failed while recovering from DB error", exc_info=True)
-
-    def _get_generate_presigned_url_flag(self, tenant_id: str, classification_context: str) -> bool:
-        """
-        Dynamically check if generate_presigned_url column exists and get its value.
-        Returns False if column doesn't exist or value is False/NULL.
-        """
-        try:
-            result = self.db.execute(
-                text("""
-                    SELECT generate_presigned_url 
-                    FROM em_tenant_configs 
-                    WHERE tenant_id = :tenant_id 
-                    AND LOWER(classification_context) = LOWER(:classification_context)
-                """),
-                {"tenant_id": tenant_id, "classification_context": classification_context}
-            ).fetchone()
-            return bool(result[0]) if result and result[0] is not None else False
-        except (OperationalError, ProgrammingError) as e:
-            self._safe_rollback()
-            logger.debug("Column 'generate_presigned_url' may not exist or DB returned an operational/programming error; defaulting to False", exc_info=True)
-            return False
-        except Exception as e:
-            self._safe_rollback()
-            logger.error("Unexpected error while fetching 'generate_presigned_url' flag", exc_info=True)
-            return False
-    
-    def _get_presigned_url_expiry_minutes(self, tenant_id: str, classification_context: str) -> int:
-        """
-        Dynamically check if presigned_url_expiry_minutes column exists and get its value.
-        Returns 1440 (24 hours) if column doesn't exist or value is NULL.
-        """
-        try:
-            result = self.db.execute(
-                text("""
-                    SELECT presigned_url_expiry_minutes
-                    FROM em_tenant_configs 
-                    WHERE tenant_id = :tenant_id 
-                    AND LOWER(classification_context) = LOWER(:classification_context)
-                """),
-                {"tenant_id": tenant_id, "classification_context": classification_context}
-            ).fetchone()
-            return int(result[0]) if result and result[0] is not None else 1440
-        except (OperationalError, ProgrammingError) as e:
-            self._safe_rollback()
-            logger.debug("Column 'presigned_url_expiry_minutes' may not exist or DB returned an operational/programming error; defaulting to 1440", exc_info=True)
-            return 1440
-        except Exception as e:
-            self._safe_rollback()
-            logger.error(
-                "Unexpected error while fetching 'presigned_url_expiry_minutes'", exc_info=True
-            )
-            return 1440
     
     def get_tenant_config(self, tenant_id: str, classification_context: str) -> Optional[TenantConfig]:
         """
@@ -149,11 +95,10 @@ class TenantConfigRepository:
                 retrieval_max_ingestion_ids=getattr(
                     tenant_record, "retrieval_max_ingestion_ids", 5
                 ),
-                generate_presigned_url=self._get_generate_presigned_url_flag(
-                    tenant_id, classification_context
-                ),
-                presigned_url_expiry_minutes=self._get_presigned_url_expiry_minutes(
-                    tenant_id, classification_context
+                language=getattr(tenant_record, "language", "en"),
+                generate_presigned_url=getattr(tenant_record, "generate_presigned_url", False),
+                presigned_url_expiry_minutes=getattr(
+                    tenant_record, "presigned_url_expiry_minutes", 1440
                 ),
                 is_active=getattr(tenant_record, "is_active", True),
             )
@@ -223,6 +168,13 @@ class TenantConfigRepository:
                 rerank_chunks=getattr(tenant_config, "rerank_chunks", False),
                 retrieval_max_ingestion_ids=getattr(
                     tenant_config, "retrieval_max_ingestion_ids", 5
+                ),
+                language=getattr(tenant_config, "language", "en"),
+                generate_presigned_url=getattr(
+                    tenant_config, "generate_presigned_url", False
+                ),
+                presigned_url_expiry_minutes=getattr(
+                    tenant_config, "presigned_url_expiry_minutes", 1440
                 ),
                 is_active=getattr(tenant_config, "is_active", True),
             )
@@ -304,6 +256,13 @@ class TenantConfigRepository:
             tenant_record.rerank_chunks = tenant_config.rerank_chunks
             tenant_record.retrieval_max_ingestion_ids = getattr(
                 tenant_config, "retrieval_max_ingestion_ids", 5
+            )
+            tenant_record.language = getattr(tenant_config, "language", "en")
+            tenant_record.generate_presigned_url = getattr(
+                tenant_config, "generate_presigned_url", False
+            )
+            tenant_record.presigned_url_expiry_minutes = getattr(
+                tenant_config, "presigned_url_expiry_minutes", 1440
             )
             tenant_record.is_active = tenant_config.is_active
 
