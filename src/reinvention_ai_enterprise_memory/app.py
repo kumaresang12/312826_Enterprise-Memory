@@ -45,6 +45,7 @@ from src.reinvention_ai_enterprise_memory.models.retrieval import (
     RetrievalResponse,
 )
 from src.reinvention_ai_enterprise_memory.services.arc.pipeline import run_arc_pipeline
+from src.reinvention_ai_enterprise_memory.services.arc.relevance_classifier_service import RelevanceClassifierService
 from src.reinvention_ai_enterprise_memory.services.batch_ingestion_service import (
     BatchIngestionService,
 )
@@ -1287,6 +1288,59 @@ async def retrieve_documents(
             import time as _time
             arc_start_time = _time.time()
             logger.info("ARC retrieval enabled — routing to ARC pipeline")
+
+            # ── Relevance Classification Layer ──
+            # Controlled by ARC_RELEVANCE_CLASSIFIER_ENABLED env var (default: true).
+            # Set to "false" to bypass classification and always run the ARC pipeline.
+            _arc_classifier_enabled = os.getenv("ARC_RELEVANCE_CLASSIFIER_ENABLED", "true").strip().lower() == "true"
+            if _arc_classifier_enabled:
+                _classifier = RelevanceClassifierService()
+                _relevance_label = _classifier.classify(
+                    query=search_query,
+                    llm_service=embedding_service,
+                    llm_model=llm_model,
+                )
+            else:
+                logger.info("ARC relevance classifier disabled via ARC_RELEVANCE_CLASSIFIER_ENABLED — skipping classification")
+                _relevance_label = "RELEVANT"
+
+            if _relevance_label == "NOT_RELEVANT":
+                logger.info(
+                    "ARC relevance classifier: NOT_RELEVANT — skipping ARC pipeline for query: %.80s",
+                    search_query,
+                )
+                await emit_retrieval_completed_event(
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    query_hash=query_hash,
+                    result_count=0,
+                    total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
+                    cache_used=False,
+                    user_id=authorization.user_id,
+                )
+                return RetrievalResponse(
+                    search_query=search_query,
+                    total_results=0,
+                    chunks=[],
+                    llm_response=(
+                        "The retrieved documents do not contain sufficient information to answer this question."
+                    ),
+                    warnings=[
+                        "Query classified as NOT_RELEVANT to ARC — retrieval skipped."
+                    ],
+                    metadata={
+                        "tenant_id": tenant_id,
+                        "classification_context": classification_context,
+                        "language": language,
+                        "arc_retrieval": True
+                    },
+                )
+            logger.info(
+                "ARC relevance classifier: RELEVANT — proceeding with ARC pipeline for query: %.80s",
+                search_query,
+            )
+
             arc_llm_usage_start = len(getattr(embedding_service, "llm_usage_history", []))
 
             arc_collection_name = resolve_collection_name(
