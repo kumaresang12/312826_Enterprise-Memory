@@ -348,8 +348,6 @@ class LiteLLMEmbeddingService:
                     }
                     if not self._embedding_dimensions_unsupported:
                         payload["dimensions"] = self.embedding_dimensions
-                    if input_type and not self._input_type_unsupported:
-                        payload["input_type"] = input_type
 
                     result = {}
                     response_headers: dict[str, str] = {}
@@ -401,12 +399,6 @@ class LiteLLMEmbeddingService:
                         except requests.exceptions.RequestException as request_error:
                             status_code = getattr(getattr(request_error, "response", None), "status_code", None)
 
-                            # If the provider rejected input_type, mark it as
-                            # unsupported and re-queue this group. The while loop
-                            # rebuilds the payload without input_type and retries
-                            # with a fresh attempt budget.
-                            # Temporary until LiteLLM can drop unsupported
-                            # provider-specific params automatically.
                             if (
                                 status_code == 400
                                 and "dimensions" in payload
@@ -430,16 +422,12 @@ class LiteLLMEmbeddingService:
 
                             if (
                                 status_code == 400
-                                and "input_type" in payload
                             ):
                                 response_text = getattr(getattr(request_error, "response", None), "text", "") or ""
                                 logger.warning(
-                                    f"Embedding batch {batch_number}/{total_batches}: provider returned 400 "
-                                    f"with input_type={payload['input_type']!r}, retrying without input_type. "
+                                    
                                     f"response={response_text}"
                                 )
-                                self._input_type_unsupported = True
-                                pending_text_groups.insert(0, current_group)
                                 requeue_requested = True
                                 break
 

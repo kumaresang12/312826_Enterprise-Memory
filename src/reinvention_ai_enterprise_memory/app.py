@@ -54,8 +54,7 @@ from src.reinvention_ai_enterprise_memory.utils.zip_ingestion import ZipIngestio
 from src.reinvention_ai_enterprise_memory.services.llm_answer_service import LLMAnswerService
 from src.reinvention_ai_enterprise_memory.services.llm_rerank_service import LLMRerankService
 from src.reinvention_ai_enterprise_memory.services.method_one_selection_service import MethodOneSASelectionService
-from src.reinvention_ai_enterprise_memory.services.method_one_filter_service import MethodOneFilterService
-from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_plan, get_selection_guide
+from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_plan
 from src.reinvention_ai_enterprise_memory.services.project_service import (
     ProjectInitRollbackError,
     ProjectInitRuntimeRollbackError,
@@ -1927,37 +1926,7 @@ async def retrieve_documents(
                 user_id=authorization.user_id,
             )
 
-            # Phase relevance filtering — reduces plan to query-relevant
-            # phases and method groups via LLM (RIAI-4107)
-            filter_metadata = None
-            if selected_sa and sa_plan:
-                guide_text = get_selection_guide(selected_sa)
-                if guide_text:
-                    filter_service = MethodOneFilterService()
-                    filter_result = filter_service.run_filter(
-                        query=search_query,
-                        sa_slug=selected_sa,
-                        plan=sa_plan,
-                        guide_text=guide_text,
-                        llm_service=embedding_service,
-                        llm_model=llm_model,
-                    )
-                    sa_plan = filter_result["filtered_plan"]
-                    filter_metadata = filter_result.get("filter_metadata", {})
-                    filter_metadata["filter_applied"] = filter_result["filter_applied"]
-                    filter_metadata["total_steps"] = filter_result["total_steps"]
-                    filter_metadata["filtered_steps"] = filter_result["filtered_steps"]
-                    filter_metadata["latency_ms"] = filter_result["latency_ms"]
-                    logger.info(
-                        "Phase filter (cache hit): %s, %d -> %d steps (%.1f ms)",
-                        "applied" if filter_result["filter_applied"] else "skipped",
-                        filter_result["total_steps"],
-                        filter_result["filtered_steps"],
-                        filter_result["latency_ms"],
-                    )
-                else:
-                    logger.warning("Phase filter: no selection guide for '%s', skipping", selected_sa)
-
+        
             return RetrievalResponse(
                 search_query=request.search_query,
                 chunks=result_chunks,
@@ -2048,24 +2017,6 @@ async def retrieve_documents(
             latency_ms=round(retrieval_timer.elapsed_ms),
             user_id=authorization.user_id,
         )
-        # Phase 1: Exact deduplication — removes chunks with identical normalised
-        # text, keeping the highest-scored duplicate.  Fast (O(n)), always worth running.
-        original_chunk_count = len(initial_chunk_results)
-        logger.info(f"Applying hybrid deduplication to {original_chunk_count} chunks")
-        deduplicator = HybridDeduplicator()
-        initial_chunk_results, dedup_stats = deduplicator.deduplicate(
-            chunks=initial_chunk_results,
-            embeddings=None,  # Embeddings extracted from chunks automatically
-        )
-        total_removed = (
-            dedup_stats.get('exact_duplicates_removed', 0) + 
-            dedup_stats.get('semantic_duplicates_removed', 0)
-        )
-        exact_deduped, exact_stats = ExactDeduplicator.deduplicate(initial_chunk_results)
-        logger.info(
-            "Exact dedup: %d → %d chunks (%d removed)",
-            original_chunk_count, len(exact_deduped), exact_stats.get("exact_duplicates_removed", 0),
-        )
         
         # Apply hybrid deduplication (exact + semantic) to remove duplicate chunks
         original_chunk_count = len(initial_chunk_results)
@@ -2079,11 +2030,7 @@ async def retrieve_documents(
             dedup_stats.get('exact_duplicates_removed', 0) + 
             dedup_stats.get('semantic_duplicates_removed', 0)
         )
-        logger.info(
-            "MMR selection: %d → %d chunks (lambda=%.2f)",
-            len(exact_deduped), len(candidate_pool), mmr_stats.get("mmr_lambda", 0),
-        )
-
+        candidate_pool = initial_chunk_results[:candidate_k]
         await emit_retrieval_deduplication_completed_event(
             tenant_id=tenant_id,
             trace_id=trace_id,
@@ -2094,7 +2041,7 @@ async def retrieve_documents(
             user_id=authorization.user_id,
         )
 
-        dedup_stats = {**exact_stats, **mmr_stats}
+
 
         # Record cache miss with latencies
         metrics_tracker.record_cache_miss(
@@ -2103,7 +2050,7 @@ async def retrieve_documents(
             tenant_id=tenant_id,
         )
 
-        candidate_pool = initial_chunk_results[:candidate_k]
+  
 
         rerank_service = LLMRerankService()
         if rerank_chunks_enabled:
