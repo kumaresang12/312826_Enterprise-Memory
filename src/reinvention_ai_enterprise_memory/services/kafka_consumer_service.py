@@ -185,13 +185,8 @@ class KafkaConsumerService:
         litellm_proxy_url = event.get("litellm_proxy_url")
         litellm_team_id = event.get("litellm_team_id")
         litellm_team_key = event.get("litellm_team_key")
-        embedding_model = event.get("embedding_model")
-        if not embedding_model:
-            raise ValueError(
-                f"Kafka event missing embedding_model for ingestion_id={ingestion_id}, "
-                f"document_id={document_id}. Tenant configuration is incomplete."
-            )
-        chunking_strategy = event.get("chunking_strategy", "recursive")
+        embedding_model = event.get("embedding_model", "cohere.embed-multilingual-v3")
+        chunking_strategy = event.get("chunking_strategy", "paragraph")
         
         # Tenant embedding configuration from event
         embedding_batch_size = event.get("embedding_batch_size")
@@ -199,11 +194,6 @@ class KafkaConsumerService:
         embedding_request_connect_timeout = event.get("embedding_request_connect_timeout")
         embedding_request_read_timeout = event.get("embedding_request_read_timeout")
         embedding_request_timeout_retries = event.get("embedding_request_timeout_retries")
-        # Asymmetric embedding input type (e.g. "search_document") — set by the
-        # ingestion endpoint and threaded through the Kafka event so the consumer
-        # passes it to LiteLLMEmbeddingService.generate_embeddings(). See the
-        # comment in app.py create_ingestion for full explanation.
-        embedding_input_type = event.get("embedding_input_type")
 
         start_time = datetime.utcnow()
 
@@ -378,8 +368,7 @@ class KafkaConsumerService:
             try:
                 embeddings = await asyncio.to_thread(
                     embedding_service.generate_embeddings,
-                    texts=chunk_texts,
-                    input_type=embedding_input_type,
+                    texts=chunk_texts
                 )
             except Exception as embedding_error:
                 await emit_embedding_failed_event(

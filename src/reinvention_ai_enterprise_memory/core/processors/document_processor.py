@@ -142,7 +142,7 @@ class ETLProcessor:
     def process_document(
         file_content: bytes,
         filename: str,
-        chunking_strategy: str = "recursive",
+        chunking_strategy: str = "paragraph",
         chunking_params: Optional[Dict[str, Any]] = None,
         parser_kwargs: Optional[Dict[str, Any]] = None,
     ) -> List[Dict[str, Any]]:

@@ -493,10 +493,10 @@ class IngestionService:
                     f"Tenant {tenant_id} with classification_context {classification_context} not found"
                 )
 
-            # Determine chunking strategy with fallback to 'recursive'
+            # Determine chunking strategy with fallback to 'paragraph'
             chunking_strategy = getattr(tenant_config, "chunking_strategy", None)
             if not chunking_strategy or chunking_strategy.strip() == "":
-                chunking_strategy = "recursive"
+                chunking_strategy = "paragraph"
                 logger.warning(
                     f"No chunking strategy configured for tenant {tenant_id}, classification_context {classification_context}. "
                     f"Falling back to default 'paragraph' strategy. "
@@ -553,11 +553,7 @@ class IngestionService:
             )
 
             chunk_texts = [chunk["chunk_text"] for chunk in chunks]
-            # "search_document" signals asymmetric embedding models to optimise vectors
-            # for retrieval (as opposed to "search_query" used at query time). Models
-            # that don't support this parameter will ignore it — see the retry logic
-            # in LiteLLMEmbeddingService.generate_embeddings().
-            embeddings = embedding_service.generate_embeddings(texts=chunk_texts, input_type="search_document")
+            embeddings = embedding_service.generate_embeddings(texts=chunk_texts)
 
             # Step 3: Add embeddings to chunks (following ReferenceETL pattern)
             for chunk, embedding in zip(chunks, embeddings):

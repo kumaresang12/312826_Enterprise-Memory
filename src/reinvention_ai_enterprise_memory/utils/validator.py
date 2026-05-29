@@ -625,7 +625,7 @@ class InputValidator:
             HTTPException: If validation fails
         """
         if not strategy:
-            return "recursive"  # Default value
+            return "paragraph"  # Default value
 
         valid_strategies = [
             "paragraph",

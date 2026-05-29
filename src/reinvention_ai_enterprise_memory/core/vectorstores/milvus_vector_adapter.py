@@ -274,18 +274,11 @@ class MilvusVectorAdapter(VectorStoreAdapter):
                 if source_id
                 else f"Embeddings for {tenant_id} {classification_context} {language}"
             )
-            collection_ok = self.milvus.create_collection(
+            self.milvus.create_collection(
                 collection_name=collection_name,
-                dimension=embedding_dimension,
+                dimension=1024,
                 description=description,
             )
-            if not collection_ok:
-                logger.error(
-                    "Collection creation/validation failed for %s (dim=%d) — aborting ingestion",
-                    collection_name,
-                    embedding_dimension,
-                )
-                return False
 
             logger.info(f"Storing {len(chunks)} embeddings in collection: {collection_name}")
 
@@ -559,12 +552,7 @@ class MilvusVectorAdapter(VectorStoreAdapter):
             return filtered_results
 
         except Exception as e:
-            logger.error(
-                "[MILVUS_ERROR] Error in search_similar_chunks — returning empty result set. "
-                "Check Milvus connectivity. Error: %s",
-                e,
-                exc_info=True,
-            )
+            logger.error(f"Error in search_similar_chunks: {e!s}", exc_info=True)
             return []
 
     def mark_previous_chunks_old(

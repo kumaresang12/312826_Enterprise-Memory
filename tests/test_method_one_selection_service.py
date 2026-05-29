@@ -100,10 +100,10 @@ def test_build_user_prompt_includes_ranked_candidates_and_rules(monkeypatch) -> 
     )
 
     assert valid_slugs == ["cloud-migration", "sap-modernization"]
-    assert "## Client Request" in prompt
-    assert "## Candidates" in prompt
-    assert "### Candidate 1 (rank 1): cloud-migration" in prompt
-    assert "### Candidate 2 (rank 2): sap-modernization" in prompt
+    assert "## Ranked Candidates" in prompt
+    assert "1. cloud-migration (similarity=91.00%)" in prompt
+    assert "## Selection Rules" in prompt
+    assert "Prefer the candidate that best matches requested outcome and scope." in prompt
 
 
 def test_retrieval_response_contract_keeps_method_one_fields() -> None:
@@ -114,7 +114,7 @@ def test_retrieval_response_contract_keeps_method_one_fields() -> None:
         chunks=[],
         llm_response=None,
         selected_sa="cloud-migration",
-        sa_plan=[{"phases": ["Phase 1: Assess"], "stepNumber": 1, "stepName": "Discover", "stepDescription": "...", "methodGroup": "Discovery"}],
+        sa_plan=[{"phase": "Assess", "stepNumber": 1, "stepName": "Discover", "stepDescription": "..."}],
         metadata={"method_one_retrieval": True},
     )
 
@@ -144,29 +144,3 @@ def test_generate_cache_key_changes_when_similarity_threshold_changes() -> None:
     assert key_low != key_high
     assert "thr:15" in key_low
     assert "thr:25" in key_high
-
-
-def test_generate_cache_key_changes_when_embedding_model_changes() -> None:
-    """Cache keys should differ when only the embedding model differs."""
-    base_args = {
-        "tenant_id": "tenant-1",
-        "classification_context": "general",
-        "language": "en",
-        "query": "How do I migrate SAP workloads?",
-        "retrieval_method": "semantic",
-        "top_k": 10,
-    }
-
-    key_cohere = QueryNormalizer.generate_cache_key(
-        **base_args, embedding_model="cohere.embed-multilingual-v3"
-    )
-    key_openai = QueryNormalizer.generate_cache_key(
-        **base_args, embedding_model="text-embedding-3-large"
-    )
-    key_none = QueryNormalizer.generate_cache_key(**base_args)
-
-    assert key_cohere != key_openai
-    assert key_cohere != key_none
-    assert "model:cohere.embed-multilingual-v3" in key_cohere
-    assert "model:text-embedding-3-large" in key_openai
-    assert "model:" not in key_none

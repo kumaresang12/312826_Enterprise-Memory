@@ -23,53 +23,13 @@ logger = logging.getLogger(__name__)
 
 METHOD_ONE_CANDIDATE_LIMIT = 5
 
-# Phase 2 SA selection prompt — based on the RIAI-4564 spike's
-# IMPROVED_SYSTEM_PROMPT which achieved 91.2% Phase 2 accuracy
-# (up from 82% with the original single-sentence prompt).
-SYSTEM_PROMPT = """\
-You select which Accenture Standard Approach (SA) best matches a client request.
-
-## How to decide
-
-1. Identify the primary domain the client describes (e.g., applications,
-   infrastructure, operations, data, security, ERP platform, custom software, etc.).
-2. Match domain-specific terms in the request to each candidate's description
-   and method inventory.
-3. When candidates overlap (e.g., multiple managed services SAs), use these
-   discriminators:
-   - "application", "app portfolio", "app maintenance" -> Application Managed Services
-   - "infrastructure", "cloud", "network", "data center" -> Infrastructure Managed Services
-   - "operations", "customer service", "back-office", "process optimization"
-     -> Operations Managed Services
-   - "unified", "multi-tower", "cross-functional", "single governance"
-     -> Unified Approach Managed Services
-   - "rehost", "lift and shift", "without code changes" -> Rehosting variant
-   - "replatform", "cloud-native", "modernize architecture" -> Replatforming variant
-4. If the request is genuinely ambiguous between two candidates and no
-   discriminating detail exists, prefer the candidate ranked higher by
-   retrieval score.
-
-## Examples
-
-Request: "We need to manage and monitor our cloud servers, network devices,
-and data center operations"
-Candidates: application-managed-services, infrastructure-managed-services,
-operations-managed-services
-Answer: infrastructure-managed-services
-Reasoning: "cloud servers", "network devices", "data center" are infrastructure
-domain terms, not application or business operations terms.
-
-Request: "We want to migrate our legacy Java applications to AWS without
-changing the code"
-Candidates: application-migration-modernization-rehosting,
-application-migration-modernization-replatforming
-Answer: application-migration-modernization-rehosting
-Reasoning: "without changing the code" means rehosting (lift-and-shift), not
-replatforming (which involves architecture changes).
-
-## Response format
-
-Think step by step. On the FINAL line, write ONLY the slug or "none"."""
+SYSTEM_PROMPT = (
+    "You are a methodology expert selecting the best Standard Approach (SA). "
+    "Disambiguate carefully when candidates seem similar by prioritizing direct alignment "
+    "to the client request scope, deliverable intent, and constraints. "
+    "Only choose from the provided candidates. If none is a strong fit, return \"none\". "
+    "Output format is strict: return ONLY a single slug or \"none\"."
+)
 
 
 class MethodOneSASelectionService:
@@ -102,16 +62,18 @@ class MethodOneSASelectionService:
         """
         sections = []
         valid_slugs = []
-        for index, (slug, score) in enumerate(ranked_candidates, start=1):
+        ranked_listing = []
+        included_index = 0
+        for slug, score in ranked_candidates:
             summary = get_sa_summary(slug)
             if not summary:
                 logger.warning("No Method One summary for slug '%s' — skipping", slug)
                 continue
-            # Scores are deliberately omitted from the prompt to avoid biasing
-            # the LLM toward higher-scored candidates. The candidates are already
-            # presented in rank order; rule 4 in the system prompt tells the LLM
-            # to prefer higher-ranked candidates only when genuinely ambiguous.
-            sections.append(f"### Candidate {index} (rank {index}): {slug}\n{summary}")
+            included_index += 1
+            ranked_listing.append(f"{included_index}. {slug} (similarity={score:.2f}%)")
+            sections.append(
+                f"### Candidate {included_index}: {slug}\nSimilarity: {score:.2f}%\nSummary: {summary}"
+            )
             valid_slugs.append(slug)
 
         if not valid_slugs:
@@ -119,51 +81,45 @@ class MethodOneSASelectionService:
 
         prompt = (
             f"## Client Request\n{query}\n\n"
-            "## Candidates\n"
+            "## Ranked Candidates\n"
+            + "\n".join(ranked_listing)
+            + "\n\n"
+            + "## Candidate Summaries\n"
             + "\n\n".join(sections)
+            + "\n\n"
+            + "## Selection Rules\n"
+            + "1. Choose exactly one slug from the ranked candidates if it is a clear fit.\n"
+            + "2. Prefer the candidate that best matches requested outcome and scope.\n"
+            + "3. If no candidate is sufficiently aligned, reply with none.\n"
+            + "4. Do not explain. Return ONLY the slug or none."
         )
         return prompt, valid_slugs
 
     @staticmethod
     def _parse_llm_response(raw: str, valid_slugs: list[str]) -> str | None:
-        """Parse LLM response into a valid slug or None.
-
-        The CoT prompt asks the LLM to think step by step and write ONLY
-        the slug (or "none") on the final line.  The parser therefore
-        extracts the last non-empty line and checks it against valid
-        slugs.  Fallback patterns handle cases where the LLM deviates
-        from the expected format.
-        """
+        """Parse LLM response into a valid slug or None."""
         if not raw:
             return None
 
         valid_slug_set = set(valid_slugs)
 
-        # Primary strategy: the final non-empty line is the answer.
-        # This matches the spike's IMPROVED_SYSTEM_PROMPT response
-        # format ("On the FINAL line, write ONLY the slug or none").
-        lines = [ln.strip() for ln in raw.strip().splitlines() if ln.strip()]
-        candidate_line = lines[-1] if lines else raw
+        cleaned = raw.strip().strip("`").strip('"').strip("'").strip()
+        lowered = cleaned.lower()
 
-        cleaned = candidate_line.strip().strip("`").strip('"').strip("'").lower()
-        if cleaned in {"none", "no match", "no suitable match", "no suitable candidate"}:
+        if lowered in {"none", "no match", "no suitable match", "no suitable candidate"}:
             return None
-        if cleaned in valid_slug_set:
-            return cleaned
 
-        # Fallback: explicit label patterns in case the LLM used a
-        # prefix like "selected_sa: ..." or "answer: ..." instead of
-        # a bare slug on the final line.
-        lowered = raw.strip().lower()
+        if lowered in valid_slug_set:
+            return lowered
+
+        # Prefer explicit decision labels when the model adds explanation text.
         for pattern in MethodOneSASelectionService._SLUG_LABEL_PATTERNS:
             for match in re.finditer(pattern, lowered):
                 candidate = match.group(1)
                 if candidate in valid_slug_set:
                     return candidate
 
-        # Last resort: word-boundary slug matches anywhere in the text.
-        # Take the last match — in CoT reasoning, the conclusion comes
-        # after the comparison of candidates.
+        # Fallback to safe boundary matches in verbose/multiline output.
         matched_slugs: list[tuple[int, str]] = []
         for slug in valid_slugs:
             match = re.search(rf"(?<![a-z0-9_-]){re.escape(slug)}(?![a-z0-9_-])", lowered)
@@ -178,10 +134,10 @@ class MethodOneSASelectionService:
 
         if matched_slugs:
             matched_slugs.sort(key=lambda item: item[0])
-            logger.warning("LLM returned multiple candidate slugs; selecting last mention: %s", raw[-200:])
-            return matched_slugs[-1][1]
+            logger.warning("LLM returned multiple candidate slugs; selecting first mention: %s", cleaned)
+            return matched_slugs[0][1]
 
-        logger.warning("LLM returned unrecognised slug: %r (candidates: %s)", raw[-200:], valid_slugs)
+        logger.warning("LLM returned unrecognised slug: %r (candidates: %s)", raw, valid_slugs)
         return None
 
     def select_sa(
@@ -216,11 +172,6 @@ class MethodOneSASelectionService:
         if not valid_slugs:
             return None
 
-        # System and user content are combined into a single user message
-        # rather than using separate system/user roles. LiteLLM has known
-        # issues with system messages being dropped or mishandled for some
-        # providers (e.g. GitHub #7803 for Claude). The single-message
-        # approach is reliable across all providers.
         full_prompt = f"{SYSTEM_PROMPT}\n\n{user_prompt}"
 
         try:

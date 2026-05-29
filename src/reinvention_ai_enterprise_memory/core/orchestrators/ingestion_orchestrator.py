@@ -235,7 +235,7 @@ class IngestionOrchestrator:
         tenant_id: str,
         classification_context: str,
         language: str,
-        chunking_strategy: str = "recursive",
+        chunking_strategy: str = "paragraph",
     ) -> dict[str, Any]:
         """
         Step 4: Process document synchronously (can be called by Kafka consumer or directly)
@@ -266,8 +266,7 @@ class IngestionOrchestrator:
             # Generate embeddings for each chunk
             embeddings_data = []
             for chunk_idx, chunk_text in enumerate(chunks):
-                # "search_document" for asymmetric embedding — see LiteLLMEmbeddingService.generate_embeddings()
-                embedding = self.embedding_service.generate_embedding(chunk_text, input_type="search_document")
+                embedding = self.embedding_service.generate_embedding(chunk_text)
 
                 embeddings_data.append(
                     {

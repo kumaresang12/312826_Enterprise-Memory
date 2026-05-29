@@ -1,532 +1,576 @@
 [
   {
-    "stepDescription": "This method provides an approach for understanding and capturing clients\u2019 expectations. Client expectations are relationship-driven, and they outline a shared vision for how Accenture will partner with clients to achieve their business objectives.",
+    "stepDescription": "This method provides an approach for understanding and capturing clients’ expectations. Client expectations are relationship-driven, and they outline a shared vision for how Accenture will partner with clients to achieve their business objectives.",
     "stepName": "Capture Client Expectations",
     "methodGroup": "Discovery",
-    "stepNumber": 1,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 1
   },
   {
     "stepDescription": "This method captures, documents, and validates engagement requirements, assessing them against the engagement scope, contractual obligations and solution feasibility. This method facilitates stakeholder collaboration to define detailed requirements that serve as the foundation for implementation, quality assurance processes, and acceptance criteria.",
     "stepName": "Define Requirements",
     "methodGroup": "Discovery",
-    "stepNumber": 2,
-    "phases": [
-      "Phase 1: Discover & Envision",
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 2
   },
   {
     "stepDescription": "Define Architecture Blueprint describes a systematic approach used to conceptualize, design, and document the architecture blueprint of a solution within a software development engagement. This method is integral to ensuring that the solution aligns with business goals, adheres to technical requirements, and can be effectively implemented and transitioned into operational use.",
     "stepName": "Define Architecture Blueprint",
     "methodGroup": "Blueprint",
-    "stepNumber": 3,
-    "phases": [
-      "Phase 1: Discover & Envision",
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 3
   },
   {
     "stepDescription": "The Define Engagement Scope method defines and documents the specific boundaries, deliverables, constraints and objectives of an engagement. Note: This method is not yet available in Method One.",
     "stepName": "Define Engagement Scope",
     "methodGroup": "Engagement Definition",
-    "stepNumber": 4,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 4
   },
   {
     "stepDescription": "The Define Engagement Solution method defines the solution of an engagement and all its necessary components. Note: This method is not yet available in Method One.",
     "stepName": "Define Engagement Solution",
     "methodGroup": "Engagement Definition",
-    "stepNumber": 5,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 5
   },
   {
-    "stepDescription": "Negotiate Commercial Agreement is a method that focuses on establishing and formalizing the commercial terms of an engagement. It allows for alignment between the client\u2019s expectations and the company\u2019s operational and financial capabilities, addressing elements such as pricing models, value propositions, and contractual obligations.",
+    "stepDescription": "Negotiate Commercial Agreement is a method that focuses on establishing and formalizing the commercial terms of an engagement. It allows for alignment between the client’s expectations and the company’s operational and financial capabilities, addressing elements such as pricing models, value propositions, and contractual obligations.",
     "stepName": "Negotiate Commercial Agreement",
     "methodGroup": "Engagement Definition",
-    "stepNumber": 6,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 6
   },
   {
     "stepDescription": "The Plan People Transition method outlines the activities, considerations and best practices to plan the transition of client or incumbent employees in an outsourcing, Joint Venture (JV), Build-Operate-Transfer (BOT) or Client Captive (CV) as defined in the People Transition Solution. Based on the solution defined, a detailed planning will be performed jointly with the client in preparation to implement the actual people transition which includes definition of specific activities, roles and responsibilities, and communications strategy.",
     "stepName": "Plan People Transition",
     "methodGroup": "Managed Services Mobilization (Start Up)",
-    "stepNumber": 7,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 7
   },
   {
     "stepDescription": "This method outlines quality standards, processes, practices, and guidelines to enable delivery performance through the implementation of quality management activities (quality planning, control, assurance, and improvement). It establishes processes to verify the gaps in deliverables through engagement level control activities (e.",
     "stepName": "Plan Quality Management",
     "methodGroup": "Quality & Success Management",
-    "stepNumber": 8,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 8
   },
   {
     "stepDescription": "This method establishes governance for implementation and execution of Quality Management Plan. It provides a structure to identify quality improvements, verify the effectiveness of delivery processes and practices implementation through quality assurance activities and reviews (e.",
     "stepName": "Govern Quality Management",
     "methodGroup": "Quality & Success Management",
-    "stepNumber": 9,
-    "phases": [
-      "Phase 1: Discover & Envision",
-      "Phase 2: Design & Implement",
-      "Phase 3: Run & Evolve"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 9
   },
   {
-    "stepDescription": "Client Success is Accenture\u2019s approach to client-centricity by prioritizing client value and experience in all interactions, from everyday conversations to deliverables. When clients recognize the 360\u00b0 Value created through Accenture\u2019s partnership and enjoy the collaborative experience, clients are more likely to maintain a long-term relationship with Accenture.",
+    "stepDescription": "Client Success is Accenture’s approach to client-centricity by prioritizing client value and experience in all interactions, from everyday conversations to deliverables. When clients recognize the 360° Value created through Accenture’s partnership and enjoy the collaborative experience, clients are more likely to maintain a long-term relationship with Accenture.",
     "stepName": "Plan Client Success",
     "methodGroup": "Quality & Success Management",
-    "stepNumber": 10,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 10
   },
   {
-    "stepDescription": "Client Success is Accenture\u2019s approach to client-centricity by prioritizing client value and experience in all interactions, from everyday conversations to deliverables. When clients recognize the 360\u00b0 value created through Accenture\u2019s partnership and enjoy the collaborative experience, clients are more likely to maintain a long-term relationship with Accenture.",
+    "stepDescription": "Client Success is Accenture’s approach to client-centricity by prioritizing client value and experience in all interactions, from everyday conversations to deliverables. When clients recognize the 360° value created through Accenture’s partnership and enjoy the collaborative experience, clients are more likely to maintain a long-term relationship with Accenture.",
     "stepName": "Govern Client Success",
     "methodGroup": "Quality & Success Management",
-    "stepNumber": 11,
-    "phases": [
-      "Phase 1: Discover & Envision",
-      "Phase 2: Design & Implement",
-      "Phase 3: Run & Evolve"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 11
   },
   {
-    "stepDescription": "This method measures and tracks the value delivered by an engagement. It first establishes a framework to measure the realized value based on the engagement\u2019s vision, initial value case, and realization roadmap.",
+    "stepDescription": "This method measures and tracks the value delivered by an engagement. It first establishes a framework to measure the realized value based on the engagement’s vision, initial value case, and realization roadmap.",
     "stepName": "Measure Value Realization",
     "methodGroup": "Engagement Management",
-    "stepNumber": 12,
-    "phases": [
-      "Phase 1: Discover & Envision",
-      "Phase 2: Design & Implement",
-      "Phase 3: Run & Evolve"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 12
   },
   {
     "stepDescription": "This method defines the processes, roles, responsibilities and tools for directing an engagement. It sets governance principles to run an engagement sustainably, based on expectations and split of responsibilities and ownership between the parties (like Accenture, client and the ecosystem partner or supplier) involved.",
     "stepName": "Define Integrated Delivery Governance",
     "methodGroup": "Engagement Management",
-    "stepNumber": 13,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 13
   },
   {
     "stepDescription": "This method implements and drives the governance model and engagement management with engagement team and stakeholders. It guides how to track and assess the engagement status and wellbeing of the team, creates reports covering metrics, milestones, progress, and achievements.",
     "stepName": "Direct Engagement",
     "methodGroup": "Engagement Management",
-    "stepNumber": 14,
-    "phases": [
-      "Phase 1: Discover & Envision",
-      "Phase 2: Design & Implement",
-      "Phase 3: Run & Evolve"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 14
   },
   {
     "stepDescription": "This method describes the processes, roles and responsibilities for managing the financial aspects of an engagement. It produces the financial controls for the engagement, defines how the costs and revenues will be estimated, budgeted, baselined, monitored, and controlled throughout an engagement lifecycle.",
     "stepName": "Define Engagement Financial Management",
     "methodGroup": "Engagement Management",
-    "stepNumber": 15,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 15
   },
   {
     "stepDescription": "This method manages and oversees the financial aspects of an engagement. It involves implementing planned financial controls, monitoring expenses, managing the invoicing cycle and reporting on financial metrics to align with budgetary goals.",
     "stepName": "Govern Engagement Financials",
     "methodGroup": "Engagement Management",
-    "stepNumber": 16,
-    "phases": [
-      "Phase 1: Discover & Envision",
-      "Phase 2: Design & Implement",
-      "Phase 3: Run & Evolve"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 16
   },
   {
     "stepDescription": "This method creates the management plans that document how the engagement scope and work are managed and controlled, including processes, responsibilities, actions, and documentation throughout the engagement lifecycle.",
     "stepName": "Define Engagement Scope & Work Management",
     "methodGroup": "Engagement Management",
-    "stepNumber": 17,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 17
   },
   {
     "stepDescription": "Governing, monitoring, and tracking the engagement scope and work involves systematic processes and tools to keep the engagement on track, aligned with its goals, and consistently delivering desired results. Managing scope and work directly influences the balance among the engagement's triple constraints, meeting goals within stipulated timelines and budgets.",
     "stepName": "Govern Engagement Scope & Work",
     "methodGroup": "Engagement Management",
-    "stepNumber": 18,
-    "phases": [
-      "Phase 1: Discover & Envision",
-      "Phase 2: Design & Implement",
-      "Phase 3: Run & Evolve"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 18
   },
   {
     "stepDescription": "This method provides guidelines for defining a management plan covering the approach and processes for managing release(s) and their dependencies in an engagement.",
     "stepName": "Define Release Management",
     "methodGroup": "Engagement Management",
-    "stepNumber": 19,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 19
   },
   {
     "stepDescription": "This method lists the practices required to follow the roadmap for releases through the work activities and artefacts. It validates the release readiness by monitoring progress on release acceptance criteria.",
     "stepName": "Govern Releases",
     "methodGroup": "Engagement Management",
-    "stepNumber": 20,
-    "phases": [
-      "Phase 1: Discover & Envision",
-      "Phase 2: Design & Implement",
-      "Phase 3: Run & Evolve"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 20
   },
   {
     "stepDescription": "This method establishes management plans for managing risks, issues, actions, defects, assumptions, and decisions in an engagement. These deliverables provide the approach and processes to effectively handle risks, address issues, drive actions, resolve defects and arbitrate decisions and assumptions.",
     "stepName": "Define Risks, Issues, Actions, Decisions, Assumptions & Defects Management",
     "methodGroup": "Engagement Management",
-    "stepNumber": 21,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 21
   },
   {
     "stepDescription": "This method describes the process and the deliverables required to monitor and track risks, issues, and defects, as well as the process to validate decisions, actions and assumptions. This method will create various logs, as work management data to generate a summary report.",
     "stepName": "Govern Risks, Issues, Actions, Decisions, Assumptions & Defects",
     "methodGroup": "Engagement Management",
-    "stepNumber": 22,
-    "phases": [
-      "Phase 1: Discover & Envision",
-      "Phase 2: Design & Implement",
-      "Phase 3: Run & Evolve"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 22
   },
   {
-    "stepDescription": "This method explains the strategy for managing the engagement\u2019s talent demand, including role fulfillment, onboarding, and offboarding throughout the engagement lifecycle. It provides a systematic approach, principles, and procedures to manage and control talent operations against demand, covering the onboarding or offboarding process and overseeing the orientation materials for selected talent.",
+    "stepDescription": "This method explains the strategy for managing the engagement’s talent demand, including role fulfillment, onboarding, and offboarding throughout the engagement lifecycle. It provides a systematic approach, principles, and procedures to manage and control talent operations against demand, covering the onboarding or offboarding process and overseeing the orientation materials for selected talent.",
     "stepName": "Define Talent Demand & Fulfillment Management",
     "methodGroup": "Engagement Management",
-    "stepNumber": 23,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 23
   },
   {
     "stepDescription": "This method manages and controls talent demands, their fulfillment, rigor in onboarding and offboarding, and reporting at defined frequency. It maintains a forecast of the talent demand, along with the engagement talent roster, and combines them to allocate talents to the corresponding roles.",
     "stepName": "Govern Talent Demand & Fulfillment Management",
     "methodGroup": "Engagement Management",
-    "stepNumber": 24,
-    "phases": [
-      "Phase 1: Discover & Envision",
-      "Phase 2: Design & Implement",
-      "Phase 3: Run & Evolve"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 24
   },
   {
-    "stepDescription": "The Define Work Environment, Connectivity & Access method details the steps to create the work environment and connectivity plan for the new team\u2019s delivery unit. It describes the responsibilities of Accenture and the client in implementing the work environment, office facilities, user provisioning, system access, communications equipment and other work environment technologies to deliver services.",
+    "stepDescription": "The Define Work Environment, Connectivity & Access method details the steps to create the work environment and connectivity plan for the new team’s delivery unit. It describes the responsibilities of Accenture and the client in implementing the work environment, office facilities, user provisioning, system access, communications equipment and other work environment technologies to deliver services.",
     "stepName": "Define Work Environment, Connectivity & Access",
     "methodGroup": "Engagement Management",
-    "stepNumber": 25,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 25
   },
   {
     "stepDescription": "The Establish Work Environment, Connectivity & Access method includes detailed steps to follow when setting up the work environment, network connectivity, procurement process and user access. It outlines the steps to implement the work environment technology solutions, integrating technology and facilities, managing asset and establishing a technology-led operating model.",
     "stepName": "Establish Work Environment, Connectivity & Access",
     "methodGroup": "Engagement Management",
-    "stepNumber": 26,
-    "phases": [
-      "Phase 1: Discover & Envision",
-      "Phase 2: Design & Implement",
-      "Phase 3: Run & Evolve"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 26
   },
   {
-    "stepDescription": "Deploy Engagement Management Tools establishes the tooling landscape for an engagement from definition and setup to training which were previously solutioned. It may include tools related to various phases like work management tools, design tools, testing tools, development tools, configuration management tools, and more, with exclusion of the tool\u2019s instances included in the technology environments.",
+    "stepDescription": "Deploy Engagement Management Tools establishes the tooling landscape for an engagement from definition and setup to training which were previously solutioned. It may include tools related to various phases like work management tools, design tools, testing tools, development tools, configuration management tools, and more, with exclusion of the tool’s instances included in the technology environments.",
     "stepName": "Deploy Engagement Management Tools",
     "methodGroup": "Engagement Management",
-    "stepNumber": 27,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 27
   },
   {
     "stepDescription": "The Support Engagement Management Tools method encompasses the monitoring, maintenance, evolution, and support of the engagement management tools, as described in the Work Environment Management Plan. It includes the Engagement Tools Operations Results deliverable, which communicates the value of the tooling and management, acts as a means of escalation, and improves tooling to speed up delivery and reduce program costs.",
     "stepName": "Support Engagement Management Tools",
     "methodGroup": "Engagement Management",
-    "stepNumber": 28,
-    "phases": [
-      "Phase 1: Discover & Envision",
-      "Phase 2: Design & Implement",
-      "Phase 3: Run & Evolve"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 28
   },
   {
     "stepDescription": "This method establishes an approach to identify and define relationships with ecosystem partners and suppliers to achieve business objectives. It involves defining roles, responsibilities, collaboration mechanisms, adherence to legal and regulatory compliance, performance alignment to create value.",
     "stepName": "Define Ecosystem Partner & Supplier Management",
     "methodGroup": "Engagement Management",
-    "stepNumber": 29,
-    "phases": [
-      "Phase 1: Discover & Envision"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 29
   },
   {
     "stepDescription": "This method governs ecosystem partners, vendors and suppliers throughout an engagement. It involves creating and maintaining an inventory of all goods and services to be procured from ecosystem partners and suppliers, as well as for procured assets management.",
     "stepName": "Govern Ecosystem Partner & Supplier Relationships",
     "methodGroup": "Engagement Management",
-    "stepNumber": 30,
-    "phases": [
-      "Phase 1: Discover & Envision",
-      "Phase 2: Design & Implement",
-      "Phase 3: Run & Evolve"
-    ]
+    "phase": "Phase 1: Discover & Envision",
+    "stepNumber": 30
+  },
+  {
+    "stepDescription": "This method captures, documents, and validates engagement requirements, assessing them against the engagement scope, contractual obligations and solution feasibility. This method facilitates stakeholder collaboration to define detailed requirements that serve as the foundation for implementation, quality assurance processes, and acceptance criteria.",
+    "stepName": "Define Requirements",
+    "methodGroup": "Discovery",
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 31
+  },
+  {
+    "stepDescription": "Define Architecture Blueprint describes a systematic approach used to conceptualize, design, and document the architecture blueprint of a solution within a software development engagement. This method is integral to ensuring that the solution aligns with business goals, adheres to technical requirements, and can be effectively implemented and transitioned into operational use.",
+    "stepName": "Define Architecture Blueprint",
+    "methodGroup": "Blueprint",
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 32
   },
   {
     "stepDescription": "This method describes the process and the deliverables required to design software, hardware and networking components needed to develop, support and operate the application and aims at providing designs for the infrastructure, the development, test and execution environments, and to define the data, integration, security and operations architecture for the underlying architecture that the application will be built and operated on, regardless of where it is deployed and operated (on-prem, cloud or hybrid). It creates the design documents for the architecture of the entire solution covering infrastructure, platform, development, operations, integration, data, security and application architecture.",
     "stepName": "Design Architecture for Oracle",
     "methodGroup": "Design",
-    "stepNumber": 31,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 33
   },
   {
     "stepDescription": "Design & Model Business Processes is the detailing and designing of the business processes in the end-state solution. It is intended to be a long-lasting document beyond the usage within the project.",
     "stepName": "Design & Model Business Processes",
     "methodGroup": "Design",
-    "stepNumber": 32,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 34
   },
   {
     "stepDescription": "The Design Application method produces the low-level design for all the components making up the application and the Physical Data Model for its data persistence. While the Application Architecture Design document produced by the Design Architecture method provides an high-level view of the structure of the application as well as its interaction with the platform, the infrastructure and the data architecture layers, the Design Application method creates a lower level of design documents for all the components that constitute the application, specifying in greater details how the functional behavior of the application should be implemented, providing detailed guidance to the development team responsible for the building as part of the Build, Fix, Unit & Assembly Test Components method.",
     "stepName": "Design Application",
     "methodGroup": "Design",
-    "stepNumber": 33,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 35
   },
   {
     "stepDescription": "The purpose of the method is to provision, build and configure a specific technology environment for the project and install the tools for that technology environment. The technology environment will then be used by other methods to build or deploy the application and will be supported by the team performing the Maintain Technology Environments & Tools method.",
     "stepName": "Establish Technology Environments & Tools",
     "methodGroup": "Build & Configuration",
-    "stepNumber": 34,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 36
   },
   {
-    "stepDescription": "The Configure Packaged Software method describes the process of performing the configuration choices, the configuration of the packaged software and its documentation. These steps are relying on the business process design conducted during client\u2019s workshops and captured in the Process Design.",
+    "stepDescription": "The Configure Packaged Software method describes the process of performing the configuration choices, the configuration of the packaged software and its documentation. These steps are relying on the business process design conducted during client’s workshops and captured in the Process Design.",
     "stepName": "Configure Packaged Software",
     "methodGroup": "Build & Configuration",
-    "stepNumber": 35,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 37
   },
   {
     "stepDescription": "Build, Fix, Unit, & Assembly Test Components details the processes used in software development to build and test individual components, integrate components and validate that they function as expected prior to creating a release package and moving the assembled components to another technology environment for testing. The same processes are used for the initial deployment to then incrementally add functionality from an MVP release and fix associated functionality after defects are identified.",
     "stepName": "Build, Fix, Unit & Assembly Test Components",
     "methodGroup": "Build & Configuration",
-    "stepNumber": 36,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 38
   },
   {
     "stepDescription": "This method reviews and refines high-level testing expectations to define and document the precise scope of testing, along with needed testing types and test phases. The method produces the testing strategy, and the operational guide of testing activities, for an engagement.",
     "stepName": "Plan Testing",
     "methodGroup": "Quality Engineering",
-    "stepNumber": 37,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 39
   },
   {
-    "stepDescription": "Functional testing is the practice of validating a system\u2019s functional behavior against its functional requirements. This method produces the necessary input to the functional tests, runs the tests, and produces the deliverables that document the functional test results.",
+    "stepDescription": "Functional testing is the practice of validating a system’s functional behavior against its functional requirements. This method produces the necessary input to the functional tests, runs the tests, and produces the deliverables that document the functional test results.",
     "stepName": "Prepare & Execute Functional Testing",
     "methodGroup": "Quality Engineering",
-    "stepNumber": 38,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 40
   },
   {
     "stepDescription": "Technology testing, or non-functional testing, is a type of software testing that focuses on verifying the non-functional aspects of a product. There are several categories of technology testing:Operability testing: this validates that the product conforms to its operability requirements, such as its ability to be installed, monitored, maintained, updated, and eventually decommissioned.",
     "stepName": "Prepare & Execute Technology Testing",
     "methodGroup": "Quality Engineering",
-    "stepNumber": 39,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 41
   },
   {
     "stepDescription": "This method is necessary when developing an application or environment for clients. This method helps the project team to validate that they have developed a secure and robust application or environment that will limit the risk of exposing clients or their customers' information to non-authorized third parties.",
     "stepName": "Prepare & Execute Security Testing",
     "methodGroup": "Quality Engineering",
-    "stepNumber": 40,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 42
   },
   {
     "stepDescription": "This method covers the preparation and execution of testing activities for a product or service for business and IT users. Acceptance testing normally occurs after completing the development of the product or service.",
     "stepName": "Prepare & Execute Acceptance Testing",
     "methodGroup": "Quality Engineering",
-    "stepNumber": 41,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 43
   },
   {
     "stepDescription": "The Plan Data Migration method defines the process and steps for data transfer between systems, including data cleansing, transformation, testing, validation, and post-migration activities. This method: Provides updates to the Data Migration Approach to provide further detail on the overall strategy for the data migration.",
     "stepName": "Plan Data Migration",
     "methodGroup": "Data Migration",
-    "stepNumber": 42,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 44
   },
   {
     "stepDescription": "The Design & Build Data Migration Processes & Components method documents the structured data transfer between systems, identifying data sources, designing transformations, and validating migrated data. It includes mapping, design, and the components and scripts for executing the data conversion and migration activities.",
     "stepName": "Design & Build Data Migration Processes & Components",
     "methodGroup": "Data Migration",
-    "stepNumber": 43,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 45
   },
   {
     "stepDescription": "The Test Data Migration method describes the processes to test data migration runs and confirm data is transferred correctly from one system to another without any errors or loss of data. Data migration rehearsals are one type of test data migration.",
     "stepName": "Test Data Migration",
     "methodGroup": "Data Migration",
-    "stepNumber": 44,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 46
   },
   {
     "stepDescription": "This method describes the activities to migrate data for various purposes, like application go-live releases or transition from legacy environments, or obfuscating sensitive information and executing the tested Data Migration Plan, following the engagement delivery approach and Data Migration Plan, whether the approach is major load based or uses iterative data migrations (mini-migrations). This method can also migrate data to controlled application environments for User Acceptance Testing, Performance Testing, and similar efforts.",
     "stepName": "Execute Data Migration",
     "methodGroup": "Data Migration",
-    "stepNumber": 45,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 47
   },
   {
-    "stepDescription": "This method covers thorough preparations and coordination for the deployment (go-live) of a software application or system, plans for introducing the recipient organization\u2019s IT operations and business users to the new service (service introduction), and the preparation for the period of high alertness typically occurring within the first few weeks after the go-live date (hypercare). Go-Live marks the point at which the new software becomes operational and is utilized in a live, real-world setting.",
+    "stepDescription": "This method covers thorough preparations and coordination for the deployment (go-live) of a software application or system, plans for introducing the recipient organization’s IT operations and business users to the new service (service introduction), and the preparation for the period of high alertness typically occurring within the first few weeks after the go-live date (hypercare). Go-Live marks the point at which the new software becomes operational and is utilized in a live, real-world setting.",
     "stepName": "Plan Go-Live & Hypercare",
     "methodGroup": "Go-Live Management",
-    "stepNumber": 46,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 48
   },
   {
     "stepDescription": "This method is the process of deploying software to the live environment before making it accessible to users. It also includes testing to ensure everything works as expected.",
     "stepName": "Prepare & Execute Technical Go-Live",
     "methodGroup": "Go-Live Management",
-    "stepNumber": 47,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 49
   },
   {
     "stepDescription": "This method describes the process of enabling the new system for business users. While Prepare & Execute Technical Go-Live confirms that the system is available in the live environment, the business go-live focuses on the broader organizational and operational aspects of a new solution becoming operational.",
     "stepName": "Prepare & Execute Business Go-Live",
     "methodGroup": "Go-Live Management",
-    "stepNumber": 48,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 50
   },
   {
     "stepDescription": "Introduce Service to Client is a method that prepares the client's IT operations team to support a new product or service. It executes the IT Operations Service Introduction Plan that was created by Plan Go-Live & Hypercare and documents the results.",
     "stepName": "Introduce Service to Client",
     "methodGroup": "Go-Live Management",
-    "stepNumber": 49,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 51
   },
   {
     "stepDescription": "Hypercare, also known as \"post-launch support,\" occurs once the software has been approved from all required testing, or after the software product is launched or deployed to production. Hypercare is not always in the contractual scope.",
     "stepName": "Prepare & Execute Hypercare",
     "methodGroup": "Post Go-Live Support",
-    "stepNumber": 50,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 52
   },
   {
     "stepDescription": "The Implement People Transition method defines the ownership and leadership for the implementation of people transition for the engagement based on the plan defined in the Plan People Transition method. It focuses on the following: Structured transition of client or incumbent employees to provide service operations to the client.",
     "stepName": "Implement People Transition",
     "methodGroup": "Managed Services Mobilization (Start Up)",
-    "stepNumber": 51,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 53
   },
   {
     "stepDescription": "The Design Change, Learning & Communication Journey method is a comprehensive framework to design the deliverables needed for the change journey. It was created to manage the design of stakeholder communications, learning initiatives, and engagement strategies during organizational transformations.",
     "stepName": "Design Change, Learning & Communication Journey",
     "methodGroup": "Change & Human Experience Enablement",
-    "stepNumber": 52,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 54
   },
   {
     "stepDescription": "The Develop Change, Learning, and Communication Journey method serves as a framework for developing and generating change, communication, engagement material, and learning materials. It focuses on activating change champions, engaging stakeholders, and developing learning content and supporting materials in alignment with engagement strategies and roadmaps.",
     "stepName": "Develop Change, Learning & Communication Journey",
     "methodGroup": "Change & Human Experience Enablement",
-    "stepNumber": 53,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 55
   },
   {
     "stepDescription": "The Deliver Change, Learning & Communication Journey method provides leadership and components needed for delivering continuous change. It ensures an experience-led, data-driven journey and effective communication, stakeholder engagement, training and learning deployment.",
     "stepName": "Deliver Change, Learning & Communication Journey",
     "methodGroup": "Change & Human Experience Enablement",
-    "stepNumber": 54,
-    "phases": [
-      "Phase 2: Design & Implement"
-    ]
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 56
+  },
+  {
+    "stepDescription": "This method establishes governance for implementation and execution of Quality Management Plan. It provides a structure to identify quality improvements, verify the effectiveness of delivery processes and practices implementation through quality assurance activities and reviews (e.",
+    "stepName": "Govern Quality Management",
+    "methodGroup": "Quality & Success Management",
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 57
+  },
+  {
+    "stepDescription": "Client Success is Accenture’s approach to client-centricity by prioritizing client value and experience in all interactions, from everyday conversations to deliverables. When clients recognize the 360° value created through Accenture’s partnership and enjoy the collaborative experience, clients are more likely to maintain a long-term relationship with Accenture.",
+    "stepName": "Govern Client Success",
+    "methodGroup": "Quality & Success Management",
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 58
+  },
+  {
+    "stepDescription": "This method measures and tracks the value delivered by an engagement. It first establishes a framework to measure the realized value based on the engagement’s vision, initial value case, and realization roadmap.",
+    "stepName": "Measure Value Realization",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 59
+  },
+  {
+    "stepDescription": "This method implements and drives the governance model and engagement management with engagement team and stakeholders. It guides how to track and assess the engagement status and wellbeing of the team, creates reports covering metrics, milestones, progress, and achievements.",
+    "stepName": "Direct Engagement",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 60
+  },
+  {
+    "stepDescription": "This method manages and oversees the financial aspects of an engagement. It involves implementing planned financial controls, monitoring expenses, managing the invoicing cycle and reporting on financial metrics to align with budgetary goals.",
+    "stepName": "Govern Engagement Financials",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 61
+  },
+  {
+    "stepDescription": "Governing, monitoring, and tracking the engagement scope and work involves systematic processes and tools to keep the engagement on track, aligned with its goals, and consistently delivering desired results. Managing scope and work directly influences the balance among the engagement's triple constraints, meeting goals within stipulated timelines and budgets.",
+    "stepName": "Govern Engagement Scope & Work",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 62
+  },
+  {
+    "stepDescription": "This method lists the practices required to follow the roadmap for releases through the work activities and artefacts. It validates the release readiness by monitoring progress on release acceptance criteria.",
+    "stepName": "Govern Releases",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 63
+  },
+  {
+    "stepDescription": "This method describes the process and the deliverables required to monitor and track risks, issues, and defects, as well as the process to validate decisions, actions and assumptions. This method will create various logs, as work management data to generate a summary report.",
+    "stepName": "Govern Risks, Issues, Actions, Decisions, Assumptions & Defects",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 64
+  },
+  {
+    "stepDescription": "This method manages and controls talent demands, their fulfillment, rigor in onboarding and offboarding, and reporting at defined frequency. It maintains a forecast of the talent demand, along with the engagement talent roster, and combines them to allocate talents to the corresponding roles.",
+    "stepName": "Govern Talent Demand & Fulfillment Management",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 65
+  },
+  {
+    "stepDescription": "The Establish Work Environment, Connectivity & Access method includes detailed steps to follow when setting up the work environment, network connectivity, procurement process and user access. It outlines the steps to implement the work environment technology solutions, integrating technology and facilities, managing asset and establishing a technology-led operating model.",
+    "stepName": "Establish Work Environment, Connectivity & Access",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 66
+  },
+  {
+    "stepDescription": "The Support Engagement Management Tools method encompasses the monitoring, maintenance, evolution, and support of the engagement management tools, as described in the Work Environment Management Plan. It includes the Engagement Tools Operations Results deliverable, which communicates the value of the tooling and management, acts as a means of escalation, and improves tooling to speed up delivery and reduce program costs.",
+    "stepName": "Support Engagement Management Tools",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 67
+  },
+  {
+    "stepDescription": "This method governs ecosystem partners, vendors and suppliers throughout an engagement. It involves creating and maintaining an inventory of all goods and services to be procured from ecosystem partners and suppliers, as well as for procured assets management.",
+    "stepName": "Govern Ecosystem Partner & Supplier Relationships",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 2: Design & Implement",
+    "stepNumber": 68
   },
   {
     "stepDescription": "The term \"warranty\" refers to a long-term commitment to address and fix any defects or issues that may have been discovered after the initial launch solution. It involves understanding the terms of the warranty period and the activities that are within scope per the Engagement Commercial Agreement, identifying the team that will perform the activities during warranty, ensuring the relevant environment and tools are available for fixing issues, fixing defects accepted within the scope of the claim and finally categorizing and reporting on the fixes.",
     "stepName": "Prepare & Execute Warranty",
     "methodGroup": "Post Go-Live Support",
-    "stepNumber": 55,
-    "phases": [
-      "Phase 3: Run & Evolve"
-    ]
+    "phase": "Phase 3: Run & Evolve",
+    "stepNumber": 69
+  },
+  {
+    "stepDescription": "This method establishes governance for implementation and execution of Quality Management Plan. It provides a structure to identify quality improvements, verify the effectiveness of delivery processes and practices implementation through quality assurance activities and reviews (e.",
+    "stepName": "Govern Quality Management",
+    "methodGroup": "Quality & Success Management",
+    "phase": "Phase 3: Run & Evolve",
+    "stepNumber": 70
+  },
+  {
+    "stepDescription": "Client Success is Accenture’s approach to client-centricity by prioritizing client value and experience in all interactions, from everyday conversations to deliverables. When clients recognize the 360° value created through Accenture’s partnership and enjoy the collaborative experience, clients are more likely to maintain a long-term relationship with Accenture.",
+    "stepName": "Govern Client Success",
+    "methodGroup": "Quality & Success Management",
+    "phase": "Phase 3: Run & Evolve",
+    "stepNumber": 71
+  },
+  {
+    "stepDescription": "This method measures and tracks the value delivered by an engagement. It first establishes a framework to measure the realized value based on the engagement’s vision, initial value case, and realization roadmap.",
+    "stepName": "Measure Value Realization",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 3: Run & Evolve",
+    "stepNumber": 72
+  },
+  {
+    "stepDescription": "This method implements and drives the governance model and engagement management with engagement team and stakeholders. It guides how to track and assess the engagement status and wellbeing of the team, creates reports covering metrics, milestones, progress, and achievements.",
+    "stepName": "Direct Engagement",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 3: Run & Evolve",
+    "stepNumber": 73
+  },
+  {
+    "stepDescription": "This method manages and oversees the financial aspects of an engagement. It involves implementing planned financial controls, monitoring expenses, managing the invoicing cycle and reporting on financial metrics to align with budgetary goals.",
+    "stepName": "Govern Engagement Financials",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 3: Run & Evolve",
+    "stepNumber": 74
+  },
+  {
+    "stepDescription": "Governing, monitoring, and tracking the engagement scope and work involves systematic processes and tools to keep the engagement on track, aligned with its goals, and consistently delivering desired results. Managing scope and work directly influences the balance among the engagement's triple constraints, meeting goals within stipulated timelines and budgets.",
+    "stepName": "Govern Engagement Scope & Work",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 3: Run & Evolve",
+    "stepNumber": 75
+  },
+  {
+    "stepDescription": "This method lists the practices required to follow the roadmap for releases through the work activities and artefacts. It validates the release readiness by monitoring progress on release acceptance criteria.",
+    "stepName": "Govern Releases",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 3: Run & Evolve",
+    "stepNumber": 76
+  },
+  {
+    "stepDescription": "This method describes the process and the deliverables required to monitor and track risks, issues, and defects, as well as the process to validate decisions, actions and assumptions. This method will create various logs, as work management data to generate a summary report.",
+    "stepName": "Govern Risks, Issues, Actions, Decisions, Assumptions & Defects",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 3: Run & Evolve",
+    "stepNumber": 77
+  },
+  {
+    "stepDescription": "This method manages and controls talent demands, their fulfillment, rigor in onboarding and offboarding, and reporting at defined frequency. It maintains a forecast of the talent demand, along with the engagement talent roster, and combines them to allocate talents to the corresponding roles.",
+    "stepName": "Govern Talent Demand & Fulfillment Management",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 3: Run & Evolve",
+    "stepNumber": 78
+  },
+  {
+    "stepDescription": "The Establish Work Environment, Connectivity & Access method includes detailed steps to follow when setting up the work environment, network connectivity, procurement process and user access. It outlines the steps to implement the work environment technology solutions, integrating technology and facilities, managing asset and establishing a technology-led operating model.",
+    "stepName": "Establish Work Environment, Connectivity & Access",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 3: Run & Evolve",
+    "stepNumber": 79
+  },
+  {
+    "stepDescription": "The Support Engagement Management Tools method encompasses the monitoring, maintenance, evolution, and support of the engagement management tools, as described in the Work Environment Management Plan. It includes the Engagement Tools Operations Results deliverable, which communicates the value of the tooling and management, acts as a means of escalation, and improves tooling to speed up delivery and reduce program costs.",
+    "stepName": "Support Engagement Management Tools",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 3: Run & Evolve",
+    "stepNumber": 80
+  },
+  {
+    "stepDescription": "This method governs ecosystem partners, vendors and suppliers throughout an engagement. It involves creating and maintaining an inventory of all goods and services to be procured from ecosystem partners and suppliers, as well as for procured assets management.",
+    "stepName": "Govern Ecosystem Partner & Supplier Relationships",
+    "methodGroup": "Engagement Management",
+    "phase": "Phase 3: Run & Evolve",
+    "stepNumber": 81
   },
   {
     "stepDescription": "This method is the formal process of finalizing and closing an engagement or contract. It records lessons learnt, archive reusable information and documents.",
     "stepName": "Close Engagement",
     "methodGroup": "Engagement Management",
-    "stepNumber": 56,
-    "phases": [
-      "Phase 3: Run & Evolve"
-    ]
+    "phase": "Phase 3: Run & Evolve",
+    "stepNumber": 82
   }
 ]
