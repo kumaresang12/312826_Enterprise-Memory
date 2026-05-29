@@ -1394,11 +1394,12 @@ async def retrieve_documents(
                     answer_service = LLMAnswerService()
                     cached_chunk_results = _to_arc_chunk_results(filtered_cached_chunks)
                     _arc_hit_llm_start = _time.time()
-                    cached_arc_result["llm_response"] = answer_service.generate_answer(
+                    cached_arc_result["llm_response"] = answer_service.generate_arc_answer(
                         llm_service=embedding_service,
                         llm_model_name=llm_model,
                         query=search_query,
                         chunks=cached_chunk_results,
+                        entities=cached_arc_result.get("entities") or [],
                         total_results=len(filtered_cached_chunks),
                     )
                     await emit_retrieval_llm_summary_generated_event(
@@ -1641,11 +1642,12 @@ async def retrieve_documents(
             filtered_arc_chunks = _filter_arc_chunks_for_response(arc_result.get("chunks") or [])
             arc_chunk_results = _to_arc_chunk_results(filtered_arc_chunks)
             _arc_miss_llm_start = _time.time()
-            arc_llm_response = answer_service.generate_answer(
+            arc_llm_response = answer_service.generate_arc_answer(
                 llm_service=embedding_service,
                 llm_model_name=llm_model,
                 query=search_query,
                 chunks=arc_chunk_results,
+                entities=arc_entities,
                 total_results=len(filtered_arc_chunks),
             )
             await emit_retrieval_llm_summary_generated_event(
