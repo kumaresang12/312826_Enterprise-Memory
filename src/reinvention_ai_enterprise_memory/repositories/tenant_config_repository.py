@@ -3,7 +3,10 @@ Repository for tenant configuration database operations
 """
 
 import logging
+import os
 from typing import Optional
+from threading import Lock
+from sqlalchemy import text
 from sqlalchemy.orm import Session
 from src.reinvention_ai_enterprise_memory.config.database import SessionLocal, TenantConfigTable
 from src.reinvention_ai_enterprise_memory.models.tenant_config import TenantConfig
@@ -11,11 +14,92 @@ from src.reinvention_ai_enterprise_memory.models.tenant_config import TenantConf
 logger = logging.getLogger(__name__)
 
 
+def _env_bool(name: str, default: bool) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
 class TenantConfigRepository:
     """Repository for tenant configuration operations"""
 
+    _schema_ready: bool = False
+    _schema_lock: Lock = Lock()
+
     def __init__(self):
         self.db: Session = SessionLocal()
+        if _env_bool("TENANT_CONFIG_RUNTIME_SCHEMA_SYNC", True):
+            self._ensure_presigned_url_columns_once()
+
+        if not self._has_required_presigned_url_columns():
+            raise RuntimeError(
+                "Tenant config schema is missing required columns "
+                "(generate_presigned_url, presigned_url_expiry_minutes). "
+                "Run migrations/startup schema sync, or enable "
+                "TENANT_CONFIG_RUNTIME_SCHEMA_SYNC=true."
+            )
+
+    def _ensure_presigned_url_columns_once(self) -> None:
+        if TenantConfigRepository._schema_ready:
+            return
+        with TenantConfigRepository._schema_lock:
+            if TenantConfigRepository._schema_ready:
+                return
+            if self._ensure_presigned_url_columns():
+                TenantConfigRepository._schema_ready = True
+
+    def _has_required_presigned_url_columns(self) -> bool:
+        """Return True when em_tenant_configs has required presigned URL columns."""
+        try:
+            rows = self.db.execute(
+                text(
+                    """
+                    SELECT column_name
+                    FROM information_schema.columns
+                    WHERE table_schema = 'public'
+                      AND table_name = 'em_tenant_configs'
+                      AND column_name IN ('generate_presigned_url', 'presigned_url_expiry_minutes')
+                    """
+                )
+            ).fetchall()
+            available = {row[0] for row in rows}
+            return {
+                "generate_presigned_url",
+                "presigned_url_expiry_minutes",
+            }.issubset(available)
+        except Exception:
+            logger.warning("Failed validating tenant config schema columns", exc_info=True)
+            return False
+
+    def _ensure_presigned_url_columns(self) -> bool:
+        """Migration-safe schema alignment for presigned URL fields."""
+        try:
+            self.db.execute(
+                text(
+                    """
+                    ALTER TABLE em_tenant_configs
+                    ADD COLUMN IF NOT EXISTS generate_presigned_url BOOLEAN DEFAULT FALSE;
+                    """
+                )
+            )
+            self.db.execute(
+                text(
+                    """
+                    ALTER TABLE em_tenant_configs
+                    ADD COLUMN IF NOT EXISTS presigned_url_expiry_minutes INTEGER DEFAULT 1440;
+                    """
+                )
+            )
+            self.db.commit()
+            return True
+        except Exception:
+            self.db.rollback()
+            logger.warning(
+                "Failed ensuring tenant config schema for presigned URL fields",
+                exc_info=True,
+            )
+            return False
 
     def _safe_rollback(self) -> None:
         """Rollback current transaction if session is in failed state."""
