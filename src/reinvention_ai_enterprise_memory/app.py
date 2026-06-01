@@ -130,7 +130,6 @@ app = FastAPI(
 # Add SHIM middleware first so CORS remains outermost and can decorate
 # early 401/403 responses with CORS headers.
 app.add_middleware(AuthShimMiddleware)
-
 # Add CORS middleware to allow frontend requests
 app.add_middleware(
     CORSMiddleware,
@@ -635,7 +634,7 @@ async def create_ingestion(
         # Validate tenant configuration and get credentials
 
         litellm_proxy_url = os.getenv("LITELLM_PROXY_URL")
-        embedding_model = "cohere.embed-multilingual-v3"
+        embedding_model = None
         chunking_strategy = None  # Will be set from tenant config
         team_id = None
         team_key = None
@@ -683,6 +682,13 @@ async def create_ingestion(
             # Use tenant credentials
             team_id = tenant_config.litellm_team_id
             team_key = tenant_config.litellm_team_key
+            embedding_model = getattr(tenant_config, "embedding_model_id", None)
+            if not embedding_model:
+                logger.error(f"Tenant {tenant_id} missing embedding_model_id")
+                raise HTTPException(
+                    status_code=400,
+                    detail="Tenant configuration incomplete: missing embedding_model_id. Please configure tenant properly.",
+                )
             should_generate_presigned_url = getattr(tenant_config, "generate_presigned_url", False)
             presigned_url_expiry_minutes = getattr(
                 tenant_config, "presigned_url_expiry_minutes", 1440
@@ -693,6 +699,7 @@ async def create_ingestion(
 
             logger.info(f"Using tenant credentials - tenant: {tenant_id}, team_id: {team_id}")
             logger.info(f"Using chunking strategy from tenant config: {chunking_strategy}")
+            logger.info(f"Using embedding model from tenant config: {embedding_model}")
 
         except HTTPException:
             raise
@@ -2030,16 +2037,17 @@ async def retrieve_documents(
             dedup_stats.get('exact_duplicates_removed', 0) + 
             dedup_stats.get('semantic_duplicates_removed', 0)
         )
-        candidate_pool = initial_chunk_results[:candidate_k]
         await emit_retrieval_deduplication_completed_event(
             tenant_id=tenant_id,
             trace_id=trace_id,
             transaction_id=transaction_id,
             input_chunk_count=original_chunk_count,
-            output_chunk_count=len(candidate_pool),
-            removed_count=max(0, original_chunk_count - len(candidate_pool)),
+            output_chunk_count=len(initial_chunk_results),
+            removed_count=total_removed,
             user_id=authorization.user_id,
         )
+
+        candidate_pool = initial_chunk_results[:candidate_k]
 
 
 

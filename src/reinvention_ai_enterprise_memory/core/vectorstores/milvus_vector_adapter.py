@@ -274,11 +274,18 @@ class MilvusVectorAdapter(VectorStoreAdapter):
                 if source_id
                 else f"Embeddings for {tenant_id} {classification_context} {language}"
             )
-            self.milvus.create_collection(
+            collection_ready = self.milvus.create_collection(
                 collection_name=collection_name,
-                dimension=1024,
+                dimension=embedding_dimension,
                 description=description,
             )
+            if not collection_ready:
+                logger.error(
+                    "Milvus collection is not ready for writes: %s (dim=%d)",
+                    collection_name,
+                    embedding_dimension,
+                )
+                return False
 
             logger.info(f"Storing {len(chunks)} embeddings in collection: {collection_name}")
 

@@ -185,7 +185,7 @@ class KafkaConsumerService:
         litellm_proxy_url = event.get("litellm_proxy_url")
         litellm_team_id = event.get("litellm_team_id")
         litellm_team_key = event.get("litellm_team_key")
-        embedding_model = event.get("embedding_model", "cohere.embed-multilingual-v3")
+        embedding_model = event.get("embedding_model")
         chunking_strategy = event.get("chunking_strategy", "paragraph")
         
         # Tenant embedding configuration from event
@@ -213,6 +213,11 @@ class KafkaConsumerService:
                 raise ValueError(
                     f"Missing tenant credentials: proxy={bool(litellm_proxy_url)}, "
                     f"team_id={bool(litellm_team_id)}, key={bool(litellm_team_key)}"
+                )
+            if not embedding_model:
+                raise ValueError(
+                    "Missing embedding model in ingestion event payload. "
+                    "Expected producer to populate DB-backed embedding_model_id."
                 )
 
             # Step 1: Keep status as PENDING while work is in-flight

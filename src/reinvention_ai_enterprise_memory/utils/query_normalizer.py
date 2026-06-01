@@ -91,7 +91,7 @@ class QueryNormalizer:
         query: str,
         retrieval_method: str,
         top_k: int,
-        ingestion_id: Optional[str] = None,
+        ingestion_id: str | list[str] | None = None,
         version: Optional[int] = None,
         source_id: Optional[str] = None,
         rerank_enabled: Optional[bool] = None,
@@ -110,7 +110,8 @@ class QueryNormalizer:
             query: User query string (will be normalized and hashed)
             retrieval_method: Retrieval method ('semantic' or 'hybrid')
             top_k: Number of results to retrieve
-            ingestion_id: Optional batch-level ingestion ID filter (used for cache invalidation)
+            ingestion_id: Optional ingestion ID filter as a single ID or list of IDs
+                (used for cache invalidation)
             version: Optional specific version filter
             source_id: Optional source/project ID filter
             rerank_enabled: Optional reranking configuration (True/False/None)
@@ -146,8 +147,17 @@ class QueryNormalizer:
             query_hash,
         ]
         
-        if ingestion_id:
-            key_parts.append(f"ing:{ingestion_id}")
+        normalized_ingestion_ids: list[str] = []
+        if isinstance(ingestion_id, str):
+            if ingestion_id:
+                normalized_ingestion_ids = [ingestion_id]
+        elif isinstance(ingestion_id, list):
+            normalized_ingestion_ids = [item for item in ingestion_id if item]
+
+        if normalized_ingestion_ids:
+            # Canonicalize list-form ingestion filters so equivalent requests share one key.
+            canonical_ingestion_ids = sorted(normalized_ingestion_ids)
+            key_parts.append(f"ing:{','.join(canonical_ingestion_ids)}")
         
         if version is not None:
             key_parts.append(f"ver:{version}")

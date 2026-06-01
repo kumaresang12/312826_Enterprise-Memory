@@ -425,9 +425,10 @@ class LiteLLMEmbeddingService:
                             ):
                                 response_text = getattr(getattr(request_error, "response", None), "text", "") or ""
                                 logger.warning(
-                                    
-                                    f"response={response_text}"
+                                    f"Embedding batch {batch_number}/{total_batches}: provider returned status=400, "
+                                    f"re-queueing subgroup size={len(current_group)}. response={response_text}"
                                 )
+                                pending_text_groups.insert(0, current_group)
                                 requeue_requested = True
                                 break
 
