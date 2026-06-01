@@ -121,13 +121,13 @@ class TenantConfigTable(Base):
     rerank_chunks = Column(Boolean, default=False, nullable=False)
     retrieval_max_ingestion_ids = Column(Integer, default=5, nullable=False)
     
-    # NOTE: generate_presigned_url and presigned_url_expiry_minutes columns are optional and may not exist in all deployments
-    # If needed, add via:
-    #   ALTER TABLE em_tenant_configs ADD COLUMN generate_presigned_url BOOLEAN DEFAULT FALSE;
-    #   ALTER TABLE em_tenant_configs ADD COLUMN presigned_url_expiry_minutes INTEGER DEFAULT 1440;
-    # The application handles missing generate_presigned_url and presigned_url_expiry_minutes columns
-    # gracefully (defaults to False and 1440 respectively)
-    # The rerank_chunks column is required because it is mapped directly in the ORM model above.
+    # Language configuration
+    language = Column(String, default="en", nullable=False)
+
+    # Pre-signed URL configuration
+    generate_presigned_url = Column(Boolean, default=False, nullable=False)
+    presigned_url_expiry_minutes = Column(Integer, default=1440, nullable=False)
+
     
     # Status and timestamps
     is_active = Column(Boolean, default=True, nullable=False)
