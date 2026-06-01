@@ -109,3 +109,4 @@ data:
   ZIP_MAX_EXTRACTED_FILES_PER_REQUEST: '10'
   ZIP_MAX_UPLOADS_PER_REQUEST: '10'
   ARC_RELEVANCE_CLASSIFIER_ENABLED: 'true'
+  KAFKA_BOOTSTRAP_SERVERS: 'kafka-cluster-kafka-bootstrap.kafka.svc.cluster.local:9092'
