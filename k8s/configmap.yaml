@@ -22,6 +22,11 @@ data:
   STORE_MODEL_IN_DB: 'True'
   LITELLM_PROXY_URL: ${LITELLM_PROXY_URL}
 
+  # Project flow uses em_projects.embedding_dimension.
+  EMBEDDING_DIMENSIONS: '1024'
+  # Backward-compatible alias consumed by embedding service if EMBEDDING_DIMENSIONS is absent.
+  LITELLM_EMBEDDING_DIMENSIONS: '1024'
+
   # MinIO (document storage)
   #MINIO_ENDPOINT: ${MINIO_ENDPOINT}
   MINIO_ENDPOINT: minio.minio.svc.cluster.local:9000
@@ -103,3 +108,5 @@ data:
   MAX_FILES_PER_REQUEST: '10'
   ZIP_MAX_EXTRACTED_FILES_PER_REQUEST: '10'
   ZIP_MAX_UPLOADS_PER_REQUEST: '10'
+  ARC_RELEVANCE_CLASSIFIER_ENABLED: 'true'
+  KAFKA_BOOTSTRAP_SERVERS: 'kafka-cluster-kafka-bootstrap.kafka.svc.cluster.local:9092'

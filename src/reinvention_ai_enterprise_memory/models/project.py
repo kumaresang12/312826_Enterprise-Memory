@@ -38,8 +38,8 @@ class ProjectInitRequest(BaseModel):
         default=1024,
         ge=1,
         le=10_000,
-        description="Embedding vector dimension — must match the tenant's embedding model output size",
-        examples=[1024, 1536, 3072],
+        description="Embedding vector dimension (default: 1024, must be between 1 and 10000)",
+        examples=[1024],
     )
 
 

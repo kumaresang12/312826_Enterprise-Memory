@@ -91,8 +91,7 @@ class QueryNormalizer:
         query: str,
         retrieval_method: str,
         top_k: int,
-        embedding_model: Optional[str] = None,
-        ingestion_id: "str | list[str] | None" = None,
+        ingestion_id: str | list[str] | None = None,
         version: Optional[int] = None,
         source_id: Optional[str] = None,
         rerank_enabled: Optional[bool] = None,
@@ -100,10 +99,10 @@ class QueryNormalizer:
     ) -> str:
         """
         Generate a tenant-aware, collision-safe cache key for retrieval results.
-
+        
         Cache key structure:
-        em:cache:{tenant_id}:{classification_context}:{language}:{retrieval_method}:{top_k}:{query_hash}[:model][:ingestion_id][:version][:source_id][:rerank][:threshold]
-
+        em:cache:{tenant_id}:{classification_context}:{language}:{retrieval_method}:{top_k}:{query_hash}[:ingestion_id][:version][:source_id][:rerank][:threshold]
+        
         Args:
             tenant_id: Tenant identifier
             classification_context: Classification context (e.g., 'unclassified', 'confidential')
@@ -111,18 +110,16 @@ class QueryNormalizer:
             query: User query string (will be normalized and hashed)
             retrieval_method: Retrieval method ('semantic' or 'hybrid')
             top_k: Number of results to retrieve
-            embedding_model: Embedding model identifier — prevents cache collisions
-                when the tenant's model changes or different tenants on the same
-                context use different models.
-            ingestion_id: Optional batch-level ingestion ID filter (used for cache invalidation)
+            ingestion_id: Optional ingestion ID filter as a single ID or list of IDs
+                (used for cache invalidation)
             version: Optional specific version filter
             source_id: Optional source/project ID filter
             rerank_enabled: Optional reranking configuration (True/False/None)
             similarity_threshold: Optional retrieval similarity threshold
-
+            
         Returns:
             Cache key string
-
+            
         Examples:
             >>> QueryNormalizer.generate_cache_key(
             ...     tenant_id="tenant-123",
@@ -131,18 +128,17 @@ class QueryNormalizer:
             ...     query="What is AI?",
             ...     retrieval_method="hybrid",
             ...     top_k=10,
-            ...     embedding_model="text-embedding-3-large",
             ...     rerank_enabled=True
             ... )
-            'em:cache:tenant-123:unclassified:en:hybrid:10:a5f3c6b2...:model:text-embedding-3-large:rerank:1'
+            'em:cache:tenant-123:unclassified:en:hybrid:10:a5f3c6b2...:rerank:1'
         """
         normalized_query = QueryNormalizer.normalize_query(query)
         query_hash = QueryNormalizer.hash_query(normalized_query)
-
+        
         # Build base cache key
         key_parts = [
-            "em",
-            "cache",
+            "em",  
+            "cache", 
             tenant_id,
             classification_context,
             language,
@@ -151,17 +147,17 @@ class QueryNormalizer:
             query_hash,
         ]
         
-        if embedding_model:
-            key_parts.append(f"model:{embedding_model}")
+        normalized_ingestion_ids: list[str] = []
+        if isinstance(ingestion_id, str):
+            if ingestion_id:
+                normalized_ingestion_ids = [ingestion_id]
+        elif isinstance(ingestion_id, list):
+            normalized_ingestion_ids = [item for item in ingestion_id if item]
 
-        if ingestion_id:
-            # ingestion_id can be a single string or a list of strings.
-            # Serialize deterministically so that the same set of IDs
-            # always produces the same cache key regardless of order.
-            if isinstance(ingestion_id, list):
-                key_parts.append(f"ing:{','.join(sorted(ingestion_id))}")
-            else:
-                key_parts.append(f"ing:{ingestion_id}")
+        if normalized_ingestion_ids:
+            # Canonicalize list-form ingestion filters so equivalent requests share one key.
+            canonical_ingestion_ids = sorted(normalized_ingestion_ids)
+            key_parts.append(f"ing:{','.join(canonical_ingestion_ids)}")
         
         if version is not None:
             key_parts.append(f"ver:{version}")
@@ -175,7 +171,7 @@ class QueryNormalizer:
         if similarity_threshold is not None:
             threshold_value = f"{float(similarity_threshold):.6f}".rstrip("0").rstrip(".")
             key_parts.append(f"thr:{threshold_value}")
-
+        
         cache_key = ":".join(key_parts)
         
         return cache_key

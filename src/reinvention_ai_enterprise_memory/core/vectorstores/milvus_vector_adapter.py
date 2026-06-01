@@ -119,6 +119,62 @@ class MilvusVectorAdapter(VectorStoreAdapter):
             logger.error(f"Error querying ingestions table: {e}", exc_info=True)
             return {}
 
+    @staticmethod
+    def _resolve_non_project_embedding_dimension() -> int:
+        raw_value = os.getenv("EMBEDDING_DIMENSIONS") or os.getenv("LITELLM_EMBEDDING_DIMENSIONS")
+        if raw_value is None:
+            return 1024
+        try:
+            parsed = int(raw_value)
+        except ValueError:
+            logger.warning(
+                "Invalid EMBEDDING_DIMENSIONS value '%s'; defaulting to 1024",
+                raw_value,
+            )
+            return 1024
+        if parsed <= 0:
+            logger.warning(
+                "Non-positive EMBEDDING_DIMENSIONS value '%s'; defaulting to 1024",
+                raw_value,
+            )
+            return 1024
+        return parsed
+
+    def _resolve_collection_dimension(
+        self,
+        *,
+        tenant_id: str,
+        classification_context: str,
+        language: str,
+        source_id: str | None,
+    ) -> int:
+        # Use project-table dimension only for SOP context; all other contexts use env.
+        if source_id and (classification_context or "").lower() == "sop":
+            from src.reinvention_ai_enterprise_memory.repositories.project_repository import (
+                ProjectRepository,
+            )
+
+            project_repo = ProjectRepository()
+            try:
+                project_dimension = project_repo.get_embedding_dimension_by_project_id(
+                    project_id=source_id,
+                    tenant_id=tenant_id,
+                    classification_context=classification_context,
+                    language=language,
+                )
+            finally:
+                project_repo.close()
+
+            if project_dimension is None:
+                raise ValueError(
+                    f"Project embedding dimension not found for source_id={source_id}, "
+                    f"tenant_id={tenant_id}, context={classification_context}, language={language}"
+                )
+
+            return int(project_dimension)
+
+        return self._resolve_non_project_embedding_dimension()
+
     def store_embeddings(
         self,
         ingested_chunks_id: str = None,
@@ -185,10 +241,16 @@ class MilvusVectorAdapter(VectorStoreAdapter):
                 logger.error(f"Failed to resolve collection name: {e}")
                 return False
 
-            # Derive collection dimension from the actual embedding vectors rather
-            # than configuration. This keeps the dimension model-agnostic — when the
-            # tenant's embedding model changes, the collection dimension follows
-            # automatically without needing a separate config update.
+            # Resolve collection dimension using the same routing rules as embedding generation:
+            # project flow uses em_projects.embedding_dimension; non-project flow uses env.
+            embedding_dimension = self._resolve_collection_dimension(
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
+                source_id=source_id,
+            )
+
+            # Validate embeddings match the resolved target dimension before create/insert.
             first_embedding = next(
                 (chunk["chunk_embedding"] for chunk in chunks if "chunk_embedding" in chunk),
                 None,
@@ -196,7 +258,15 @@ class MilvusVectorAdapter(VectorStoreAdapter):
             if first_embedding is None:
                 logger.error("No chunks contain embeddings — cannot determine collection dimension")
                 return False
-            embedding_dimension = len(first_embedding)
+            actual_dimension = len(first_embedding)
+            if actual_dimension != embedding_dimension:
+                logger.error(
+                    "Embedding dimension mismatch for collection %s: expected=%d, actual=%d",
+                    collection_name,
+                    embedding_dimension,
+                    actual_dimension,
+                )
+                return False
 
             # Create collection if it doesn't exist (idempotent operation)
             description = (
@@ -204,14 +274,14 @@ class MilvusVectorAdapter(VectorStoreAdapter):
                 if source_id
                 else f"Embeddings for {tenant_id} {classification_context} {language}"
             )
-            collection_ok = self.milvus.create_collection(
+            collection_ready = self.milvus.create_collection(
                 collection_name=collection_name,
                 dimension=embedding_dimension,
                 description=description,
             )
-            if not collection_ok:
+            if not collection_ready:
                 logger.error(
-                    "Collection creation/validation failed for %s (dim=%d) — aborting ingestion",
+                    "Milvus collection is not ready for writes: %s (dim=%d)",
                     collection_name,
                     embedding_dimension,
                 )
@@ -489,12 +559,7 @@ class MilvusVectorAdapter(VectorStoreAdapter):
             return filtered_results
 
         except Exception as e:
-            logger.error(
-                "[MILVUS_ERROR] Error in search_similar_chunks — returning empty result set. "
-                "Check Milvus connectivity. Error: %s",
-                e,
-                exc_info=True,
-            )
+            logger.error(f"Error in search_similar_chunks: {e!s}", exc_info=True)
             return []
 
     def mark_previous_chunks_old(

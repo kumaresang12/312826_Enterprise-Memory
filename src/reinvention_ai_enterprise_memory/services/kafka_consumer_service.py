@@ -186,12 +186,7 @@ class KafkaConsumerService:
         litellm_team_id = event.get("litellm_team_id")
         litellm_team_key = event.get("litellm_team_key")
         embedding_model = event.get("embedding_model")
-        if not embedding_model:
-            raise ValueError(
-                f"Kafka event missing embedding_model for ingestion_id={ingestion_id}, "
-                f"document_id={document_id}. Tenant configuration is incomplete."
-            )
-        chunking_strategy = event.get("chunking_strategy", "recursive")
+        chunking_strategy = event.get("chunking_strategy", "paragraph")
         
         # Tenant embedding configuration from event
         embedding_batch_size = event.get("embedding_batch_size")
@@ -199,11 +194,6 @@ class KafkaConsumerService:
         embedding_request_connect_timeout = event.get("embedding_request_connect_timeout")
         embedding_request_read_timeout = event.get("embedding_request_read_timeout")
         embedding_request_timeout_retries = event.get("embedding_request_timeout_retries")
-        # Asymmetric embedding input type (e.g. "search_document") — set by the
-        # ingestion endpoint and threaded through the Kafka event so the consumer
-        # passes it to LiteLLMEmbeddingService.generate_embeddings(). See the
-        # comment in app.py create_ingestion for full explanation.
-        embedding_input_type = event.get("embedding_input_type")
 
         start_time = datetime.utcnow()
 
@@ -223,6 +213,11 @@ class KafkaConsumerService:
                 raise ValueError(
                     f"Missing tenant credentials: proxy={bool(litellm_proxy_url)}, "
                     f"team_id={bool(litellm_team_id)}, key={bool(litellm_team_key)}"
+                )
+            if not embedding_model:
+                raise ValueError(
+                    "Missing embedding model in ingestion event payload. "
+                    "Expected producer to populate DB-backed embedding_model_id."
                 )
 
             # Step 1: Keep status as PENDING while work is in-flight
@@ -325,6 +320,39 @@ class KafkaConsumerService:
             logger.info(f"   Generating embeddings with model: {embedding_model}")
             logger.info(f"   Using team credentials - team_id: {litellm_team_id}")
 
+            project_embedding_dimension: int | None = None
+            if source_id and (classification_context or "").lower() == "sop":
+                from src.reinvention_ai_enterprise_memory.repositories.project_repository import (
+                    ProjectRepository,
+                )
+
+                project_repo = ProjectRepository()
+                try:
+                    project_embedding_dimension = project_repo.get_embedding_dimension_by_project_id(
+                        project_id=source_id,
+                        tenant_id=tenant_id,
+                        classification_context=classification_context,
+                        language=language,
+                    )
+                finally:
+                    project_repo.close()
+
+                if project_embedding_dimension is None:
+                    raise ValueError(
+                        f"Project embedding dimension not found for source_id={source_id}, "
+                        f"tenant_id={tenant_id}, context={classification_context}, language={language}"
+                    )
+
+                logger.info(
+                    "   Project flow embedding dimension resolved from project table: %s",
+                    project_embedding_dimension,
+                )
+            elif source_id:
+                logger.info(
+                    "   Non-SOP project flow: using env-based embedding dimension (context=%s)",
+                    classification_context,
+                )
+
             from src.reinvention_ai_enterprise_memory.core.processors import LiteLLMEmbeddingService
 
             embedding_service = LiteLLMEmbeddingService(
@@ -332,6 +360,7 @@ class KafkaConsumerService:
                 api_key=litellm_team_key,  # Team-specific key (mandatory)
                 model=embedding_model,
                 team_id=litellm_team_id,  # Team isolation
+                embedding_dimensions=project_embedding_dimension,
                 embedding_batch_size=embedding_batch_size,
                 embedding_max_text_chars=embedding_max_text_chars,
                 embedding_request_connect_timeout=embedding_request_connect_timeout,
@@ -340,14 +369,11 @@ class KafkaConsumerService:
             )
 
             chunk_texts = [chunk["chunk_text"] for chunk in chunks]
-            embeddings = await asyncio.to_thread(
-                embedding_service.generate_embeddings, texts=chunk_texts, input_type=embedding_input_type
-            )
-
             embedding_start = time.perf_counter()
             try:
                 embeddings = await asyncio.to_thread(
-                    embedding_service.generate_embeddings, texts=chunk_texts
+                    embedding_service.generate_embeddings,
+                    texts=chunk_texts
                 )
             except Exception as embedding_error:
                 await emit_embedding_failed_event(

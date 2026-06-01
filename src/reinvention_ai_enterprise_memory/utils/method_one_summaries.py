@@ -1,74 +1,63 @@
-"""Loaders for Method One SA data files.
+"""Loader for Method One SA raw summary text files.
 
-Loads summaries, plans, and selection guides from the data/ directory.
-Each loader caches its data in memory on first access.
+Loads the 27 Standard Approach summary .txt files from the
+data/method_one_summaries directory and caches them in memory.
+Each file is keyed by its stem (slug), e.g. 'sap-core' -> full text.
 """
 
-import json
 import logging
 from pathlib import Path
-from typing import cast
 
 logger = logging.getLogger(__name__)
 
-_DATA_DIR = Path(__file__).resolve().parent.parent / "data"
+_SUMMARIES_DIR = Path(__file__).resolve().parent.parent / "data" / "method_one_summaries"
 
-_caches: dict[str, dict[str, str | list]] = {}
-
-
-def _load_text_dir(name: str) -> dict[str, str]:
-    """Load all .txt files from data/{name}/ into a slug -> text mapping. Cached."""
-    if name in _caches:
-        return cast(dict[str, str], _caches[name])
-
-    directory = _DATA_DIR / name
-    result: dict[str, str] = {}
-    if not directory.exists():
-        logger.error("Data directory not found: %s", directory)
-    else:
-        for f in directory.glob("*.txt"):
-            result[f.stem] = f.read_text(encoding="utf-8")
-        logger.info("Loaded %d files from %s", len(result), directory)
-
-    _caches[name] = result
-    return result
+_cache: dict[str, str] | None = None
 
 
-def _load_json_dir(name: str) -> dict[str, list]:
-    """Load all .json files from data/{name}/ into a slug -> list mapping. Cached."""
-    if name in _caches:
-        return cast(dict[str, list], _caches[name])
+def get_sa_summaries() -> dict[str, str]:
+    """Return a slug -> full summary text mapping, loaded once and cached."""
+    global _cache
+    if _cache is not None:
+        return _cache
 
-    directory = _DATA_DIR / name
-    result: dict[str, list] = {}
-    if not directory.exists():
-        logger.error("Data directory not found: %s", directory)
-    else:
-        for f in directory.glob("*.json"):
-            try:
-                data = json.loads(f.read_text(encoding="utf-8"))
-                if isinstance(data, list):
-                    result[f.stem] = data
-                else:
-                    logger.warning("File %s is not a JSON array, skipping", f)
-            except Exception as e:
-                logger.error("Failed to load %s: %s", f, e, exc_info=True)
-        logger.info("Loaded %d files from %s", len(result), directory)
+    summaries: dict[str, str] = {}
+    if not _SUMMARIES_DIR.exists():
+        logger.error("Method One summaries directory not found: %s", _SUMMARIES_DIR)
+        _cache = summaries
+        return summaries
 
-    _caches[name] = result
-    return result
+    for f in _SUMMARIES_DIR.glob("*.txt"):
+        summaries[f.stem] = f.read_text(encoding="utf-8")
+
+    logger.info("Loaded %d Method One SA summaries from %s", len(summaries), _SUMMARIES_DIR)
+    _cache = summaries
+    return summaries
 
 
 def get_sa_summary(slug: str) -> str | None:
     """Return the full summary text for a given SA slug, or None."""
-    return _load_text_dir("method_one_summaries").get(slug)
+    return get_sa_summaries().get(slug)
+
+
+_PLANS_DIR = Path(__file__).resolve().parent.parent / "data" / "method_one_plans"
 
 
 def get_sa_plan(slug: str) -> list[dict]:
-    """Return the deduplicated plan steps for a given SA slug, or empty list."""
-    return _load_json_dir("method_one_plans").get(slug, [])
-
-
-def get_selection_guide(slug: str) -> str | None:
-    """Return the selection guide text for a given SA slug, or None."""
-    return _load_text_dir("selection_guides").get(slug)
+    """Return the plan steps list for a given SA slug from its JSON file, or empty list."""
+    if not slug:
+        return []
+    plan_file = _PLANS_DIR / f"{slug}.json"
+    if not plan_file.exists():
+        logger.warning("Method One plan file not found for slug '%s': %s", slug, plan_file)
+        return []
+    try:
+        import json
+        data = json.loads(plan_file.read_text(encoding="utf-8"))
+        if isinstance(data, list):
+            return data
+        logger.warning("Plan file for '%s' is not a JSON array, returning empty", slug)
+        return []
+    except Exception as e:
+        logger.error("Failed to load plan file for '%s': %s", slug, e, exc_info=True)
+        return []

@@ -31,9 +31,9 @@ class TenantConfig(BaseModel):
     litellm_llm_request_timeout: Optional[int] = Field(default=60, description="LLM completion timeout (seconds)")
     
     # Chunking configuration
-    chunking_strategy: str = Field(default="recursive", description="Chunking strategy (paragraph/sentence/fixed_size/meaningful/recursive/semantic/heading_aware/hierarchical/token_based)")
-    max_chunk_size: Optional[int] = Field(default=2000, description="Maximum chunk size in characters")
-    chunk_overlap: Optional[int] = Field(default=200, description="Chunk overlap size in characters")
+    chunking_strategy: str = Field(default="paragraph", description="Chunking strategy (paragraph/sentence/fixed_size/meaningful/recursive/semantic/heading_aware/hierarchical/token_based)")
+    max_chunk_size: Optional[int] = Field(default=500, description="Maximum chunk size")
+    chunk_overlap: Optional[int] = Field(default=50, description="Chunk overlap size")
     paragraphs_per_chunk: Optional[int] = Field(default=5, description="Paragraphs per chunk")
     sentences_per_chunk: Optional[int] = Field(default=10, description="Sentences per chunk")
     min_chunk_size: Optional[int] = Field(default=100, description="Minimum chunk size")

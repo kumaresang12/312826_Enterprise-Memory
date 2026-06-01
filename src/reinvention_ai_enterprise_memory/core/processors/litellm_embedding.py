@@ -21,6 +21,7 @@ class LiteLLMEmbeddingService:
         api_key: Optional[str] = None,
         model: Optional[str] = None,
         team_id: Optional[str] = None,
+        embedding_dimensions: Optional[int] = None,
         embedding_batch_size: Optional[int] = None,
         embedding_max_text_chars: Optional[int] = None,
         embedding_request_connect_timeout: Optional[int] = None,
@@ -36,6 +37,8 @@ class LiteLLMEmbeddingService:
             api_key: API key for proxy (optional)
             model: Embedding model to use (preferred via argument or LITELLM_EMBEDDING_MODEL env var)
             team_id: Tenant-specific team ID for LiteLLM isolation (optional)
+            embedding_dimensions: Desired embedding vector size. If omitted, resolves from
+                EMBEDDING_DIMENSIONS or LITELLM_EMBEDDING_DIMENSIONS env vars.
             embedding_batch_size: Max texts per embedding request (tenant-level)
             embedding_max_text_chars: Max chars per text before truncation (tenant-level)
             embedding_request_connect_timeout: Embedding connect timeout in seconds (tenant-level).
@@ -56,6 +59,8 @@ class LiteLLMEmbeddingService:
 
         self.api_key = api_key or os.getenv("LITELLM_API_KEY")
         self.model = model or os.getenv("LITELLM_EMBEDDING_MODEL")
+        self._explicit_embedding_dimensions = embedding_dimensions is not None
+        self.embedding_dimensions = self._resolve_embedding_dimensions(embedding_dimensions)
         if not self.model:
             warnings.warn(
                 "LiteLLMEmbeddingService initialized without model; this is deprecated and will "
@@ -67,10 +72,8 @@ class LiteLLMEmbeddingService:
             )
 
         self.team_id = team_id
-        # Tracks whether the provider rejected input_type. Once set to True for
-        # this service instance, input_type is omitted from all subsequent requests.
-        # Temporary approach until LiteLLM supports dropping unsupported provider params.
-        self._input_type_unsupported = False
+        # Some providers reject dimension override. If that happens once, stop sending it.
+        self._embedding_dimensions_unsupported = False
         self.embedding_batch_size = self._resolve_int_setting(
             embedding_batch_size,
             setting_name="embedding_batch_size",
@@ -168,6 +171,26 @@ class LiteLLMEmbeddingService:
                 "Set proxy_url or LITELLM_PROXY_URL."
             )
 
+    def _resolve_embedding_dimensions(self, value: Optional[int]) -> int:
+        if value is not None:
+            return self._resolve_int_setting(
+                value,
+                setting_name="embedding_dimensions",
+                default_value=1024,
+                min_value=1,
+            )
+
+        env_value = os.getenv("EMBEDDING_DIMENSIONS") or os.getenv("LITELLM_EMBEDDING_DIMENSIONS")
+        if env_value is not None:
+            return self._resolve_int_setting(
+                env_value,
+                setting_name="embedding_dimensions",
+                default_value=1024,
+                min_value=1,
+            )
+
+        return 1024
+
     @staticmethod
     def _safe_int(value: object, default: int = 0) -> int:
         try:
@@ -250,17 +273,13 @@ class LiteLLMEmbeddingService:
             "total_cost_usd": total_cost_usd,
         }
     
-    def generate_embeddings(self, texts: List[str], input_type: Optional[str] = None) -> List[List[float]]:
+    def generate_embeddings(self, texts: List[str]) -> List[List[float]]:
         """
         Generate embeddings for a list of texts using LiteLLM Proxy
-
+        
         Args:
             texts: List of text strings to embed
-            input_type: Optional embedding input type for asymmetric models
-                (e.g. "search_document" for ingestion, "search_query" for retrieval).
-                Included in the request if the provider supports it; automatically
-                retried without if the provider rejects it.
-
+            
         Returns:
             List of embedding vectors
         """
@@ -274,6 +293,7 @@ class LiteLLMEmbeddingService:
             (text.strip()[:self.embedding_max_text_chars] if isinstance(text, str) and text.strip() else "empty")
             for text in texts
         ]
+        
         try:
             # Prepare request headers (OpenAI-compatible LiteLLM API)
             headers = {
@@ -326,13 +346,14 @@ class LiteLLMEmbeddingService:
                         "model": self.model,
                         "input": current_group
                     }
-                    if input_type and not self._input_type_unsupported:
-                        payload["input_type"] = input_type
+                    if not self._embedding_dimensions_unsupported:
+                        payload["dimensions"] = self.embedding_dimensions
 
                     result = {}
                     response_headers: dict[str, str] = {}
                     last_exception = None
                     last_response_text = ""
+                    requeue_requested = False
 
                     for timeout_attempt in range(1, self.embedding_request_timeout_retries + 2):
                         try:
@@ -378,22 +399,37 @@ class LiteLLMEmbeddingService:
                         except requests.exceptions.RequestException as request_error:
                             status_code = getattr(getattr(request_error, "response", None), "status_code", None)
 
-                            # If the provider rejected input_type, mark it as
-                            # unsupported and re-queue this group. The while loop
-                            # rebuilds the payload without input_type and retries
-                            # with a fresh attempt budget.
-                            # Temporary until LiteLLM can drop unsupported
-                            # provider-specific params automatically.
                             if (
                                 status_code == 400
-                                and "input_type" in payload
+                                and "dimensions" in payload
                             ):
+                                response_text = getattr(getattr(request_error, "response", None), "text", "") or ""
+                                if self._explicit_embedding_dimensions:
+                                    raise ValueError(
+                                        "Provider rejected required embedding dimensions override "
+                                        f"(model={self.model}, dimensions={self.embedding_dimensions}). "
+                                        f"response={response_text}"
+                                    ) from request_error
                                 logger.warning(
                                     f"Embedding batch {batch_number}/{total_batches}: provider returned 400 "
-                                    f"with input_type={payload['input_type']!r}, retrying without input_type"
+                                    f"with dimensions={payload['dimensions']!r}, retrying without dimensions. "
+                                    f"response={response_text}"
                                 )
-                                self._input_type_unsupported = True
+                                self._embedding_dimensions_unsupported = True
                                 pending_text_groups.insert(0, current_group)
+                                requeue_requested = True
+                                break
+
+                            if (
+                                status_code == 400
+                            ):
+                                response_text = getattr(getattr(request_error, "response", None), "text", "") or ""
+                                logger.warning(
+                                    f"Embedding batch {batch_number}/{total_batches}: provider returned status=400, "
+                                    f"re-queueing subgroup size={len(current_group)}. response={response_text}"
+                                )
+                                pending_text_groups.insert(0, current_group)
+                                requeue_requested = True
                                 break
 
                             supports_legacy_fallback = status_code in {404, 405, 501}
@@ -453,6 +489,9 @@ class LiteLLMEmbeddingService:
                             last_exception = request_error
                             last_response_text = getattr(getattr(request_error, "response", None), "text", "") or ""
                             break
+
+                    if requeue_requested:
+                        continue
 
                     if result:
                         usage_metrics = self._extract_usage_metrics(result, response_headers)
@@ -586,18 +625,17 @@ class LiteLLMEmbeddingService:
             logger.error(f"Error generating embeddings: {str(e)}")
             raise
     
-    def generate_embedding(self, text: str, input_type: Optional[str] = None) -> List[float]:
+    def generate_embedding(self, text: str) -> List[float]:
         """
         Generate embedding for a single text
-
+        
         Args:
             text: Text string to embed
-            input_type: Optional embedding input type (see generate_embeddings)
-
+            
         Returns:
             Embedding vector
         """
-        embeddings = self.generate_embeddings([text], input_type=input_type)
+        embeddings = self.generate_embeddings([text])
         return embeddings[0] if embeddings else []
 
 

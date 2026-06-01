@@ -74,9 +74,8 @@ class RetrievalRequest(BaseModel):
         description=(
             "Enable Method One two-phase SA retrieval. "
             "When true, performs LLM-based selection from top vector search candidates "
-            "to identify the best-matching Standard Approach, then filters the plan "
-            "to query-relevant phases and method groups. "
-            "The selected SA slug and filtered plan are returned in the response."
+            "to identify the best-matching Standard Approach. "
+            "The selected SA slug is returned in the response's selected_sa field."
         ),
     )
 

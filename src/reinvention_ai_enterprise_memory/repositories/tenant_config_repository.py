@@ -159,9 +159,9 @@ class TenantConfigRepository:
                 litellm_llm_request_timeout=getattr(
                     tenant_record, "litellm_llm_request_timeout", 60
                 ),
-                chunking_strategy=getattr(tenant_record, "chunking_strategy", "recursive"),
-                max_chunk_size=getattr(tenant_record, "max_chunk_size", 2000),
-                chunk_overlap=getattr(tenant_record, "chunk_overlap", 200),
+                chunking_strategy=getattr(tenant_record, "chunking_strategy", "paragraph"),
+                max_chunk_size=getattr(tenant_record, "max_chunk_size", 500),
+                chunk_overlap=getattr(tenant_record, "chunk_overlap", 50),
                 paragraphs_per_chunk=getattr(tenant_record, "paragraphs_per_chunk", 5),
                 sentences_per_chunk=getattr(tenant_record, "sentences_per_chunk", 10),
                 min_chunk_size=getattr(tenant_record, "min_chunk_size", 100),
@@ -233,9 +233,9 @@ class TenantConfigRepository:
                 litellm_llm_request_timeout=getattr(
                     tenant_config, "litellm_llm_request_timeout", 60
                 ),
-                chunking_strategy=getattr(tenant_config, "chunking_strategy", "recursive"),
-                max_chunk_size=getattr(tenant_config, "max_chunk_size", 2000),
-                chunk_overlap=getattr(tenant_config, "chunk_overlap", 200),
+                chunking_strategy=getattr(tenant_config, "chunking_strategy", "paragraph"),
+                max_chunk_size=getattr(tenant_config, "max_chunk_size", 500),
+                chunk_overlap=getattr(tenant_config, "chunk_overlap", 50),
                 paragraphs_per_chunk=getattr(tenant_config, "paragraphs_per_chunk", 5),
                 sentences_per_chunk=getattr(tenant_config, "sentences_per_chunk", 10),
                 min_chunk_size=getattr(tenant_config, "min_chunk_size", 100),
