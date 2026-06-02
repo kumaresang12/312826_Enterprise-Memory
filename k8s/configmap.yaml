@@ -22,6 +22,11 @@ data:
   STORE_MODEL_IN_DB: 'True'
   LITELLM_PROXY_URL: ${LITELLM_PROXY_URL}
 
+  # Project flow uses em_projects.embedding_dimension.
+  EMBEDDING_DIMENSIONS: '1024'
+  # Backward-compatible alias consumed by embedding service if EMBEDDING_DIMENSIONS is absent.
+  LITELLM_EMBEDDING_DIMENSIONS: '1024'
+
   # MinIO (document storage)
   #MINIO_ENDPOINT: ${MINIO_ENDPOINT}
   MINIO_ENDPOINT: minio.minio.svc.cluster.local:9000
@@ -57,6 +62,25 @@ data:
   KAFKA_ACKS: '1'
   KAFKA_RETRIES: '3'
 
+  # OpenTelemetry
+  OTEL_SERVICE_NAME: 'em-app'
+  OTEL_TRACES_EXPORTER: "otlp"
+  OTEL_METRICS_EXPORTER: "otlp"
+  OTEL_LOGS_EXPORTER: "otlp"
+  # Exporter
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://otel-collector.control-tower.svc.cluster.local:4317"
+  OTEL_EXPORTER_OTLP_PROTOCOL: "grpc"
+  # Resource Attributes (metadata)
+  OTEL_RESOURCE_ATTRIBUTES: "service.namespace=reinvention-ai,deployment.environment=EMDEV"
+  # Logging
+  OTEL_LOG_LEVEL: "info"
+  OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED: "true"
+  OTEL_PYTHON_LOG_LEVEL: "info"
+  # Python Instrumentations
+  OTEL_PYTHON_INSTRUMENTATIONS: "httpx,fastapi,sqlalchemy,redis"
+  OTEL_PYTHON_INSTRUMENTATION_HTTPX_CAPTURE_HEADERS_SANITIZE_FIELDS: "authorization,cookie,x-api-key,x-auth-token"
+ 
+
   # Redis
   REDIS_HOST: ${REDIS_HOST}
   REDIS_PORT: '6379'
@@ -84,3 +108,5 @@ data:
   MAX_FILES_PER_REQUEST: '10'
   ZIP_MAX_EXTRACTED_FILES_PER_REQUEST: '10'
   ZIP_MAX_UPLOADS_PER_REQUEST: '10'
+  ARC_RELEVANCE_CLASSIFIER_ENABLED: 'true'
+  KAFKA_BOOTSTRAP_SERVERS: 'kafka-cluster-kafka-bootstrap.kafka.svc.cluster.local:9092'

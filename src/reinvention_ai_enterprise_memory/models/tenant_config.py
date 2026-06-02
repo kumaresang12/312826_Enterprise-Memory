@@ -61,6 +61,8 @@ class TenantConfig(BaseModel):
         default=5,
         description="Maximum number of ingestion IDs allowed per retrieval request (tenant-specific limit)"
     )
+    # Language configuration
+    language: str = Field(default="en", description="Language code for tenant (e.g., en, es, fr)")
     
     # Presigned URL configuration
     generate_presigned_url: bool = Field(default=False, description="Whether to generate presigned URLs for raw documents upon ingestion")

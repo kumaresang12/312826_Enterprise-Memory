@@ -144,3 +144,50 @@ def test_generate_cache_key_changes_when_similarity_threshold_changes() -> None:
     assert key_low != key_high
     assert "thr:15" in key_low
     assert "thr:25" in key_high
+
+
+def test_generate_cache_key_is_deterministic_for_ingestion_id_lists() -> None:
+    """Cache keys should be stable for equivalent ingestion_id list filters."""
+    base_args = {
+        "tenant_id": "tenant-1",
+        "classification_context": "general",
+        "language": "en",
+        "query": "How do I migrate SAP workloads?",
+        "retrieval_method": "semantic",
+        "top_k": 10,
+    }
+
+    key_a = QueryNormalizer.generate_cache_key(
+        **base_args,
+        ingestion_id=["ing-2", "ing-1", "ing-2"],
+    )
+    key_b = QueryNormalizer.generate_cache_key(
+        **base_args,
+        ingestion_id=["ing-2", "ing-2", "ing-1"],
+    )
+
+    assert key_a == key_b
+    assert ":ing:ing-1,ing-2,ing-2" in key_a
+
+
+def test_generate_cache_key_ignores_empty_ingestion_id_values() -> None:
+    """Empty ingestion_id entries should not affect cache key serialization."""
+    base_args = {
+        "tenant_id": "tenant-1",
+        "classification_context": "general",
+        "language": "en",
+        "query": "How do I migrate SAP workloads?",
+        "retrieval_method": "semantic",
+        "top_k": 10,
+    }
+
+    key_with_empty_entries = QueryNormalizer.generate_cache_key(
+        **base_args,
+        ingestion_id=["", "ing-1"],
+    )
+    key_single = QueryNormalizer.generate_cache_key(
+        **base_args,
+        ingestion_id="ing-1",
+    )
+
+    assert key_with_empty_entries == key_single

@@ -112,6 +112,7 @@ class MilvusAdapter:
                     try:
                         existing_collection = Collection(collection_name, using=self._connection_alias)
                         fields = getattr(existing_collection.schema, "fields", []) or []
+                        logger.info(f"existing_collection Fields: {fields}")
                         has_dense_vector = any(getattr(f, "name", None) == "dense_vector" for f in fields)
                         has_legacy_embedding = any(getattr(f, "name", None) == "embedding" for f in fields)
                         has_sparse_vector = any(getattr(f, "name", None) == "sparse_vector" for f in fields)
@@ -138,8 +139,12 @@ class MilvusAdapter:
                         has_bm25_function = False
                         try:
                             functions = getattr(existing_collection.schema, "functions", None) or []
+                            logger.info(f"existing_collection functions: {functions}")
                             for function in functions:
-                                function_type = str(getattr(function, "function_type", "")).upper()
+                                #function_type = str(getattr(function, "type", "")).upper()
+                                raw_type = getattr(function, "function_type", getattr(function, "type", None))
+                                function_type = str(getattr(raw_type, "name", raw_type)).upper()
+                                logger.info(f"existing_collection function_type: {function_type}")
                                 input_fields = getattr(function, "input_field_names", []) or []
                                 output_fields = getattr(function, "output_field_names", []) or []
                                 if isinstance(input_fields, str):
