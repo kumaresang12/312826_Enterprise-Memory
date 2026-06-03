@@ -1586,6 +1586,10 @@ async def retrieve_documents(
             answer_service = LLMAnswerService()
             filtered_arc_chunks = _filter_arc_chunks_for_response(arc_result.get("chunks") or [])
             arc_chunk_results = _to_arc_chunk_results(filtered_arc_chunks)
+            _arc_entities = arc_result.get("entities") or []
+            _arc_companion_summaries = [
+                e.companion_summary for e in _arc_entities if e.companion_summary
+            ]
             _arc_miss_llm_start = _time.time()
             arc_llm_response = answer_service.generate_answer(
                 llm_service=embedding_service,
@@ -1593,6 +1597,7 @@ async def retrieve_documents(
                 query=search_query,
                 chunks=arc_chunk_results,
                 total_results=len(filtered_arc_chunks),
+                companion_summaries=_arc_companion_summaries or None,
             )
             await emit_retrieval_llm_summary_generated_event(
                 tenant_id=tenant_id,
