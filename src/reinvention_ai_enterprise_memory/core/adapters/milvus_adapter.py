@@ -496,9 +496,10 @@ class MilvusAdapter:
                     )
                     raise
             
-            # Flush once after all batches are inserted
-            logger.info(f"Flushing collection {collection_name}...")
-            collection.flush()
+            # LOCAL_PERF_PATCH: removed per-document flush() — let Milvus auto-seal
+            # segments. Flush creates tiny sealed segments that degrade search.
+            # Call flush() only once after the entire ingestion job completes.
+            logger.info(f"Inserted all batches into {collection_name} (no flush — auto-seal)")
             
             logger.info(
                 f"✅ Successfully inserted all {total_rows} embeddings into {collection_name} "
