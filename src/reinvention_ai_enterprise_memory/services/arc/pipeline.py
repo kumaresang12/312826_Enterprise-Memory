@@ -29,6 +29,9 @@ from src.reinvention_ai_enterprise_memory.models.arc_retrieval import (
     ArcEntity,
     PipelineMetadata,
 )
+from src.reinvention_ai_enterprise_memory.services.multi_query_retrieval_service import (
+    MultiQueryRetrievalService,
+)
 from src.reinvention_ai_enterprise_memory.services.arc.query_optimizer import optimize_query
 from src.reinvention_ai_enterprise_memory.services.arc.entity_selector import (
     Entity,
@@ -356,10 +359,6 @@ def _retrieve_chunks(
         )
         return [], set()
 
-    # Run Milvus searches in parallel
-    all_chunks: list[dict] = []
-    seen_chunk_ids: set[str] = set()
-
     def _search_single(query: str, embedding: list[float]) -> list[dict]:
         if retrieval_method == "hybrid":
             adapter = MilvusBM25SearchAdapter()
@@ -386,7 +385,7 @@ def _retrieve_chunks(
                 query_embedding=embedding,
                 top_k=chunk_limit,
             )
-        else:
+        else:  # semantic or multi_query (both use semantic search)
             milvus = get_milvus_adapter()
             results = milvus.search_similar_semantic(
                 collection_name=collection_name,
@@ -399,28 +398,57 @@ def _retrieve_chunks(
                 if float(row.get("score", 0.0) or 0.0) >= similarity_threshold
             ]
 
+    # Run Milvus searches in parallel and collect results per query
+    query_results: dict[int, list[dict]] = {}
+    
     with ThreadPoolExecutor(max_workers=len(sub_queries)) as executor:
         futures = {
-            executor.submit(_search_single, query, emb): query
-            for query, emb in zip(sub_queries, embeddings)
+            executor.submit(_search_single, query, emb): idx
+            for idx, (query, emb) in enumerate(zip(sub_queries, embeddings))
         }
         for future in as_completed(futures):
-            query = futures[future]
+            query_idx = futures[future]
             try:
                 results = future.result()
-                for chunk in results:
-                    chunk_id = chunk.get("chunk_id") or str(chunk.get("id", ""))
-                    if chunk_id and chunk_id not in seen_chunk_ids:
-                        seen_chunk_ids.add(chunk_id)
-                        all_chunks.append(chunk)
+                query_results[query_idx] = results
             except Exception:
-                logger.exception("Milvus search failed for query: %s", query[:80])
+                logger.exception(
+                    "Milvus search failed for query %d: %s",
+                    query_idx,
+                    sub_queries[query_idx][:80],
+                )
+                query_results[query_idx] = []
 
-    # Sort by score descending
-    all_chunks.sort(
-        key=lambda c: float(c.get("score", 0.0) or 0.0),
-        reverse=True,
-    )
+    # Apply fusion strategy based on retrieval method
+    if retrieval_method == "multi_query" and len(sub_queries) > 1:
+        # Use RRF fusion for multi-query retrieval
+        logger.info(
+            "ARC using RRF fusion for multi-query retrieval (%d queries)",
+            len(sub_queries),
+        )
+        all_chunks = MultiQueryRetrievalService.apply_rrf_fusion(query_results)
+        seen_chunk_ids = {
+            chunk.get("chunk_id") or str(chunk.get("id", ""))
+            for chunk in all_chunks
+        }
+    else:
+        # Use simple deduplication for hybrid/semantic
+        all_chunks: list[dict] = []
+        seen_chunk_ids: set[str] = set()
+        
+        for idx in sorted(query_results.keys()):
+            results = query_results[idx]
+            for chunk in results:
+                chunk_id = chunk.get("chunk_id") or str(chunk.get("id", ""))
+                if chunk_id and chunk_id not in seen_chunk_ids:
+                    seen_chunk_ids.add(chunk_id)
+                    all_chunks.append(chunk)
+        
+        # Sort by score descending
+        all_chunks.sort(
+            key=lambda c: float(c.get("score", 0.0) or 0.0),
+            reverse=True,
+        )
 
     return all_chunks, seen_chunk_ids
 

@@ -53,7 +53,7 @@ H --> I{Tenant config found and valid?}
 I -->|No| X1[Return 4xx or 5xx error]
 I -->|Yes| J[Extract tenant-level settings]
 
-J --> J1[retrieval_method: semantic or hybrid]
+J --> J1[retrieval_method: semantic, hybrid, or multi_query]
 J1 --> J2[model_name, embedding_model_id]
 J2 --> J3[litellm_team_id, litellm_team_key]
 J3 --> J4[rerank_chunks, retrieval_multiplication_factor]
@@ -91,8 +91,10 @@ CM1 --> CM2{retrieval_method}
 
 CM2 -->|hybrid| HY1[MilvusBM25SearchAdapter.hybrid_search]
 CM2 -->|semantic| SE1[Milvus semantic search + threshold filter]
+CM2 -->|multi_query| MQ1[Multi-query: LLM generates 5 variations + RRF fusion]
 HY1 --> CM3[Build ChunkResult list]
 SE1 --> CM3
+MQ1 --> CM3
 
 CM3 --> CM4[Take candidate_pool up to candidate_k]
 CM4 --> CM5{rerank_chunks enabled in tenant config?}

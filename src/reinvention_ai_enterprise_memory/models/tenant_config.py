@@ -51,7 +51,7 @@ class TenantConfig(BaseModel):
     vector_store_type: str = Field(default="postgres", description="Vector store type (postgres/milvus)")
     
     # Retrieval configuration
-    retrieval_method: str = Field(default="semantic", description="Retrieval method (hybrid/semantic)")
+    retrieval_method: str = Field(default="semantic", description="Retrieval method (hybrid/semantic/multi_query)")
     retrieval_multiplication_factor: float = Field(
         default=1.0,
         description="Multiplier used to expand retrieval candidate count before reranking",

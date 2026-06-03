@@ -55,6 +55,7 @@ from src.reinvention_ai_enterprise_memory.utils.zip_ingestion import ZipIngestio
 from src.reinvention_ai_enterprise_memory.services.llm_answer_service import LLMAnswerService
 from src.reinvention_ai_enterprise_memory.services.llm_rerank_service import LLMRerankService
 from src.reinvention_ai_enterprise_memory.services.method_one_selection_service import MethodOneSASelectionService
+from src.reinvention_ai_enterprise_memory.services.multi_query_retrieval_service import MultiQueryRetrievalService
 from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_plan
 from src.reinvention_ai_enterprise_memory.services.project_service import (
     ProjectInitRollbackError,
@@ -1069,11 +1070,11 @@ async def retrieve_documents(
                     detail=f"Tenant configuration not found for {tenant_id}/{classification_context}. Please configure tenant settings in database.",
                 )
             retrieval_method = (tenant_config.retrieval_method).lower()
-            if retrieval_method not in {"semantic", "hybrid", "mmr"}:
+            if retrieval_method not in {"semantic", "hybrid", "mmr", "multi_query"}:
                 logger.error("Invalid retrieval_method in tenant config: %s", retrieval_method)
                 raise HTTPException(
                     status_code=400,
-                    detail="retrieval method must be one of: semantic, hybrid, mmr",
+                    detail="retrieval method must be one of: semantic, hybrid, mmr, multi_query",
                 )
 
             llm_model = tenant_config.model_name
@@ -2026,11 +2027,31 @@ async def retrieve_documents(
                 )
                 score_key = "score"
 
+            elif retrieval_method == "multi_query":
+                # Multi-query retrieval with RRF fusion
+                milvus = get_milvus_adapter()
+                multi_query_service = MultiQueryRetrievalService()
+                candidates_scored = multi_query_service.execute_multi_query_retrieval(
+                    original_query=normalized_query,
+                    embedding_service=embedding_service,
+                    milvus_adapter=milvus,
+                    llm_model=llm_model,
+                    collection_name=collection_name,
+                    tenant_id=tenant_id,
+                    candidate_k=candidate_k,
+                    similarity_threshold=similarity_threshold,
+                    specified_version=specified_version,
+                    ingestion_ids=validated_request.ingestion_id,
+                )
+                score_key = "rrf_score"
+
+
             else:
                 raise HTTPException(
                     status_code=400,
-                    detail="retrieval method must be one of: semantic, hybrid, mmr",
+                    detail="retrieval method must be one of: semantic, hybrid, mmr, multi_query",
                 )
+
 
             initial_chunk_results = [build_chunk_result(row, score_key=score_key) for row in candidates_scored]
         
