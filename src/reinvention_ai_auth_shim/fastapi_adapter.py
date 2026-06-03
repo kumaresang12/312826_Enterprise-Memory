@@ -119,8 +119,9 @@ class AuthShimMiddleware(BaseHTTPMiddleware):
 def get_token_claims(
     request: Request,
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
-) -> TokenClaims:
+) -> TokenClaims:   
     existing_claims = getattr(request.state, "token_claims", None)
+    
     if isinstance(existing_claims, TokenClaims):
         return existing_claims
 

@@ -29,6 +29,7 @@ from src.reinvention_ai_enterprise_memory.core.processors import (
 from src.reinvention_ai_enterprise_memory.core.vectorstores.milvus_bm25_search import (
     MilvusBM25SearchAdapter,
 )
+from src.reinvention_ai_enterprise_memory.core.vectorstores.apply_mmr_to_pool import MMRApplyertoPool
 from src.reinvention_ai_enterprise_memory.models.ingestion import (
     DocumentInfo,
     IngestionResponse,
@@ -1068,11 +1069,11 @@ async def retrieve_documents(
                     detail=f"Tenant configuration not found for {tenant_id}/{classification_context}. Please configure tenant settings in database.",
                 )
             retrieval_method = (tenant_config.retrieval_method).lower()
-            if retrieval_method not in {"semantic", "hybrid"}:
+            if retrieval_method not in {"semantic", "hybrid", "mmr"}:
                 logger.error("Invalid retrieval_method in tenant config: %s", retrieval_method)
                 raise HTTPException(
                     status_code=400,
-                    detail="retrieval method must be one of: semantic, hybrid",
+                    detail="retrieval method must be one of: semantic, hybrid, mmr",
                 )
 
             llm_model = tenant_config.model_name
@@ -1195,8 +1196,8 @@ async def retrieve_documents(
             f"language: {language}"
         )
 
-        # Default to hybrid or semantic (both use vector search endpoint)
-        logger.info("Routing to vector search (hybrid/semantic) retrieval")
+        # Route to vector search retrieval (hybrid/semantic/mmr)
+        logger.info("Routing to vector search (hybrid/semantic/mmr) retrieval")
 
         # Get LiteLLM configuration from environment
         litellm_proxy_url = os.getenv("LITELLM_PROXY_URL")
@@ -2005,10 +2006,30 @@ async def retrieve_documents(
                     if float(row.get("score", 0.0) or 0.0) >= similarity_threshold
                 ]
                 score_key = "score"
+            elif retrieval_method == "mmr":
+                milvus = get_milvus_adapter()
+                pool_multiplier = 4
+                pool_size = max(candidate_k * pool_multiplier, 16)
+                candidate_pool = milvus.search_similar_semantic(
+                    collection_name=collection_name,
+                    query_embedding=query_embedding,
+                    tenant_id=tenant_id,
+                    top_k=pool_size,
+                    specified_version=specified_version,
+                    ingestion_ids=validated_request.ingestion_id,  
+                )
+                mmr_applier = MMRApplyertoPool()
+                candidates_scored = mmr_applier.apply_mmr(
+                    query_embedding=query_embedding,
+                    top_k=candidate_k,
+                    candidate_pool=candidate_pool
+                )
+                score_key = "score"
+
             else:
                 raise HTTPException(
                     status_code=400,
-                    detail="retrieval method must be one of: semantic, hybrid",
+                    detail="retrieval method must be one of: semantic, hybrid, mmr",
                 )
 
             initial_chunk_results = [build_chunk_result(row, score_key=score_key) for row in candidates_scored]

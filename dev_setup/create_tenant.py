@@ -58,7 +58,7 @@ def create_tenant(
         model_name: LLM model for processing
         embedding_model_id: Embedding model identifier
         chunking_strategy: Document chunking strategy
-        retrieval_method: Retrieval method (hybrid/bm25/semantic)
+        retrieval_method: Retrieval method (hybrid/bm25/semantic/mmr)
         vector_store_type: Vector store type (milvus/postgres)
         embedding_batch_size: Embedding batch size per request
         embedding_max_text_chars: Max chars per text sent to embedding endpoint
@@ -314,7 +314,7 @@ Examples:
     parser.add_argument(
         "--retrieval",
         default="semantic",
-        choices=["hybrid", "semantic"],
+        choices=["hybrid", "semantic", "mmr"],
         help="Retrieval method (default: semantic)",
     )
 

@@ -21,6 +21,9 @@ from src.reinvention_ai_enterprise_memory.core.processors import LiteLLMEmbeddin
 from src.reinvention_ai_enterprise_memory.core.vectorstores.milvus_bm25_search import (
     MilvusBM25SearchAdapter,
 )
+from src.reinvention_ai_enterprise_memory.core.vectorstores.apply_mmr_to_pool import (
+    MMRApplyertoPool,
+)
 from src.reinvention_ai_enterprise_memory.core.adapters.milvus_adapter import get_milvus_adapter
 from src.reinvention_ai_enterprise_memory.models.arc_retrieval import (
     ArcEntity,
@@ -72,7 +75,7 @@ def run_arc_pipeline(
         tenant_id: Tenant identifier (em_arc).
         classification_context: Classification context (arc).
         language: Language code (en).
-        retrieval_method: 'hybrid' or 'semantic'.
+        retrieval_method: 'hybrid', 'semantic', or 'mmr'.
         llm_model: Model name from tenant config.
         embedding_service: LiteLLM service instance.
         collection_name: Resolved Milvus collection name.
@@ -366,6 +369,22 @@ def _retrieve_chunks(
                 query_embedding=embedding,
                 top_k=chunk_limit,
                 threshold=similarity_threshold,
+            )
+        elif retrieval_method == "mmr":
+            milvus = get_milvus_adapter()
+            pool_multiplier = 4
+            pool_size = max(chunk_limit * pool_multiplier, 16)
+            candidate_pool = milvus.search_similar_semantic(
+                collection_name=collection_name,
+                query_embedding=embedding,
+                tenant_id=tenant_id,
+                top_k=pool_size,
+            )
+            mmr_applier = MMRApplyertoPool()
+            return mmr_applier.apply_mmr(
+                candidate_pool=candidate_pool,
+                query_embedding=embedding,
+                top_k=chunk_limit,
             )
         else:
             milvus = get_milvus_adapter()
