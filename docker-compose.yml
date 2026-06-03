@@ -335,6 +335,9 @@ services:
         '0.0.0.0',
         '--port',
         '8000',
+        '--reload',
+        '--reload-dir',
+        '/app/src',
       ]
     networks:
       - em_network
