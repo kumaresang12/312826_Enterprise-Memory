@@ -86,10 +86,15 @@ def identify_entities(chunks: list[dict]) -> list[Entity]:
         if not source_id:
             continue
 
-        # Determine entity type and slug from source_id
+        # Determine entity type and slug from source_id.
+        # Asset source_ids are prefixed with "asset." (spike format) or
+        # "asset--" (production ingestion format).
         if source_id.startswith("asset."):
             entity_type = "asset"
             slug = source_id[len("asset."):]
+        elif source_id.startswith("asset--"):
+            entity_type = "asset"
+            slug = source_id[len("asset--"):]
         else:
             entity_type = "solution"
             slug = source_id
@@ -97,20 +102,27 @@ def identify_entities(chunks: list[dict]) -> list[Entity]:
         if not slug:
             continue
 
-        # Extract content type from file_name (e.g., "slug--solution-narrative.txt")
+        # Extract content type from file_name (e.g., "slug--narrative.txt")
         file_name = chunk.get("file_name") or metadata.get("file_name", "")
-
-        # If source_id is absent but we have a file_name like
-        # "<slug>--<content_type>.txt", derive slug from it.
-        if not slug and "--" in file_name:
-            slug = file_name.split("--", 1)[0].strip()
-
-        if not slug:
-            continue
 
         content_type = ""
         if "--" in file_name:
             content_type = file_name.rsplit("--", 1)[1].replace(".txt", "").strip()
+
+        # Group chunks by base entity slug, stripping the --doctype suffix.
+        # Source IDs like "accelerate-clinical-solution--evidence" and
+        # "accelerate-clinical-solution--narrative" should map to the same
+        # entity "accelerate-clinical-solution".  Without this, each doctype
+        # variant becomes a separate "entity" and companion lookup fails
+        # (companion files are named by base slug, not source_id).
+        if entity_type == "solution" and "--" in slug:
+            # Extract content type from slug if not already found in file_name
+            if not content_type:
+                content_type = slug.rsplit("--", 1)[1]
+            slug = slug.rsplit("--", 1)[0]
+
+        if not slug:
+            continue
 
         # Get similarity score
         similarity = float(
