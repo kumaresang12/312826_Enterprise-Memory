@@ -1360,6 +1360,7 @@ async def retrieve_documents(
                     cached_arc_result["llm_response"] = cached_llm_response
 
                 arc_total_ms = (_time.time() - arc_start_time) * 1000
+                logger.info("[RETRIEVAL:ARC] cache=HIT query=%r tenant=%s", search_query[:100], tenant_id)
                 logger.info(
                     "ARC cache hit for query: %s — cache_lookup=%.1fms, total=%.1fms",
                     search_query[:50],
@@ -1425,6 +1426,23 @@ async def retrieve_documents(
             sub_query_count = int(getattr(pipeline_metadata, "sub_query_count", 1) or 1)
             arc_chunks = arc_result.get("chunks") or []
             arc_entities = arc_result.get("entities") or []
+
+            # --- Retrieval decision log ---
+            _arc_entity_slugs = [getattr(e, "slug", "?") for e in arc_entities[:10]] if arc_entities else []
+            logger.info(
+                "[RETRIEVAL:ARC] query=%r tenant=%s | %d chunks, %d entities: %s",
+                search_query[:100], tenant_id,
+                len(arc_chunks), len(arc_entities),
+                _arc_entity_slugs,
+            )
+            for i, ent in enumerate(arc_entities[:5]):
+                logger.info(
+                    "[RETRIEVAL:ARC]   entity[%d] slug=%s confidence=%.1f%% type=%s",
+                    i,
+                    getattr(ent, 'slug', '?'),
+                    getattr(ent, 'confidence', 0) or 0,
+                    getattr(ent, 'entity_type', '?'),
+                )
 
             source_ids = sorted(
                 {
@@ -1861,8 +1879,12 @@ async def retrieve_documents(
                         ingestion_pairs,
                     )
             
-            logger.info(f"Returning {len(result_chunks)} cached chunks")
-            
+            # --- Retrieval decision log ---
+            logger.info(
+                "[RETRIEVAL] cache=HIT query=%r tenant=%s context=%s | %d chunks",
+                search_query[:100], tenant_id, classification_context, len(result_chunks),
+            )
+
             # Method One two-phase SA selection (Phase 2) — always runs live, not cached
             selected_sa = None
             sa_plan = []
@@ -1893,6 +1915,11 @@ async def retrieve_documents(
                 if selected_sa:
                     sa_plan = get_sa_plan(selected_sa)
                     logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
+                    # --- Retrieval decision log ---
+                    logger.info(
+                        "[RETRIEVAL:M1] selected_sa=%s sa_plan_steps=%d",
+                        selected_sa, len(sa_plan),
+                    )
 
             await emit_retrieval_completed_event(
                 tenant_id=tenant_id,
@@ -2126,6 +2153,27 @@ async def retrieve_documents(
                     chunk.source_id = source_id
 
         total_results = len(candidate_pool)
+
+        # --- Retrieval decision log ---
+        _source_ids = [c.source_id for c in final_chunks if hasattr(c, 'source_id') and c.source_id]
+        _unique_sources = list(dict.fromkeys(_source_ids))  # preserve order, dedup
+        logger.info(
+            "[RETRIEVAL] query=%r tenant=%s context=%s method=%s | "
+            "%d chunks returned (from %d candidates) | "
+            "sources: %s",
+            search_query[:100], tenant_id, classification_context, retrieval_method,
+            len(final_chunks), total_results,
+            _unique_sources[:10],
+        )
+        for i, c in enumerate(final_chunks[:10]):
+            logger.info(
+                "[RETRIEVAL]   chunk[%d] score=%.1f%% source_id=%s (%d chars)",
+                i,
+                getattr(c, 'similarity_percentage', 0) or 0,
+                getattr(c, 'source_id', '?'),
+                len(getattr(c, 'chunk_text', '') or ''),
+            )
+
         answer_service = LLMAnswerService()
         failed_step = "llm_summary"
         with CacheTimer() as llm_summary_timer:
@@ -2194,6 +2242,11 @@ async def retrieve_documents(
             if selected_sa:
                 sa_plan = get_sa_plan(selected_sa)
                 logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
+                # --- Retrieval decision log ---
+                logger.info(
+                    "[RETRIEVAL:M1] selected_sa=%s sa_plan_steps=%d",
+                    selected_sa, len(sa_plan),
+                )
 
         # Phase relevance filtering — reduces plan to query-relevant
         # phases and method groups via LLM (RIAI-4107)

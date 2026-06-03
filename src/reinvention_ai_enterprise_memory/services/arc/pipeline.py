@@ -117,6 +117,11 @@ def run_arc_pipeline(
         len(sub_queries),
         step1_ms,
     )
+    logger.info(
+        "ARC Step 1 detail — original=%r, sub_queries=%s",
+        search_query[:150],
+        [q[:120] for q in sub_queries],
+    )
 
     # ── Step 2: Vector Retrieval (batch embed + parallel search) ──
     step2_start = time.time()
@@ -132,7 +137,13 @@ def run_arc_pipeline(
 
     step2_ms = (time.time() - step2_start) * 1000
     step_latencies["step2_vector_retrieval"] = round(step2_ms, 1)
-    logger.info("ARC Step 2 complete — %d unique chunks retrieved, latency=%.1fms", len(all_chunks), step2_ms)
+    logger.info("ARC Step 2 complete — %d unique chunks retrieved, %d duplicates removed, latency=%.1fms", len(all_chunks), len(chunk_dedup) - len(all_chunks) if len(chunk_dedup) > len(all_chunks) else 0, step2_ms)
+    if all_chunks:
+        _top5 = all_chunks[:5]
+        logger.info(
+            "ARC Step 2 detail — top chunks: %s",
+            [(c.get("source_id", "?")[:60], round(float(c.get("score", 0) or 0), 3)) for c in _top5],
+        )
 
     if not all_chunks:
         # No chunks found — return empty result
@@ -151,6 +162,10 @@ def run_arc_pipeline(
     step3_ms = (time.time() - step3_start) * 1000
     step_latencies["step3_entity_identification"] = round(step3_ms, 1)
     logger.info("ARC Step 3 complete — %d candidate entities identified, latency=%.1fms", total_candidates, step3_ms)
+    logger.info(
+        "ARC Step 3 detail — candidates: %s",
+        [(e.slug[:60], round(e.confidence, 1), e.chunk_count) for e in candidates[:10]],
+    )
 
     if not candidates:
         warnings.append("No ARC entities identified from retrieved chunks; returning chunk-only response")
@@ -200,6 +215,7 @@ def run_arc_pipeline(
         entity_selection_status = "score_based_fallback"
         warnings.append("No matching entities after LLM selection, used top-3 by score")
 
+    _rejected_slugs = [e.slug for e in candidates if e.slug not in {s.slug for s in selected_entities}]
     step4_ms = (time.time() - step4_start) * 1000
     step_latencies["step4_entity_selection"] = round(step4_ms, 1)
     logger.info(
@@ -207,6 +223,11 @@ def run_arc_pipeline(
         len(selected_entities),
         entity_selection_status,
         step4_ms,
+    )
+    logger.info(
+        "ARC Step 4 detail — selected: %s | rejected: %s",
+        [e.slug[:60] for e in selected_entities],
+        [s[:60] for s in _rejected_slugs[:10]],
     )
 
     # ── Step 5: Companion Loading + Budget Enforcement ──
@@ -238,17 +259,21 @@ def run_arc_pipeline(
         for e in selected_entities
         if e.companion_data
     )
+    _loaded = [e.slug for e in selected_entities if e.companion_data]
+    _missing = [e.slug for e in selected_entities if not e.companion_data]
     step5_ms = (time.time() - step5_start) * 1000
     step_latencies["step5_companion_loading"] = round(step5_ms, 1)
     logger.info(
         "ARC Step 5 complete — %d entities loaded, "
         "synthesis=%d tokens / %d limit, full=%d chars, latency=%.1fms",
-        len([e for e in selected_entities if e.companion_data]),
+        len(_loaded),
         companion_synthesis_tokens,
         COMPANION_BUDGET_TOKENS,
         companion_full_chars,
         step5_ms,
     )
+    if _missing:
+        logger.info("ARC Step 5 detail — companions NOT found: %s", _missing)
 
     # ── Step 6: Build companion_summary per entity ──
     # Uses synthesis-trimmed companion (lean assets) so the summary matches
@@ -267,6 +292,12 @@ def run_arc_pipeline(
     step6_ms = (time.time() - step6_start) * 1000
     step_latencies["step6_companion_summary"] = round(step6_ms, 1)
     logger.info("ARC Step 6 complete — companion summaries built, latency=%.1fms", step6_ms)
+    for e in selected_entities:
+        _sum_len = len(e.companion_summary) if e.companion_summary else 0
+        logger.info(
+            "ARC Step 6 detail — entity=%s summary_chars=%d has_companion=%s",
+            e.slug[:60], _sum_len, bool(e.companion_data),
+        )
 
     # ── Step 7: Package Result ──
     step7_start = time.time()

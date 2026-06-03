@@ -87,8 +87,12 @@ class RetrievalService:
             )
 
             # "search_query" for asymmetric embedding — see LiteLLMEmbeddingService.generate_embeddings()
+            logger.info(
+                "[RETRIEVAL] embedding query: %r (model=%s, input_type=search_query)",
+                request.search_query[:150], tenant_config.embedding_model_id,
+            )
             query_embedding = embedding_service.generate_embedding(request.search_query, input_type="search_query")
-            logger.info(f"Generated query embedding: {len(query_embedding)} dimensions")
+            logger.info(f"[RETRIEVAL] query embedded: {len(query_embedding)} dimensions")
 
             # Step 3: Get vector store adapter from environment variable
             vector_store_type = os.getenv("VECTOR_STORE_TYPE")
