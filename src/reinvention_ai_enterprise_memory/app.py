@@ -56,6 +56,7 @@ from src.reinvention_ai_enterprise_memory.services.llm_answer_service import LLM
 from src.reinvention_ai_enterprise_memory.services.llm_rerank_service import LLMRerankService
 from src.reinvention_ai_enterprise_memory.services.method_one_selection_service import MethodOneSASelectionService
 from src.reinvention_ai_enterprise_memory.services.multi_query_retrieval_service import MultiQueryRetrievalService
+from src.reinvention_ai_enterprise_memory.services.hyde_retrieval_service import retrieve_with_hyde
 from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_plan
 from src.reinvention_ai_enterprise_memory.services.project_service import (
     ProjectInitRollbackError,
@@ -1070,11 +1071,11 @@ async def retrieve_documents(
                     detail=f"Tenant configuration not found for {tenant_id}/{classification_context}. Please configure tenant settings in database.",
                 )
             retrieval_method = (tenant_config.retrieval_method).lower()
-            if retrieval_method not in {"semantic", "hybrid", "mmr", "multi_query"}:
+            if retrieval_method not in {"semantic", "hybrid", "mmr", "multi_query", "hyde"}:
                 logger.error("Invalid retrieval_method in tenant config: %s", retrieval_method)
                 raise HTTPException(
                     status_code=400,
-                    detail="retrieval method must be one of: semantic, hybrid, mmr, multi_query",
+                    detail="retrieval method must be one of: semantic, hybrid, mmr, multi_query, hyde",
                 )
 
             llm_model = tenant_config.model_name
@@ -1197,8 +1198,8 @@ async def retrieve_documents(
             f"language: {language}"
         )
 
-        # Route to vector search retrieval (hybrid/semantic/mmr)
-        logger.info("Routing to vector search (hybrid/semantic/mmr) retrieval")
+        # Route to vector search retrieval (hybrid/semantic/mmr/multi_query/hyde)
+        logger.info("Routing to vector search (hybrid/semantic/mmr/multi_query/hyde) retrieval")
 
         # Get LiteLLM configuration from environment
         litellm_proxy_url = os.getenv("LITELLM_PROXY_URL")
@@ -2045,11 +2046,26 @@ async def retrieve_documents(
                 )
                 score_key = "rrf_score"
 
+            elif retrieval_method == "hyde":
+                # HyDE retrieval - generate hypothetical document and search
+                milvus = get_milvus_adapter()
+                candidates_scored, score_key = retrieve_with_hyde(
+                    collection_name=collection_name,
+                    query=normalized_query,
+                    query_embedding=query_embedding,
+                    tenant_id=tenant_id,
+                    top_k=candidate_k,
+                    similarity_threshold=similarity_threshold,
+                    embedding_service=embedding_service,
+                    llm_model_name=llm_model,
+                    ingestion_ids=validated_request.ingestion_id,
+                    specified_version=specified_version,
+                )
 
             else:
                 raise HTTPException(
                     status_code=400,
-                    detail="retrieval method must be one of: semantic, hybrid, mmr, multi_query",
+                    detail="retrieval method must be one of: semantic, hybrid, mmr, multi_query, hyde",
                 )
 
 

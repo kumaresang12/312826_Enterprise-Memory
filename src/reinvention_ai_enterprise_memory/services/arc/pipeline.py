@@ -32,6 +32,7 @@ from src.reinvention_ai_enterprise_memory.models.arc_retrieval import (
 from src.reinvention_ai_enterprise_memory.services.multi_query_retrieval_service import (
     MultiQueryRetrievalService,
 )
+from src.reinvention_ai_enterprise_memory.services.hyde_retrieval_service import retrieve_with_hyde
 from src.reinvention_ai_enterprise_memory.services.arc.query_optimizer import optimize_query
 from src.reinvention_ai_enterprise_memory.services.arc.entity_selector import (
     Entity,
@@ -78,7 +79,7 @@ def run_arc_pipeline(
         tenant_id: Tenant identifier (em_arc).
         classification_context: Classification context (arc).
         language: Language code (en).
-        retrieval_method: 'hybrid', 'semantic', or 'mmr'.
+        retrieval_method: 'hybrid', 'semantic', 'mmr', 'multi_query', or 'hyde'.
         llm_model: Model name from tenant config.
         embedding_service: LiteLLM service instance.
         collection_name: Resolved Milvus collection name.
@@ -134,6 +135,7 @@ def run_arc_pipeline(
         embedding_service=embedding_service,
         collection_name=collection_name,
         tenant_id=tenant_id,
+        llm_model=llm_model,
     )
 
     step2_ms = (time.time() - step2_start) * 1000
@@ -338,6 +340,7 @@ def _retrieve_chunks(
     embedding_service: LiteLLMEmbeddingService,
     collection_name: str,
     tenant_id: str,
+    llm_model: str,
 ) -> tuple[list[dict], set[str]]:
     """Step 2: Batch embed sub-queries and run parallel Milvus searches.
 
@@ -385,6 +388,21 @@ def _retrieve_chunks(
                 query_embedding=embedding,
                 top_k=chunk_limit,
             )
+        elif retrieval_method == "hyde":
+            # HyDE retrieval - generate hypothetical document and search
+            results, _ = retrieve_with_hyde(
+                collection_name=collection_name,
+                query=query,
+                query_embedding=embedding,
+                tenant_id=tenant_id,
+                top_k=chunk_limit,
+                similarity_threshold=similarity_threshold,
+                embedding_service=embedding_service,
+                llm_model_name=llm_model,
+                ingestion_ids=None,
+                specified_version=None,
+            )
+            return results
         else:  # semantic or multi_query (both use semantic search)
             milvus = get_milvus_adapter()
             results = milvus.search_similar_semantic(

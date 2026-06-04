@@ -53,7 +53,7 @@ H --> I{Tenant config found and valid?}
 I -->|No| X1[Return 4xx or 5xx error]
 I -->|Yes| J[Extract tenant-level settings]
 
-J --> J1[retrieval_method: semantic, hybrid, or multi_query]
+J --> J1[retrieval_method: semantic, hybrid, mmr, multi_query, or hyde]
 J1 --> J2[model_name, embedding_model_id]
 J2 --> J3[litellm_team_id, litellm_team_key]
 J3 --> J4[rerank_chunks, retrieval_multiplication_factor]
@@ -91,10 +91,14 @@ CM1 --> CM2{retrieval_method}
 
 CM2 -->|hybrid| HY1[MilvusBM25SearchAdapter.hybrid_search]
 CM2 -->|semantic| SE1[Milvus semantic search + threshold filter]
+CM2 -->|mmr| MMR1[MMR: Pool-based with diversity optimization]
 CM2 -->|multi_query| MQ1[Multi-query: LLM generates 5 variations + RRF fusion]
+CM2 -->|hyde| HYD1[HyDE: Generate hypothetical doc + embed + search]
 HY1 --> CM3[Build ChunkResult list]
 SE1 --> CM3
+MMR1 --> CM3
 MQ1 --> CM3
+HYD1 --> CM3
 
 CM3 --> CM4[Take candidate_pool up to candidate_k]
 CM4 --> CM5{rerank_chunks enabled in tenant config?}
@@ -116,5 +120,5 @@ X1 --> X2[retrieve_documents exception handler]
 X2 --> X3[Return HTTP 500]
 
 classDef bw fill:#ffffff,stroke:#000000,color:#000000,stroke-width:1px;
-class A,B,C,D,E,F,G,H,I,J,J1,J2,J3,J4,K,L,M,N,O,P,Q,R,S,T,U,V,W,CH1,CH2,CH3,CH4,CH5,CH6,CH7,CM1,CM2,HY1,SE1,CM3,CM4,CM5,RR1,RR2,CM6,CM7,CM8,CM9,M11,M12,CM10,CM11,X1,X2,X3 bw;
+class A,B,C,D,E,F,G,H,I,J,J1,J2,J3,J4,K,L,M,N,O,P,Q,R,S,T,U,V,W,CH1,CH2,CH3,CH4,CH5,CH6,CH7,CM1,CM2,HY1,SE1,MMR1,MQ1,HYD1,CM3,CM4,CM5,RR1,RR2,CM6,CM7,CM8,CM9,M11,M12,CM10,CM11,X1,X2,X3 bw;
 ```
