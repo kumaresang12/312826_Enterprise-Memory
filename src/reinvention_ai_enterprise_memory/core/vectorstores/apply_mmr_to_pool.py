@@ -1,7 +1,11 @@
 from __future__ import annotations
 
+import logging
 import numpy as np
 from typing import Any, Dict, List
+
+
+logger = logging.getLogger(__name__)
 
 
 class MMRApplyertoPool:
@@ -9,18 +13,40 @@ class MMRApplyertoPool:
         self.lambda_param = lambda_param
 
     def apply_mmr(self, candidate_pool: List[Dict[str, Any]], query_embedding, top_k: int = 10):
-        if not candidate_pool:
+        if not candidate_pool or top_k <= 0:
             return []
-        valid_candidates = [
-            item for item in candidate_pool
-            if item.get("embedding") is not None
-        ]
+
+        try:
+            query_vector = np.asarray(query_embedding, dtype=np.float32).reshape(-1)
+        except (TypeError, ValueError):
+            logger.warning("MMR skipped: invalid query embedding type")
+            return []
+
+        if query_vector.size == 0:
+            logger.warning("MMR skipped: empty query embedding")
+            return []
+
+        valid_candidates: list[Dict[str, Any]] = []
+        candidate_vectors: list[np.ndarray] = []
+        for item in candidate_pool:
+            raw_embedding = item.get("embedding")
+            if raw_embedding is None:
+                continue
+            try:
+                emb = np.asarray(raw_embedding, dtype=np.float32).reshape(-1)
+            except (TypeError, ValueError):
+                continue
+            if emb.size != query_vector.size:
+                continue
+            valid_candidates.append(item)
+            candidate_vectors.append(emb)
 
         if not valid_candidates:
+            logger.info("MMR candidate pool has no valid embeddings; returning empty result")
             return []
 
-        candidate_embeddings = np.array([item["embedding"] for item in valid_candidates])
-        relevance_scores = np.dot(candidate_embeddings, query_embedding)
+        candidate_embeddings = np.vstack(candidate_vectors)
+        relevance_scores = candidate_embeddings @ query_vector
 
         selected: list[int] = []
         selected_score: list[float] = []
