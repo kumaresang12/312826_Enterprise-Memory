@@ -599,7 +599,11 @@ class InputValidator:
         if not retrieval_method:
             return "hybrid"  # Default value
 
-        valid_methods = ["hybrid", "bm25", "semantic"]
+        from src.reinvention_ai_enterprise_memory.services.retrieval_strategy import (
+            get_supported_retrieval_methods,
+        )
+
+        valid_methods = sorted(get_supported_retrieval_methods())
         method_lower = retrieval_method.lower().strip()
 
         if method_lower not in valid_methods:

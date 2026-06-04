@@ -22,12 +22,8 @@ from fastapi import (
     UploadFile,
 )
 from fastapi.middleware.cors import CORSMiddleware
-from src.reinvention_ai_enterprise_memory.core.adapters.milvus_adapter import get_milvus_adapter
 from src.reinvention_ai_enterprise_memory.core.processors import (
     LiteLLMEmbeddingService,
-)
-from src.reinvention_ai_enterprise_memory.core.vectorstores.milvus_bm25_search import (
-    MilvusBM25SearchAdapter,
 )
 from src.reinvention_ai_enterprise_memory.models.ingestion import (
     DocumentInfo,
@@ -59,6 +55,11 @@ from src.reinvention_ai_enterprise_memory.services.project_service import (
     ProjectInitRollbackError,
     ProjectInitRuntimeRollbackError,
     ProjectService,
+)
+from src.reinvention_ai_enterprise_memory.services.retrieval_strategy import (
+    RetrievalExecutionContext,
+    execute_retrieval_method,
+    get_supported_retrieval_methods,
 )
 from src.reinvention_ai_enterprise_memory.services.redis_cache_service import get_redis_cache_service
 from src.reinvention_ai_enterprise_memory.repositories.ingestion_repository import IngestionRepository
@@ -1068,11 +1069,15 @@ async def retrieve_documents(
                     detail=f"Tenant configuration not found for {tenant_id}/{classification_context}. Please configure tenant settings in database.",
                 )
             retrieval_method = (tenant_config.retrieval_method).lower()
-            if retrieval_method not in {"semantic", "hybrid"}:
+            supported_methods = get_supported_retrieval_methods()
+            if retrieval_method not in supported_methods:
                 logger.error("Invalid retrieval_method in tenant config: %s", retrieval_method)
                 raise HTTPException(
                     status_code=400,
-                    detail="retrieval method must be one of: semantic, hybrid",
+                    detail=(
+                        "retrieval method must be one of: "
+                        + ", ".join(sorted(supported_methods))
+                    ),
                 )
 
             llm_model = tenant_config.model_name
@@ -1977,39 +1982,25 @@ async def retrieve_documents(
         # Time the retrieval operation
         failed_step = "vector_search"
         with CacheTimer() as retrieval_timer:
-            if retrieval_method == "hybrid":
-                bm25_adapter = MilvusBM25SearchAdapter()
-                candidates_scored = bm25_adapter.hybrid_search(
-                    collection_name=collection_name,
-                    query=normalized_query,  
-                    query_embedding=query_embedding,  
-                    top_k=candidate_k,
-                    threshold=similarity_threshold,
-                    ingestion_ids=validated_request.ingestion_id,  # Pass list or None
-                    specified_version=specified_version,
+            retrieval_context = RetrievalExecutionContext(
+                collection_name=collection_name,
+                query=normalized_query,
+                query_embedding=query_embedding,
+                tenant_id=tenant_id,
+                top_k=candidate_k,
+                similarity_threshold=similarity_threshold,
+                embedding_service=embedding_service,
+                llm_model_name=llm_model,
+                ingestion_ids=validated_request.ingestion_id,
+                specified_version=specified_version,
+            )
+            try:
+                candidates_scored, score_key = execute_retrieval_method(
+                    retrieval_method=retrieval_method,
+                    context=retrieval_context,
                 )
-                score_key = "score"
-            elif retrieval_method == "semantic":
-                milvus = get_milvus_adapter()
-                semantic_candidates = milvus.search_similar_semantic(
-                    collection_name=collection_name,
-                    query_embedding=query_embedding,
-                    tenant_id=tenant_id,
-                    top_k=candidate_k,
-                    specified_version=specified_version,
-                    ingestion_ids=validated_request.ingestion_id,  # Pass list or None
-                )
-                candidates_scored = [
-                    row
-                    for row in semantic_candidates
-                    if float(row.get("score", 0.0) or 0.0) >= similarity_threshold
-                ]
-                score_key = "score"
-            else:
-                raise HTTPException(
-                    status_code=400,
-                    detail="retrieval method must be one of: semantic, hybrid",
-                )
+            except ValueError as retrieval_error:
+                raise HTTPException(status_code=400, detail=str(retrieval_error)) from retrieval_error
 
             initial_chunk_results = [build_chunk_result(row, score_key=score_key) for row in candidates_scored]
         

@@ -18,10 +18,6 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 
 from src.reinvention_ai_enterprise_memory.core.processors import LiteLLMEmbeddingService
-from src.reinvention_ai_enterprise_memory.core.vectorstores.milvus_bm25_search import (
-    MilvusBM25SearchAdapter,
-)
-from src.reinvention_ai_enterprise_memory.core.adapters.milvus_adapter import get_milvus_adapter
 from src.reinvention_ai_enterprise_memory.models.arc_retrieval import (
     ArcEntity,
     PipelineMetadata,
@@ -44,6 +40,10 @@ from src.reinvention_ai_enterprise_memory.services.arc.companion_loader import (
 from src.reinvention_ai_enterprise_memory.utils.retrieval_utils import (
     build_chunk_result,
     resolve_collection_name,
+)
+from src.reinvention_ai_enterprise_memory.services.retrieval_strategy import (
+    RetrievalExecutionContext,
+    execute_retrieval_method,
 )
 
 logger = logging.getLogger(__name__)
@@ -126,6 +126,7 @@ def run_arc_pipeline(
         similarity_threshold=similarity_threshold,
         retrieval_method=retrieval_method,
         embedding_service=embedding_service,
+        llm_model_name=llm_model,
         collection_name=collection_name,
         tenant_id=tenant_id,
     )
@@ -330,6 +331,7 @@ def _retrieve_chunks(
     similarity_threshold: float,
     retrieval_method: str,
     embedding_service: LiteLLMEmbeddingService,
+    llm_model_name: str,
     collection_name: str,
     tenant_id: str,
 ) -> tuple[list[dict], set[str]]:
@@ -358,27 +360,21 @@ def _retrieve_chunks(
     seen_chunk_ids: set[str] = set()
 
     def _search_single(query: str, embedding: list[float]) -> list[dict]:
-        if retrieval_method == "hybrid":
-            adapter = MilvusBM25SearchAdapter()
-            return adapter.hybrid_search(
-                collection_name=collection_name,
-                query=query,
-                query_embedding=embedding,
-                top_k=chunk_limit,
-                threshold=similarity_threshold,
-            )
-        else:
-            milvus = get_milvus_adapter()
-            results = milvus.search_similar_semantic(
-                collection_name=collection_name,
-                query_embedding=embedding,
-                tenant_id=tenant_id,
-                top_k=chunk_limit,
-            )
-            return [
-                row for row in results
-                if float(row.get("score", 0.0) or 0.0) >= similarity_threshold
-            ]
+        retrieval_context = RetrievalExecutionContext(
+            collection_name=collection_name,
+            query=query,
+            query_embedding=embedding,
+            tenant_id=tenant_id,
+            top_k=chunk_limit,
+            similarity_threshold=similarity_threshold,
+            embedding_service=embedding_service,
+            llm_model_name=llm_model_name,
+        )
+        results, _ = execute_retrieval_method(
+            retrieval_method=retrieval_method,
+            context=retrieval_context,
+        )
+        return results
 
     with ThreadPoolExecutor(max_workers=len(sub_queries)) as executor:
         futures = {
