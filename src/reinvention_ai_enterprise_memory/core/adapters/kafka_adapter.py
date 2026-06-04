@@ -174,7 +174,7 @@ class KafkaEventProducer:
                 "retry_count": 0,
             }
 
-            # LOCAL_PERF_PATCH: use document_id for even partition distribution
+            # Partition by document_id for even distribution across consumers
             partition_key = document_id or ingestion_id
             future = KafkaEventProducer._producer.send(self.topic, key=partition_key, value=event)
             record_metadata = future.get(timeout=10)
@@ -246,7 +246,7 @@ class KafkaEventProducer:
                     if "retry_count" not in event:
                         event["retry_count"] = 0
 
-                    # LOCAL_PERF_PATCH: use document_id for even partition distribution
+                    # Partition by document_id for even distribution across consumers
                     partition_key = event.get("document_id") or event.get("ingestion_id")
 
                     # Comprehensive debug logging

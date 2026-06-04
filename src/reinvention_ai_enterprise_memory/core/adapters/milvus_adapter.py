@@ -496,9 +496,9 @@ class MilvusAdapter:
                     )
                     raise
             
-            # LOCAL_PERF_PATCH: removed per-document flush() — let Milvus auto-seal
-            # segments. Flush creates tiny sealed segments that degrade search.
-            # Call flush() only once after the entire ingestion job completes.
+            # Skip per-document flush — Milvus auto-seals segments at configured
+            # thresholds.  Per-document flush creates tiny sealed segments that
+            # degrade search performance.
             logger.info(f"Inserted all batches into {collection_name} (no flush — auto-seal)")
             
             logger.info(
