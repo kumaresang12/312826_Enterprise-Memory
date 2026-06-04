@@ -2048,7 +2048,6 @@ async def retrieve_documents(
 
             elif retrieval_method == "hyde":
                 # HyDE retrieval - generate hypothetical document and search
-                milvus = get_milvus_adapter()
                 candidates_scored, score_key = retrieve_with_hyde(
                     collection_name=collection_name,
                     query=normalized_query,
