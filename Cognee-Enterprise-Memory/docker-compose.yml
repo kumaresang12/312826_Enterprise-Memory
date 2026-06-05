@@ -1,0 +1,115 @@
+services:
+  # PostgreSQL database (shared between upstream and enterprise-memory)
+  postgres:
+    image: postgres:15-alpine
+    container_name: cognee-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_DB: cognee_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - cognee_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - cognee-network
+    restart: unless-stopped
+
+  # Cognee Upstream service is intentionally disabled here.
+  # Use an already-running upstream on host port 8091.
+  # cognee-upstream:
+  #   ...
+
+  # Cognee Enterprise Memory service
+  enterprise-memory:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: cognee-enterprise-memory
+    environment:
+      PYTHONUNBUFFERED: 1
+      EM_HOST: 0.0.0.0
+      EM_PORT: 8095
+      EM_LOG_LEVEL: INFO
+      EM_MEMORY_BACKEND: cognee
+      EM_DB_SCHEMA: em
+      EM_DB_POOL_MAX: 20
+      EM_DB_COMMAND_TIMEOUT: 30
+      EM_UVICORN_WORKERS: 1
+      EM_UVICORN_KEEP_ALIVE: 120
+      EM_ANYIO_THREADS: 64
+      
+      # Database configuration (same as upstream, different schema)
+      EM_DB_DSN: postgresql://postgres:postgres123@postgres:5432/cognee_db
+      
+      # Upstream Cognee connection (already running outside this compose)
+      COGNEE_UPSTREAM_URL: http://host.docker.internal:8091
+      COGNEE_UPSTREAM_TIMEOUT: 120
+      COGNEE_UPSTREAM_MAX_CONNECTIONS: 50
+      COGNEE_UPSTREAM_MAX_KEEPALIVE_CONNECTIONS: 10
+      
+      # Upstream credentials (auto-registered on first call)
+      COGNEE_UPSTREAM_AUTH_EMAIL: enterprise_memory@cognee.example.com
+      COGNEE_UPSTREAM_AUTH_PASSWORD: enterprise_memory_password_change_me
+      COGNEE_UPSTREAM_TOKEN: ""
+      
+      # Rate limiting
+      EM_RATE_LIMIT_ENABLED: "true"
+      EM_RATE_LIMIT_PER_MINUTE: "120"
+      EM_RATE_LIMIT_MAX_CONCURRENT: "32"
+      EM_RATE_LIMIT_RETRY_AFTER_SECONDS: "30"
+      
+      # Optional improve pass after cognify
+      EM_RUN_IMPROVE_AFTER_COGNIFY: "true"
+      
+      # Retry settings for transient upstream errors
+      COGNEE_UPSTREAM_RETRY_ATTEMPTS: 3
+      COGNEE_UPSTREAM_RETRY_BACKOFF_BASE_MS: 150
+      COGNEE_UPSTREAM_RETRY_MAX_BACKOFF_MS: 5000
+      
+      # Upstream API paths (standard cognee defaults)
+      COGNEE_UPSTREAM_ADD_PATH: /api/v1/add
+      COGNEE_UPSTREAM_COGNIFY_PATH: /api/v1/cognify
+      COGNEE_UPSTREAM_IMPROVE_PATH: /api/v1/improve
+      COGNEE_UPSTREAM_DATASETS_PATH: /api/v1/datasets
+      COGNEE_UPSTREAM_VISUALIZE_PATH: /api/v1/visualize
+      COGNEE_UPSTREAM_DELETE_DATASET_PATH: "/api/v1/datasets/{dataset_id}"
+      COGNEE_UPSTREAM_AUTH_LOGIN_PATH: /api/v1/auth/login
+      COGNEE_UPSTREAM_AUTH_REGISTER_PATH: /api/v1/auth/register
+      COGNEE_UPSTREAM_ADD_FILE_FIELD: data
+      COGNEE_UPSTREAM_ADD_DATASET_PARAM: datasetName
+      COGNEE_UPSTREAM_DATASET_FIELD: datasets
+    
+    ports:
+      - "8095:8095"
+    
+    depends_on:
+      postgres:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    
+    networks:
+      - cognee-network
+    
+    restart: unless-stopped
+    
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8095/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+networks:
+  cognee-network:
+    driver: bridge
+
+volumes:
+  cognee_postgres_data:
+    driver: local

@@ -1,0 +1,247 @@
+{
+  "info": {
+    "name": "Cognee Enterprise Memory",
+    "_postman_id": "c5e7a0d1-em-001-collection",
+    "description": "All HTTP endpoints exposed by the Cognee Enterprise Memory service (FastAPI). Set the `baseUrl` and `collectionId` collection variables before running. The `Cognify > Status` request stores the most recent collection id automatically when you create or list collections.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl",      "value": "http://localhost:8095", "type": "string" },
+    { "key": "collectionId", "value": "EM-DS-000001",         "type": "string" },
+    { "key": "collectionName","value": "demo_collection",     "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] },
+            "description": "Liveness probe + upstream Cognee status."
+          }
+        },
+        {
+          "name": "GET / (UI)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": { "raw": "{{baseUrl}}/", "host": ["{{baseUrl}}"], "path": [""] },
+            "description": "Serves the bundled HTML UI when ui_enabled=true."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Collections",
+      "item": [
+        {
+          "name": "POST /api/v1/collections — Create",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const j = pm.response.json();",
+                  "  if (j.id) pm.collectionVariables.set('collectionId', j.id);",
+                  "  if (j.name) pm.collectionVariables.set('collectionName', j.name);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"{{collectionName}}\",\n  \"description\": \"Demo collection created from Postman\",\n  \"visibility\": \"private\",\n  \"document_types\": [\"prose\"],\n  \"metadata_fields\": [\n    { \"key\": \"author\",  \"required\": false, \"source\": \"system\" },\n    { \"key\": \"region\",  \"required\": true,  \"source\": \"tenant\" }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections"]
+            }
+          }
+        },
+        {
+          "name": "GET /api/v1/collections — List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections"]
+            }
+          }
+        },
+        {
+          "name": "GET /api/v1/datasets — Tile view (with stats + trust)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/datasets",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "datasets"]
+            },
+            "description": "Same set as /collections plus a `stats` block (documents/chunks/entities/edges/nodes), derived `trust` (0-99), and `health` (active|review|pending|failed)."
+          }
+        },
+        {
+          "name": "GET /api/v1/collections/{id} — Read",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}"]
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/v1/collections/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}?purge_upstream=true&wait_upstream=false",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}"],
+              "query": [
+                { "key": "purge_upstream", "value": "true",  "description": "Also remove dataset (files, chunks, graph) from upstream Cognee." },
+                { "key": "wait_upstream",  "value": "false", "description": "If true, block until upstream delete completes." }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Files",
+      "item": [
+        {
+          "name": "POST /api/v1/collections/{id}/files — Upload",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "files", "type": "file", "src": [] }
+              ],
+              "description": "Add one or more files as `files`. Multiple file parts accepted."
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/files",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "files"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cognify",
+      "item": [
+        {
+          "name": "POST /api/v1/collections/{id}/cognify — Start (202)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/cognify",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "cognify"]
+            },
+            "description": "Kicks off graph build in background. Response includes `poll` URL. Poll the status endpoint every ~3s."
+          }
+        },
+        {
+          "name": "GET /api/v1/collections/{id}/cognify/status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/cognify/status",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "cognify", "status"]
+            },
+            "description": "When status == 'succeeded' the response also carries `stats: { documents, chunks, entities, edges, nodes }`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Knowledge Graph",
+      "item": [
+        {
+          "name": "GET /api/v1/collections/{id}/graph",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/graph?max_nodes=500",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "graph"],
+              "query": [
+                { "key": "max_nodes", "value": "500", "description": "Cap node count (1-5000)." }
+              ]
+            }
+          }
+        },
+        {
+          "name": "GET /api/v1/collections/{id}/graph/html",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/graph/html",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "graph", "html"]
+            },
+            "description": "Raw upstream visualize HTML — render in an iframe."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Traces",
+      "item": [
+        {
+          "name": "GET /api/v1/_traces",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/_traces?limit=100",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "_traces"],
+              "query": [
+                { "key": "limit", "value": "100", "description": "1-200" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "DELETE /api/v1/_traces — Clear",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/_traces",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "_traces"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

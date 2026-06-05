@@ -1,0 +1,30 @@
+# Cognee-CodeGraph runtime deps.
+#
+# IMPORTANT: cognee itself is intentionally NOT pinned here. This
+# service is meant to be launched inside the same Python venv as the
+# upstream Cognee server (typically
+# ``C:\Projects\Reinv.AI\cognee\.venv``) where cognee, its database
+# drivers, and the entire SDK are already installed. Pinning cognee
+# here would either:
+#   * duplicate the install in a sibling venv (storage + bootstrap
+#     time hit), or
+#   * conflict with the upstream cognee version if it diverges.
+#
+# That mirrors how ``Cognee-Migration`` runs.
+#
+# Extras specific to this service:
+#   * tree-sitter-language-pack — single wheel that bundles the
+#     Python / JavaScript / TypeScript / Java grammars we use to
+#     extract symbols. Ships precompiled parsers, no native build
+#     step required on Windows.
+#   * GitPython — used to ``git clone`` a public GitHub repo before
+#     parsing. Authentication for private repos can be wired via the
+#     ``CODEGRAPH_GITHUB_TOKEN`` env var; the GitPython API accepts
+#     HTTPS URLs of the form ``https://<token>@github.com/org/repo``.
+
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+pydantic-settings>=2.0,<3.0
+tree-sitter>=0.21,<1.0
+tree-sitter-language-pack>=0.4,<1.0
+GitPython>=3.1,<4.0

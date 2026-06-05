@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognee Graph Explorer — Force-Directed</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --border: rgba(148, 163, 184, 0.15);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent2: #a78bfa;
+      --seed: #f59e0b;
+      --edge-default: rgba(148, 163, 184, 0.3);
+      --edge-highlight: #38bdf8;
+      --node-fn: #38bdf8;
+      --node-class: #a78bfa;
+      --node-file: #34d399;
+      --node-import: #fb923c;
+      --node-default: #94a3b8;
+      --radius-sidebar: 320px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow: hidden;
+      height: 100vh;
+      display: flex;
+    }
+
+    /* ── Sidebar ─────────────────────────────────── */
+    #sidebar {
+      width: var(--radius-sidebar);
+      min-width: var(--radius-sidebar);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #sidebar header {
+      padding: 16px 16px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    #sidebar header h1 {
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    #sidebar header h1 .icon { font-size: 20px; }
+    #sidebar header p { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+    .control-group { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .control-group label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .control-group input, .control-group select {
+      width: 100%;
+      padding: 6px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .control-group input:focus, .control-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+    }
+    .row { display: flex; gap: 8px; }
+    .row > * { flex: 1; }
+
+    button.primary {
+      width: 100%;
+      padding: 8px 12px;
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button.primary:hover { background: #7dd3fc; }
+    button.primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Stats */
+    #stats {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    #stats .stat-val { color: var(--text); font-weight: 600; }
+
+    /* Node detail */
+    #node-detail {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 16px;
+      font-size: 12px;
+    }
+    #node-detail h3 { font-size: 13px; margin-bottom: 6px; color: var(--accent); }
+    #node-detail .field { margin-bottom: 6px; }
+    #node-detail .field-label { color: var(--muted); font-size: 10px; text-transform: uppercase; }
+    #node-detail .field-value { font-family: 'JetBrains Mono', monospace; word-break: break-all; }
+    #node-detail .connections { margin-top: 12px; }
+    #node-detail .conn-item {
+      padding: 4px 8px;
+      margin-bottom: 3px;
+      background: var(--bg);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: background 0.1s;
+    }
+    #node-detail .conn-item:hover { background: rgba(56, 189, 248, 0.1); }
+    #node-detail .conn-type { color: var(--muted); font-size: 10px; }
+
+    /* Legend */
+    #legend {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 10px;
+      color: var(--muted);
+    }
+    #legend .legend-row { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+    #legend .swatch { width: 10px; height: 10px; border-radius: 2px; }
+
+    /* Filters */
+    #filters { padding: 10px 16px; border-bottom: 1px solid var(--border); }
+    #filters .filter-section { margin-bottom: 10px; }
+    #filters .filter-section:last-child { margin-bottom: 0; }
+    #filters .filter-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    #filters .filter-label {
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+    #filters .filter-action {
+      font-size: 10px;
+      color: var(--accent);
+      cursor: pointer;
+      text-decoration: none;
+    }
+    #filters .filter-action:hover { text-decoration: underline; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 4px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.12s;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.active {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    .chip .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+    .chip .count {
+      font-size: 10px;
+      opacity: 0.7;
+    }
+    #filters .toggle-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    #filters .toggle-row label {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      text-transform: none;
+      font-weight: normal;
+      letter-spacing: 0;
+      margin: 0;
+    }
+    #filters .toggle-row input[type="checkbox"] {
+      width: auto;
+      cursor: pointer;
+    }
+    #filters .degree-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    #filters .degree-row input[type="range"] { flex: 1; }
+    #filters .degree-row .degree-val { color: var(--text); min-width: 16px; text-align: right; }
+
+    /* ── Canvas area ─────────────────────────────── */
+    #canvas-wrap {
+      flex: 1;
+      position: relative;
+      overflow: hidden;
+    }
+    #graph-canvas { width: 100%; height: 100%; display: block; }
+
+    /* Tooltip */
+    #tooltip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 11px;
+      max-width: 260px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      opacity: 0;
+      transition: opacity 0.12s;
+      z-index: 10;
+    }
+    #tooltip.visible { opacity: 1; }
+    #tooltip .tt-title { font-weight: 600; margin-bottom: 2px; }
+    #tooltip .tt-type { color: var(--muted); font-size: 10px; }
+
+    /* Search highlight pulse */
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    /* Minimap */
+    #minimap {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      width: 160px;
+      height: 120px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+      opacity: 0.85;
+    }
+    #minimap canvas { width: 100%; height: 100%; }
+
+    /* Controls overlay */
+    #controls-overlay {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+    }
+    #controls-overlay button {
+      width: 32px; height: 32px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    #controls-overlay button:hover { background: var(--bg); border-color: var(--accent); }
+
+    /* Search bar overlay */
+    #search-bar {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    #search-bar input {
+      width: 220px;
+      padding: 6px 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 12px;
+    }
+    #search-bar input:focus { outline: none; border-color: var(--accent); }
+    #search-bar .result-count { font-size: 10px; color: var(--muted); }
+
+    /* Simulation controls */
+    #sim-controls {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+    #sim-controls label { font-size: 10px; color: var(--muted); }
+    #sim-controls input[type="range"] { width: 80px; }
+  </style>
+</head>
+<body>
+  <!-- Sidebar -->
+  <div id="sidebar">
+    <header>
+      <h1><span class="icon">⬡</span> Graph Explorer</h1>
+      <p>D3 force-directed knowledge graph visualization</p>
+    </header>
+
+    <div class="control-group">
+      <label>API Base URL</label>
+      <input id="api-base" type="text" value="http://localhost:8000" placeholder="http://localhost:8000" />
+    </div>
+
+    <div class="control-group">
+      <label>Dataset Name</label>
+      <input id="dataset" type="text" placeholder="codegraph-my-repo" />
+    </div>
+
+    <div class="control-group">
+      <div class="row">
+        <div>
+          <label>Depth</label>
+          <input id="depth" type="number" value="4" min="1" max="10" />
+        </div>
+        <div>
+          <label>Max Nodes</label>
+          <input id="max-nodes" type="number" value="120" min="10" max="500" />
+        </div>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label>Seed (file or symbol)</label>
+      <input id="seed" type="text" placeholder="e.g. main.py or MyClass" />
+    </div>
+
+    <div class="control-group">
+      <button id="btn-load" class="primary">Load Graph</button>
+    </div>
+
+    <div id="stats">
+      <span><span class="stat-val" id="stat-nodes">0</span> nodes</span>
+      <span><span class="stat-val" id="stat-edges">0</span> edges</span>
+      <span><span class="stat-val" id="stat-fps">0</span> fps</span>
+    </div>
+
+    <div id="filters" style="display: none;">
+      <div class="filter-section">
+        <div class="filter-header">
+          <span class="filter-label">Node Types</span>
+          <a class="filter-action" data-target="node-types">All / None</a>
+        </div>
+        <div class="chip-row" id="node-type-chips"></div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-header">
+          <span class="filter-label">Edge Types</span>
+          <a class="filter-action" data-target="edge-types">All / None</a>
+        </div>
+        <div class="chip-row" id="edge-type-chips"></div>
+      </div>
+
+      <div class="filter-section">
+        <div class="filter-header">
+          <span class="filter-label">Min degree</span>
+          <span class="degree-val" id="min-degree-val">0</span>
+        </div>
+        <div class="degree-row">
+          <input id="min-degree" type="range" min="0" max="20" value="0" />
+        </div>
+      </div>
+
+      <div class="filter-section">
+        <div class="toggle-row">
+          <label><input type="checkbox" id="filter-isolated" /> Hide isolated</label>
+          <label><input type="checkbox" id="filter-labels-only" /> Labels only</label>
+        </div>
+      </div>
+    </div>
+
+    <div id="node-detail">
+      <p style="color: var(--muted); font-style: italic;">
+        Click a node to inspect details, or load a graph to begin.
+      </p>
+    </div>
+
+    <div id="legend">
+      <div class="legend-row"><div class="swatch" style="background: var(--node-fn)"></div> Function</div>
+      <div class="legend-row"><div class="swatch" style="background: var(--node-class)"></div> Class</div>
+      <div class="legend-row"><div class="swatch" style="background: var(--node-file)"></div> File</div>
+      <div class="legend-row"><div class="swatch" style="background: var(--node-import)"></div> Import</div>
+      <div class="legend-row"><div class="swatch" style="background: var(--seed); border-radius:50%"></div> Seed</div>
+    </div>
+  </div>
+
+  <!-- Main canvas area -->
+  <div id="canvas-wrap">
+    <canvas id="graph-canvas"></canvas>
+
+    <div id="search-bar">
+      <input id="search-input" type="text" placeholder="Search nodes…" />
+      <span class="result-count" id="search-count"></span>
+    </div>
+
+    <div id="controls-overlay">
+      <button id="btn-zoom-in" title="Zoom in">+</button>
+      <button id="btn-zoom-out" title="Zoom out">−</button>
+      <button id="btn-fit" title="Fit to view">⊡</button>
+      <button id="btn-pause" title="Pause/Resume simulation">⏸</button>
+    </div>
+
+    <div id="sim-controls">
+      <label>Charge</label>
+      <input id="slider-charge" type="range" min="-600" max="-30" value="-200" />
+      <label>Link dist</label>
+      <input id="slider-link" type="range" min="20" max="200" value="60" />
+    </div>
+
+    <div id="tooltip">
+      <div class="tt-title"></div>
+      <div class="tt-type"></div>
+    </div>
+
+    <div id="minimap"><canvas id="minimap-canvas"></canvas></div>
+  </div>
+
+  <!-- D3.js from CDN -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <script>
+"use strict";
+
+// ════════════════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════════════════
+let graphData = { nodes: [], links: [] };
+let simulation = null;
+let transform = d3.zoomIdentity;
+let selectedNode = null;
+let hoveredNode = null;
+let draggedNode = null;
+let paused = false;
+let searchMatches = new Set();
+
+// Filter state
+const filters = {
+  nodeTypes: new Set(),   // active (visible) node types
+  edgeTypes: new Set(),   // active (visible) edge types
+  minDegree: 0,
+  hideIsolated: false,
+  labelsOnly: false,
+};
+
+// Performance: track FPS
+let frameCount = 0;
+let lastFpsTime = performance.now();
+
+// ════════════════════════════════════════════════════════════════════
+// CANVAS SETUP
+// ════════════════════════════════════════════════════════════════════
+const canvas = document.getElementById("graph-canvas");
+const ctx = canvas.getContext("2d");
+const minimapCanvas = document.getElementById("minimap-canvas");
+const minimapCtx = minimapCanvas.getContext("2d");
+
+function resizeCanvas() {
+  const wrap = document.getElementById("canvas-wrap");
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = wrap.clientWidth * dpr;
+  canvas.height = wrap.clientHeight * dpr;
+  canvas.style.width = wrap.clientWidth + "px";
+  canvas.style.height = wrap.clientHeight + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+  minimapCanvas.width = 160 * dpr;
+  minimapCanvas.height = 120 * dpr;
+  minimapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+// ════════════════════════════════════════════════════════════════════
+// COLOR + SIZING
+// ════════════════════════════════════════════════════════════════════
+const TYPE_COLORS = {
+  FunctionDefinition: "#38bdf8",
+  ClassDefinition: "#a78bfa",
+  CodeFile: "#34d399",
+  ImportStatement: "#fb923c",
+  Repository: "#f472b6",
+  TestSymbol: "#fbbf24",
+};
+const DEFAULT_COLOR = "#94a3b8";
+const SEED_COLOR = "#f59e0b";
+
+function nodeColor(d) {
+  if (d.role === "seed") return SEED_COLOR;
+  return TYPE_COLORS[d.type] || DEFAULT_COLOR;
+}
+
+function nodeRadius(d) {
+  if (d.role === "seed") return 10;
+  // Scale by connection count
+  const conns = (d._inDeg || 0) + (d._outDeg || 0);
+  return Math.max(5, Math.min(14, 4 + conns * 1.2));
+}
+
+// ════════════════════════════════════════════════════════════════════
+// DATA LOADING
+// ════════════════════════════════════════════════════════════════════
+document.getElementById("btn-load").addEventListener("click", loadGraph);
+
+async function loadGraph() {
+  const btn = document.getElementById("btn-load");
+  btn.disabled = true;
+  btn.textContent = "Loading…";
+
+  const apiBase = document.getElementById("api-base").value.trim().replace(/\/$/, "");
+  const dataset = document.getElementById("dataset").value.trim();
+  const seed = document.getElementById("seed").value.trim();
+  const depth = parseInt(document.getElementById("depth").value, 10) || 4;
+  const maxNodes = parseInt(document.getElementById("max-nodes").value, 10) || 120;
+
+  if (!dataset) {
+    alert("Dataset name is required.");
+    btn.disabled = false;
+    btn.textContent = "Load Graph";
+    return;
+  }
+
+  try {
+    let data;
+    if (seed) {
+      // Use impact API for focused subgraph
+      const body = {
+        dataset_name: dataset,
+        target: { symbol: seed, file: seed, description: seed },
+        depth,
+        max_nodes: maxNodes,
+      };
+      const res = await fetch(`${apiBase}/api/v1/code/impact`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+      data = await res.json();
+    } else {
+      // Load full graph via dedicated endpoint
+      const res = await fetch(
+        `${apiBase}/api/v1/code/graph/json?dataset_name=${encodeURIComponent(dataset)}&max_nodes=${maxNodes}`
+      );
+      if (!res.ok) throw new Error(`HTTP ${res.status}: ${await res.text()}`);
+      data = await res.json();
+    }
+
+    processGraphData(data);
+    initSimulation();
+  } catch (err) {
+    alert(`Failed to load graph: ${err.message}`);
+  } finally {
+    btn.disabled = false;
+    btn.textContent = "Load Graph";
+  }
+}
+
+function processGraphData(data) {
+  // Normalize from CodeGraph API response
+  const subgraph = data.subgraph || data;
+  const rawNodes = subgraph.nodes || [];
+  const rawEdges = subgraph.edges || subgraph.links || [];
+
+  // Build node map
+  const nodeMap = new Map();
+  const nodes = rawNodes.map((n) => {
+    const node = {
+      id: n.id,
+      label: n.label || n.name || n.id.split("/").pop().split("::").pop(),
+      type: n.type || "Unknown",
+      role: n.role || "impacted",
+      file_path: n.file_path || n.id,
+      description: n.description || "",
+      _inDeg: 0,
+      _outDeg: 0,
+    };
+    nodeMap.set(node.id, node);
+    return node;
+  });
+
+  // Build links (only those whose endpoints exist)
+  const links = [];
+  for (const e of rawEdges) {
+    const src = e.source || e.from;
+    const tgt = e.target || e.to;
+    if (nodeMap.has(src) && nodeMap.has(tgt)) {
+      links.push({
+        source: src,
+        target: tgt,
+        type: e.type || e.relationship_name || "related",
+      });
+      nodeMap.get(src)._outDeg++;
+      nodeMap.get(tgt)._inDeg++;
+    }
+  }
+
+  graphData = { nodes, links };
+
+  // Update stats
+  document.getElementById("stat-nodes").textContent = nodes.length;
+  document.getElementById("stat-edges").textContent = links.length;
+
+  // Build filter UI from this dataset
+  buildFilterUI();
+}
+
+// ════════════════════════════════════════════════════════════════════
+// FILTERS
+// ════════════════════════════════════════════════════════════════════
+function buildFilterUI() {
+  const nodeTypeCounts = {};
+  const edgeTypeCounts = {};
+  for (const n of graphData.nodes) {
+    nodeTypeCounts[n.type] = (nodeTypeCounts[n.type] || 0) + 1;
+  }
+  for (const l of graphData.links) {
+    edgeTypeCounts[l.type] = (edgeTypeCounts[l.type] || 0) + 1;
+  }
+
+  // Default: all types active
+  filters.nodeTypes = new Set(Object.keys(nodeTypeCounts));
+  filters.edgeTypes = new Set(Object.keys(edgeTypeCounts));
+
+  const nodeChips = document.getElementById("node-type-chips");
+  nodeChips.innerHTML = "";
+  for (const type of Object.keys(nodeTypeCounts).sort()) {
+    const chip = document.createElement("span");
+    chip.className = "chip active";
+    chip.dataset.type = type;
+    chip.innerHTML = `<span class="dot" style="background:${TYPE_COLORS[type] || DEFAULT_COLOR}"></span>${escapeHtml(type)}<span class="count">${nodeTypeCounts[type]}</span>`;
+    chip.addEventListener("click", () => toggleFilter("nodeTypes", type, chip));
+    nodeChips.appendChild(chip);
+  }
+
+  const edgeChips = document.getElementById("edge-type-chips");
+  edgeChips.innerHTML = "";
+  for (const type of Object.keys(edgeTypeCounts).sort()) {
+    const chip = document.createElement("span");
+    chip.className = "chip active";
+    chip.dataset.type = type;
+    chip.innerHTML = `${escapeHtml(type)}<span class="count">${edgeTypeCounts[type]}</span>`;
+    chip.addEventListener("click", () => toggleFilter("edgeTypes", type, chip));
+    edgeChips.appendChild(chip);
+  }
+
+  // Max degree for slider
+  const maxDeg = Math.max(0, ...graphData.nodes.map(n => n._inDeg + n._outDeg));
+  const minDegInput = document.getElementById("min-degree");
+  minDegInput.max = Math.max(20, maxDeg);
+  minDegInput.value = 0;
+  document.getElementById("min-degree-val").textContent = "0";
+  filters.minDegree = 0;
+  filters.hideIsolated = false;
+  filters.labelsOnly = false;
+  document.getElementById("filter-isolated").checked = false;
+  document.getElementById("filter-labels-only").checked = false;
+
+  document.getElementById("filters").style.display = "";
+  updateVisibleCounts();
+}
+
+function toggleFilter(kind, type, chipEl) {
+  if (filters[kind].has(type)) {
+    filters[kind].delete(type);
+    chipEl.classList.remove("active");
+  } else {
+    filters[kind].add(type);
+    chipEl.classList.add("active");
+  }
+  applyFilters();
+}
+
+function setAllFilters(kind, value) {
+  const counts = {};
+  if (kind === "nodeTypes") {
+    for (const n of graphData.nodes) counts[n.type] = true;
+  } else {
+    for (const l of graphData.links) counts[l.type] = true;
+  }
+  const containerId = kind === "nodeTypes" ? "node-type-chips" : "edge-type-chips";
+  const chips = document.querySelectorAll(`#${containerId} .chip`);
+  if (value) {
+    filters[kind] = new Set(Object.keys(counts));
+    chips.forEach(c => c.classList.add("active"));
+  } else {
+    filters[kind] = new Set();
+    chips.forEach(c => c.classList.remove("active"));
+  }
+  applyFilters();
+}
+
+function isNodeVisible(node) {
+  if (!filters.nodeTypes.has(node.type)) return false;
+  const deg = (node._inDeg || 0) + (node._outDeg || 0);
+  if (deg < filters.minDegree) return false;
+  if (filters.hideIsolated && deg === 0) return false;
+  return true;
+}
+
+function isLinkVisible(link) {
+  if (!filters.edgeTypes.has(link.type)) return false;
+  const src = link.source.id ? link.source : graphData.nodes.find(n => n.id === link.source);
+  const tgt = link.target.id ? link.target : graphData.nodes.find(n => n.id === link.target);
+  if (!src || !tgt) return false;
+  return isNodeVisible(src) && isNodeVisible(tgt);
+}
+
+function applyFilters() {
+  // Mark visibility on nodes/links (don't remove from simulation — keeps positions stable)
+  for (const n of graphData.nodes) n._visible = isNodeVisible(n);
+  for (const l of graphData.links) l._visible = isLinkVisible(l);
+  updateVisibleCounts();
+  render();
+}
+
+function updateVisibleCounts() {
+  const vNodes = graphData.nodes.filter(n => n._visible !== false).length;
+  const vLinks = graphData.links.filter(l => l._visible !== false).length;
+  document.getElementById("stat-nodes").textContent =
+    vNodes === graphData.nodes.length ? vNodes : `${vNodes}/${graphData.nodes.length}`;
+  document.getElementById("stat-edges").textContent =
+    vLinks === graphData.links.length ? vLinks : `${vLinks}/${graphData.links.length}`;
+}
+
+// Wire "All / None" toggles
+document.querySelectorAll(".filter-action").forEach(a => {
+  let state = true;
+  a.addEventListener("click", () => {
+    const kind = a.dataset.target === "node-types" ? "nodeTypes" : "edgeTypes";
+    state = !state;
+    setAllFilters(kind, state);
+  });
+});
+
+document.getElementById("min-degree").addEventListener("input", (e) => {
+  filters.minDegree = parseInt(e.target.value, 10) || 0;
+  document.getElementById("min-degree-val").textContent = filters.minDegree;
+  applyFilters();
+});
+document.getElementById("filter-isolated").addEventListener("change", (e) => {
+  filters.hideIsolated = e.target.checked;
+  applyFilters();
+});
+document.getElementById("filter-labels-only").addEventListener("change", (e) => {
+  filters.labelsOnly = e.target.checked;
+  render();
+});
+
+// ════════════════════════════════════════════════════════════════════
+// D3 FORCE SIMULATION
+// ════════════════════════════════════════════════════════════════════
+function initSimulation() {
+  if (simulation) simulation.stop();
+
+  const chargeStrength = parseInt(document.getElementById("slider-charge").value, 10);
+  const linkDist = parseInt(document.getElementById("slider-link").value, 10);
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+
+  simulation = d3.forceSimulation(graphData.nodes)
+    .force("link", d3.forceLink(graphData.links)
+      .id(d => d.id)
+      .distance(linkDist)
+      .strength(0.7)
+    )
+    .force("charge", d3.forceManyBody()
+      .strength(chargeStrength)
+      .theta(0.9)          // Barnes-Hut theta — higher = faster approximation
+      .distanceMax(400)
+    )
+    .force("center", d3.forceCenter(width / 2, height / 2))
+    .force("collision", d3.forceCollide()
+      .radius(d => nodeRadius(d) + 2)
+      .strength(0.6)
+    )
+    .force("x", d3.forceX(width / 2).strength(0.03))
+    .force("y", d3.forceY(height / 2).strength(0.03))
+    .alphaDecay(0.02)      // Slower cooldown for better layout
+    .velocityDecay(0.3)    // Moderate damping
+    .on("tick", render);
+
+  // Reset view
+  transform = d3.zoomIdentity;
+  selectedNode = null;
+  updateNodeDetail();
+}
+
+// ════════════════════════════════════════════════════════════════════
+// RENDERING (Canvas 2D — fast for hundreds of nodes)
+// ════════════════════════════════════════════════════════════════════
+function render() {
+  if (paused && !draggedNode) return;
+
+  const w = canvas.clientWidth;
+  const h = canvas.clientHeight;
+  ctx.save();
+  ctx.clearRect(0, 0, w, h);
+
+  // Apply zoom/pan transform
+  ctx.translate(transform.x, transform.y);
+  ctx.scale(transform.k, transform.k);
+
+  // Draw edges
+  ctx.lineWidth = 0.8 / transform.k;
+  for (const link of graphData.links) {
+    if (link._visible === false) continue;
+    const src = link.source;
+    const tgt = link.target;
+    if (!src.x || !tgt.x) continue;
+
+    const isHighlighted =
+      (selectedNode && (src.id === selectedNode.id || tgt.id === selectedNode.id));
+
+    ctx.beginPath();
+    ctx.moveTo(src.x, src.y);
+    ctx.lineTo(tgt.x, tgt.y);
+    ctx.strokeStyle = isHighlighted ? "rgba(56, 189, 248, 0.7)" : "rgba(148, 163, 184, 0.18)";
+    ctx.lineWidth = isHighlighted ? 1.5 / transform.k : 0.6 / transform.k;
+    ctx.stroke();
+
+    // Arrow
+    if (isHighlighted || transform.k > 0.8) {
+      const angle = Math.atan2(tgt.y - src.y, tgt.x - src.x);
+      const arrowLen = 6 / transform.k;
+      const tr = nodeRadius(tgt) / transform.k;
+      const ax = tgt.x - Math.cos(angle) * tr;
+      const ay = tgt.y - Math.sin(angle) * tr;
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(ax - arrowLen * Math.cos(angle - 0.4), ay - arrowLen * Math.sin(angle - 0.4));
+      ctx.lineTo(ax - arrowLen * Math.cos(angle + 0.4), ay - arrowLen * Math.sin(angle + 0.4));
+      ctx.closePath();
+      ctx.fillStyle = isHighlighted ? "rgba(56, 189, 248, 0.7)" : "rgba(148, 163, 184, 0.25)";
+      ctx.fill();
+    }
+  }
+
+  // Draw nodes
+  for (const node of graphData.nodes) {
+    if (node._visible === false) continue;
+    if (!node.x) continue;
+    const r = nodeRadius(node);
+    const color = nodeColor(node);
+    const isSelected = selectedNode && node.id === selectedNode.id;
+    const isSearchHit = searchMatches.has(node.id);
+
+    ctx.beginPath();
+    ctx.arc(node.x, node.y, r, 0, 2 * Math.PI);
+    ctx.fillStyle = color;
+    ctx.globalAlpha = searchMatches.size > 0 && !isSearchHit && !isSelected ? 0.2 : 1;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+
+    // Border
+    if (isSelected || isSearchHit) {
+      ctx.strokeStyle = isSelected ? "#ffffff" : "#fbbf24";
+      ctx.lineWidth = 2 / transform.k;
+      ctx.stroke();
+    }
+
+    // Label (only at zoom or for large nodes)
+    if (filters.labelsOnly || transform.k > 0.6 || r > 8 || isSelected || isSearchHit) {
+      const fontSize = Math.max(9, Math.min(12, 10 / transform.k));
+      ctx.font = `${fontSize / transform.k}px Inter, sans-serif`;
+      ctx.fillStyle = "rgba(226, 232, 240, 0.9)";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      const label = node.label.length > 20 ? node.label.slice(0, 18) + "…" : node.label;
+      ctx.fillText(label, node.x, node.y + r + 3 / transform.k);
+    }
+  }
+
+  ctx.restore();
+
+  // FPS counter
+  frameCount++;
+  const now = performance.now();
+  if (now - lastFpsTime > 1000) {
+    document.getElementById("stat-fps").textContent = frameCount;
+    frameCount = 0;
+    lastFpsTime = now;
+  }
+
+  // Minimap
+  renderMinimap();
+}
+
+function renderMinimap() {
+  const mw = 160, mh = 120;
+  minimapCtx.clearRect(0, 0, mw, mh);
+  if (!graphData.nodes.length) return;
+
+  // Compute bounds
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const n of graphData.nodes) {
+    if (!n.x) continue;
+    minX = Math.min(minX, n.x); maxX = Math.max(maxX, n.x);
+    minY = Math.min(minY, n.y); maxY = Math.max(maxY, n.y);
+  }
+  const pad = 20;
+  const gw = (maxX - minX) + pad * 2 || 1;
+  const gh = (maxY - minY) + pad * 2 || 1;
+  const scale = Math.min(mw / gw, mh / gh);
+  const ox = (mw - gw * scale) / 2 - (minX - pad) * scale;
+  const oy = (mh - gh * scale) / 2 - (minY - pad) * scale;
+
+  // Draw nodes as dots
+  for (const n of graphData.nodes) {
+    if (n._visible === false) continue;
+    if (!n.x) continue;
+    minimapCtx.beginPath();
+    minimapCtx.arc(n.x * scale + ox, n.y * scale + oy, 1.5, 0, 2 * Math.PI);
+    minimapCtx.fillStyle = nodeColor(n);
+    minimapCtx.fill();
+  }
+
+  // Draw viewport rect
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const vx = (-transform.x / transform.k) * scale + ox;
+  const vy = (-transform.y / transform.k) * scale + oy;
+  const vw = (w / transform.k) * scale;
+  const vh = (h / transform.k) * scale;
+  minimapCtx.strokeStyle = "rgba(56, 189, 248, 0.6)";
+  minimapCtx.lineWidth = 1;
+  minimapCtx.strokeRect(vx, vy, vw, vh);
+}
+
+// ════════════════════════════════════════════════════════════════════
+// ZOOM + PAN
+// ════════════════════════════════════════════════════════════════════
+const zoom = d3.zoom()
+  .scaleExtent([0.1, 8])
+  .on("zoom", (event) => {
+    transform = event.transform;
+    render();
+  });
+
+d3.select(canvas).call(zoom);
+
+document.getElementById("btn-zoom-in").addEventListener("click", () => {
+  d3.select(canvas).transition().duration(300).call(zoom.scaleBy, 1.4);
+});
+document.getElementById("btn-zoom-out").addEventListener("click", () => {
+  d3.select(canvas).transition().duration(300).call(zoom.scaleBy, 0.7);
+});
+document.getElementById("btn-fit").addEventListener("click", fitToView);
+document.getElementById("btn-pause").addEventListener("click", () => {
+  paused = !paused;
+  document.getElementById("btn-pause").textContent = paused ? "▶" : "⏸";
+  if (!paused && simulation) {
+    simulation.alpha(0.3).restart();
+  } else if (simulation) {
+    simulation.stop();
+  }
+});
+
+function fitToView() {
+  if (!graphData.nodes.length) return;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const n of graphData.nodes) {
+    if (!n.x) continue;
+    minX = Math.min(minX, n.x); maxX = Math.max(maxX, n.x);
+    minY = Math.min(minY, n.y); maxY = Math.max(maxY, n.y);
+  }
+  const pad = 40;
+  const gw = (maxX - minX) + pad * 2 || 1;
+  const gh = (maxY - minY) + pad * 2 || 1;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const k = Math.min(w / gw, h / gh, 2);
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  const tx = w / 2 - cx * k, ty = h / 2 - cy * k;
+
+  d3.select(canvas).transition().duration(500)
+    .call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(k));
+}
+
+// ════════════════════════════════════════════════════════════════════
+// INTERACTION: Drag, Click, Hover
+// ════════════════════════════════════════════════════════════════════
+function nodeAt(px, py) {
+  // Transform screen coords to graph coords
+  const x = (px - transform.x) / transform.k;
+  const y = (py - transform.y) / transform.k;
+  for (let i = graphData.nodes.length - 1; i >= 0; i--) {
+    const n = graphData.nodes[i];
+    if (n._visible === false) continue;
+    if (!n.x) continue;
+    const r = nodeRadius(n) + 2;
+    if ((n.x - x) ** 2 + (n.y - y) ** 2 < r ** 2) return n;
+  }
+  return null;
+}
+
+// D3 drag
+const drag = d3.drag()
+  .container(canvas)
+  .subject((event) => {
+    const node = nodeAt(event.x, event.y);
+    if (node) return { x: node.x, y: node.y, node };
+    return null;
+  })
+  .on("start", (event) => {
+    if (!event.subject) return;
+    draggedNode = event.subject.node;
+    if (!paused) simulation.alphaTarget(0.3).restart();
+    draggedNode.fx = draggedNode.x;
+    draggedNode.fy = draggedNode.y;
+  })
+  .on("drag", (event) => {
+    if (!draggedNode) return;
+    draggedNode.fx = (event.x - transform.x) / transform.k;
+    draggedNode.fy = (event.y - transform.y) / transform.k;
+    render();
+  })
+  .on("end", (event) => {
+    if (!draggedNode) return;
+    if (!paused) simulation.alphaTarget(0);
+    draggedNode.fx = null;
+    draggedNode.fy = null;
+    draggedNode = null;
+  });
+
+d3.select(canvas).call(drag);
+
+// Click to select
+canvas.addEventListener("click", (event) => {
+  const rect = canvas.getBoundingClientRect();
+  const node = nodeAt(event.clientX - rect.left, event.clientY - rect.top);
+  selectedNode = node;
+  updateNodeDetail();
+  render();
+});
+
+// Hover for tooltip
+canvas.addEventListener("mousemove", (event) => {
+  const rect = canvas.getBoundingClientRect();
+  const node = nodeAt(event.clientX - rect.left, event.clientY - rect.top);
+  const tooltip = document.getElementById("tooltip");
+
+  if (node && node !== hoveredNode) {
+    hoveredNode = node;
+    tooltip.querySelector(".tt-title").textContent = node.label;
+    tooltip.querySelector(".tt-type").textContent = node.type + (node.file_path ? ` — ${node.file_path}` : "");
+    tooltip.classList.add("visible");
+  } else if (!node) {
+    hoveredNode = null;
+    tooltip.classList.remove("visible");
+  }
+
+  if (hoveredNode) {
+    tooltip.style.left = (event.clientX - canvas.getBoundingClientRect().left + 12) + "px";
+    tooltip.style.top = (event.clientY - canvas.getBoundingClientRect().top - 30) + "px";
+  }
+
+  canvas.style.cursor = node ? "pointer" : "default";
+});
+
+// ════════════════════════════════════════════════════════════════════
+// NODE DETAIL PANEL
+// ════════════════════════════════════════════════════════════════════
+function updateNodeDetail() {
+  const el = document.getElementById("node-detail");
+  if (!selectedNode) {
+    el.innerHTML = '<p style="color: var(--muted); font-style: italic;">Click a node to inspect details.</p>';
+    return;
+  }
+  const n = selectedNode;
+  const incoming = graphData.links.filter(l => (l.target.id || l.target) === n.id);
+  const outgoing = graphData.links.filter(l => (l.source.id || l.source) === n.id);
+
+  el.innerHTML = `
+    <h3>${escapeHtml(n.label)}</h3>
+    <div class="field"><div class="field-label">Type</div><div class="field-value">${escapeHtml(n.type)}</div></div>
+    <div class="field"><div class="field-label">ID</div><div class="field-value">${escapeHtml(n.id)}</div></div>
+    <div class="field"><div class="field-label">File</div><div class="field-value">${escapeHtml(n.file_path || "—")}</div></div>
+    ${n.description ? `<div class="field"><div class="field-label">Description</div><div class="field-value">${escapeHtml(n.description)}</div></div>` : ""}
+    <div class="connections">
+      <div class="field-label">Incoming (${incoming.length})</div>
+      ${incoming.slice(0, 15).map(l => {
+        const src = l.source.id ? l.source : graphData.nodes.find(x => x.id === l.source);
+        return `<div class="conn-item" data-id="${escapeAttr(src?.id || "")}">
+          <span class="conn-type">${escapeHtml(l.type)}</span> ← ${escapeHtml(src?.label || "?")}
+        </div>`;
+      }).join("")}
+      <div class="field-label" style="margin-top:8px;">Outgoing (${outgoing.length})</div>
+      ${outgoing.slice(0, 15).map(l => {
+        const tgt = l.target.id ? l.target : graphData.nodes.find(x => x.id === l.target);
+        return `<div class="conn-item" data-id="${escapeAttr(tgt?.id || "")}">
+          <span class="conn-type">${escapeHtml(l.type)}</span> → ${escapeHtml(tgt?.label || "?")}
+        </div>`;
+      }).join("")}
+    </div>
+  `;
+
+  // Click connection to select that node
+  el.querySelectorAll(".conn-item").forEach(item => {
+    item.addEventListener("click", () => {
+      const id = item.getAttribute("data-id");
+      const target = graphData.nodes.find(n => n.id === id);
+      if (target) {
+        selectedNode = target;
+        updateNodeDetail();
+        // Center on node
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        const tx = w / 2 - target.x * transform.k;
+        const ty = h / 2 - target.y * transform.k;
+        d3.select(canvas).transition().duration(400)
+          .call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(transform.k));
+        render();
+      }
+    });
+  });
+}
+
+// ════════════════════════════════════════════════════════════════════
+// SEARCH
+// ════════════════════════════════════════════════════════════════════
+document.getElementById("search-input").addEventListener("input", (e) => {
+  const query = e.target.value.toLowerCase().trim();
+  searchMatches.clear();
+  if (query) {
+    for (const n of graphData.nodes) {
+      if (n.label.toLowerCase().includes(query) ||
+          n.id.toLowerCase().includes(query) ||
+          (n.file_path && n.file_path.toLowerCase().includes(query))) {
+        searchMatches.add(n.id);
+      }
+    }
+  }
+  document.getElementById("search-count").textContent =
+    query ? `${searchMatches.size} match${searchMatches.size !== 1 ? "es" : ""}` : "";
+  render();
+});
+
+// ════════════════════════════════════════════════════════════════════
+// FORCE CONTROLS (live-tune)
+// ════════════════════════════════════════════════════════════════════
+document.getElementById("slider-charge").addEventListener("input", (e) => {
+  if (!simulation) return;
+  simulation.force("charge").strength(parseInt(e.target.value, 10));
+  simulation.alpha(0.5).restart();
+});
+document.getElementById("slider-link").addEventListener("input", (e) => {
+  if (!simulation) return;
+  simulation.force("link").distance(parseInt(e.target.value, 10));
+  simulation.alpha(0.5).restart();
+});
+
+// ════════════════════════════════════════════════════════════════════
+// UTILITIES
+// ════════════════════════════════════════════════════════════════════
+function escapeHtml(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function escapeAttr(s) {
+  return String(s || "").replace(/"/g, "&quot;").replace(/&/g, "&amp;");
+}
+
+// Initial render (blank)
+render();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognee Enterprise Memory</title>
+  <style>
+    :root, html[data-theme="dark"] {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #18233b;
+      --border: rgba(148, 163, 184, 0.18);
+      --border-strong: rgba(148, 163, 184, 0.35);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --muted-2: #64748b;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.15);
+      --accent2: #a78bfa;
+      --success: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --seed: #f59e0b;
+
+      --node-fn: #38bdf8;
+      --node-class: #a78bfa;
+      --node-file: #34d399;
+      --node-import: #fb923c;
+      --node-default: #94a3b8;
+
+      --edge-stroke: rgba(148, 163, 184, 0.22);
+      --edge-stroke-hi: rgba(56, 189, 248, 0.75);
+      --label-fill: rgba(226, 232, 240, 0.9);
+      --arrow-fill: rgba(148, 163, 184, 0.28);
+      --shadow: 0 8px 24px rgba(0,0,0,0.4);
+
+      --sidebar-w: 320px;
+    }
+    html[data-theme="light"] {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --text: #0f172a;
+      --muted: #64748b;
+      --muted-2: #94a3b8;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.10);
+      --accent2: #7c3aed;
+      --success: #059669;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --seed: #d97706;
+
+      --node-fn: #0284c7;
+      --node-class: #7c3aed;
+      --node-file: #059669;
+      --node-import: #ea580c;
+      --node-default: #64748b;
+
+      --edge-stroke: rgba(15, 23, 42, 0.22);
+      --edge-stroke-hi: rgba(2, 132, 199, 0.75);
+      --label-fill: rgba(15, 23, 42, 0.85);
+      --arrow-fill: rgba(15, 23, 42, 0.30);
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.10);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* ── Top tab bar ─────────────────────────────── */
+    #topbar {
+      display: flex;
+      align-items: center;
+      height: 48px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0 16px;
+      flex-shrink: 0;
+      gap: 4px;
+    }
+    #topbar .brand {
+      display: flex; align-items: center; gap: 8px;
+      font-weight: 700; font-size: 14px;
+      margin-right: 24px;
+    }
+    #topbar .brand .icon { color: var(--accent); font-size: 18px; }
+    .tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 14px;
+      height: 32px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      color: var(--text);
+      background: var(--accent-soft);
+      border-color: var(--accent);
+    }
+    #topbar .spacer { flex: 1; }
+    #theme-toggle {
+      width: 32px; height: 32px;
+      background: transparent;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      margin-right: 8px;
+    }
+    #theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    #upstream-status {
+      font-size: 11px;
+      color: var(--muted);
+      padding: 4px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    #upstream-status .dot {
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--muted-2);
+      margin-right: 4px;
+    }
+    #upstream-status.ok .dot { background: var(--success); }
+    #upstream-status.err .dot { background: var(--danger); }
+
+    /* ── View container ──────────────────────────── */
+    .view { flex: 1; display: none; overflow: hidden; }
+    .view.active { display: flex; }
+
+    /* ════════════════════════════════════════════════
+       Datasets view (tile grid overview)
+       ════════════════════════════════════════════════ */
+    #view-datasets {
+      flex-direction: column;
+      overflow: auto;
+      padding: 18px 28px 40px;
+      background: var(--bg);
+    }
+    .ds-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 4px 0 14px;
+    }
+    .ds-sub { color: var(--muted); font-size: 13px; }
+    .ds-new {
+      background: linear-gradient(135deg, #6ee7b7, #34d399);
+      color: #0b1220; font-weight: 600; border: 0;
+      padding: 8px 14px; border-radius: 8px; cursor: pointer;
+    }
+    .ds-toolbar {
+      display: flex; gap: 14px; align-items: center;
+      padding: 10px 14px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 10px;
+      margin-bottom: 18px;
+    }
+    .ds-search { flex: 1; display: flex; align-items: center; gap: 8px; }
+    .ds-search-ico { color: var(--muted); }
+    .ds-search input {
+      flex: 1; background: transparent; border: 0; outline: none;
+      color: var(--text); font-size: 13px; padding: 6px 0;
+    }
+    .ds-filter { display: flex; align-items: center; gap: 8px; }
+    .ds-filter label { color: var(--muted); font-size: 12px; }
+    .ds-filter select {
+      background: var(--panel-2, var(--panel)); color: var(--text);
+      border: 1px solid var(--border); border-radius: 6px;
+      padding: 5px 8px; font-size: 12px;
+    }
+    .ds-section-label {
+      color: var(--muted); font-size: 11px; letter-spacing: .12em;
+      margin: 6px 4px 12px;
+    }
+    .ds-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 18px;
+    }
+    .ds-card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; padding: 14px 16px 16px;
+      cursor: pointer; transition: transform .12s ease, border-color .12s;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .ds-card:hover { transform: translateY(-2px); border-color: #38bdf8; }
+    .ds-card-top {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .ds-icon {
+      width: 28px; height: 28px; border-radius: 7px;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14px; color: #fff;
+    }
+    .ds-icon.c0 { background: #f59e0b; }
+    .ds-icon.c1 { background: #a78bfa; }
+    .ds-icon.c2 { background: #38bdf8; }
+    .ds-icon.c3 { background: #f43f5e; }
+    .ds-icon.c4 { background: #34d399; }
+    .ds-icon.c5 { background: #fb923c; }
+    .ds-icon.c6 { background: #818cf8; }
+    .ds-icon.c7 { background: #ec4899; }
+    .ds-card-right { display: flex; align-items: center; gap: 8px; }
+    .ds-status {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--text);
+    }
+    .ds-status .dot { width: 7px; height: 7px; border-radius: 50%; }
+    .ds-status.active .dot { background: #34d399; }
+    .ds-status.review .dot { background: #f59e0b; }
+    .ds-status.pending .dot { background: #64748b; }
+    .ds-status.failed .dot { background: #f43f5e; }
+    .ds-gear { color: var(--muted); cursor: pointer; }
+    .ds-name { font-size: 15px; font-weight: 600; color: var(--text); }
+    .ds-docs { color: var(--muted); font-size: 12px; margin-top: -4px; }
+    .ds-bar {
+      height: 6px; background: var(--border); border-radius: 999px;
+      overflow: hidden; margin-top: 6px;
+    }
+    .ds-bar > span {
+      display: block; height: 100%; border-radius: 999px;
+      background: linear-gradient(90deg, #34d399, #10b981);
+    }
+    .ds-bar.warn > span { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+    .ds-bar.danger > span { background: linear-gradient(90deg, #fb7185, #f43f5e); }
+    .ds-trust {
+      font-size: 12px; color: var(--text); margin-top: 6px;
+    }
+
+    /* ════════════════════════════════════════════════
+       Collections view (form per attached spec image)
+       ════════════════════════════════════════════════ */
+    #view-collections {
+      flex-direction: row;
+    }
+    #collections-list {
+      width: 280px;
+      min-width: 280px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    #collections-list .panel-header {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    #collections-list .panel-header h2 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+    }
+    #collections-list .new-btn {
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    #collections-list .new-btn:hover { background: #7dd3fc; }
+    .coll-item {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .coll-item:hover { background: var(--surface-2); }
+    .coll-item.active { background: var(--accent-soft); border-left: 2px solid var(--accent); }
+    .coll-item .name { font-size: 13px; font-weight: 600; }
+    .coll-item .meta { font-size: 10px; color: var(--muted); margin-top: 3px; display: flex; gap: 8px; }
+    .coll-item .status-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 8px;
+      font-size: 9px;
+      font-weight: 600;
+    }
+    .status-pill.registered { background: rgba(52, 211, 153, 0.15); color: var(--success); }
+    .status-pill.pending { background: rgba(251, 191, 36, 0.15); color: var(--warn); }
+
+    #collection-detail {
+      flex: 1;
+      overflow-y: auto;
+      padding: 32px 48px;
+      max-width: 820px;
+    }
+    .form-section { margin-bottom: 28px; }
+    .form-section h3 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-row { margin-bottom: 16px; }
+    .form-row label.field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    .form-row label .req { color: var(--danger); margin-left: 2px; }
+    .form-row .hint {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .form-row input[type="text"], .form-row textarea {
+      width: 100%;
+      padding: 8px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .form-row textarea { min-height: 70px; resize: vertical; }
+    .form-row input:focus, .form-row textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+
+    /* Radios + chips */
+    .radio-row { display: flex; gap: 20px; }
+    .radio-row label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .doctype-chip {
+      padding: 6px 12px;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      font-size: 12px;
+      cursor: pointer;
+      user-select: none;
+      color: var(--muted);
+      background: var(--surface-2);
+    }
+    .doctype-chip:hover { color: var(--text); border-color: var(--accent); }
+    .doctype-chip.selected {
+      background: var(--accent-soft);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+    .doctype-chip .x { margin-right: 4px; font-weight: 700; }
+
+    /* Metadata accordion */
+    .accordion {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .accordion-head {
+      padding: 12px 16px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      background: var(--surface-2);
+    }
+    .accordion-head .count { font-size: 11px; color: var(--muted); margin-left: 8px; }
+    .accordion-body {
+      padding: 12px 16px;
+      display: none;
+      border-top: 1px solid var(--border);
+    }
+    .accordion.open .accordion-body { display: block; }
+    .accordion-head .caret { transition: transform 0.15s; }
+    .accordion.open .caret { transform: rotate(90deg); }
+    .meta-row {
+      display: grid;
+      grid-template-columns: 1fr 90px 30px;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-row:last-child { border-bottom: none; }
+    .meta-row input[type="text"] { padding: 4px 8px; font-size: 12px; }
+    .meta-row select {
+      padding: 4px 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-size: 11px;
+    }
+    .meta-row .del {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 16px;
+    }
+    .meta-row .del:hover { color: var(--danger); }
+    .add-field-btn {
+      margin-top: 8px;
+      background: transparent;
+      border: 1px dashed var(--border-strong);
+      color: var(--muted);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .add-field-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* Footer action bar */
+    .form-footer {
+      position: sticky;
+      bottom: 0;
+      padding: 16px 0;
+      background: linear-gradient(to bottom, transparent, var(--bg) 30%);
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .btn {
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn.primary {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .btn.primary:hover { background: #7dd3fc; color: #0f172a; }
+    .btn.primary:disabled { opacity: 0.5; cursor: not-allowed; background: var(--muted-2); border-color: var(--muted-2); }
+    .btn.danger { color: var(--danger); border-color: rgba(248, 113, 113, 0.4); }
+    .btn.danger:hover { background: rgba(248, 113, 113, 0.1); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Spinner + busy overlay */
+    @keyframes em-spin { to { transform: rotate(360deg); } }
+    .spinner {
+      display: inline-block;
+      width: 14px; height: 14px;
+      border: 2px solid currentColor;
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: em-spin 0.7s linear infinite;
+      vertical-align: -2px;
+      margin-right: 6px;
+    }
+    #busy-overlay {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center; justify-content: center;
+      z-index: 9999;
+    }
+    html[data-theme="light"] #busy-overlay { background: rgba(15, 23, 42, 0.25); }
+    #busy-overlay.show { display: flex; }
+    #busy-overlay .box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px 28px;
+      display: flex; align-items: center; gap: 14px;
+      box-shadow: var(--shadow);
+      color: var(--text);
+      font-size: 14px;
+      min-width: 240px;
+    }
+    #busy-overlay .ring {
+      width: 22px; height: 22px;
+      border: 3px solid var(--accent);
+      border-right-color: transparent;
+      border-radius: 50%;
+      animation: em-spin 0.8s linear infinite;
+    }
+
+    /* Actions row for selected collection */
+    .actions-bar {
+      display: flex; gap: 8px; flex-wrap: wrap;
+      padding: 14px 16px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+    .actions-bar .btn { padding: 6px 12px; font-size: 12px; }
+
+    .empty-state {
+      padding: 80px 32px;
+      text-align: center;
+      color: var(--muted);
+    }
+    .empty-state h2 { font-size: 18px; margin-bottom: 8px; color: var(--text); }
+
+    /* Toast */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      padding: 12px 18px;
+      border-radius: 6px;
+      background: var(--surface);
+      border-left: 3px solid var(--accent);
+      font-size: 12px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+      max-width: 360px;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.2s, transform 0.2s;
+      pointer-events: none;
+      z-index: 1000;
+    }
+    #toast.visible { opacity: 1; transform: translateY(0); }
+    #toast.error { border-left-color: var(--danger); }
+    #toast.success { border-left-color: var(--success); }
+
+    /* ════════════════════════════════════════════════
+       Knowledge Graph view (the GraphViz)
+       ════════════════════════════════════════════════ */
+    #view-graph { flex-direction: row; }
+
+    /* ── Traces tab ── */
+    #view-traces { flex-direction: column; padding: 16px 20px; overflow: hidden; }
+    .traces-toolbar { display:flex; align-items:center; gap:14px; margin-bottom:10px; flex-shrink:0; }
+    .traces-toolbar .meta { color: var(--text-dim); font-size: 12px; margin-left:auto; }
+    .traces-body { display:flex; gap:14px; flex:1; min-height:0; }
+    .traces-table-wrap { flex:1; min-width:0; overflow:auto; border:1px solid var(--border); border-radius:6px; background:var(--surface); }
+    table.traces { width:100%; border-collapse:collapse; font-size:12px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+    table.traces th, table.traces td { padding:6px 10px; text-align:left; border-bottom:1px solid var(--border); white-space:nowrap; }
+    table.traces th { position:sticky; top:0; background:var(--surface-2, var(--surface)); color:var(--text-dim); font-weight:600; }
+    table.traces tbody tr { cursor:pointer; }
+    table.traces tbody tr:hover { background: var(--hover, rgba(127,127,127,0.08)); }
+    table.traces tbody tr.selected { background: var(--accent-soft, rgba(80,140,255,0.18)); }
+    .trace-kind { display:inline-block; padding:1px 6px; border-radius:3px; font-size:10px; font-weight:600; text-transform:uppercase; }
+    .trace-kind.server   { background:#2d6cdf; color:#fff; }
+    .trace-kind.upstream { background:#a0631c; color:#fff; }
+    .trace-status.s2 { color:#3aa657; }
+    .trace-status.s3 { color:#c89b2c; }
+    .trace-status.s4 { color:#d8533a; }
+    .trace-status.s5 { color:#d8533a; font-weight:600; }
+    .trace-detail { flex: 0 0 460px; overflow:auto; border:1px solid var(--border); border-radius:6px; background:var(--surface); padding:12px 14px; font-size:12px; }
+    .trace-detail h4 { margin: 4px 0 6px; font-size:11px; color:var(--text-dim); text-transform:uppercase; letter-spacing:0.5px; }
+    .trace-detail pre { background: var(--bg); padding:8px 10px; border-radius:4px; max-height:240px; overflow:auto; white-space:pre-wrap; word-break:break-word; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:11.5px; }
+    .trace-detail .kv { margin: 2px 0; }
+    .trace-detail .kv b { color: var(--text-dim); font-weight:600; }
+
+    /* Sidebar */
+    #kg-sidebar {
+      width: var(--sidebar-w);
+      min-width: var(--sidebar-w);
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .control-group { padding: 12px 16px; border-bottom: 1px solid var(--border); }
+    .control-group label {
+      display: block;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .control-group input, .control-group select {
+      width: 100%;
+      padding: 6px 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 12px;
+      font-family: inherit;
+    }
+    .control-group input:focus, .control-group select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft);
+    }
+    button.kg-primary {
+      width: 100%;
+      padding: 8px 12px;
+      background: var(--accent);
+      color: #0f172a;
+      border: none;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.kg-primary:hover { background: #7dd3fc; }
+    button.kg-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    #stats {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      display: flex; gap: 12px; flex-wrap: wrap;
+    }
+    #stats .stat-val { color: var(--text); font-weight: 600; }
+
+    #node-detail {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 16px;
+      font-size: 12px;
+    }
+    #node-detail h3 { font-size: 13px; margin-bottom: 6px; color: var(--accent); }
+    #node-detail .field { margin-bottom: 6px; }
+    #node-detail .field-label-sm { color: var(--muted); font-size: 10px; text-transform: uppercase; }
+    #node-detail .field-value { font-family: 'JetBrains Mono', monospace; word-break: break-all; }
+    #node-detail .connections { margin-top: 12px; }
+    #node-detail .conn-item {
+      padding: 4px 8px;
+      margin-bottom: 3px;
+      background: var(--bg);
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #node-detail .conn-item:hover { background: var(--accent-soft); }
+    #node-detail .conn-type { color: var(--muted); font-size: 10px; }
+
+    #legend {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border);
+      font-size: 10px;
+      color: var(--muted);
+    }
+    #legend .legend-row { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+    #legend .swatch { width: 10px; height: 10px; border-radius: 2px; }
+
+    /* Filters */
+    #filters { padding: 10px 16px; border-bottom: 1px solid var(--border); }
+    #filters .filter-section { margin-bottom: 10px; }
+    #filters .filter-section:last-child { margin-bottom: 0; }
+    #filters .filter-header {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 6px;
+    }
+    #filters .filter-label {
+      font-size: 10px; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.5px; color: var(--muted);
+    }
+    #filters .filter-action {
+      font-size: 10px; color: var(--accent);
+      cursor: pointer; text-decoration: none;
+    }
+    #filters .filter-action:hover { text-decoration: underline; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 4px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 8px; background: var(--bg);
+      border: 1px solid var(--border); border-radius: 12px;
+      font-size: 11px; color: var(--muted);
+      cursor: pointer; user-select: none;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.active {
+      background: var(--accent-soft);
+      color: var(--text); border-color: var(--accent);
+    }
+    .chip .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+    .chip .count { font-size: 10px; opacity: 0.7; }
+    #filters .toggle-row {
+      display: flex; gap: 12px; flex-wrap: wrap;
+      font-size: 11px; color: var(--muted);
+    }
+    #filters .toggle-row label {
+      display: flex; align-items: center; gap: 4px; cursor: pointer;
+      text-transform: none; font-weight: normal; letter-spacing: 0;
+    }
+    #filters .toggle-row input[type="checkbox"] { width: auto; cursor: pointer; }
+    #filters .degree-row {
+      display: flex; align-items: center; gap: 8px;
+      font-size: 11px; color: var(--muted);
+    }
+    #filters .degree-row input[type="range"] { flex: 1; }
+    #filters .degree-row .degree-val { color: var(--text); min-width: 16px; text-align: right; }
+
+    /* Canvas area */
+    #canvas-wrap { flex: 1; position: relative; overflow: hidden; }
+    #graph-canvas { width: 100%; height: 100%; display: block; }
+    #tooltip {
+      position: absolute; pointer-events: none;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px; padding: 8px 10px;
+      font-size: 11px; max-width: 260px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+      opacity: 0; transition: opacity 0.12s; z-index: 10;
+    }
+    #tooltip.visible { opacity: 1; }
+    #tooltip .tt-title { font-weight: 600; margin-bottom: 2px; }
+    #tooltip .tt-type { color: var(--muted); font-size: 10px; }
+    #minimap {
+      position: absolute; bottom: 12px; right: 12px;
+      width: 160px; height: 120px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 6px;
+      overflow: hidden; opacity: 0.85;
+    }
+    #minimap canvas { width: 100%; height: 100%; }
+    #controls-overlay {
+      position: absolute; top: 12px; right: 12px;
+      display: flex; gap: 6px;
+    }
+    #controls-overlay button {
+      width: 32px; height: 32px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 6px; color: var(--text); cursor: pointer;
+      font-size: 14px; display: flex; align-items: center; justify-content: center;
+    }
+    #controls-overlay button:hover { background: var(--bg); border-color: var(--accent); }
+    #search-bar {
+      position: absolute; top: 12px; left: 12px;
+      display: flex; gap: 6px; align-items: center;
+    }
+    #search-bar input {
+      width: 220px; padding: 6px 10px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 6px;
+      color: var(--text); font-size: 12px;
+    }
+    #search-bar input:focus { outline: none; border-color: var(--accent); }
+    #search-bar .result-count { font-size: 10px; color: var(--muted); }
+    #sim-controls {
+      position: absolute; bottom: 12px; left: 12px;
+      display: flex; gap: 6px; align-items: center;
+    }
+    #sim-controls label { font-size: 10px; color: var(--muted); }
+    #sim-controls input[type="range"] { width: 80px; }
+
+    #kg-empty {
+      position: absolute; inset: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted); font-size: 13px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       TOP BAR
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="topbar">
+    <div class="brand"><span class="icon">⬡</span> Cognee Enterprise Memory</div>
+    <div class="tab active" data-view="collections">📚 Collections</div>
+    <div class="tab" data-view="datasets">🗂 Datasets</div>
+    <div class="tab" data-view="graph">⊕ Knowledge Graph</div>
+    <div class="tab" data-view="traces">🔍 Traces</div>
+    <div class="spacer"></div>
+    <button id="theme-toggle" title="Toggle dark / light theme">🌙</button>
+    <span id="upstream-status"><span class="dot"></span><span class="text">checking…</span></span>
+  </div>
+  <div id="busy-overlay"><div class="box"><div class="ring"></div><span id="busy-msg">Working…</span></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       VIEW 1 — COLLECTIONS
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="view-collections" class="view active">
+
+    <!-- Left rail: collection list -->
+    <div id="collections-list">
+      <div class="panel-header">
+        <h2>Collections</h2>
+        <button class="new-btn" id="btn-new-collection">+ New</button>
+      </div>
+      <div id="coll-list-items"></div>
+    </div>
+
+    <!-- Form / detail panel -->
+    <div id="collection-detail">
+      <div id="coll-form">
+        <div class="form-section">
+          <h3>Basic information</h3>
+
+          <div class="form-row">
+            <label class="field-label">Collection name<span class="req">*</span></label>
+            <input id="f-name" type="text" placeholder="e.g. retail_banking_kyc" />
+            <div class="hint">Permanent — cannot be changed after creation. Max 80 chars. Letters, numbers, hyphens (-) and underscores (_) only.</div>
+          </div>
+
+          <div class="form-row">
+            <label class="field-label">Description</label>
+            <textarea id="f-description" placeholder="e.g. Covers KYC compliance rules, customer onboarding procedures, credit facility governance for Retail Banking."></textarea>
+            <div class="hint">Strongly recommended. Used by the Intelligent Index to route queries to the right collection.</div>
+          </div>
+
+          <div class="form-row">
+            <label class="field-label">Visibility<span class="req">*</span></label>
+            <div class="radio-row">
+              <label><input type="radio" name="visibility" value="private" checked /> Private</label>
+              <label><input type="radio" name="visibility" value="public" /> Public</label>
+            </div>
+            <div class="hint" id="visibility-hint">Accessible only to the creator until explicit permissions are granted.</div>
+          </div>
+
+          <div class="form-row">
+            <label class="field-label">Document type / Content domain</label>
+            <div class="chip-group" id="doctype-chips">
+              <span class="doctype-chip" data-type="prose">Prose / Knowledge Base</span>
+              <span class="doctype-chip" data-type="tabular">Structured / Tabular</span>
+              <span class="doctype-chip" data-type="sectioned">Structured / Sectioned</span>
+              <span class="doctype-chip" data-type="image">Scanned / Image-Based</span>
+              <span class="doctype-chip selected" data-type="mixed">Mixed / Hybrid</span>
+            </div>
+            <div class="hint">Declares the primary document format(s). A single primary type pre-fills processing defaults below. Does not restrict uploads.</div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Metadata configuration <span style="float:right; font-size: 11px; color: var(--muted); font-weight: normal;" id="meta-count">0 of 12 selected</span></h3>
+          <div class="hint" style="margin-bottom: 12px;">Drives search filters, retrieval quality, and governance. Set each field as Required or Optional.</div>
+
+          <div class="accordion open" data-section="system">
+            <div class="accordion-head">
+              <span><span class="caret">▶</span> System-defined fields <span class="count">(5)</span></span>
+            </div>
+            <div class="accordion-body">
+              <div id="system-fields"></div>
+            </div>
+          </div>
+
+          <div class="accordion" data-section="tenant">
+            <div class="accordion-head">
+              <span><span class="caret">▶</span> Tenant-defined fields <span class="count" id="tenant-count">(0)</span></span>
+            </div>
+            <div class="accordion-body">
+              <div id="tenant-fields"></div>
+              <button class="add-field-btn" id="btn-add-tenant-field">+ Add tenant field</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="post-create-actions" style="display: none;">
+          <div class="form-section">
+            <h3>Data &amp; processing</h3>
+            <div class="actions-bar">
+              <input type="file" id="f-upload" multiple style="display:none" />
+              <button class="btn" id="btn-upload">⬆ Upload files</button>
+              <button class="btn" id="btn-cognify">⚙ Cognify (build graph)</button>
+              <button class="btn" id="btn-view-graph">⊕ View Knowledge Graph</button>
+              <div style="flex:1"></div>
+              <button class="btn danger" id="btn-delete">Delete</button>
+            </div>
+            <div id="action-status" style="font-size: 12px; color: var(--muted);"></div>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button class="btn" id="btn-cancel">Cancel</button>
+          <button class="btn primary" id="btn-create" disabled>Create Collection</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       VIEW 1.5 — DATASETS (tile grid overview)
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="view-datasets" class="view">
+    <div class="ds-header">
+      <div>
+        <div class="ds-sub">Manage collections and their settings</div>
+      </div>
+      <button class="btn primary ds-new" id="ds-btn-new">+ New Collection</button>
+    </div>
+    <div class="ds-toolbar">
+      <div class="ds-search">
+        <span class="ds-search-ico">🔍</span>
+        <input id="ds-search" type="text" placeholder="Search — semantic, keyword, or hybrid…" />
+      </div>
+      <div class="ds-filter">
+        <label>Domain</label>
+        <select id="ds-domain"><option value="">All</option></select>
+      </div>
+    </div>
+    <div class="ds-section-label" id="ds-count-label">COLLECTIONS (0)</div>
+    <div id="ds-grid" class="ds-grid"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       VIEW 2 — KNOWLEDGE GRAPH (D3 force-directed)
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="view-graph" class="view">
+
+    <div id="kg-sidebar">
+      <div class="control-group">
+        <label>Collection</label>
+        <select id="kg-dataset"></select>
+      </div>
+
+      <div class="control-group">
+        <label>Max nodes</label>
+        <input id="kg-max-nodes" type="number" value="300" min="10" max="2000" />
+      </div>
+
+      <div class="control-group">
+        <button id="kg-btn-load" class="kg-primary">Load Knowledge Graph</button>
+      </div>
+
+      <div id="stats">
+        <span><span class="stat-val" id="stat-nodes">0</span> nodes</span>
+        <span><span class="stat-val" id="stat-edges">0</span> edges</span>
+        <span><span class="stat-val" id="stat-fps">0</span> fps</span>
+      </div>
+
+      <div id="filters" style="display: none;">
+        <div class="filter-section">
+          <div class="filter-header">
+            <span class="filter-label">Node Types</span>
+            <a class="filter-action" data-target="node-types">All / None</a>
+          </div>
+          <div class="chip-row" id="node-type-chips"></div>
+        </div>
+        <div class="filter-section">
+          <div class="filter-header">
+            <span class="filter-label">Edge Types</span>
+            <a class="filter-action" data-target="edge-types">All / None</a>
+          </div>
+          <div class="chip-row" id="edge-type-chips"></div>
+        </div>
+        <div class="filter-section">
+          <div class="filter-header">
+            <span class="filter-label">Min degree</span>
+            <span class="degree-val" id="min-degree-val">0</span>
+          </div>
+          <div class="degree-row">
+            <input id="min-degree" type="range" min="0" max="20" value="0" />
+          </div>
+        </div>
+        <div class="filter-section">
+          <div class="toggle-row">
+            <label><input type="checkbox" id="filter-isolated" /> Hide isolated</label>
+            <label><input type="checkbox" id="filter-labels-only" /> Labels only</label>
+          </div>
+        </div>
+      </div>
+
+      <div id="node-detail">
+        <p style="color: var(--muted); font-style: italic;">Pick a collection and click <b>Load Knowledge Graph</b>. Click a node to inspect details.</p>
+      </div>
+
+      <div id="legend">
+        <div class="legend-row"><div class="swatch" style="background: var(--node-fn)"></div> Function / Entity</div>
+        <div class="legend-row"><div class="swatch" style="background: var(--node-class)"></div> Class / Concept</div>
+        <div class="legend-row"><div class="swatch" style="background: var(--node-file)"></div> File / Document</div>
+        <div class="legend-row"><div class="swatch" style="background: var(--node-import)"></div> Import / Reference</div>
+        <div class="legend-row"><div class="swatch" style="background: var(--node-default)"></div> Other</div>
+      </div>
+    </div>
+
+    <div id="canvas-wrap">
+      <canvas id="graph-canvas"></canvas>
+
+      <div id="search-bar">
+        <input id="search-input" type="text" placeholder="Search nodes…" />
+        <span class="result-count" id="search-count"></span>
+      </div>
+
+      <div id="controls-overlay">
+        <button id="btn-zoom-in" title="Zoom in">+</button>
+        <button id="btn-zoom-out" title="Zoom out">−</button>
+        <button id="btn-fit" title="Fit to view">⊡</button>
+        <button id="btn-pause" title="Pause/Resume simulation">⏸</button>
+      </div>
+
+      <div id="sim-controls">
+        <label>Charge</label>
+        <input id="slider-charge" type="range" min="-600" max="-30" value="-200" />
+        <label>Link dist</label>
+        <input id="slider-link" type="range" min="20" max="200" value="60" />
+      </div>
+
+      <div id="tooltip">
+        <div class="tt-title"></div>
+        <div class="tt-type"></div>
+      </div>
+
+      <div id="minimap"><canvas id="minimap-canvas"></canvas></div>
+      <div id="kg-empty">Select a collection and click Load Knowledge Graph.</div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <!-- ══════════════════════════════════════════════════════════════
+       VIEW 3 — TRACES (API observability)
+       ════════════════════════════════════════════════════════════ -->
+  <div id="view-traces" class="view">
+    <div class="traces-toolbar">
+      <label><input type="checkbox" id="tr-autorefresh" checked /> Auto-refresh (2s)</label>
+      <button class="btn" id="tr-refresh">Refresh now</button>
+      <button class="btn" id="tr-clear">Clear</button>
+      <span class="meta" id="tr-meta">0 traces</span>
+    </div>
+    <div class="traces-body">
+      <div class="traces-table-wrap">
+        <table class="traces">
+          <thead><tr>
+            <th>Time</th><th>Kind</th><th>Method</th><th>Path</th><th>Status</th><th>ms</th>
+          </tr></thead>
+          <tbody id="tr-tbody"></tbody>
+        </table>
+      </div>
+      <div class="trace-detail" id="tr-detail">
+        <div style="color:var(--text-dim)">Select a trace to inspect request / response.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- D3 -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+
+  <script>
+"use strict";
+
+// ═══════════════════════════════════════════════════════════════════
+// SHARED HELPERS
+// ═══════════════════════════════════════════════════════════════════
+const API = window.location.origin;
+const $ = (id) => document.getElementById(id);
+
+function escapeHtml(s) {
+  return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function escapeAttr(s) {
+  return String(s ?? "").replace(/"/g, "&quot;").replace(/&/g, "&amp;");
+}
+function busyOn(msg) {
+  const el = document.getElementById("busy-overlay");
+  document.getElementById("busy-msg").textContent = msg || "Working…";
+  el.classList.add("show");
+}
+function busyOff() {
+  document.getElementById("busy-overlay").classList.remove("show");
+}
+
+function toast(msg, kind = "info") {
+  const el = $("toast");
+  el.textContent = msg;
+  el.className = "visible " + kind;
+  clearTimeout(toast._t);
+  toast._t = setTimeout(() => { el.className = ""; }, 3500);
+}
+async function api(path, opts = {}) {
+  const res = await fetch(API + path, opts);
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    let detail = text;
+    try { detail = JSON.parse(text).detail || text; } catch (_) {}
+    throw new Error(`HTTP ${res.status}: ${detail}`);
+  }
+  const ct = res.headers.get("content-type") || "";
+  return ct.includes("application/json") ? res.json() : res.text();
+}
+
+// ═══════════════════════════════════════════════════════════════════
+// THEME (dark / light)
+// ═══════════════════════════════════════════════════════════════════
+(function initTheme() {
+  const saved = localStorage.getItem("em-theme") || "dark";
+  document.documentElement.setAttribute("data-theme", saved);
+  const btn = document.getElementById("theme-toggle");
+  const sync = () => {
+    const t = document.documentElement.getAttribute("data-theme");
+    btn.textContent = t === "dark" ? "☀" : "🌙";
+    btn.title = t === "dark" ? "Switch to light theme" : "Switch to dark theme";
+  };
+  sync();
+  btn.addEventListener("click", () => {
+    const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", next);
+    localStorage.setItem("em-theme", next);
+    sync();
+    if (typeof render === "function") render();
+  });
+})();
+
+// ═══════════════════════════════════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════════════════════════════════
+document.querySelectorAll(".tab").forEach(t => {
+  t.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll(".view").forEach(x => x.classList.remove("active"));
+    t.classList.add("active");
+    $("view-" + t.dataset.view).classList.add("active");
+    if (t.dataset.view === "graph") {
+      populateGraphDatasetDropdown();
+      resizeCanvas();
+    }
+    if (t.dataset.view === "traces") {
+      refreshTraces();
+    }
+    if (t.dataset.view === "datasets") {
+      loadDatasets();
+    }
+  });
+});
+
+// ═══════════════════════════════════════════════════════════════════
+// HEALTH
+// ═══════════════════════════════════════════════════════════════════
+(async function checkHealth() {
+  const el = $("upstream-status");
+  try {
+    const h = await api("/health");
+    el.classList.add("ok");
+    el.querySelector(".text").textContent = "upstream: " + (h.upstream || "ok");
+  } catch (err) {
+    el.classList.add("err");
+    el.querySelector(".text").textContent = "server down";
+  }
+})();
+
+// ═══════════════════════════════════════════════════════════════════
+// COLLECTIONS — STATE & UI
+// ═══════════════════════════════════════════════════════════════════
+let collections = [];
+let currentCollection = null;       // selected from list (loaded record)
+let isNewMode = true;                // true = creating new, false = viewing existing
+
+const SYSTEM_FIELDS = [
+  { key: "title", label: "Title", source: "system" },
+  { key: "author", label: "Author", source: "system" },
+  { key: "created_at", label: "Created at", source: "system" },
+  { key: "source_uri", label: "Source URI", source: "system" },
+  { key: "language", label: "Language", source: "system" },
+];
+
+function renderSystemFields(activeMap) {
+  const root = $("system-fields");
+  root.innerHTML = "";
+  SYSTEM_FIELDS.forEach(f => {
+    const row = document.createElement("div");
+    row.className = "meta-row";
+    const active = activeMap[f.key];
+    row.innerHTML = `
+      <label style="display:flex; gap:8px; align-items:center; font-size:12px;">
+        <input type="checkbox" data-key="${escapeAttr(f.key)}" ${active ? "checked" : ""} />
+        ${escapeHtml(f.label)}
+      </label>
+      <select data-key="${escapeAttr(f.key)}" ${active ? "" : "disabled"}>
+        <option value="false" ${active && !active.required ? "selected" : ""}>Optional</option>
+        <option value="true" ${active && active.required ? "selected" : ""}>Required</option>
+      </select>
+      <span></span>
+    `;
+    root.appendChild(row);
+    row.querySelector('input[type="checkbox"]').addEventListener("change", updateMetaCount);
+    row.querySelector("select").addEventListener("change", updateMetaCount);
+  });
+}
+
+function renderTenantFields(fields) {
+  const root = $("tenant-fields");
+  root.innerHTML = "";
+  fields.forEach((f, i) => {
+    const row = document.createElement("div");
+    row.className = "meta-row";
+    row.innerHTML = `
+      <input type="text" value="${escapeAttr(f.key)}" placeholder="field_name" data-idx="${i}" data-prop="key" />
+      <select data-idx="${i}" data-prop="required">
+        <option value="false" ${!f.required ? "selected" : ""}>Optional</option>
+        <option value="true" ${f.required ? "selected" : ""}>Required</option>
+      </select>
+      <button class="del" data-idx="${i}" title="Remove">×</button>
+    `;
+    root.appendChild(row);
+    row.querySelector(".del").addEventListener("click", () => {
+      tenantFields.splice(i, 1);
+      renderTenantFields(tenantFields);
+      updateMetaCount();
+    });
+    row.querySelectorAll("input, select").forEach(el => {
+      el.addEventListener("input", (e) => {
+        const idx = +e.target.dataset.idx;
+        const prop = e.target.dataset.prop;
+        tenantFields[idx][prop] = prop === "required" ? e.target.value === "true" : e.target.value;
+        updateMetaCount();
+      });
+    });
+  });
+  $("tenant-count").textContent = `(${fields.length})`;
+}
+
+let tenantFields = [];
+
+function collectMetadataFields() {
+  const out = [];
+  document.querySelectorAll("#system-fields .meta-row").forEach(row => {
+    const cb = row.querySelector('input[type="checkbox"]');
+    if (cb.checked) {
+      out.push({
+        key: cb.dataset.key,
+        required: row.querySelector("select").value === "true",
+        source: "system",
+      });
+    }
+  });
+  tenantFields.forEach(f => {
+    if ((f.key || "").trim()) out.push({ ...f, source: "tenant" });
+  });
+  return out;
+}
+
+function updateMetaCount() {
+  // Sync system-fields enable/disable
+  document.querySelectorAll("#system-fields .meta-row").forEach(row => {
+    row.querySelector("select").disabled = !row.querySelector('input[type="checkbox"]').checked;
+  });
+  const fields = collectMetadataFields();
+  $("meta-count").textContent = `${fields.length} of 12 selected`;
+}
+
+// Accordion toggle
+document.querySelectorAll(".accordion-head").forEach(h => {
+  h.addEventListener("click", () => h.parentElement.classList.toggle("open"));
+});
+
+// Doctype chips
+document.querySelectorAll(".doctype-chip").forEach(c => {
+  c.addEventListener("click", () => c.classList.toggle("selected"));
+});
+
+// Tenant add
+$("btn-add-tenant-field").addEventListener("click", () => {
+  tenantFields.push({ key: "", required: false, source: "tenant" });
+  renderTenantFields(tenantFields);
+});
+
+// Visibility hint
+document.querySelectorAll('input[name="visibility"]').forEach(r => {
+  r.addEventListener("change", (e) => {
+    $("visibility-hint").textContent = e.target.value === "private"
+      ? "Accessible only to the creator until explicit permissions are granted."
+      : "Visible to everyone in the tenant.";
+  });
+});
+
+// Form validity → enable Create
+$("f-name").addEventListener("input", () => {
+  $("btn-create").disabled = !isNewMode || !/^[A-Za-z0-9_-]{1,80}$/.test($("f-name").value.trim());
+});
+
+// New collection
+function resetForm() {
+  isNewMode = true;
+  currentCollection = null;
+  $("f-name").value = "";
+  $("f-name").disabled = false;
+  $("f-description").value = "";
+  document.querySelector('input[name="visibility"][value="private"]').checked = true;
+  document.querySelectorAll(".doctype-chip").forEach(c => c.classList.remove("selected"));
+  document.querySelector('.doctype-chip[data-type="mixed"]').classList.add("selected");
+  tenantFields = [];
+  renderSystemFields({});
+  renderTenantFields(tenantFields);
+  updateMetaCount();
+  $("post-create-actions").style.display = "none";
+  $("btn-create").disabled = true;
+  $("btn-create").textContent = "Create Collection";
+  document.querySelectorAll(".coll-item").forEach(x => x.classList.remove("active"));
+}
+
+$("btn-new-collection").addEventListener("click", resetForm);
+$("btn-cancel").addEventListener("click", resetForm);
+
+// Create collection
+$("btn-create").addEventListener("click", async () => {
+  if (!isNewMode) return;
+  const payload = {
+    name: $("f-name").value.trim(),
+    description: $("f-description").value.trim(),
+    visibility: document.querySelector('input[name="visibility"]:checked').value,
+    document_types: [...document.querySelectorAll(".doctype-chip.selected")].map(c => c.dataset.type),
+    metadata_fields: collectMetadataFields(),
+  };
+  $("btn-create").disabled = true;
+  $("btn-create").textContent = "Creating…";
+  try {
+    const created = await api("/api/v1/collections", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    toast(`Collection "${created.name}" created (${created.id})`, "success");
+    await loadCollections();
+    selectCollection(created.id);
+  } catch (err) {
+    toast(err.message, "error");
+    $("btn-create").disabled = false;
+    $("btn-create").textContent = "Create Collection";
+  }
+});
+
+// ═══════════════════════════════════════════════════════════════════
+// DATASETS TILE VIEW
+// ═══════════════════════════════════════════════════════════════════
+let _datasets = [];
+
+async function loadDatasets() {
+  const grid = $("ds-grid");
+  grid.innerHTML = '<div style="color:var(--muted); font-size:12px;">Loading…</div>';
+  try {
+    _datasets = await api("/api/v1/datasets");
+  } catch (err) {
+    grid.innerHTML = `<div style="color:var(--danger); font-size:12px;">Failed to load: ${escapeHtml(err.message)}</div>`;
+    return;
+  }
+  populateDomainFilter(_datasets);
+  renderDatasets();
+}
+
+function populateDomainFilter(items) {
+  const sel = $("ds-domain");
+  const cur = sel.value;
+  const domains = new Set();
+  items.forEach(d => (d.document_types || []).forEach(x => domains.add(x)));
+  sel.innerHTML = '<option value="">All</option>' +
+    [...domains].sort().map(d => `<option value="${escapeAttr(d)}">${escapeHtml(d)}</option>`).join("");
+  sel.value = cur;
+}
+
+function renderDatasets() {
+  const grid = $("ds-grid");
+  const q = ($("ds-search").value || "").trim().toLowerCase();
+  const domain = $("ds-domain").value;
+  const items = _datasets.filter(d => {
+    if (q) {
+      const hay = `${d.name} ${d.description || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    if (domain && !(d.document_types || []).includes(domain)) return false;
+    return true;
+  });
+  $("ds-count-label").textContent = `COLLECTIONS (${items.length})`;
+  if (!items.length) {
+    grid.innerHTML = '<div style="color:var(--muted); font-size:12px;">No collections match the current filters.</div>';
+    return;
+  }
+  grid.innerHTML = items.map(renderDatasetCard).join("");
+  grid.querySelectorAll(".ds-card").forEach(el => {
+    el.addEventListener("click", (e) => {
+      if (e.target.classList.contains("ds-gear")) return;
+      const id = el.dataset.id;
+      document.querySelector('.tab[data-view="collections"]').click();
+      selectCollection(id);
+    });
+  });
+}
+
+function renderDatasetCard(d) {
+  const stats = d.stats || {};
+  const docs = stats.documents || 0;
+  const trust = Number.isFinite(d.trust) ? d.trust : 0;
+  const health = d.health || "pending";
+  const bar = trust >= 80 ? "" : trust >= 60 ? "warn" : "danger";
+  const idx = Math.abs(_hash32(d.name || "")) % 8;
+  const label = health.charAt(0).toUpperCase() + health.slice(1);
+  return `
+    <div class="ds-card" data-id="${escapeAttr(d.id || "")}">
+      <div class="ds-card-top">
+        <div class="ds-icon c${idx}">▤</div>
+        <div class="ds-card-right">
+          <span class="ds-status ${health}"><span class="dot"></span>${label}</span>
+          <span class="ds-gear" title="Settings">⚙</span>
+        </div>
+      </div>
+      <div>
+        <div class="ds-name">${escapeHtml(d.name)}</div>
+        <div class="ds-docs">${docs.toLocaleString()} docs</div>
+      </div>
+      <div>
+        <div class="ds-bar ${bar}"><span style="width:${trust}%"></span></div>
+        <div class="ds-trust">Trust ${trust}%</div>
+      </div>
+    </div>`;
+}
+
+function _hash32(s) {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; }
+  return h | 0;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const s = $("ds-search"); if (s) s.addEventListener("input", renderDatasets);
+  const d = $("ds-domain"); if (d) d.addEventListener("change", renderDatasets);
+  const n = $("ds-btn-new"); if (n) n.addEventListener("click", () => {
+    document.querySelector('.tab[data-view="collections"]').click();
+    const btn = $("btn-new-collection"); if (btn) btn.click();
+  });
+});
+
+// List & select
+async function loadCollections() {
+  try {
+    collections = await api("/api/v1/collections");
+  } catch (err) {
+    toast("Failed to load collections: " + err.message, "error");
+    collections = [];
+  }
+  const root = $("coll-list-items");
+  root.innerHTML = "";
+  if (!collections.length) {
+    root.innerHTML = '<div style="padding: 20px 16px; color: var(--muted); font-size: 12px; font-style: italic;">No collections yet. Click <b>+ New</b> to create one.</div>';
+    return;
+  }
+  collections.forEach(c => {
+    const item = document.createElement("div");
+    item.className = "coll-item";
+    item.dataset.id = c.id;
+    item.innerHTML = `
+      <div class="name">${escapeHtml(c.name)}</div>
+      <div class="meta">
+        <span style="font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--muted); font-size: 10px;">${escapeHtml(c.id || "")}</span>
+        <span class="status-pill ${c.upstream_status}">${c.upstream_status}</span>
+        <span>${c.visibility}</span>
+      </div>
+    `;
+    item.addEventListener("click", () => selectCollection(c.id));
+    root.appendChild(item);
+  });
+}
+
+function selectCollection(id) {
+  const c = collections.find(x => x.id === id);
+  if (!c) return;
+  currentCollection = c;
+  isNewMode = false;
+  document.querySelectorAll(".coll-item").forEach(x =>
+    x.classList.toggle("active", x.dataset.id === id));
+  $("f-name").value = c.name;
+  $("f-name").disabled = true;
+  $("f-description").value = c.description || "";
+  document.querySelector(`input[name="visibility"][value="${c.visibility}"]`).checked = true;
+  document.querySelectorAll(".doctype-chip").forEach(chip => {
+    chip.classList.toggle("selected", (c.document_types || []).includes(chip.dataset.type));
+  });
+  const sysMap = {};
+  tenantFields = [];
+  (c.metadata_fields || []).forEach(f => {
+    if (f.source === "system") sysMap[f.key] = f;
+    else tenantFields.push(f);
+  });
+  renderSystemFields(sysMap);
+  renderTenantFields(tenantFields);
+  updateMetaCount();
+  $("post-create-actions").style.display = "";
+  $("btn-create").style.display = "none";
+
+  // Resume polling if this collection had a cognify in flight
+  if (c.cognify_status === "running") {
+    $("btn-cognify").disabled = true;
+    $("action-status").textContent = "Cognify already running for this collection — polling…";
+    pollCognify(c.id);
+  } else if (c.cognify_status === "succeeded") {
+    $("action-status").textContent = "Knowledge graph ready.";
+    // Fetch latest stats so the user sees docs/chunks/entities without re-cognifying.
+    api(`/api/v1/collections/${encodeURIComponent(c.id)}/cognify/status`)
+      .then(s => {
+        const st = s.stats || {};
+        $("action-status").textContent =
+          `Knowledge graph ready — ${st.documents ?? 0} docs · ${st.chunks ?? 0} chunks · ${st.entities ?? 0} entities · ${st.edges ?? 0} edges.`;
+      })
+      .catch(() => { /* leave the generic message */ });
+  } else if (c.cognify_status === "failed") {
+    $("action-status").textContent = "Previous cognify failed: " + (c.cognify_error || "unknown");
+  }
+}
+
+// Hide Create button visually after selecting existing
+const observer = new MutationObserver(() => {
+  $("btn-create").style.display = isNewMode ? "" : "none";
+});
+observer.observe($("post-create-actions"), { attributes: true, attributeFilter: ["style"] });
+
+// File upload
+$("btn-upload").addEventListener("click", () => $("f-upload").click());
+$("f-upload").addEventListener("change", async (e) => {
+  if (!currentCollection || !e.target.files.length) return;
+  const fd = new FormData();
+  for (const f of e.target.files) fd.append("files", f);
+  const n = e.target.files.length;
+  $("action-status").textContent = `Uploading ${n} file(s)…`;
+  $("btn-upload").disabled = true;
+  busyOn(`Uploading ${n} file(s) to upstream…`);
+  try {
+    const r = await api(`/api/v1/collections/${encodeURIComponent(currentCollection.id)}/files`, {
+      method: "POST",
+      body: fd,
+    });
+    toast(`Uploaded ${r.uploaded} file(s)`, "success");
+    $("action-status").textContent = `Uploaded ${r.uploaded} file(s). Run Cognify to build the graph.`;
+    e.target.value = "";
+    await loadCollections();
+  } catch (err) {
+    toast("Upload failed: " + err.message, "error");
+    $("action-status").textContent = "Upload failed: " + err.message;
+  } finally {
+    $("btn-upload").disabled = false;
+    busyOff();
+  }
+});
+
+// Cognify — fire-and-poll. Backend returns 202 immediately and runs the
+// actual upstream /cognify in a background task. We poll the status
+// endpoint every 3 s until it reports succeeded/failed.
+$("btn-cognify").addEventListener("click", async () => {
+  if (!currentCollection) return;
+  const id = currentCollection.id;
+  $("btn-cognify").disabled = true;
+  $("action-status").textContent = "Cognify queued — building graph in background…";
+  try {
+    await api(`/api/v1/collections/${encodeURIComponent(id)}/cognify`, { method: "POST" });
+    toast("Cognify started — polling for completion", "success");
+    pollCognify(id);
+  } catch (err) {
+    toast("Cognify could not start: " + err.message, "error");
+    $("action-status").textContent = "Cognify failed to start: " + err.message;
+    $("btn-cognify").disabled = false;
+  }
+});
+
+async function pollCognify(id) {
+  const url = `/api/v1/collections/${encodeURIComponent(id)}/cognify/status`;
+  const started = Date.now();
+  while (true) {
+    await new Promise(r => setTimeout(r, 3000));
+    let s;
+    try { s = await api(url); }
+    catch (e) {
+      $("action-status").textContent = "Status check failed: " + e.message;
+      $("btn-cognify").disabled = false;
+      return;
+    }
+    const elapsed = Math.round((Date.now() - started) / 1000);
+    if (s.status === "running") {
+      $("action-status").textContent = `Cognifying… (${elapsed}s elapsed)`;
+      continue;
+    }
+    if (s.status === "succeeded") {
+      const stats = s.stats || {};
+      const summary = `${stats.documents ?? 0} docs · ${stats.chunks ?? 0} chunks · ${stats.entities ?? 0} entities · ${stats.edges ?? 0} edges`;
+      toast(`Cognify complete — ${summary}`, "success");
+      $("action-status").textContent = `Knowledge graph ready (${elapsed}s) — ${summary}. Open the Knowledge Graph tab to visualise.`;
+      await loadCollections();
+    } else {
+      toast("Cognify failed: " + (s.error || "unknown"), "error");
+      $("action-status").textContent = "Cognify failed: " + (s.error || "unknown");
+    }
+    $("btn-cognify").disabled = false;
+    return;
+  }
+}
+
+// Jump to graph
+$("btn-view-graph").addEventListener("click", () => {
+  if (!currentCollection) return;
+  document.querySelector('.tab[data-view="graph"]').click();
+  $("kg-dataset").value = currentCollection.id;
+  $("kg-btn-load").click();
+});
+
+// Delete
+$("btn-delete").addEventListener("click", async () => {
+  if (!currentCollection) return;
+  const id = currentCollection.id;
+  const name = currentCollection.name;
+  const purge = confirm(
+    `Delete collection "${name}" (${id})?\n\n` +
+    `OK     = Remove EVERYTHING (files, chunks, graph) from upstream Cognee AND local metadata.\n` +
+    `Cancel = Don't delete.\n\n` +
+    `This cannot be undone.`
+  );
+  if (!purge) return;
+  const btn = $("btn-delete");
+  const orig = btn.textContent;
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spinner"></span>Deleting…';
+  busyOn(`Deleting "${name}" from upstream Cognee— this may take a while…`);
+  try {
+    const r = await api(
+      `/api/v1/collections/${encodeURIComponent(id)}?purge_upstream=true`,
+      { method: "DELETE" }
+    );
+    const parts = [];
+    if (r.local_deleted) parts.push("local metadata removed");
+    if (r.upstream_deleted) parts.push("upstream dataset removed");
+    else if (r.upstream_queued) parts.push("upstream cleanup queued (runs in background)");
+    toast(parts.join(", ") || "nothing to delete", "success");
+    resetForm();
+    await loadCollections();
+  } catch (err) {
+    toast("Delete failed: " + err.message, "error");
+  } finally {
+    btn.disabled = false;
+    btn.textContent = orig;
+    busyOff();
+  }
+});
+
+// Initial render
+resetForm();
+loadCollections();
+
+// ═══════════════════════════════════════════════════════════════════
+// KNOWLEDGE GRAPH — D3 force-directed (Canvas 2D)
+// ═══════════════════════════════════════════════════════════════════
+let graphData = { nodes: [], links: [] };
+let simulation = null;
+let transform = d3.zoomIdentity;
+let selectedNode = null;
+let hoveredNode = null;
+let draggedNode = null;
+let paused = false;
+let searchMatches = new Set();
+
+const filters = {
+  nodeTypes: new Set(),
+  edgeTypes: new Set(),
+  minDegree: 0,
+  hideIsolated: false,
+  labelsOnly: false,
+};
+
+let frameCount = 0;
+let lastFpsTime = performance.now();
+
+const canvas = $("graph-canvas");
+const ctx = canvas.getContext("2d");
+const minimapCanvas = $("minimap-canvas");
+const minimapCtx = minimapCanvas.getContext("2d");
+
+function resizeCanvas() {
+  const wrap = $("canvas-wrap");
+  if (!wrap.clientWidth) return;
+  const dpr = window.devicePixelRatio || 1;
+  canvas.width = wrap.clientWidth * dpr;
+  canvas.height = wrap.clientHeight * dpr;
+  canvas.style.width = wrap.clientWidth + "px";
+  canvas.style.height = wrap.clientHeight + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  minimapCanvas.width = 160 * dpr;
+  minimapCanvas.height = 120 * dpr;
+  minimapCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener("resize", resizeCanvas);
+
+const TYPE_COLORS = {
+  FunctionDefinition: "#38bdf8",
+  ClassDefinition: "#a78bfa",
+  CodeFile: "#34d399",
+  ImportStatement: "#fb923c",
+  Repository: "#f472b6",
+  TestSymbol: "#fbbf24",
+  EntityType: "#a78bfa",
+  Entity: "#38bdf8",
+  DocumentChunk: "#34d399",
+  Document: "#fb923c",
+};
+const DEFAULT_COLOR = "#94a3b8";
+const SEED_COLOR = "#f59e0b";
+
+function nodeColor(d) {
+  if (d.role === "seed") return SEED_COLOR;
+  return TYPE_COLORS[d.type] || DEFAULT_COLOR;
+}
+function nodeRadius(d) {
+  if (d.role === "seed") return 10;
+  const conns = (d._inDeg || 0) + (d._outDeg || 0);
+  return Math.max(5, Math.min(14, 4 + conns * 1.2));
+}
+
+async function populateGraphDatasetDropdown() {
+  const sel = $("kg-dataset");
+  const prev = sel.value;
+  sel.innerHTML = "";
+  try {
+    if (!collections.length) await loadCollections();
+  } catch (_) {}
+  const ready = collections.filter(c => c.upstream_status === "registered");
+  const list = ready.length ? ready : collections;
+  if (!list.length) {
+    sel.innerHTML = '<option value="">— no collections yet —</option>';
+    return;
+  }
+  list.forEach(c => {
+    const opt = document.createElement("option");
+    opt.value = c.id;
+    opt.textContent = c.name + (c.upstream_status !== "registered" ? "  (no data)" : "") + `  [${c.id}]`;
+    sel.appendChild(opt);
+  });
+  if (prev && [...sel.options].some(o => o.value === prev)) sel.value = prev;
+}
+
+$("kg-btn-load").addEventListener("click", loadGraph);
+
+async function loadGraph() {
+  const btn = $("kg-btn-load");
+  const dataset = $("kg-dataset").value;
+  const maxNodes = parseInt($("kg-max-nodes").value, 10) || 300;
+  if (!dataset) { toast("Select a collection first", "error"); return; }
+  btn.disabled = true; btn.textContent = "Loading…";
+  $("kg-empty").style.display = "none";
+  try {
+    const data = await api(`/api/v1/collections/${encodeURIComponent(dataset)}/graph?max_nodes=${maxNodes}`);
+    processGraphData(data);
+    initSimulation();
+    setTimeout(fitToView, 600);
+  } catch (err) {
+    toast("Failed to load graph: " + err.message, "error");
+    $("kg-empty").style.display = "";
+    $("kg-empty").textContent = "Failed: " + err.message;
+  } finally {
+    btn.disabled = false; btn.textContent = "Load Knowledge Graph";
+  }
+}
+
+function processGraphData(data) {
+  const sub = data.subgraph || data;
+  const rawNodes = sub.nodes || [];
+  const rawEdges = sub.edges || sub.links || [];
+  const nodeMap = new Map();
+  const nodes = rawNodes.map(n => {
+    const node = {
+      id: String(n.id),
+      label: n.label || n.name || String(n.id).split("/").pop().split("::").pop(),
+      type: n.type || "Unknown",
+      role: n.role || "default",
+      file_path: n.file_path || "",
+      description: n.description || "",
+      _inDeg: 0, _outDeg: 0,
+    };
+    nodeMap.set(node.id, node);
+    return node;
+  });
+  const links = [];
+  for (const e of rawEdges) {
+    const src = String(e.source || e.from);
+    const tgt = String(e.target || e.to);
+    if (nodeMap.has(src) && nodeMap.has(tgt)) {
+      links.push({ source: src, target: tgt, type: e.type || e.relationship_name || "related" });
+      nodeMap.get(src)._outDeg++;
+      nodeMap.get(tgt)._inDeg++;
+    }
+  }
+  graphData = { nodes, links };
+  $("stat-nodes").textContent = nodes.length;
+  $("stat-edges").textContent = links.length;
+  buildFilterUI();
+}
+
+function buildFilterUI() {
+  const nodeTypeCounts = {}, edgeTypeCounts = {};
+  for (const n of graphData.nodes) nodeTypeCounts[n.type] = (nodeTypeCounts[n.type] || 0) + 1;
+  for (const l of graphData.links) edgeTypeCounts[l.type] = (edgeTypeCounts[l.type] || 0) + 1;
+  filters.nodeTypes = new Set(Object.keys(nodeTypeCounts));
+  filters.edgeTypes = new Set(Object.keys(edgeTypeCounts));
+
+  const nc = $("node-type-chips"); nc.innerHTML = "";
+  for (const type of Object.keys(nodeTypeCounts).sort()) {
+    const chip = document.createElement("span");
+    chip.className = "chip active";
+    chip.innerHTML = `<span class="dot" style="background:${TYPE_COLORS[type] || DEFAULT_COLOR}"></span>${escapeHtml(type)}<span class="count">${nodeTypeCounts[type]}</span>`;
+    chip.addEventListener("click", () => toggleFilter("nodeTypes", type, chip));
+    nc.appendChild(chip);
+  }
+  const ec = $("edge-type-chips"); ec.innerHTML = "";
+  for (const type of Object.keys(edgeTypeCounts).sort()) {
+    const chip = document.createElement("span");
+    chip.className = "chip active";
+    chip.innerHTML = `${escapeHtml(type)}<span class="count">${edgeTypeCounts[type]}</span>`;
+    chip.addEventListener("click", () => toggleFilter("edgeTypes", type, chip));
+    ec.appendChild(chip);
+  }
+  const maxDeg = Math.max(0, ...graphData.nodes.map(n => n._inDeg + n._outDeg));
+  const minDeg = $("min-degree");
+  minDeg.max = Math.max(20, maxDeg);
+  minDeg.value = 0;
+  $("min-degree-val").textContent = "0";
+  filters.minDegree = 0;
+  filters.hideIsolated = false;
+  filters.labelsOnly = false;
+  $("filter-isolated").checked = false;
+  $("filter-labels-only").checked = false;
+  $("filters").style.display = "";
+  updateVisibleCounts();
+}
+
+function toggleFilter(kind, type, chipEl) {
+  if (filters[kind].has(type)) { filters[kind].delete(type); chipEl.classList.remove("active"); }
+  else { filters[kind].add(type); chipEl.classList.add("active"); }
+  applyFilters();
+}
+function setAllFilters(kind, value) {
+  const all = {};
+  if (kind === "nodeTypes") for (const n of graphData.nodes) all[n.type] = true;
+  else for (const l of graphData.links) all[l.type] = true;
+  const cont = kind === "nodeTypes" ? "node-type-chips" : "edge-type-chips";
+  const chips = document.querySelectorAll(`#${cont} .chip`);
+  if (value) { filters[kind] = new Set(Object.keys(all)); chips.forEach(c => c.classList.add("active")); }
+  else { filters[kind] = new Set(); chips.forEach(c => c.classList.remove("active")); }
+  applyFilters();
+}
+function isNodeVisible(n) {
+  if (!filters.nodeTypes.has(n.type)) return false;
+  const deg = (n._inDeg || 0) + (n._outDeg || 0);
+  if (deg < filters.minDegree) return false;
+  if (filters.hideIsolated && deg === 0) return false;
+  return true;
+}
+function isLinkVisible(l) {
+  if (!filters.edgeTypes.has(l.type)) return false;
+  const src = l.source.id ? l.source : graphData.nodes.find(n => n.id === l.source);
+  const tgt = l.target.id ? l.target : graphData.nodes.find(n => n.id === l.target);
+  if (!src || !tgt) return false;
+  return isNodeVisible(src) && isNodeVisible(tgt);
+}
+function applyFilters() {
+  for (const n of graphData.nodes) n._visible = isNodeVisible(n);
+  for (const l of graphData.links) l._visible = isLinkVisible(l);
+  updateVisibleCounts();
+  render();
+}
+function updateVisibleCounts() {
+  const vN = graphData.nodes.filter(n => n._visible !== false).length;
+  const vL = graphData.links.filter(l => l._visible !== false).length;
+  $("stat-nodes").textContent = vN === graphData.nodes.length ? vN : `${vN}/${graphData.nodes.length}`;
+  $("stat-edges").textContent = vL === graphData.links.length ? vL : `${vL}/${graphData.links.length}`;
+}
+
+document.querySelectorAll(".filter-action").forEach(a => {
+  let state = true;
+  a.addEventListener("click", () => {
+    const kind = a.dataset.target === "node-types" ? "nodeTypes" : "edgeTypes";
+    state = !state; setAllFilters(kind, state);
+  });
+});
+$("min-degree").addEventListener("input", (e) => {
+  filters.minDegree = parseInt(e.target.value, 10) || 0;
+  $("min-degree-val").textContent = filters.minDegree;
+  applyFilters();
+});
+$("filter-isolated").addEventListener("change", (e) => { filters.hideIsolated = e.target.checked; applyFilters(); });
+$("filter-labels-only").addEventListener("change", (e) => { filters.labelsOnly = e.target.checked; render(); });
+
+function initSimulation() {
+  if (simulation) simulation.stop();
+  const charge = parseInt($("slider-charge").value, 10);
+  const linkDist = parseInt($("slider-link").value, 10);
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  simulation = d3.forceSimulation(graphData.nodes)
+    .force("link", d3.forceLink(graphData.links).id(d => d.id).distance(linkDist).strength(0.7))
+    .force("charge", d3.forceManyBody().strength(charge).theta(0.9).distanceMax(400))
+    .force("center", d3.forceCenter(w / 2, h / 2))
+    .force("collision", d3.forceCollide().radius(d => nodeRadius(d) + 2).strength(0.6))
+    .force("x", d3.forceX(w / 2).strength(0.03))
+    .force("y", d3.forceY(h / 2).strength(0.03))
+    .alphaDecay(0.02)
+    .velocityDecay(0.3)
+    .on("tick", render);
+  transform = d3.zoomIdentity;
+  selectedNode = null;
+  updateNodeDetail();
+}
+
+function render() {
+  if (paused && !draggedNode) return;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const cs = getComputedStyle(document.documentElement);
+  const C_EDGE = cs.getPropertyValue("--edge-stroke").trim() || "rgba(148,163,184,0.18)";
+  const C_EDGE_HI = cs.getPropertyValue("--edge-stroke-hi").trim() || "rgba(56,189,248,0.75)";
+  const C_ARROW = cs.getPropertyValue("--arrow-fill").trim() || "rgba(148,163,184,0.25)";
+  const C_LABEL = cs.getPropertyValue("--label-fill").trim() || "rgba(226,232,240,0.9)";
+  const C_SEL_BORDER = (cs.getPropertyValue("--text").trim()) || "#fff";
+  ctx.save();
+  ctx.clearRect(0, 0, w, h);
+  ctx.translate(transform.x, transform.y);
+  ctx.scale(transform.k, transform.k);
+
+  ctx.lineWidth = 0.8 / transform.k;
+  for (const link of graphData.links) {
+    if (link._visible === false) continue;
+    const src = link.source, tgt = link.target;
+    if (!src.x || !tgt.x) continue;
+    const isHi = selectedNode && (src.id === selectedNode.id || tgt.id === selectedNode.id);
+    ctx.beginPath();
+    ctx.moveTo(src.x, src.y); ctx.lineTo(tgt.x, tgt.y);
+    ctx.strokeStyle = isHi ? C_EDGE_HI : C_EDGE;
+    ctx.lineWidth = isHi ? 1.5 / transform.k : 0.6 / transform.k;
+    ctx.stroke();
+    if (isHi || transform.k > 0.8) {
+      const ang = Math.atan2(tgt.y - src.y, tgt.x - src.x);
+      const al = 6 / transform.k, tr = nodeRadius(tgt) / transform.k;
+      const ax = tgt.x - Math.cos(ang) * tr, ay = tgt.y - Math.sin(ang) * tr;
+      ctx.beginPath();
+      ctx.moveTo(ax, ay);
+      ctx.lineTo(ax - al * Math.cos(ang - 0.4), ay - al * Math.sin(ang - 0.4));
+      ctx.lineTo(ax - al * Math.cos(ang + 0.4), ay - al * Math.sin(ang + 0.4));
+      ctx.closePath();
+      ctx.fillStyle = isHi ? C_EDGE_HI : C_ARROW;
+      ctx.fill();
+    }
+  }
+  for (const n of graphData.nodes) {
+    if (n._visible === false) continue;
+    if (!n.x) continue;
+    const r = nodeRadius(n);
+    const isSel = selectedNode && n.id === selectedNode.id;
+    const isHit = searchMatches.has(n.id);
+    ctx.beginPath();
+    ctx.arc(n.x, n.y, r, 0, 2 * Math.PI);
+    ctx.fillStyle = nodeColor(n);
+    ctx.globalAlpha = searchMatches.size > 0 && !isHit && !isSel ? 0.2 : 1;
+    ctx.fill();
+    ctx.globalAlpha = 1;
+    if (isSel || isHit) {
+      ctx.strokeStyle = isSel ? C_SEL_BORDER : "#fbbf24";
+      ctx.lineWidth = 2 / transform.k;
+      ctx.stroke();
+    }
+    if (filters.labelsOnly || transform.k > 0.6 || r > 8 || isSel || isHit) {
+      const fs = Math.max(9, Math.min(12, 10 / transform.k));
+      ctx.font = `${fs / transform.k}px Inter, sans-serif`;
+      ctx.fillStyle = C_LABEL;
+      ctx.textAlign = "center"; ctx.textBaseline = "top";
+      const label = n.label.length > 20 ? n.label.slice(0, 18) + "…" : n.label;
+      ctx.fillText(label, n.x, n.y + r + 3 / transform.k);
+    }
+  }
+  ctx.restore();
+  frameCount++;
+  const now = performance.now();
+  if (now - lastFpsTime > 1000) {
+    $("stat-fps").textContent = frameCount;
+    frameCount = 0; lastFpsTime = now;
+  }
+  renderMinimap();
+}
+
+function renderMinimap() {
+  const mw = 160, mh = 120;
+  minimapCtx.clearRect(0, 0, mw, mh);
+  if (!graphData.nodes.length) return;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const n of graphData.nodes) {
+    if (!n.x) continue;
+    minX = Math.min(minX, n.x); maxX = Math.max(maxX, n.x);
+    minY = Math.min(minY, n.y); maxY = Math.max(maxY, n.y);
+  }
+  const pad = 20;
+  const gw = (maxX - minX) + pad * 2 || 1, gh = (maxY - minY) + pad * 2 || 1;
+  const scale = Math.min(mw / gw, mh / gh);
+  const ox = (mw - gw * scale) / 2 - (minX - pad) * scale;
+  const oy = (mh - gh * scale) / 2 - (minY - pad) * scale;
+  for (const n of graphData.nodes) {
+    if (n._visible === false) continue;
+    if (!n.x) continue;
+    minimapCtx.beginPath();
+    minimapCtx.arc(n.x * scale + ox, n.y * scale + oy, 1.5, 0, 2 * Math.PI);
+    minimapCtx.fillStyle = nodeColor(n);
+    minimapCtx.fill();
+  }
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const vx = (-transform.x / transform.k) * scale + ox;
+  const vy = (-transform.y / transform.k) * scale + oy;
+  const vw = (w / transform.k) * scale, vh = (h / transform.k) * scale;
+  minimapCtx.strokeStyle = getComputedStyle(document.documentElement)
+    .getPropertyValue("--edge-stroke-hi").trim() || "rgba(56,189,248,0.6)";
+  minimapCtx.lineWidth = 1;
+  minimapCtx.strokeRect(vx, vy, vw, vh);
+}
+
+const zoom = d3.zoom().scaleExtent([0.1, 8]).on("zoom", (e) => { transform = e.transform; render(); });
+d3.select(canvas).call(zoom);
+
+$("btn-zoom-in").addEventListener("click", () => d3.select(canvas).transition().duration(300).call(zoom.scaleBy, 1.4));
+$("btn-zoom-out").addEventListener("click", () => d3.select(canvas).transition().duration(300).call(zoom.scaleBy, 0.7));
+$("btn-fit").addEventListener("click", fitToView);
+$("btn-pause").addEventListener("click", () => {
+  paused = !paused;
+  $("btn-pause").textContent = paused ? "▶" : "⏸";
+  if (!paused && simulation) simulation.alpha(0.3).restart();
+  else if (simulation) simulation.stop();
+});
+
+function fitToView() {
+  if (!graphData.nodes.length) return;
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const n of graphData.nodes) {
+    if (!n.x) continue;
+    minX = Math.min(minX, n.x); maxX = Math.max(maxX, n.x);
+    minY = Math.min(minY, n.y); maxY = Math.max(maxY, n.y);
+  }
+  const pad = 40;
+  const gw = (maxX - minX) + pad * 2 || 1, gh = (maxY - minY) + pad * 2 || 1;
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  const k = Math.min(w / gw, h / gh, 2);
+  const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
+  const tx = w / 2 - cx * k, ty = h / 2 - cy * k;
+  d3.select(canvas).transition().duration(500).call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(k));
+}
+
+function nodeAt(px, py) {
+  const x = (px - transform.x) / transform.k;
+  const y = (py - transform.y) / transform.k;
+  for (let i = graphData.nodes.length - 1; i >= 0; i--) {
+    const n = graphData.nodes[i];
+    if (n._visible === false || !n.x) continue;
+    const r = nodeRadius(n) + 2;
+    if ((n.x - x) ** 2 + (n.y - y) ** 2 < r ** 2) return n;
+  }
+  return null;
+}
+
+const drag = d3.drag()
+  .container(canvas)
+  .subject((e) => { const n = nodeAt(e.x, e.y); return n ? { x: n.x, y: n.y, node: n } : null; })
+  .on("start", (e) => {
+    if (!e.subject) return;
+    draggedNode = e.subject.node;
+    if (!paused) simulation.alphaTarget(0.3).restart();
+    draggedNode.fx = draggedNode.x; draggedNode.fy = draggedNode.y;
+  })
+  .on("drag", (e) => {
+    if (!draggedNode) return;
+    draggedNode.fx = (e.x - transform.x) / transform.k;
+    draggedNode.fy = (e.y - transform.y) / transform.k;
+    render();
+  })
+  .on("end", () => {
+    if (!draggedNode) return;
+    if (!paused) simulation.alphaTarget(0);
+    draggedNode.fx = null; draggedNode.fy = null; draggedNode = null;
+  });
+d3.select(canvas).call(drag);
+
+canvas.addEventListener("click", (e) => {
+  const r = canvas.getBoundingClientRect();
+  selectedNode = nodeAt(e.clientX - r.left, e.clientY - r.top);
+  updateNodeDetail(); render();
+});
+
+canvas.addEventListener("mousemove", (e) => {
+  const r = canvas.getBoundingClientRect();
+  const n = nodeAt(e.clientX - r.left, e.clientY - r.top);
+  const tt = $("tooltip");
+  if (n && n !== hoveredNode) {
+    hoveredNode = n;
+    tt.querySelector(".tt-title").textContent = n.label;
+    tt.querySelector(".tt-type").textContent = n.type + (n.file_path ? ` — ${n.file_path}` : "");
+    tt.classList.add("visible");
+  } else if (!n) {
+    hoveredNode = null;
+    tt.classList.remove("visible");
+  }
+  if (hoveredNode) {
+    tt.style.left = (e.clientX - r.left + 12) + "px";
+    tt.style.top = (e.clientY - r.top - 30) + "px";
+  }
+  canvas.style.cursor = n ? "pointer" : "default";
+});
+
+function updateNodeDetail() {
+  const el = $("node-detail");
+  if (!selectedNode) {
+    el.innerHTML = '<p style="color: var(--muted); font-style: italic;">Click a node to inspect details.</p>';
+    return;
+  }
+  const n = selectedNode;
+  const incoming = graphData.links.filter(l => (l.target.id || l.target) === n.id);
+  const outgoing = graphData.links.filter(l => (l.source.id || l.source) === n.id);
+  el.innerHTML = `
+    <h3>${escapeHtml(n.label)}</h3>
+    <div class="field"><div class="field-label-sm">Type</div><div class="field-value">${escapeHtml(n.type)}</div></div>
+    <div class="field"><div class="field-label-sm">ID</div><div class="field-value">${escapeHtml(n.id)}</div></div>
+    ${n.file_path ? `<div class="field"><div class="field-label-sm">File</div><div class="field-value">${escapeHtml(n.file_path)}</div></div>` : ""}
+    ${n.description ? `<div class="field"><div class="field-label-sm">Description</div><div class="field-value">${escapeHtml(n.description)}</div></div>` : ""}
+    <div class="connections">
+      <div class="field-label-sm">Incoming (${incoming.length})</div>
+      ${incoming.slice(0, 15).map(l => {
+        const s = l.source.id ? l.source : graphData.nodes.find(x => x.id === l.source);
+        return `<div class="conn-item" data-id="${escapeAttr(s?.id || "")}"><span class="conn-type">${escapeHtml(l.type)}</span> ← ${escapeHtml(s?.label || "?")}</div>`;
+      }).join("")}
+      <div class="field-label-sm" style="margin-top:8px;">Outgoing (${outgoing.length})</div>
+      ${outgoing.slice(0, 15).map(l => {
+        const t = l.target.id ? l.target : graphData.nodes.find(x => x.id === l.target);
+        return `<div class="conn-item" data-id="${escapeAttr(t?.id || "")}"><span class="conn-type">${escapeHtml(l.type)}</span> → ${escapeHtml(t?.label || "?")}</div>`;
+      }).join("")}
+    </div>
+  `;
+  el.querySelectorAll(".conn-item").forEach(item => {
+    item.addEventListener("click", () => {
+      const id = item.getAttribute("data-id");
+      const t = graphData.nodes.find(n => n.id === id);
+      if (t) {
+        selectedNode = t; updateNodeDetail();
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        const tx = w / 2 - t.x * transform.k, ty = h / 2 - t.y * transform.k;
+        d3.select(canvas).transition().duration(400).call(zoom.transform, d3.zoomIdentity.translate(tx, ty).scale(transform.k));
+        render();
+      }
+    });
+  });
+}
+
+$("search-input").addEventListener("input", (e) => {
+  const q = e.target.value.toLowerCase().trim();
+  searchMatches.clear();
+  if (q) {
+    for (const n of graphData.nodes) {
+      if (n.label.toLowerCase().includes(q) || n.id.toLowerCase().includes(q) ||
+          (n.file_path && n.file_path.toLowerCase().includes(q))) {
+        searchMatches.add(n.id);
+      }
+    }
+  }
+  $("search-count").textContent = q ? `${searchMatches.size} match${searchMatches.size !== 1 ? "es" : ""}` : "";
+  render();
+});
+
+$("slider-charge").addEventListener("input", (e) => {
+  if (!simulation) return;
+  simulation.force("charge").strength(parseInt(e.target.value, 10));
+  simulation.alpha(0.5).restart();
+});
+$("slider-link").addEventListener("input", (e) => {
+  if (!simulation) return;
+  simulation.force("link").distance(parseInt(e.target.value, 10));
+  simulation.alpha(0.5).restart();
+});
+
+// Initial graph-canvas size (when tab eventually shown)
+setTimeout(resizeCanvas, 0);
+
+// ═══════════════════════════════════════════════════════════════════
+// TRACES  — live API/upstream observability
+// ═══════════════════════════════════════════════════════════════════
+let _trCache = [];
+let _trSelected = null;
+let _trTimer = null;
+
+async function refreshTraces() {
+  try {
+    const r = await fetch("/api/v1/_traces?limit=200");
+    const data = await r.json();
+    _trCache = data.items || [];
+    renderTraces();
+  } catch (e) {
+    $("tr-meta").textContent = "fetch error: " + e.message;
+  }
+}
+
+function renderTraces() {
+  const tbody = $("tr-tbody");
+  $("tr-meta").textContent = _trCache.length + " traces (newest first)";
+  tbody.innerHTML = _trCache.map(t => {
+    const d = new Date(t.ts * 1000);
+    const time = d.toLocaleTimeString() + "." + String(d.getMilliseconds()).padStart(3, "0");
+    const s = t.status;
+    const scls = s == null ? "" : "s" + String(s)[0];
+    const stxt = s == null ? (t.error ? "ERR" : "—") : s;
+    const path = t.path.length > 60 ? "…" + t.path.slice(-60) : t.path;
+    return `<tr data-id="${t.id}" class="${_trSelected === t.id ? "selected" : ""}">
+      <td>${time}</td>
+      <td><span class="trace-kind ${t.kind}">${t.kind}</span></td>
+      <td>${escapeHtml(t.method)}</td>
+      <td title="${escapeAttr(t.path)}">${escapeHtml(path)}</td>
+      <td class="trace-status ${scls}">${stxt}</td>
+      <td>${t.duration_ms}</td>
+    </tr>`;
+  }).join("");
+  tbody.querySelectorAll("tr").forEach(tr => {
+    tr.addEventListener("click", () => {
+      _trSelected = tr.dataset.id;
+      renderTraces();
+      renderTraceDetail();
+    });
+  });
+  if (_trSelected) renderTraceDetail();
+}
+
+function _renderBody(b) {
+  if (!b) return "<i>(none)</i>";
+  if (b.kind === "empty") return "<i>(empty)</i>";
+  if (b.kind === "multipart") return `<i>multipart upload — ${b.bytes} bytes</i>`;
+  if (b.kind === "binary") return `<i>binary — ${b.bytes} bytes</i>`;
+  const trunc = b.truncated ? `<div style="color:var(--text-dim);font-size:10px">truncated to 4 KB of ${b.bytes} bytes</div>` : "";
+  return `<pre>${escapeHtml(b.text || "")}</pre>${trunc}`;
+}
+
+function renderTraceDetail() {
+  const t = _trCache.find(x => x.id === _trSelected);
+  const el = $("tr-detail");
+  if (!t) { el.innerHTML = '<div style="color:var(--text-dim)">Select a trace to inspect request / response.</div>'; return; }
+  const ts = new Date(t.ts * 1000).toLocaleString();
+  el.innerHTML = `
+    <div class="kv"><b>When:</b> ${ts}</div>
+    <div class="kv"><b>Kind:</b> ${t.kind} &nbsp; <b>Duration:</b> ${t.duration_ms} ms &nbsp; <b>Status:</b> ${t.status ?? "(error)"}</div>
+    <div class="kv"><b>${escapeHtml(t.method)}</b> ${escapeHtml(t.path)}</div>
+    ${t.query ? `<div class="kv"><b>Query:</b> ${escapeHtml(t.query)}</div>` : ""}
+    ${t.error ? `<div class="kv" style="color:#d8533a"><b>Error:</b> ${escapeHtml(t.error)}</div>` : ""}
+    <h4>Request</h4>
+    ${t.request?.content_type ? `<div class="kv"><b>Content-Type:</b> ${escapeHtml(t.request.content_type)}</div>` : ""}
+    ${t.request?.summary ? `<div class="kv">${escapeHtml(t.request.summary)}</div>` : ""}
+    ${t.request?.body ? _renderBody(t.request.body) : ""}
+    <h4>Response</h4>
+    ${t.response?.content_type ? `<div class="kv"><b>Content-Type:</b> ${escapeHtml(t.response.content_type)}</div>` : ""}
+    ${_renderBody(t.response?.body)}
+  `;
+}
+
+$("tr-refresh").addEventListener("click", refreshTraces);
+$("tr-clear").addEventListener("click", async () => {
+  if (!confirm("Clear all in-memory traces?")) return;
+  await fetch("/api/v1/_traces", { method: "DELETE" });
+  _trSelected = null;
+  refreshTraces();
+});
+$("tr-autorefresh").addEventListener("change", () => {
+  if (_trTimer) { clearInterval(_trTimer); _trTimer = null; }
+  if ($("tr-autorefresh").checked) _trTimer = setInterval(() => {
+    if (document.querySelector('.tab[data-view="traces"]').classList.contains("active")) refreshTraces();
+  }, 2000);
+});
+// kick off auto-refresh timer
+_trTimer = setInterval(() => {
+  if ($("tr-autorefresh").checked &&
+      document.querySelector('.tab[data-view="traces"]').classList.contains("active")) refreshTraces();
+}, 2000);
+
+  </script>
+</body>
+</html>

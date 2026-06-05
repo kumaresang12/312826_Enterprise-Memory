@@ -1,0 +1,137 @@
+{
+  "family": "cognee-enterprise-memory",
+  "networkMode": "awsvpc",
+  "requiresCompatibilities": ["EC2", "FARGATE"],
+  "cpu": "512",
+  "memory": "1024",
+  "containerDefinitions": [
+    {
+      "name": "enterprise-memory",
+      "image": "YOUR_AWS_ACCOUNT_ID.dkr.ecr.YOUR_AWS_REGION.amazonaws.com/cognee-enterprise-memory:latest",
+      "portMappings": [
+        {
+          "containerPort": 8095,
+          "protocol": "tcp",
+          "name": "http"
+        }
+      ],
+      "environment": [
+        {
+          "name": "EM_HOST",
+          "value": "0.0.0.0"
+        },
+        {
+          "name": "EM_PORT",
+          "value": "8095"
+        },
+        {
+          "name": "EM_LOG_LEVEL",
+          "value": "INFO"
+        },
+        {
+          "name": "EM_MEMORY_BACKEND",
+          "value": "cognee"
+        },
+        {
+          "name": "EM_DB_SCHEMA",
+          "value": "em"
+        },
+        {
+          "name": "EM_DB_POOL_MAX",
+          "value": "20"
+        },
+        {
+          "name": "EM_DB_COMMAND_TIMEOUT",
+          "value": "30"
+        },
+        {
+          "name": "EM_UVICORN_WORKERS",
+          "value": "1"
+        },
+        {
+          "name": "EM_UVICORN_KEEP_ALIVE",
+          "value": "120"
+        },
+        {
+          "name": "EM_ANYIO_THREADS",
+          "value": "64"
+        },
+        {
+          "name": "COGNEE_UPSTREAM_URL",
+          "value": "http://cognee-upstream:8091"
+        },
+        {
+          "name": "COGNEE_UPSTREAM_TIMEOUT",
+          "value": "120"
+        },
+        {
+          "name": "COGNEE_UPSTREAM_MAX_CONNECTIONS",
+          "value": "50"
+        },
+        {
+          "name": "COGNEE_UPSTREAM_MAX_KEEPALIVE_CONNECTIONS",
+          "value": "10"
+        },
+        {
+          "name": "COGNEE_UPSTREAM_AUTH_EMAIL",
+          "value": "enterprise_memory@cognee.example.com"
+        },
+        {
+          "name": "EM_RATE_LIMIT_ENABLED",
+          "value": "true"
+        },
+        {
+          "name": "EM_RATE_LIMIT_PER_MINUTE",
+          "value": "120"
+        },
+        {
+          "name": "EM_RATE_LIMIT_MAX_CONCURRENT",
+          "value": "32"
+        },
+        {
+          "name": "EM_RUN_IMPROVE_AFTER_COGNIFY",
+          "value": "true"
+        }
+      ],
+      "secrets": [
+        {
+          "name": "EM_DB_DSN",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_AWS_REGION:YOUR_AWS_ACCOUNT_ID:secret:cognee/em-db-dsn:EM_DB_DSN::"
+        },
+        {
+          "name": "COGNEE_UPSTREAM_AUTH_PASSWORD",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_AWS_REGION:YOUR_AWS_ACCOUNT_ID:secret:cognee/upstream-password:COGNEE_UPSTREAM_AUTH_PASSWORD::"
+        },
+        {
+          "name": "COGNEE_UPSTREAM_TOKEN",
+          "valueFrom": "arn:aws:secretsmanager:YOUR_AWS_REGION:YOUR_AWS_ACCOUNT_ID:secret:cognee/upstream-token:COGNEE_UPSTREAM_TOKEN::"
+        }
+      ],
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/cognee-enterprise-memory",
+          "awslogs-region": "YOUR_AWS_REGION",
+          "awslogs-stream-prefix": "ecs"
+        }
+      },
+      "healthCheck": {
+        "command": ["CMD-SHELL", "curl -f http://localhost:8095/health || exit 1"],
+        "interval": 30,
+        "timeout": 10,
+        "retries": 3,
+        "startPeriod": 60
+      }
+    }
+  ],
+  "tags": [
+    {
+      "key": "Service",
+      "value": "Cognee"
+    },
+    {
+      "key": "Component",
+      "value": "EnterpiseMemory"
+    }
+  ]
+}

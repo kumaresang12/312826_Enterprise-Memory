@@ -1,0 +1,22 @@
+# Cognee-Migration runtime deps.
+#
+# IMPORTANT: cognee itself is intentionally NOT pinned here. This
+# service is meant to be launched inside the same Python venv as the
+# upstream Cognee server (typically
+# ``C:\Projects\Reinv.AI\cognee\.venv``) where cognee, its database
+# drivers, and the entire SDK are already installed. Pinning cognee
+# here would either:
+#   * duplicate the install in a sibling venv (storage + bootstrap
+#     time hit), or
+#   * conflict with the upstream cognee version if it diverges.
+#
+# That mirrors how ``Cognee-Service/run_upstream_cognee.py`` runs —
+# it relies on the cognee venv too.
+#
+# The only extras we list are the HTTP-server shell. ``pydantic``
+# itself comes in via cognee's deps; ``pydantic-settings`` does not
+# always, so we pin it explicitly.
+
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+pydantic-settings>=2.0,<3.0

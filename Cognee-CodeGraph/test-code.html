@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognee-CodeGraph Test UI</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --border: rgba(125, 125, 125, 0.25);
+      --accent: #4f46e5;
+      --accent-soft: rgba(79, 70, 229, 0.12);
+      --error: #b91c1c;
+      --success: #047857;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
+        Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 18px;
+      line-height: 1.45;
+    }
+    h1 { font-size: 22px; margin: 0 0 6px; }
+    .lead { color: #6b7280; margin-bottom: 16px; }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+    .card h2 { margin-top: 0; font-size: 16px; }
+    label { display: block; font-size: 12px; color: #6b7280; margin-top: 6px; }
+    input[type="text"], textarea, select {
+      width: 100%;
+      padding: 6px 8px;
+      box-sizing: border-box;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+      font-size: 13px;
+      background: inherit;
+      color: inherit;
+    }
+    textarea { min-height: 56px; resize: vertical; }
+    .row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .row > div { flex: 1 1 220px; }
+    button {
+      background: var(--accent);
+      color: #fff;
+      padding: 6px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+      margin-top: 12px;
+    }
+    button.secondary {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    button:disabled { opacity: 0.6; cursor: progress; }
+    pre.log {
+      background: rgba(125, 125, 125, 0.08);
+      border-radius: 6px;
+      padding: 10px;
+      max-height: 200px;
+      overflow: auto;
+      white-space: pre-wrap;
+      font-size: 12px;
+    }
+    .badge {
+      display: inline-block;
+      padding: 1px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); }
+    .tabs button {
+      background: transparent;
+      color: inherit;
+      border: none;
+      border-bottom: 2px solid transparent;
+      border-radius: 0;
+      padding: 6px 12px;
+      margin: 0;
+      font-weight: 500;
+    }
+    .tabs button.active {
+      border-bottom: 2px solid var(--accent);
+      color: var(--accent);
+    }
+    .panel { display: none; padding-top: 14px; }
+    .panel.active { display: block; }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+    iframe.viz {
+      width: 100%;
+      height: 480px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #fff;
+    }
+    @media (prefers-color-scheme: dark) {
+      iframe.viz { background: #1f2937; }
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--border); }
+    th { font-weight: 600; }
+    .pill { font-size: 11px; padding: 1px 6px; border-radius: 4px;
+            background: rgba(125, 125, 125, 0.18); }
+    .step { border: 1px solid var(--border); border-radius: 6px;
+            padding: 10px 12px; margin-bottom: 8px; }
+    .step h4 { margin: 0 0 4px; font-size: 13px; }
+    .step .file { color: var(--accent); font-family: ui-monospace, monospace; }
+    .step .desc { margin: 4px 0; }
+    .step .rationale { color: #6b7280; font-size: 12px; }
+    .step a.evidence { font-size: 12px; }
+    .err { color: var(--error); }
+    .ok { color: var(--success); }
+  </style>
+</head>
+<body>
+  <h1>Cognee-CodeGraph &middot; POC UI</h1>
+  <p class="lead">
+    Ingest a GitHub repo into a cognee dataset, then ask
+    impact-analysis or fix-plan questions. The right-hand panel
+    renders the traversed subgraph as evidence for every answer.
+  </p>
+
+  <!-- ── Ingestion panel ─────────────────────────────────────── -->
+  <div class="card">
+    <h2>1. Ingest a repository</h2>
+    <div class="row">
+      <div>
+        <label for="dataset">Dataset name</label>
+        <input id="dataset" type="text" placeholder="codegraph-fastapi-utils" />
+      </div>
+      <div>
+        <label for="github">GitHub HTTPS URL (or leave blank to use local path)</label>
+        <input id="github" type="text"
+          placeholder="https://github.com/dmontagu/fastapi-utils" />
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="github-token"
+              title="Used only when cloning a private GitHub URL. Sent over HTTPS to this service, used to stamp the clone URL, and never written to logs.">
+          GitHub PAT (only for private repos — optional)
+        </label>
+        <input id="github-token" type="password" autocomplete="off"
+          placeholder="ghp_xxx (leave blank for public repos or to use env token)" />
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="local">Local path (if no GitHub URL)</label>
+        <input id="local" type="text" placeholder="C:\path\to\repo" />
+      </div>
+      <div>
+        <label for="branch">Branch (optional)</label>
+        <input id="branch" type="text" placeholder="main" />
+      </div>
+      <div>
+        <label for="languages">Languages (comma-sep)</label>
+        <input id="languages" type="text" placeholder="py,js,jsx,ts,tsx,java" />
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="paths">Paths allow-list (comma-sep, optional)</label>
+        <input id="paths" type="text" placeholder="src,packages/core" />
+      </div>
+      <div style="flex: 0 0 220px">
+        <label for="run-cognify" title="Layers cognee's Entity / EntityType / TextSummary graph on top of the deterministic ingest. Costs LLM credits.">
+          <input id="run-cognify" type="checkbox" style="width: auto;" />
+          Run cognee.cognify (semantic layer)
+        </label>
+      </div>
+    </div>
+    <button id="btn-ingest">Ingest</button>
+    <button id="btn-refresh" class="secondary">Refresh job status</button>
+    <pre id="ingest-log" class="log"></pre>
+  </div>
+
+  <!-- ── Query panel with tabs ───────────────────────────────── -->
+  <div class="card">
+    <h2>2. Query the graph</h2>
+    <div class="row">
+      <div>
+        <label for="q-dataset">Active dataset</label>
+        <input id="q-dataset" type="text" placeholder="codegraph-fastapi-utils" />
+      </div>
+    </div>
+    <div class="tabs">
+      <button id="tab-impact" class="active" onclick="switchTab('impact')">Impact</button>
+      <button id="tab-pr" onclick="switchTab('pr')">PR impact</button>
+      <button id="tab-fix" onclick="switchTab('fix')">Fix plan</button>
+      <button id="tab-full" onclick="switchTab('full')">Full graph</button>
+    </div>
+
+    <!-- Impact tab -->
+    <div id="panel-impact" class="panel active">
+      <div class="row">
+        <div>
+          <label for="impact-file">File path</label>
+          <input id="impact-file" type="text" placeholder="fastapi_utils/tasks.py" />
+        </div>
+        <div>
+          <label for="impact-symbol">Symbol</label>
+          <input id="impact-symbol" type="text" placeholder="repeat_every" />
+        </div>
+      </div>
+      <div class="row">
+        <div>
+          <label for="impact-desc">Description (used if file/symbol miss)</label>
+          <input id="impact-desc" type="text"
+            placeholder="background task scheduling helper" />
+        </div>
+        <div style="flex: 0 0 100px">
+          <label for="impact-depth">Depth</label>
+          <input id="impact-depth" type="number" value="3" min="1" max="8" />
+        </div>
+        <div style="flex: 0 0 110px">
+          <label for="impact-cap">Max nodes</label>
+          <input id="impact-cap" type="number" value="40" min="5" max="200" />
+        </div>
+      </div>
+      <button id="btn-impact">Run impact analysis</button>
+      <pre id="impact-log" class="log"></pre>
+      <div class="split">
+        <div>
+          <h3 style="font-size: 14px; margin: 14px 0 6px">Impacted files</h3>
+          <table id="impact-table">
+            <thead>
+              <tr><th>File</th><th>Lang</th><th>Hits</th><th>Min dist</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div>
+          <h3 style="font-size: 14px; margin: 14px 0 6px">Subgraph (evidence)</h3>
+          <iframe id="impact-viz" class="viz" src="about:blank"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- PR impact tab -->
+    <div id="panel-pr" class="panel">
+      <p class="lead">
+        Hand the service a git diff (or a base/head pair) and it
+        maps changed lines to overlapping symbols in the graph,
+        then walks reverse edges to compute the blast radius.
+        Pairs with a GitHub webhook nicely.
+      </p>
+      <div class="row">
+        <div style="flex: 0 0 220px">
+          <label for="pr-mode">Mode</label>
+          <select id="pr-mode" onchange="onPrModeChange()">
+            <option value="unified_diff">Paste unified diff</option>
+            <option value="local_git">Local checkout (git refs)</option>
+            <option value="github_clone">Clone GitHub + refs</option>
+          </select>
+        </div>
+        <div style="flex: 0 0 140px">
+          <label for="pr-depth">Depth</label>
+          <input id="pr-depth" type="number" value="3" min="1" max="8" />
+        </div>
+        <div style="flex: 0 0 140px">
+          <label for="pr-cap">Max nodes</label>
+          <input id="pr-cap" type="number" value="80" min="5" max="300" />
+        </div>
+        <div style="flex: 0 0 180px">
+          <label for="pr-include-tests" title="When unchecked, TestSymbol nodes are pruned from the impact subgraph.">
+            <input id="pr-include-tests" type="checkbox" checked style="width: auto;" />
+            Include tests
+          </label>
+        </div>
+      </div>
+
+      <div id="pr-row-diff" class="row">
+        <div style="flex: 1 1 100%">
+          <label for="pr-diff">Unified diff text</label>
+          <textarea id="pr-diff" style="min-height: 140px;"
+            placeholder="diff --git a/path/to/file.py b/path/to/file.py&#10;@@ -10,3 +12,5 @@"></textarea>
+        </div>
+      </div>
+      <div id="pr-row-refs" class="row" style="display: none;">
+        <div>
+          <label for="pr-local-path">Local path (only for "Local checkout")</label>
+          <input id="pr-local-path" type="text" placeholder="C:\path\to\repo" />
+        </div>
+        <div>
+          <label for="pr-github-url">GitHub URL (only for "Clone GitHub")</label>
+          <input id="pr-github-url" type="text"
+            placeholder="https://github.com/org/repo" />
+        </div>
+        <div>
+          <label for="pr-base">Base ref</label>
+          <input id="pr-base" type="text" placeholder="main" />
+        </div>
+        <div>
+          <label for="pr-head">Head ref</label>
+          <input id="pr-head" type="text" placeholder="feature/x" />
+        </div>
+      </div>
+      <div id="pr-row-token" class="row" style="display: none;">
+        <div style="flex: 1 1 100%">
+          <label for="pr-github-token"
+                 title="Used only when cloning a private GitHub URL for the diff. Never logged.">
+            GitHub PAT (only for private "Clone GitHub" — optional)
+          </label>
+          <input id="pr-github-token" type="password" autocomplete="off"
+            placeholder="ghp_xxx (leave blank for public repos or to use env token)" />
+        </div>
+      </div>
+
+      <button id="btn-pr">Analyze PR impact</button>
+      <pre id="pr-log" class="log"></pre>
+
+      <div id="pr-summary" style="margin-top: 10px;"></div>
+      <div class="split">
+        <div>
+          <h3 style="font-size: 14px; margin: 14px 0 6px">Changed files &amp; symbols</h3>
+          <div id="pr-changed-render"></div>
+        </div>
+        <div>
+          <h3 style="font-size: 14px; margin: 14px 0 6px">Impacted subgraph</h3>
+          <iframe id="pr-viz" class="viz" src="about:blank"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fix plan tab -->
+    <div id="panel-fix" class="panel">
+      <div class="row">
+        <div>
+          <label for="fix-file">File path</label>
+          <input id="fix-file" type="text" placeholder="fastapi_utils/tasks.py" />
+        </div>
+        <div>
+          <label for="fix-symbol">Symbol</label>
+          <input id="fix-symbol" type="text" placeholder="repeat_every" />
+        </div>
+      </div>
+      <label for="fix-intent">Intent (what do you want to change?)</label>
+      <textarea id="fix-intent" placeholder="Make this thread-safe."></textarea>
+      <div class="row">
+        <div style="flex: 0 0 100px">
+          <label for="fix-depth">Depth</label>
+          <input id="fix-depth" type="number" value="3" min="1" max="8" />
+        </div>
+        <div style="flex: 0 0 110px">
+          <label for="fix-cap">Max nodes</label>
+          <input id="fix-cap" type="number" value="40" min="5" max="200" />
+        </div>
+      </div>
+      <button id="btn-fix">Generate fix plan</button>
+      <pre id="fix-log" class="log"></pre>
+      <div class="split">
+        <div>
+          <h3 style="font-size: 14px; margin: 14px 0 6px">Fix plan</h3>
+          <div id="fix-plan-render"></div>
+        </div>
+        <div>
+          <h3 style="font-size: 14px; margin: 14px 0 6px">
+            Subgraph (evidence — click a step to highlight its path)
+          </h3>
+          <iframe id="fix-viz" class="viz" src="about:blank"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Full graph tab -->
+    <div id="panel-full" class="panel">
+      <p class="lead">
+        Native cognee visualization of the whole dataset. Useful for
+        getting a feel for the graph after ingest finishes.
+      </p>
+      <button id="btn-load-full">Load full graph</button>
+      <iframe id="full-viz" class="viz" style="height: 600px;" src="about:blank"></iframe>
+    </div>
+  </div>
+
+  <script>
+    const base = window.location.origin;
+
+    function log(elId, msg, cls) {
+      const el = document.getElementById(elId);
+      const prefix = new Date().toLocaleTimeString();
+      el.textContent += `[${prefix}] ${msg}\n`;
+      if (cls) el.classList.add(cls);
+      el.scrollTop = el.scrollHeight;
+    }
+    function clearLog(elId) {
+      const el = document.getElementById(elId);
+      el.textContent = "";
+      el.classList.remove("err", "ok");
+    }
+    function splitCsv(value) {
+      return value
+        ? value.split(",").map((s) => s.trim()).filter(Boolean)
+        : null;
+    }
+
+    // ── Ingestion ──────────────────────────────────────────
+    let currentJob = null;
+    document.getElementById("btn-ingest").addEventListener("click", async () => {
+      clearLog("ingest-log");
+      const dataset = document.getElementById("dataset").value.trim();
+      const github = document.getElementById("github").value.trim() || null;
+      const local = document.getElementById("local").value.trim() || null;
+      const branch = document.getElementById("branch").value.trim() || null;
+      const languages = splitCsv(document.getElementById("languages").value);
+      const paths = splitCsv(document.getElementById("paths").value);
+
+      if (!dataset) { log("ingest-log", "Dataset name is required", "err"); return; }
+      if ((!github && !local) || (github && local)) {
+        log("ingest-log", "Provide exactly one of GitHub URL or local path", "err");
+        return;
+      }
+
+      const runCognify = document.getElementById("run-cognify").checked;
+      const githubToken =
+        document.getElementById("github-token").value.trim() || null;
+      const body = {
+        dataset_name: dataset,
+        github_url: github,
+        local_path: local,
+        branch,
+        languages,
+        paths,
+        run_cognify: runCognify,
+      };
+      // Only include the PAT in the body when actually set; that
+      // way an empty input stays out of the request entirely and
+      // the server-side `SecretStr | None` defaults to None.
+      if (githubToken) body.github_token = githubToken;
+
+      log("ingest-log", `POST /api/v1/code/ingest dataset=${dataset}`);
+      try {
+        const res = await fetch(`${base}/api/v1/code/ingest`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          log("ingest-log", `HTTP ${res.status}: ${JSON.stringify(data)}`, "err");
+          return;
+        }
+        currentJob = data.job_id;
+        document.getElementById("q-dataset").value = dataset;
+        log("ingest-log", `accepted job_id=${data.job_id}`);
+        pollJob(data.job_id);
+      } catch (exc) {
+        log("ingest-log", `fetch failed: ${exc}`, "err");
+      }
+    });
+
+    document.getElementById("btn-refresh").addEventListener("click", () => {
+      if (!currentJob) {
+        log("ingest-log", "No job to refresh yet.", "err");
+        return;
+      }
+      pollJob(currentJob);
+    });
+
+    async function pollJob(jobId) {
+      try {
+        const res = await fetch(`${base}/api/v1/code/jobs/${jobId}`);
+        if (!res.ok) {
+          log("ingest-log", `poll failed: HTTP ${res.status}`, "err");
+          return;
+        }
+        const data = await res.json();
+        const cognifyStatus =
+          (data.cognify && data.cognify.status) || "skipped";
+        log(
+          "ingest-log",
+          `status=${data.status} files_parsed=${data.files_parsed} ` +
+            `functions=${data.functions} classes=${data.classes} ` +
+            `tests=${data.tests || 0} routes=${data.routes || 0} ` +
+            `config_keys=${data.config_keys || 0} ` +
+            `edges=calls:${data.edges.calls || 0}/imports:${
+              data.edges.imports || 0
+            }/inherits:${data.edges.inherits || 0}/reads_config:${
+              data.edges.reads_config || 0
+            } cognify=${cognifyStatus} — ${data.message}`,
+          data.status === "success" ? "ok" : data.status === "failed" ? "err" : null
+        );
+        if (data.status === "running" || data.status === "queued") {
+          setTimeout(() => pollJob(jobId), 3000);
+        } else if (data.status === "failed" && data.error) {
+          log("ingest-log", `error: ${data.error}`, "err");
+        }
+      } catch (exc) {
+        log("ingest-log", `poll fetch failed: ${exc}`, "err");
+      }
+    }
+
+    // ── Tab switching ──────────────────────────────────────
+    function switchTab(name) {
+      ["impact", "pr", "fix", "full"].forEach((n) => {
+        document.getElementById(`tab-${n}`).classList.toggle("active", n === name);
+        document.getElementById(`panel-${n}`).classList.toggle("active", n === name);
+      });
+    }
+
+    function onPrModeChange() {
+      const mode = document.getElementById("pr-mode").value;
+      document.getElementById("pr-row-diff").style.display =
+        mode === "unified_diff" ? "" : "none";
+      document.getElementById("pr-row-refs").style.display =
+        mode === "unified_diff" ? "none" : "";
+      // PAT only makes sense when we clone — local/diff modes never
+      // send it, so we hide the field to avoid a confused operator
+      // pasting a token that the backend would ignore.
+      document.getElementById("pr-row-token").style.display =
+        mode === "github_clone" ? "" : "none";
+    }
+
+    // ── Impact ─────────────────────────────────────────────
+    document.getElementById("btn-impact").addEventListener("click", async () => {
+      clearLog("impact-log");
+      const dataset = document.getElementById("q-dataset").value.trim();
+      if (!dataset) { log("impact-log", "Active dataset is required", "err"); return; }
+      const body = {
+        dataset_name: dataset,
+        target: {
+          file: document.getElementById("impact-file").value.trim() || null,
+          symbol: document.getElementById("impact-symbol").value.trim() || null,
+          description: document.getElementById("impact-desc").value.trim() || null,
+        },
+        depth: parseInt(document.getElementById("impact-depth").value, 10) || 3,
+        max_nodes: parseInt(document.getElementById("impact-cap").value, 10) || 40,
+      };
+      log("impact-log", `POST /api/v1/code/impact target=${JSON.stringify(body.target)}`);
+      try {
+        const res = await fetch(`${base}/api/v1/code/impact`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          log("impact-log", `HTTP ${res.status}: ${JSON.stringify(data)}`, "err");
+          return;
+        }
+        log(
+          "impact-log",
+          `seeds=${data.seeds.length} impacted_files=${data.impacted_files.length} ` +
+            `subgraph(nodes=${data.subgraph.nodes.length}, edges=${data.subgraph.edges.length})`,
+          "ok"
+        );
+        renderImpactTable(data.impacted_files);
+        document.getElementById("impact-viz").src = data.visualization_url;
+      } catch (exc) {
+        log("impact-log", `fetch failed: ${exc}`, "err");
+      }
+    });
+
+    function renderImpactTable(rows) {
+      const tbody = document.querySelector("#impact-table tbody");
+      tbody.innerHTML = "";
+      for (const r of rows) {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><code>${r.file_path}</code></td>
+          <td><span class="pill">${r.language || ""}</span></td>
+          <td>${r.hit_count}</td>
+          <td>${r.min_distance}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    // ── Fix plan ───────────────────────────────────────────
+    let lastFixPlan = null;
+    let lastFixVizBase = null;
+
+    document.getElementById("btn-fix").addEventListener("click", async () => {
+      clearLog("fix-log");
+      const dataset = document.getElementById("q-dataset").value.trim();
+      if (!dataset) { log("fix-log", "Active dataset is required", "err"); return; }
+      const intent = document.getElementById("fix-intent").value.trim();
+      if (!intent) { log("fix-log", "Intent is required", "err"); return; }
+      const body = {
+        dataset_name: dataset,
+        target: {
+          file: document.getElementById("fix-file").value.trim() || null,
+          symbol: document.getElementById("fix-symbol").value.trim() || null,
+        },
+        intent,
+        depth: parseInt(document.getElementById("fix-depth").value, 10) || 3,
+        max_nodes: parseInt(document.getElementById("fix-cap").value, 10) || 40,
+      };
+      log("fix-log", "POST /api/v1/code/fix-plan — calling LLM…");
+      try {
+        const res = await fetch(`${base}/api/v1/code/fix-plan`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          log("fix-log", `HTTP ${res.status}: ${JSON.stringify(data)}`, "err");
+          return;
+        }
+        log(
+          "fix-log",
+          `plan steps=${data.plan.steps.length} risks=${data.plan.risks.length}`,
+          "ok"
+        );
+        lastFixPlan = data.plan;
+        lastFixVizBase = data.visualization_url;
+        renderFixPlan(data);
+        document.getElementById("fix-viz").src = data.visualization_url;
+      } catch (exc) {
+        log("fix-log", `fetch failed: ${exc}`, "err");
+      }
+    });
+
+    function renderFixPlan(payload) {
+      const container = document.getElementById("fix-plan-render");
+      container.innerHTML = "";
+      const summary = document.createElement("p");
+      summary.innerHTML = `<strong>Summary:</strong> ${escapeHtml(payload.plan.summary || "")}`;
+      container.appendChild(summary);
+      payload.plan.steps.forEach((step, i) => {
+        const wrap = document.createElement("div");
+        wrap.className = "step";
+        const file = escapeHtml(step.file || "?");
+        const sym = step.symbol ? `::${escapeHtml(step.symbol)}` : "";
+        const hasPath = step.impact_edge_path && step.impact_edge_path.length > 0;
+        wrap.innerHTML = `
+          <h4>Step ${i + 1}. <span class="file">${file}${sym}</span></h4>
+          <div class="desc">${escapeHtml(step.edit_description || "")}</div>
+          <div class="rationale">${escapeHtml(step.rationale || "")}</div>
+          ${
+            hasPath
+              ? `<a class="evidence" href="#" data-idx="${i}">Show evidence path</a>`
+              : '<span class="rationale">(no graph evidence path)</span>'
+          }
+        `;
+        container.appendChild(wrap);
+      });
+      // Wire up the "Show evidence path" anchors.
+      container.querySelectorAll("a.evidence").forEach((a) => {
+        a.addEventListener("click", (ev) => {
+          ev.preventDefault();
+          const idx = parseInt(a.getAttribute("data-idx"), 10);
+          const step = lastFixPlan.steps[idx];
+          if (!step || !lastFixVizBase) return;
+          const url = new URL(lastFixVizBase, window.location.origin);
+          url.searchParams.set("highlight", step.impact_edge_path.join(","));
+          url.searchParams.set("title", `Evidence for step ${idx + 1}`);
+          document.getElementById("fix-viz").src = url.toString();
+        });
+      });
+      if (payload.plan.risks && payload.plan.risks.length) {
+        const r = document.createElement("p");
+        r.innerHTML = `<strong>Risks:</strong> ${payload.plan.risks
+          .map(escapeHtml)
+          .join("; ")}`;
+        container.appendChild(r);
+      }
+      if (payload.plan.test_strategy) {
+        const t = document.createElement("p");
+        t.innerHTML = `<strong>Test strategy:</strong> ${escapeHtml(
+          payload.plan.test_strategy
+        )}`;
+        container.appendChild(t);
+      }
+    }
+
+    function escapeHtml(s) {
+      return String(s)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // ── PR impact ──────────────────────────────────────────
+    document.getElementById("btn-pr").addEventListener("click", async () => {
+      clearLog("pr-log");
+      const dataset = document.getElementById("q-dataset").value.trim();
+      if (!dataset) { log("pr-log", "Active dataset is required", "err"); return; }
+
+      const mode = document.getElementById("pr-mode").value;
+      const body = {
+        dataset_name: dataset,
+        depth: parseInt(document.getElementById("pr-depth").value, 10) || 3,
+        max_nodes: parseInt(document.getElementById("pr-cap").value, 10) || 80,
+        include_tests: document.getElementById("pr-include-tests").checked,
+      };
+      if (mode === "unified_diff") {
+        const diff = document.getElementById("pr-diff").value;
+        if (!diff.trim()) { log("pr-log", "Diff text is required", "err"); return; }
+        body.unified_diff = diff;
+      } else {
+        const baseRef = document.getElementById("pr-base").value.trim();
+        const headRef = document.getElementById("pr-head").value.trim();
+        if (!baseRef || !headRef) {
+          log("pr-log", "Both base_ref and head_ref are required", "err");
+          return;
+        }
+        body.base_ref = baseRef;
+        body.head_ref = headRef;
+        if (mode === "local_git") {
+          body.local_path = document.getElementById("pr-local-path").value.trim() || null;
+          if (!body.local_path) {
+            log("pr-log", "local_path is required in this mode", "err");
+            return;
+          }
+        } else {
+          body.github_url = document.getElementById("pr-github-url").value.trim() || null;
+          if (!body.github_url) {
+            log("pr-log", "github_url is required in this mode", "err");
+            return;
+          }
+          const prToken =
+            document.getElementById("pr-github-token").value.trim() || null;
+          if (prToken) body.github_token = prToken;
+        }
+      }
+
+      log("pr-log", `POST /api/v1/code/pr-impact mode=${mode}`);
+      try {
+        const res = await fetch(`${base}/api/v1/code/pr-impact`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          log("pr-log", `HTTP ${res.status}: ${JSON.stringify(data)}`, "err");
+          return;
+        }
+        log(
+          "pr-log",
+          `changed_files=${data.changed_files.length} seeds=${data.seeds.length} ` +
+            `impacted_files=${data.impacted_files.length} ` +
+            `subgraph(nodes=${data.subgraph.nodes.length}, edges=${data.subgraph.edges.length})`,
+          "ok"
+        );
+        renderPrSummary(data);
+        renderPrChangedFiles(data.changed_files);
+        document.getElementById("pr-viz").src = data.visualization_url;
+      } catch (exc) {
+        log("pr-log", `fetch failed: ${exc}`, "err");
+      }
+    });
+
+    function renderPrSummary(data) {
+      const el = document.getElementById("pr-summary");
+      el.innerHTML = "";
+      if (data.summary) {
+        const p = document.createElement("p");
+        p.innerHTML = `<strong>LLM review summary:</strong> ${escapeHtml(data.summary)}`;
+        el.appendChild(p);
+      }
+      const meta = document.createElement("p");
+      meta.className = "rationale";
+      meta.style.fontSize = "12px";
+      meta.style.color = "#6b7280";
+      meta.textContent =
+        `Source: ${data.diff_source}` +
+        (data.base_ref ? `, base=${data.base_ref}` : "") +
+        (data.head_ref ? `, head=${data.head_ref}` : "");
+      el.appendChild(meta);
+    }
+
+    function renderPrChangedFiles(rows) {
+      const container = document.getElementById("pr-changed-render");
+      container.innerHTML = "";
+      if (!rows.length) {
+        container.innerHTML = '<p class="rationale">No changed files matched any symbols in this dataset.</p>';
+        return;
+      }
+      for (const cf of rows) {
+        const wrap = document.createElement("div");
+        wrap.className = "step";
+        const symLines = cf.changed_symbols
+          .map((s) => {
+            const range = s.start_line === s.end_line
+              ? `L${s.start_line}`
+              : `L${s.start_line}-L${s.end_line}`;
+            return `<li><span class="pill">${escapeHtml(s.type)}</span> <code>${escapeHtml(s.name)}</code> @ ${range}` +
+              (s.change_lines && s.change_lines.length
+                ? ` &mdash; <span class="rationale">${s.change_lines.length} changed line(s)</span>`
+                : "") + `</li>`;
+          })
+          .join("");
+        wrap.innerHTML = `
+          <h4><span class="file">${escapeHtml(cf.file_path)}</span>
+            <span class="pill">${escapeHtml(cf.change_type)}</span>
+            <span class="rationale">(${cf.changed_line_count} lines changed)</span>
+          </h4>
+          ${symLines ? `<ul style="margin: 6px 0 0 18px;">${symLines}</ul>`
+                     : '<div class="rationale">No symbols overlapped — file may be new or non-source.</div>'}
+        `;
+        container.appendChild(wrap);
+      }
+    }
+
+    // ── Full graph ─────────────────────────────────────────
+    document.getElementById("btn-load-full").addEventListener("click", () => {
+      const dataset = document.getElementById("q-dataset").value.trim();
+      if (!dataset) {
+        alert("Set the active dataset first.");
+        return;
+      }
+      const url = new URL(`${base}/api/v1/code/graph/html`, window.location.origin);
+      url.searchParams.set("dataset_name", dataset);
+      document.getElementById("full-viz").src = url.toString();
+    });
+  </script>
+</body>
+</html>

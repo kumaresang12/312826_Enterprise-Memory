@@ -1,0 +1,656 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cognee-Migration — Test Graph</title>
+
+  <!--
+    Visualization is delegated entirely to Cognee-Service's
+    /api/v1/graph endpoint (which itself proxies the upstream
+    cognee `visualize` API). That endpoint returns a fully
+    self-contained HTML document with d3-based force-directed
+    layout, hover tooltips and the right colors per node type —
+    no reason to re-implement any of that here. We just iframe it.
+
+    No vis-network script. No client-side filtering. Whatever
+    cognee produces server-side is what the user sees.
+  -->
+
+  <style>
+    :root {
+      --bg-primary: #0f1115;
+      --bg-secondary: #181c25;
+      --bg-tertiary: #232936;
+      --accent: #7c3aed;
+      --accent-2: #ec4899;
+      --text-primary: #e7ecf3;
+      --text-secondary: #c0c8d6;
+      --text-muted: #8d96a8;
+      --border: #2c3340;
+      --success: #10b981;
+      --error: #f43f5e;
+      --warning: #f59e0b;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Inter', -apple-system, system-ui, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      margin: 0;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      font-weight: 600;
+      margin: 0 0 0.25rem;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 0.85rem;
+      margin: 0 0 1.5rem;
+    }
+
+    .links {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .links a {
+      color: var(--accent);
+      text-decoration: none;
+      margin-right: 1rem;
+    }
+    .links a:hover { text-decoration: underline; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      gap: 1.25rem;
+      min-height: calc(100vh - 130px);
+    }
+
+    .panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.1rem 1.1rem 1rem;
+    }
+
+    .step-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+    }
+
+    .step-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 0.85rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin: 0.5rem 0 0.2rem;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select {
+      width: 100%;
+      padding: 0.45rem 0.65rem;
+      font-size: 0.85rem;
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: inherit;
+    }
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2);
+    }
+
+    .row { display: flex; gap: 0.6rem; }
+    .row > * { flex: 1; }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin: 0.85rem 0 0;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+    }
+    .checkbox-row input { width: auto; margin: 0; }
+
+    button {
+      display: inline-block;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      color: white;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    button:hover { transform: translateY(-1px); }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+    button.secondary {
+      background: var(--bg-tertiary);
+      color: var(--text-primary);
+      border: 1px solid var(--border);
+    }
+
+    .step-action {
+      margin-top: 1rem;
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .status {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 0.6rem;
+      line-height: 1.45;
+      min-height: 1.2em;
+    }
+    .status.ok { color: var(--success); }
+    .status.err { color: var(--error); }
+    .status.warn { color: var(--warning); }
+
+    .summary {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.6rem 0.75rem;
+      margin-top: 0.7rem;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      display: none;
+    }
+    .summary.visible { display: block; }
+    .summary code {
+      color: var(--accent);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .canvas-wrap {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+    }
+
+    .canvas-header {
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+    .canvas-title { font-weight: 600; font-size: 0.9rem; }
+    .canvas-actions { display: flex; gap: 0.5rem; align-items: center; }
+    .canvas-actions a, .canvas-actions button {
+      font-size: 0.75rem;
+      padding: 0.35rem 0.7rem;
+    }
+
+    .canvas-host {
+      flex: 1;
+      min-height: 580px;
+      position: relative;
+      background: #0b0d12;
+      border-radius: 0 0 10px 10px;
+      overflow: hidden;
+    }
+
+    .canvas-host iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      background: #fff;     /* Cognee's HTML is light-themed by default */
+      display: block;
+    }
+
+    /* Empty / loading / error overlay. Sits on top of the iframe so
+       the user always sees what state the canvas is in (rather than
+       a flash of unstyled white area while the iframe loads). */
+    .canvas-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.6rem;
+      background: rgba(11, 13, 18, 0.92);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      padding: 1rem;
+      text-align: center;
+    }
+    .canvas-overlay.hidden { display: none; }
+    .canvas-overlay .small {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+    .canvas-overlay.err { color: var(--error); }
+
+    .spinner {
+      display: inline-block;
+      width: 0.85rem;
+      height: 0.85rem;
+      border: 2px solid var(--text-muted);
+      border-top-color: var(--accent);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      vertical-align: -2px;
+      margin-right: 0.4rem;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+
+<body>
+
+<h1>Cognee-Migration · Relational → Graph</h1>
+<p class="subtitle">
+  Test page for the migration sidecar. Migrate a Postgres DB into a cognee
+  dataset, then pick the dataset to render the interactive graph generated
+  by cognee's own visualize API.
+</p>
+
+<div class="links">
+  <a href="/docs" target="_blank">Cognee-Migration Swagger ↗</a>
+  <a href="http://localhost:8090/docs" target="_blank">Cognee-Service Swagger ↗</a>
+  <a href="http://localhost:8091/docs" target="_blank">Upstream Cognee Swagger ↗</a>
+</div>
+
+<div class="layout">
+
+  <!-- ─────────────────── LEFT COLUMN: controls ─────────────────── -->
+  <div>
+
+    <!-- STEP 1: Migrate -->
+    <div class="panel">
+      <div class="step-label">Step 1</div>
+      <div class="step-title">Run migration</div>
+
+      <label for="dataset_name">Dataset name (cognee)</label>
+      <input type="text" id="dataset_name" placeholder="e.g. northwind_demo" />
+
+      <label for="db_host">Postgres host</label>
+      <div class="row">
+        <input type="text" id="db_host" placeholder="localhost" value="localhost" />
+        <input
+          type="number"
+          id="db_port"
+          placeholder="5432"
+          value="5432"
+          style="flex: 0 0 90px"
+        />
+      </div>
+
+      <label for="db_name">Database name</label>
+      <input type="text" id="db_name" placeholder="northwind" />
+
+      <label for="db_username">Username</label>
+      <input type="text" id="db_username" placeholder="postgres" value="postgres" />
+
+      <label for="db_password">Password</label>
+      <input type="password" id="db_password" placeholder="••••••••" />
+
+      <label class="checkbox-row">
+        <input type="checkbox" id="schema_only" />
+        <span>Schema-only (structure + sample rows, no full row migration)</span>
+      </label>
+
+      <label for="tables_allowlist" style="margin-top: 0.7rem">
+        Tables to migrate
+        <span style="color: var(--text-muted); font-weight: normal;">
+          (optional, comma-separated · empty = all tables)
+        </span>
+      </label>
+      <input
+        type="text"
+        id="tables_allowlist"
+        placeholder="e.g. LiteLLM_TeamTable, LiteLLM_UserTable"
+      />
+      <div class="status" style="margin-top: 0.25rem">
+        Pick <b>1–3 small tables</b> + <b>uncheck schema-only</b> to see a
+        real row-level graph. Migrating all 41 tables full-data produces
+        50k+ nodes and chokes the browser.
+      </div>
+
+      <div class="step-action">
+        <button id="btn-migrate" onclick="runMigrate()">Run migration</button>
+        <span class="status" id="migrate-status"></span>
+      </div>
+
+      <div class="summary" id="migrate-summary"></div>
+    </div>
+
+    <!-- STEP 2: Pick dataset → renders into the right-hand canvas -->
+    <div class="panel" style="margin-top: 1rem">
+      <div class="step-label">Step 2</div>
+      <div class="step-title">Pick collection (dataset)</div>
+
+      <label for="ds-dropdown">Existing cognee datasets</label>
+      <select id="ds-dropdown" onchange="onDatasetChanged()">
+        <option value="">— loading… —</option>
+      </select>
+
+      <div class="step-action">
+        <button class="secondary" onclick="loadDatasets()">↻ Refresh</button>
+        <button class="secondary" onclick="reloadGraph()" id="btn-reload-graph" disabled>
+          ↻ Reload graph
+        </button>
+        <span class="status" id="ds-status"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─────────────────── RIGHT COLUMN: cognee's own iframe ─────────────────── -->
+  <div class="canvas-wrap">
+    <div class="canvas-header">
+      <div class="canvas-title" id="canvas-title">Knowledge graph</div>
+      <div class="canvas-actions">
+        <a id="open-newtab" href="#" target="_blank" rel="noopener" style="display: none">
+          Open in new tab ↗
+        </a>
+      </div>
+    </div>
+    <div class="canvas-host" id="canvas-host">
+      <div class="canvas-overlay" id="canvas-overlay">
+        <div>Run a migration and pick a dataset to render the graph.</div>
+        <div class="small">
+          The graph is rendered by cognee's own visualize API and embedded here in an iframe.
+        </div>
+      </div>
+      <iframe id="graph-iframe" title="Cognee knowledge graph"></iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ─────────────────────────────────────────────────────────────────────
+  // ALL endpoints used here are served by Cognee-Migration itself
+  // (port 8092, same origin as this page):
+  //
+  //   POST /api/v1/migrate     → run a migration
+  //   GET  /api/v1/datasets    → list datasets owned by the service acct
+  //   GET  /api/v1/graph/html  → cognee's HTML visualize, in-process
+  //
+  // Architectural note: we deliberately render the graph HTML from
+  // THIS process (Cognee-Migration) instead of forwarding to
+  // Cognee-Service /api/v1/graph. Cognee-Migration already holds a
+  // live Ladybug connection to each freshly-migrated dataset's
+  // ``.lbug`` file. If we instead asked ``cognee --serve`` (port
+  // 8091) to render it, upstream would try to spawn its OWN Ladybug
+  // subprocess against the same file, block on the OS file lock,
+  // and die with the "Subprocess init timed out after 60.0s
+  // (SIGTERM)" error. Rendering in-process avoids that entirely.
+  // ─────────────────────────────────────────────────────────────────────
+  const MIGRATION_API = '';  // same-origin
+  const GRAPH_API = '/api/v1/graph/html';
+
+  let currentDataset = '';
+
+  // ─── Status helpers ────────────────────────────────────────────────
+  function setStatus(id, msg, kind) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.className = 'status' + (kind ? ' ' + kind : '');
+    el.textContent = msg || '';
+  }
+
+  function showOverlay(message, kind) {
+    const overlay = document.getElementById('canvas-overlay');
+    overlay.className = 'canvas-overlay' + (kind === 'err' ? ' err' : '');
+    overlay.innerHTML = message;
+    overlay.classList.remove('hidden');
+  }
+  function hideOverlay() {
+    document.getElementById('canvas-overlay').classList.add('hidden');
+  }
+
+  // ─── Step 1: Migrate ───────────────────────────────────────────────
+  async function runMigrate() {
+    const dataset_name = document.getElementById('dataset_name').value.trim();
+    const db_host = document.getElementById('db_host').value.trim();
+    const db_port = parseInt(document.getElementById('db_port').value, 10) || 5432;
+    const db_name = document.getElementById('db_name').value.trim();
+    const db_username = document.getElementById('db_username').value.trim();
+    const db_password = document.getElementById('db_password').value;
+    const schema_only = document.getElementById('schema_only').checked;
+    const tables_raw = document.getElementById('tables_allowlist').value.trim();
+    const tables = tables_raw
+      ? tables_raw.split(',').map(s => s.trim()).filter(Boolean)
+      : null;
+
+    if (!dataset_name || !db_name || !db_host) {
+      setStatus('migrate-status', 'dataset_name, db_host, db_name are required.', 'err');
+      return;
+    }
+
+    const btn = document.getElementById('btn-migrate');
+    btn.disabled = true;
+    setStatus('migrate-status', '', '');
+    const t0 = performance.now();
+    setStatus(
+      'migrate-status',
+      'Migration in progress — this can take a while for large DBs…',
+      'warn'
+    );
+    document.getElementById('migrate-summary').classList.remove('visible');
+
+    try {
+      const resp = await fetch(`${MIGRATION_API}/api/v1/migrate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          dataset_name,
+          db_provider: 'postgres',
+          db_host,
+          db_port,
+          db_username,
+          db_password,
+          db_name,
+          schema_only,
+          ...(tables ? { tables } : {}),
+        }),
+      });
+      const elapsed = ((performance.now() - t0) / 1000).toFixed(1);
+      if (!resp.ok) {
+        const txt = await resp.text();
+        setStatus(
+          'migrate-status',
+          `Migration failed after ${elapsed}s (HTTP ${resp.status}): ${txt.slice(0, 300)}`,
+          'err'
+        );
+        return;
+      }
+      const data = await resp.json();
+      setStatus(
+        'migrate-status',
+        `Done in ${elapsed}s — ${data.nodes_count} nodes / ${data.edges_count} edges across ${data.tables.length} table(s).`,
+        'ok'
+      );
+      const summary = document.getElementById('migrate-summary');
+      summary.innerHTML =
+        `<div>dataset: <code>${escapeHtml(data.dataset_name)}</code> (id: <code>${escapeHtml(data.dataset_id)}</code>)</div>` +
+        `<div>tables: ${data.tables.map(t => `<code>${escapeHtml(t)}</code>`).join(', ') || '<em>(none)</em>'}</div>`;
+      summary.classList.add('visible');
+
+      // Refresh dataset dropdown and auto-render the one we just made.
+      await loadDatasets(data.dataset_name);
+    } catch (e) {
+      setStatus('migrate-status', `Migration request failed: ${e.message}`, 'err');
+    } finally {
+      btn.disabled = false;
+    }
+  }
+
+  // ─── Step 2: Pick dataset ──────────────────────────────────────────
+  async function loadDatasets(preselect) {
+    const dd = document.getElementById('ds-dropdown');
+    setStatus('ds-status', 'Loading…');
+    try {
+      const resp = await fetch(`${MIGRATION_API}/api/v1/datasets`);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const list = await resp.json();
+      dd.innerHTML =
+        '<option value="">— select a dataset —</option>' +
+        list
+          .map(d => `<option value="${escapeAttr(d.name)}">${escapeHtml(d.name)}</option>`)
+          .join('');
+      setStatus('ds-status', `${list.length} dataset(s) available.`, 'ok');
+      if (preselect && list.some(d => d.name === preselect)) {
+        dd.value = preselect;
+        onDatasetChanged();
+      }
+    } catch (e) {
+      setStatus('ds-status', `Failed to list datasets: ${e.message}`, 'err');
+    }
+  }
+
+  function onDatasetChanged() {
+    const dd = document.getElementById('ds-dropdown');
+    const name = dd.value;
+    currentDataset = name;
+    document.getElementById('btn-reload-graph').disabled = !name;
+
+    if (!name) {
+      showOverlay(
+        '<div>Run a migration and pick a dataset to render the graph.</div>' +
+        '<div class="small">The graph is rendered by cognee\'s own visualize API and embedded here in an iframe.</div>',
+        ''
+      );
+      document.getElementById('graph-iframe').src = 'about:blank';
+      document.getElementById('canvas-title').textContent = 'Knowledge graph';
+      document.getElementById('open-newtab').style.display = 'none';
+      return;
+    }
+
+    renderGraphFor(name);
+  }
+
+  function reloadGraph() {
+    if (currentDataset) renderGraphFor(currentDataset);
+  }
+
+  function renderGraphFor(name) {
+    const url = `${GRAPH_API}?dataset_name=${encodeURIComponent(name)}`
+      // Cache-bust so re-running a migration on the same dataset name
+      // shows fresh data instead of the previously-cached HTML.
+      + `&_t=${Date.now()}`;
+
+    document.getElementById('canvas-title').textContent =
+      `Knowledge graph · dataset: ${name}`;
+    const link = document.getElementById('open-newtab');
+    link.href = url;
+    link.style.display = 'inline';
+
+    showOverlay(
+      `<div><span class="spinner"></span>Loading graph for <b>${escapeHtml(name)}</b>…</div>` +
+      `<div class="small">Rendering via cognee.visualize_graph() in-process (Cognee-Migration, port 8092)</div>`,
+      ''
+    );
+
+    const iframe = document.getElementById('graph-iframe');
+    iframe.onload = () => {
+      // The iframe's own document load fires for both success
+      // (cognee's HTML) and our 502 HTML body. We can't peek at the
+      // contents cross-origin, so a load event without a manual
+      // error from the network probe below is the signal to clear
+      // the overlay. Probe the same URL via fetch so we can detect
+      // 502/404 and surface them inline instead of letting the user
+      // stare at an opaque "loaded but blank" iframe.
+    };
+    iframe.onerror = () => {
+      showOverlay(
+        `<div>Could not load graph for <b>${escapeHtml(name)}</b>.</div>` +
+        `<div class="small">Check Cognee-Migration (port 8092) is still running.</div>`,
+        'err'
+      );
+    };
+    iframe.src = url;
+
+    // Probe the endpoint independently of the iframe. fetch() lets us
+    // read the HTTP status (the iframe can't — both 200 and 502 cause
+    // a 'load' event). On non-2xx, show the error overlay; on 200,
+    // hide the overlay once the iframe content arrives.
+    fetch(url, { method: 'GET' }).then(async (resp) => {
+      if (!resp.ok) {
+        const txt = await resp.text().catch(() => '');
+        showOverlay(
+          `<div>Cognee-Migration returned <b>HTTP ${resp.status}</b> for dataset <b>${escapeHtml(name)}</b>.</div>` +
+          `<div class="small" style="max-width: 70%; word-break: break-word">` +
+          escapeHtml(txt.slice(0, 400)) +
+          `</div>` +
+          `<div class="small">Most common cause: the dataset's graph store is empty (migration failed mid-way), or the embedding/indexing step is still running.</div>`,
+          'err'
+        );
+        return;
+      }
+      // Small grace period so the iframe has time to actually render
+      // the HTML body before we lift the overlay.
+      setTimeout(hideOverlay, 250);
+    }).catch((err) => {
+      showOverlay(
+        `<div>Could not reach Cognee-Migration: ${escapeHtml(String(err))}.</div>` +
+        `<div class="small">Is this page being served by Cognee-Migration on http://localhost:8092?</div>`,
+        'err'
+      );
+    });
+  }
+
+  // ─── Tiny escapers ─────────────────────────────────────────────────
+  function escapeHtml(s) {
+    return String(s ?? '')
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;')
+      .replaceAll("'", '&#39;');
+  }
+  function escapeAttr(s) {
+    return escapeHtml(s);
+  }
+
+  // Boot: load any existing datasets so the user can explore even
+  // without running a fresh migration.
+  loadDatasets();
+</script>
+
+</body>
+</html>

@@ -13,7 +13,7 @@ __pycache__/
 *.tsbuildinfo
 
 # HTML
-*.html
+# *.html
 
 # SCSS
 .sass-cache/
@@ -85,3 +85,5 @@ htmlcov/
 .coverage.*
 coverage.xml
 *.cover
+cognee-upstream/.env.docker
+Cognee-Enterprise-Memory/.env.docker
