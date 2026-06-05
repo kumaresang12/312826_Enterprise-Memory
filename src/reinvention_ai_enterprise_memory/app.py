@@ -580,7 +580,6 @@ async def create_ingestion(
                     matched_files.append(upload_file)
                 else:
                     skipped_files.append(upload_file)
-
             for skipped_file in skipped_files:
                 rejected_document_entries.append(
                     DocumentInfo(
@@ -592,16 +591,30 @@ async def create_ingestion(
                         is_latest=False,
                         minio_path="",
                         kafka_published=False,
-                        error_message="File missing from document_list mapping",
+                        error_message="Filename is part of the upload but was rejected due to missing mapping in document_list",
                     )
                 )
 
+                await _emit_ingestion_event(
+                    event_type="memory.ingestion.file.rejected",
+                    tenant_id=tenant_id,
+                    trace_id=trace_id,
+                    transaction_id=transaction_id,
+                    status="failure",
+                    payload={
+                        "description": "Filename is part of the upload but was rejected due to missing mapping in document_list",
+                        "severity": "warning",
+                        "filename": skipped_file.filename,
+                        "file_size_bytes": None,
+                        "rejection_reason": "filename_mismatch",
+                    },
+                )
+
+            # Keep only mapped files for downstream ingestion.
+            # Filenames present only in document_list are intentionally ignored
+            # (already logged via extra_in_mapping warning above).
             files = matched_files
-            document_id_list = [mapping_dict_for_validation.get(f.filename) for f in files]
-            _validate_no_duplicate_document_ids(
-                [doc_id for doc_id in document_id_list if doc_id is not None],
-                "document_list",
-            )
+                
             amendments_count = sum(1 for doc_id in document_id_list if doc_id is not None)
             new_docs_count = len(document_id_list) - amendments_count
             logger.info(
