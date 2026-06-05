@@ -153,6 +153,15 @@ app.add_middleware(MethodOneEventLoggingMiddleware)
 async def startup_event():
     """Initialize resources on startup"""
     logger.info("Starting Enterprise Memory ETL System...")
+
+    # Allow auth bypass for local dev
+    # Either AUTH_BYPASS=true or KEYCLOAK_ENABLED=false disables JWT validation
+    _bypass = os.getenv("AUTH_BYPASS", "false").strip().lower() in {"1", "true", "yes"}
+    _keycloak_disabled = os.getenv("KEYCLOAK_ENABLED", "true").strip().lower() in {"0", "false", "no"}
+    if _bypass or _keycloak_disabled:
+        app.state.auth_shim_bypass = True
+        logger.warning("⚠️  Auth bypass enabled — Keycloak JWT validation is disabled (dev mode)")
+
     logger.info("Connecting to RDS PostgreSQL...")
 
     # Create tables if they don't exist

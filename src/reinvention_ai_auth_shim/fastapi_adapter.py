@@ -120,6 +120,14 @@ def get_token_claims(
     request: Request,
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
 ) -> TokenClaims:
+    # Dev bypass: skip JWT validation when auth_shim_bypass is set on app state
+    if getattr(request.app.state, "auth_shim_bypass", False):
+        return TokenClaims(
+            realm_id="dev-bypass",
+            user_id="dev-user",
+            raw={"sub": "dev-user", "realm": "dev-bypass"},
+        )
+
     existing_claims = getattr(request.state, "token_claims", None)
     if isinstance(existing_claims, TokenClaims):
         return existing_claims

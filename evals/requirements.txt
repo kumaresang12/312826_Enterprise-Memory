@@ -1,0 +1,4 @@
+ranx>=0.3.5
+requests
+python-dotenv
+pymilvus>=2.4.0
