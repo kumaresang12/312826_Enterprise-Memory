@@ -21,6 +21,7 @@ class MultiQueryRetrievalService:
     # Hardcoded constants as per requirements
     NUM_QUERY_VARIATIONS = 5
     RRF_K = 60
+    PER_QUERY_K_MULTIPLIER = 2  # Fetch 2x candidates per query for better RRF fusion
 
     @staticmethod
     def _parse_query_variations(llm_response: str) -> List[str]:
@@ -388,6 +389,14 @@ class MultiQueryRetrievalService:
                 f"{len(all_queries)} total queries"
             )
             
+            # Calculate per-query candidates with multiplier for better RRF fusion
+            # Fetching more candidates per query improves final ranking quality
+            per_query_k = max(candidate_k * self.PER_QUERY_K_MULTIPLIER, 12)
+            logger.info(
+                f"Using per-query top_k={per_query_k} "
+                f"(candidate_k={candidate_k} × {self.PER_QUERY_K_MULTIPLIER})"
+            )
+            
             # Step 2: Execute searches for all queries (original + variations)
             query_results = self.execute_parallel_searches(
                 queries=all_queries,
@@ -395,7 +404,7 @@ class MultiQueryRetrievalService:
                 milvus_adapter=milvus_adapter,
                 collection_name=collection_name,
                 tenant_id=tenant_id,
-                top_k=candidate_k,
+                top_k=per_query_k,
                 similarity_threshold=similarity_threshold,
                 specified_version=specified_version,
                 ingestion_ids=ingestion_ids
