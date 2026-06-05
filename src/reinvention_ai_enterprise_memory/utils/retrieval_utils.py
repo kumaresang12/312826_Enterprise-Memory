@@ -110,6 +110,11 @@ def resolve_collection_name(
        - Format: _{tenant_id}_{classification_context}_{language}_embeddings
        - Hyphens are removed from tenant_id for Milvus naming compliance
 
+     1b. MMD DEDICATED FLOW (classification_context == "mmd"):
+         - Always uses tenant/context/language collection
+         - Ignores source_id/project routing intentionally
+         - Ensures mmd data is isolated to a single dedicated collection
+
     2. PROJECT FLOW (source_id provided):
        - source_id represents a project_id (format: PR_XXXXXX_XX)
        - Fetches collection name from database via ProjectRepository
@@ -138,6 +143,18 @@ def resolve_collection_name(
         "_PR_123456_78_embeddings"  # (fetched from database)
     """
 
+    if classification_context.lower() == "mmd":
+        collection_name = _default_collection_name(
+            tenant_id=tenant_id,
+            classification_context=classification_context,
+            language=language,
+        )
+        logger.info(
+            "MMD dedicated flow: using collection '%s' (source_id ignored)",
+            collection_name,
+        )
+        return collection_name
+
     if source_id:
         # PROJECT FLOW: Fetch collection name from database
         from src.reinvention_ai_enterprise_memory.repositories.project_repository import (
@@ -158,8 +175,10 @@ def resolve_collection_name(
                 f"Falling back to default tenant collection."
             )
             # Fallback to default tenant collection
-            collection_name = (
-                f"_{tenant_id.replace('-', '')}_{classification_context}_{language}_embeddings"
+            collection_name = _default_collection_name(
+                tenant_id=tenant_id,
+                classification_context=classification_context,
+                language=language,
             )
             logger.info(
                 f"Using fallback tenant collection '{collection_name}' since project not found"
@@ -172,8 +191,19 @@ def resolve_collection_name(
         return collection_name
 
     # NORMAL FLOW: Build collection name from tenant/context/language
-    collection_name = (
-        f"_{tenant_id.replace('-', '')}_{classification_context}_{language}_embeddings"
+    collection_name = _default_collection_name(
+        tenant_id=tenant_id,
+        classification_context=classification_context,
+        language=language,
     )
     logger.info(f"Normal flow: using default collection '{collection_name}'")
     return collection_name
+
+
+def _default_collection_name(
+    tenant_id: str,
+    classification_context: str,
+    language: str,
+) -> str:
+    """Build the default tenant-scoped collection name."""
+    return f"_{tenant_id.replace('-', '')}_{classification_context}_{language}_embeddings"

@@ -10,28 +10,38 @@ Based on MEM-2543 spike findings:
 """
 
 import logging
-from typing import List, Optional
+import re
+from typing import TYPE_CHECKING, List, Optional
 
-from src.reinvention_ai_enterprise_memory.core.processors import LiteLLMEmbeddingService
 from src.reinvention_ai_enterprise_memory.models.retrieval import ChunkResult
 from src.reinvention_ai_enterprise_memory.utils.method_one_summaries import get_sa_summary
+
+if TYPE_CHECKING:
+    from src.reinvention_ai_enterprise_memory.core.processors import LiteLLMEmbeddingService
 
 logger = logging.getLogger(__name__)
 
 METHOD_ONE_CANDIDATE_LIMIT = 5
 
 SYSTEM_PROMPT = (
-    "You are a methodology expert. Given a client request and candidate Standard "
-    "Approaches, select the single best match. Reply with ONLY the slug, or \"none\" "
-    "if no candidate is a good fit."
+    "You are a methodology expert selecting the best Standard Approach (SA). "
+    "Disambiguate carefully when candidates seem similar by prioritizing direct alignment "
+    "to the client request scope, deliverable intent, and constraints. "
+    "Only choose from the provided candidates. If none is a strong fit, return \"none\". "
+    "Output format is strict: return ONLY a single slug or \"none\"."
 )
 
 
 class MethodOneSASelectionService:
     """Service for Phase 2 LLM-based SA selection from vector search candidates."""
 
+    _SLUG_LABEL_PATTERNS = (
+        r"(?im)^\s*(?:selected(?:_sa)?|best(?:_match)?|chosen(?:_sa)?|slug|answer)\s*[:=-]\s*([a-z0-9][a-z0-9_-]*)\b",
+        r"(?im)^\s*(?:-\s*)?([a-z0-9][a-z0-9_-]*)\s*$",
+    )
+
     @staticmethod
-    def _deduplicate_candidates(chunks: List[ChunkResult], top_k: int) -> list[str]:
+    def _deduplicate_candidates(chunks: List[ChunkResult], top_k: int) -> list[tuple[str, float]]:
         """Deduplicate chunks by source_id, keep top-K unique SA slugs by score."""
         seen: dict[str, float] = {}
         for chunk in chunks:
@@ -41,10 +51,10 @@ class MethodOneSASelectionService:
             if slug not in seen or chunk.similarity_percentage > seen[slug]:
                 seen[slug] = chunk.similarity_percentage
         ranked = sorted(seen.items(), key=lambda x: x[1], reverse=True)
-        return [slug for slug, _ in ranked[:top_k]]
+        return ranked[:top_k]
 
     @staticmethod
-    def _build_user_prompt(query: str, candidate_slugs: list[str]) -> tuple[str, list[str]]:
+    def _build_user_prompt(query: str, ranked_candidates: list[tuple[str, float]]) -> tuple[str, list[str]]:
         """Build the LLM user prompt with candidate summaries.
 
         Returns (prompt_text, valid_slugs) where valid_slugs are candidates
@@ -52,12 +62,18 @@ class MethodOneSASelectionService:
         """
         sections = []
         valid_slugs = []
-        for slug in candidate_slugs:
+        ranked_listing = []
+        included_index = 0
+        for slug, score in ranked_candidates:
             summary = get_sa_summary(slug)
             if not summary:
                 logger.warning("No Method One summary for slug '%s' — skipping", slug)
                 continue
-            sections.append(f"### {slug}\n{summary}")
+            included_index += 1
+            ranked_listing.append(f"{included_index}. {slug} (similarity={score:.2f}%)")
+            sections.append(
+                f"### Candidate {included_index}: {slug}\nSimilarity: {score:.2f}%\nSummary: {summary}"
+            )
             valid_slugs.append(slug)
 
         if not valid_slugs:
@@ -65,23 +81,62 @@ class MethodOneSASelectionService:
 
         prompt = (
             f"## Client Request\n{query}\n\n"
-            "## Candidates\n" + "\n\n".join(sections) + "\n\n"
-            "Reply with ONLY the slug of the best match, or \"none\"."
+            "## Ranked Candidates\n"
+            + "\n".join(ranked_listing)
+            + "\n\n"
+            + "## Candidate Summaries\n"
+            + "\n\n".join(sections)
+            + "\n\n"
+            + "## Selection Rules\n"
+            + "1. Choose exactly one slug from the ranked candidates if it is a clear fit.\n"
+            + "2. Prefer the candidate that best matches requested outcome and scope.\n"
+            + "3. If no candidate is sufficiently aligned, reply with none.\n"
+            + "4. Do not explain. Return ONLY the slug or none."
         )
         return prompt, valid_slugs
 
     @staticmethod
     def _parse_llm_response(raw: str, valid_slugs: list[str]) -> str | None:
         """Parse LLM response into a valid slug or None."""
-        cleaned = raw.strip().strip("`").strip('"').strip("'").lower()
-        if cleaned == "none":
+        if not raw:
             return None
-        if cleaned in valid_slugs:
-            return cleaned
-        # Partial match — LLM may return extra text around the slug
+
+        valid_slug_set = set(valid_slugs)
+
+        cleaned = raw.strip().strip("`").strip('"').strip("'").strip()
+        lowered = cleaned.lower()
+
+        if lowered in {"none", "no match", "no suitable match", "no suitable candidate"}:
+            return None
+
+        if lowered in valid_slug_set:
+            return lowered
+
+        # Prefer explicit decision labels when the model adds explanation text.
+        for pattern in MethodOneSASelectionService._SLUG_LABEL_PATTERNS:
+            for match in re.finditer(pattern, lowered):
+                candidate = match.group(1)
+                if candidate in valid_slug_set:
+                    return candidate
+
+        # Fallback to safe boundary matches in verbose/multiline output.
+        matched_slugs: list[tuple[int, str]] = []
         for slug in valid_slugs:
-            if slug in cleaned:
-                return slug
+            match = re.search(rf"(?<![a-z0-9_-]){re.escape(slug)}(?![a-z0-9_-])", lowered)
+            if match:
+                matched_slugs.append((match.start(), slug))
+
+        if len(matched_slugs) == 1:
+            return matched_slugs[0][1]
+
+        if "none" in lowered and not matched_slugs:
+            return None
+
+        if matched_slugs:
+            matched_slugs.sort(key=lambda item: item[0])
+            logger.warning("LLM returned multiple candidate slugs; selecting first mention: %s", cleaned)
+            return matched_slugs[0][1]
+
         logger.warning("LLM returned unrecognised slug: %r (candidates: %s)", raw, valid_slugs)
         return None
 
@@ -89,7 +144,7 @@ class MethodOneSASelectionService:
         self,
         query: str,
         chunks: List[ChunkResult],
-        llm_service: LiteLLMEmbeddingService,
+        llm_service: "LiteLLMEmbeddingService",
         llm_model: str,
     ) -> Optional[str]:
         """Select the best SA from retrieval candidates using LLM.
@@ -103,17 +158,17 @@ class MethodOneSASelectionService:
         Returns:
             The selected SA slug, or None if no match / LLM says "none".
         """
-        candidate_slugs = self._deduplicate_candidates(chunks, METHOD_ONE_CANDIDATE_LIMIT)
-        if not candidate_slugs:
+        ranked_candidates = self._deduplicate_candidates(chunks, METHOD_ONE_CANDIDATE_LIMIT)
+        if not ranked_candidates:
             logger.warning("No candidate SAs with source_id found in chunks")
             return None
 
         logger.info(
             "Method One Phase 2 — candidates: %s",
-            ", ".join(candidate_slugs),
+            ", ".join([slug for slug, _ in ranked_candidates]),
         )
 
-        user_prompt, valid_slugs = self._build_user_prompt(query, candidate_slugs)
+        user_prompt, valid_slugs = self._build_user_prompt(query, ranked_candidates)
         if not valid_slugs:
             return None
 
@@ -124,7 +179,7 @@ class MethodOneSASelectionService:
                 prompt=full_prompt,
                 model=llm_model,
                 temperature=0.0,
-                max_tokens=100,
+                max_tokens=2000,
             )
             logger.info("Method One LLM response: %s", raw_response)
         except Exception as e:

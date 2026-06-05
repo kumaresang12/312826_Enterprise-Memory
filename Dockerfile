@@ -2,6 +2,10 @@ FROM python:3.13-slim
 
 WORKDIR /app
 
+# Install event-library first
+COPY event-library /event-library
+RUN pip install --no-cache-dir /event-library
+
 # Install system dependencies
 RUN apt-get update && apt-get install -y \
     build-essential \
@@ -33,4 +37,4 @@ ENV PYTHONUNBUFFERED=1
 ENV PYTHONPATH=/app
 
 # Run the application
-CMD ["uvicorn", "src.reinvention_ai_enterprise_memory.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]
+CMD ["opentelemetry-instrument", "uvicorn", "src.reinvention_ai_enterprise_memory.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]

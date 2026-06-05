@@ -129,6 +129,26 @@ services:
       start_period: 40s
 
   # ============================================================================
+  # Kafka Topic Initializer - Explicit topic creation for local testing
+  # ============================================================================
+  kafka-topic-init:
+    image: confluentinc/cp-kafka:7.9.0
+    container_name: em_kafka_topic_init
+    depends_on:
+      kafka:
+        condition: service_healthy
+    restart: 'no'
+    command:
+      - /bin/bash
+      - -c
+      - |
+        echo "Creating Kafka topic: memory"
+        kafka-topics --bootstrap-server kafka:9092 --create --if-not-exists --topic memory --partitions 3 --replication-factor 1
+        echo "Kafka topic initialization complete"
+    networks:
+      - em_network
+
+  # ============================================================================
   # Kafka - Event streaming for document injection
   # ============================================================================
   # Kafka and Zookeeper services removed (not required for now)
@@ -286,9 +306,20 @@ services:
       KAFKA_BROKERS: kafka:9092
       KAFKA_TOPIC_INGESTION: document.ingestion.events
       KAFKA_TOPIC_DLQ: document.ingestion.dlq
+      KAFKA_TOPIC_EM_EVENTS: memory
       # Stabilize watchfiles behavior on mounted volumes (especially on Windows)
       WATCHFILES_FORCE_POLLING: 'true'
       WATCHFILES_POLL_DELAY_MS: '700'
+      # OpenTelemetry
+      OTEL_SERVICE_NAME: em_app
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_METRICS_EXPORTER: otlp
+      OTEL_LOGS_EXPORTER: otlp
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_RESOURCE_ATTRIBUTES: service.namespace=reinvention-ai,deployment.environment=dev
+      OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED: 'true'
+
 
     ports:
       - '8000:8000'
@@ -297,13 +328,13 @@ services:
       - ./.env:/app/.env
     command:
       [
+        'opentelemetry-instrument',
         'uvicorn',
         'src.reinvention_ai_enterprise_memory.app:app',
         '--host',
         '0.0.0.0',
         '--port',
         '8000',
-        '--reload',
       ]
     networks:
       - em_network
@@ -374,7 +405,17 @@ services:
       KAFKA_TOPIC_DLQ: document.ingestion.dlq
       # Consumer Identification
       CONSUMER_ID: consumer-1
+      # OpenTelemetry
+      OTEL_SERVICE_NAME: control-tower-kafka-consumer
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_METRICS_EXPORTER: otlp
+      OTEL_LOGS_EXPORTER: otlp
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_EXPORTER_OTLP_PROTOCOL: grpc
+      OTEL_RESOURCE_ATTRIBUTES: service.namespace=reinvention-ai,deployment.environment=dev
+      OTEL_PYTHON_LOGGING_AUTO_INSTRUMENTATION_ENABLED: 'true'
     command:
+      - opentelemetry-instrument
       - python
       - -m
       - src.reinvention_ai_enterprise_memory.services.kafka_consumer_service
@@ -396,6 +437,79 @@ services:
   # ============================================================================
   # kafka-consumer service removed (depends on Kafka)
 
+  # ============================================================================
+  # Observability Stack
+  # ============================================================================
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: control-tower-prometheus
+    ports:
+      - '9090:9090'
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    restart: unless-stopped
+    networks:
+      - em_network
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: control-tower-grafana
+    ports:
+      - '3000:3000'
+    environment:
+      - GF_SECURITY_ADMIN_USER=${GF_ADMIN_USER:-admin}
+      - GF_SECURITY_ADMIN_PASSWORD=${GF_ADMIN_PASSWORD:-admin}
+      - GF_AUTH_ANONYMOUS_ENABLED=false
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+    networks:
+      - em_network
+
+  loki:
+    image: grafana/loki:latest
+    container_name: control-tower-loki
+    ports:
+      - '3100:3100'
+    command: -config.file=/etc/loki/local-config.yaml
+    restart: unless-stopped
+    networks:
+      - em_network
+
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:latest
+    container_name: control-tower-otel-collector
+    command: ['--config=/etc/otel-collector-config.yml']
+    volumes:
+      - ./otel-collector-config.yml:/etc/otel-collector-config.yml
+    ports:
+      - '4317:4317'
+      - '4318:4318'
+      - '8888:8888'
+      - '13133:13133'
+      - '55679:55679'
+    depends_on:
+      - jaeger
+      - loki
+      - prometheus
+    restart: unless-stopped
+    networks:
+      - em_network
+
+  jaeger:
+    image: jaegertracing/all-in-one:latest
+    container_name: control-tower-jaeger
+    ports:
+      - '16686:16686'
+      - '14317:4317'
+    environment:
+      - COLLECTOR_OTLP_ENABLED=true
+    restart: unless-stopped
+    networks:
+      - em_network
+
 networks:
   em_network:
     driver: bridge
@@ -409,3 +523,4 @@ volumes:
   etcd_data:
   milvus_minio_data:
   milvus_data:
+  grafana_data:

@@ -23,6 +23,7 @@ spec:
           ports:
             - containerPort: 8000
           command:
+            - opentelemetry-instrument
             - uvicorn
             - src.reinvention_ai_enterprise_memory.app:app
             - --host
@@ -71,6 +72,7 @@ spec:
           image: reinvention-ai/enterprise-memory:latest # Replace with your registry image
           imagePullPolicy: IfNotPresent
           command:
+            - opentelemetry-instrument
             - python
             - -m
             - src.reinvention_ai_enterprise_memory.services.kafka_consumer_service
