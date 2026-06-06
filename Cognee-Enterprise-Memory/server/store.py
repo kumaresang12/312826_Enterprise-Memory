@@ -31,6 +31,22 @@ from .config import settings
 _ID_PREFIX = "EM-DS-"
 _ID_MAX_RETRIES = 20
 
+_DEFAULT_CHUNKING_STRATEGY = "token_based"
+_DEFAULT_CHUNK_SIZE_TOKENS = 500
+_DEFAULT_CHUNK_OVERLAP_TOKENS = 100
+_DEFAULT_EMBEDDING_MODEL = "text-embedding-ada-002"
+_DEFAULT_RETRIEVAL_SEARCH_STRATEGY = ["section_based_topfiles", "knn", "keyword"]
+_DEFAULT_LLM_OCR = False
+_DEFAULT_EMBEDDING_UPDATE_MODE = "update_new"
+_DEFAULT_OLD_FILE_THRESHOLD_DAYS = 730
+_DEFAULT_DATA_RETENTION_POLICY = "expiry_365_auto_archive_90d"
+_DEFAULT_RETENTION_DEFAULT_EXPIRY_DAYS = 365
+_DEFAULT_RETENTION_AUTO_ARCHIVE_AFTER_DAYS = 7
+_DEFAULT_RETENTION_EXPIRY_WARNING_DAYS = 7
+_DEFAULT_RETENTION_COLD_THRESHOLD_DAYS = 90
+_DEFAULT_RETENTION_UNARCHIVE_EXTEND_DAYS = 14
+_DEFAULT_RETENTION_ENABLE_AUTO_ARCHIVING = True
+
 
 def _new_external_id() -> str:
     return f"{_ID_PREFIX}{secrets.randbelow(1_000_000):06d}"
@@ -54,6 +70,24 @@ CREATE TABLE IF NOT EXISTS {schema}.em_collections (
     visibility       TEXT NOT NULL DEFAULT 'private',
     document_types   JSONB NOT NULL DEFAULT '[]'::jsonb,
     metadata_fields  JSONB NOT NULL DEFAULT '[]'::jsonb,
+    chunking_strategy         TEXT NOT NULL DEFAULT 'token_based',
+    chunk_size_tokens         INTEGER NOT NULL DEFAULT 500,
+    chunk_overlap_tokens      INTEGER NOT NULL DEFAULT 100,
+    embedding_model           TEXT NOT NULL DEFAULT 'text-embedding-ada-002',
+    previous_embedding_model  TEXT,
+    embedding_updated_at      TIMESTAMPTZ,
+    embedding_update_mode     TEXT NOT NULL DEFAULT 'update_new',
+    retrieval_search_strategy JSONB NOT NULL DEFAULT '["section_based_topfiles", "knn", "keyword"]'::jsonb,
+    llm_ocr                   BOOLEAN NOT NULL DEFAULT FALSE,
+    old_file_threshold_days   INTEGER NOT NULL DEFAULT 730,
+    data_retention_policy     TEXT NOT NULL DEFAULT 'expiry_365_auto_archive_90d',
+    retention_default_expiry_days         INTEGER NOT NULL DEFAULT 365,
+    retention_auto_archive_after_days     INTEGER NOT NULL DEFAULT 7,
+    retention_expiry_warning_days         INTEGER NOT NULL DEFAULT 7,
+    retention_cold_document_threshold_days INTEGER NOT NULL DEFAULT 90,
+    retention_unarchive_extend_days       INTEGER NOT NULL DEFAULT 14,
+    retention_enable_auto_archiving       BOOLEAN NOT NULL DEFAULT TRUE,
+    parent_collection_id      TEXT,
     created_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at       TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -62,12 +96,38 @@ ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_started_at 
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_finished_at TIMESTAMPTZ;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_error       TEXT;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS external_id         TEXT;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS chunking_strategy         TEXT NOT NULL DEFAULT 'token_based';
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS chunk_size_tokens         INTEGER NOT NULL DEFAULT 500;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS chunk_overlap_tokens      INTEGER NOT NULL DEFAULT 100;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS embedding_model           TEXT NOT NULL DEFAULT 'text-embedding-ada-002';
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS previous_embedding_model  TEXT;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS embedding_updated_at      TIMESTAMPTZ;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS embedding_update_mode     TEXT NOT NULL DEFAULT 'update_new';
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retrieval_search_strategy JSONB NOT NULL DEFAULT '["section_based_topfiles", "knn", "keyword"]'::jsonb;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS llm_ocr                   BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS old_file_threshold_days   INTEGER NOT NULL DEFAULT 730;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS data_retention_policy     TEXT NOT NULL DEFAULT 'expiry_365_auto_archive_90d';
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_default_expiry_days         INTEGER NOT NULL DEFAULT 365;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_auto_archive_after_days     INTEGER NOT NULL DEFAULT 7;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_expiry_warning_days         INTEGER NOT NULL DEFAULT 7;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_cold_document_threshold_days INTEGER NOT NULL DEFAULT 90;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_unarchive_extend_days       INTEGER NOT NULL DEFAULT 14;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_enable_auto_archiving       BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS parent_collection_id      TEXT;
 CREATE UNIQUE INDEX IF NOT EXISTS em_collections_external_id_uq
     ON {schema}.em_collections (external_id);
 """
 
 _SELECT_COLS = (
     "external_id AS id, name, description, visibility, document_types, metadata_fields,"
+    " chunking_strategy, chunk_size_tokens, chunk_overlap_tokens, embedding_model,"
+    " previous_embedding_model, embedding_updated_at, embedding_update_mode,"
+    " retrieval_search_strategy, llm_ocr,"
+    " old_file_threshold_days, data_retention_policy,"
+    " retention_default_expiry_days, retention_auto_archive_after_days,"
+    " retention_expiry_warning_days, retention_cold_document_threshold_days,"
+    " retention_unarchive_extend_days, retention_enable_auto_archiving,"
+    " parent_collection_id,"
     " created_at, updated_at,"
     " cognify_status, cognify_started_at, cognify_finished_at, cognify_error"
 )
@@ -83,7 +143,11 @@ def _utc_iso(dt: datetime | None) -> str | None:
 
 def _row_to_dict(row: asyncpg.Record) -> dict[str, Any]:
     d = dict(row)
-    for k in ("document_types", "metadata_fields"):
+    for k in (
+        "document_types",
+        "metadata_fields",
+        "retrieval_search_strategy",
+    ):
         v = d.get(k)
         if isinstance(v, str):
             try:
@@ -92,6 +156,60 @@ def _row_to_dict(row: asyncpg.Record) -> dict[str, Any]:
                 d[k] = []
         elif v is None:
             d[k] = []
+    d["chunking_strategy"] = d.get("chunking_strategy") or _DEFAULT_CHUNKING_STRATEGY
+    d["chunk_size_tokens"] = (
+        _DEFAULT_CHUNK_SIZE_TOKENS
+        if d.get("chunk_size_tokens") is None
+        else int(d["chunk_size_tokens"])
+    )
+    d["chunk_overlap_tokens"] = (
+        _DEFAULT_CHUNK_OVERLAP_TOKENS
+        if d.get("chunk_overlap_tokens") is None
+        else int(d["chunk_overlap_tokens"])
+    )
+    d["embedding_model"] = d.get("embedding_model") or _DEFAULT_EMBEDDING_MODEL
+    d["embedding_update_mode"] = (
+        d.get("embedding_update_mode") or _DEFAULT_EMBEDDING_UPDATE_MODE
+    )
+    d["llm_ocr"] = bool(d.get("llm_ocr", _DEFAULT_LLM_OCR))
+    d["old_file_threshold_days"] = (
+        _DEFAULT_OLD_FILE_THRESHOLD_DAYS
+        if d.get("old_file_threshold_days") is None
+        else int(d["old_file_threshold_days"])
+    )
+    d["data_retention_policy"] = (
+        d.get("data_retention_policy") or _DEFAULT_DATA_RETENTION_POLICY
+    )
+    d["retention_default_expiry_days"] = (
+        _DEFAULT_RETENTION_DEFAULT_EXPIRY_DAYS
+        if d.get("retention_default_expiry_days") is None
+        else int(d["retention_default_expiry_days"])
+    )
+    d["retention_auto_archive_after_days"] = (
+        _DEFAULT_RETENTION_AUTO_ARCHIVE_AFTER_DAYS
+        if d.get("retention_auto_archive_after_days") is None
+        else int(d["retention_auto_archive_after_days"])
+    )
+    d["retention_expiry_warning_days"] = (
+        _DEFAULT_RETENTION_EXPIRY_WARNING_DAYS
+        if d.get("retention_expiry_warning_days") is None
+        else int(d["retention_expiry_warning_days"])
+    )
+    d["retention_cold_document_threshold_days"] = (
+        _DEFAULT_RETENTION_COLD_THRESHOLD_DAYS
+        if d.get("retention_cold_document_threshold_days") is None
+        else int(d["retention_cold_document_threshold_days"])
+    )
+    d["retention_unarchive_extend_days"] = (
+        _DEFAULT_RETENTION_UNARCHIVE_EXTEND_DAYS
+        if d.get("retention_unarchive_extend_days") is None
+        else int(d["retention_unarchive_extend_days"])
+    )
+    d["retention_enable_auto_archiving"] = bool(
+        d.get("retention_enable_auto_archiving", _DEFAULT_RETENTION_ENABLE_AUTO_ARCHIVING)
+    )
+    d["parent_collection_id"] = d.get("parent_collection_id")
+    d["embedding_updated_at"] = _utc_iso(d.get("embedding_updated_at"))
     d["created_at"] = _utc_iso(d.get("created_at"))
     d["updated_at"] = _utc_iso(d.get("updated_at"))
     d["cognify_started_at"]  = _utc_iso(d.get("cognify_started_at"))
@@ -206,8 +324,16 @@ async def create(record: dict[str, Any]) -> dict[str, Any]:
                     f"""
                     INSERT INTO {_TABLE}
                         (name, external_id, description, visibility,
-                         document_types, metadata_fields)
-                    VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb)
+                         document_types, metadata_fields,
+                         chunking_strategy, chunk_size_tokens, chunk_overlap_tokens,
+                        embedding_model, embedding_update_mode,
+                        retrieval_search_strategy, llm_ocr,
+                        old_file_threshold_days, data_retention_policy,
+                        retention_default_expiry_days, retention_auto_archive_after_days,
+                        retention_expiry_warning_days, retention_cold_document_threshold_days,
+                        retention_unarchive_extend_days, retention_enable_auto_archiving,
+                        parent_collection_id)
+                    VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7, $8, $9, $10, $11, $12::jsonb, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)
                     RETURNING {_SELECT_COLS}
                     """,
                     name,
@@ -216,6 +342,22 @@ async def create(record: dict[str, Any]) -> dict[str, Any]:
                     record.get("visibility", "private"),
                     json.dumps(record.get("document_types") or []),
                     json.dumps(record.get("metadata_fields") or []),
+                    record.get("chunking_strategy") or _DEFAULT_CHUNKING_STRATEGY,
+                    int(record.get("chunk_size_tokens", _DEFAULT_CHUNK_SIZE_TOKENS)),
+                    int(record.get("chunk_overlap_tokens", _DEFAULT_CHUNK_OVERLAP_TOKENS)),
+                    record.get("embedding_model") or _DEFAULT_EMBEDDING_MODEL,
+                    record.get("embedding_update_mode") or _DEFAULT_EMBEDDING_UPDATE_MODE,
+                    json.dumps(record.get("retrieval_search_strategy") or _DEFAULT_RETRIEVAL_SEARCH_STRATEGY),
+                    bool(record.get("llm_ocr", _DEFAULT_LLM_OCR)),
+                    int(record.get("old_file_threshold_days", _DEFAULT_OLD_FILE_THRESHOLD_DAYS)),
+                    record.get("data_retention_policy") or _DEFAULT_DATA_RETENTION_POLICY,
+                    int(record.get("retention_default_expiry_days", _DEFAULT_RETENTION_DEFAULT_EXPIRY_DAYS)),
+                    int(record.get("retention_auto_archive_after_days", _DEFAULT_RETENTION_AUTO_ARCHIVE_AFTER_DAYS)),
+                    int(record.get("retention_expiry_warning_days", _DEFAULT_RETENTION_EXPIRY_WARNING_DAYS)),
+                    int(record.get("retention_cold_document_threshold_days", _DEFAULT_RETENTION_COLD_THRESHOLD_DAYS)),
+                    int(record.get("retention_unarchive_extend_days", _DEFAULT_RETENTION_UNARCHIVE_EXTEND_DAYS)),
+                    bool(record.get("retention_enable_auto_archiving", _DEFAULT_RETENTION_ENABLE_AUTO_ARCHIVING)),
+                    record.get("parent_collection_id"),
                 )
                 break
             except asyncpg.UniqueViolationError as exc:
@@ -235,6 +377,7 @@ async def update(name: str, patch: dict[str, Any]) -> dict[str, Any]:
     pool = _get_pool()
     fields: list[str] = []
     values: list[Any] = []
+    existing_for_embedding: dict[str, Any] | None = None
     for k in ("description", "visibility"):
         if k in patch:
             fields.append(f"{k} = ${len(values) + 1}")
@@ -243,6 +386,40 @@ async def update(name: str, patch: dict[str, Any]) -> dict[str, Any]:
         if k in patch:
             fields.append(f"{k} = ${len(values) + 1}::jsonb")
             values.append(json.dumps(patch[k] or []))
+    for k in (
+        "chunking_strategy",
+        "chunk_size_tokens",
+        "chunk_overlap_tokens",
+        "embedding_update_mode",
+        "llm_ocr",
+        "old_file_threshold_days",
+        "data_retention_policy",
+        "retention_default_expiry_days",
+        "retention_auto_archive_after_days",
+        "retention_expiry_warning_days",
+        "retention_cold_document_threshold_days",
+        "retention_unarchive_extend_days",
+        "retention_enable_auto_archiving",
+        "parent_collection_id",
+    ):
+        if k in patch:
+            fields.append(f"{k} = ${len(values) + 1}")
+            values.append(patch[k])
+    if "embedding_model" in patch:
+        new_model = patch.get("embedding_model") or _DEFAULT_EMBEDDING_MODEL
+        fields.append(f"embedding_model = ${len(values) + 1}")
+        values.append(new_model)
+        existing_for_embedding = await get(name)
+        if existing_for_embedding is None:
+            raise KeyError(name)
+        prev_model = existing_for_embedding.get("embedding_model") or _DEFAULT_EMBEDDING_MODEL
+        if new_model != prev_model:
+            fields.append(f"previous_embedding_model = ${len(values) + 1}")
+            values.append(prev_model)
+            fields.append("embedding_updated_at = now()")
+    if "retrieval_search_strategy" in patch:
+        fields.append(f"retrieval_search_strategy = ${len(values) + 1}::jsonb")
+        values.append(json.dumps(patch["retrieval_search_strategy"] or []))
     if not fields:
         existing = await get(name)
         if existing is None:

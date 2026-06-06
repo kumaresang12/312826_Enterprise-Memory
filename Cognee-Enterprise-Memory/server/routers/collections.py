@@ -36,6 +36,24 @@ class CollectionCreate(BaseModel):
     visibility: Literal["private", "public"] = "private"
     document_types: list[str] = Field(default_factory=list)
     metadata_fields: list[MetadataField] = Field(default_factory=list)
+    chunking_strategy: Literal["token_based", "section_based"] = "token_based"
+    chunk_size_tokens: int = Field(500, ge=1, le=10000)
+    chunk_overlap_tokens: int = Field(100, ge=0, le=10000)
+    embedding_model: str = "text-embedding-ada-002"
+    embedding_update_mode: Literal["update_new", "update_all"] = "update_new"
+    retrieval_search_strategy: list[str] = Field(
+        default_factory=lambda: ["section_based_topfiles", "knn", "keyword"]
+    )
+    llm_ocr: bool = False
+    old_file_threshold_days: int = Field(730, ge=1, le=36500)
+    data_retention_policy: str = "expiry_365_auto_archive_90d"
+    retention_default_expiry_days: int = Field(365, ge=1, le=36500)
+    retention_auto_archive_after_days: int = Field(7, ge=0, le=36500)
+    retention_expiry_warning_days: int = Field(7, ge=0, le=36500)
+    retention_cold_document_threshold_days: int = Field(90, ge=0, le=36500)
+    retention_unarchive_extend_days: int = Field(14, ge=0, le=36500)
+    retention_enable_auto_archiving: bool = True
+    parent_collection_id: str | None = None
 
     @field_validator("name")
     @classmethod
@@ -54,6 +72,26 @@ class CollectionOut(BaseModel):
     visibility: Literal["private", "public"] = "private"
     document_types: list[str] = Field(default_factory=list)
     metadata_fields: list[MetadataField] = Field(default_factory=list)
+    chunking_strategy: Literal["token_based", "section_based"] = "token_based"
+    chunk_size_tokens: int = 500
+    chunk_overlap_tokens: int = 100
+    embedding_model: str = "text-embedding-ada-002"
+    previous_embedding_model: str | None = None
+    embedding_updated_at: str | None = None
+    embedding_update_mode: Literal["update_new", "update_all"] = "update_new"
+    retrieval_search_strategy: list[str] = Field(
+        default_factory=lambda: ["section_based_topfiles", "knn", "keyword"]
+    )
+    llm_ocr: bool = False
+    old_file_threshold_days: int = 730
+    data_retention_policy: str = "expiry_365_auto_archive_90d"
+    retention_default_expiry_days: int = 365
+    retention_auto_archive_after_days: int = 7
+    retention_expiry_warning_days: int = 7
+    retention_cold_document_threshold_days: int = 90
+    retention_unarchive_extend_days: int = 14
+    retention_enable_auto_archiving: bool = True
+    parent_collection_id: str | None = None
     created_at: str | None = None
     updated_at: str | None = None
     upstream_id: str | None = None
@@ -62,6 +100,29 @@ class CollectionOut(BaseModel):
     cognify_started_at: str | None = None
     cognify_finished_at: str | None = None
     cognify_error: str | None = None
+
+
+class CollectionUpdate(BaseModel):
+    description: str | None = None
+    visibility: Literal["private", "public"] | None = None
+    document_types: list[str] | None = None
+    metadata_fields: list[MetadataField] | None = None
+    chunking_strategy: Literal["token_based", "section_based"] | None = None
+    chunk_size_tokens: int | None = Field(default=None, ge=1, le=10000)
+    chunk_overlap_tokens: int | None = Field(default=None, ge=0, le=10000)
+    embedding_model: str | None = None
+    embedding_update_mode: Literal["update_new", "update_all"] | None = None
+    retrieval_search_strategy: list[str] | None = None
+    llm_ocr: bool | None = None
+    old_file_threshold_days: int | None = Field(default=None, ge=1, le=36500)
+    data_retention_policy: str | None = None
+    retention_default_expiry_days: int | None = Field(default=None, ge=1, le=36500)
+    retention_auto_archive_after_days: int | None = Field(default=None, ge=0, le=36500)
+    retention_expiry_warning_days: int | None = Field(default=None, ge=0, le=36500)
+    retention_cold_document_threshold_days: int | None = Field(default=None, ge=0, le=36500)
+    retention_unarchive_extend_days: int | None = Field(default=None, ge=0, le=36500)
+    retention_enable_auto_archiving: bool | None = None
+    parent_collection_id: str | None = None
 
 
 # ── Helpers ───────────────────────────────────────────────────────────
@@ -83,6 +144,24 @@ def _merge(record: dict[str, Any], upstream_id: str | None) -> CollectionOut:
         visibility=record.get("visibility", "private"),
         document_types=record.get("document_types") or [],
         metadata_fields=record.get("metadata_fields") or [],
+        chunking_strategy=record.get("chunking_strategy") or "token_based",
+        chunk_size_tokens=record.get("chunk_size_tokens") or 500,
+        chunk_overlap_tokens=record.get("chunk_overlap_tokens") or 100,
+        embedding_model=record.get("embedding_model") or "text-embedding-ada-002",
+        previous_embedding_model=record.get("previous_embedding_model"),
+        embedding_updated_at=record.get("embedding_updated_at"),
+        embedding_update_mode=record.get("embedding_update_mode") or "update_new",
+        retrieval_search_strategy=record.get("retrieval_search_strategy") or ["section_based_topfiles", "knn", "keyword"],
+        llm_ocr=bool(record.get("llm_ocr", False)),
+        old_file_threshold_days=record.get("old_file_threshold_days") or 730,
+        data_retention_policy=record.get("data_retention_policy") or "expiry_365_auto_archive_90d",
+        retention_default_expiry_days=record.get("retention_default_expiry_days") or 365,
+        retention_auto_archive_after_days=record.get("retention_auto_archive_after_days") or 7,
+        retention_expiry_warning_days=record.get("retention_expiry_warning_days") or 7,
+        retention_cold_document_threshold_days=record.get("retention_cold_document_threshold_days") or 90,
+        retention_unarchive_extend_days=record.get("retention_unarchive_extend_days") or 14,
+        retention_enable_auto_archiving=bool(record.get("retention_enable_auto_archiving", True)),
+        parent_collection_id=record.get("parent_collection_id"),
         created_at=record.get("created_at"),
         updated_at=record.get("updated_at"),
         upstream_id=upstream_id,
@@ -233,6 +312,23 @@ async def read_collection(collection_id: str) -> CollectionOut:
     rec = await _require_by_id(collection_id)
     upstream_ids = await _index_upstream()
     return _merge(rec, upstream_ids.get(rec["name"]))
+
+
+@router.patch("/collections/{collection_id}", response_model=CollectionOut)
+async def update_collection(collection_id: str, payload: CollectionUpdate) -> CollectionOut:
+    rec = await _require_by_id(collection_id)
+    patch = payload.model_dump(exclude_unset=True)
+    if patch.get("parent_collection_id") == collection_id:
+        raise HTTPException(status_code=400, detail="parent_collection_id cannot equal collection id")
+    if not patch:
+        upstream_ids = await _index_upstream()
+        return _merge(rec, upstream_ids.get(rec["name"]))
+    try:
+        updated = await store.update(rec["name"], patch)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=f"collection id {collection_id!r} not found") from exc
+    upstream_ids = await _index_upstream()
+    return _merge(updated, upstream_ids.get(updated["name"]))
 
 
 @router.delete("/collections/{collection_id}")

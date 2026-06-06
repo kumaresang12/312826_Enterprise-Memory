@@ -327,7 +327,7 @@
       color: var(--muted);
       margin-top: 4px;
     }
-    .form-row input[type="text"], .form-row textarea {
+    .form-row input[type="text"], .form-row input[type="number"], .form-row textarea, .form-row select {
       width: 100%;
       padding: 8px 12px;
       background: var(--surface-2);
@@ -338,7 +338,7 @@
       font-family: inherit;
     }
     .form-row textarea { min-height: 70px; resize: vertical; }
-    .form-row input:focus, .form-row textarea:focus {
+    .form-row input:focus, .form-row textarea:focus, .form-row select:focus {
       outline: none;
       border-color: var(--accent);
       box-shadow: 0 0 0 2px var(--accent-soft);
@@ -423,6 +423,32 @@
       font-size: 16px;
     }
     .meta-row .del:hover { color: var(--danger); }
+    .meta-choice-row {
+      display: grid;
+      grid-template-columns: 1fr 90px;
+      gap: 10px;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .meta-choice-row:last-child { border-bottom: none; }
+    .meta-choice-row .main {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      font-size: 12px;
+    }
+    .meta-choice-row .main input[type="checkbox"] { margin-top: 2px; }
+    .meta-choice-row .title { font-weight: 500; color: var(--text); }
+    .meta-choice-row .sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .meta-choice-row select {
+      padding: 4px 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      color: var(--text);
+      font-size: 11px;
+    }
     .add-field-btn {
       margin-top: 8px;
       background: transparent;
@@ -434,6 +460,85 @@
       cursor: pointer;
     }
     .add-field-btn:hover { color: var(--accent); border-color: var(--accent); }
+
+    .form-row.grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .retrieval-list {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .retrieval-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-2);
+      font-size: 12px;
+    }
+    .retrieval-item:last-child { border-bottom: none; }
+    .retrieval-item .name { font-weight: 600; }
+    .retrieval-controls { display: inline-flex; gap: 6px; }
+    .retrieval-controls button,
+    .retrieval-add button {
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--text);
+      border-radius: 6px;
+      padding: 3px 8px;
+      cursor: pointer;
+      font-size: 11px;
+    }
+    .retrieval-controls button:hover,
+    .retrieval-add button:hover { border-color: var(--accent); color: var(--accent); }
+    .retrieval-add {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .switch-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+    }
+    .embed-meta-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      background: var(--surface-2);
+    }
+    .embed-meta-row {
+      display: grid;
+      grid-template-columns: 160px 1fr;
+      gap: 10px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+    }
+    .embed-meta-row:last-child { border-bottom: none; }
+    .embed-meta-row .label { color: var(--muted); }
+    .embed-meta-row .value { color: var(--text); }
+    .radio-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 12px;
+      margin-bottom: 6px;
+    }
+    .radio-inline label { display: inline-flex; align-items: center; gap: 6px; }
+
+    @media (max-width: 900px) {
+      .form-row.grid-2 { grid-template-columns: 1fr; }
+      .embed-meta-row { grid-template-columns: 1fr; }
+    }
 
     /* Footer action bar */
     .form-footer {
@@ -860,12 +965,139 @@
 
           <div class="accordion" data-section="tenant">
             <div class="accordion-head">
-              <span><span class="caret">▶</span> Tenant-defined fields <span class="count" id="tenant-count">(0)</span></span>
+              <span><span class="caret">▶</span> Tenant-defined fields <span class="count" id="tenant-count">(5)</span></span>
             </div>
             <div class="accordion-body">
               <div id="tenant-fields"></div>
-              <button class="add-field-btn" id="btn-add-tenant-field">+ Add tenant field</button>
             </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Processing &amp; retrieval</h3>
+
+          <div class="form-row">
+            <label class="field-label">Chunking strategy</label>
+            <select id="f-chunking-strategy">
+              <option value="token_based">Token-based (default)</option>
+              <option value="section_based">Section-based</option>
+            </select>
+            <div class="hint">Section-based requires section metadata on upload.</div>
+          </div>
+
+          <div class="form-row grid-2">
+            <div>
+              <label class="field-label">Chunk size (tokens)</label>
+              <input id="f-chunk-size" type="number" min="1" max="10000" value="500" />
+            </div>
+            <div>
+              <label class="field-label">Chunk overlap (tokens)</label>
+              <input id="f-chunk-overlap" type="number" min="0" max="10000" value="100" />
+            </div>
+          </div>
+
+          <div id="reembedding-section" style="display: none;">
+            <div class="form-row">
+              <label class="field-label">Re-embedding <span style="float:right; color: var(--muted); font-size: 11px; font-weight: normal;">Edit time only</span></label>
+              <div class="embed-meta-box">
+                <div class="embed-meta-row">
+                  <span class="label">Current model</span>
+                  <span class="value" id="f-embedding-current">text-embedding-ada-002 (1536-dim)</span>
+                </div>
+                <div class="embed-meta-row">
+                  <span class="label">Updated on</span>
+                  <span class="value" id="f-embedding-updated-on">--</span>
+                </div>
+                <div class="embed-meta-row">
+                  <span class="label">Previous model</span>
+                  <span class="value" id="f-embedding-previous">--</span>
+                </div>
+              </div>
+              <label class="field-label" style="margin-top: 8px;">New embedding model</label>
+              <select id="f-embedding-model">
+                <option value="text-embedding-ada-002">OpenAI — text-embedding-ada-002 (1536-dim)</option>
+              </select>
+              <div class="hint">Re-embed reprocesses chunks as-is (without re-chunking). To also re-chunk, use re-upload.</div>
+            </div>
+
+            <div class="form-row">
+              <label class="field-label">Update mode</label>
+              <div class="radio-inline">
+                <label><input type="radio" name="embedding-update-mode" value="update_new" checked /> update_new (default) — only new or changed</label>
+                <label><input type="radio" name="embedding-update-mode" value="update_all" /> update_all — every document</label>
+              </div>
+              <div class="hint">Controls which documents are re-processed on connector sync or manual re-upload.</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="field-label">Retrieval / search strategy</label>
+            <div id="f-retrieval-selected" class="retrieval-list"></div>
+            <div id="f-retrieval-add" class="retrieval-add"></div>
+            <div class="hint">Order controls priority.</div>
+          </div>
+
+          <div class="form-row">
+            <label class="field-label">LLM OCR</label>
+            <label class="switch-row"><input id="f-llm-ocr" type="checkbox" /> Enable OCR extraction for diagrams and image-heavy sources.</label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Data lifecycle</h3>
+
+          <div class="form-row">
+            <label class="field-label">Data retention policy</label>
+            <input id="f-data-retention-policy-summary" type="text" readonly value="Expiry 365d • Auto-archive on • Cold threshold 90d" />
+          </div>
+
+          <div class="form-row grid-2">
+            <div>
+              <label class="field-label">Default expiry (days)</label>
+              <input id="f-retention-default-expiry" type="number" min="1" max="36500" value="365" />
+              <div class="hint">Default: 365</div>
+            </div>
+            <div>
+              <label class="field-label">Auto-archive after expiry (days)</label>
+              <input id="f-retention-auto-archive-after" type="number" min="0" max="36500" value="7" />
+              <div class="hint">Default: 7</div>
+            </div>
+          </div>
+
+          <div class="form-row grid-2">
+            <div>
+              <label class="field-label">Expiry warning (days before)</label>
+              <input id="f-retention-expiry-warning" type="number" min="0" max="36500" value="7" />
+              <div class="hint">Default: 7</div>
+            </div>
+            <div>
+              <label class="field-label">Cold document threshold (days)</label>
+              <input id="f-retention-cold-threshold" type="number" min="0" max="36500" value="90" />
+              <div class="hint">Default: 90 — days of non-retrieval before flagged cold.</div>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <label class="field-label">Unarchive extend (days)</label>
+            <input id="f-retention-unarchive-extend" type="number" min="0" max="36500" value="14" />
+            <div class="hint">Default: 14 — added to expiry when unarchived.</div>
+          </div>
+
+          <div class="form-row">
+            <label class="field-label">Enable automatic archiving</label>
+            <label class="switch-row"><input id="f-retention-enable-auto" type="checkbox" checked /> Auto-archive documents after expiry has elapsed.</label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Collection hierarchy</h3>
+
+          <div class="form-row">
+            <label class="field-label">Parent collection</label>
+            <select id="f-parent-collection">
+              <option value="">None (standalone)</option>
+            </select>
+            <div class="hint">Link to a parent collection so inherited policies can be applied.</div>
           </div>
         </div>
 
@@ -1157,6 +1389,16 @@ document.querySelectorAll(".tab").forEach(t => {
 let collections = [];
 let currentCollection = null;       // selected from list (loaded record)
 let isNewMode = true;                // true = creating new, false = viewing existing
+const DEFAULT_RETRIEVAL_STRATEGY = ["section_based_topfiles", "knn", "keyword"];
+const RETRIEVAL_OPTIONS = [
+  { key: "section_based_topfiles", label: "section_based_topfiles" },
+  { key: "knn", label: "knn" },
+  { key: "keyword", label: "keyword" },
+  { key: "section_based_allfiles", label: "section_based_allfiles" },
+  { key: "filebased", label: "filebased" },
+  { key: "metadata", label: "metadata" },
+];
+const DEFAULT_DATA_RETENTION_POLICY = "expiry_365_auto_archive_90d";
 
 const SYSTEM_FIELDS = [
   { key: "title", label: "Title", source: "system" },
@@ -1164,6 +1406,39 @@ const SYSTEM_FIELDS = [
   { key: "created_at", label: "Created at", source: "system" },
   { key: "source_uri", label: "Source URI", source: "system" },
   { key: "language", label: "Language", source: "system" },
+];
+
+const TENANT_FIELDS = [
+  {
+    key: "domain",
+    label: "Domain",
+    description: "Scopes retrieval to a business domain; strengthens Intelligent Index matching alongside the description",
+    source: "tenant",
+  },
+  {
+    key: "client",
+    label: "Client",
+    description: "Scopes documents to a client engagement",
+    source: "tenant",
+  },
+  {
+    key: "regulation",
+    label: "Regulation",
+    description: "Tags against a regulatory framework; enables compliance-scoped search",
+    source: "tenant",
+  },
+  {
+    key: "product_version",
+    label: "Product Version",
+    description: "Scopes to a specific product version; prevents mixing incompatible documentation",
+    source: "tenant",
+  },
+  {
+    key: "confidentiality",
+    label: "Confidentiality",
+    description: "Data classification label; enables confidentiality-scoped search and audit filtering",
+    source: "tenant",
+  },
 ];
 
 function renderSystemFields(activeMap) {
@@ -1190,61 +1465,111 @@ function renderSystemFields(activeMap) {
   });
 }
 
-function renderTenantFields(fields) {
+function renderTenantFields(activeMap) {
   const root = $("tenant-fields");
   root.innerHTML = "";
-  fields.forEach((f, i) => {
+  TENANT_FIELDS.forEach((f) => {
     const row = document.createElement("div");
-    row.className = "meta-row";
+    row.className = "meta-choice-row";
+    const active = activeMap[f.key];
     row.innerHTML = `
-      <input type="text" value="${escapeAttr(f.key)}" placeholder="field_name" data-idx="${i}" data-prop="key" />
-      <select data-idx="${i}" data-prop="required">
-        <option value="false" ${!f.required ? "selected" : ""}>Optional</option>
-        <option value="true" ${f.required ? "selected" : ""}>Required</option>
+      <label class="main">
+        <input type="checkbox" data-key="${escapeAttr(f.key)}" ${active ? "checked" : ""} />
+        <span>
+          <div class="title">${escapeHtml(f.label)}</div>
+          <div class="sub">${escapeHtml(f.description)}</div>
+        </span>
+      </label>
+      <select data-key="${escapeAttr(f.key)}" ${active ? "" : "disabled"}>
+        <option value="false" ${active && !active.required ? "selected" : ""}>Optional</option>
+        <option value="true" ${active && active.required ? "selected" : ""}>Required</option>
       </select>
-      <button class="del" data-idx="${i}" title="Remove">×</button>
     `;
     root.appendChild(row);
-    row.querySelector(".del").addEventListener("click", () => {
-      tenantFields.splice(i, 1);
-      renderTenantFields(tenantFields);
-      updateMetaCount();
-    });
-    row.querySelectorAll("input, select").forEach(el => {
-      el.addEventListener("input", (e) => {
-        const idx = +e.target.dataset.idx;
-        const prop = e.target.dataset.prop;
-        tenantFields[idx][prop] = prop === "required" ? e.target.value === "true" : e.target.value;
-        updateMetaCount();
-      });
-    });
+    row.querySelector('input[type="checkbox"]').addEventListener("change", updateMetaCount);
+    row.querySelector("select").addEventListener("change", updateMetaCount);
   });
-  $("tenant-count").textContent = `(${fields.length})`;
+  $("tenant-count").textContent = `(${TENANT_FIELDS.length})`;
 }
 
-let tenantFields = [];
+let extraTenantFields = [];
+let retrievalStrategies = [...DEFAULT_RETRIEVAL_STRATEGY];
+
+function normalizeRetrievalStrategy(raw) {
+  if (!Array.isArray(raw) || !raw.length) return [...DEFAULT_RETRIEVAL_STRATEGY];
+  return raw.map(x => String(x || "").trim()).filter(Boolean);
+}
+
+function renderRetrievalStrategyUI() {
+  const selected = $("f-retrieval-selected");
+  const addRoot = $("f-retrieval-add");
+  selected.innerHTML = "";
+  retrievalStrategies.forEach((strategy, idx) => {
+    const row = document.createElement("div");
+    row.className = "retrieval-item";
+    row.innerHTML = `
+      <span class="name">${idx + 1}. ${escapeHtml(strategy)}</span>
+      <span class="retrieval-controls">
+        <button type="button" data-action="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>↑</button>
+        <button type="button" data-action="down" data-idx="${idx}" ${idx === retrievalStrategies.length - 1 ? "disabled" : ""}>↓</button>
+        <button type="button" data-action="remove" data-idx="${idx}">✕</button>
+      </span>
+    `;
+    selected.appendChild(row);
+  });
+  const selectedSet = new Set(retrievalStrategies);
+  const available = RETRIEVAL_OPTIONS.filter(x => !selectedSet.has(x.key));
+  addRoot.innerHTML = available.map(x =>
+    `<button type="button" data-strategy="${escapeAttr(x.key)}">+ ${escapeHtml(x.label)}</button>`
+  ).join("");
+}
+
+function renderHierarchyControls(excludeCollectionId, parentCollectionId = "") {
+  const parent = $("f-parent-collection");
+  if (!parent) return;
+  const options = collections.filter(c => c.id && c.id !== excludeCollectionId);
+  parent.innerHTML =
+    '<option value="">None (standalone)</option>' +
+    options
+      .map(c => `<option value="${escapeAttr(c.id)}">${escapeHtml(c.name)} (${escapeHtml(c.id)})</option>`)
+      .join("");
+  parent.value = parentCollectionId || "";
+}
+
+function computeRetentionPolicySummary() {
+  const expiry = Math.max(1, Number($("f-retention-default-expiry")?.value) || 365);
+  const cold = Math.max(0, Number($("f-retention-cold-threshold")?.value) || 90);
+  const auto = $("f-retention-enable-auto")?.checked === true;
+  return `Expiry ${expiry}d • Auto-archive ${auto ? "on" : "off"} • Cold threshold ${cold}d`;
+}
+
+function refreshRetentionSummary() {
+  const target = $("f-data-retention-policy-summary");
+  if (!target) return;
+  target.value = computeRetentionPolicySummary();
+}
 
 function collectMetadataFields() {
   const out = [];
-  document.querySelectorAll("#system-fields .meta-row").forEach(row => {
+  document.querySelectorAll("#system-fields .meta-row, #tenant-fields .meta-choice-row").forEach(row => {
     const cb = row.querySelector('input[type="checkbox"]');
     if (cb.checked) {
       out.push({
         key: cb.dataset.key,
         required: row.querySelector("select").value === "true",
-        source: "system",
+        source: row.closest("#tenant-fields") ? "tenant" : "system",
       });
     }
   });
-  tenantFields.forEach(f => {
+  extraTenantFields.forEach(f => {
     if ((f.key || "").trim()) out.push({ ...f, source: "tenant" });
   });
   return out;
 }
 
 function updateMetaCount() {
-  // Sync system-fields enable/disable
-  document.querySelectorAll("#system-fields .meta-row").forEach(row => {
+  // Sync metadata selectors enable/disable
+  document.querySelectorAll("#system-fields .meta-row, #tenant-fields .meta-choice-row").forEach(row => {
     row.querySelector("select").disabled = !row.querySelector('input[type="checkbox"]').checked;
   });
   const fields = collectMetadataFields();
@@ -1261,12 +1586,6 @@ document.querySelectorAll(".doctype-chip").forEach(c => {
   c.addEventListener("click", () => c.classList.toggle("selected"));
 });
 
-// Tenant add
-$("btn-add-tenant-field").addEventListener("click", () => {
-  tenantFields.push({ key: "", required: false, source: "tenant" });
-  renderTenantFields(tenantFields);
-});
-
 // Visibility hint
 document.querySelectorAll('input[name="visibility"]').forEach(r => {
   r.addEventListener("change", (e) => {
@@ -1278,7 +1597,7 @@ document.querySelectorAll('input[name="visibility"]').forEach(r => {
 
 // Form validity → enable Create
 $("f-name").addEventListener("input", () => {
-  $("btn-create").disabled = !isNewMode || !/^[A-Za-z0-9_-]{1,80}$/.test($("f-name").value.trim());
+  $("btn-create").disabled = !/^[A-Za-z0-9_-]{1,80}$/.test($("f-name").value.trim());
 });
 
 // New collection
@@ -1291,12 +1610,33 @@ function resetForm() {
   document.querySelector('input[name="visibility"][value="private"]').checked = true;
   document.querySelectorAll(".doctype-chip").forEach(c => c.classList.remove("selected"));
   document.querySelector('.doctype-chip[data-type="mixed"]').classList.add("selected");
-  tenantFields = [];
+  extraTenantFields = [];
+  retrievalStrategies = [...DEFAULT_RETRIEVAL_STRATEGY];
   renderSystemFields({});
-  renderTenantFields(tenantFields);
+  renderTenantFields({});
+  $("f-chunking-strategy").value = "token_based";
+  $("f-chunk-size").value = "500";
+  $("f-chunk-overlap").value = "100";
+  $("f-embedding-model").value = "text-embedding-ada-002";
+  $("f-embedding-current").textContent = "text-embedding-ada-002 (1536-dim)";
+  $("f-embedding-updated-on").textContent = "--";
+  $("f-embedding-previous").textContent = "--";
+  document.querySelector('input[name="embedding-update-mode"][value="update_new"]').checked = true;
+  $("f-llm-ocr").checked = false;
+  $("f-retention-default-expiry").value = "365";
+  $("f-retention-auto-archive-after").value = "7";
+  $("f-retention-expiry-warning").value = "7";
+  $("f-retention-cold-threshold").value = "90";
+  $("f-retention-unarchive-extend").value = "14";
+  $("f-retention-enable-auto").checked = true;
+  refreshRetentionSummary();
+  renderHierarchyControls(null, "", []);
+  renderRetrievalStrategyUI();
   updateMetaCount();
+  $("reembedding-section").style.display = "none";
   $("post-create-actions").style.display = "none";
   $("btn-create").disabled = true;
+  $("btn-create").style.display = "";
   $("btn-create").textContent = "Create Collection";
   document.querySelectorAll(".coll-item").forEach(x => x.classList.remove("active"));
 }
@@ -1304,31 +1644,83 @@ function resetForm() {
 $("btn-new-collection").addEventListener("click", resetForm);
 $("btn-cancel").addEventListener("click", resetForm);
 
-// Create collection
+$("f-retrieval-selected").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-action]");
+  if (!btn) return;
+  const idx = Number(btn.dataset.idx);
+  if (!Number.isInteger(idx) || idx < 0 || idx >= retrievalStrategies.length) return;
+  const action = btn.dataset.action;
+  if (action === "remove") {
+    retrievalStrategies.splice(idx, 1);
+  } else if (action === "up" && idx > 0) {
+    [retrievalStrategies[idx - 1], retrievalStrategies[idx]] = [retrievalStrategies[idx], retrievalStrategies[idx - 1]];
+  } else if (action === "down" && idx < retrievalStrategies.length - 1) {
+    [retrievalStrategies[idx + 1], retrievalStrategies[idx]] = [retrievalStrategies[idx], retrievalStrategies[idx + 1]];
+  }
+  renderRetrievalStrategyUI();
+});
+
+$("f-retrieval-add").addEventListener("click", (e) => {
+  const btn = e.target.closest("button[data-strategy]");
+  if (!btn) return;
+  retrievalStrategies.push(btn.dataset.strategy);
+  renderRetrievalStrategyUI();
+});
+
+// Create or update collection
 $("btn-create").addEventListener("click", async () => {
-  if (!isNewMode) return;
   const payload = {
-    name: $("f-name").value.trim(),
     description: $("f-description").value.trim(),
     visibility: document.querySelector('input[name="visibility"]:checked').value,
     document_types: [...document.querySelectorAll(".doctype-chip.selected")].map(c => c.dataset.type),
     metadata_fields: collectMetadataFields(),
+    chunking_strategy: $("f-chunking-strategy").value,
+    chunk_size_tokens: Math.max(1, Number($("f-chunk-size").value) || 500),
+    chunk_overlap_tokens: Math.max(0, Number($("f-chunk-overlap").value) || 100),
+    embedding_model: $("f-embedding-model").value,
+    embedding_update_mode: document.querySelector('input[name="embedding-update-mode"]:checked').value,
+    retrieval_search_strategy: normalizeRetrievalStrategy(retrievalStrategies),
+    llm_ocr: $("f-llm-ocr").checked,
+    old_file_threshold_days: Math.max(0, Number($("f-retention-cold-threshold").value) || 90),
+    data_retention_policy: computeRetentionPolicySummary() || DEFAULT_DATA_RETENTION_POLICY,
+    retention_default_expiry_days: Math.max(1, Number($("f-retention-default-expiry").value) || 365),
+    retention_auto_archive_after_days: Math.max(0, Number($("f-retention-auto-archive-after").value) || 7),
+    retention_expiry_warning_days: Math.max(0, Number($("f-retention-expiry-warning").value) || 7),
+    retention_cold_document_threshold_days: Math.max(0, Number($("f-retention-cold-threshold").value) || 90),
+    retention_unarchive_extend_days: Math.max(0, Number($("f-retention-unarchive-extend").value) || 14),
+    retention_enable_auto_archiving: $("f-retention-enable-auto").checked,
+    parent_collection_id: $("f-parent-collection").value || null,
   };
+  if (isNewMode) {
+    payload.name = $("f-name").value.trim();
+  }
   $("btn-create").disabled = true;
-  $("btn-create").textContent = "Creating…";
+  $("btn-create").textContent = isNewMode ? "Creating…" : "Saving…";
   try {
-    const created = await api("/api/v1/collections", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    toast(`Collection "${created.name}" created (${created.id})`, "success");
-    await loadCollections();
-    selectCollection(created.id);
+    if (isNewMode) {
+      const created = await api("/api/v1/collections", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      toast(`Collection "${created.name}" created (${created.id})`, "success");
+      await loadCollections();
+      selectCollection(created.id);
+    } else {
+      if (!currentCollection?.id) throw new Error("No collection selected");
+      const saved = await api(`/api/v1/collections/${encodeURIComponent(currentCollection.id)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      toast(`Collection "${saved.name}" updated`, "success");
+      await loadCollections();
+      selectCollection(saved.id);
+    }
   } catch (err) {
     toast(err.message, "error");
     $("btn-create").disabled = false;
-    $("btn-create").textContent = "Create Collection";
+    $("btn-create").textContent = isNewMode ? "Create Collection" : "Save Changes";
   }
 });
 
@@ -1460,6 +1852,9 @@ async function loadCollections() {
     item.addEventListener("click", () => selectCollection(c.id));
     root.appendChild(item);
   });
+  if (isNewMode) {
+    renderHierarchyControls(null, $("f-parent-collection")?.value || "");
+  }
 }
 
 function selectCollection(id) {
@@ -1477,16 +1872,42 @@ function selectCollection(id) {
     chip.classList.toggle("selected", (c.document_types || []).includes(chip.dataset.type));
   });
   const sysMap = {};
-  tenantFields = [];
+  const tenantMap = {};
+  extraTenantFields = [];
+  const knownTenant = new Set(TENANT_FIELDS.map(f => f.key));
   (c.metadata_fields || []).forEach(f => {
     if (f.source === "system") sysMap[f.key] = f;
-    else tenantFields.push(f);
+    else if (f.source === "tenant" && knownTenant.has(f.key)) tenantMap[f.key] = f;
+    else if (f.source === "tenant") extraTenantFields.push(f);
   });
+  $("f-chunking-strategy").value = c.chunking_strategy || "token_based";
+  $("f-chunk-size").value = String(c.chunk_size_tokens ?? 500);
+  $("f-chunk-overlap").value = String(c.chunk_overlap_tokens ?? 100);
+  $("f-embedding-model").value = c.embedding_model || "text-embedding-ada-002";
+  $("f-embedding-current").textContent = c.embedding_model || "text-embedding-ada-002";
+  $("f-embedding-updated-on").textContent = c.embedding_updated_at || "--";
+  $("f-embedding-previous").textContent = c.previous_embedding_model || "--";
+  document.querySelector(`input[name="embedding-update-mode"][value="${c.embedding_update_mode || "update_new"}"]`).checked = true;
+  $("f-llm-ocr").checked = !!c.llm_ocr;
+  $("f-retention-default-expiry").value = String(c.retention_default_expiry_days ?? 365);
+  $("f-retention-auto-archive-after").value = String(c.retention_auto_archive_after_days ?? 7);
+  $("f-retention-expiry-warning").value = String(c.retention_expiry_warning_days ?? 7);
+  $("f-retention-cold-threshold").value = String(c.retention_cold_document_threshold_days ?? c.old_file_threshold_days ?? 90);
+  $("f-retention-unarchive-extend").value = String(c.retention_unarchive_extend_days ?? 14);
+  $("f-retention-enable-auto").checked = (c.retention_enable_auto_archiving ?? true) === true;
+  $("f-data-retention-policy-summary").value = c.data_retention_policy || computeRetentionPolicySummary() || DEFAULT_DATA_RETENTION_POLICY;
+  refreshRetentionSummary();
+  renderHierarchyControls(c.id, c.parent_collection_id || "");
+  retrievalStrategies = normalizeRetrievalStrategy(c.retrieval_search_strategy);
+  renderRetrievalStrategyUI();
   renderSystemFields(sysMap);
-  renderTenantFields(tenantFields);
+  renderTenantFields(tenantMap);
   updateMetaCount();
+  $("reembedding-section").style.display = "";
   $("post-create-actions").style.display = "";
-  $("btn-create").style.display = "none";
+  $("btn-create").style.display = "";
+  $("btn-create").disabled = false;
+  $("btn-create").textContent = "Save Changes";
 
   // Resume polling if this collection had a cognify in flight
   if (c.cognify_status === "running") {
@@ -1507,12 +1928,6 @@ function selectCollection(id) {
     $("action-status").textContent = "Previous cognify failed: " + (c.cognify_error || "unknown");
   }
 }
-
-// Hide Create button visually after selecting existing
-const observer = new MutationObserver(() => {
-  $("btn-create").style.display = isNewMode ? "" : "none";
-});
-observer.observe($("post-create-actions"), { attributes: true, attributeFilter: ["style"] });
 
 // File upload
 $("btn-upload").addEventListener("click", () => $("f-upload").click());
@@ -1642,6 +2057,20 @@ $("btn-delete").addEventListener("click", async () => {
 // Initial render
 resetForm();
 loadCollections();
+
+[
+  "f-retention-default-expiry",
+  "f-retention-auto-archive-after",
+  "f-retention-expiry-warning",
+  "f-retention-cold-threshold",
+  "f-retention-unarchive-extend",
+].forEach((id) => {
+  const el = $(id);
+  if (el) el.addEventListener("input", refreshRetentionSummary);
+});
+if ($("f-retention-enable-auto")) {
+  $("f-retention-enable-auto").addEventListener("change", refreshRetentionSummary);
+}
 
 // ═══════════════════════════════════════════════════════════════════
 // KNOWLEDGE GRAPH — D3 force-directed (Canvas 2D)
