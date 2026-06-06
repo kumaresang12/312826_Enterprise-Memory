@@ -20,11 +20,6 @@ services:
       - cognee-network
     restart: unless-stopped
 
-  # Cognee Upstream service is intentionally disabled here.
-  # Use an already-running upstream on host port 8091.
-  # cognee-upstream:
-  #   ...
-
   # Cognee Enterprise Memory service
   enterprise-memory:
     build:
@@ -43,35 +38,35 @@ services:
       EM_UVICORN_WORKERS: 1
       EM_UVICORN_KEEP_ALIVE: 120
       EM_ANYIO_THREADS: 64
-      
+
       # Database configuration (same as upstream, different schema)
       EM_DB_DSN: postgresql://postgres:postgres123@postgres:5432/cognee_db
-      
-      # Upstream Cognee connection (already running outside this compose)
-      COGNEE_UPSTREAM_URL: http://host.docker.internal:8091
+
+      # Upstream Cognee connection — joins cognee-shared network (started by cognee-upstream/docker-compose.yml)
+      COGNEE_UPSTREAM_URL: http://ih-cognee-upstream:8091
       COGNEE_UPSTREAM_TIMEOUT: 120
       COGNEE_UPSTREAM_MAX_CONNECTIONS: 50
       COGNEE_UPSTREAM_MAX_KEEPALIVE_CONNECTIONS: 10
-      
+
       # Upstream credentials (auto-registered on first call)
       COGNEE_UPSTREAM_AUTH_EMAIL: enterprise_memory@cognee.example.com
       COGNEE_UPSTREAM_AUTH_PASSWORD: enterprise_memory_password_change_me
       COGNEE_UPSTREAM_TOKEN: ""
-      
+
       # Rate limiting
       EM_RATE_LIMIT_ENABLED: "true"
       EM_RATE_LIMIT_PER_MINUTE: "120"
       EM_RATE_LIMIT_MAX_CONCURRENT: "32"
       EM_RATE_LIMIT_RETRY_AFTER_SECONDS: "30"
-      
+
       # Optional improve pass after cognify
       EM_RUN_IMPROVE_AFTER_COGNIFY: "true"
-      
+
       # Retry settings for transient upstream errors
       COGNEE_UPSTREAM_RETRY_ATTEMPTS: 3
       COGNEE_UPSTREAM_RETRY_BACKOFF_BASE_MS: 150
       COGNEE_UPSTREAM_RETRY_MAX_BACKOFF_MS: 5000
-      
+
       # Upstream API paths (standard cognee defaults)
       COGNEE_UPSTREAM_ADD_PATH: /api/v1/add
       COGNEE_UPSTREAM_COGNIFY_PATH: /api/v1/cognify
@@ -84,21 +79,20 @@ services:
       COGNEE_UPSTREAM_ADD_FILE_FIELD: data
       COGNEE_UPSTREAM_ADD_DATASET_PARAM: datasetName
       COGNEE_UPSTREAM_DATASET_FIELD: datasets
-    
+
     ports:
       - "8095:8095"
-    
+
     depends_on:
       postgres:
         condition: service_healthy
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
-    
+
     networks:
       - cognee-network
-    
+      - cognee-shared
+
     restart: unless-stopped
-    
+
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:8095/health"]
       interval: 30s
@@ -109,6 +103,9 @@ services:
 networks:
   cognee-network:
     driver: bridge
+  cognee-shared:
+    name: cognee-shared
+    external: true
 
 volumes:
   cognee_postgres_data:

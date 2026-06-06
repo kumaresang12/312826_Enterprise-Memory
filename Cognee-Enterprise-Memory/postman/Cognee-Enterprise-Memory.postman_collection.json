@@ -6,9 +6,10 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl",      "value": "http://localhost:8095", "type": "string" },
-    { "key": "collectionId", "value": "EM-DS-000001",         "type": "string" },
-    { "key": "collectionName","value": "demo_collection",     "type": "string" }
+    { "key": "baseUrl",       "value": "http://localhost:8095", "type": "string" },
+    { "key": "collectionId",  "value": "EM-DS-000001",         "type": "string" },
+    { "key": "collectionName","value": "demo_collection",      "type": "string" },
+    { "key": "uploadId",      "value": "EM-UP-000001",         "type": "string" }
   ],
   "item": [
     {
@@ -143,22 +144,98 @@
       "name": "Files",
       "item": [
         {
-          "name": "POST /api/v1/collections/{id}/files — Upload",
+          "name": "POST /api/v1/collections/{id}/files — Upload with metadata",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const j = pm.response.json();",
+                  "  if (j.id) pm.collectionVariables.set('uploadId', j.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [],
             "body": {
               "mode": "formdata",
               "formdata": [
-                { "key": "files", "type": "file", "src": [] }
-              ],
-              "description": "Add one or more files as `files`. Multiple file parts accepted."
+                { "key": "files", "type": "file", "src": [], "description": "One or more files to upload (max 10, 100 MB each)" },
+                { "key": "document_description", "value": "Brief summary of what this document contains", "type": "text" },
+                { "key": "metadata_tags", "value": "tag1, tag2, tag3", "type": "text", "description": "Comma-separated tags" },
+                { "key": "language", "value": "en", "type": "text", "description": "SYSTEM: Scopes retrieval to language-matched chunks" },
+                { "key": "content_type", "value": "policy", "type": "text", "description": "SYSTEM: Lets parsers filter by document type" },
+                { "key": "source_system", "value": "SharePoint", "type": "text", "description": "SYSTEM: Preserves provenance; auto-populated by connectors" },
+                { "key": "document_permission", "value": "private", "type": "text", "description": "SYSTEM: 'private' or 'public'" },
+                { "key": "domain", "value": "retail_banking", "type": "text", "description": "TENANT: Business domain for intelligent index matching" },
+                { "key": "client", "value": "ACME Corp", "type": "text", "description": "TENANT: Scopes documents to a client engagement" },
+                { "key": "regulation", "value": "GDPR", "type": "text", "description": "TENANT: Regulatory framework tag" },
+                { "key": "product_version", "value": "v2.1", "type": "text", "description": "TENANT: Scopes to a specific product version" },
+                { "key": "confidentiality", "value": "internal", "type": "text", "description": "TENANT: Data classification label" },
+                { "key": "chunking_strategy_override", "value": "", "type": "text", "description": "Leave blank to inherit from collection. Options: token_based, section_based" },
+                { "key": "llm_ocr_override", "value": "", "type": "text", "description": "Leave blank to inherit. Options: true, false" },
+                { "key": "skip_image_url_vectorisation", "value": "false", "type": "text", "description": "true = skip image-URL vectorisation" },
+                { "key": "apply_pii_scrubbing", "value": "false", "type": "text", "description": "true = mask sensitive data via regex patterns" },
+                { "key": "share_to", "value": "", "type": "text", "description": "Comma-separated collection IDs to share to (requires document_permission=public)" },
+                { "key": "upload_source", "value": "Local", "type": "text", "description": "Source/use-case identifier shown in collection list" },
+                { "key": "source_preset", "value": "", "type": "text", "description": "Optional preset label (e.g. SharePoint, Confluence, Drive)" },
+                { "key": "amends_existing", "value": "false", "type": "text", "description": "true = this upload creates a new version of an existing item" }
+              ]
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/files",
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}", "files"]
-            }
+            },
+            "description": "Upload one or more files with shared metadata. All metadata fields apply to every file in the batch. Saves an upload record to em_collection_uploads before proxying files to upstream Cognee."
+          }
+        },
+        {
+          "name": "GET /api/v1/collections/{id}/uploads — List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/uploads",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "uploads"]
+            },
+            "description": "List all upload records for a collection, ordered by created_at descending."
+          }
+        },
+        {
+          "name": "GET /api/v1/collections/{id}/uploads/{uploadId} — Read",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/uploads/{{uploadId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "uploads", "{{uploadId}}"]
+            },
+            "description": "Retrieve a single upload record by its EM-UP-NNNNNN id."
+          }
+        },
+        {
+          "name": "PATCH /api/v1/collections/{id}/uploads/{uploadId} — Update metadata",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"document_description\": \"Updated description\",\n  \"metadata_tags\": [\"tag1\", \"tag2\"],\n  \"language\": \"en\",\n  \"content_type\": \"policy\",\n  \"source_system\": \"SharePoint\",\n  \"document_permission\": \"private\",\n  \"domain\": \"retail_banking\",\n  \"client\": \"ACME Corp\",\n  \"regulation\": \"GDPR\",\n  \"product_version\": \"v2.1\",\n  \"confidentiality\": \"internal\",\n  \"chunking_strategy_override\": null,\n  \"llm_ocr_override\": null,\n  \"skip_image_url_vectorisation\": false,\n  \"apply_pii_scrubbing\": false,\n  \"share_to\": [],\n  \"upload_source\": \"Local\",\n  \"source_preset\": \"\",\n  \"amends_existing\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/uploads/{{uploadId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "uploads", "{{uploadId}}"]
+            },
+            "description": "Update mutable metadata fields of an upload record. All fields are optional — only include fields you want to change."
           }
         }
       ]

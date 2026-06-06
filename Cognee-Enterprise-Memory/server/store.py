@@ -30,6 +30,7 @@ from .config import settings
 # ~1M space; on collision we retry up to ``_ID_MAX_RETRIES`` times.
 _ID_PREFIX = "EM-DS-"
 _ID_MAX_RETRIES = 20
+_UPLOAD_ID_PREFIX = "EM-UP-"
 
 _DEFAULT_CHUNKING_STRATEGY = "token_based"
 _DEFAULT_CHUNK_SIZE_TOKENS = 500
@@ -51,10 +52,15 @@ _DEFAULT_RETENTION_ENABLE_AUTO_ARCHIVING = True
 def _new_external_id() -> str:
     return f"{_ID_PREFIX}{secrets.randbelow(1_000_000):06d}"
 
+
+def _new_upload_id() -> str:
+    return f"{_UPLOAD_ID_PREFIX}{secrets.randbelow(1_000_000):06d}"
+
 logger = logging.getLogger(__name__)
 
 _pool: asyncpg.Pool | None = None
 _TABLE: str = '"em".em_collections'  # set in init_store()
+_UPLOADS_TABLE: str = '"em".em_collection_uploads'  # set in init_store()
 
 
 def _validate_ident(name: str) -> str:
@@ -116,6 +122,37 @@ ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_enable_au
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS parent_collection_id      TEXT;
 CREATE UNIQUE INDEX IF NOT EXISTS em_collections_external_id_uq
     ON {schema}.em_collections (external_id);
+"""
+
+_UPLOADS_SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS {schema}.em_collection_uploads (
+    id                           TEXT PRIMARY KEY,
+    collection_name              TEXT NOT NULL,
+    files                        JSONB NOT NULL DEFAULT '[]'::jsonb,
+    document_description         TEXT NOT NULL DEFAULT '',
+    metadata_tags                JSONB NOT NULL DEFAULT '[]'::jsonb,
+    language                     TEXT,
+    content_type                 TEXT,
+    source_system                TEXT,
+    document_permission          TEXT NOT NULL DEFAULT 'private',
+    domain                       TEXT,
+    client                       TEXT,
+    regulation                   TEXT,
+    product_version              TEXT,
+    confidentiality              TEXT,
+    chunking_strategy_override   TEXT,
+    llm_ocr_override             BOOLEAN,
+    skip_image_url_vectorisation BOOLEAN NOT NULL DEFAULT FALSE,
+    apply_pii_scrubbing          BOOLEAN NOT NULL DEFAULT FALSE,
+    share_to                     JSONB NOT NULL DEFAULT '[]'::jsonb,
+    upload_source                TEXT,
+    source_preset                TEXT,
+    amends_existing              BOOLEAN NOT NULL DEFAULT FALSE,
+    upload_status                TEXT NOT NULL DEFAULT 'pending',
+    upstream_result              JSONB,
+    created_at                   TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at                   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
 """
 
 _SELECT_COLS = (
@@ -231,12 +268,13 @@ def _safe_dsn(dsn: str) -> str:
 
 async def init_store() -> None:
     """Create the asyncpg pool and ensure the schema. Idempotent."""
-    global _pool, _TABLE
+    global _pool, _TABLE, _UPLOADS_TABLE
     if _pool is not None:
         return
     dsn = settings.local_db_dsn
     schema = _validate_ident(settings.local_db_schema)
     _TABLE = f'"{schema}".em_collections'
+    _UPLOADS_TABLE = f'"{schema}".em_collection_uploads'
     logger.info(
         "connecting local metadata store \u2014 %s schema=%s", _safe_dsn(dsn), schema
     )
@@ -248,6 +286,7 @@ async def init_store() -> None:
     )
     async with _pool.acquire() as conn:
         await conn.execute(_SCHEMA_SQL.format(schema=f'"{schema}"'))
+        await conn.execute(_UPLOADS_SCHEMA_SQL.format(schema=f'"{schema}"'))
         # Backfill external_id for any legacy rows (pre-id schema).
         legacy = await conn.fetch(
             f"SELECT name FROM {_TABLE} WHERE external_id IS NULL"
@@ -472,3 +511,173 @@ async def set_cognify_status(
     sql = f"UPDATE {_TABLE} SET {', '.join(sets)} WHERE name = $3"
     async with pool.acquire() as conn:
         await conn.execute(sql, status, error, name)
+
+
+# ── Upload records ─────────────────────────────────────────────────────
+
+_UPLOAD_SELECT_COLS = (
+    "id, collection_name, files, document_description, metadata_tags,"
+    " language, content_type, source_system, document_permission,"
+    " domain, client, regulation, product_version, confidentiality,"
+    " chunking_strategy_override, llm_ocr_override,"
+    " skip_image_url_vectorisation, apply_pii_scrubbing,"
+    " share_to, upload_source, source_preset, amends_existing,"
+    " upload_status, upstream_result, created_at, updated_at"
+)
+
+
+def _upload_row_to_dict(row: asyncpg.Record) -> dict[str, Any]:
+    d = dict(row)
+    for k in ("files", "metadata_tags", "share_to"):
+        v = d.get(k)
+        if isinstance(v, str):
+            try:
+                d[k] = json.loads(v)
+            except ValueError:
+                d[k] = []
+        elif v is None:
+            d[k] = []
+    if isinstance(d.get("upstream_result"), str):
+        try:
+            d["upstream_result"] = json.loads(d["upstream_result"])
+        except ValueError:
+            pass
+    d["created_at"] = _utc_iso(d.get("created_at"))
+    d["updated_at"] = _utc_iso(d.get("updated_at"))
+    return d
+
+
+async def create_upload_record(collection_name: str, data: dict[str, Any]) -> dict[str, Any]:
+    pool = _get_pool()
+    async with pool.acquire() as conn:
+        for _ in range(_ID_MAX_RETRIES):
+            new_id = _new_upload_id()
+            try:
+                row = await conn.fetchrow(
+                    f"""
+                    INSERT INTO {_UPLOADS_TABLE} (
+                        id, collection_name, files,
+                        document_description, metadata_tags,
+                        language, content_type, source_system, document_permission,
+                        domain, client, regulation, product_version, confidentiality,
+                        chunking_strategy_override, llm_ocr_override,
+                        skip_image_url_vectorisation, apply_pii_scrubbing,
+                        share_to, upload_source, source_preset, amends_existing,
+                        upload_status
+                    ) VALUES (
+                        $1, $2, $3::jsonb,
+                        $4, $5::jsonb,
+                        $6, $7, $8, $9,
+                        $10, $11, $12, $13, $14,
+                        $15, $16,
+                        $17, $18,
+                        $19::jsonb, $20, $21, $22,
+                        $23
+                    )
+                    RETURNING {_UPLOAD_SELECT_COLS}
+                    """,
+                    new_id, collection_name,
+                    json.dumps(data.get("files") or []),
+                    data.get("document_description") or "",
+                    json.dumps(data.get("metadata_tags") or []),
+                    data.get("language"),
+                    data.get("content_type"),
+                    data.get("source_system"),
+                    data.get("document_permission") or "private",
+                    data.get("domain"),
+                    data.get("client"),
+                    data.get("regulation"),
+                    data.get("product_version"),
+                    data.get("confidentiality"),
+                    data.get("chunking_strategy_override"),
+                    data.get("llm_ocr_override"),
+                    bool(data.get("skip_image_url_vectorisation", False)),
+                    bool(data.get("apply_pii_scrubbing", False)),
+                    json.dumps(data.get("share_to") or []),
+                    data.get("upload_source"),
+                    data.get("source_preset"),
+                    bool(data.get("amends_existing", False)),
+                    "pending",
+                )
+                return _upload_row_to_dict(row)
+            except asyncpg.UniqueViolationError:
+                continue
+    raise RuntimeError("could not allocate a unique EM-UP-XXXXXX id after retries")
+
+
+async def update_upload_status(
+    upload_id: str,
+    status: str,
+    upstream_result: Any = None,
+) -> None:
+    pool = _get_pool()
+    async with pool.acquire() as conn:
+        await conn.execute(
+            f"""
+            UPDATE {_UPLOADS_TABLE}
+            SET upload_status = $1, upstream_result = $2::jsonb, updated_at = now()
+            WHERE id = $3
+            """,
+            status,
+            json.dumps(upstream_result) if upstream_result is not None else None,
+            upload_id,
+        )
+
+
+async def update_upload_metadata(upload_id: str, patch: dict[str, Any]) -> dict[str, Any] | None:
+    """Patch mutable metadata columns of an upload record."""
+    pool = _get_pool()
+    _EDITABLE = (
+        "document_description", "metadata_tags", "language", "content_type",
+        "source_system", "document_permission", "domain", "client", "regulation",
+        "product_version", "confidentiality", "chunking_strategy_override",
+        "llm_ocr_override", "skip_image_url_vectorisation", "apply_pii_scrubbing",
+        "upload_source", "source_preset", "amends_existing",
+    )
+    _JSONB = {"metadata_tags", "share_to"}
+    fields: list[str] = []
+    values: list[Any] = []
+    for k in _EDITABLE:
+        if k not in patch:
+            continue
+        if k in _JSONB:
+            fields.append(f"{k} = ${len(values) + 1}::jsonb")
+            values.append(json.dumps(patch[k] if patch[k] is not None else []))
+        else:
+            fields.append(f"{k} = ${len(values) + 1}")
+            values.append(patch[k])
+    if "share_to" in patch:
+        fields.append(f"share_to = ${len(values) + 1}::jsonb")
+        values.append(json.dumps(patch["share_to"] if patch["share_to"] is not None else []))
+    if not fields:
+        return await get_upload_record(upload_id)
+    fields.append("updated_at = now()")
+    values.append(upload_id)
+    sql = (
+        f"UPDATE {_UPLOADS_TABLE} SET {', '.join(fields)} WHERE id = ${len(values)}"
+        f" RETURNING {_UPLOAD_SELECT_COLS}"
+    )
+    async with pool.acquire() as conn:
+        row = await conn.fetchrow(sql, *values)
+    return _upload_row_to_dict(row) if row else None
+
+
+async def get_upload_record(upload_id: str) -> dict[str, Any] | None:
+    pool = _get_pool()
+    async with pool.acquire() as conn:
+        row = await conn.fetchrow(
+            f"SELECT {_UPLOAD_SELECT_COLS} FROM {_UPLOADS_TABLE} WHERE id = $1",
+            upload_id,
+        )
+    return _upload_row_to_dict(row) if row else None
+
+
+async def list_uploads_for_collection(collection_name: str) -> list[dict[str, Any]]:
+    pool = _get_pool()
+    async with pool.acquire() as conn:
+        rows = await conn.fetch(
+            f"SELECT {_UPLOAD_SELECT_COLS} FROM {_UPLOADS_TABLE}"
+            f" WHERE collection_name = $1 ORDER BY created_at DESC",
+            collection_name,
+        )
+    return [_upload_row_to_dict(r) for r in rows]

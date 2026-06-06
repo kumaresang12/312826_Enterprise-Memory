@@ -876,6 +876,174 @@
       color: var(--muted); font-size: 13px;
       pointer-events: none;
     }
+
+    /* ── Upload-knowledge wizard modal ──────────────────── */
+    #upload-modal-backdrop {
+      position: fixed; inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center; justify-content: center;
+      z-index: 1200;
+    }
+    #upload-modal-backdrop.open { display: flex; }
+    #upload-modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      box-shadow: var(--shadow);
+      width: 860px; max-width: 96vw;
+      max-height: 90vh;
+      display: flex; flex-direction: column;
+      overflow: hidden;
+    }
+    #upload-modal .um-header {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 22px 14px;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    #upload-modal .um-header h2 { font-size: 15px; font-weight: 600; }
+    #upload-modal .um-header .um-close {
+      background: transparent; border: 0; color: var(--muted);
+      font-size: 20px; cursor: pointer; line-height: 1;
+    }
+    #upload-modal .um-close:hover { color: var(--text); }
+    #upload-modal .um-body {
+      display: flex; flex: 1; overflow: hidden;
+    }
+    /* Wizard sidebar */
+    #upload-modal .um-steps {
+      width: 180px; flex-shrink: 0;
+      border-right: 1px solid var(--border);
+      padding: 18px 0;
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .um-step-item {
+      display: flex; align-items: center; gap: 10px;
+      padding: 9px 16px;
+      font-size: 12px; color: var(--muted);
+      cursor: pointer;
+      border-left: 2px solid transparent;
+    }
+    .um-step-item.active {
+      color: var(--accent);
+      border-left-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .um-step-item .um-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--border-strong); flex-shrink: 0;
+    }
+    .um-step-item.active .um-dot { background: var(--accent); }
+    .um-step-item.done .um-dot { background: var(--success); }
+    .um-step-item.done { color: var(--muted); }
+    /* Wizard content pane */
+    #upload-modal .um-pane {
+      flex: 1; overflow-y: auto;
+      padding: 22px 28px;
+    }
+    .um-section { display: none; }
+    .um-section.active { display: block; }
+    .um-section h3 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+    .um-section .um-sub { font-size: 12px; color: var(--muted); margin-bottom: 18px; }
+    .um-field { margin-bottom: 16px; }
+    .um-field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
+    .um-field input[type="text"],
+    .um-field input[type="number"],
+    .um-field textarea,
+    .um-field select {
+      width: 100%; padding: 8px 10px;
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 6px;
+      font-size: 13px; font-family: inherit;
+    }
+    .um-field textarea { min-height: 72px; resize: vertical; }
+    .um-field input:focus, .um-field textarea:focus, .um-field select:focus {
+      outline: none; border-color: var(--accent);
+    }
+    .um-field .um-hint { font-size: 11px; color: var(--muted-2); margin-top: 4px; }
+    .um-divider { font-size: 11px; font-weight: 600; letter-spacing: .1em;
+      color: var(--muted-2); margin: 18px 0 12px; }
+    .um-switch-row { display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .um-switch-row:last-child { border-bottom: 0; }
+    .um-switch-row .um-sw-label { font-size: 13px; }
+    .um-switch-row .um-sw-hint { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .um-switch-row input[type="checkbox"] { width: 16px; height: 16px; flex-shrink: 0; }
+    /* Drop zone */
+    #um-dropzone {
+      border: 2px dashed var(--border-strong);
+      border-radius: 10px;
+      padding: 36px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color .15s;
+      margin-bottom: 14px;
+    }
+    #um-dropzone:hover, #um-dropzone.drag-over { border-color: var(--accent); }
+    #um-dropzone .dz-icon { font-size: 28px; margin-bottom: 8px; }
+    #um-dropzone .dz-label { font-size: 13px; color: var(--muted); }
+    #um-dropzone .dz-hint { font-size: 11px; color: var(--muted-2); margin-top: 4px; }
+    #um-file-list { margin-bottom: 6px; }
+    .um-file-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 7px 10px; border-radius: 6px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 12px; margin-bottom: 6px;
+    }
+    .um-file-item .um-file-rm {
+      background: transparent; border: 0; color: var(--muted);
+      cursor: pointer; font-size: 14px;
+    }
+    .um-file-item .um-file-rm:hover { color: var(--danger); }
+    /* Footer */
+    #upload-modal .um-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 22px;
+      border-top: 1px solid var(--border);
+      flex-shrink: 0;
+      gap: 10px;
+    }
+    #upload-modal .um-footer .um-nav { display: flex; gap: 8px; }
+
+    /* ── Uploaded documents table ────────────────────── */
+    #uploads-section {
+      margin-top: 18px;
+    }
+    #uploads-section h4 {
+      font-size: 13px; font-weight: 600;
+      margin-bottom: 10px; color: var(--text);
+      display: flex; align-items: center; gap: 8px;
+    }
+    #uploads-section h4 .up-count {
+      font-size: 11px; font-weight: 400;
+      color: var(--muted); background: var(--surface-2);
+      border: 1px solid var(--border); border-radius: 10px;
+      padding: 1px 7px;
+    }
+    .uploads-table {
+      width: 100%; border-collapse: collapse; font-size: 12px;
+    }
+    .uploads-table th {
+      text-align: left; padding: 6px 10px;
+      color: var(--muted); font-weight: 500;
+      border-bottom: 1px solid var(--border);
+    }
+    .uploads-table td {
+      padding: 8px 10px; border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    .uploads-table tr:last-child td { border-bottom: 0; }
+    .uploads-table tr:hover td { background: var(--surface-2); }
+    .up-status {
+      display: inline-block; padding: 2px 7px;
+      border-radius: 10px; font-size: 10px; font-weight: 600;
+    }
+    .up-status.completed { background: rgba(52,211,153,.15); color: var(--success); }
+    .up-status.pending   { background: rgba(251,191,36,.15);  color: var(--warn); }
+    .up-status.failed    { background: rgba(248,113,113,.15); color: var(--danger); }
+    .uploads-empty { font-size: 12px; color: var(--muted); padding: 10px 0; }
   </style>
 </head>
 <body>
@@ -894,6 +1062,222 @@
     <span id="upstream-status"><span class="dot"></span><span class="text">checking…</span></span>
   </div>
   <div id="busy-overlay"><div class="box"><div class="ring"></div><span id="busy-msg">Working…</span></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════
+       UPLOAD KNOWLEDGE WIZARD MODAL
+       ═══════════════════════════════════════════════════════════════ -->
+  <div id="upload-modal-backdrop">
+    <div id="upload-modal">
+      <div class="um-header">
+        <h2>Add knowledge — <span id="um-coll-name"></span></h2>
+        <button class="um-close" id="um-close-btn" title="Close">✕</button>
+      </div>
+      <div class="um-body">
+        <!-- Step sidebar -->
+        <div class="um-steps">
+          <div class="um-step-item active" data-step="0"><span class="um-dot"></span>Knowledge source</div>
+          <div class="um-step-item"        data-step="1"><span class="um-dot"></span>Metadata</div>
+          <div class="um-step-item"        data-step="2"><span class="um-dot"></span>Processing overrides</div>
+          <div class="um-step-item"        data-step="3"><span class="um-dot"></span>Access control</div>
+          <div class="um-step-item"        data-step="4"><span class="um-dot"></span>Source tagging</div>
+          <div class="um-step-item"        data-step="5"><span class="um-dot"></span>Versioning</div>
+        </div>
+
+        <!-- Content pane -->
+        <div class="um-pane">
+
+          <!-- Step 0: Knowledge source -->
+          <div class="um-section active" data-step="0">
+            <h3>Knowledge source</h3>
+            <div class="um-sub">Upload content, or pull from existing sources</div>
+            <div id="um-dropzone">
+              <div class="dz-icon">⬆</div>
+              <div class="dz-label">Drop files or click to browse</div>
+              <div class="dz-hint">Supported: PDF, DOCX, DOC, PPTX, PPT, XLSX, XLS, TXT, CSV, MD, HTML, JPEG, JPG, PNG, GIF, ZIP · Max 10 files · 100 MB each</div>
+            </div>
+            <input type="file" id="um-file-input" multiple style="display:none" />
+            <div id="um-file-list"></div>
+          </div>
+
+          <!-- Step 1: Metadata -->
+          <div class="um-section" data-step="1">
+            <h3>Metadata</h3>
+            <div class="um-sub">Attach descriptive metadata shared by all uploaded files</div>
+
+            <div class="um-field">
+              <label>Document description</label>
+              <textarea id="um-doc-description" placeholder="Brief summary of what this document contains"></textarea>
+            </div>
+            <div class="um-field">
+              <label>Metadata tags</label>
+              <input id="um-metadata-tags" type="text" placeholder="Type a tag and press comma…" />
+              <div class="um-hint">Separate tags with commas</div>
+            </div>
+
+            <div class="um-divider">SYSTEM-DEFINED FIELDS</div>
+
+            <div class="um-field">
+              <label>Language</label>
+              <input id="um-language" type="text" placeholder="Enter language…" />
+              <div class="um-hint">Scopes retrieval to language-matched chunks</div>
+            </div>
+            <div class="um-field">
+              <label>Content Type</label>
+              <input id="um-content-type" type="text" placeholder="Enter content type…" />
+              <div class="um-hint">Lets parsers filter by document type</div>
+            </div>
+            <div class="um-field">
+              <label>Source System</label>
+              <input id="um-source-system" type="text" placeholder="Enter source system…" />
+              <div class="um-hint">Preserves provenance; auto-populated by connectors</div>
+            </div>
+            <div class="um-field">
+              <label>Document Permission</label>
+              <select id="um-document-permission">
+                <option value="private">Private to collection (default)</option>
+                <option value="public">Public</option>
+              </select>
+              <div class="um-hint">Document-level visibility within parent-child indexes</div>
+            </div>
+
+            <div class="um-divider">TENANT-DEFINED FIELDS</div>
+
+            <div class="um-field">
+              <label>Domain</label>
+              <input id="um-domain" type="text" placeholder="Enter domain…" />
+              <div class="um-hint">Scopes retrieval to a business domain; strengthens Intelligent Index matching alongside the description</div>
+            </div>
+            <div class="um-field">
+              <label>Client</label>
+              <input id="um-client" type="text" placeholder="Enter client…" />
+              <div class="um-hint">Scopes documents to a client engagement</div>
+            </div>
+            <div class="um-field">
+              <label>Regulation</label>
+              <input id="um-regulation" type="text" placeholder="Enter regulation…" />
+              <div class="um-hint">Tags against a regulatory framework; enables compliance-scoped search</div>
+            </div>
+            <div class="um-field">
+              <label>Product Version</label>
+              <input id="um-product-version" type="text" placeholder="Enter product version…" />
+              <div class="um-hint">Scopes to a specific product version; prevents mixing incompatible documentation</div>
+            </div>
+            <div class="um-field">
+              <label>Confidentiality</label>
+              <input id="um-confidentiality" type="text" placeholder="Enter confidentiality…" />
+              <div class="um-hint">Data classification label; enables confidentiality-scoped search and audit filtering</div>
+            </div>
+          </div>
+
+          <!-- Step 2: Processing overrides -->
+          <div class="um-section" data-step="2">
+            <h3>Processing overrides</h3>
+            <div class="um-sub">Override the collection-level processing defaults for this upload</div>
+
+            <div class="um-field">
+              <label>Chunking strategy</label>
+              <select id="um-chunking-strategy">
+                <option value="">Inherit from collection</option>
+                <option value="token_based">Token-based (default)</option>
+                <option value="section_based">Section-based</option>
+              </select>
+              <div class="um-hint">Required for section-based retrieval. Supports .docx, .pptx, .pdf</div>
+            </div>
+
+            <div class="um-field">
+              <label>LLM OCR</label>
+              <select id="um-llm-ocr">
+                <option value="">Inherit instance setting</option>
+                <option value="true">Enabled</option>
+                <option value="false">Disabled</option>
+              </select>
+              <div class="um-hint">Applies to .pdf, .pptx, .docx, .png, .md. Ignored if globally enabled.</div>
+            </div>
+
+            <div class="um-switch-row">
+              <div>
+                <div class="um-sw-label">Skip image-URL vectorisation</div>
+                <div class="um-sw-hint">Off — embedded image URLs are extracted and vectorised. On — vectorisation is skipped.</div>
+              </div>
+              <input type="checkbox" id="um-skip-image-url" />
+            </div>
+
+            <div class="um-switch-row">
+              <div>
+                <div class="um-sw-label">Apply PII scrubbing</div>
+                <div class="um-sw-hint">Masks sensitive data via configured regex patterns. Original file will not be stored.</div>
+              </div>
+              <input type="checkbox" id="um-pii-scrubbing" />
+            </div>
+          </div>
+
+          <!-- Step 3: Access control -->
+          <div class="um-section" data-step="3">
+            <h3>Access control</h3>
+
+            <div class="um-field">
+              <label>Document permission</label>
+              <select id="um-access-permission">
+                <option value="private">Private to collection (default)</option>
+                <option value="public">Public</option>
+              </select>
+            </div>
+
+            <div class="um-field">
+              <label>Share to</label>
+              <input id="um-share-to" type="text" placeholder="Pick collections… (comma-separated IDs)" />
+              <div class="um-hint">Single-level only — sharing does not propagate. Requires permission set to Public.</div>
+            </div>
+          </div>
+
+          <!-- Step 4: Source tagging -->
+          <div class="um-section" data-step="4">
+            <h3>Source / use-case tagging</h3>
+
+            <div class="um-field">
+              <label>Source or use-case identifier</label>
+              <input id="um-upload-source" type="text" placeholder="e.g. SharePoint, Local, project name" />
+              <div class="um-hint">Shown under the "Upload Source" column on the collection list.</div>
+            </div>
+
+            <div class="um-field">
+              <label>Or pick a preset</label>
+              <select id="um-source-preset">
+                <option value="">Select a preset…</option>
+                <option value="SharePoint">SharePoint</option>
+                <option value="Local">Local</option>
+                <option value="Confluence">Confluence</option>
+                <option value="Drive">Drive</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Step 5: Versioning -->
+          <div class="um-section" data-step="5">
+            <h3>Versioning (document amendment)</h3>
+
+            <div class="um-switch-row">
+              <div>
+                <div class="um-sw-label">This upload amends an existing item</div>
+                <div class="um-sw-hint">Maps the file to an existing item in this collection to create a new version. The referenced item must exist in the same collection, tenant, and classification context.</div>
+              </div>
+              <input type="checkbox" id="um-amends-existing" />
+            </div>
+          </div>
+
+        </div><!-- /um-pane -->
+      </div><!-- /um-body -->
+
+      <div class="um-footer">
+        <span id="um-footer-status" style="font-size:12px; color:var(--muted);"></span>
+        <div class="um-nav">
+          <button class="btn" id="um-btn-back" style="display:none">← Back</button>
+          <button class="btn" id="um-btn-next">Next →</button>
+          <button class="btn primary" id="um-btn-upload" style="display:none">⬆ Upload</button>
+        </div>
+      </div>
+    </div>
   </div>
 
   <!-- ═══════════════════════════════════════════════════════════════
@@ -1105,7 +1489,6 @@
           <div class="form-section">
             <h3>Data &amp; processing</h3>
             <div class="actions-bar">
-              <input type="file" id="f-upload" multiple style="display:none" />
               <button class="btn" id="btn-upload">⬆ Upload files</button>
               <button class="btn" id="btn-cognify">⚙ Cognify (build graph)</button>
               <button class="btn" id="btn-view-graph">⊕ View Knowledge Graph</button>
@@ -1113,6 +1496,14 @@
               <button class="btn danger" id="btn-delete">Delete</button>
             </div>
             <div id="action-status" style="font-size: 12px; color: var(--muted);"></div>
+
+            <!-- Uploaded documents list -->
+            <div id="uploads-section" style="display:none;">
+              <h4>Uploaded documents <span class="up-count" id="up-count">0</span></h4>
+              <div id="uploads-table-wrap">
+                <p class="uploads-empty" id="uploads-empty">No documents uploaded yet.</p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1927,34 +2318,359 @@ function selectCollection(id) {
   } else if (c.cognify_status === "failed") {
     $("action-status").textContent = "Previous cognify failed: " + (c.cognify_error || "unknown");
   }
+  loadUploads(c.id);
 }
 
-// File upload
-$("btn-upload").addEventListener("click", () => $("f-upload").click());
-$("f-upload").addEventListener("change", async (e) => {
-  if (!currentCollection || !e.target.files.length) return;
-  const fd = new FormData();
-  for (const f of e.target.files) fd.append("files", f);
-  const n = e.target.files.length;
-  $("action-status").textContent = `Uploading ${n} file(s)…`;
-  $("btn-upload").disabled = true;
-  busyOn(`Uploading ${n} file(s) to upstream…`);
+// ── Uploaded documents list ───────────────────────────────────────────
+async function loadUploads(collectionId) {
+  const section = $("uploads-section");
+  const wrap    = $("uploads-table-wrap");
+  const counter = $("up-count");
+  section.style.display = "";
   try {
-    const r = await api(`/api/v1/collections/${encodeURIComponent(currentCollection.id)}/files`, {
-      method: "POST",
-      body: fd,
+    const rows = await api(`/api/v1/collections/${encodeURIComponent(collectionId)}/uploads`);
+    counter.textContent = rows.length;
+    wrap.innerHTML = "";
+    if (!rows.length) {
+      wrap.innerHTML = '<p class="uploads-empty">No documents uploaded yet.</p>';
+      return;
+    }
+    const tbl = document.createElement("table");
+    tbl.className = "uploads-table";
+    tbl.innerHTML = `<thead><tr>
+      <th>Upload ID</th><th>Files</th><th>Description</th>
+      <th>Domain</th><th>Confidentiality</th><th>Status</th><th>Uploaded</th><th></th>
+    </tr></thead>`;
+    const tbody = document.createElement("tbody");
+    rows.forEach(r => {
+      const tr = document.createElement("tr");
+      const filesLabel = (r.files || []).map(f => f.filename).join(", ") || "—";
+      const dateLabel  = r.created_at ? r.created_at.replace("T", " ").slice(0, 16) : "—";
+      const statusCls  = r.upload_status === "completed" ? "completed"
+                       : r.upload_status === "failed"    ? "failed" : "pending";
+      tr.innerHTML = `
+        <td style="font-family:monospace;font-size:11px">${r.id}</td>
+        <td title="${filesLabel}">${(r.files||[]).length} file(s)</td>
+        <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+            title="${r.document_description || ''}">${r.document_description || '—'}</td>
+        <td>${r.domain || '—'}</td>
+        <td>${r.confidentiality || '—'}</td>
+        <td><span class="up-status ${statusCls}">${r.upload_status}</span></td>
+        <td style="white-space:nowrap">${dateLabel}</td>
+        <td><button class="btn" style="padding:3px 10px;font-size:11px"
+            data-upload-id="${r.id}">View / Edit</button></td>
+      `;
+      tbody.appendChild(tr);
     });
-    toast(`Uploaded ${r.uploaded} file(s)`, "success");
-    $("action-status").textContent = `Uploaded ${r.uploaded} file(s). Run Cognify to build the graph.`;
-    e.target.value = "";
-    await loadCollections();
-  } catch (err) {
-    toast("Upload failed: " + err.message, "error");
-    $("action-status").textContent = "Upload failed: " + err.message;
-  } finally {
-    $("btn-upload").disabled = false;
-    busyOff();
+    tbl.appendChild(tbody);
+    wrap.appendChild(tbl);
+    wrap.querySelectorAll("[data-upload-id]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const rec = rows.find(r => r.id === btn.dataset.uploadId);
+        if (rec) window._openEditUploadModal(rec, collectionId);
+      });
+    });
+  } catch (e) {
+    wrap.innerHTML = `<p class="uploads-empty" style="color:var(--danger)">Could not load uploads: ${e.message}</p>`;
   }
+}
+
+// ── Upload-knowledge wizard ───────────────────────────────────────────
+(function () {
+  const STEPS = 6;
+  let umStep = 0;
+  let umFiles = [];
+  let editMode = false;
+  let editUploadId = null;
+  let editCollectionId = null;
+
+  const backdrop  = $("upload-modal-backdrop");
+  const stepItems = backdrop.querySelectorAll(".um-step-item");
+  const sections  = backdrop.querySelectorAll(".um-section");
+  const btnBack   = $("um-btn-back");
+  const btnNext   = $("um-btn-next");
+  const btnUpload = $("um-btn-upload");
+  const footerStatus = $("um-footer-status");
+
+  function clearFields() {
+    $("um-doc-description").value    = "";
+    $("um-metadata-tags").value      = "";
+    $("um-language").value           = "";
+    $("um-content-type").value       = "";
+    $("um-source-system").value      = "";
+    $("um-document-permission").value = "private";
+    $("um-domain").value             = "";
+    $("um-client").value             = "";
+    $("um-regulation").value         = "";
+    $("um-product-version").value    = "";
+    $("um-confidentiality").value    = "";
+    $("um-chunking-strategy").value  = "";
+    $("um-llm-ocr").value            = "";
+    $("um-skip-image-url").checked   = false;
+    $("um-pii-scrubbing").checked    = false;
+    $("um-share-to").value           = "";
+    $("um-upload-source").value      = "";
+    $("um-source-preset").value      = "";
+    $("um-amends-existing").checked  = false;
+  }
+
+  function fillFields(r) {
+    $("um-doc-description").value     = r.document_description || "";
+    $("um-metadata-tags").value       = (r.metadata_tags || []).join(", ");
+    $("um-language").value            = r.language || "";
+    $("um-content-type").value        = r.content_type || "";
+    $("um-source-system").value       = r.source_system || "";
+    $("um-document-permission").value = r.document_permission || "private";
+    $("um-domain").value              = r.domain || "";
+    $("um-client").value              = r.client || "";
+    $("um-regulation").value          = r.regulation || "";
+    $("um-product-version").value     = r.product_version || "";
+    $("um-confidentiality").value     = r.confidentiality || "";
+    $("um-chunking-strategy").value   = r.chunking_strategy_override || "";
+    $("um-llm-ocr").value             = r.llm_ocr_override === null || r.llm_ocr_override === undefined ? "" : String(r.llm_ocr_override);
+    $("um-skip-image-url").checked    = !!r.skip_image_url_vectorisation;
+    $("um-pii-scrubbing").checked     = !!r.apply_pii_scrubbing;
+    $("um-share-to").value            = (r.share_to || []).join(", ");
+    $("um-upload-source").value       = r.upload_source || "";
+    $("um-source-preset").value       = r.source_preset || "";
+    $("um-amends-existing").checked   = !!r.amends_existing;
+  }
+
+  function openModal(collection) {
+    editMode = false;
+    editUploadId = null;
+    editCollectionId = null;
+    $("um-coll-name").textContent = collection.name || collection.id;
+    umStep = 0;
+    umFiles = [];
+    clearFields();
+    renderFileList();
+    // Show drop-zone in create mode
+    $("um-dropzone").style.display = "";
+    $("um-file-input").style.display = "";
+    $("um-file-list").style.display = "";
+    btnUpload.textContent = "⬆ Upload";
+    renderStep();
+    backdrop.classList.add("open");
+  }
+
+  function openEditModal(uploadRec, collectionId) {
+    editMode = true;
+    editUploadId = uploadRec.id;
+    editCollectionId = collectionId;
+    $("um-coll-name").textContent = uploadRec.collection || uploadRec.id;
+    umStep = 1;   // skip file-source step in edit mode
+    umFiles = [];
+
+    // Replace drop-zone with a read-only file list
+    $("um-dropzone").style.display  = "none";
+    $("um-file-input").style.display = "none";
+    const fileList = $("um-file-list");
+    fileList.style.display = "";
+    fileList.innerHTML = "";
+    (uploadRec.files || []).forEach(f => {
+      const row = document.createElement("div");
+      row.className = "um-file-item";
+      row.innerHTML = `<span>${f.filename} <span style="color:var(--muted-2)">(${(f.size/1024).toFixed(1)} KB)</span></span>
+        <span style="font-size:10px;color:var(--muted)">uploaded</span>`;
+      fileList.appendChild(row);
+    });
+    if (!(uploadRec.files||[]).length) {
+      fileList.innerHTML = '<div style="font-size:12px;color:var(--muted)">No file info recorded.</div>';
+    }
+
+    fillFields(uploadRec);
+    btnUpload.textContent = "💾 Save Changes";
+    renderStep();
+    backdrop.classList.add("open");
+  }
+
+  function closeModal() {
+    backdrop.classList.remove("open");
+    $("um-file-input").value = "";
+  }
+
+  function renderStep() {
+    stepItems.forEach((el, i) => {
+      el.classList.toggle("active", i === umStep);
+      // In edit mode, dim step 0 (Knowledge source) as non-navigable
+      el.style.opacity = (editMode && i === 0) ? "0.4" : "";
+      el.style.pointerEvents = (editMode && i === 0) ? "none" : "";
+    });
+    sections.forEach((el, i) => {
+      el.classList.toggle("active", i === umStep);
+    });
+    const firstStep = editMode ? 1 : 0;
+    btnBack.style.display   = umStep > firstStep ? "" : "none";
+    btnNext.style.display   = umStep < STEPS - 1 ? "" : "none";
+    btnUpload.style.display = umStep === STEPS - 1 ? "" : "none";
+    footerStatus.textContent = editMode
+      ? `Step ${umStep} of ${STEPS - 1} (editing)`
+      : `Step ${umStep + 1} of ${STEPS}`;
+  }
+
+  function renderFileList() {
+    const list = $("um-file-list");
+    list.innerHTML = "";
+    umFiles.forEach((f, i) => {
+      const row = document.createElement("div");
+      row.className = "um-file-item";
+      row.innerHTML = `<span>${f.name} <span style="color:var(--muted-2)">(${(f.size/1024).toFixed(1)} KB)</span></span><button class="um-file-rm" data-idx="${i}" title="Remove">✕</button>`;
+      list.appendChild(row);
+    });
+    list.querySelectorAll(".um-file-rm").forEach(btn => {
+      btn.addEventListener("click", () => {
+        umFiles.splice(parseInt(btn.dataset.idx), 1);
+        renderFileList();
+      });
+    });
+  }
+
+  function addFiles(fileList) {
+    for (const f of fileList) {
+      if (umFiles.length >= 10) { toast("Max 10 files per upload", "warn"); break; }
+      umFiles.push(f);
+    }
+    renderFileList();
+  }
+
+  // Drop zone
+  const dz = $("um-dropzone");
+  dz.addEventListener("click", () => { if (!editMode) $("um-file-input").click(); });
+  dz.addEventListener("dragover", e => { e.preventDefault(); if (!editMode) dz.classList.add("drag-over"); });
+  dz.addEventListener("dragleave", () => dz.classList.remove("drag-over"));
+  dz.addEventListener("drop", e => {
+    e.preventDefault(); dz.classList.remove("drag-over");
+    if (!editMode) addFiles(e.dataTransfer.files);
+  });
+  $("um-file-input").addEventListener("change", e => {
+    addFiles(e.target.files);
+    e.target.value = "";
+  });
+
+  // Step sidebar clicks
+  stepItems.forEach((el, i) => {
+    el.addEventListener("click", () => {
+      if (editMode && i === 0) return;
+      if (!editMode && i !== 0 && umFiles.length === 0) { toast("Add at least one file first", "warn"); return; }
+      umStep = i;
+      renderStep();
+    });
+  });
+
+  btnBack.addEventListener("click", () => {
+    const firstStep = editMode ? 1 : 0;
+    if (umStep > firstStep) { umStep--; renderStep(); }
+  });
+  btnNext.addEventListener("click", () => {
+    if (!editMode && umStep === 0 && umFiles.length === 0) { toast("Add at least one file first", "warn"); return; }
+    if (umStep < STEPS - 1) { umStep++; renderStep(); }
+  });
+
+  $("um-close-btn").addEventListener("click", closeModal);
+  backdrop.addEventListener("click", e => { if (e.target === backdrop) closeModal(); });
+
+  function collectMetadata() {
+    return {
+      document_description:         $("um-doc-description").value.trim(),
+      metadata_tags:                 ($("um-metadata-tags").value || "").split(",").map(t => t.trim()).filter(Boolean),
+      language:                      $("um-language").value.trim()        || null,
+      content_type:                  $("um-content-type").value.trim()    || null,
+      source_system:                 $("um-source-system").value.trim()   || null,
+      document_permission:           $("um-document-permission").value,
+      domain:                        $("um-domain").value.trim()          || null,
+      client:                        $("um-client").value.trim()          || null,
+      regulation:                    $("um-regulation").value.trim()      || null,
+      product_version:               $("um-product-version").value.trim() || null,
+      confidentiality:               $("um-confidentiality").value.trim() || null,
+      chunking_strategy_override:    $("um-chunking-strategy").value      || null,
+      llm_ocr_override:              $("um-llm-ocr").value === "" ? null : $("um-llm-ocr").value === "true",
+      skip_image_url_vectorisation:  $("um-skip-image-url").checked,
+      apply_pii_scrubbing:           $("um-pii-scrubbing").checked,
+      share_to:                      ($("um-share-to").value || "").split(",").map(s => s.trim()).filter(Boolean),
+      upload_source:                 $("um-upload-source").value.trim()   || null,
+      source_preset:                 $("um-source-preset").value          || null,
+      amends_existing:               $("um-amends-existing").checked,
+    };
+  }
+
+  btnUpload.addEventListener("click", async () => {
+    if (!currentCollection) return;
+
+    if (editMode) {
+      // PATCH existing upload record
+      const patch = collectMetadata();
+      closeModal();
+      busyOn("Saving metadata changes…");
+      try {
+        await api(
+          `/api/v1/collections/${encodeURIComponent(editCollectionId)}/uploads/${encodeURIComponent(editUploadId)}`,
+          { method: "PATCH", headers: {"Content-Type": "application/json"}, body: JSON.stringify(patch) }
+        );
+        toast("Upload metadata saved", "success");
+        await loadUploads(editCollectionId);
+      } catch (err) {
+        toast("Save failed: " + err.message, "error");
+      } finally {
+        busyOff();
+      }
+      return;
+    }
+
+    // New upload
+    if (umFiles.length === 0) { toast("Add at least one file first", "warn"); return; }
+    const meta = collectMetadata();
+    const fd = new FormData();
+    umFiles.forEach(f => fd.append("files", f));
+    fd.append("document_description",        meta.document_description);
+    fd.append("metadata_tags",               meta.metadata_tags.join(", "));
+    fd.append("language",                    meta.language        || "");
+    fd.append("content_type",                meta.content_type    || "");
+    fd.append("source_system",               meta.source_system   || "");
+    fd.append("document_permission",         meta.document_permission);
+    fd.append("domain",                      meta.domain          || "");
+    fd.append("client",                      meta.client          || "");
+    fd.append("regulation",                  meta.regulation      || "");
+    fd.append("product_version",             meta.product_version || "");
+    fd.append("confidentiality",             meta.confidentiality || "");
+    if (meta.chunking_strategy_override) fd.append("chunking_strategy_override", meta.chunking_strategy_override);
+    if (meta.llm_ocr_override !== null)  fd.append("llm_ocr_override", String(meta.llm_ocr_override));
+    fd.append("skip_image_url_vectorisation", meta.skip_image_url_vectorisation);
+    fd.append("apply_pii_scrubbing",          meta.apply_pii_scrubbing);
+    fd.append("share_to",                    meta.share_to.join(", "));
+    fd.append("upload_source",               meta.upload_source   || "");
+    fd.append("source_preset",               meta.source_preset   || "");
+    fd.append("amends_existing",             meta.amends_existing);
+
+    closeModal();
+    const n = umFiles.length;
+    $("action-status").textContent = `Uploading ${n} file(s)…`;
+    busyOn(`Uploading ${n} file(s) to upstream…`);
+    try {
+      const r = await api(`/api/v1/collections/${encodeURIComponent(currentCollection.id)}/files`, {
+        method: "POST",
+        body: fd,
+      });
+      toast(`Uploaded ${n} file(s)`, "success");
+      $("action-status").textContent = `Uploaded ${n} file(s) — upload id ${r.id}. Run Cognify to build the graph.`;
+      await loadCollections();
+      await loadUploads(currentCollection.id);
+    } catch (err) {
+      toast("Upload failed: " + err.message, "error");
+      $("action-status").textContent = "Upload failed: " + err.message;
+    } finally {
+      busyOff();
+    }
+  });
+
+  window._openUploadModal     = openModal;
+  window._openEditUploadModal = openEditModal;
+})();
+
+// btn-upload opens the wizard modal
+$("btn-upload").addEventListener("click", () => {
+  if (currentCollection) window._openUploadModal(currentCollection);
+  else toast("Select a collection first", "warn");
 });
 
 // Cognify — fire-and-poll. Backend returns 202 immediately and runs the

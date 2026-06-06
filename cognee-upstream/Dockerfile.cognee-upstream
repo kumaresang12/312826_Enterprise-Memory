@@ -1,0 +1,20 @@
+FROM python:3.12-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    curl \
+    libmagic1 \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN python -m pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir cognee python-dotenv pandas openpyxl xlrd pyxlsb
+
+COPY Cognee-Service/run_upstream_cognee.py /app/run_upstream_cognee.py
+
+EXPOSE 8091
+
+ENV PYTHONUNBUFFERED=1
+
+CMD ["python", "/app/run_upstream_cognee.py"]

@@ -99,6 +99,31 @@ def _load_upstream_env() -> Path:
     return cwd_env
 
 
+def _normalize_llm_env_secrets() -> None:
+    """Normalize LLM key env vars across docker and dotenv parsing variants."""
+    key_vars = (
+        "LITELLM_API_KEY",
+        "LLM_API_KEY",
+        "EMBEDDING_API_KEY",
+        "OPENAI_API_KEY",
+    )
+
+    for name in key_vars:
+        raw = os.environ.get(name)
+        if raw is None:
+            continue
+
+        value = raw.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
+            value = value[1:-1]
+        if "$$" in value:
+            value = value.replace("$$", "$")
+
+        if value != raw:
+            os.environ[name] = value
+            print(f"[run_upstream_cognee] normalized env var {name}")
+
+
 def _ensure_storage_directories() -> None:
     """Pre-create the storage roots cognee writes into.
 
@@ -648,7 +673,7 @@ def _apply_sqlite_concurrency_patch() -> None:
 
 
 def _apply_litellm_dimensions_patch() -> None:
-    """Wrap ``litellm.aembedding`` to drop the unsupported ``dimensions`` kwarg.
+    """Wrap ``litellm.aembedding`` to normalize unsupported embedding kwargs.
 
     Idempotent: re-applying is harmless because we attach a marker
     attribute and bail out if it's already present.
@@ -671,6 +696,43 @@ def _apply_litellm_dimensions_patch() -> None:
     async def _patched_aembedding(*args: Any, **kwargs: Any) -> Any:
         if "dimensions" in kwargs:
             kwargs.pop("dimensions", None)
+
+        model_name = str(kwargs.get("model") or "")
+
+        # LiteLLM proxy + Bedrock Cohere expects embedding_types as JSON array.
+        # Through OpenAI-compatible embedding calls, a scalar encoding_format
+        # can become scalar embedding_types and Bedrock rejects it. For this
+        # model route, force the OpenAI field into an array-like shape so the
+        # proxy maps it correctly.
+        if model_name == "openai/cohere.embed-multilingual-v3":
+            encoding_format = kwargs.get("encoding_format")
+            if isinstance(encoding_format, str):
+                normalized = encoding_format.strip()
+                kwargs["encoding_format"] = [normalized] if normalized else ["float"]
+            elif encoding_format is None:
+                kwargs["encoding_format"] = ["float"]
+
+            # Cohere embed-multilingual-v3 on Bedrock rejects texts > 2048 tokens.
+            # Approximate with 4 chars/token; truncate to stay safely under the limit.
+            _COHERE_MAX_CHARS = 2048 * 4
+            texts = kwargs.get("input")
+            if isinstance(texts, list):
+                kwargs["input"] = [t[:_COHERE_MAX_CHARS] if isinstance(t, str) else t for t in texts]
+            elif isinstance(texts, str):
+                kwargs["input"] = texts[:_COHERE_MAX_CHARS]
+
+        # Bedrock Cohere expects embedding_types as a JSON array.
+        # Some call paths provide a scalar string (e.g. "float"),
+        # which Bedrock rejects with:
+        #   Malformed input request: #/embedding_types expected JSONArray
+        embedding_types = kwargs.get("embedding_types")
+        if isinstance(embedding_types, str):
+            normalized = embedding_types.strip()
+            if normalized:
+                kwargs["embedding_types"] = [normalized]
+            else:
+                kwargs.pop("embedding_types", None)
+
         return await _original_aembedding(*args, **kwargs)
 
     _patched_aembedding._dim_strip_patched = True  # type: ignore[attr-defined]
@@ -682,99 +744,56 @@ def _apply_litellm_dimensions_patch() -> None:
     )
 
 
-def _apply_cohere_embedding_truncation_patch() -> None:
-    """Truncate Cohere embedding inputs so they never exceed the model limit.
+def _apply_litellm_bedrock_cohere_embedding_types_patch() -> None:
+    """Normalize Bedrock Cohere ``embedding_types`` to array form.
 
-    Why the patch?
-    ==============
+    LiteLLM's Bedrock Cohere transformer currently maps OpenAI
+    ``encoding_format`` straight to ``embedding_types`` as-is. If that
+    value is a scalar string (e.g. ``"float"``), Bedrock rejects the
+    request because it expects a JSON array for ``embedding_types``.
 
-    The embedding model is ``cohere.embed-multilingual-v3`` (fronted by a
-    LiteLLM proxy → Bedrock). Cohere embed caps each input text at ~512
-    tokens / ~2048 characters. Cognee's chunker and its generated
-    ``TextSummary`` nodes routinely exceed that (observed inputs of
-    3000+ chars), and Bedrock rejects the whole batch with **HTTP 422**.
+    This wraps the transformer's ``map_openai_params`` and coerces any
+    scalar ``embedding_types`` into a one-item list.
 
-    Critically, litellm surfaces that 422 as ``BadRequestError`` — NOT
-    ``ContextWindowExceededError`` — so cognee's built-in split-and-pool
-    fallback in ``LiteLLMEmbeddingEngine.embed_text`` (which only catches
-    ``ContextWindowExceededError``) never triggers. The call retries 7×
-    with backoff and then aborts the entire ``cognify`` pipeline. At
-    scale this manifests as a multi-hour "hang" (retry storm across many
-    oversize chunks) and the server eventually going unresponsive.
-
-    How the patch works
-    ===================
-
-    Wrap ``litellm.aembedding`` (chaining on top of the dimensions-strip
-    patch) so that, for any model whose name contains ``cohere``, we:
-
-      * Hard-truncate every input string to ``EMBED_MAX_INPUT_CHARS``
-        characters (default 2048) — a deterministic guarantee the
-        request stays within the documented Bedrock char limit.
-      * Also pass ``truncate="END"`` so Bedrock/Cohere truncates at the
-        real *token* boundary if 2048 chars still exceeds 512 tokens for
-        very dense text. Belt-and-suspenders.
-
-    Trade-off: content past the limit is not embedded, which can reduce
-    retrieval fidelity for very long chunks. That is an accepted POC
-    limitation (and itself a finding) — correctness/availability of the
-    pipeline takes priority over embedding the tail of oversize chunks.
-
-    Removing the patch in the future
-    ================================
-
-    The proper upstream fix is to size chunks to the embedding model's
-    max input (or have cognee map provider 422s to
-    ``ContextWindowExceededError`` so its split-and-pool path runs).
-    Once either lands, delete this function and its call in ``main()``.
+    Idempotent: marker attribute prevents double-application.
     """
     try:
-        import litellm  # type: ignore
+        from litellm.llms.bedrock.embed.cohere_transformation import (  # type: ignore
+            BedrockCohereEmbeddingConfig,
+        )
     except ImportError:
         print(
-            "[run_upstream_cognee] litellm not importable — skipping "
-            "cohere embedding truncation patch",
+            "[run_upstream_cognee] Bedrock Cohere transformer not importable — "
+            "skipping embedding_types patch",
             file=sys.stderr,
         )
         return
 
-    if getattr(litellm.aembedding, "_cohere_truncate_patched", False):
+    _original = BedrockCohereEmbeddingConfig.map_openai_params
+    if getattr(_original, "_embedding_types_list_patched", False):
         return
 
-    max_chars = int(os.getenv("EMBED_MAX_INPUT_CHARS", "2048"))
-    _original_aembedding = litellm.aembedding
+    def _patched_map_openai_params(
+        self: Any,
+        non_default_params: dict,
+        optional_params: dict,
+    ) -> dict:
+        mapped = _original(self, non_default_params, optional_params)
+        embedding_types = mapped.get("embedding_types")
+        if isinstance(embedding_types, str):
+            normalized = embedding_types.strip()
+            if normalized:
+                mapped["embedding_types"] = [normalized]
+            else:
+                mapped.pop("embedding_types", None)
+        return mapped
 
-    def _truncate_inputs(value: Any) -> Any:
-        if isinstance(value, str):
-            return value[:max_chars]
-        if isinstance(value, list):
-            return [
-                (item[:max_chars] if isinstance(item, str) else item)
-                for item in value
-            ]
-        return value
+    _patched_map_openai_params._embedding_types_list_patched = True  # type: ignore[attr-defined]
+    _patched_map_openai_params.__wrapped__ = _original  # type: ignore[attr-defined]
 
-    async def _patched_aembedding(*args: Any, **kwargs: Any) -> Any:
-        model = str(kwargs.get("model", ""))
-        if "cohere" in model.lower():
-            if "input" in kwargs:
-                kwargs["input"] = _truncate_inputs(kwargs["input"])
-            # Let the model truncate at the true token boundary too.
-            kwargs.setdefault("truncate", "END")
-        return await _original_aembedding(*args, **kwargs)
-
-    _patched_aembedding._cohere_truncate_patched = True  # type: ignore[attr-defined]
-    # Preserve the dimensions-strip marker so a re-run of that patch is
-    # still a no-op (the underlying call is already dimension-stripped).
-    _patched_aembedding._dim_strip_patched = getattr(  # type: ignore[attr-defined]
-        _original_aembedding, "_dim_strip_patched", False
-    )
-    _patched_aembedding.__wrapped__ = _original_aembedding  # type: ignore[attr-defined]
-
-    litellm.aembedding = _patched_aembedding
+    BedrockCohereEmbeddingConfig.map_openai_params = _patched_map_openai_params
     print(
-        f"[run_upstream_cognee] applied cohere embedding truncation patch "
-        f"(max_chars={max_chars}, truncate=END) on litellm.aembedding"
+        "[run_upstream_cognee] applied Bedrock Cohere embedding_types list patch"
     )
 
 
@@ -990,100 +1009,36 @@ def _force_unbuffered_stdout() -> None:
     os.environ.setdefault("PYTHONUNBUFFERED", "1")
 
 
-def _preload_libmagic() -> None:
-    """Short-circuit ``ctypes.util.find_library`` so ``python-magic`` does not hang.
+def _apply_structlog_plain_traceback_patch() -> None:
+    """Force plain traceback rendering to avoid Rich MemoryError spikes.
 
-    Why the patch?
-    ==============
+    Cognee configures ``structlog.dev.ConsoleRenderer`` for console logs.
+    With very large exception trees, Rich traceback rendering can raise
+    ``MemoryError`` while formatting, masking the real failure.
 
-    On Windows + Python 3.14, ``magic.loader.load_lib()`` calls
-    ``ctypes.util.find_library('magic')`` and four other prefix
-    variants. Each call shells out / scans ``%PATH%`` and is
-    pathologically slow (observed >180s wall time, effectively a hang)
-    on this combo, blocking the entire ``unstructured`` → ``cognee``
-    import chain right after the ``auth posture`` log line.
-
-    Crucially, ``magic/__init__.py`` calls ``loader.load_lib()`` at
-    module top level, so any monkey-patch of ``magic.loader.load_lib``
-    has to be installed *before* the first ``import magic`` runs —
-    and we can't safely ``import magic.loader`` ourselves because
-    that triggers ``magic/__init__.py`` (the very thing that hangs).
-
-    How the patch works
-    ===================
-
-    We intercept ``ctypes.util.find_library`` itself: when called with
-    any ``magic``-related name, return the absolute path to the
-    bundled ``libmagic.dll`` that ``python-magic-bin`` ships at
-    ``site-packages/magic/libmagic/libmagic.dll``. For every other
-    name we delegate to the original.
-
-    Result: when ``magic/__init__.py`` later runs and ``load_lib``
-    yields ``find_library('magic')`` as the first candidate, it gets
-    the absolute path immediately, ``ctypes.CDLL(...)`` succeeds, and
-    no other slow ``find_library`` calls run.
-
-    Idempotent: marker attribute on the patched function prevents
-    double-wrapping. No-op on non-Windows or when the bundled DLL is
-    absent (caller can fall back to the system libmagic or skip
-    unstructured loader entirely).
+    This patch sets ``exception_formatter`` to ``plain_traceback`` for all
+    new ``ConsoleRenderer`` instances created after patch application.
     """
-    if sys.platform not in ("win32", "cygwin"):
-        return
-
-    # Locate the bundled DLL without importing ``magic`` (that import
-    # is what hangs). ``python-magic-bin`` always lays it out at
-    # ``<site-packages>/magic/libmagic/libmagic.dll``.
-    import sysconfig  # noqa: WPS433
-
-    site_packages = sysconfig.get_paths().get("purelib")
-    if not site_packages:
-        return
-    bundled_dll = Path(site_packages) / "magic" / "libmagic" / "libmagic.dll"
-    if not bundled_dll.is_file():
-        print(
-            f"[run_upstream_cognee] libmagic bundled DLL not found at "
-            f"{bundled_dll} — skipping preload (python-magic may hang)",
-            file=sys.stderr,
-        )
-        return
-
-    # ``add_dll_directory`` ensures any sibling DLLs the magic library
-    # depends on (zlib, regex) are also resolvable when CDLL loads it.
     try:
-        os.add_dll_directory(str(bundled_dll.parent))  # type: ignore[attr-defined]
-    except (AttributeError, OSError):
-        pass
-
-    # libmagic needs its compiled definitions file. python-magic-bin ships
-    # ``magic.mgc`` next to the DLL; point libmagic at it explicitly so it
-    # doesn't fall back to default Unix paths that don't exist on Windows.
-    mgc_file = bundled_dll.parent / "magic.mgc"
-    if mgc_file.is_file():
-        os.environ.setdefault("MAGIC", str(mgc_file))
-
-    import ctypes.util as _ctypes_util  # noqa: WPS433
-
-    if getattr(_ctypes_util.find_library, "_libmagic_shortcut", False):
+        import structlog.dev as _structlog_dev  # type: ignore[import-not-found]
+    except ImportError:
         return
 
-    _original_find_library = _ctypes_util.find_library
-    _magic_names = {
-        "magic", "libmagic", "magic1", "libmagic-1",
-        "cygmagic-1", "msys-magic-1",
-    }
-    _bundled_path = str(bundled_dll)
+    _original_init = _structlog_dev.ConsoleRenderer.__init__
+    if getattr(_original_init, "_plain_tb_patched", False):
+        return
 
-    def _patched_find_library(name: str) -> Any:
-        if name and name.lower() in _magic_names:
-            return _bundled_path
-        return _original_find_library(name)
+    def _patched_init(self: Any, *args: Any, **kwargs: Any) -> None:
+        kwargs.setdefault("exception_formatter", _structlog_dev.plain_traceback)
+        return _original_init(self, *args, **kwargs)
 
-    _patched_find_library._libmagic_shortcut = True  # type: ignore[attr-defined]
-    _ctypes_util.find_library = _patched_find_library
+    _patched_init._plain_tb_patched = True  # type: ignore[attr-defined]
+    _patched_init.__wrapped__ = _original_init  # type: ignore[attr-defined]
+    _structlog_dev.ConsoleRenderer.__init__ = _patched_init  # type: ignore[method-assign]
+
     print(
-        f"[run_upstream_cognee] short-circuited ctypes.util.find_library for "
-        f"libmagic → {bundled_dll} (avoids slow %PATH% scan on Windows + Py3.14)"
+        "[run_upstream_cognee] forced structlog plain traceback formatter "
+        "(memory-safe fallback)"
     )
 
 
@@ -1094,15 +1049,15 @@ def main() -> None:
     # FastAPI lifespan wrapper must be applied before FastAPI() runs
     # (i.e. before cognee.api.client imports).
     _force_unbuffered_stdout()
+    _apply_structlog_plain_traceback_patch()
     _load_upstream_env()
+    _normalize_llm_env_secrets()
     _ensure_storage_directories()
-    _preload_libmagic()
     _apply_lifespan_tracing_patch()
     _apply_alembic_acl_migration_patch()
     _apply_sqlite_concurrency_patch()
     _apply_litellm_dimensions_patch()
-    # Must run AFTER the dimensions-strip patch so it chains on top of it.
-    _apply_cohere_embedding_truncation_patch()
+    _apply_litellm_bedrock_cohere_embedding_types_patch()
 
     # Uvicorn 0.47.0 on Python 3.14.3 has a confirmed-broken ASGI
     # lifespan handler — the lifespan reaches ``yield`` (verified by
