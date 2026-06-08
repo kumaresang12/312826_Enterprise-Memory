@@ -3,7 +3,7 @@ run-name: Enterprise Memory Build and Deploy | env=${{ github.event.inputs.envir
 
 on:
   # Uncomment this section when you are ready for a full automated build+deploy
-  #push:
+  push:
   #branches:
   # - feat/RIAI-1234-EM-pipelines
   #     - main
@@ -73,7 +73,7 @@ jobs:
     with:
       # Working directory where the application source code is located
       # Prefixed automatically to dockerfile, docker-context, and k8s-manifests-path
-      working-directory: "Cognee-Enterprise-Memory"
+      working-directory: "Cognee-Enterprise-Memory/"
 
       # ─────────────────────────────────────────────────────────────────────────
       # ENVIRONMENT CONFIGURATION
