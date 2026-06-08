@@ -117,7 +117,7 @@ jobs:
       # ─────────────────────────────────────────────────────────────────────────
       # ECR repository name (without the full URI), containing namespace if applicable
       # The full URI is constructed as: <account>.dkr.ecr.<region>.amazonaws.com/<namespace><repo>
-      ecr-repository: "reinvention-ai/enterprise-memory"
+      ecr-repository: "reinvention-ai/enterprise-memory-cognee"
 
       # Path to the Dockerfile relative to the repository root
       dockerfile: Dockerfile
