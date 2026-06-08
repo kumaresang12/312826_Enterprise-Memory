@@ -1189,16 +1189,6 @@
             <div class="um-sub">Override the collection-level processing defaults for this upload</div>
 
             <div class="um-field">
-              <label>Chunking strategy</label>
-              <select id="um-chunking-strategy">
-                <option value="">Inherit from collection</option>
-                <option value="token_based">Token-based (default)</option>
-                <option value="section_based">Section-based</option>
-              </select>
-              <div class="um-hint">Required for section-based retrieval. Supports .docx, .pptx, .pdf</div>
-            </div>
-
-            <div class="um-field">
               <label>LLM OCR</label>
               <select id="um-llm-ocr">
                 <option value="">Inherit instance setting</option>
@@ -1371,68 +1361,7 @@
         </div>
 
         <div class="form-section">
-          <h3>Processing &amp; retrieval</h3>
-
-          <div class="form-row">
-            <label class="field-label">Chunking strategy</label>
-            <select id="f-chunking-strategy">
-              <option value="token_based">Token-based (default)</option>
-              <option value="section_based">Section-based</option>
-            </select>
-            <div class="hint">Section-based requires section metadata on upload.</div>
-          </div>
-
-          <div class="form-row grid-2">
-            <div>
-              <label class="field-label">Chunk size (tokens)</label>
-              <input id="f-chunk-size" type="number" min="1" max="10000" value="500" />
-            </div>
-            <div>
-              <label class="field-label">Chunk overlap (tokens)</label>
-              <input id="f-chunk-overlap" type="number" min="0" max="10000" value="100" />
-            </div>
-          </div>
-
-          <div id="reembedding-section" style="display: none;">
-            <div class="form-row">
-              <label class="field-label">Re-embedding <span style="float:right; color: var(--muted); font-size: 11px; font-weight: normal;">Edit time only</span></label>
-              <div class="embed-meta-box">
-                <div class="embed-meta-row">
-                  <span class="label">Current model</span>
-                  <span class="value" id="f-embedding-current">text-embedding-ada-002 (1536-dim)</span>
-                </div>
-                <div class="embed-meta-row">
-                  <span class="label">Updated on</span>
-                  <span class="value" id="f-embedding-updated-on">--</span>
-                </div>
-                <div class="embed-meta-row">
-                  <span class="label">Previous model</span>
-                  <span class="value" id="f-embedding-previous">--</span>
-                </div>
-              </div>
-              <label class="field-label" style="margin-top: 8px;">New embedding model</label>
-              <select id="f-embedding-model">
-                <option value="text-embedding-ada-002">OpenAI — text-embedding-ada-002 (1536-dim)</option>
-              </select>
-              <div class="hint">Re-embed reprocesses chunks as-is (without re-chunking). To also re-chunk, use re-upload.</div>
-            </div>
-
-            <div class="form-row">
-              <label class="field-label">Update mode</label>
-              <div class="radio-inline">
-                <label><input type="radio" name="embedding-update-mode" value="update_new" checked /> update_new (default) — only new or changed</label>
-                <label><input type="radio" name="embedding-update-mode" value="update_all" /> update_all — every document</label>
-              </div>
-              <div class="hint">Controls which documents are re-processed on connector sync or manual re-upload.</div>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <label class="field-label">Retrieval / search strategy</label>
-            <div id="f-retrieval-selected" class="retrieval-list"></div>
-            <div id="f-retrieval-add" class="retrieval-add"></div>
-            <div class="hint">Order controls priority.</div>
-          </div>
+          <h3>Processing</h3>
 
           <div class="form-row">
             <label class="field-label">LLM OCR</label>
@@ -1495,31 +1424,6 @@
               <option value="">None (standalone)</option>
             </select>
             <div class="hint">Link to a parent collection so inherited policies can be applied.</div>
-          </div>
-        </div>
-
-        <!-- Permissions -->
-        <div class="form-section">
-          <div style="display:flex;justify-content:space-between;align-items:baseline;">
-            <h3>Permissions</h3>
-            <span style="font-size:12px;color:var(--muted);">User-level security</span>
-          </div>
-          <p style="font-size:12px;color:var(--muted);margin:0 0 10px;">
-            Add users by email and assign a permission level.
-            Admin = full control &middot; User = upload / edit &middot; Read = view only.
-          </p>
-          <table class="perm-table" id="perm-table">
-            <thead><tr><th>Email</th><th>Permission</th><th></th></tr></thead>
-            <tbody id="perm-tbody"></tbody>
-          </table>
-          <div class="perm-row-input">
-            <input type="email" id="perm-email-input" class="perm-email-input" placeholder="user@company.com">
-            <select id="perm-level-select" class="perm-select">
-              <option value="user">User</option>
-              <option value="admin">Admin</option>
-              <option value="read">Read</option>
-            </select>
-            <button type="button" id="perm-add-btn" class="perm-add-btn">+</button>
           </div>
         </div>
 
@@ -1818,15 +1722,6 @@ document.querySelectorAll(".tab").forEach(t => {
 let collections = [];
 let currentCollection = null;       // selected from list (loaded record)
 let isNewMode = true;                // true = creating new, false = viewing existing
-const DEFAULT_RETRIEVAL_STRATEGY = ["section_based_topfiles", "knn", "keyword"];
-const RETRIEVAL_OPTIONS = [
-  { key: "section_based_topfiles", label: "section_based_topfiles" },
-  { key: "knn", label: "knn" },
-  { key: "keyword", label: "keyword" },
-  { key: "section_based_allfiles", label: "section_based_allfiles" },
-  { key: "filebased", label: "filebased" },
-  { key: "metadata", label: "metadata" },
-];
 const DEFAULT_DATA_RETENTION_POLICY = "expiry_365_auto_archive_90d";
 
 const SYSTEM_FIELDS = [
@@ -1922,36 +1817,6 @@ function renderTenantFields(activeMap) {
 }
 
 let extraTenantFields = [];
-let retrievalStrategies = [...DEFAULT_RETRIEVAL_STRATEGY];
-
-function normalizeRetrievalStrategy(raw) {
-  if (!Array.isArray(raw) || !raw.length) return [...DEFAULT_RETRIEVAL_STRATEGY];
-  return raw.map(x => String(x || "").trim()).filter(Boolean);
-}
-
-function renderRetrievalStrategyUI() {
-  const selected = $("f-retrieval-selected");
-  const addRoot = $("f-retrieval-add");
-  selected.innerHTML = "";
-  retrievalStrategies.forEach((strategy, idx) => {
-    const row = document.createElement("div");
-    row.className = "retrieval-item";
-    row.innerHTML = `
-      <span class="name">${idx + 1}. ${escapeHtml(strategy)}</span>
-      <span class="retrieval-controls">
-        <button type="button" data-action="up" data-idx="${idx}" ${idx === 0 ? "disabled" : ""}>↑</button>
-        <button type="button" data-action="down" data-idx="${idx}" ${idx === retrievalStrategies.length - 1 ? "disabled" : ""}>↓</button>
-        <button type="button" data-action="remove" data-idx="${idx}">✕</button>
-      </span>
-    `;
-    selected.appendChild(row);
-  });
-  const selectedSet = new Set(retrievalStrategies);
-  const available = RETRIEVAL_OPTIONS.filter(x => !selectedSet.has(x.key));
-  addRoot.innerHTML = available.map(x =>
-    `<button type="button" data-strategy="${escapeAttr(x.key)}">+ ${escapeHtml(x.label)}</button>`
-  ).join("");
-}
 
 function renderHierarchyControls(excludeCollectionId, parentCollectionId = "") {
   const parent = $("f-parent-collection");
@@ -1977,47 +1842,6 @@ function refreshRetentionSummary() {
   if (!target) return;
   target.value = computeRetentionPolicySummary();
 }
-
-function renderPermissions(perms) {
-  const tbody = $("perm-tbody");
-  tbody.innerHTML = "";
-  (perms || []).forEach((p, i) => {
-    const tr = document.createElement("tr");
-    tr.innerHTML =
-      `<td>${p.email}</td>` +
-      `<td><select class="perm-select perm-inline-select" data-idx="${i}">` +
-        `<option value="admin"${p.permission === "admin" ? " selected" : ""}>Admin</option>` +
-        `<option value="user"${p.permission === "user" ? " selected" : ""}>User</option>` +
-        `<option value="read"${p.permission === "read" ? " selected" : ""}>Read</option>` +
-      `</select></td>` +
-      `<td><button type="button" class="perm-remove-btn" data-idx="${i}">&times;</button></td>`;
-    tbody.appendChild(tr);
-  });
-}
-
-function collectPermissions() {
-  return [...document.querySelectorAll("#perm-tbody tr")].map(tr => ({
-    email: tr.cells[0].textContent.trim(),
-    permission: tr.querySelector(".perm-inline-select").value,
-  }));
-}
-
-$("perm-add-btn").addEventListener("click", () => {
-  const email = $("perm-email-input").value.trim();
-  if (!email) return;
-  const existing = collectPermissions();
-  if (existing.some(p => p.email === email)) return;
-  existing.push({ email, permission: $("perm-level-select").value });
-  renderPermissions(existing);
-  $("perm-email-input").value = "";
-});
-
-$("perm-tbody").addEventListener("click", e => {
-  if (e.target.classList.contains("perm-remove-btn")) {
-    const idx = Number(e.target.dataset.idx);
-    renderPermissions(collectPermissions().filter((_, i) => i !== idx));
-  }
-});
 
 function collectMetadataFields() {
   const out = [];
@@ -2081,17 +1905,8 @@ function resetForm() {
   document.querySelectorAll(".doctype-chip").forEach(c => c.classList.remove("selected"));
   document.querySelector('.doctype-chip[data-type="mixed"]').classList.add("selected");
   extraTenantFields = [];
-  retrievalStrategies = [...DEFAULT_RETRIEVAL_STRATEGY];
   renderSystemFields({});
   renderTenantFields({});
-  $("f-chunking-strategy").value = "token_based";
-  $("f-chunk-size").value = "500";
-  $("f-chunk-overlap").value = "100";
-  $("f-embedding-model").value = "text-embedding-ada-002";
-  $("f-embedding-current").textContent = "text-embedding-ada-002 (1536-dim)";
-  $("f-embedding-updated-on").textContent = "--";
-  $("f-embedding-previous").textContent = "--";
-  document.querySelector('input[name="embedding-update-mode"][value="update_new"]').checked = true;
   $("f-llm-ocr").checked = false;
   $("f-retention-default-expiry").value = "365";
   $("f-retention-auto-archive-after").value = "7";
@@ -2101,10 +1916,7 @@ function resetForm() {
   $("f-retention-enable-auto").checked = true;
   refreshRetentionSummary();
   renderHierarchyControls(null, "", []);
-  renderRetrievalStrategyUI();
   updateMetaCount();
-  renderPermissions([]);
-  $("reembedding-section").style.display = "none";
   $("post-create-actions").style.display = "none";
   $("btn-create").disabled = true;
   $("btn-create").style.display = "";
@@ -2115,29 +1927,6 @@ function resetForm() {
 $("btn-new-collection").addEventListener("click", resetForm);
 $("btn-cancel").addEventListener("click", resetForm);
 
-$("f-retrieval-selected").addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-action]");
-  if (!btn) return;
-  const idx = Number(btn.dataset.idx);
-  if (!Number.isInteger(idx) || idx < 0 || idx >= retrievalStrategies.length) return;
-  const action = btn.dataset.action;
-  if (action === "remove") {
-    retrievalStrategies.splice(idx, 1);
-  } else if (action === "up" && idx > 0) {
-    [retrievalStrategies[idx - 1], retrievalStrategies[idx]] = [retrievalStrategies[idx], retrievalStrategies[idx - 1]];
-  } else if (action === "down" && idx < retrievalStrategies.length - 1) {
-    [retrievalStrategies[idx + 1], retrievalStrategies[idx]] = [retrievalStrategies[idx], retrievalStrategies[idx + 1]];
-  }
-  renderRetrievalStrategyUI();
-});
-
-$("f-retrieval-add").addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-strategy]");
-  if (!btn) return;
-  retrievalStrategies.push(btn.dataset.strategy);
-  renderRetrievalStrategyUI();
-});
-
 // Create or update collection
 $("btn-create").addEventListener("click", async () => {
   const payload = {
@@ -2145,12 +1934,6 @@ $("btn-create").addEventListener("click", async () => {
     visibility: document.querySelector('input[name="visibility"]:checked').value,
     document_types: [...document.querySelectorAll(".doctype-chip.selected")].map(c => c.dataset.type),
     metadata_fields: collectMetadataFields(),
-    chunking_strategy: $("f-chunking-strategy").value,
-    chunk_size_tokens: Math.max(1, Number($("f-chunk-size").value) || 500),
-    chunk_overlap_tokens: Math.max(0, Number($("f-chunk-overlap").value) || 100),
-    embedding_model: $("f-embedding-model").value,
-    embedding_update_mode: document.querySelector('input[name="embedding-update-mode"]:checked').value,
-    retrieval_search_strategy: normalizeRetrievalStrategy(retrievalStrategies),
     llm_ocr: $("f-llm-ocr").checked,
     old_file_threshold_days: Math.max(0, Number($("f-retention-cold-threshold").value) || 90),
     data_retention_policy: computeRetentionPolicySummary() || DEFAULT_DATA_RETENTION_POLICY,
@@ -2161,7 +1944,6 @@ $("btn-create").addEventListener("click", async () => {
     retention_unarchive_extend_days: Math.max(0, Number($("f-retention-unarchive-extend").value) || 14),
     retention_enable_auto_archiving: $("f-retention-enable-auto").checked,
     parent_collection_id: $("f-parent-collection").value || null,
-    permissions: collectPermissions(),
   };
   if (isNewMode) {
     payload.name = $("f-name").value.trim();
@@ -2352,14 +2134,6 @@ function selectCollection(id) {
     else if (f.source === "tenant" && knownTenant.has(f.key)) tenantMap[f.key] = f;
     else if (f.source === "tenant") extraTenantFields.push(f);
   });
-  $("f-chunking-strategy").value = c.chunking_strategy || "token_based";
-  $("f-chunk-size").value = String(c.chunk_size_tokens ?? 500);
-  $("f-chunk-overlap").value = String(c.chunk_overlap_tokens ?? 100);
-  $("f-embedding-model").value = c.embedding_model || "text-embedding-ada-002";
-  $("f-embedding-current").textContent = c.embedding_model || "text-embedding-ada-002";
-  $("f-embedding-updated-on").textContent = c.embedding_updated_at || "--";
-  $("f-embedding-previous").textContent = c.previous_embedding_model || "--";
-  document.querySelector(`input[name="embedding-update-mode"][value="${c.embedding_update_mode || "update_new"}"]`).checked = true;
   $("f-llm-ocr").checked = !!c.llm_ocr;
   $("f-retention-default-expiry").value = String(c.retention_default_expiry_days ?? 365);
   $("f-retention-auto-archive-after").value = String(c.retention_auto_archive_after_days ?? 7);
@@ -2370,13 +2144,9 @@ function selectCollection(id) {
   $("f-data-retention-policy-summary").value = c.data_retention_policy || computeRetentionPolicySummary() || DEFAULT_DATA_RETENTION_POLICY;
   refreshRetentionSummary();
   renderHierarchyControls(c.id, c.parent_collection_id || "");
-  retrievalStrategies = normalizeRetrievalStrategy(c.retrieval_search_strategy);
-  renderRetrievalStrategyUI();
   renderSystemFields(sysMap);
   renderTenantFields(tenantMap);
   updateMetaCount();
-  renderPermissions(c.permissions || []);
-  $("reembedding-section").style.display = "";
   $("post-create-actions").style.display = "";
   $("btn-create").style.display = "";
   $("btn-create").disabled = false;
@@ -2486,7 +2256,6 @@ async function loadUploads(collectionId) {
     $("um-regulation").value         = "";
     $("um-product-version").value    = "";
     $("um-confidentiality").value    = "";
-    $("um-chunking-strategy").value  = "";
     $("um-llm-ocr").value            = "";
     $("um-skip-image-url").checked   = false;
     $("um-pii-scrubbing").checked    = false;
@@ -2508,7 +2277,6 @@ async function loadUploads(collectionId) {
     $("um-regulation").value          = r.regulation || "";
     $("um-product-version").value     = r.product_version || "";
     $("um-confidentiality").value     = r.confidentiality || "";
-    $("um-chunking-strategy").value   = r.chunking_strategy_override || "";
     $("um-llm-ocr").value             = r.llm_ocr_override === null || r.llm_ocr_override === undefined ? "" : String(r.llm_ocr_override);
     $("um-skip-image-url").checked    = !!r.skip_image_url_vectorisation;
     $("um-pii-scrubbing").checked     = !!r.apply_pii_scrubbing;
@@ -2665,7 +2433,6 @@ async function loadUploads(collectionId) {
       regulation:                    $("um-regulation").value.trim()      || null,
       product_version:               $("um-product-version").value.trim() || null,
       confidentiality:               $("um-confidentiality").value.trim() || null,
-      chunking_strategy_override:    $("um-chunking-strategy").value      || null,
       llm_ocr_override:              $("um-llm-ocr").value === "" ? null : $("um-llm-ocr").value === "true",
       skip_image_url_vectorisation:  $("um-skip-image-url").checked,
       apply_pii_scrubbing:           $("um-pii-scrubbing").checked,
@@ -2715,7 +2482,6 @@ async function loadUploads(collectionId) {
     fd.append("regulation",                  meta.regulation      || "");
     fd.append("product_version",             meta.product_version || "");
     fd.append("confidentiality",             meta.confidentiality || "");
-    if (meta.chunking_strategy_override) fd.append("chunking_strategy_override", meta.chunking_strategy_override);
     if (meta.llm_ocr_override !== null)  fd.append("llm_ocr_override", String(meta.llm_ocr_override));
     fd.append("skip_image_url_vectorisation", meta.skip_image_url_vectorisation);
     fd.append("apply_pii_scrubbing",          meta.apply_pii_scrubbing);

@@ -30,25 +30,12 @@ class MetadataField(BaseModel):
     source: Literal["system", "tenant"] = "tenant"
 
 
-class CollectionPermission(BaseModel):
-    email: str
-    permission: Literal["admin", "user", "read"] = "user"
-
-
 class CollectionCreate(BaseModel):
     name: str = Field(..., description="Permanent collection identifier")
     description: str = ""
     visibility: Literal["private", "public"] = "private"
     document_types: list[str] = Field(default_factory=list)
     metadata_fields: list[MetadataField] = Field(default_factory=list)
-    chunking_strategy: Literal["token_based", "section_based"] = "token_based"
-    chunk_size_tokens: int = Field(500, ge=1, le=10000)
-    chunk_overlap_tokens: int = Field(100, ge=0, le=10000)
-    embedding_model: str = "text-embedding-ada-002"
-    embedding_update_mode: Literal["update_new", "update_all"] = "update_new"
-    retrieval_search_strategy: list[str] = Field(
-        default_factory=lambda: ["section_based_topfiles", "knn", "keyword"]
-    )
     llm_ocr: bool = False
     old_file_threshold_days: int = Field(730, ge=1, le=36500)
     data_retention_policy: str = "expiry_365_auto_archive_90d"
@@ -59,7 +46,6 @@ class CollectionCreate(BaseModel):
     retention_unarchive_extend_days: int = Field(14, ge=0, le=36500)
     retention_enable_auto_archiving: bool = True
     parent_collection_id: str | None = None
-    permissions: list[CollectionPermission] = Field(default_factory=list)
 
     @field_validator("name")
     @classmethod
@@ -78,16 +64,6 @@ class CollectionOut(BaseModel):
     visibility: Literal["private", "public"] = "private"
     document_types: list[str] = Field(default_factory=list)
     metadata_fields: list[MetadataField] = Field(default_factory=list)
-    chunking_strategy: Literal["token_based", "section_based"] = "token_based"
-    chunk_size_tokens: int = 500
-    chunk_overlap_tokens: int = 100
-    embedding_model: str = "text-embedding-ada-002"
-    previous_embedding_model: str | None = None
-    embedding_updated_at: str | None = None
-    embedding_update_mode: Literal["update_new", "update_all"] = "update_new"
-    retrieval_search_strategy: list[str] = Field(
-        default_factory=lambda: ["section_based_topfiles", "knn", "keyword"]
-    )
     llm_ocr: bool = False
     old_file_threshold_days: int = 730
     data_retention_policy: str = "expiry_365_auto_archive_90d"
@@ -98,7 +74,6 @@ class CollectionOut(BaseModel):
     retention_unarchive_extend_days: int = 14
     retention_enable_auto_archiving: bool = True
     parent_collection_id: str | None = None
-    permissions: list[dict] = Field(default_factory=list)
     created_at: str | None = None
     updated_at: str | None = None
     upstream_id: str | None = None
@@ -114,12 +89,6 @@ class CollectionUpdate(BaseModel):
     visibility: Literal["private", "public"] | None = None
     document_types: list[str] | None = None
     metadata_fields: list[MetadataField] | None = None
-    chunking_strategy: Literal["token_based", "section_based"] | None = None
-    chunk_size_tokens: int | None = Field(default=None, ge=1, le=10000)
-    chunk_overlap_tokens: int | None = Field(default=None, ge=0, le=10000)
-    embedding_model: str | None = None
-    embedding_update_mode: Literal["update_new", "update_all"] | None = None
-    retrieval_search_strategy: list[str] | None = None
     llm_ocr: bool | None = None
     old_file_threshold_days: int | None = Field(default=None, ge=1, le=36500)
     data_retention_policy: str | None = None
@@ -130,7 +99,6 @@ class CollectionUpdate(BaseModel):
     retention_unarchive_extend_days: int | None = Field(default=None, ge=0, le=36500)
     retention_enable_auto_archiving: bool | None = None
     parent_collection_id: str | None = None
-    permissions: list[CollectionPermission] | None = None
 
 
 class DocumentUploadOut(BaseModel):
@@ -149,7 +117,6 @@ class DocumentUploadOut(BaseModel):
     regulation: str | None = None
     product_version: str | None = None
     confidentiality: str | None = None
-    chunking_strategy_override: str | None = None
     llm_ocr_override: bool | None = None
     skip_image_url_vectorisation: bool = False
     apply_pii_scrubbing: bool = False
@@ -174,7 +141,6 @@ class DocumentUploadUpdate(BaseModel):
     regulation: str | None = None
     product_version: str | None = None
     confidentiality: str | None = None
-    chunking_strategy_override: str | None = None
     llm_ocr_override: bool | None = None
     skip_image_url_vectorisation: bool | None = None
     apply_pii_scrubbing: bool | None = None
@@ -203,14 +169,6 @@ def _merge(record: dict[str, Any], upstream_id: str | None) -> CollectionOut:
         visibility=record.get("visibility", "private"),
         document_types=record.get("document_types") or [],
         metadata_fields=record.get("metadata_fields") or [],
-        chunking_strategy=record.get("chunking_strategy") or "token_based",
-        chunk_size_tokens=record.get("chunk_size_tokens") or 500,
-        chunk_overlap_tokens=record.get("chunk_overlap_tokens") or 100,
-        embedding_model=record.get("embedding_model") or "text-embedding-ada-002",
-        previous_embedding_model=record.get("previous_embedding_model"),
-        embedding_updated_at=record.get("embedding_updated_at"),
-        embedding_update_mode=record.get("embedding_update_mode") or "update_new",
-        retrieval_search_strategy=record.get("retrieval_search_strategy") or ["section_based_topfiles", "knn", "keyword"],
         llm_ocr=bool(record.get("llm_ocr", False)),
         old_file_threshold_days=record.get("old_file_threshold_days") or 730,
         data_retention_policy=record.get("data_retention_policy") or "expiry_365_auto_archive_90d",
@@ -221,7 +179,6 @@ def _merge(record: dict[str, Any], upstream_id: str | None) -> CollectionOut:
         retention_unarchive_extend_days=record.get("retention_unarchive_extend_days") or 14,
         retention_enable_auto_archiving=bool(record.get("retention_enable_auto_archiving", True)),
         parent_collection_id=record.get("parent_collection_id"),
-        permissions=record.get("permissions") or [],
         created_at=record.get("created_at"),
         updated_at=record.get("updated_at"),
         upstream_id=upstream_id,
@@ -295,7 +252,6 @@ async def create_collection(payload: CollectionCreate) -> CollectionOut:
     is materialised on the first file upload)."""
     try:
         data = payload.model_dump()
-        data["permissions"] = [p.model_dump() for p in payload.permissions]
         rec = await store.create(data)
     except ValueError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
@@ -380,8 +336,6 @@ async def read_collection(collection_id: str) -> CollectionOut:
 async def update_collection(collection_id: str, payload: CollectionUpdate) -> CollectionOut:
     rec = await _require_by_id(collection_id)
     patch = payload.model_dump(exclude_unset=True)
-    if "permissions" in patch and patch["permissions"] is not None:
-        patch["permissions"] = [p.model_dump() if hasattr(p, "model_dump") else p for p in patch["permissions"]]
     if patch.get("parent_collection_id") == collection_id:
         raise HTTPException(status_code=400, detail="parent_collection_id cannot equal collection id")
     if not patch:
@@ -456,7 +410,6 @@ async def upload_files(
     regulation: str | None = Form(None),
     product_version: str | None = Form(None),
     confidentiality: str | None = Form(None),
-    chunking_strategy_override: str | None = Form(None),
     llm_ocr_override: bool | None = Form(None),
     skip_image_url_vectorisation: bool = Form(False),
     apply_pii_scrubbing: bool = Form(False),
@@ -511,7 +464,6 @@ async def upload_files(
         "regulation": regulation,
         "product_version": product_version,
         "confidentiality": confidentiality,
-        "chunking_strategy_override": chunking_strategy_override,
         "llm_ocr_override": llm_ocr_override,
         "skip_image_url_vectorisation": skip_image_url_vectorisation,
         "apply_pii_scrubbing": apply_pii_scrubbing,

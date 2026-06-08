@@ -32,13 +32,7 @@ _ID_PREFIX = "EM-DS-"
 _ID_MAX_RETRIES = 20
 _UPLOAD_ID_PREFIX = "EM-UP-"
 
-_DEFAULT_CHUNKING_STRATEGY = "token_based"
-_DEFAULT_CHUNK_SIZE_TOKENS = 500
-_DEFAULT_CHUNK_OVERLAP_TOKENS = 100
-_DEFAULT_EMBEDDING_MODEL = "text-embedding-ada-002"
-_DEFAULT_RETRIEVAL_SEARCH_STRATEGY = ["section_based_topfiles", "knn", "keyword"]
 _DEFAULT_LLM_OCR = False
-_DEFAULT_EMBEDDING_UPDATE_MODE = "update_new"
 _DEFAULT_OLD_FILE_THRESHOLD_DAYS = 730
 _DEFAULT_DATA_RETENTION_POLICY = "expiry_365_auto_archive_90d"
 _DEFAULT_RETENTION_DEFAULT_EXPIRY_DAYS = 365
@@ -76,14 +70,6 @@ CREATE TABLE IF NOT EXISTS {schema}.em_collections (
     visibility       TEXT NOT NULL DEFAULT 'private',
     document_types   JSONB NOT NULL DEFAULT '[]'::jsonb,
     metadata_fields  JSONB NOT NULL DEFAULT '[]'::jsonb,
-    chunking_strategy         TEXT NOT NULL DEFAULT 'token_based',
-    chunk_size_tokens         INTEGER NOT NULL DEFAULT 500,
-    chunk_overlap_tokens      INTEGER NOT NULL DEFAULT 100,
-    embedding_model           TEXT NOT NULL DEFAULT 'text-embedding-ada-002',
-    previous_embedding_model  TEXT,
-    embedding_updated_at      TIMESTAMPTZ,
-    embedding_update_mode     TEXT NOT NULL DEFAULT 'update_new',
-    retrieval_search_strategy JSONB NOT NULL DEFAULT '["section_based_topfiles", "knn", "keyword"]'::jsonb,
     llm_ocr                   BOOLEAN NOT NULL DEFAULT FALSE,
     old_file_threshold_days   INTEGER NOT NULL DEFAULT 730,
     data_retention_policy     TEXT NOT NULL DEFAULT 'expiry_365_auto_archive_90d',
@@ -94,24 +80,14 @@ CREATE TABLE IF NOT EXISTS {schema}.em_collections (
     retention_unarchive_extend_days       INTEGER NOT NULL DEFAULT 14,
     retention_enable_auto_archiving       BOOLEAN NOT NULL DEFAULT TRUE,
     parent_collection_id      TEXT,
-    permissions      JSONB NOT NULL DEFAULT '[]'::jsonb,
     created_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at       TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS permissions         JSONB NOT NULL DEFAULT '[]'::jsonb;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_status      TEXT;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_started_at  TIMESTAMPTZ;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_finished_at TIMESTAMPTZ;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_error       TEXT;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS external_id         TEXT;
-ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS chunking_strategy         TEXT NOT NULL DEFAULT 'token_based';
-ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS chunk_size_tokens         INTEGER NOT NULL DEFAULT 500;
-ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS chunk_overlap_tokens      INTEGER NOT NULL DEFAULT 100;
-ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS embedding_model           TEXT NOT NULL DEFAULT 'text-embedding-ada-002';
-ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS previous_embedding_model  TEXT;
-ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS embedding_updated_at      TIMESTAMPTZ;
-ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS embedding_update_mode     TEXT NOT NULL DEFAULT 'update_new';
-ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retrieval_search_strategy JSONB NOT NULL DEFAULT '["section_based_topfiles", "knn", "keyword"]'::jsonb;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS llm_ocr                   BOOLEAN NOT NULL DEFAULT FALSE;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS old_file_threshold_days   INTEGER NOT NULL DEFAULT 730;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS data_retention_policy     TEXT NOT NULL DEFAULT 'expiry_365_auto_archive_90d';
@@ -122,6 +98,18 @@ ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_cold_docu
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_unarchive_extend_days       INTEGER NOT NULL DEFAULT 14;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_enable_auto_archiving       BOOLEAN NOT NULL DEFAULT TRUE;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS parent_collection_id      TEXT;
+-- Drop legacy collection-level chunking / embedding / retrieval / permission
+-- columns. These were removed from the API; existing deployments shed the
+-- now-unused columns (and their data) on next startup.
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS chunking_strategy;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS chunk_size_tokens;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS chunk_overlap_tokens;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS embedding_model;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS previous_embedding_model;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS embedding_updated_at;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS embedding_update_mode;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS retrieval_search_strategy;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS permissions;
 CREATE UNIQUE INDEX IF NOT EXISTS em_collections_external_id_uq
     ON {schema}.em_collections (external_id);
 """
@@ -142,7 +130,6 @@ CREATE TABLE IF NOT EXISTS {schema}.em_collection_uploads (
     regulation                   TEXT,
     product_version              TEXT,
     confidentiality              TEXT,
-    chunking_strategy_override   TEXT,
     llm_ocr_override             BOOLEAN,
     skip_image_url_vectorisation BOOLEAN NOT NULL DEFAULT FALSE,
     apply_pii_scrubbing          BOOLEAN NOT NULL DEFAULT FALSE,
@@ -155,19 +142,19 @@ CREATE TABLE IF NOT EXISTS {schema}.em_collection_uploads (
     created_at                   TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at                   TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+-- Removed per-document override that inherited from the (now-removed)
+-- collection-level chunking_strategy.
+ALTER TABLE {schema}.em_collection_uploads DROP COLUMN IF EXISTS chunking_strategy_override;
 """
 
 _SELECT_COLS = (
     "external_id AS id, name, description, visibility, document_types, metadata_fields,"
-    " chunking_strategy, chunk_size_tokens, chunk_overlap_tokens, embedding_model,"
-    " previous_embedding_model, embedding_updated_at, embedding_update_mode,"
-    " retrieval_search_strategy, llm_ocr,"
+    " llm_ocr,"
     " old_file_threshold_days, data_retention_policy,"
     " retention_default_expiry_days, retention_auto_archive_after_days,"
     " retention_expiry_warning_days, retention_cold_document_threshold_days,"
     " retention_unarchive_extend_days, retention_enable_auto_archiving,"
     " parent_collection_id,"
-    " permissions,"
     " created_at, updated_at,"
     " cognify_status, cognify_started_at, cognify_finished_at, cognify_error"
 )
@@ -186,8 +173,6 @@ def _row_to_dict(row: asyncpg.Record) -> dict[str, Any]:
     for k in (
         "document_types",
         "metadata_fields",
-        "retrieval_search_strategy",
-        "permissions",
     ):
         v = d.get(k)
         if isinstance(v, str):
@@ -197,21 +182,6 @@ def _row_to_dict(row: asyncpg.Record) -> dict[str, Any]:
                 d[k] = []
         elif v is None:
             d[k] = []
-    d["chunking_strategy"] = d.get("chunking_strategy") or _DEFAULT_CHUNKING_STRATEGY
-    d["chunk_size_tokens"] = (
-        _DEFAULT_CHUNK_SIZE_TOKENS
-        if d.get("chunk_size_tokens") is None
-        else int(d["chunk_size_tokens"])
-    )
-    d["chunk_overlap_tokens"] = (
-        _DEFAULT_CHUNK_OVERLAP_TOKENS
-        if d.get("chunk_overlap_tokens") is None
-        else int(d["chunk_overlap_tokens"])
-    )
-    d["embedding_model"] = d.get("embedding_model") or _DEFAULT_EMBEDDING_MODEL
-    d["embedding_update_mode"] = (
-        d.get("embedding_update_mode") or _DEFAULT_EMBEDDING_UPDATE_MODE
-    )
     d["llm_ocr"] = bool(d.get("llm_ocr", _DEFAULT_LLM_OCR))
     d["old_file_threshold_days"] = (
         _DEFAULT_OLD_FILE_THRESHOLD_DAYS
@@ -250,7 +220,6 @@ def _row_to_dict(row: asyncpg.Record) -> dict[str, Any]:
         d.get("retention_enable_auto_archiving", _DEFAULT_RETENTION_ENABLE_AUTO_ARCHIVING)
     )
     d["parent_collection_id"] = d.get("parent_collection_id")
-    d["embedding_updated_at"] = _utc_iso(d.get("embedding_updated_at"))
     d["created_at"] = _utc_iso(d.get("created_at"))
     d["updated_at"] = _utc_iso(d.get("updated_at"))
     d["cognify_started_at"]  = _utc_iso(d.get("cognify_started_at"))
@@ -367,16 +336,13 @@ async def create(record: dict[str, Any]) -> dict[str, Any]:
                     f"""
                     INSERT INTO {_TABLE}
                         (name, external_id, description, visibility,
-                         document_types, metadata_fields,
-                         chunking_strategy, chunk_size_tokens, chunk_overlap_tokens,
-                        embedding_model, embedding_update_mode,
-                        retrieval_search_strategy, llm_ocr,
+                         document_types, metadata_fields, llm_ocr,
                         old_file_threshold_days, data_retention_policy,
                         retention_default_expiry_days, retention_auto_archive_after_days,
                         retention_expiry_warning_days, retention_cold_document_threshold_days,
                         retention_unarchive_extend_days, retention_enable_auto_archiving,
-                        parent_collection_id, permissions)
-                    VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7, $8, $9, $10, $11, $12::jsonb, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23::jsonb)
+                        parent_collection_id)
+                    VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
                     RETURNING {_SELECT_COLS}
                     """,
                     name,
@@ -385,12 +351,6 @@ async def create(record: dict[str, Any]) -> dict[str, Any]:
                     record.get("visibility", "private"),
                     json.dumps(record.get("document_types") or []),
                     json.dumps(record.get("metadata_fields") or []),
-                    record.get("chunking_strategy") or _DEFAULT_CHUNKING_STRATEGY,
-                    int(record.get("chunk_size_tokens", _DEFAULT_CHUNK_SIZE_TOKENS)),
-                    int(record.get("chunk_overlap_tokens", _DEFAULT_CHUNK_OVERLAP_TOKENS)),
-                    record.get("embedding_model") or _DEFAULT_EMBEDDING_MODEL,
-                    record.get("embedding_update_mode") or _DEFAULT_EMBEDDING_UPDATE_MODE,
-                    json.dumps(record.get("retrieval_search_strategy") or _DEFAULT_RETRIEVAL_SEARCH_STRATEGY),
                     bool(record.get("llm_ocr", _DEFAULT_LLM_OCR)),
                     int(record.get("old_file_threshold_days", _DEFAULT_OLD_FILE_THRESHOLD_DAYS)),
                     record.get("data_retention_policy") or _DEFAULT_DATA_RETENTION_POLICY,
@@ -401,7 +361,6 @@ async def create(record: dict[str, Any]) -> dict[str, Any]:
                     int(record.get("retention_unarchive_extend_days", _DEFAULT_RETENTION_UNARCHIVE_EXTEND_DAYS)),
                     bool(record.get("retention_enable_auto_archiving", _DEFAULT_RETENTION_ENABLE_AUTO_ARCHIVING)),
                     record.get("parent_collection_id"),
-                    json.dumps(record.get("permissions") or []),
                 )
                 break
             except asyncpg.UniqueViolationError as exc:
@@ -421,20 +380,15 @@ async def update(name: str, patch: dict[str, Any]) -> dict[str, Any]:
     pool = _get_pool()
     fields: list[str] = []
     values: list[Any] = []
-    existing_for_embedding: dict[str, Any] | None = None
     for k in ("description", "visibility"):
         if k in patch:
             fields.append(f"{k} = ${len(values) + 1}")
             values.append(patch[k])
-    for k in ("document_types", "metadata_fields", "permissions"):
+    for k in ("document_types", "metadata_fields"):
         if k in patch:
             fields.append(f"{k} = ${len(values) + 1}::jsonb")
             values.append(json.dumps(patch[k] or []))
     for k in (
-        "chunking_strategy",
-        "chunk_size_tokens",
-        "chunk_overlap_tokens",
-        "embedding_update_mode",
         "llm_ocr",
         "old_file_threshold_days",
         "data_retention_policy",
@@ -449,21 +403,6 @@ async def update(name: str, patch: dict[str, Any]) -> dict[str, Any]:
         if k in patch:
             fields.append(f"{k} = ${len(values) + 1}")
             values.append(patch[k])
-    if "embedding_model" in patch:
-        new_model = patch.get("embedding_model") or _DEFAULT_EMBEDDING_MODEL
-        fields.append(f"embedding_model = ${len(values) + 1}")
-        values.append(new_model)
-        existing_for_embedding = await get(name)
-        if existing_for_embedding is None:
-            raise KeyError(name)
-        prev_model = existing_for_embedding.get("embedding_model") or _DEFAULT_EMBEDDING_MODEL
-        if new_model != prev_model:
-            fields.append(f"previous_embedding_model = ${len(values) + 1}")
-            values.append(prev_model)
-            fields.append("embedding_updated_at = now()")
-    if "retrieval_search_strategy" in patch:
-        fields.append(f"retrieval_search_strategy = ${len(values) + 1}::jsonb")
-        values.append(json.dumps(patch["retrieval_search_strategy"] or []))
     if not fields:
         existing = await get(name)
         if existing is None:
@@ -524,7 +463,7 @@ _UPLOAD_SELECT_COLS = (
     "id, collection_name, files, document_description, metadata_tags,"
     " language, content_type, source_system, document_permission,"
     " domain, client, regulation, product_version, confidentiality,"
-    " chunking_strategy_override, llm_ocr_override,"
+    " llm_ocr_override,"
     " skip_image_url_vectorisation, apply_pii_scrubbing,"
     " share_to, upload_source, source_preset, amends_existing,"
     " upload_status, upstream_result, created_at, updated_at"
@@ -565,7 +504,7 @@ async def create_upload_record(collection_name: str, data: dict[str, Any]) -> di
                         document_description, metadata_tags,
                         language, content_type, source_system, document_permission,
                         domain, client, regulation, product_version, confidentiality,
-                        chunking_strategy_override, llm_ocr_override,
+                        llm_ocr_override,
                         skip_image_url_vectorisation, apply_pii_scrubbing,
                         share_to, upload_source, source_preset, amends_existing,
                         upload_status
@@ -574,10 +513,10 @@ async def create_upload_record(collection_name: str, data: dict[str, Any]) -> di
                         $4, $5::jsonb,
                         $6, $7, $8, $9,
                         $10, $11, $12, $13, $14,
-                        $15, $16,
-                        $17, $18,
-                        $19::jsonb, $20, $21, $22,
-                        $23
+                        $15,
+                        $16, $17,
+                        $18::jsonb, $19, $20, $21,
+                        $22
                     )
                     RETURNING {_UPLOAD_SELECT_COLS}
                     """,
@@ -594,7 +533,6 @@ async def create_upload_record(collection_name: str, data: dict[str, Any]) -> di
                     data.get("regulation"),
                     data.get("product_version"),
                     data.get("confidentiality"),
-                    data.get("chunking_strategy_override"),
                     data.get("llm_ocr_override"),
                     bool(data.get("skip_image_url_vectorisation", False)),
                     bool(data.get("apply_pii_scrubbing", False)),
@@ -635,7 +573,7 @@ async def update_upload_metadata(upload_id: str, patch: dict[str, Any]) -> dict[
     _EDITABLE = (
         "document_description", "metadata_tags", "language", "content_type",
         "source_system", "document_permission", "domain", "client", "regulation",
-        "product_version", "confidentiality", "chunking_strategy_override",
+        "product_version", "confidentiality",
         "llm_ocr_override", "skip_image_url_vectorisation", "apply_pii_scrubbing",
         "upload_source", "source_preset", "amends_existing",
     )
