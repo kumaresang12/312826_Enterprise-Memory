@@ -94,9 +94,11 @@ CREATE TABLE IF NOT EXISTS {schema}.em_collections (
     retention_unarchive_extend_days       INTEGER NOT NULL DEFAULT 14,
     retention_enable_auto_archiving       BOOLEAN NOT NULL DEFAULT TRUE,
     parent_collection_id      TEXT,
+    permissions      JSONB NOT NULL DEFAULT '[]'::jsonb,
     created_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at       TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS permissions         JSONB NOT NULL DEFAULT '[]'::jsonb;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_status      TEXT;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_started_at  TIMESTAMPTZ;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_finished_at TIMESTAMPTZ;
@@ -165,6 +167,7 @@ _SELECT_COLS = (
     " retention_expiry_warning_days, retention_cold_document_threshold_days,"
     " retention_unarchive_extend_days, retention_enable_auto_archiving,"
     " parent_collection_id,"
+    " permissions,"
     " created_at, updated_at,"
     " cognify_status, cognify_started_at, cognify_finished_at, cognify_error"
 )
@@ -184,6 +187,7 @@ def _row_to_dict(row: asyncpg.Record) -> dict[str, Any]:
         "document_types",
         "metadata_fields",
         "retrieval_search_strategy",
+        "permissions",
     ):
         v = d.get(k)
         if isinstance(v, str):
@@ -371,8 +375,8 @@ async def create(record: dict[str, Any]) -> dict[str, Any]:
                         retention_default_expiry_days, retention_auto_archive_after_days,
                         retention_expiry_warning_days, retention_cold_document_threshold_days,
                         retention_unarchive_extend_days, retention_enable_auto_archiving,
-                        parent_collection_id)
-                    VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7, $8, $9, $10, $11, $12::jsonb, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22)
+                        parent_collection_id, permissions)
+                    VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7, $8, $9, $10, $11, $12::jsonb, $13, $14, $15, $16, $17, $18, $19, $20, $21, $22, $23::jsonb)
                     RETURNING {_SELECT_COLS}
                     """,
                     name,
@@ -397,6 +401,7 @@ async def create(record: dict[str, Any]) -> dict[str, Any]:
                     int(record.get("retention_unarchive_extend_days", _DEFAULT_RETENTION_UNARCHIVE_EXTEND_DAYS)),
                     bool(record.get("retention_enable_auto_archiving", _DEFAULT_RETENTION_ENABLE_AUTO_ARCHIVING)),
                     record.get("parent_collection_id"),
+                    json.dumps(record.get("permissions") or []),
                 )
                 break
             except asyncpg.UniqueViolationError as exc:
@@ -421,7 +426,7 @@ async def update(name: str, patch: dict[str, Any]) -> dict[str, Any]:
         if k in patch:
             fields.append(f"{k} = ${len(values) + 1}")
             values.append(patch[k])
-    for k in ("document_types", "metadata_fields"):
+    for k in ("document_types", "metadata_fields", "permissions"):
         if k in patch:
             fields.append(f"{k} = ${len(values) + 1}::jsonb")
             values.append(json.dumps(patch[k] or []))

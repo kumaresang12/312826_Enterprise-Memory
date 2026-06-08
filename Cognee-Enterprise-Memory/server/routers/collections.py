@@ -30,6 +30,11 @@ class MetadataField(BaseModel):
     source: Literal["system", "tenant"] = "tenant"
 
 
+class CollectionPermission(BaseModel):
+    email: str
+    permission: Literal["admin", "user", "read"] = "user"
+
+
 class CollectionCreate(BaseModel):
     name: str = Field(..., description="Permanent collection identifier")
     description: str = ""
@@ -54,6 +59,7 @@ class CollectionCreate(BaseModel):
     retention_unarchive_extend_days: int = Field(14, ge=0, le=36500)
     retention_enable_auto_archiving: bool = True
     parent_collection_id: str | None = None
+    permissions: list[CollectionPermission] = Field(default_factory=list)
 
     @field_validator("name")
     @classmethod
@@ -92,6 +98,7 @@ class CollectionOut(BaseModel):
     retention_unarchive_extend_days: int = 14
     retention_enable_auto_archiving: bool = True
     parent_collection_id: str | None = None
+    permissions: list[dict] = Field(default_factory=list)
     created_at: str | None = None
     updated_at: str | None = None
     upstream_id: str | None = None
@@ -123,6 +130,7 @@ class CollectionUpdate(BaseModel):
     retention_unarchive_extend_days: int | None = Field(default=None, ge=0, le=36500)
     retention_enable_auto_archiving: bool | None = None
     parent_collection_id: str | None = None
+    permissions: list[CollectionPermission] | None = None
 
 
 class DocumentUploadOut(BaseModel):
@@ -213,6 +221,7 @@ def _merge(record: dict[str, Any], upstream_id: str | None) -> CollectionOut:
         retention_unarchive_extend_days=record.get("retention_unarchive_extend_days") or 14,
         retention_enable_auto_archiving=bool(record.get("retention_enable_auto_archiving", True)),
         parent_collection_id=record.get("parent_collection_id"),
+        permissions=record.get("permissions") or [],
         created_at=record.get("created_at"),
         updated_at=record.get("updated_at"),
         upstream_id=upstream_id,
@@ -285,7 +294,9 @@ async def create_collection(payload: CollectionCreate) -> CollectionOut:
     """Create a new collection (local metadata only — upstream dataset
     is materialised on the first file upload)."""
     try:
-        rec = await store.create(payload.model_dump())
+        data = payload.model_dump()
+        data["permissions"] = [p.model_dump() for p in payload.permissions]
+        rec = await store.create(data)
     except ValueError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     return _merge(rec, None)
@@ -369,6 +380,8 @@ async def read_collection(collection_id: str) -> CollectionOut:
 async def update_collection(collection_id: str, payload: CollectionUpdate) -> CollectionOut:
     rec = await _require_by_id(collection_id)
     patch = payload.model_dump(exclude_unset=True)
+    if "permissions" in patch and patch["permissions"] is not None:
+        patch["permissions"] = [p.model_dump() if hasattr(p, "model_dump") else p for p in patch["permissions"]]
     if patch.get("parent_collection_id") == collection_id:
         raise HTTPException(status_code=400, detail="parent_collection_id cannot equal collection id")
     if not patch:
