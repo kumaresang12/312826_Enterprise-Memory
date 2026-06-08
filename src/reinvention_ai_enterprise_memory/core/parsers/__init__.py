@@ -8,6 +8,8 @@ from src.reinvention_ai_enterprise_memory.core.parsers.powerpoint_parser import 
 from src.reinvention_ai_enterprise_memory.core.parsers.html_parser import HTMLDocumentParser
 from src.reinvention_ai_enterprise_memory.core.parsers.image_vision_parser import ImageVisionParser
 from src.reinvention_ai_enterprise_memory.core.parsers.bpmn_parser import BPMNDocumentParser
+from src.reinvention_ai_enterprise_memory.core.parsers.docling_parser import DoclingDocumentParser
+from src.reinvention_ai_enterprise_memory.core.parsers.markitdown_parser import MarkItDownDocumentParser
 from src.reinvention_ai_enterprise_memory.core.parsers.parser_factory import DocumentParserFactory
 
 __all__ = [
@@ -19,5 +21,7 @@ __all__ = [
     'HTMLDocumentParser',
     'ImageVisionParser',
     'BPMNDocumentParser',
+    'DoclingDocumentParser',
+    'MarkItDownDocumentParser',
     'DocumentParserFactory',
 ]

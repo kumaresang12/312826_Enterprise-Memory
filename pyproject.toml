@@ -48,6 +48,8 @@ chromadb = ["chromadb>=0.5.0"]
 qdrant = ["qdrant-client>=1.12.0"]
 pinecone = ["pinecone-client>=5.0.0"]
 weaviate = ["weaviate-client>=4.9.0"]
+docling = ["docling>=2.0.0"]
+markitdown = ["markitdown>=0.1.0"]
 
 [project.urls]
 Homepage = "https://reinvention.ai/products/enterprise-memory"

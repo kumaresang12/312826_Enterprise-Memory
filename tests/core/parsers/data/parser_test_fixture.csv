@@ -1,0 +1,6 @@
+Parser,Format Support,Speed,Bold Runs,Italic Runs,Tables Detected,Cost
+python-pptx,PPTX only,0.15s,19,46,0,Free
+Docling,PDF / DOCX / PPTX,1.32s,0,0,0,Free
+MarkItDown,Multi-format,0.23s,0,0,0,Free
+Unstructured,64+ formats,7.05s,0,0,0,Free
+VLM (Claude),PPTX / PDF,101.68s,67,28,3,$0.22 per deck

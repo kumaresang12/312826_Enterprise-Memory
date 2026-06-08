@@ -51,10 +51,17 @@ wheels/
 venv/
 ENV/
 env/
+.venv/
 
 # Environment variables
 .env
 .env.local
+
+# direnv — auto-activates venv when you cd into the project
+.envrc
+
+# Local docs (personal notes, not for repo)
+docs/
 
 # IDE
 .vscode/
