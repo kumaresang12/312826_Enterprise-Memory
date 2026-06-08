@@ -4,8 +4,8 @@ run-name: Enterprise Memory Build and Deploy | env=${{ github.event.inputs.envir
 on:
   # Uncomment this section when you are ready for a full automated build+deploy
   push:
-  branches:
-   - feat/RIAI-6186-Cognee-Enterprise-Memory-dev
+    branches:
+     - feat/RIAI-6186-Cognee-Enterprise-Memory-dev
   #     - main
   #     - dev
   #   paths:
