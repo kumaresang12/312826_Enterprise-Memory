@@ -3,9 +3,9 @@ run-name: Enterprise Memory Build and Deploy | env=${{ github.event.inputs.envir
 
 on:
   # Uncomment this section when you are ready for a full automated build+deploy
-  #push:
-  #branches:
-  # - feat/RIAI-1234-EM-pipelines
+  push:
+  branches:
+   - feat/RIAI-6186-Cognee-Enterprise-Memory-dev
   #     - main
   #     - dev
   #   paths:
@@ -73,7 +73,7 @@ jobs:
     with:
       # Working directory where the application source code is located
       # Prefixed automatically to dockerfile, docker-context, and k8s-manifests-path
-      working-directory: "."
+      working-directory: "Cognee-Enterprise_memory/"
 
       # ─────────────────────────────────────────────────────────────────────────
       # ENVIRONMENT CONFIGURATION
@@ -213,8 +213,8 @@ jobs:
 
       # Dry-run mode - preview deployment without making actual changes
       # Useful for validating manifests and seeing what would be deployed
-      dry-run: ${{ inputs.dry-run }}
-      #dry-run: false
+      #dry-run: ${{ inputs.dry-run }}
+      dry-run: false
 
       # Inherit all secrets from the calling workflow
       # This passes credentials or other secrets to the reusable workflow
