@@ -73,7 +73,7 @@ jobs:
     with:
       # Working directory where the application source code is located
       # Prefixed automatically to dockerfile, docker-context, and k8s-manifests-path
-      working-directory: "."
+      working-directory: "Cognee-Enterprise-Memory"
 
       # ─────────────────────────────────────────────────────────────────────────
       # ENVIRONMENT CONFIGURATION
@@ -117,7 +117,7 @@ jobs:
       # ─────────────────────────────────────────────────────────────────────────
       # ECR repository name (without the full URI), containing namespace if applicable
       # The full URI is constructed as: <account>.dkr.ecr.<region>.amazonaws.com/<namespace><repo>
-      ecr-repository: "reinvention-ai/enterprise-memory"
+      ecr-repository: "reinvention-ai/enterprise-memory-cognee"
 
       # Path to the Dockerfile relative to the repository root
       dockerfile: Dockerfile
@@ -213,8 +213,8 @@ jobs:
 
       # Dry-run mode - preview deployment without making actual changes
       # Useful for validating manifests and seeing what would be deployed
-      dry-run: ${{ inputs.dry-run }}
-      #dry-run: false
+      #dry-run: ${{ inputs.dry-run }}
+      dry-run: false
 
       # Inherit all secrets from the calling workflow
       # This passes credentials or other secrets to the reusable workflow
