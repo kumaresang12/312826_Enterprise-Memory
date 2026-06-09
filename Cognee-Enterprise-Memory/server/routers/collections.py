@@ -297,6 +297,24 @@ def _derive_health(status: str | None, s: dict[str, int]) -> str:
     return "pending"
 
 
+async def _enrich(base: CollectionOut, rec: dict[str, Any]) -> DatasetOut:
+    """Enrich a merged collection record with live graph stats + derived signals.
+
+    Stats degrade silently to zero counts when the dataset hasn't been
+    cognified yet or the upstream graph fetch fails.
+    """
+    if rec.get("cognify_status") == "succeeded":
+        stats = await _collect_stats(rec["name"])
+    else:
+        stats = {"documents": 0, "chunks": 0, "entities": 0, "edges": 0, "nodes": 0}
+    return DatasetOut(
+        **base.model_dump(),
+        stats=DatasetStats(**stats),
+        trust=_derive_trust(rec.get("cognify_status"), stats),
+        health=_derive_health(rec.get("cognify_status"), stats),
+    )
+
+
 @router.get("/datasets", response_model=list[DatasetOut])
 async def list_datasets() -> list[DatasetOut]:
     """List collections enriched with live graph stats and a derived trust score.
@@ -310,26 +328,18 @@ async def list_datasets() -> list[DatasetOut]:
 
     async def _one(rec: dict[str, Any]) -> DatasetOut:
         base = _merge(rec, upstream_ids.get(rec["name"]))
-        if rec.get("cognify_status") == "succeeded":
-            async with sem:
-                stats = await _collect_stats(rec["name"])
-        else:
-            stats = {"documents": 0, "chunks": 0, "entities": 0, "edges": 0, "nodes": 0}
-        return DatasetOut(
-            **base.model_dump(),
-            stats=DatasetStats(**stats),
-            trust=_derive_trust(rec.get("cognify_status"), stats),
-            health=_derive_health(rec.get("cognify_status"), stats),
-        )
+        async with sem:
+            return await _enrich(base, rec)
 
     return await asyncio.gather(*[_one(r) for r in records])
 
 
-@router.get("/collections/{collection_id}", response_model=CollectionOut)
-async def read_collection(collection_id: str) -> CollectionOut:
+@router.get("/collections/{collection_id}", response_model=DatasetOut)
+async def read_collection(collection_id: str) -> DatasetOut:
     rec = await _require_by_id(collection_id)
     upstream_ids = await _index_upstream()
-    return _merge(rec, upstream_ids.get(rec["name"]))
+    base = _merge(rec, upstream_ids.get(rec["name"]))
+    return await _enrich(base, rec)
 
 
 @router.patch("/collections/{collection_id}", response_model=CollectionOut)
