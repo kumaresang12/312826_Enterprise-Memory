@@ -22,7 +22,6 @@ WORKDIR /app
 # Install only runtime dependencies (no build tools)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq5 \
-    git \
     curl \
     && rm -rf /var/lib/apt/lists/*
 

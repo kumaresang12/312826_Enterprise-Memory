@@ -12,7 +12,6 @@ RUN python -m pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir cognee python-dotenv pandas openpyxl xlrd pyxlsb
 
 COPY Cognee-Service/run_upstream_cognee.py /app/run_upstream_cognee.py
-COPY Cognee-Service/upstream_ext /app/upstream_ext
 
 EXPOSE 8091
 

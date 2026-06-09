@@ -30,17 +30,32 @@ from .config import settings
 # ~1M space; on collision we retry up to ``_ID_MAX_RETRIES`` times.
 _ID_PREFIX = "EM-DS-"
 _ID_MAX_RETRIES = 20
+_UPLOAD_ID_PREFIX = "EM-UP-"
+
+_DEFAULT_LLM_OCR = False
+_DEFAULT_OLD_FILE_THRESHOLD_DAYS = 730
+_DEFAULT_DATA_RETENTION_POLICY = "expiry_365_auto_archive_90d"
+_DEFAULT_RETENTION_DEFAULT_EXPIRY_DAYS = 365
+_DEFAULT_RETENTION_AUTO_ARCHIVE_AFTER_DAYS = 7
+_DEFAULT_RETENTION_EXPIRY_WARNING_DAYS = 7
+_DEFAULT_RETENTION_COLD_THRESHOLD_DAYS = 90
+_DEFAULT_RETENTION_UNARCHIVE_EXTEND_DAYS = 14
+_DEFAULT_RETENTION_ENABLE_AUTO_ARCHIVING = True
 
 
 def _new_external_id() -> str:
     return f"{_ID_PREFIX}{secrets.randbelow(1_000_000):06d}"
 
+
+def _new_upload_id() -> str:
+    return f"{_UPLOAD_ID_PREFIX}{secrets.randbelow(1_000_000):06d}"
+
 logger = logging.getLogger(__name__)
 
 _pool: asyncpg.Pool | None = None
 _TABLE: str = '"em".em_collections'  # set in init_store()
+_UPLOADS_TABLE: str = '"em".em_collection_uploads'  # set in init_store()
 _JOBS_TABLE: str = '"em".em_repo_jobs'  # set in init_store()
-
 
 def _validate_ident(name: str) -> str:
     if not name or not all(c.isalnum() or c == "_" for c in name):
@@ -55,6 +70,16 @@ CREATE TABLE IF NOT EXISTS {schema}.em_collections (
     visibility       TEXT NOT NULL DEFAULT 'private',
     document_types   JSONB NOT NULL DEFAULT '[]'::jsonb,
     metadata_fields  JSONB NOT NULL DEFAULT '[]'::jsonb,
+    llm_ocr                   BOOLEAN NOT NULL DEFAULT FALSE,
+    old_file_threshold_days   INTEGER NOT NULL DEFAULT 730,
+    data_retention_policy     TEXT NOT NULL DEFAULT 'expiry_365_auto_archive_90d',
+    retention_default_expiry_days         INTEGER NOT NULL DEFAULT 365,
+    retention_auto_archive_after_days     INTEGER NOT NULL DEFAULT 7,
+    retention_expiry_warning_days         INTEGER NOT NULL DEFAULT 7,
+    retention_cold_document_threshold_days INTEGER NOT NULL DEFAULT 90,
+    retention_unarchive_extend_days       INTEGER NOT NULL DEFAULT 14,
+    retention_enable_auto_archiving       BOOLEAN NOT NULL DEFAULT TRUE,
+    parent_collection_id      TEXT,
     created_at       TIMESTAMPTZ NOT NULL DEFAULT now(),
     updated_at       TIMESTAMPTZ NOT NULL DEFAULT now()
 );
@@ -63,9 +88,63 @@ ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_started_at 
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_finished_at TIMESTAMPTZ;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_error       TEXT;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS external_id         TEXT;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS llm_ocr                   BOOLEAN NOT NULL DEFAULT FALSE;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS old_file_threshold_days   INTEGER NOT NULL DEFAULT 730;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS data_retention_policy     TEXT NOT NULL DEFAULT 'expiry_365_auto_archive_90d';
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_default_expiry_days         INTEGER NOT NULL DEFAULT 365;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_auto_archive_after_days     INTEGER NOT NULL DEFAULT 7;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_expiry_warning_days         INTEGER NOT NULL DEFAULT 7;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_cold_document_threshold_days INTEGER NOT NULL DEFAULT 90;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_unarchive_extend_days       INTEGER NOT NULL DEFAULT 14;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_enable_auto_archiving       BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS parent_collection_id      TEXT;
+-- Drop legacy collection-level chunking / embedding / retrieval / permission
+-- columns. These were removed from the API; existing deployments shed the
+-- now-unused columns (and their data) on next startup.
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS chunking_strategy;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS chunk_size_tokens;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS chunk_overlap_tokens;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS embedding_model;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS previous_embedding_model;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS embedding_updated_at;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS embedding_update_mode;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS retrieval_search_strategy;
+ALTER TABLE {schema}.em_collections DROP COLUMN IF EXISTS permissions;
 CREATE UNIQUE INDEX IF NOT EXISTS em_collections_external_id_uq
     ON {schema}.em_collections (external_id);
+"""
 
+_UPLOADS_SCHEMA_SQL = """
+CREATE TABLE IF NOT EXISTS {schema}.em_collection_uploads (
+    id                           TEXT PRIMARY KEY,
+    collection_name              TEXT NOT NULL,
+    files                        JSONB NOT NULL DEFAULT '[]'::jsonb,
+    document_description         TEXT NOT NULL DEFAULT '',
+    metadata_tags                JSONB NOT NULL DEFAULT '[]'::jsonb,
+    language                     TEXT,
+    content_type                 TEXT,
+    source_system                TEXT,
+    document_permission          TEXT NOT NULL DEFAULT 'private',
+    domain                       TEXT,
+    client                       TEXT,
+    regulation                   TEXT,
+    product_version              TEXT,
+    confidentiality              TEXT,
+    llm_ocr_override             BOOLEAN,
+    skip_image_url_vectorisation BOOLEAN NOT NULL DEFAULT FALSE,
+    apply_pii_scrubbing          BOOLEAN NOT NULL DEFAULT FALSE,
+    share_to                     JSONB NOT NULL DEFAULT '[]'::jsonb,
+    upload_source                TEXT,
+    source_preset                TEXT,
+    amends_existing              BOOLEAN NOT NULL DEFAULT FALSE,
+    upload_status                TEXT NOT NULL DEFAULT 'pending',
+    upstream_result              JSONB,
+    created_at                   TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at                   TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+-- Removed per-document override that inherited from the (now-removed)
+-- collection-level chunking_strategy.
+ALTER TABLE {schema}.em_collection_uploads DROP COLUMN IF EXISTS chunking_strategy_override;
 -- Repo/codify ingest jobs. ``job_type`` distinguishes the text path
 -- (``repo`` -> upstream /add + /cognify) from the structural path
 -- (``codify`` -> upstream /code/datapoints). ``counts`` is a free-form
@@ -97,6 +176,12 @@ ALTER TABLE {schema}.em_repo_jobs ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPT
 
 _SELECT_COLS = (
     "external_id AS id, name, description, visibility, document_types, metadata_fields,"
+    " llm_ocr,"
+    " old_file_threshold_days, data_retention_policy,"
+    " retention_default_expiry_days, retention_auto_archive_after_days,"
+    " retention_expiry_warning_days, retention_cold_document_threshold_days,"
+    " retention_unarchive_extend_days, retention_enable_auto_archiving,"
+    " parent_collection_id,"
     " created_at, updated_at,"
     " cognify_status, cognify_started_at, cognify_finished_at, cognify_error"
 )
@@ -112,7 +197,10 @@ def _utc_iso(dt: datetime | None) -> str | None:
 
 def _row_to_dict(row: asyncpg.Record) -> dict[str, Any]:
     d = dict(row)
-    for k in ("document_types", "metadata_fields"):
+    for k in (
+        "document_types",
+        "metadata_fields",
+    ):
         v = d.get(k)
         if isinstance(v, str):
             try:
@@ -121,6 +209,44 @@ def _row_to_dict(row: asyncpg.Record) -> dict[str, Any]:
                 d[k] = []
         elif v is None:
             d[k] = []
+    d["llm_ocr"] = bool(d.get("llm_ocr", _DEFAULT_LLM_OCR))
+    d["old_file_threshold_days"] = (
+        _DEFAULT_OLD_FILE_THRESHOLD_DAYS
+        if d.get("old_file_threshold_days") is None
+        else int(d["old_file_threshold_days"])
+    )
+    d["data_retention_policy"] = (
+        d.get("data_retention_policy") or _DEFAULT_DATA_RETENTION_POLICY
+    )
+    d["retention_default_expiry_days"] = (
+        _DEFAULT_RETENTION_DEFAULT_EXPIRY_DAYS
+        if d.get("retention_default_expiry_days") is None
+        else int(d["retention_default_expiry_days"])
+    )
+    d["retention_auto_archive_after_days"] = (
+        _DEFAULT_RETENTION_AUTO_ARCHIVE_AFTER_DAYS
+        if d.get("retention_auto_archive_after_days") is None
+        else int(d["retention_auto_archive_after_days"])
+    )
+    d["retention_expiry_warning_days"] = (
+        _DEFAULT_RETENTION_EXPIRY_WARNING_DAYS
+        if d.get("retention_expiry_warning_days") is None
+        else int(d["retention_expiry_warning_days"])
+    )
+    d["retention_cold_document_threshold_days"] = (
+        _DEFAULT_RETENTION_COLD_THRESHOLD_DAYS
+        if d.get("retention_cold_document_threshold_days") is None
+        else int(d["retention_cold_document_threshold_days"])
+    )
+    d["retention_unarchive_extend_days"] = (
+        _DEFAULT_RETENTION_UNARCHIVE_EXTEND_DAYS
+        if d.get("retention_unarchive_extend_days") is None
+        else int(d["retention_unarchive_extend_days"])
+    )
+    d["retention_enable_auto_archiving"] = bool(
+        d.get("retention_enable_auto_archiving", _DEFAULT_RETENTION_ENABLE_AUTO_ARCHIVING)
+    )
+    d["parent_collection_id"] = d.get("parent_collection_id")
     d["created_at"] = _utc_iso(d.get("created_at"))
     d["updated_at"] = _utc_iso(d.get("updated_at"))
     d["cognify_started_at"]  = _utc_iso(d.get("cognify_started_at"))
@@ -142,12 +268,13 @@ def _safe_dsn(dsn: str) -> str:
 
 async def init_store() -> None:
     """Create the asyncpg pool and ensure the schema. Idempotent."""
-    global _pool, _TABLE, _JOBS_TABLE
+    global _pool, _TABLE, _UPLOADS_TABLE, _JOBS_TABLE
     if _pool is not None:
         return
     dsn = settings.local_db_dsn
     schema = _validate_ident(settings.local_db_schema)
     _TABLE = f'"{schema}".em_collections'
+    _UPLOADS_TABLE = f'"{schema}".em_collection_uploads'
     _JOBS_TABLE = f'"{schema}".em_repo_jobs'
     logger.info(
         "connecting local metadata store \u2014 %s schema=%s", _safe_dsn(dsn), schema
@@ -160,6 +287,7 @@ async def init_store() -> None:
     )
     async with _pool.acquire() as conn:
         await conn.execute(_SCHEMA_SQL.format(schema=f'"{schema}"'))
+        await conn.execute(_UPLOADS_SCHEMA_SQL.format(schema=f'"{schema}"'))
         # Backfill external_id for any legacy rows (pre-id schema).
         legacy = await conn.fetch(
             f"SELECT name FROM {_TABLE} WHERE external_id IS NULL"
@@ -236,8 +364,13 @@ async def create(record: dict[str, Any]) -> dict[str, Any]:
                     f"""
                     INSERT INTO {_TABLE}
                         (name, external_id, description, visibility,
-                         document_types, metadata_fields)
-                    VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb)
+                         document_types, metadata_fields, llm_ocr,
+                        old_file_threshold_days, data_retention_policy,
+                        retention_default_expiry_days, retention_auto_archive_after_days,
+                        retention_expiry_warning_days, retention_cold_document_threshold_days,
+                        retention_unarchive_extend_days, retention_enable_auto_archiving,
+                        parent_collection_id)
+                    VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
                     RETURNING {_SELECT_COLS}
                     """,
                     name,
@@ -246,6 +379,16 @@ async def create(record: dict[str, Any]) -> dict[str, Any]:
                     record.get("visibility", "private"),
                     json.dumps(record.get("document_types") or []),
                     json.dumps(record.get("metadata_fields") or []),
+                    bool(record.get("llm_ocr", _DEFAULT_LLM_OCR)),
+                    int(record.get("old_file_threshold_days", _DEFAULT_OLD_FILE_THRESHOLD_DAYS)),
+                    record.get("data_retention_policy") or _DEFAULT_DATA_RETENTION_POLICY,
+                    int(record.get("retention_default_expiry_days", _DEFAULT_RETENTION_DEFAULT_EXPIRY_DAYS)),
+                    int(record.get("retention_auto_archive_after_days", _DEFAULT_RETENTION_AUTO_ARCHIVE_AFTER_DAYS)),
+                    int(record.get("retention_expiry_warning_days", _DEFAULT_RETENTION_EXPIRY_WARNING_DAYS)),
+                    int(record.get("retention_cold_document_threshold_days", _DEFAULT_RETENTION_COLD_THRESHOLD_DAYS)),
+                    int(record.get("retention_unarchive_extend_days", _DEFAULT_RETENTION_UNARCHIVE_EXTEND_DAYS)),
+                    bool(record.get("retention_enable_auto_archiving", _DEFAULT_RETENTION_ENABLE_AUTO_ARCHIVING)),
+                    record.get("parent_collection_id"),
                 )
                 break
             except asyncpg.UniqueViolationError as exc:
@@ -273,6 +416,21 @@ async def update(name: str, patch: dict[str, Any]) -> dict[str, Any]:
         if k in patch:
             fields.append(f"{k} = ${len(values) + 1}::jsonb")
             values.append(json.dumps(patch[k] or []))
+    for k in (
+        "llm_ocr",
+        "old_file_threshold_days",
+        "data_retention_policy",
+        "retention_default_expiry_days",
+        "retention_auto_archive_after_days",
+        "retention_expiry_warning_days",
+        "retention_cold_document_threshold_days",
+        "retention_unarchive_extend_days",
+        "retention_enable_auto_archiving",
+        "parent_collection_id",
+    ):
+        if k in patch:
+            fields.append(f"{k} = ${len(values) + 1}")
+            values.append(patch[k])
     if not fields:
         existing = await get(name)
         if existing is None:
@@ -327,7 +485,39 @@ async def set_cognify_status(
         await conn.execute(sql, status, error, name)
 
 
-# ── Repo / codify ingest jobs ─────────────────────────────────────────
+# ── Upload records ─────────────────────────────────────────────────────
+
+_UPLOAD_SELECT_COLS = (
+    "id, collection_name, files, document_description, metadata_tags,"
+    " language, content_type, source_system, document_permission,"
+    " domain, client, regulation, product_version, confidentiality,"
+    " llm_ocr_override,"
+    " skip_image_url_vectorisation, apply_pii_scrubbing,"
+    " share_to, upload_source, source_preset, amends_existing,"
+    " upload_status, upstream_result, created_at, updated_at"
+)
+
+
+def _upload_row_to_dict(row: asyncpg.Record) -> dict[str, Any]:
+    d = dict(row)
+    for k in ("files", "metadata_tags", "share_to"):
+        v = d.get(k)
+        if isinstance(v, str):
+            try:
+                d[k] = json.loads(v)
+            except ValueError:
+                d[k] = []
+        elif v is None:
+            d[k] = []
+    if isinstance(d.get("upstream_result"), str):
+        try:
+            d["upstream_result"] = json.loads(d["upstream_result"])
+        except ValueError:
+            pass
+    d["created_at"] = _utc_iso(d.get("created_at"))
+    d["updated_at"] = _utc_iso(d.get("updated_at"))
+    return d
+
 _JOB_SELECT_COLS = (
     "job_id, collection_name, job_type, source, status, message, error,"
     " counts, created_at, updated_at"
@@ -347,6 +537,140 @@ def _job_row_to_dict(row: asyncpg.Record) -> dict[str, Any]:
     d["created_at"] = _utc_iso(d.get("created_at"))
     d["updated_at"] = _utc_iso(d.get("updated_at"))
     return d
+
+async def create_upload_record(collection_name: str, data: dict[str, Any]) -> dict[str, Any]:
+    pool = _get_pool()
+    async with pool.acquire() as conn:
+        for _ in range(_ID_MAX_RETRIES):
+            new_id = _new_upload_id()
+            try:
+                row = await conn.fetchrow(
+                    f"""
+                    INSERT INTO {_UPLOADS_TABLE} (
+                        id, collection_name, files,
+                        document_description, metadata_tags,
+                        language, content_type, source_system, document_permission,
+                        domain, client, regulation, product_version, confidentiality,
+                        llm_ocr_override,
+                        skip_image_url_vectorisation, apply_pii_scrubbing,
+                        share_to, upload_source, source_preset, amends_existing,
+                        upload_status
+                    ) VALUES (
+                        $1, $2, $3::jsonb,
+                        $4, $5::jsonb,
+                        $6, $7, $8, $9,
+                        $10, $11, $12, $13, $14,
+                        $15,
+                        $16, $17,
+                        $18::jsonb, $19, $20, $21,
+                        $22
+                    )
+                    RETURNING {_UPLOAD_SELECT_COLS}
+                    """,
+                    new_id, collection_name,
+                    json.dumps(data.get("files") or []),
+                    data.get("document_description") or "",
+                    json.dumps(data.get("metadata_tags") or []),
+                    data.get("language"),
+                    data.get("content_type"),
+                    data.get("source_system"),
+                    data.get("document_permission") or "private",
+                    data.get("domain"),
+                    data.get("client"),
+                    data.get("regulation"),
+                    data.get("product_version"),
+                    data.get("confidentiality"),
+                    data.get("llm_ocr_override"),
+                    bool(data.get("skip_image_url_vectorisation", False)),
+                    bool(data.get("apply_pii_scrubbing", False)),
+                    json.dumps(data.get("share_to") or []),
+                    data.get("upload_source"),
+                    data.get("source_preset"),
+                    bool(data.get("amends_existing", False)),
+                    "pending",
+                )
+                return _upload_row_to_dict(row)
+            except asyncpg.UniqueViolationError:
+                continue
+    raise RuntimeError("could not allocate a unique EM-UP-XXXXXX id after retries")
+
+
+async def update_upload_status(
+    upload_id: str,
+    status: str,
+    upstream_result: Any = None,
+) -> None:
+    pool = _get_pool()
+    async with pool.acquire() as conn:
+        await conn.execute(
+            f"""
+            UPDATE {_UPLOADS_TABLE}
+            SET upload_status = $1, upstream_result = $2::jsonb, updated_at = now()
+            WHERE id = $3
+            """,
+            status,
+            json.dumps(upstream_result) if upstream_result is not None else None,
+            upload_id,
+        )
+
+
+async def update_upload_metadata(upload_id: str, patch: dict[str, Any]) -> dict[str, Any] | None:
+    """Patch mutable metadata columns of an upload record."""
+    pool = _get_pool()
+    _EDITABLE = (
+        "document_description", "metadata_tags", "language", "content_type",
+        "source_system", "document_permission", "domain", "client", "regulation",
+        "product_version", "confidentiality",
+        "llm_ocr_override", "skip_image_url_vectorisation", "apply_pii_scrubbing",
+        "upload_source", "source_preset", "amends_existing",
+    )
+    _JSONB = {"metadata_tags", "share_to"}
+    fields: list[str] = []
+    values: list[Any] = []
+    for k in _EDITABLE:
+        if k not in patch:
+            continue
+        if k in _JSONB:
+            fields.append(f"{k} = ${len(values) + 1}::jsonb")
+            values.append(json.dumps(patch[k] if patch[k] is not None else []))
+        else:
+            fields.append(f"{k} = ${len(values) + 1}")
+            values.append(patch[k])
+    if "share_to" in patch:
+        fields.append(f"share_to = ${len(values) + 1}::jsonb")
+        values.append(json.dumps(patch["share_to"] if patch["share_to"] is not None else []))
+    if not fields:
+        return await get_upload_record(upload_id)
+    fields.append("updated_at = now()")
+    values.append(upload_id)
+    sql = (
+        f"UPDATE {_UPLOADS_TABLE} SET {', '.join(fields)} WHERE id = ${len(values)}"
+        f" RETURNING {_UPLOAD_SELECT_COLS}"
+    )
+    async with pool.acquire() as conn:
+        row = await conn.fetchrow(sql, *values)
+    return _upload_row_to_dict(row) if row else None
+
+
+async def get_upload_record(upload_id: str) -> dict[str, Any] | None:
+    pool = _get_pool()
+    async with pool.acquire() as conn:
+        row = await conn.fetchrow(
+            f"SELECT {_UPLOAD_SELECT_COLS} FROM {_UPLOADS_TABLE} WHERE id = $1",
+            upload_id,
+        )
+    return _upload_row_to_dict(row) if row else None
+
+
+async def list_uploads_for_collection(collection_name: str) -> list[dict[str, Any]]:
+    pool = _get_pool()
+    async with pool.acquire() as conn:
+        rows = await conn.fetch(
+            f"SELECT {_UPLOAD_SELECT_COLS} FROM {_UPLOADS_TABLE}"
+            f" WHERE collection_name = $1 ORDER BY created_at DESC",
+            collection_name,
+        )
+    return [_upload_row_to_dict(r) for r in rows]
 
 
 async def create_repo_job(

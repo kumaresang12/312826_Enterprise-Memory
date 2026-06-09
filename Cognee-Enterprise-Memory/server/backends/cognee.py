@@ -9,6 +9,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import os
 import random
 import re
 import time
@@ -44,6 +45,33 @@ def _summarise_req(params, json_body, data, files) -> str:
                 names.append(repr(entry)[:40])
         parts.append(f"files=[{', '.join(names)}]")
     return " ".join(parts) or "(no body)"
+
+
+def _upstream_error(resp: httpx.Response) -> BackendError:
+    """Convert upstream failures into clearer backend errors where possible."""
+    detail = (resp.text or "").strip()
+    lowered = detail.lower()
+
+    # Cognee returns 500 with PipelineRunFailedError when no loader exists for
+    # a given file extension. Expose this as a client-side 400 with guidance.
+    if "no loader found for file:" in lowered:
+        match = re.search(r"no loader found for file:\s*([^'\"\]]+)", detail, re.IGNORECASE)
+        file_hint = "uploaded file"
+        if match:
+            raw_path = match.group(1).strip()
+            file_hint = os.path.basename(raw_path) or file_hint
+        return BackendError(
+            400,
+            (
+                "unsupported file type for upstream ingestion"
+                f" ({file_hint}). "
+                "Upstream loader for this extension is not available. "
+                "Use a supported format (for example pdf, txt, docx, csv) "
+                "or rebuild cognee-upstream with spreadsheet loader dependencies."
+            ),
+        )
+
+    return BackendError(resp.status_code, detail)
 
 
 class CogneeBackend(MemoryBackend):
@@ -258,7 +286,7 @@ class CogneeBackend(MemoryBackend):
         except ValueError:
             return {"status": "ok"}
 
-    async def add_data_points(
+	async def add_data_points(
         self,
         dataset_name: str,
         nodes: list[dict[str, Any]],

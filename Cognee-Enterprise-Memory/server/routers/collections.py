@@ -11,7 +11,7 @@ import logging
 import re
 from typing import Any, Literal
 
-from fastapi import APIRouter, BackgroundTasks, File, HTTPException, Query, UploadFile
+from fastapi import APIRouter, BackgroundTasks, File, Form, HTTPException, Query, UploadFile
 from pydantic import BaseModel, Field, field_validator
 
 from .. import store
@@ -36,6 +36,16 @@ class CollectionCreate(BaseModel):
     visibility: Literal["private", "public"] = "private"
     document_types: list[str] = Field(default_factory=list)
     metadata_fields: list[MetadataField] = Field(default_factory=list)
+    llm_ocr: bool = False
+    old_file_threshold_days: int = Field(730, ge=1, le=36500)
+    data_retention_policy: str = "expiry_365_auto_archive_90d"
+    retention_default_expiry_days: int = Field(365, ge=1, le=36500)
+    retention_auto_archive_after_days: int = Field(7, ge=0, le=36500)
+    retention_expiry_warning_days: int = Field(7, ge=0, le=36500)
+    retention_cold_document_threshold_days: int = Field(90, ge=0, le=36500)
+    retention_unarchive_extend_days: int = Field(14, ge=0, le=36500)
+    retention_enable_auto_archiving: bool = True
+    parent_collection_id: str | None = None
 
     @field_validator("name")
     @classmethod
@@ -54,6 +64,16 @@ class CollectionOut(BaseModel):
     visibility: Literal["private", "public"] = "private"
     document_types: list[str] = Field(default_factory=list)
     metadata_fields: list[MetadataField] = Field(default_factory=list)
+    llm_ocr: bool = False
+    old_file_threshold_days: int = 730
+    data_retention_policy: str = "expiry_365_auto_archive_90d"
+    retention_default_expiry_days: int = 365
+    retention_auto_archive_after_days: int = 7
+    retention_expiry_warning_days: int = 7
+    retention_cold_document_threshold_days: int = 90
+    retention_unarchive_extend_days: int = 14
+    retention_enable_auto_archiving: bool = True
+    parent_collection_id: str | None = None
     created_at: str | None = None
     updated_at: str | None = None
     upstream_id: str | None = None
@@ -62,6 +82,72 @@ class CollectionOut(BaseModel):
     cognify_started_at: str | None = None
     cognify_finished_at: str | None = None
     cognify_error: str | None = None
+
+
+class CollectionUpdate(BaseModel):
+    description: str | None = None
+    visibility: Literal["private", "public"] | None = None
+    document_types: list[str] | None = None
+    metadata_fields: list[MetadataField] | None = None
+    llm_ocr: bool | None = None
+    old_file_threshold_days: int | None = Field(default=None, ge=1, le=36500)
+    data_retention_policy: str | None = None
+    retention_default_expiry_days: int | None = Field(default=None, ge=1, le=36500)
+    retention_auto_archive_after_days: int | None = Field(default=None, ge=0, le=36500)
+    retention_expiry_warning_days: int | None = Field(default=None, ge=0, le=36500)
+    retention_cold_document_threshold_days: int | None = Field(default=None, ge=0, le=36500)
+    retention_unarchive_extend_days: int | None = Field(default=None, ge=0, le=36500)
+    retention_enable_auto_archiving: bool | None = None
+    parent_collection_id: str | None = None
+
+
+class DocumentUploadOut(BaseModel):
+    id: str
+    collection_id: str
+    collection: str
+    files: list[dict] = Field(default_factory=list)
+    document_description: str = ""
+    metadata_tags: list[str] = Field(default_factory=list)
+    language: str | None = None
+    content_type: str | None = None
+    source_system: str | None = None
+    document_permission: str = "private"
+    domain: str | None = None
+    client: str | None = None
+    regulation: str | None = None
+    product_version: str | None = None
+    confidentiality: str | None = None
+    llm_ocr_override: bool | None = None
+    skip_image_url_vectorisation: bool = False
+    apply_pii_scrubbing: bool = False
+    share_to: list[str] = Field(default_factory=list)
+    upload_source: str | None = None
+    source_preset: str | None = None
+    amends_existing: bool = False
+    upload_status: str = "pending"
+    created_at: str | None = None
+    updated_at: str | None = None
+
+
+class DocumentUploadUpdate(BaseModel):
+    document_description: str | None = None
+    metadata_tags: list[str] | None = None
+    language: str | None = None
+    content_type: str | None = None
+    source_system: str | None = None
+    document_permission: str | None = None
+    domain: str | None = None
+    client: str | None = None
+    regulation: str | None = None
+    product_version: str | None = None
+    confidentiality: str | None = None
+    llm_ocr_override: bool | None = None
+    skip_image_url_vectorisation: bool | None = None
+    apply_pii_scrubbing: bool | None = None
+    share_to: list[str] | None = None
+    upload_source: str | None = None
+    source_preset: str | None = None
+    amends_existing: bool | None = None
 
 
 # ── Helpers ───────────────────────────────────────────────────────────
@@ -83,6 +169,16 @@ def _merge(record: dict[str, Any], upstream_id: str | None) -> CollectionOut:
         visibility=record.get("visibility", "private"),
         document_types=record.get("document_types") or [],
         metadata_fields=record.get("metadata_fields") or [],
+        llm_ocr=bool(record.get("llm_ocr", False)),
+        old_file_threshold_days=record.get("old_file_threshold_days") or 730,
+        data_retention_policy=record.get("data_retention_policy") or "expiry_365_auto_archive_90d",
+        retention_default_expiry_days=record.get("retention_default_expiry_days") or 365,
+        retention_auto_archive_after_days=record.get("retention_auto_archive_after_days") or 7,
+        retention_expiry_warning_days=record.get("retention_expiry_warning_days") or 7,
+        retention_cold_document_threshold_days=record.get("retention_cold_document_threshold_days") or 90,
+        retention_unarchive_extend_days=record.get("retention_unarchive_extend_days") or 14,
+        retention_enable_auto_archiving=bool(record.get("retention_enable_auto_archiving", True)),
+        parent_collection_id=record.get("parent_collection_id"),
         created_at=record.get("created_at"),
         updated_at=record.get("updated_at"),
         upstream_id=upstream_id,
@@ -155,7 +251,8 @@ async def create_collection(payload: CollectionCreate) -> CollectionOut:
     """Create a new collection (local metadata only — upstream dataset
     is materialised on the first file upload)."""
     try:
-        rec = await store.create(payload.model_dump())
+        data = payload.model_dump()
+        rec = await store.create(data)
     except ValueError as exc:
         raise HTTPException(status_code=409, detail=str(exc)) from exc
     return _merge(rec, None)
@@ -235,6 +332,23 @@ async def read_collection(collection_id: str) -> CollectionOut:
     return _merge(rec, upstream_ids.get(rec["name"]))
 
 
+@router.patch("/collections/{collection_id}", response_model=CollectionOut)
+async def update_collection(collection_id: str, payload: CollectionUpdate) -> CollectionOut:
+    rec = await _require_by_id(collection_id)
+    patch = payload.model_dump(exclude_unset=True)
+    if patch.get("parent_collection_id") == collection_id:
+        raise HTTPException(status_code=400, detail="parent_collection_id cannot equal collection id")
+    if not patch:
+        upstream_ids = await _index_upstream()
+        return _merge(rec, upstream_ids.get(rec["name"]))
+    try:
+        updated = await store.update(rec["name"], patch)
+    except KeyError as exc:
+        raise HTTPException(status_code=404, detail=f"collection id {collection_id!r} not found") from exc
+    upstream_ids = await _index_upstream()
+    return _merge(updated, upstream_ids.get(updated["name"]))
+
+
 @router.delete("/collections/{collection_id}")
 async def delete_collection(
     background: BackgroundTasks,
@@ -281,23 +395,156 @@ async def delete_collection(
     }
 
 
-@router.post("/collections/{collection_id}/files")
+@router.post("/collections/{collection_id}/files", response_model=DocumentUploadOut)
 async def upload_files(
     collection_id: str,
     files: list[UploadFile] = File(...),
-) -> dict[str, Any]:
-    """Upload one or more files to a collection (proxies upstream /add)."""
+    document_description: str = Form(""),
+    metadata_tags: str = Form(""),
+    language: str | None = Form(None),
+    content_type_field: str | None = Form(None, alias="content_type"),
+    source_system: str | None = Form(None),
+    document_permission: str = Form("private"),
+    domain: str | None = Form(None),
+    client: str | None = Form(None),
+    regulation: str | None = Form(None),
+    product_version: str | None = Form(None),
+    confidentiality: str | None = Form(None),
+    llm_ocr_override: bool | None = Form(None),
+    skip_image_url_vectorisation: bool = Form(False),
+    apply_pii_scrubbing: bool = Form(False),
+    share_to: str = Form(""),
+    upload_source: str | None = Form(None),
+    source_preset: str | None = Form(None),
+    amends_existing: bool = Form(False),
+) -> DocumentUploadOut:
+    """Upload one or more files to a collection with metadata.
+
+    All files in the request share the same metadata fields.
+    The upload record is persisted to ``em_collection_uploads`` before
+    proxying to upstream Cognee.
+    """
     rec = await _require_by_id(collection_id)
     name = rec["name"]
-    payload = [
-        (f.filename or "upload.bin", await f.read(), f.content_type or "application/octet-stream")
-        for f in files
-    ]
+
+    file_payloads = []
+    files_meta = []
+    for f in files:
+        data = await f.read()
+        file_payloads.append(
+            (f.filename or "upload.bin", data, f.content_type or "application/octet-stream")
+        )
+        files_meta.append({
+            "filename": f.filename or "upload.bin",
+            "content_type": f.content_type or "application/octet-stream",
+            "size": len(data),
+        })
+
+    tags = [t.strip() for t in metadata_tags.split(",") if t.strip()] if metadata_tags else []
+
+    import json as _json
+    share_to_list: list[str] = []
+    if share_to:
+        try:
+            parsed = _json.loads(share_to)
+            share_to_list = parsed if isinstance(parsed, list) else [share_to]
+        except ValueError:
+            share_to_list = [s.strip() for s in share_to.split(",") if s.strip()]
+
+    upload_data = {
+        "files": files_meta,
+        "document_description": document_description,
+        "metadata_tags": tags,
+        "language": language,
+        "content_type": content_type_field,
+        "source_system": source_system,
+        "document_permission": document_permission,
+        "domain": domain,
+        "client": client,
+        "regulation": regulation,
+        "product_version": product_version,
+        "confidentiality": confidentiality,
+        "llm_ocr_override": llm_ocr_override,
+        "skip_image_url_vectorisation": skip_image_url_vectorisation,
+        "apply_pii_scrubbing": apply_pii_scrubbing,
+        "share_to": share_to_list,
+        "upload_source": upload_source,
+        "source_preset": source_preset,
+        "amends_existing": amends_existing,
+    }
+
+    upload_rec = await store.create_upload_record(name, upload_data)
+    upload_id = upload_rec["id"]
+
     try:
-        result = await get_upstream().add_files(name, payload)
+        result = await get_upstream().add_files(name, file_payloads)
     except UpstreamError as exc:
+        await store.update_upload_status(upload_id, "failed", {"error": exc.detail})
         raise HTTPException(status_code=exc.status, detail=exc.detail) from exc
-    return {"id": collection_id, "collection": name, "uploaded": len(payload), "upstream": result}
+
+    await store.update_upload_status(upload_id, "completed", result)
+    fresh = await store.get_upload_record(upload_id)
+    assert fresh is not None
+    return DocumentUploadOut(
+        id=fresh["id"],
+        collection_id=collection_id,
+        collection=name,
+        **{k: fresh[k] for k in DocumentUploadOut.model_fields if k not in ("id", "collection_id", "collection")},
+    )
+
+
+@router.get("/collections/{collection_id}/uploads", response_model=list[DocumentUploadOut])
+async def list_uploads(collection_id: str) -> list[DocumentUploadOut]:
+    """List all upload records for a collection."""
+    rec = await _require_by_id(collection_id)
+    rows = await store.list_uploads_for_collection(rec["name"])
+    return [
+        DocumentUploadOut(
+            id=r["id"],
+            collection_id=collection_id,
+            collection=rec["name"],
+            **{k: r[k] for k in DocumentUploadOut.model_fields if k not in ("id", "collection_id", "collection")},
+        )
+        for r in rows
+    ]
+
+
+@router.get("/collections/{collection_id}/uploads/{upload_id}", response_model=DocumentUploadOut)
+async def get_upload(collection_id: str, upload_id: str) -> DocumentUploadOut:
+    """Get a single upload record."""
+    rec = await _require_by_id(collection_id)
+    row = await store.get_upload_record(upload_id)
+    if row is None or row["collection_name"] != rec["name"]:
+        raise HTTPException(status_code=404, detail=f"upload {upload_id!r} not found")
+    return DocumentUploadOut(
+        id=row["id"],
+        collection_id=collection_id,
+        collection=rec["name"],
+        **{k: row[k] for k in DocumentUploadOut.model_fields if k not in ("id", "collection_id", "collection")},
+    )
+
+
+@router.patch("/collections/{collection_id}/uploads/{upload_id}", response_model=DocumentUploadOut)
+async def update_upload(
+    collection_id: str,
+    upload_id: str,
+    payload: DocumentUploadUpdate,
+) -> DocumentUploadOut:
+    """Update mutable metadata fields of an upload record."""
+    rec = await _require_by_id(collection_id)
+    row = await store.get_upload_record(upload_id)
+    if row is None or row["collection_name"] != rec["name"]:
+        raise HTTPException(status_code=404, detail=f"upload {upload_id!r} not found")
+    patch = payload.model_dump(exclude_unset=True)
+    updated = await store.update_upload_metadata(upload_id, patch)
+    if updated is None:
+        raise HTTPException(status_code=404, detail=f"upload {upload_id!r} not found")
+    return DocumentUploadOut(
+        id=updated["id"],
+        collection_id=collection_id,
+        collection=rec["name"],
+        **{k: updated[k] for k in DocumentUploadOut.model_fields if k not in ("id", "collection_id", "collection")},
+    )
 
 
 @router.post("/collections/{collection_id}/cognify", status_code=202)

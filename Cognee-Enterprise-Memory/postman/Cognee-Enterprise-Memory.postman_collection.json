@@ -6,11 +6,10 @@
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl",      "value": "http://localhost:8095", "type": "string" },
-    { "key": "collectionId", "value": "EM-DS-000001",         "type": "string" },
-    { "key": "collectionName","value": "demo_collection",     "type": "string" },
-    { "key": "repoJobId",    "value": "repo-xxxxxxxxxxxxxxxx",   "type": "string" },
-    { "key": "codifyJobId",  "value": "codify-xxxxxxxxxxxxxxxx", "type": "string" }
+    { "key": "baseUrl",       "value": "http://localhost:8095", "type": "string" },
+    { "key": "collectionId",  "value": "EM-DS-000001",         "type": "string" },
+    { "key": "collectionName","value": "demo_collection",      "type": "string" },
+    { "key": "uploadId",      "value": "EM-UP-000001",         "type": "string" }
   ],
   "item": [
     {
@@ -61,12 +60,28 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"{{collectionName}}\",\n  \"description\": \"Demo collection created from Postman\",\n  \"visibility\": \"private\",\n  \"document_types\": [\"prose\"],\n  \"metadata_fields\": [\n    { \"key\": \"author\",  \"required\": false, \"source\": \"system\" },\n    { \"key\": \"region\",  \"required\": true,  \"source\": \"tenant\" }\n  ]\n}"
+              "raw": "{\n  \"name\": \"{{collectionName}}\",\n  \"description\": \"Demo collection created from Postman\",\n  \"visibility\": \"private\",\n  \"document_types\": [\"mixed\"],\n  \"metadata_fields\": [\n    { \"key\": \"author\", \"required\": false, \"source\": \"system\" },\n    { \"key\": \"domain\", \"required\": true, \"source\": \"tenant\" }\n  ],\n  \"chunking_strategy\": \"token_based\",\n  \"chunk_size_tokens\": 500,\n  \"chunk_overlap_tokens\": 100,\n  \"embedding_model\": \"text-embedding-ada-002\",\n  \"embedding_update_mode\": \"update_new\",\n  \"retrieval_search_strategy\": [\"section_based_topfiles\", \"knn\", \"keyword\"],\n  \"llm_ocr\": false,\n  \"old_file_threshold_days\": 90,\n  \"data_retention_policy\": \"Expiry 365d • Auto-archive on • Cold threshold 90d\",\n  \"retention_default_expiry_days\": 365,\n  \"retention_auto_archive_after_days\": 7,\n  \"retention_expiry_warning_days\": 7,\n  \"retention_cold_document_threshold_days\": 90,\n  \"retention_unarchive_extend_days\": 14,\n  \"retention_enable_auto_archiving\": true,\n  \"parent_collection_id\": null,\n  \"permissions\": [\n    { \"email\": \"admin@company.com\", \"permission\": \"admin\" },\n    { \"email\": \"user@company.com\", \"permission\": \"user\" }\n  ]\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/collections",
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections"]
+            }
+          }
+        },
+        {
+          "name": "PATCH /api/v1/collections/{id} — Update",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Updated collection from Postman\",\n  \"visibility\": \"private\",\n  \"document_types\": [\"mixed\", \"structured\"],\n  \"metadata_fields\": [\n    { \"key\": \"author\", \"required\": false, \"source\": \"system\" },\n    { \"key\": \"domain\", \"required\": true, \"source\": \"tenant\" }\n  ],\n  \"chunking_strategy\": \"token_based\",\n  \"chunk_size_tokens\": 600,\n  \"chunk_overlap_tokens\": 120,\n  \"embedding_model\": \"text-embedding-ada-002\",\n  \"embedding_update_mode\": \"update_new\",\n  \"retrieval_search_strategy\": [\"section_based_topfiles\", \"knn\", \"keyword\"],\n  \"llm_ocr\": false,\n  \"old_file_threshold_days\": 120,\n  \"data_retention_policy\": \"Expiry 400d • Auto-archive on • Cold threshold 90d\",\n  \"retention_default_expiry_days\": 400,\n  \"retention_auto_archive_after_days\": 7,\n  \"retention_expiry_warning_days\": 7,\n  \"retention_cold_document_threshold_days\": 90,\n  \"retention_unarchive_extend_days\": 14,\n  \"retention_enable_auto_archiving\": true,\n  \"parent_collection_id\": null,\n  \"permissions\": [\n    { \"email\": \"admin@company.com\", \"permission\": \"admin\" },\n    { \"email\": \"user@company.com\", \"permission\": \"user\" },\n    { \"email\": \"reader@company.com\", \"permission\": \"read\" }\n  ]\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}"]
             }
           }
         },
@@ -129,22 +144,98 @@
       "name": "Files",
       "item": [
         {
-          "name": "POST /api/v1/collections/{id}/files — Upload",
+          "name": "POST /api/v1/collections/{id}/files — Upload with metadata",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const j = pm.response.json();",
+                  "  if (j.id) pm.collectionVariables.set('uploadId', j.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
           "request": {
             "method": "POST",
             "header": [],
             "body": {
               "mode": "formdata",
               "formdata": [
-                { "key": "files", "type": "file", "src": [] }
-              ],
-              "description": "Add one or more files as `files`. Multiple file parts accepted."
+                { "key": "files", "type": "file", "src": [], "description": "One or more files to upload (max 10, 100 MB each)" },
+                { "key": "document_description", "value": "Brief summary of what this document contains", "type": "text" },
+                { "key": "metadata_tags", "value": "tag1, tag2, tag3", "type": "text", "description": "Comma-separated tags" },
+                { "key": "language", "value": "en", "type": "text", "description": "SYSTEM: Scopes retrieval to language-matched chunks" },
+                { "key": "content_type", "value": "policy", "type": "text", "description": "SYSTEM: Lets parsers filter by document type" },
+                { "key": "source_system", "value": "SharePoint", "type": "text", "description": "SYSTEM: Preserves provenance; auto-populated by connectors" },
+                { "key": "document_permission", "value": "private", "type": "text", "description": "SYSTEM: 'private' or 'public'" },
+                { "key": "domain", "value": "retail_banking", "type": "text", "description": "TENANT: Business domain for intelligent index matching" },
+                { "key": "client", "value": "ACME Corp", "type": "text", "description": "TENANT: Scopes documents to a client engagement" },
+                { "key": "regulation", "value": "GDPR", "type": "text", "description": "TENANT: Regulatory framework tag" },
+                { "key": "product_version", "value": "v2.1", "type": "text", "description": "TENANT: Scopes to a specific product version" },
+                { "key": "confidentiality", "value": "internal", "type": "text", "description": "TENANT: Data classification label" },
+                { "key": "chunking_strategy_override", "value": "", "type": "text", "description": "Leave blank to inherit from collection. Options: token_based, section_based" },
+                { "key": "llm_ocr_override", "value": "", "type": "text", "description": "Leave blank to inherit. Options: true, false" },
+                { "key": "skip_image_url_vectorisation", "value": "false", "type": "text", "description": "true = skip image-URL vectorisation" },
+                { "key": "apply_pii_scrubbing", "value": "false", "type": "text", "description": "true = mask sensitive data via regex patterns" },
+                { "key": "share_to", "value": "", "type": "text", "description": "Comma-separated collection IDs to share to (requires document_permission=public)" },
+                { "key": "upload_source", "value": "Local", "type": "text", "description": "Source/use-case identifier shown in collection list" },
+                { "key": "source_preset", "value": "", "type": "text", "description": "Optional preset label (e.g. SharePoint, Confluence, Drive)" },
+                { "key": "amends_existing", "value": "false", "type": "text", "description": "true = this upload creates a new version of an existing item" }
+              ]
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/files",
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}", "files"]
-            }
+            },
+            "description": "Upload one or more files with shared metadata. All metadata fields apply to every file in the batch. Saves an upload record to em_collection_uploads before proxying files to upstream Cognee."
+          }
+        },
+        {
+          "name": "GET /api/v1/collections/{id}/uploads — List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/uploads",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "uploads"]
+            },
+            "description": "List all upload records for a collection, ordered by created_at descending."
+          }
+        },
+        {
+          "name": "GET /api/v1/collections/{id}/uploads/{uploadId} — Read",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/uploads/{{uploadId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "uploads", "{{uploadId}}"]
+            },
+            "description": "Retrieve a single upload record by its EM-UP-NNNNNN id."
+          }
+        },
+        {
+          "name": "PATCH /api/v1/collections/{id}/uploads/{uploadId} — Update metadata",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"document_description\": \"Updated description\",\n  \"metadata_tags\": [\"tag1\", \"tag2\"],\n  \"language\": \"en\",\n  \"content_type\": \"policy\",\n  \"source_system\": \"SharePoint\",\n  \"document_permission\": \"private\",\n  \"domain\": \"retail_banking\",\n  \"client\": \"ACME Corp\",\n  \"regulation\": \"GDPR\",\n  \"product_version\": \"v2.1\",\n  \"confidentiality\": \"internal\",\n  \"chunking_strategy_override\": null,\n  \"llm_ocr_override\": null,\n  \"skip_image_url_vectorisation\": false,\n  \"apply_pii_scrubbing\": false,\n  \"share_to\": [],\n  \"upload_source\": \"Local\",\n  \"source_preset\": \"\",\n  \"amends_existing\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/uploads/{{uploadId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "uploads", "{{uploadId}}"]
+            },
+            "description": "Update mutable metadata fields of an upload record. All fields are optional — only include fields you want to change."
           }
         }
       ]
@@ -176,134 +267,6 @@
               "path": ["api", "v1", "collections", "{{collectionId}}", "cognify", "status"]
             },
             "description": "When status == 'succeeded' the response also carries `stats: { documents, chunks, entities, edges, nodes }`."
-          }
-        }
-      ]
-    },
-    {
-      "name": "Code Ingestion",
-      "description": "Two SDK-free ways to ingest a git repo into a collection's dataset. Both clone in EM's process. /repos uploads source as TEXT (semantic graph via /add+/cognify); /codify builds a PRECISE structural graph (tree-sitter -> upstream /code/datapoints wrapper). Both return 202 + job_id; poll the status request.",
-      "item": [
-        {
-          "name": "POST /api/v1/collections/{id}/repos — Ingest as text (202)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "var j = pm.response.json();",
-                  "if (j && j.job_id) {",
-                  "  pm.collectionVariables.set('repoJobId', j.job_id);",
-                  "  console.log('saved repoJobId =', j.job_id);",
-                  "}",
-                  "pm.test('202 with job_id', function () {",
-                  "  pm.expect(pm.response.code).to.eql(202);",
-                  "  pm.expect(j).to.have.property('job_id');",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"github_url\": \"https://github.com/karthikrajkumar/quadtree-geolocation\",\n  \"branch\": null,\n  \"languages\": [\"py\", \"js\", \"jsx\", \"ts\", \"tsx\", \"java\"],\n  \"paths\": null,\n  \"excludes\": null,\n  \"run_cognify\": false\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/repos",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "collections", "{{collectionId}}", "repos"]
-            },
-            "description": "Clone -> walk source files -> upload as text via upstream /add (+ optional /cognify when run_cognify=true). Pass `local_path` instead of `github_url` for an already-checked-out repo, and `github_token` for a private repo."
-          }
-        },
-        {
-          "name": "GET /api/v1/collections/{id}/repos/{job_id}",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/repos/{{repoJobId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "collections", "{{collectionId}}", "repos", "{{repoJobId}}"]
-            },
-            "description": "Poll a repo (text) ingest job. `counts` shows files_seen / files_uploaded / skipped + cognify status."
-          }
-        },
-        {
-          "name": "GET /api/v1/collections/{id}/repos — List jobs",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/repos",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "collections", "{{collectionId}}", "repos"]
-            }
-          }
-        },
-        {
-          "name": "POST /api/v1/collections/{id}/codify — Structural graph (202)",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "var j = pm.response.json();",
-                  "if (j && j.job_id) {",
-                  "  pm.collectionVariables.set('codifyJobId', j.job_id);",
-                  "  console.log('saved codifyJobId =', j.job_id);",
-                  "}",
-                  "pm.test('202 with job_id', function () {",
-                  "  pm.expect(pm.response.code).to.eql(202);",
-                  "  pm.expect(j).to.have.property('job_id');",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "POST",
-            "header": [{ "key": "Content-Type", "value": "application/json" }],
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"github_url\": \"https://github.com/karthikrajkumar/quadtree-geolocation\",\n  \"branch\": null,\n  \"languages\": [\"py\", \"js\", \"jsx\", \"ts\", \"tsx\", \"java\"],\n  \"paths\": null,\n  \"excludes\": null,\n  \"run_summaries\": false\n}"
-            },
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/codify",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "collections", "{{collectionId}}", "codify"]
-            },
-            "description": "Clone -> tree-sitter parse -> resolve symbols into JSON nodes/edges -> POST to upstream /api/v1/code/datapoints (which rebuilds cognee DataPoints + add_data_points). Set run_summaries=true to also build the CodeSummary vector index. Writes into the SAME dataset as documents."
-          }
-        },
-        {
-          "name": "GET /api/v1/collections/{id}/codify/{job_id}",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/codify/{{codifyJobId}}",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "collections", "{{collectionId}}", "codify", "{{codifyJobId}}"]
-            },
-            "description": "Poll a codify (structural) job. `counts` shows files_seen / files_parsed / nodes / edges / functions / classes / imports / imports_unresolved / calls / calls_unresolved / inherits / tests / routes / config_keys / reads_config / summaries. Non-zero imports/calls/inherits mean real relationship edges were resolved in-repo."
-          }
-        },
-        {
-          "name": "GET /api/v1/collections/{id}/codify — List jobs",
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/codify",
-              "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "collections", "{{collectionId}}", "codify"]
-            }
           }
         }
       ]
