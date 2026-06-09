@@ -15,7 +15,7 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from . import tracing
 from .config import settings
 from .rate_limit import RateLimitMiddleware
-from .routers import collections, traces
+from .routers import codify, collections, repos, traces
 from .store import init_store, shutdown_store
 from .upstream import shutdown_upstream
 
@@ -118,6 +118,11 @@ def create_app() -> FastAPI:
     )
     app.include_router(collections.router)
     app.include_router(traces.router)
+    # Code-repo ingestion (both SDK-free, both write the collection's
+    # dataset): /repos = text documents via /add+/cognify (semantic);
+    # /codify = structural graph via the upstream /code/datapoints wrapper.
+    app.include_router(repos.router)
+    app.include_router(codify.router)
 
     @app.get("/health")
     async def health() -> dict[str, str]:

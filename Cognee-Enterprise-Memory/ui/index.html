@@ -1448,7 +1448,63 @@
             </div>
           </div>
         </div>
+        <div id="post-create-actions" style="display: none;">
+          <div class="form-section">
+            <h3>Data &amp; processing</h3>
+            <div class="actions-bar">
+              <input type="file" id="f-upload" multiple style="display:none" />
+              <button class="btn" id="btn-upload">⬆ Upload files</button>
+              <button class="btn" id="btn-cognify">⚙ Cognify (build graph)</button>
+              <button class="btn" id="btn-view-graph">⊕ View Knowledge Graph</button>
+              <div style="flex:1"></div>
+              <button class="btn danger" id="btn-delete">Delete</button>
+            </div>
+            <div id="action-status" style="font-size: 12px; color: var(--muted);"></div>
+          </div>
 
+          <div class="form-section">
+            <h3>Code repository</h3>
+            <div class="hint" style="margin-bottom: 12px;">
+              Clone a git repo into this collection's dataset — EM clones in its own process (GitPython, no SDK).
+              <b>Ingest as Text</b> uploads source files as documents (semantic graph via cognify).
+              <b>Build Structural Graph</b> tree-sitter-parses the repo into a precise code graph
+              (files, classes, functions, calls, imports, tests, API routes, config keys). Both land in this same dataset.
+            </div>
+
+            <div class="form-row">
+              <label class="field-label">GitHub URL</label>
+              <input id="repo-url" type="text" placeholder="https://github.com/org/repo" />
+              <div class="hint">HTTPS only. Cloned shallowly.</div>
+            </div>
+
+            <div class="form-row" style="display:flex; gap:12px; align-items:flex-start;">
+              <div style="flex:1;">
+                <label class="field-label">Branch</label>
+                <input id="repo-branch" type="text" placeholder="(default branch)" />
+              </div>
+              <div style="flex:2;">
+                <label class="field-label">Languages</label>
+                <input id="repo-langs" type="text" placeholder="py,js,jsx,ts,tsx,java" />
+                <div class="hint">Comma-separated extension allow-list. Leave blank for the default set.</div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <label class="field-label">GitHub token (private repos)</label>
+              <input id="repo-token" type="password" placeholder="optional PAT — kept in memory, never logged or stored" autocomplete="off" />
+            </div>
+
+            <div class="form-row">
+              <label><input type="checkbox" id="repo-extra" /> Also build graph after ingest <span class="hint" style="display:inline;">(Text → run cognify · Structural → build CodeSummary index)</span></label>
+            </div>
+
+            <div class="actions-bar">
+              <button class="btn" id="btn-repo-text">⬇ Ingest as Text</button>
+              <button class="btn" id="btn-repo-codify">🧩 Build Structural Graph</button>
+            </div>
+            <div id="repo-status" style="font-size: 12px; color: var(--muted);"></div>
+          </div>
+        </div>
         <div class="form-footer">
           <button class="btn" id="btn-cancel">Cancel</button>
           <button class="btn primary" id="btn-create" disabled>Create Collection</button>
@@ -2151,6 +2207,14 @@ function selectCollection(id) {
   $("btn-create").style.display = "";
   $("btn-create").disabled = false;
   $("btn-create").textContent = "Save Changes";
+  $("btn-create").style.display = "none";
+
+  // Reset the code-repo panel so a previous collection's status/inputs don't linger.
+  ["repo-url", "repo-branch", "repo-langs", "repo-token"].forEach(k => { const el = $(k); if (el) el.value = ""; });
+  if ($("repo-extra")) $("repo-extra").checked = false;
+  if ($("repo-status")) $("repo-status").textContent = "";
+  if ($("btn-repo-text")) $("btn-repo-text").disabled = false;
+  if ($("btn-repo-codify")) $("btn-repo-codify").disabled = false;
 
   // Resume polling if this collection had a cognify in flight
   if (c.cognify_status === "running") {
@@ -2572,6 +2636,92 @@ async function pollCognify(id) {
   }
 }
 
+// ── Code repository ingestion (text /repos + structural /codify) ──
+// Both endpoints return a job id; we poll until success/failed, mirroring
+// the cognify fire-and-poll pattern above.
+function _repoRequestBody() {
+  const url = ($("repo-url").value || "").trim();
+  const branch = ($("repo-branch").value || "").trim();
+  const langs = ($("repo-langs").value || "").trim();
+  const token = ($("repo-token").value || "").trim();
+  const body = { github_url: url };
+  if (branch) body.branch = branch;
+  if (langs) body.languages = langs;          // backend splits the CSV
+  if (token) body.github_token = token;
+  return body;
+}
+
+function _repoButtonsDisabled(v) {
+  $("btn-repo-text").disabled = v;
+  $("btn-repo-codify").disabled = v;
+}
+
+async function startRepoIngest(kind) {
+  if (!currentCollection) return;
+  const id = currentCollection.id;
+  const body = _repoRequestBody();
+  if (!body.github_url) { toast("Enter a GitHub URL first", "error"); return; }
+  const isCodify = kind === "codify";
+  const extra = $("repo-extra").checked;
+  if (isCodify) body.run_summaries = extra; else body.run_cognify = extra;
+  const path = isCodify ? "codify" : "repos";
+  const label = isCodify ? "Structural" : "Text";
+  _repoButtonsDisabled(true);
+  $("repo-status").textContent = `${label} ingest queued — cloning in background…`;
+  try {
+    const r = await api(`/api/v1/collections/${encodeURIComponent(id)}/${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    });
+    toast(`${label} ingest started — polling for completion`, "success");
+    pollRepoJob(id, r.job_id, kind);
+  } catch (err) {
+    toast("Ingest could not start: " + err.message, "error");
+    $("repo-status").textContent = `${label} ingest failed to start: ` + err.message;
+    _repoButtonsDisabled(false);
+  }
+}
+
+async function pollRepoJob(id, jobId, kind) {
+  const isCodify = kind === "codify";
+  const path = isCodify ? "codify" : "repos";
+  const url = `/api/v1/collections/${encodeURIComponent(id)}/${path}/${encodeURIComponent(jobId)}`;
+  const started = Date.now();
+  while (true) {
+    await new Promise(r => setTimeout(r, 3000));
+    let s;
+    try { s = await api(url); }
+    catch (e) { $("repo-status").textContent = "Status check failed: " + e.message; break; }
+    const elapsed = Math.round((Date.now() - started) / 1000);
+    const c = s.counts || {};
+    if (s.status === "running" || s.status === "queued") {
+      $("repo-status").textContent = `${s.message || s.status}… (${elapsed}s elapsed)`;
+      continue;
+    }
+    if (s.status === "success" || s.status === "succeeded") {
+      let summary;
+      if (isCodify) {
+        summary = `${c.nodes ?? 0} nodes · ${c.edges ?? 0} edges (${c.imports ?? 0} imports · ${c.calls ?? 0} calls · ${c.inherits ?? 0} inherits) · ${c.functions ?? 0} fns · ${c.classes ?? 0} classes · ${c.tests ?? 0} tests · ${c.routes ?? 0} routes`;
+      } else {
+        summary = `${c.files_uploaded ?? 0} file(s) uploaded`;
+        if (c.cognify && c.cognify.status) summary += ` · cognify ${c.cognify.status}`;
+      }
+      toast(`Ingest complete — ${summary}`, "success");
+      $("repo-status").textContent = `Done (${elapsed}s) — ${summary}. Open the Knowledge Graph tab to visualise.`;
+      await loadCollections();
+    } else {
+      const reason = s.error || s.message || "unknown";
+      toast("Ingest failed: " + reason, "error");
+      $("repo-status").textContent = "Failed: " + reason;
+    }
+    break;
+  }
+  _repoButtonsDisabled(false);
+}
+
+$("btn-repo-text").addEventListener("click", () => startRepoIngest("text"));
+$("btn-repo-codify").addEventListener("click", () => startRepoIngest("codify"));
 // Jump to graph
 $("btn-view-graph").addEventListener("click", () => {
   if (!currentCollection) return;

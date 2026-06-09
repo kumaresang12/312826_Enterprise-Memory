@@ -55,7 +55,7 @@ logger = logging.getLogger(__name__)
 _pool: asyncpg.Pool | None = None
 _TABLE: str = '"em".em_collections'  # set in init_store()
 _UPLOADS_TABLE: str = '"em".em_collection_uploads'  # set in init_store()
-
+_JOBS_TABLE: str = '"em".em_repo_jobs'  # set in init_store()
 
 def _validate_ident(name: str) -> str:
     if not name or not all(c.isalnum() or c == "_" for c in name):
@@ -145,6 +145,33 @@ CREATE TABLE IF NOT EXISTS {schema}.em_collection_uploads (
 -- Removed per-document override that inherited from the (now-removed)
 -- collection-level chunking_strategy.
 ALTER TABLE {schema}.em_collection_uploads DROP COLUMN IF EXISTS chunking_strategy_override;
+-- Repo/codify ingest jobs. ``job_type`` distinguishes the text path
+-- (``repo`` -> upstream /add + /cognify) from the structural path
+-- (``codify`` -> upstream /code/datapoints). ``counts`` is a free-form
+-- JSONB progress blob written by the routers.
+CREATE TABLE IF NOT EXISTS {schema}.em_repo_jobs (
+    job_id          TEXT PRIMARY KEY,
+    collection_name TEXT NOT NULL,
+    job_type        TEXT NOT NULL DEFAULT 'repo',
+    source          TEXT,
+    status          TEXT NOT NULL DEFAULT 'queued',
+    message         TEXT NOT NULL DEFAULT '',
+    error           TEXT,
+    counts          JSONB NOT NULL DEFAULT '{{}}'::jsonb,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT now(),
+    updated_at      TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE INDEX IF NOT EXISTS em_repo_jobs_collection_idx
+    ON {schema}.em_repo_jobs (collection_name);
+
+-- Online migrations for em_repo_jobs tables created before these columns
+-- existed (CREATE TABLE IF NOT EXISTS won't add columns to an old table).
+ALTER TABLE {schema}.em_repo_jobs ADD COLUMN IF NOT EXISTS job_type   TEXT NOT NULL DEFAULT 'repo';
+ALTER TABLE {schema}.em_repo_jobs ADD COLUMN IF NOT EXISTS source     TEXT;
+ALTER TABLE {schema}.em_repo_jobs ADD COLUMN IF NOT EXISTS error      TEXT;
+ALTER TABLE {schema}.em_repo_jobs ADD COLUMN IF NOT EXISTS counts     JSONB NOT NULL DEFAULT '{{}}'::jsonb;
+ALTER TABLE {schema}.em_repo_jobs ADD COLUMN IF NOT EXISTS created_at TIMESTAMPTZ NOT NULL DEFAULT now();
+ALTER TABLE {schema}.em_repo_jobs ADD COLUMN IF NOT EXISTS updated_at TIMESTAMPTZ NOT NULL DEFAULT now();
 """
 
 _SELECT_COLS = (
@@ -241,13 +268,14 @@ def _safe_dsn(dsn: str) -> str:
 
 async def init_store() -> None:
     """Create the asyncpg pool and ensure the schema. Idempotent."""
-    global _pool, _TABLE, _UPLOADS_TABLE
+    global _pool, _TABLE, _UPLOADS_TABLE, _JOBS_TABLE
     if _pool is not None:
         return
     dsn = settings.local_db_dsn
     schema = _validate_ident(settings.local_db_schema)
     _TABLE = f'"{schema}".em_collections'
     _UPLOADS_TABLE = f'"{schema}".em_collection_uploads'
+    _JOBS_TABLE = f'"{schema}".em_repo_jobs'
     logger.info(
         "connecting local metadata store \u2014 %s schema=%s", _safe_dsn(dsn), schema
     )
@@ -490,6 +518,25 @@ def _upload_row_to_dict(row: asyncpg.Record) -> dict[str, Any]:
     d["updated_at"] = _utc_iso(d.get("updated_at"))
     return d
 
+_JOB_SELECT_COLS = (
+    "job_id, collection_name, job_type, source, status, message, error,"
+    " counts, created_at, updated_at"
+)
+
+
+def _job_row_to_dict(row: asyncpg.Record) -> dict[str, Any]:
+    d = dict(row)
+    counts = d.get("counts")
+    if isinstance(counts, str):
+        try:
+            d["counts"] = json.loads(counts)
+        except ValueError:
+            d["counts"] = {}
+    elif counts is None:
+        d["counts"] = {}
+    d["created_at"] = _utc_iso(d.get("created_at"))
+    d["updated_at"] = _utc_iso(d.get("updated_at"))
+    return d
 
 async def create_upload_record(collection_name: str, data: dict[str, Any]) -> dict[str, Any]:
     pool = _get_pool()
@@ -624,3 +671,84 @@ async def list_uploads_for_collection(collection_name: str) -> list[dict[str, An
             collection_name,
         )
     return [_upload_row_to_dict(r) for r in rows]
+
+
+async def create_repo_job(
+    job_id: str,
+    collection_name: str,
+    *,
+    source: str | None = None,
+    status: str = "queued",
+    message: str = "",
+    job_type: str = "repo",
+) -> None:
+    """Insert a new ingest job row (text ``repo`` or structural ``codify``)."""
+    pool = _get_pool()
+    async with pool.acquire() as conn:
+        await conn.execute(
+            f"""
+            INSERT INTO {_JOBS_TABLE}
+                (job_id, collection_name, job_type, source, status, message)
+            VALUES ($1, $2, $3, $4, $5, $6)
+            ON CONFLICT (job_id) DO UPDATE SET
+                collection_name = EXCLUDED.collection_name,
+                job_type        = EXCLUDED.job_type,
+                source          = EXCLUDED.source,
+                status          = EXCLUDED.status,
+                message         = EXCLUDED.message,
+                updated_at      = now()
+            """,
+            job_id, collection_name, job_type, source, status, message[:2000],
+        )
+
+
+async def update_repo_job(
+    job_id: str,
+    *,
+    status: str | None = None,
+    message: str | None = None,
+    counts: dict[str, Any] | None = None,
+    error: str | None = None,
+) -> None:
+    """Patch the mutable fields of an ingest job. Unset args are skipped."""
+    pool = _get_pool()
+    sets: list[str] = []
+    values: list[Any] = []
+    if status is not None:
+        sets.append(f"status = ${len(values) + 1}")
+        values.append(status)
+    if message is not None:
+        sets.append(f"message = ${len(values) + 1}")
+        values.append(message[:2000])
+    if counts is not None:
+        sets.append(f"counts = ${len(values) + 1}::jsonb")
+        values.append(json.dumps(counts))
+    if error is not None:
+        sets.append(f"error = ${len(values) + 1}")
+        values.append(error[:2000])
+    sets.append("updated_at = now()")
+    values.append(job_id)
+    sql = f"UPDATE {_JOBS_TABLE} SET {', '.join(sets)} WHERE job_id = ${len(values)}"
+    async with pool.acquire() as conn:
+        await conn.execute(sql, *values)
+
+
+async def get_repo_job(job_id: str) -> dict[str, Any] | None:
+    pool = _get_pool()
+    async with pool.acquire() as conn:
+        row = await conn.fetchrow(
+            f"SELECT {_JOB_SELECT_COLS} FROM {_JOBS_TABLE} WHERE job_id = $1",
+            job_id,
+        )
+    return _job_row_to_dict(row) if row else None
+
+
+async def list_repo_jobs(collection_name: str) -> list[dict[str, Any]]:
+    pool = _get_pool()
+    async with pool.acquire() as conn:
+        rows = await conn.fetch(
+            f"SELECT {_JOB_SELECT_COLS} FROM {_JOBS_TABLE} "
+            f"WHERE collection_name = $1 ORDER BY created_at DESC",
+            collection_name,
+        )
+    return [_job_row_to_dict(r) for r in rows]

@@ -70,6 +70,24 @@ class MemoryBackend(abc.ABC):
     ) -> dict[str, Any]:
         """``files`` = iterable of (filename, content_bytes, content_type)."""
 
+    async def add_data_points(
+        self,
+        dataset_name: str,
+        nodes: list[dict[str, Any]],
+        edges: list[dict[str, Any]],
+        *,
+        run_summaries: bool = False,
+    ) -> dict[str, Any]:
+        """Write a pre-built structural graph (typed nodes + edges).
+
+        Used by the ``/codify`` path: the caller parses a repo into JSON
+        node/edge dicts and the backend persists them as a typed graph.
+        Backends without a structural-write capability raise 501.
+        """
+        raise BackendError(
+            501, f"{self.name} backend has no structural add_data_points"
+        )
+
     # ── Graph-build plane ────────────────────────────────────────────
     @abc.abstractmethod
     async def cognify(self, dataset_name: str) -> dict[str, Any]:

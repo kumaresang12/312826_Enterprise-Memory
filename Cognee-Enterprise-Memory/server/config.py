@@ -22,6 +22,15 @@ def _int(name: str, default: int) -> int:
         return default
 
 
+def _csv(name: str, default: tuple[str, ...]) -> tuple[str, ...]:
+    """Parse a comma-separated env var into a tuple (frozen-dataclass safe)."""
+    raw = os.getenv(name)
+    if not raw:
+        return default
+    parts = tuple(p.strip().lower() for p in raw.split(",") if p.strip())
+    return parts or default
+
+
 @dataclass(frozen=True)
 class Settings:
     # This service
@@ -61,6 +70,12 @@ class Settings:
     )
     upstream_login_path: str = os.getenv("COGNEE_UPSTREAM_AUTH_LOGIN_PATH", "/api/v1/auth/login")
     upstream_register_path: str = os.getenv("COGNEE_UPSTREAM_AUTH_REGISTER_PATH", "/api/v1/auth/register")
+    # Structural code-graph wrapper endpoint (mounted on the upstream
+    # cognee server by run_upstream_cognee.py). EM POSTs node/edge JSON
+    # here; the upstream side rebuilds cognee DataPoints + add_data_points.
+    upstream_code_datapoints_path: str = os.getenv(
+        "COGNEE_UPSTREAM_CODE_DATAPOINTS_PATH", "/api/v1/code/datapoints"
+    )
 
     # Upstream multipart / payload field names
     add_file_field: str = os.getenv("COGNEE_UPSTREAM_ADD_FILE_FIELD", "data")
@@ -95,5 +110,22 @@ class Settings:
     rate_limit_max_concurrent: int = _int("EM_RATE_LIMIT_MAX_CONCURRENT", 32)
     rate_limit_retry_after_seconds: int = _int("EM_RATE_LIMIT_RETRY_AFTER_SECONDS", 30)
 
+    # ── Code-repo ingestion (server/code/) ──────────────────────────
+    # Pure-Python clone + walk + tree-sitter parse, then proxied to the
+    # upstream cognee server. Hard caps keep a runaway clone from
+    # flooding the graph store. ``code_clone_root``/``code_github_token``
+    # are empty by default (OS temp dir / anonymous clone).
+    code_max_files: int = _int("EM_CODE_MAX_FILES", 5000)
+    code_max_file_bytes: int = _int("EM_CODE_MAX_FILE_BYTES", 200 * 1024)
+    code_default_languages: tuple[str, ...] = _csv(
+        "EM_CODE_DEFAULT_LANGUAGES", ("py", "js", "jsx", "ts", "tsx", "java")
+    )
+    # /repos (text path): how many files per upstream /add multipart POST.
+    code_upload_batch_size: int = _int("EM_CODE_UPLOAD_BATCH_SIZE", 50)
+    # /codify (structural path): how many nodes/edges per add_data_points
+    # batch (upstream chunks at this size to avoid Ladybug CSR assertions).
+    code_write_batch_size: int = _int("EM_CODE_WRITE_BATCH_SIZE", 500)
+    code_clone_root: str = os.getenv("EM_CODE_CLONE_ROOT", "")
+    code_github_token: str = os.getenv("EM_CODE_GITHUB_TOKEN", "")
 
 settings = Settings()

@@ -20,8 +20,15 @@ A lightweight, self-contained service that lets users **create collections** (da
 │  Upstream Cognee (:8091)                         │
 │  /add  /cognify  /improve  /datasets             │
 │  /visualize  /auth/*                             │
+│  /code/datapoints  ← structural-graph wrapper    │
 └──────────────────────────────────────────────────┘
 ```
+
+The upstream `/api/v1/code/datapoints` route is a thin **wrapper** that the
+upstream launcher (`Cognee-Service/run_upstream_cognee.py`) mounts onto the
+cognee app via `upstream_ext/code_router.py`. It is the **only** place the
+structural code-graph touches the cognee SDK — siblings reach it over plain
+HTTP, so EM stays SDK-free.
 
 ## Why this exists
 
@@ -46,9 +53,17 @@ Cognee-Enterprise-Memory/
 │   ├── backends/
 │   │   ├── __init__.py         # MemoryBackend ABC + registry + factory
 │   │   └── cognee.py           # Cognee adapter (httpx, JWT, retries, graph extraction)
+│   ├── code/                   # SDK-free code-repo ingestion helpers
+│   │   ├── config.py           # repo-loader settings shim (→ server.config)
+│   │   └── services/
+│   │       ├── repo_loader.py          # git clone + source-file walk (GitPython)
+│   │       ├── graph_builder.py        # symbol resolution → JSON nodes/edges
+│   │       └── language_adapters/      # tree-sitter parsers (py/js/ts/java)
 │   └── routers/
 │       ├── __init__.py
 │       ├── collections.py      # create/read/delete + upload + cognify + graph
+│       ├── repos.py            # /repos — clone → upload source as TEXT (semantic)
+│       ├── codify.py           # /codify — clone → tree-sitter → structural graph
 │       └── traces.py           # read-only trace inspection
 └── ui/
     └── index.html              # single-file three-tab UI (Collections / Graph / Traces)
@@ -71,6 +86,12 @@ Collections are addressed by their **public id** (`EM-DS-NNNNNN`), returned as `
 | `GET`    | `/api/v1/collections/{id}/cognify/status`              | poll cognify state machine |
 | `GET`    | `/api/v1/collections/{id}/graph?max_nodes=N`           | **loadgraph** — JSON `{subgraph:{nodes,edges},…}` for the D3 viz |
 | `GET`    | `/api/v1/collections/{id}/graph/html`                  | raw upstream visualize HTML (iframe fallback) |
+| `POST`   | `/api/v1/collections/{id}/repos`                       | **ingest repo as text** — clone → upload source via `/add` (`202`) |
+| `GET`    | `/api/v1/collections/{id}/repos/{job_id}`             | poll a repo (text) ingest job |
+| `GET`    | `/api/v1/collections/{id}/repos`                      | list a collection's repo (text) jobs |
+| `POST`   | `/api/v1/collections/{id}/codify`                     | **ingest repo as structural graph** — clone → tree-sitter → `/code/datapoints` (`202`) |
+| `GET`    | `/api/v1/collections/{id}/codify/{job_id}`           | poll a codify (structural) job |
+| `GET`    | `/api/v1/collections/{id}/codify`                    | list a collection's codify (structural) jobs |
 | `GET`    | `/api/v1/_traces?limit=N`                              | recent request/response traces (newest first) |
 | `DELETE` | `/api/v1/_traces`                                      | clear the trace buffer |
 
@@ -137,6 +158,33 @@ Matches the shape the D3 UI consumes (and the existing `Cognee-CodeGraph` shape)
 
 Internally `loadgraph` calls upstream `GET /api/v1/visualize?dataset_id=<uuid>` (an HTML page), extracts the embedded `nodes` / `links` JS arrays, normalises them, drops dangling edges, and returns the canonical JSON. `max_nodes` (1–5000, default 500) caps the result. Use `/graph/html` if extraction fails for a non-standard upstream build.
 
+## Code ingestion — two SDK-free paths
+
+EM can ingest a git repo into a collection's dataset two complementary
+ways. Both clone the repo **in EM's own process** (GitPython, no SDK) and
+write into the same owner-scoped dataset (`collection.name`), so code and
+documents share one graph.
+
+| Path | Endpoint | What it builds | How |
+|---|---|---|---|
+| **Text** (semantic) | `POST …/repos` | Entity/Summary graph (LLM-extracted, like documents) | walks source files and uploads them as **text** through the upstream `/add` (+ optional `/cognify`) proxy |
+| **Structural** (precise) | `POST …/codify` | Files / classes / functions / imports / calls / inheritance / tests / API routes / config keys | **tree-sitter** parses each file, resolves symbols into JSON nodes/edges, and POSTs them to the upstream `/api/v1/code/datapoints` wrapper |
+
+The structural path keeps EM **SDK-free**: EM emits plain JSON; the upstream
+wrapper (`upstream_ext/code_router.py`) rebuilds typed cognee `DataPoint`s
+and calls `add_data_points` (plus optional `summarize_code` when
+`run_summaries=true`). Node IDs are deterministic `uuid5` values, so
+re-ingesting a repo updates the same nodes instead of duplicating them.
+
+Both endpoints return `202` + a `job_id`; poll `GET …/repos/{job_id}` or
+`GET …/codify/{job_id}`. Request body (both): one of `github_url` /
+`local_path` (+ optional `github_token`, `branch`, `languages`, `paths`,
+`excludes`); `/repos` takes `run_cognify`, `/codify` takes `run_summaries`.
+
+> The legacy `Cognee-CodeGraph` (`:8093`) service is a POC: its parsing now
+> lives in EM (`server/code/`) and its SDK writes live in the upstream
+> wrapper. Production runs **two servers only** — EM and upstream cognee.
+
 ## How upstream auth works
 
 We talk to upstream as a **service-account user**. On the first call, the Cognee adapter:
@@ -194,12 +242,16 @@ All settings are env-driven (loaded from `.env` if present) — see `.env.exampl
 | `EM_RUN_IMPROVE_AFTER_COGNIFY` | `true` | run `/improve` after a successful cognify |
 | `EM_RATE_LIMIT_ENABLED` | `true` | enable per-IP + concurrency limiting |
 | `COGNEE_UPSTREAM_RETRY_ATTEMPTS` | `3` | retries for transient upstream errors |
+| `COGNEE_UPSTREAM_CODE_DATAPOINTS_PATH` | `/api/v1/code/datapoints` | upstream structural-graph wrapper endpoint |
+| `EM_CODE_DEFAULT_LANGUAGES` | `py,js,jsx,ts,tsx,java` | file-extension allow-list for `/repos` + `/codify` |
+| `EM_CODE_MAX_FILES` / `EM_CODE_MAX_FILE_BYTES` | `5000` / `204800` | clone-walk caps |
+| `EM_CODE_WRITE_BATCH_SIZE` | `500` | nodes/edges per upstream `add_data_points` batch (`/codify`) |
 
 ## Adding another backend
 
 The router only ever talks to a `MemoryBackend` (`server/backends/__init__.py`). To add one (e.g. LightRAG, GraphRAG, your own service):
 
-1. Create `server/backends/mything.py` with a class subclassing `MemoryBackend` and implementing every abstract method (`list_datasets`, `delete_dataset`, `add_files`, `cognify`, `get_graph_json`; `improve` / `get_graph_html` are optional).
+1. Create `server/backends/mything.py` with a class subclassing `MemoryBackend` and implementing every abstract method (`list_datasets`, `delete_dataset`, `add_files`, `cognify`, `get_graph_json`; `improve` / `get_graph_html` / `add_data_points` are optional — `add_data_points` powers `/codify` and defaults to `501`).
 2. Register it in the `_REGISTRY` dict in `server/backends/__init__.py`.
 3. Set `EM_MEMORY_BACKEND=mything` in `.env`.
 
