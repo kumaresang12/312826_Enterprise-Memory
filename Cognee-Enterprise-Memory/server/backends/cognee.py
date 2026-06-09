@@ -66,8 +66,9 @@ def _upstream_error(resp: httpx.Response) -> BackendError:
                 "unsupported file type for upstream ingestion"
                 f" ({file_hint}). "
                 "Upstream loader for this extension is not available. "
-                "Use a supported format (for example pdf, txt, docx, csv) "
-                "or rebuild cognee-upstream with spreadsheet loader dependencies."
+                "Use a supported format (for example pdf, txt, docx, pptx, csv) "
+                "or rebuild cognee-upstream with document/spreadsheet loader dependencies "
+                "(python-docx, python-pptx, docx2txt, unstructured, openpyxl)."
             ),
         )
 
@@ -286,7 +287,7 @@ class CogneeBackend(MemoryBackend):
         except ValueError:
             return {"status": "ok"}
 
-	async def add_data_points(
+    async def add_data_points(
         self,
         dataset_name: str,
         nodes: list[dict[str, Any]],

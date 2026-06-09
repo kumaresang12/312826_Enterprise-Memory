@@ -6,12 +6,15 @@ WORKDIR /app
 RUN apt-get update && apt-get install -y --no-install-recommends \
     build-essential \
     libpq-dev \
+    git \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements and pre-install dependencies
 COPY requirements.txt .
 RUN pip install --no-cache-dir --upgrade pip && \
-    pip install --no-cache-dir -r requirements.txt
+    pip install --no-cache-dir -r requirements.txt && \
+    pip install --no-cache-dir "GitPython>=3.1,<4.0" && \
+    python -c "import git; print('GitPython available:', git.__version__)"
 
 
 # Final stage
@@ -22,6 +25,7 @@ WORKDIR /app
 # Install only runtime dependencies (no build tools)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libpq5 \
+    git \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
