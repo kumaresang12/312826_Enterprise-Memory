@@ -237,6 +237,39 @@ def _validate_no_duplicate_document_ids(document_ids: list[str], source_field: s
         )
 
 
+def _resolve_tenant_scope_from_claims(
+    authorization: TokenClaims,
+    tenant_id: str,
+    classification_context: str,
+    language: str,
+) -> tuple[str, str, str]:
+    """Resolve tenant scope with token claims first and validated header fallback."""
+    if authorization.tenant_id and tenant_id != authorization.tenant_id:
+        raise HTTPException(
+            status_code=403,
+            detail="Tenant ID in token does not match tenant ID in request headers",
+        )
+
+    return (
+        authorization.tenant_id or tenant_id,
+        authorization.classification_context or classification_context,
+        authorization.language or language,
+    )
+
+
+def _resolve_optional_tenant_id_from_claims(
+    authorization: TokenClaims,
+    tenant_id: str | None,
+) -> str | None:
+    """Resolve optional tenant_id with token claims first and validated header fallback."""
+    if authorization.tenant_id and tenant_id and tenant_id != authorization.tenant_id:
+        raise HTTPException(
+            status_code=403,
+            detail="Tenant ID in token does not match tenant ID in request headers",
+        )
+    return authorization.tenant_id or tenant_id
+
+
 async def _emit_tenant_config_not_found_event(
     *,
     tenant_id: str,
@@ -368,6 +401,12 @@ async def create_ingestion(
         tenant_id = headers["tenant_id"]
         classification_context = headers["classification_context"]
         language = headers["language"]
+        tenant_id, classification_context, language = _resolve_tenant_scope_from_claims(
+            authorization=authorization,
+            tenant_id=tenant_id,
+            classification_context=classification_context,
+            language=language,
+        )
         trace_id = headers.get("trace_id") or str(uuid.uuid4())
         product_caller = headers.get("product_caller")
         transaction_id = headers.get("transaction_id")
@@ -803,6 +842,12 @@ async def get_ingestion_status(
         tenant_id = headers["tenant_id"]
         classification_context = headers["classification_context"]
         language = headers["language"]
+        tenant_id, classification_context, language = _resolve_tenant_scope_from_claims(
+            authorization=authorization,
+            tenant_id=tenant_id,
+            classification_context=classification_context,
+            language=language,
+        )
         trace_id = headers.get("trace_id") or str(uuid.uuid4())
         product_caller = headers.get("product_caller")
         transaction_id = headers.get("transaction_id")
@@ -905,6 +950,12 @@ async def retrieve_documents(
         tenant_id = headers["tenant_id"]
         classification_context = headers["classification_context"]
         language = headers["language"]
+        tenant_id, classification_context, language = _resolve_tenant_scope_from_claims(
+            authorization=authorization,
+            tenant_id=tenant_id,
+            classification_context=classification_context,
+            language=language,
+        )
         trace_id = headers.get("trace_id") or str(uuid.uuid4())
         product_caller = headers.get("product_caller")
         transaction_id = headers.get("transaction_id")
@@ -2346,6 +2397,13 @@ async def initialize_project(
         )
         language = InputValidator.validate_language(language)
 
+        tenant_id, classification_context, language = _resolve_tenant_scope_from_claims(
+            authorization=authorization,
+            tenant_id=tenant_id,
+            classification_context=classification_context,
+            language=language,
+        )
+
         # Validate optional headers
         trace_id = InputValidator.validate_trace_id(trace_id) if trace_id else None
         x_product_caller = InputValidator.validate_product_caller(x_product_caller)
@@ -2449,6 +2507,11 @@ async def cache_metrics(
         # Validate optional headers
         if tenant_id:
             tenant_id = InputValidator.validate_tenant_id(tenant_id)
+
+        tenant_id = _resolve_optional_tenant_id_from_claims(
+            authorization=authorization,
+            tenant_id=tenant_id,
+        )
         
         trace_id = InputValidator.validate_trace_id(trace_id) if trace_id else None
         x_product_caller = InputValidator.validate_product_caller(x_product_caller)
@@ -2512,6 +2575,11 @@ async def reset_cache_metrics(
         # Validate optional headers
         if tenant_id:
             tenant_id = InputValidator.validate_tenant_id(tenant_id)
+
+        tenant_id = _resolve_optional_tenant_id_from_claims(
+            authorization=authorization,
+            tenant_id=tenant_id,
+        )
         
         trace_id = InputValidator.validate_trace_id(trace_id) if trace_id else None
         x_product_caller = InputValidator.validate_product_caller(x_product_caller)
