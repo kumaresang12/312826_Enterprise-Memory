@@ -128,4 +128,5 @@ class Settings:
     code_clone_root: str = os.getenv("EM_CODE_CLONE_ROOT", "")
     code_github_token: str = os.getenv("EM_CODE_GITHUB_TOKEN", "")
 
+
 settings = Settings()
