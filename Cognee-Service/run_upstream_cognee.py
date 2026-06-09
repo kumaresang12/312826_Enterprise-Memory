@@ -99,31 +99,6 @@ def _load_upstream_env() -> Path:
     return cwd_env
 
 
-def _normalize_llm_env_secrets() -> None:
-    """Normalize LLM key env vars across docker and dotenv parsing variants."""
-    key_vars = (
-        "LITELLM_API_KEY",
-        "LLM_API_KEY",
-        "EMBEDDING_API_KEY",
-        "OPENAI_API_KEY",
-    )
-
-    for name in key_vars:
-        raw = os.environ.get(name)
-        if raw is None:
-            continue
-
-        value = raw.strip()
-        if len(value) >= 2 and value[0] == value[-1] and value[0] in {'"', "'"}:
-            value = value[1:-1]
-        if "$$" in value:
-            value = value.replace("$$", "$")
-
-        if value != raw:
-            os.environ[name] = value
-            print(f"[run_upstream_cognee] normalized env var {name}")
-
-
 def _ensure_storage_directories() -> None:
     """Pre-create the storage roots cognee writes into.
 
@@ -362,6 +337,34 @@ def _patch_cognee_run_migrations() -> None:
         )
 
         # ── 2. Run alembic migrations in-process ─────────────────────
+        # Escape hatch: set COGNEE_SKIP_ALEMBIC_MIGRATIONS=true to boot the
+        # server WITHOUT running the alembic version upgrade. Step 1 above
+        # already ran create_database() (Base.metadata.create_all), so the
+        # base ORM tables exist and the API can start; the only thing
+        # skipped here is the *versioned* alembic upgrade. Use this as a
+        # temporary unblock when the alembic step itself keeps failing
+        # (e.g. in cloud) but you still need the server up — then run the
+        # migrations manually later (or unset the flag and restart).
+        # Honor BOTH env names: SKIP_RELATIONAL_MIGRATIONS is the one cognee's
+        # own run_migrations.py checks — but the launcher REPLACES that function
+        # with this in-process runner, so that check never fires here. We must
+        # re-check it ourselves (otherwise the flag is a silent no-op under the
+        # launcher). COGNEE_SKIP_ALEMBIC_MIGRATIONS is accepted as an alias.
+        _skip_truthy = ("1", "true", "yes", "on")
+        _skip_alembic = (
+            os.environ.get("SKIP_RELATIONAL_MIGRATIONS", "").strip().lower() in _skip_truthy
+            or os.environ.get("COGNEE_SKIP_ALEMBIC_MIGRATIONS", "").strip().lower()
+            in _skip_truthy
+        )
+        if _skip_alembic:
+            print(
+                "[run_upstream_cognee] SKIP_RELATIONAL_MIGRATIONS / "
+                "COGNEE_SKIP_ALEMBIC_MIGRATIONS is set — SKIPPING alembic "
+                "upgrade (base ORM tables already ensured via create_database). "
+                "Run `alembic upgrade head` later to apply versioned migrations."
+            )
+            return
+
         package_root = str(pkg_resources.files("cognee"))
         alembic_ini_path = os.path.join(package_root, "alembic.ini")
         script_location_path = os.path.join(package_root, "alembic")
@@ -380,7 +383,48 @@ def _patch_cognee_run_migrations() -> None:
             # it explicitly to the absolute path; this also removes the
             # need to chdir(package_root) inside alembic itself.
             cfg = Config(alembic_ini_path)
+            # ── DB URL / configparser-interpolation hardening ──────────
+            # cognee's alembic.ini ships:
+            #     sqlalchemy.url = %(SQLALCHEMY_DATABASE_URI)s
+            # and env.py renders the engine URL (via URL.render_as_string,
+            # which PERCENT-ENCODES the password) into SQLALCHEMY_DATABASE_URI.
+            # When the password contains a special char (e.g. cloud RDS
+            # ``changeme1234!`` → rendered ``changeme1234%21``) configparser's
+            # default BasicInterpolation expands the ``%(...)s`` reference and
+            # then re-scans the substituted value, choking on the ``%21`` with
+            #     ValueError: invalid interpolation syntax ... at position N
+            # (this is the localhost-vs-cloud difference: ``postgres123`` has
+            # no ``%``). Two-part fix:
+            #   1. Disable interpolation (swap in the no-op base Interpolation)
+            #      so a literal ``%`` in the URL is never treated as syntax.
+            #   2. Because (1) also neutralises the legitimate
+            #      ``%(SQLALCHEMY_DATABASE_URI)s`` substitution, resolve the
+            #      engine URL ourselves and set ``sqlalchemy.url`` directly to
+            #      the concrete value SQLAlchemy can parse.
+            # NOTE: this expects the RAW password in the env (DB_PASSWORD=
+            # changeme1234!), NOT a pre-URL-encoded one — cognee builds the
+            # URL with sqlalchemy.URL.create(), which encodes raw components
+            # itself. A pre-encoded ``%21`` would be double-encoded to ``%2521``
+            # and authenticate with the wrong password.
+            import configparser as _configparser
+            _file_config = cfg.file_config
+            if _file_config is not None:
+                _file_config._interpolation = _configparser.Interpolation()
             cfg.set_main_option("script_location", script_location_path)
+            try:
+                _uri = db_engine.db_uri
+                _resolved_url = (
+                    _uri
+                    if isinstance(_uri, str)
+                    else _uri.render_as_string(hide_password=False)
+                )
+                cfg.set_main_option("sqlalchemy.url", _resolved_url)
+            except Exception as exc:  # noqa: BLE001
+                print(
+                    "[run_upstream_cognee] WARNING: could not pre-resolve "
+                    f"sqlalchemy.url, falling back to alembic.ini: {exc}",
+                    file=sys.stderr,
+                )
             # Chdir for the duration of the call — env.py and some
             # migrations resolve relative paths against CWD.
             previous_cwd = Path.cwd()
@@ -673,7 +717,7 @@ def _apply_sqlite_concurrency_patch() -> None:
 
 
 def _apply_litellm_dimensions_patch() -> None:
-    """Wrap ``litellm.aembedding`` to normalize unsupported embedding kwargs.
+    """Wrap ``litellm.aembedding`` to drop the unsupported ``dimensions`` kwarg.
 
     Idempotent: re-applying is harmless because we attach a marker
     attribute and bail out if it's already present.
@@ -692,47 +736,38 @@ def _apply_litellm_dimensions_patch() -> None:
         return
 
     _original_aembedding = litellm.aembedding
+    _embed_debug = os.getenv("EMBED_DEBUG_LOG", "").strip().lower() in (
+        "1",
+        "true",
+        "yes",
+        "on",
+    )
 
     async def _patched_aembedding(*args: Any, **kwargs: Any) -> Any:
         if "dimensions" in kwargs:
             kwargs.pop("dimensions", None)
-
-        model_name = str(kwargs.get("model") or "")
-
-        # LiteLLM proxy + Bedrock Cohere expects embedding_types as JSON array.
-        # Through OpenAI-compatible embedding calls, a scalar encoding_format
-        # can become scalar embedding_types and Bedrock rejects it. For this
-        # model route, force the OpenAI field into an array-like shape so the
-        # proxy maps it correctly.
-        if model_name == "openai/cohere.embed-multilingual-v3":
-            encoding_format = kwargs.get("encoding_format")
-            if isinstance(encoding_format, str):
-                normalized = encoding_format.strip()
-                kwargs["encoding_format"] = [normalized] if normalized else ["float"]
-            elif encoding_format is None:
-                kwargs["encoding_format"] = ["float"]
-
-            # Cohere embed-multilingual-v3 on Bedrock rejects texts > 2048 tokens.
-            # Approximate with 4 chars/token; truncate to stay safely under the limit.
-            _COHERE_MAX_CHARS = 2048 * 4
-            texts = kwargs.get("input")
-            if isinstance(texts, list):
-                kwargs["input"] = [t[:_COHERE_MAX_CHARS] if isinstance(t, str) else t for t in texts]
-            elif isinstance(texts, str):
-                kwargs["input"] = texts[:_COHERE_MAX_CHARS]
-
-        # Bedrock Cohere expects embedding_types as a JSON array.
-        # Some call paths provide a scalar string (e.g. "float"),
-        # which Bedrock rejects with:
-        #   Malformed input request: #/embedding_types expected JSONArray
-        embedding_types = kwargs.get("embedding_types")
-        if isinstance(embedding_types, str):
-            normalized = embedding_types.strip()
-            if normalized:
-                kwargs["embedding_types"] = [normalized]
-            else:
-                kwargs.pop("embedding_types", None)
-
+        if _embed_debug:
+            # Log the EXACT payload that reaches the proxy (post dimensions
+            # strip), so a WORKING and a FAILING machine can be diffed for
+            # the `#/embedding_types` error. api_key is never logged.
+            _inp = kwargs.get("input")
+            _preview = _inp
+            if isinstance(_inp, list):
+                _preview = f"<list len={len(_inp)}> first={repr(_inp[0])[:80] if _inp else None}"
+            elif isinstance(_inp, str):
+                _preview = repr(_inp[:80])
+            _safe = {
+                k: v
+                for k, v in kwargs.items()
+                if k not in ("api_key", "input", "messages")
+            }
+            print(
+                "[run_upstream_cognee/EMBED_DEBUG] aembedding kwargs="
+                f"{_safe} has_dimensions={'dimensions' in kwargs} "
+                f"input={_preview}",
+                file=sys.stderr,
+                flush=True,
+            )
         return await _original_aembedding(*args, **kwargs)
 
     _patched_aembedding._dim_strip_patched = True  # type: ignore[attr-defined]
@@ -744,56 +779,124 @@ def _apply_litellm_dimensions_patch() -> None:
     )
 
 
-def _apply_litellm_bedrock_cohere_embedding_types_patch() -> None:
-    """Normalize Bedrock Cohere ``embedding_types`` to array form.
+def _apply_cohere_embedding_truncation_patch() -> None:
+    """Truncate Cohere embedding inputs so they never exceed the model limit.
 
-    LiteLLM's Bedrock Cohere transformer currently maps OpenAI
-    ``encoding_format`` straight to ``embedding_types`` as-is. If that
-    value is a scalar string (e.g. ``"float"``), Bedrock rejects the
-    request because it expects a JSON array for ``embedding_types``.
+    Why the patch?
+    ==============
 
-    This wraps the transformer's ``map_openai_params`` and coerces any
-    scalar ``embedding_types`` into a one-item list.
+    The embedding model is ``cohere.embed-multilingual-v3`` (fronted by a
+    LiteLLM proxy → Bedrock). Cohere embed caps each input text at ~512
+    tokens / ~2048 characters. Cognee's chunker and its generated
+    ``TextSummary`` nodes routinely exceed that (observed inputs of
+    3000+ chars), and Bedrock rejects the whole batch with **HTTP 422**.
 
-    Idempotent: marker attribute prevents double-application.
+    Critically, litellm surfaces that 422 as ``BadRequestError`` — NOT
+    ``ContextWindowExceededError`` — so cognee's built-in split-and-pool
+    fallback in ``LiteLLMEmbeddingEngine.embed_text`` (which only catches
+    ``ContextWindowExceededError``) never triggers. The call retries 7×
+    with backoff and then aborts the entire ``cognify`` pipeline. At
+    scale this manifests as a multi-hour "hang" (retry storm across many
+    oversize chunks) and the server eventually going unresponsive.
+
+    How the patch works
+    ===================
+
+    Wrap ``litellm.aembedding`` (chaining on top of the dimensions-strip
+    patch) so that, for any model whose name contains ``cohere``, we:
+
+      * Hard-truncate every input string to ``EMBED_MAX_INPUT_CHARS``
+        characters (default 2048) — a deterministic guarantee the
+        request stays within the documented Bedrock char limit.
+      * Also pass ``truncate="END"`` so Bedrock/Cohere truncates at the
+        real *token* boundary if 2048 chars still exceeds 512 tokens for
+        very dense text. Belt-and-suspenders.
+
+    Trade-off: content past the limit is not embedded, which can reduce
+    retrieval fidelity for very long chunks. That is an accepted POC
+    limitation (and itself a finding) — correctness/availability of the
+    pipeline takes priority over embedding the tail of oversize chunks.
+
+    Removing the patch in the future
+    ================================
+
+    The proper upstream fix is to size chunks to the embedding model's
+    max input (or have cognee map provider 422s to
+    ``ContextWindowExceededError`` so its split-and-pool path runs).
+    Once either lands, delete this function and its call in ``main()``.
     """
     try:
-        from litellm.llms.bedrock.embed.cohere_transformation import (  # type: ignore
-            BedrockCohereEmbeddingConfig,
-        )
+        import litellm  # type: ignore
     except ImportError:
         print(
-            "[run_upstream_cognee] Bedrock Cohere transformer not importable — "
-            "skipping embedding_types patch",
+            "[run_upstream_cognee] litellm not importable — skipping "
+            "cohere embedding truncation patch",
             file=sys.stderr,
         )
         return
 
-    _original = BedrockCohereEmbeddingConfig.map_openai_params
-    if getattr(_original, "_embedding_types_list_patched", False):
+    if getattr(litellm.aembedding, "_cohere_truncate_patched", False):
         return
 
-    def _patched_map_openai_params(
-        self: Any,
-        non_default_params: dict,
-        optional_params: dict,
-    ) -> dict:
-        mapped = _original(self, non_default_params, optional_params)
-        embedding_types = mapped.get("embedding_types")
-        if isinstance(embedding_types, str):
-            normalized = embedding_types.strip()
-            if normalized:
-                mapped["embedding_types"] = [normalized]
-            else:
-                mapped.pop("embedding_types", None)
-        return mapped
+    max_chars = int(os.getenv("EMBED_MAX_INPUT_CHARS", "2048"))
+    # Bedrock Cohere requires `embedding_types` as a JSON ARRAY. The central
+    # LiteLLM proxy intermittently emits it as a bare STRING ("float"), which
+    # Bedrock rejects: "Malformed input request: #/embedding_types: expected
+    # type: JSONArray, found: String". We don't own the proxy, so we send the
+    # param explicitly as a proper array; if the proxy honors a client-supplied
+    # value it forwards the array instead of generating the broken string.
+    # Toggle off with EMBED_FORCE_FLOAT_TYPES=false. Safe either way: with
+    # LITELLM_DROP_PARAMS=True an unsupported param is silently dropped.
+    _force_float_types = os.getenv(
+        "EMBED_FORCE_FLOAT_TYPES", "true"
+    ).strip().lower() in ("1", "true", "yes", "on")
+    _original_aembedding = litellm.aembedding
 
-    _patched_map_openai_params._embedding_types_list_patched = True  # type: ignore[attr-defined]
-    _patched_map_openai_params.__wrapped__ = _original  # type: ignore[attr-defined]
+    def _truncate_inputs(value: Any) -> Any:
+        if isinstance(value, str):
+            return value[:max_chars]
+        if isinstance(value, list):
+            return [
+                (item[:max_chars] if isinstance(item, str) else item)
+                for item in value
+            ]
+        return value
 
-    BedrockCohereEmbeddingConfig.map_openai_params = _patched_map_openai_params
+    async def _patched_aembedding(*args: Any, **kwargs: Any) -> Any:
+        model = str(kwargs.get("model", ""))
+        if "cohere" in model.lower():
+            # Clip whichever slot actually carries the input. cognee uses
+            # input= today, but litellm also accepts texts= or a positional
+            # first arg. Cover all three so an oversized string can never
+            # reach Bedrock's hard 2048-char Cohere wall ("Malformed input
+            # request: #/texts/N: expected maxLength: 2048").
+            clipped = False
+            for key in ("input", "texts"):
+                if key in kwargs:
+                    kwargs[key] = _truncate_inputs(kwargs[key])
+                    clipped = True
+            if not clipped and args:
+                args = (_truncate_inputs(args[0]),) + tuple(args[1:])
+            # Let the model truncate at the true token boundary too.
+            kwargs.setdefault("truncate", "END")
+            if _force_float_types:
+                kwargs.setdefault("embedding_types", ["float"])
+        return await _original_aembedding(*args, **kwargs)
+
+    _patched_aembedding._cohere_truncate_patched = True  # type: ignore[attr-defined]
+    # Preserve the dimensions-strip marker so a re-run of that patch is
+    # still a no-op (the underlying call is already dimension-stripped).
+    _patched_aembedding._dim_strip_patched = getattr(  # type: ignore[attr-defined]
+        _original_aembedding, "_dim_strip_patched", False
+    )
+    _patched_aembedding.__wrapped__ = _original_aembedding  # type: ignore[attr-defined]
+
+    litellm.aembedding = _patched_aembedding
     print(
-        "[run_upstream_cognee] applied Bedrock Cohere embedding_types list patch"
+        f"[run_upstream_cognee] applied cohere embedding truncation patch "
+        f"(max_chars={max_chars}, truncate=END, "
+        f"embedding_types={'[float]' if _force_float_types else 'off'}) "
+        f"on litellm.aembedding"
     )
 
 
@@ -1009,36 +1112,133 @@ def _force_unbuffered_stdout() -> None:
     os.environ.setdefault("PYTHONUNBUFFERED", "1")
 
 
-def _apply_structlog_plain_traceback_patch() -> None:
-    """Force plain traceback rendering to avoid Rich MemoryError spikes.
+def _preload_libmagic() -> None:
+    """Short-circuit ``ctypes.util.find_library`` so ``python-magic`` does not hang.
 
-    Cognee configures ``structlog.dev.ConsoleRenderer`` for console logs.
-    With very large exception trees, Rich traceback rendering can raise
-    ``MemoryError`` while formatting, masking the real failure.
+    Why the patch?
+    ==============
 
-    This patch sets ``exception_formatter`` to ``plain_traceback`` for all
-    new ``ConsoleRenderer`` instances created after patch application.
+    On Windows + Python 3.14, ``magic.loader.load_lib()`` calls
+    ``ctypes.util.find_library('magic')`` and four other prefix
+    variants. Each call shells out / scans ``%PATH%`` and is
+    pathologically slow (observed >180s wall time, effectively a hang)
+    on this combo, blocking the entire ``unstructured`` → ``cognee``
+    import chain right after the ``auth posture`` log line.
+
+    Crucially, ``magic/__init__.py`` calls ``loader.load_lib()`` at
+    module top level, so any monkey-patch of ``magic.loader.load_lib``
+    has to be installed *before* the first ``import magic`` runs —
+    and we can't safely ``import magic.loader`` ourselves because
+    that triggers ``magic/__init__.py`` (the very thing that hangs).
+
+    How the patch works
+    ===================
+
+    We intercept ``ctypes.util.find_library`` itself: when called with
+    any ``magic``-related name, return the absolute path to the
+    bundled ``libmagic.dll`` that ``python-magic-bin`` ships at
+    ``site-packages/magic/libmagic/libmagic.dll``. For every other
+    name we delegate to the original.
+
+    Result: when ``magic/__init__.py`` later runs and ``load_lib``
+    yields ``find_library('magic')`` as the first candidate, it gets
+    the absolute path immediately, ``ctypes.CDLL(...)`` succeeds, and
+    no other slow ``find_library`` calls run.
+
+    Idempotent: marker attribute on the patched function prevents
+    double-wrapping. No-op on non-Windows or when the bundled DLL is
+    absent (caller can fall back to the system libmagic or skip
+    unstructured loader entirely).
+    """
+    if sys.platform not in ("win32", "cygwin"):
+        return
+
+    # Locate the bundled DLL without importing ``magic`` (that import
+    # is what hangs). ``python-magic-bin`` always lays it out at
+    # ``<site-packages>/magic/libmagic/libmagic.dll``.
+    import sysconfig  # noqa: WPS433
+
+    site_packages = sysconfig.get_paths().get("purelib")
+    if not site_packages:
+        return
+    bundled_dll = Path(site_packages) / "magic" / "libmagic" / "libmagic.dll"
+    if not bundled_dll.is_file():
+        print(
+            f"[run_upstream_cognee] libmagic bundled DLL not found at "
+            f"{bundled_dll} — skipping preload (python-magic may hang)",
+            file=sys.stderr,
+        )
+        return
+
+    # ``add_dll_directory`` ensures any sibling DLLs the magic library
+    # depends on (zlib, regex) are also resolvable when CDLL loads it.
+    try:
+        os.add_dll_directory(str(bundled_dll.parent))  # type: ignore[attr-defined]
+    except (AttributeError, OSError):
+        pass
+
+    # libmagic needs its compiled definitions file. python-magic-bin ships
+    # ``magic.mgc`` next to the DLL; point libmagic at it explicitly so it
+    # doesn't fall back to default Unix paths that don't exist on Windows.
+    mgc_file = bundled_dll.parent / "magic.mgc"
+    if mgc_file.is_file():
+        os.environ.setdefault("MAGIC", str(mgc_file))
+
+    import ctypes.util as _ctypes_util  # noqa: WPS433
+
+    if getattr(_ctypes_util.find_library, "_libmagic_shortcut", False):
+        return
+
+    _original_find_library = _ctypes_util.find_library
+    _magic_names = {
+        "magic", "libmagic", "magic1", "libmagic-1",
+        "cygmagic-1", "msys-magic-1",
+    }
+    _bundled_path = str(bundled_dll)
+
+    def _patched_find_library(name: str) -> Any:
+        if name and name.lower() in _magic_names:
+            return _bundled_path
+        return _original_find_library(name)
+
+    _patched_find_library._libmagic_shortcut = True  # type: ignore[attr-defined]
+    _ctypes_util.find_library = _patched_find_library
+    print(
+        f"[run_upstream_cognee] short-circuited ctypes.util.find_library for "
+        f"libmagic → {bundled_dll} (avoids slow %PATH% scan on Windows + Py3.14)"
+    )
+
+
+def _mount_code_wrapper_endpoints(app: Any) -> None:
+    """Mount the structural code-graph wrapper router onto the cognee app.
+
+    Enterprise-Memory (and any sibling) stays SDK-free: it clones +
+    tree-sitter-parses repos itself and POSTs node/edge JSON to
+    ``/api/v1/code/datapoints``, which this process turns into cognee
+    ``DataPoint``s via ``add_data_points``. The wrapper lives in the
+    ``upstream_ext`` package next to this launcher (this script's
+    directory is on ``sys.path`` when run directly), so it can import the
+    cognee SDK from the active venv.
+
+    A mount failure is logged but NON-fatal — the core cognee endpoints
+    still serve, and the operator sees exactly why the code endpoints are
+    missing.
     """
     try:
-        import structlog.dev as _structlog_dev  # type: ignore[import-not-found]
-    except ImportError:
+        from upstream_ext.code_router import router as _code_router
+    except Exception as exc:  # noqa: BLE001
+        print(
+            "[run_upstream_cognee] WARNING: could not mount code wrapper "
+            f"endpoints ({type(exc).__name__}: {exc}). /api/v1/code/* will "
+            "be unavailable; structural code-graph ingestion is disabled.",
+            flush=True,
+        )
         return
-
-    _original_init = _structlog_dev.ConsoleRenderer.__init__
-    if getattr(_original_init, "_plain_tb_patched", False):
-        return
-
-    def _patched_init(self: Any, *args: Any, **kwargs: Any) -> None:
-        kwargs.setdefault("exception_formatter", _structlog_dev.plain_traceback)
-        return _original_init(self, *args, **kwargs)
-
-    _patched_init._plain_tb_patched = True  # type: ignore[attr-defined]
-    _patched_init.__wrapped__ = _original_init  # type: ignore[attr-defined]
-    _structlog_dev.ConsoleRenderer.__init__ = _patched_init  # type: ignore[method-assign]
-
+    app.include_router(_code_router)
     print(
-        "[run_upstream_cognee] forced structlog plain traceback formatter "
-        "(memory-safe fallback)"
+        "[run_upstream_cognee] mounted structural code-graph wrapper at "
+        "/api/v1/code/* (add_data_points + summarize_code over HTTP)",
+        flush=True,
     )
 
 
@@ -1049,15 +1249,15 @@ def main() -> None:
     # FastAPI lifespan wrapper must be applied before FastAPI() runs
     # (i.e. before cognee.api.client imports).
     _force_unbuffered_stdout()
-    _apply_structlog_plain_traceback_patch()
     _load_upstream_env()
-    _normalize_llm_env_secrets()
     _ensure_storage_directories()
+    _preload_libmagic()
     _apply_lifespan_tracing_patch()
     _apply_alembic_acl_migration_patch()
     _apply_sqlite_concurrency_patch()
     _apply_litellm_dimensions_patch()
-    _apply_litellm_bedrock_cohere_embedding_types_patch()
+    # Must run AFTER the dimensions-strip patch so it chains on top of it.
+    _apply_cohere_embedding_truncation_patch()
 
     # Uvicorn 0.47.0 on Python 3.14.3 has a confirmed-broken ASGI
     # lifespan handler — the lifespan reaches ``yield`` (verified by
@@ -1067,6 +1267,13 @@ def main() -> None:
     # and tells uvicorn ``lifespan="off"`` to skip its broken code path.
     import cognee.api.client as _cognee_api  # type: ignore[import-not-found]
     _apply_uvicorn_lifespan_bypass_patch()
+
+    # Mount EM's structural code-graph wrapper endpoints onto the cognee
+    # app. ``app`` is fully built here and the lifespan has NOT run yet
+    # (it runs inside the patched start_api_server), so include_router is
+    # safe. This is the single place the structural code path touches the
+    # cognee SDK; siblings reach it over plain HTTP.
+    _mount_code_wrapper_endpoints(_cognee_api.app)
 
     # IMPORTANT: do NOT use runpy.run_module here. ``runpy.run_module(
     # "cognee.api.client", run_name="__main__")`` re-executes the
