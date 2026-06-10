@@ -1,4 +1,4 @@
-name: Enterprise Memory Build and Deploy
+name: Enterprise Memory Build and Deploy using old
 run-name: Enterprise Memory Build and Deploy | env=${{ github.event.inputs.environment || 'n/a' }} | deploy=${{ github.event.inputs.deploy || 'false' }}
 
 on:
