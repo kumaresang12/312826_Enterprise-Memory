@@ -220,8 +220,14 @@ async def _require_by_id(collection_id: str) -> dict[str, Any]:
 # count distinct ``file_path`` values across these types to derive the
 # document count; everything else that isn't a chunk/document is treated
 # as an entity. Lower-cased for case-insensitive matching.
+# ``codefile`` is the per-file node the structural ``/codify`` path emits
+# (graph_builder.CodeFile) — counted as a document so codified collections
+# report a non-zero document count (and therefore a non-zero trust score).
 _CHUNK_TYPES = {"documentchunk", "textchunk", "chunk"}
-_DOCUMENT_TYPES = {"document", "textdocument", "pdfdocument", "audiodocument", "imagedocument"}
+_DOCUMENT_TYPES = {
+    "document", "textdocument", "pdfdocument", "audiodocument", "imagedocument",
+    "codefile",
+}
 
 
 async def _collect_stats(dataset_name: str) -> dict[str, int]:

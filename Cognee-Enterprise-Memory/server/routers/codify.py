@@ -344,6 +344,20 @@ async def _run_codify(job: "_CodifyJob", req: CodifyRequest) -> None:
         job.message = "codify failed"
         await _persist(job)
     finally:
+        # Open the stats/trust gate on success ONLY: the datasets/collection
+        # endpoints collect graph stats when cognify_status == "succeeded".
+        # We only ever UPGRADE to "succeeded" here — never downgrade — so a
+        # failed codify can't wipe the stats of a collection whose documents
+        # were already cognified (mixed files + repo collections). Best-effort.
+        if job.status == "success":
+            try:
+                await store.set_cognify_status(
+                    job.dataset_name, "succeeded", finished=True
+                )
+            except Exception:  # noqa: BLE001
+                logger.warning(
+                    "[CODIFY] could not update cognify_status for %s", job.job_id
+                )
         if repo is not None:
             try:
                 await asyncio.to_thread(repo_loader.cleanup_clone, repo)
