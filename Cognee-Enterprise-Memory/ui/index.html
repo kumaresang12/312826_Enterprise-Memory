@@ -2196,9 +2196,13 @@ function selectCollection(id) {
   $("btn-create").textContent = "Save Changes";
   $("btn-create").style.display = "none";
 
-  // Reset the code-repo panel so a previous collection's status/inputs don't linger.
-  ["repo-url", "repo-branch", "repo-langs", "repo-token"].forEach(k => { const el = $(k); if (el) el.value = ""; });
-  if ($("repo-extra")) $("repo-extra").checked = false;
+  // Pre-fill the code-repo panel with this collection's last-used inputs.
+  // The token is never persisted, so it always starts blank.
+  if ($("repo-url"))    $("repo-url").value = c.repo_github_url || "";
+  if ($("repo-branch")) $("repo-branch").value = c.repo_branch || "";
+  if ($("repo-langs"))  $("repo-langs").value = c.repo_languages || "";
+  if ($("repo-token"))  $("repo-token").value = "";
+  if ($("repo-extra"))  $("repo-extra").checked = !!c.repo_build_graph;
   if ($("repo-status")) $("repo-status").textContent = "";
   if ($("btn-repo-text")) $("btn-repo-text").disabled = false;
   if ($("btn-repo-codify")) $("btn-repo-codify").disabled = false;
@@ -2643,6 +2647,28 @@ function _repoButtonsDisabled(v) {
   $("btn-repo-codify").disabled = v;
 }
 
+// Best-effort persist of the repo ingest inputs (token excluded) so they
+// pre-fill when the collection is reopened. Failures are non-fatal.
+async function persistRepoInputs(id) {
+  const repo = {
+    repo_github_url: ($("repo-url").value || "").trim(),
+    repo_branch: ($("repo-branch").value || "").trim(),
+    repo_languages: ($("repo-langs").value || "").trim(),
+    repo_build_graph: $("repo-extra").checked,
+  };
+  try {
+    await api(`/api/v1/collections/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(repo),
+    });
+    if (currentCollection && currentCollection.id === id) Object.assign(currentCollection, repo);
+  } catch (e) {
+    // Non-fatal — the ingest itself already started.
+    console.warn("Could not persist repo inputs:", e.message);
+  }
+}
+
 async function startRepoIngest(kind) {
   if (!currentCollection) return;
   const id = currentCollection.id;
@@ -2662,6 +2688,8 @@ async function startRepoIngest(kind) {
       body: JSON.stringify(body),
     });
     toast(`${label} ingest started — polling for completion`, "success");
+    // Remember the inputs used (never the token) so they pre-fill next time.
+    persistRepoInputs(id);
     pollRepoJob(id, r.job_id, kind);
   } catch (err) {
     toast("Ingest could not start: " + err.message, "error");

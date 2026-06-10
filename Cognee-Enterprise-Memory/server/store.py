@@ -98,6 +98,13 @@ ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_cold_docu
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_unarchive_extend_days       INTEGER NOT NULL DEFAULT 14;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS retention_enable_auto_archiving       BOOLEAN NOT NULL DEFAULT TRUE;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS parent_collection_id      TEXT;
+-- Last-used code-repository ingest inputs, so the UI can pre-fill them when
+-- the collection is reopened. The GitHub PAT is intentionally NOT persisted
+-- (memory-only — see repo/codify routers).
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS repo_github_url  TEXT;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS repo_branch      TEXT;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS repo_languages   TEXT;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS repo_build_graph BOOLEAN NOT NULL DEFAULT FALSE;
 -- Drop legacy collection-level chunking / embedding / retrieval / permission
 -- columns. These were removed from the API; existing deployments shed the
 -- now-unused columns (and their data) on next startup.
@@ -182,6 +189,7 @@ _SELECT_COLS = (
     " retention_expiry_warning_days, retention_cold_document_threshold_days,"
     " retention_unarchive_extend_days, retention_enable_auto_archiving,"
     " parent_collection_id,"
+    " repo_github_url, repo_branch, repo_languages, repo_build_graph,"
     " created_at, updated_at,"
     " cognify_status, cognify_started_at, cognify_finished_at, cognify_error"
 )
@@ -247,6 +255,10 @@ def _row_to_dict(row: asyncpg.Record) -> dict[str, Any]:
         d.get("retention_enable_auto_archiving", _DEFAULT_RETENTION_ENABLE_AUTO_ARCHIVING)
     )
     d["parent_collection_id"] = d.get("parent_collection_id")
+    d["repo_github_url"] = d.get("repo_github_url") or ""
+    d["repo_branch"] = d.get("repo_branch") or ""
+    d["repo_languages"] = d.get("repo_languages") or ""
+    d["repo_build_graph"] = bool(d.get("repo_build_graph", False))
     d["created_at"] = _utc_iso(d.get("created_at"))
     d["updated_at"] = _utc_iso(d.get("updated_at"))
     d["cognify_started_at"]  = _utc_iso(d.get("cognify_started_at"))
@@ -369,8 +381,9 @@ async def create(record: dict[str, Any]) -> dict[str, Any]:
                         retention_default_expiry_days, retention_auto_archive_after_days,
                         retention_expiry_warning_days, retention_cold_document_threshold_days,
                         retention_unarchive_extend_days, retention_enable_auto_archiving,
-                        parent_collection_id)
-                    VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16)
+                        parent_collection_id,
+                        repo_github_url, repo_branch, repo_languages, repo_build_graph)
+                    VALUES ($1, $2, $3, $4, $5::jsonb, $6::jsonb, $7, $8, $9, $10, $11, $12, $13, $14, $15, $16, $17, $18, $19, $20)
                     RETURNING {_SELECT_COLS}
                     """,
                     name,
@@ -389,6 +402,10 @@ async def create(record: dict[str, Any]) -> dict[str, Any]:
                     int(record.get("retention_unarchive_extend_days", _DEFAULT_RETENTION_UNARCHIVE_EXTEND_DAYS)),
                     bool(record.get("retention_enable_auto_archiving", _DEFAULT_RETENTION_ENABLE_AUTO_ARCHIVING)),
                     record.get("parent_collection_id"),
+                    record.get("repo_github_url") or None,
+                    record.get("repo_branch") or None,
+                    record.get("repo_languages") or None,
+                    bool(record.get("repo_build_graph", False)),
                 )
                 break
             except asyncpg.UniqueViolationError as exc:
@@ -427,6 +444,10 @@ async def update(name: str, patch: dict[str, Any]) -> dict[str, Any]:
         "retention_unarchive_extend_days",
         "retention_enable_auto_archiving",
         "parent_collection_id",
+        "repo_github_url",
+        "repo_branch",
+        "repo_languages",
+        "repo_build_graph",
     ):
         if k in patch:
             fields.append(f"{k} = ${len(values) + 1}")

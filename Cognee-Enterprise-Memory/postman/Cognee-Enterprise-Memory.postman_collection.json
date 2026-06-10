@@ -9,7 +9,9 @@
     { "key": "baseUrl",       "value": "http://localhost:8095", "type": "string" },
     { "key": "collectionId",  "value": "EM-DS-000001",         "type": "string" },
     { "key": "collectionName","value": "demo_collection",      "type": "string" },
-    { "key": "uploadId",      "value": "EM-UP-000001",         "type": "string" }
+    { "key": "uploadId",      "value": "EM-UP-000001",         "type": "string" },
+    { "key": "repoJobId",     "value": "repo-0000000000000000",   "type": "string" },
+    { "key": "codifyJobId",   "value": "codify-0000000000000000", "type": "string" }
   ],
   "item": [
     {
@@ -76,13 +78,14 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"description\": \"Updated collection from Postman\",\n  \"visibility\": \"private\",\n  \"document_types\": [\"mixed\", \"structured\"],\n  \"metadata_fields\": [\n    { \"key\": \"author\", \"required\": false, \"source\": \"system\" },\n    { \"key\": \"domain\", \"required\": true, \"source\": \"tenant\" }\n  ],\n  \"chunking_strategy\": \"token_based\",\n  \"chunk_size_tokens\": 600,\n  \"chunk_overlap_tokens\": 120,\n  \"embedding_model\": \"text-embedding-ada-002\",\n  \"embedding_update_mode\": \"update_new\",\n  \"retrieval_search_strategy\": [\"section_based_topfiles\", \"knn\", \"keyword\"],\n  \"llm_ocr\": false,\n  \"old_file_threshold_days\": 120,\n  \"data_retention_policy\": \"Expiry 400d • Auto-archive on • Cold threshold 90d\",\n  \"retention_default_expiry_days\": 400,\n  \"retention_auto_archive_after_days\": 7,\n  \"retention_expiry_warning_days\": 7,\n  \"retention_cold_document_threshold_days\": 90,\n  \"retention_unarchive_extend_days\": 14,\n  \"retention_enable_auto_archiving\": true,\n  \"parent_collection_id\": null,\n  \"permissions\": [\n    { \"email\": \"admin@company.com\", \"permission\": \"admin\" },\n    { \"email\": \"user@company.com\", \"permission\": \"user\" },\n    { \"email\": \"reader@company.com\", \"permission\": \"read\" }\n  ]\n}"
+              "raw": "{\n  \"description\": \"Updated collection from Postman\",\n  \"visibility\": \"private\",\n  \"document_types\": [\"mixed\", \"structured\"],\n  \"metadata_fields\": [\n    { \"key\": \"author\", \"required\": false, \"source\": \"system\" },\n    { \"key\": \"domain\", \"required\": true, \"source\": \"tenant\" }\n  ],\n  \"chunking_strategy\": \"token_based\",\n  \"chunk_size_tokens\": 600,\n  \"chunk_overlap_tokens\": 120,\n  \"embedding_model\": \"text-embedding-ada-002\",\n  \"embedding_update_mode\": \"update_new\",\n  \"retrieval_search_strategy\": [\"section_based_topfiles\", \"knn\", \"keyword\"],\n  \"llm_ocr\": false,\n  \"old_file_threshold_days\": 120,\n  \"data_retention_policy\": \"Expiry 400d • Auto-archive on • Cold threshold 90d\",\n  \"retention_default_expiry_days\": 400,\n  \"retention_auto_archive_after_days\": 7,\n  \"retention_expiry_warning_days\": 7,\n  \"retention_cold_document_threshold_days\": 90,\n  \"retention_unarchive_extend_days\": 14,\n  \"retention_enable_auto_archiving\": true,\n  \"parent_collection_id\": null,\n  \"repo_github_url\": \"https://github.com/org/repo\",\n  \"repo_branch\": \"main\",\n  \"repo_languages\": \"py,js,ts\",\n  \"repo_build_graph\": false,\n  \"permissions\": [\n    { \"email\": \"admin@company.com\", \"permission\": \"admin\" },\n    { \"email\": \"user@company.com\", \"permission\": \"user\" },\n    { \"email\": \"reader@company.com\", \"permission\": \"read\" }\n  ]\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}",
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}"]
-            }
+            },
+            "description": "Partial update — all fields optional. The `repo_github_url` / `repo_branch` / `repo_languages` / `repo_build_graph` fields are the last-used code-repository ingest inputs; the UI saves them via this PATCH when a 'Ingest as Text' / 'Build Structural Graph' job is started, so they pre-fill on reopen. The GitHub token is never persisted (memory-only)."
           }
         },
         {
@@ -94,7 +97,8 @@
               "raw": "{{baseUrl}}/api/v1/collections",
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections"]
-            }
+            },
+            "description": "List all collections joined with upstream dataset status. Each item also carries the persisted code-repo inputs `repo_github_url`, `repo_branch`, `repo_languages`, `repo_build_graph` (token never included)."
           }
         },
         {
@@ -107,7 +111,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "datasets"]
             },
-            "description": "Same set as /collections plus a `stats` block (documents/chunks/entities/edges/nodes), derived `trust` (0-99), and `health` (active|review|pending|failed)."
+            "description": "Same set as /collections plus a `stats` block (documents/chunks/entities/edges/nodes), derived `trust` (0-99), and `health` (active|review|pending|failed). Also carries the persisted code-repo inputs `repo_github_url`, `repo_branch`, `repo_languages`, `repo_build_graph` (token never included)."
           }
         },
         {
@@ -120,7 +124,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}"]
             },
-            "description": "Single collection plus a `stats` block (documents/chunks/entities/edges/nodes), derived `trust` (0-99), and `health` (active|review|pending|failed) — the same enriched shape as `/api/v1/datasets`. Stats are fetched live from the upstream graph when the collection has been cognified; otherwise they are zero."
+            "description": "Single collection plus a `stats` block (documents/chunks/entities/edges/nodes), derived `trust` (0-99), and `health` (active|review|pending|failed) — the same enriched shape as `/api/v1/datasets`. Stats are fetched live from the upstream graph when the collection has been cognified; otherwise they are zero. Also returns the persisted code-repo inputs `repo_github_url`, `repo_branch`, `repo_languages`, `repo_build_graph` (token never included)."
           }
         },
         {
@@ -268,6 +272,130 @@
               "path": ["api", "v1", "collections", "{{collectionId}}", "cognify", "status"]
             },
             "description": "When status == 'succeeded' the response also carries `stats: { documents, chunks, entities, edges, nodes }`."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Repos (Text Code Ingest)",
+      "item": [
+        {
+          "name": "POST /api/v1/collections/{id}/repos — Start (202)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 202) {",
+                  "  const j = pm.response.json();",
+                  "  if (j.job_id) pm.collectionVariables.set('repoJobId', j.job_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"github_url\": \"https://github.com/org/repo\",\n  \"github_token\": null,\n  \"local_path\": null,\n  \"branch\": null,\n  \"languages\": [\"py\", \"js\", \"jsx\", \"ts\", \"tsx\", \"java\"],\n  \"paths\": null,\n  \"excludes\": null,\n  \"run_cognify\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/repos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "repos"]
+            },
+            "description": "Start a TEXT code-repo ingest into the collection's dataset: clones the repo in-process (GitPython), walks the source files, and uploads them as plain-text documents through the upstream /add proxy (same dataset as document uploads). Pass exactly one of `github_url` or `local_path`. `github_token` is a per-call PAT for private repos (memory-only, never logged/stored). `run_cognify=true` runs /cognify afterwards to build the Entity/Summary graph over docs + code together. Returns 202 with a `job_id`; the test script stores it in `repoJobId`. Poll the status endpoint."
+          }
+        },
+        {
+          "name": "GET /api/v1/collections/{id}/repos/{job_id} — Job status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/repos/{{repoJobId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "repos", "{{repoJobId}}"]
+            },
+            "description": "Status snapshot for a single repo ingest job. Prefers the live in-memory job (fine-grained progress) and falls back to the persisted em_repo_jobs row after a restart. `counts` carries files_seen / files_uploaded / skipped and the nested cognify status."
+          }
+        },
+        {
+          "name": "GET /api/v1/collections/{id}/repos — List jobs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/repos",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "repos"]
+            },
+            "description": "List all repo ingest jobs recorded for this collection."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Codify (Structural Code Graph)",
+      "item": [
+        {
+          "name": "POST /api/v1/collections/{id}/codify — Start (202)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 202) {",
+                  "  const j = pm.response.json();",
+                  "  if (j.job_id) pm.collectionVariables.set('codifyJobId', j.job_id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"github_url\": \"https://github.com/org/repo\",\n  \"github_token\": null,\n  \"local_path\": null,\n  \"branch\": null,\n  \"languages\": [\"py\", \"js\", \"jsx\", \"ts\", \"tsx\", \"java\"],\n  \"paths\": null,\n  \"excludes\": null,\n  \"run_summaries\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/codify",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "codify"]
+            },
+            "description": "Start a structural code-graph ingest into the collection's dataset: clones the repo, tree-sitter-parses it, resolves symbols into JSON nodes/edges, and POSTs them to the upstream /code/datapoints wrapper. Pass exactly one of `github_url` or `local_path`. `github_token` is a per-call PAT for private repos (memory-only, never logged/stored). `run_summaries=true` also runs summarize_code for natural-language code retrieval. Returns 202 with a `job_id`; the test script stores it in `codifyJobId`. Poll the status endpoint."
+          }
+        },
+        {
+          "name": "GET /api/v1/collections/{id}/codify/{job_id} — Job status",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/codify/{{codifyJobId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "codify", "{{codifyJobId}}"]
+            },
+            "description": "Status snapshot for a single codify job. Prefers the live in-memory job (fine-grained progress) and falls back to the persisted em_repo_jobs row after a restart."
+          }
+        },
+        {
+          "name": "GET /api/v1/collections/{id}/codify — List jobs",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/codify",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "codify"]
+            },
+            "description": "List all codify (structural) jobs recorded for this collection."
           }
         }
       ]

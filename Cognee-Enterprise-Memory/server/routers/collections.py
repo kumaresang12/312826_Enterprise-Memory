@@ -46,6 +46,12 @@ class CollectionCreate(BaseModel):
     retention_unarchive_extend_days: int = Field(14, ge=0, le=36500)
     retention_enable_auto_archiving: bool = True
     parent_collection_id: str | None = None
+    # Last-used code-repository ingest inputs (pre-filled in the UI on reopen).
+    # The GitHub PAT is deliberately not part of this model — it stays memory-only.
+    repo_github_url: str = ""
+    repo_branch: str = ""
+    repo_languages: str = ""
+    repo_build_graph: bool = False
 
     @field_validator("name")
     @classmethod
@@ -74,6 +80,10 @@ class CollectionOut(BaseModel):
     retention_unarchive_extend_days: int = 14
     retention_enable_auto_archiving: bool = True
     parent_collection_id: str | None = None
+    repo_github_url: str = ""
+    repo_branch: str = ""
+    repo_languages: str = ""
+    repo_build_graph: bool = False
     created_at: str | None = None
     updated_at: str | None = None
     upstream_id: str | None = None
@@ -99,6 +109,10 @@ class CollectionUpdate(BaseModel):
     retention_unarchive_extend_days: int | None = Field(default=None, ge=0, le=36500)
     retention_enable_auto_archiving: bool | None = None
     parent_collection_id: str | None = None
+    repo_github_url: str | None = None
+    repo_branch: str | None = None
+    repo_languages: str | None = None
+    repo_build_graph: bool | None = None
 
 
 class DocumentUploadOut(BaseModel):
@@ -179,6 +193,10 @@ def _merge(record: dict[str, Any], upstream_id: str | None) -> CollectionOut:
         retention_unarchive_extend_days=record.get("retention_unarchive_extend_days") or 14,
         retention_enable_auto_archiving=bool(record.get("retention_enable_auto_archiving", True)),
         parent_collection_id=record.get("parent_collection_id"),
+        repo_github_url=record.get("repo_github_url") or "",
+        repo_branch=record.get("repo_branch") or "",
+        repo_languages=record.get("repo_languages") or "",
+        repo_build_graph=bool(record.get("repo_build_graph", False)),
         created_at=record.get("created_at"),
         updated_at=record.get("updated_at"),
         upstream_id=upstream_id,
