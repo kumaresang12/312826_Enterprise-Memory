@@ -73,3 +73,13 @@ class TenantConfig(BaseModel):
     
     class Config:
         from_attributes = True
+
+
+class TenantContext(BaseModel):
+    """Contextual information about the tenant, used for request processing"""
+    tenant_id: str
+    user_id: Optional[str] = None
+    classification_context: Optional[str] = None
+    region: Optional[str] = None
+    roles: dict[str, list[str]] = Field(default_factory=dict)
+    raw: dict = Field(default_factory=dict)

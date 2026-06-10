@@ -120,6 +120,7 @@ def get_token_claims(
     request: Request,
     credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
 ) -> TokenClaims:
+    # Token claims carry identity and tenant scope; request language is sourced from API headers.
     existing_claims = getattr(request.state, "token_claims", None)
     if isinstance(existing_claims, TokenClaims):
         return existing_claims

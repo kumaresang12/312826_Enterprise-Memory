@@ -108,6 +108,7 @@ from src.reinvention_ai_enterprise_memory.utils.cache_metrics import (
 from src.reinvention_ai_enterprise_memory.utils.deduplication import HybridDeduplicator
 from src.reinvention_ai_enterprise_memory.core.auth import TokenClaims, get_token_claims
 from src.reinvention_ai_auth_shim.fastapi_adapter import AuthShimMiddleware
+from src.reinvention_ai_enterprise_memory.models.tenant_config import TenantContext
 from src.reinvention_ai_enterprise_memory.middleware.logging_middleware import (
     ProjectManagementEventLoggingMiddleware,
     MethodOneEventLoggingMiddleware,
@@ -237,37 +238,24 @@ def _validate_no_duplicate_document_ids(document_ids: list[str], source_field: s
         )
 
 
-def _resolve_tenant_scope_from_claims(
+def _build_tenant_context_from_auth_and_headers(
     authorization: TokenClaims,
-    tenant_id: str,
-    classification_context: str,
-    language: str,
-) -> tuple[str, str, str]:
-    """Resolve tenant scope with token claims first and validated header fallback."""
-    if authorization.tenant_id and tenant_id != authorization.tenant_id:
+) -> TenantContext:
+    """Resolve tenant context from token claims."""
+    if not authorization.realm_id:
         raise HTTPException(
-            status_code=403,
-            detail="Tenant ID in token does not match tenant ID in request headers",
+            status_code=400,
+            detail="Tenant ID (realm_id) is required in token claims for authentication",
         )
 
-    return (
-        authorization.tenant_id or tenant_id,
-        authorization.classification_context or classification_context,
-        authorization.language or language,
+    return TenantContext(
+        tenant_id=authorization.realm_id,
+        user_id=authorization.user_id,
+        classification_context=authorization.classification_context,
+        region=authorization.region,
+        roles=authorization.roles,
+        raw=authorization.raw,
     )
-
-
-def _resolve_optional_tenant_id_from_claims(
-    authorization: TokenClaims,
-    tenant_id: str | None,
-) -> str | None:
-    """Resolve optional tenant_id with token claims first and validated header fallback."""
-    if authorization.tenant_id and tenant_id and tenant_id != authorization.tenant_id:
-        raise HTTPException(
-            status_code=403,
-            detail="Tenant ID in token does not match tenant ID in request headers",
-        )
-    return authorization.tenant_id or tenant_id
 
 
 async def _emit_tenant_config_not_found_event(
@@ -398,15 +386,12 @@ async def create_ingestion(
     """
     try:
         tenant_config_not_found_emitted = False
-        tenant_id = headers["tenant_id"]
         classification_context = headers["classification_context"]
         language = headers["language"]
-        tenant_id, classification_context, language = _resolve_tenant_scope_from_claims(
+        tenant_context = _build_tenant_context_from_auth_and_headers(
             authorization=authorization,
-            tenant_id=tenant_id,
-            classification_context=classification_context,
-            language=language,
         )
+        tenant_id = tenant_context.tenant_id
         trace_id = headers.get("trace_id") or str(uuid.uuid4())
         product_caller = headers.get("product_caller")
         transaction_id = headers.get("transaction_id")
@@ -809,7 +794,7 @@ async def create_ingestion(
             and "Tenant configuration not found" in str(he.detail)
         ):
             await _emit_tenant_config_not_found_event(
-                tenant_id=headers.get("tenant_id", "unknown-tenant"),
+                tenant_id=locals().get("tenant_id", getattr(authorization, "realm_id", "unknown-tenant")),
                 classification_context=headers.get("classification_context", "unknown"),
                 language=headers.get("language", "unknown"),
                 trace_id=headers.get("trace_id") or str(uuid.uuid4()),
@@ -839,15 +824,12 @@ async def get_ingestion_status(
     """
     try:
         # Extract and validate headers
-        tenant_id = headers["tenant_id"]
         classification_context = headers["classification_context"]
         language = headers["language"]
-        tenant_id, classification_context, language = _resolve_tenant_scope_from_claims(
+        tenant_context = _build_tenant_context_from_auth_and_headers(
             authorization=authorization,
-            tenant_id=tenant_id,
-            classification_context=classification_context,
-            language=language,
         )
+        tenant_id = tenant_context.tenant_id
         trace_id = headers.get("trace_id") or str(uuid.uuid4())
         product_caller = headers.get("product_caller")
         transaction_id = headers.get("transaction_id")
@@ -946,16 +928,12 @@ async def retrieve_documents(
         retrieval_started_at = time.perf_counter()
         failed_step = "header_extraction"
         query_hash = "unknown"
-        # Extract and validate headers
-        tenant_id = headers["tenant_id"]
         classification_context = headers["classification_context"]
         language = headers["language"]
-        tenant_id, classification_context, language = _resolve_tenant_scope_from_claims(
+        tenant_context = _build_tenant_context_from_auth_and_headers(
             authorization=authorization,
-            tenant_id=tenant_id,
-            classification_context=classification_context,
-            language=language,
         )
+        tenant_id = tenant_context.tenant_id
         trace_id = headers.get("trace_id") or str(uuid.uuid4())
         product_caller = headers.get("product_caller")
         transaction_id = headers.get("transaction_id")
@@ -2315,7 +2293,7 @@ async def retrieve_documents(
             and "Tenant configuration not found" in str(he.detail)
         ):
             await _emit_tenant_config_not_found_event(
-                tenant_id=headers.get("tenant_id", "unknown-tenant"),
+                tenant_id=locals().get("tenant_id", getattr(authorization, "realm_id", "unknown-tenant")),
                 classification_context=headers.get("classification_context", "unknown"),
                 language=headers.get("language", "unknown"),
                 trace_id=headers.get("trace_id") or str(uuid.uuid4()),
@@ -2324,7 +2302,7 @@ async def retrieve_documents(
         raise
     except Exception as e:
         await emit_retrieval_failed_event(
-            tenant_id=locals().get("tenant_id", headers.get("tenant_id", "unknown-tenant")),
+            tenant_id=locals().get("tenant_id", getattr(authorization, "realm_id", "unknown-tenant")),
             trace_id=locals().get("trace_id", headers.get("trace_id") or str(uuid.uuid4())),
             transaction_id=locals().get("transaction_id", headers.get("transaction_id")),
             query_hash=locals().get("query_hash", "unknown"),
@@ -2350,7 +2328,6 @@ async def retrieve_documents(
 async def initialize_project(
     request: ProjectInitRequest,
     authorization: TokenClaims = Depends(get_token_claims),
-    tenant_id: str = Header(..., alias="tenant-id", description="Tenant ID (e.g., EMtenant1)"),
     classification_context: str = Header(
         ..., alias="classification-context", description="Classification context (e.g., SOP, RFP)"
     ),
@@ -2391,18 +2368,15 @@ async def initialize_project(
     """
     try:
         # Validate header parameters
-        tenant_id = InputValidator.validate_tenant_id(tenant_id)
         classification_context = InputValidator.validate_classification_context(
             classification_context
         )
         language = InputValidator.validate_language(language)
 
-        tenant_id, classification_context, language = _resolve_tenant_scope_from_claims(
+        tenant_context = _build_tenant_context_from_auth_and_headers(
             authorization=authorization,
-            tenant_id=tenant_id,
-            classification_context=classification_context,
-            language=language,
         )
+        tenant_id = tenant_context.tenant_id
 
         # Validate optional headers
         trace_id = InputValidator.validate_trace_id(trace_id) if trace_id else None
@@ -2477,7 +2451,6 @@ async def initialize_project(
 @app.get("/metrics/cache")
 async def cache_metrics(
     authorization: TokenClaims = Depends(get_token_claims),
-    tenant_id: Optional[str] = Header(None, alias="tenant-id", description="Optional tenant ID for tenant-specific metrics"),
     trace_id: str | None = Header(
         None, alias="trace-id", description="Trace ID for request tracking"
     ),
@@ -2504,14 +2477,12 @@ async def cache_metrics(
     tuning cache configuration.
     """
     try:
-        # Validate optional headers
-        if tenant_id:
-            tenant_id = InputValidator.validate_tenant_id(tenant_id)
-
-        tenant_id = _resolve_optional_tenant_id_from_claims(
-            authorization=authorization,
-            tenant_id=tenant_id,
-        )
+        tenant_id = authorization.realm_id
+        if not tenant_id:
+            raise HTTPException(
+                status_code=400,
+                detail="Tenant ID (realm_id) is required in token claims for authentication",
+            )
         
         trace_id = InputValidator.validate_trace_id(trace_id) if trace_id else None
         x_product_caller = InputValidator.validate_product_caller(x_product_caller)
@@ -2552,7 +2523,6 @@ async def cache_metrics(
 @app.post("/metrics/cache/reset")
 async def reset_cache_metrics(
     authorization: TokenClaims = Depends(get_token_claims),
-    tenant_id: Optional[str] = Header(None, alias="tenant-id", description="Optional tenant ID to reset tenant-specific metrics"),
     trace_id: str | None = Header(
         None, alias="trace-id", description="Trace ID for request tracking"
     ),
@@ -2572,14 +2542,12 @@ async def reset_cache_metrics(
     Useful for testing or starting fresh measurement periods.
     """
     try:
-        # Validate optional headers
-        if tenant_id:
-            tenant_id = InputValidator.validate_tenant_id(tenant_id)
-
-        tenant_id = _resolve_optional_tenant_id_from_claims(
-            authorization=authorization,
-            tenant_id=tenant_id,
-        )
+        tenant_id = authorization.realm_id
+        if not tenant_id:
+            raise HTTPException(
+                status_code=400,
+                detail="Tenant ID (realm_id) is required in token claims for authentication",
+            )
         
         trace_id = InputValidator.validate_trace_id(trace_id) if trace_id else None
         x_product_caller = InputValidator.validate_product_caller(x_product_caller)
