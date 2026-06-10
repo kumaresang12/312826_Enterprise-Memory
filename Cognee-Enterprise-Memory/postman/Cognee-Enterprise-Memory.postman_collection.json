@@ -111,7 +111,7 @@
           }
         },
         {
-          "name": "GET /api/v1/collections/{id} — Read",
+          "name": "GET /api/v1/collections/{id} — Read (with stats + trust)",
           "request": {
             "method": "GET",
             "header": [],
@@ -119,7 +119,8 @@
               "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}",
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}"]
-            }
+            },
+            "description": "Single collection plus a `stats` block (documents/chunks/entities/edges/nodes), derived `trust` (0-99), and `health` (active|review|pending|failed) — the same enriched shape as `/api/v1/datasets`. Stats are fetched live from the upstream graph when the collection has been cognified; otherwise they are zero."
           }
         },
         {
