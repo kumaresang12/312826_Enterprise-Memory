@@ -1,0 +1,74 @@
+apiVersion: riai.accenture.com/v1
+kind: PlaceholderValues
+metadata:
+  name: enterprise-memory
+
+values:
+  # ── From SSM Parameter Store ───────────────────────────────────────
+  # LiteLLM
+  LITELLM_API_KEY:          "ssm:///${ENVIRONMENT}/riai/litellm/master_key"
+  LITELLM_DB_URL:           "ssm:///${ENVIRONMENT}/riai/litellm/host"
+  LITELLM_PROXY_URL:        "ssm:///${ENVIRONMENT}/riai/litellm/external_url"
+
+  # Redis
+  REDIS_PASSWORD:           "ssm:///${ENVIRONMENT}/riai/redis/password"
+  REDIS_HOST:               "ssm:///${ENVIRONMENT}/riai/redis/host"
+  REDIS_PORT:               "ssm:///${ENVIRONMENT}/riai/redis/port"
+
+  # MinIO
+  MINIO_ENDPOINT:           "ssm:///${ENVIRONMENT}/riai/minio/endpoint"
+  MINIO_EXTERNAL_ENDPOINT:  "ssm:///${ENVIRONMENT}/riai/minio/api_subdomain"
+  MINIO_REGION:             "ssm:///${ENVIRONMENT}/riai/environment/aws_region"
+  MINIO_ACCESS_KEY:         "ssm:///${ENVIRONMENT}/riai/minio/access_key"
+  MINIO_SECRET_KEY:         "ssm:///${ENVIRONMENT}/riai/minio/secret_key"
+
+  # Milvus
+  MILVUS_ENDPOINT:          "ssm:///${ENVIRONMENT}/riai/milvus/endpoint"
+
+  # PostgreSQL (Aurora)
+  POSTGRES_HOST:            "ssm:///${ENVIRONMENT}/riai/aurora/cluster_endpoint"
+  POSTGRES_DB:              "ssm:///${ENVIRONMENT}/riai/aurora/database_name"
+  POSTGRES_USER:            "ssm:///${ENVIRONMENT}/riai/aurora/master_username"
+  POSTGRES_PASSWORD:        "ssm:///${ENVIRONMENT}/riai/aurora/master_password"
+  POSTGRES_PORT:            "ssm:///${ENVIRONMENT}/riai/aurora/port"
+
+  # Environment
+  ENVIRONMENT_URL:          "ssm:///${ENVIRONMENT}/riai/environment/base_url"
+
+  # Keycloak
+  KEYCLOAK_URL:             "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/url"
+  KEYCLOAK_REALM:           "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/realm"
+  KEYCLOAK_CLIENT_ID:       "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/backend_client_id"
+  KEYCLOAK_CLIENT_SECRET:   "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/backend_client_secret"
+
+  # Kafka
+  KAFKA_BROKERS:            "ssm:///${ENVIRONMENT}/riai/kafka/bootstrap_servers"
+
+  # ── From workflow environment ──────────────────────────────────────
+  ENVIRONMENT:              "env://ENVIRONMENT"
+
+localDefaults:
+  LITELLM_API_KEY: "dev-litellm-key"
+  LITELLM_DB_URL: "postgresql://postgres:devpassword@localhost:5432/litellm"
+  LITELLM_PROXY_URL: "http://localhost:4000"
+  REDIS_PASSWORD: "devpassword"
+  REDIS_HOST: "localhost"
+  REDIS_PORT: "6379"
+  MINIO_ENDPOINT: "localhost:9000"
+  MINIO_EXTERNAL_ENDPOINT: "localhost:9000"
+  MINIO_REGION: "us-east-1"
+  MINIO_ACCESS_KEY: "minioadmin"
+  MINIO_SECRET_KEY: "minioadmin"
+  MILVUS_ENDPOINT: "localhost:19530"
+  POSTGRES_HOST: "localhost"
+  POSTGRES_DB: "enterprise_memory"
+  POSTGRES_USER: "postgres"
+  POSTGRES_PASSWORD: "devpassword"
+  POSTGRES_PORT: "5432"
+  ENVIRONMENT_URL: "http://localhost"
+  KEYCLOAK_URL: "http://localhost:8080"
+  KEYCLOAK_REALM: "riai-sec"
+  KEYCLOAK_CLIENT_ID: "enterprise-memory"
+  KEYCLOAK_CLIENT_SECRET: "devpassword"
+  KAFKA_BROKERS: "localhost:9092"
+  ENVIRONMENT: "local"
