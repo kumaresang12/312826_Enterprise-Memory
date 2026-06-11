@@ -1,0 +1,32 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - secrets.yaml
+  - deployment.yaml
+  - service.yaml
+  - ingress.yaml
+  - purge-cronjob.yaml
+  - hpa.yaml
+  - pdb.yaml
+  - networkpolicy.yaml
+  - external-services/litellm.yaml
+  - external-services/litellm-postgresql.yaml
+  - external-services/redis.yaml
+  - external-services/milvus.yaml
+  - external-services/minio.yaml
+  - kafka-topic/kafka-topics.yml
+
+labels:
+  - pairs:
+      app.kubernetes.io/name: enterprise-memory
+      app.kubernetes.io/part-of: enterprise-memory
+      app.kubernetes.io/managed-by: kustomize
+    includeSelectors: true
+
+images:
+  - name: reinvention-ai/enterprise-memory
+    newName: reinvention-ai/enterprise-memory
+    newTag: latest
