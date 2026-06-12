@@ -1057,6 +1057,21 @@
     .perm-add-btn:hover { opacity:.85; }
     .perm-remove-btn { background:none; border:none; color:var(--muted); cursor:pointer; font-size:16px; padding:0 4px; }
     .perm-remove-btn:hover { color:var(--danger); }
+
+    /* Knowledge-source: pull-from-existing cards, connector tabs */
+    .um-source-cards { display:flex; gap:12px; margin:6px 0 4px; }
+    .um-source-card { flex:1; border:1px solid var(--border); border-radius:10px; padding:14px 16px; cursor:pointer; transition:border-color .15s, box-shadow .15s; background:var(--surface); }
+    .um-source-card:hover { border-color:var(--accent); }
+    .um-source-card.selected { border-color:var(--accent); box-shadow:0 0 0 2px var(--accent-soft); }
+    .um-sc-title { font-weight:600; font-size:14px; margin-bottom:2px; }
+    .um-sc-sub { font-size:12px; color:var(--muted); }
+    .um-source-panel { margin-top:14px; border-top:1px dashed var(--border); padding-top:14px; }
+    .um-conn-tabs { display:flex; gap:8px; margin-bottom:14px; }
+    .um-conn-tab { padding:6px 14px; border-radius:8px; border:1px solid var(--border); background:transparent; cursor:pointer; color:var(--text); font-size:13px; }
+    .um-conn-tab.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .um-grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0 16px; }
+    .um-checks { display:flex; gap:18px; align-items:center; padding-top:4px; }
+    .um-checks label { font-weight:normal; display:flex; align-items:center; gap:6px; font-size:13px; color:var(--text); }
   </style>
 </head>
 <body>
@@ -1107,10 +1122,164 @@
             <div id="um-dropzone">
               <div class="dz-icon">⬆</div>
               <div class="dz-label">Drop files or click to browse</div>
-              <div class="dz-hint">Supported: PDF, DOCX, DOC, PPTX, PPT, XLSX, XLS, TXT, CSV, MD, HTML, JPEG, JPG, PNG, GIF, ZIP · Max 10 files · 100 MB each</div>
+              <div class="dz-hint">Supported: PDF, DOCX, DOC, PPTX, PPT, XLSX, XLS, XLSM, TXT, CSV, MD, HTML, HTM, JPEG, JPG, PNG, TIFF, TIF, BMP, GIF, WEBP, BPMN, ZIP · Max 500 files · 500 MB each · Folders and subfolders supported</div>
             </div>
             <input type="file" id="um-file-input" multiple style="display:none" />
             <div id="um-file-list"></div>
+            <!-- Read-only source + per-file status, shown when viewing/editing -->
+            <div id="um-source-status" style="display:none"></div>
+
+            <div id="um-pull-sources">
+            <div class="um-divider">OR PULL FROM EXISTING SOURCES</div>
+            <div class="um-source-cards">
+              <div class="um-source-card" id="um-card-directory" data-mode="directory_link">
+                <div class="um-sc-title">⛁ Link to directories</div>
+                <div class="um-sc-sub">SharePoint, Confluence, Drive</div>
+              </div>
+              <div class="um-source-card" id="um-card-connector" data-mode="connector">
+                <div class="um-sc-title">⌖ Connectors</div>
+                <div class="um-sc-sub">API or MCP</div>
+              </div>
+            </div>
+
+            <!-- Directory-link config -->
+            <div id="um-directory-panel" class="um-source-panel" style="display:none">
+              <div class="um-field">
+                <label>Directory provider</label>
+                <select id="um-dir-provider">
+                  <option value="sharepoint">SharePoint</option>
+                  <option value="confluence">Confluence</option>
+                  <option value="drive">Drive</option>
+                </select>
+              </div>
+              <div class="um-field">
+                <label>Directory / site URL</label>
+                <input id="um-dir-url" type="text" placeholder="https://org.sharepoint.com/sites/…" />
+              </div>
+              <div class="um-field">
+                <label>Description</label>
+                <textarea id="um-dir-description" placeholder="What this directory exposes"></textarea>
+              </div>
+            </div>
+
+            <!-- Connector config -->
+            <div id="um-connector-panel" class="um-source-panel" style="display:none">
+              <div class="um-conn-tabs">
+                <button type="button" class="um-conn-tab active" data-conn="api_connector">API connector</button>
+                <button type="button" class="um-conn-tab" data-conn="mcp_connector">MCP connector</button>
+              </div>
+
+              <!-- API connector -->
+              <div id="um-api-panel" class="um-conn-body">
+                <div class="um-field">
+                  <label>Connector <span class="req">*</span></label>
+                  <select id="um-api-connector">
+                    <option value="">Select a connector</option>
+                    <option value="confluence">Confluence</option>
+                    <option value="servicenow">ServiceNow</option>
+                    <option value="sharepoint">SharePoint</option>
+                    <option value="jira">Jira</option>
+                    <option value="drive">Drive</option>
+                    <option value="git_repo">Code repository (GitHub)</option>
+                  </select>
+                </div>
+
+                <!-- Generic API connector fields (hidden for Code repository) -->
+                <div class="um-grid2">
+                  <div class="um-field um-api-generic">
+                    <label>Base URL</label>
+                    <input id="um-api-base-url" type="text" placeholder="https://instance.service-now.com/api" />
+                  </div>
+                  <div class="um-field um-api-generic">
+                    <label>Auth type</label>
+                    <select id="um-api-auth-type">
+                      <option value="">Select auth</option>
+                      <option value="api_key">API key</option>
+                      <option value="bearer">Bearer token</option>
+                      <option value="basic">Basic</option>
+                      <option value="oauth2">OAuth 2.0</option>
+                    </select>
+                  </div>
+                  <div class="um-field um-api-generic">
+                    <label>API key / token</label>
+                    <input id="um-api-token" type="password" placeholder="••••••••••••" autocomplete="new-password" />
+                  </div>
+                  <div class="um-field um-api-generic">
+                    <label>Sync mode</label>
+                    <select id="um-api-sync-mode">
+                      <option value="cdc">Change Data Capture (CDC)</option>
+                      <option value="full">Full sync</option>
+                      <option value="manual">Manual</option>
+                    </select>
+                  </div>
+                </div>
+
+                <!-- Code repository fields (shown when connector = Code repository) -->
+                <div class="um-api-git" style="display:none">
+                  <div class="um-hint" style="margin:2px 0 10px">
+                    On submit this <b>uploads the repository's source files</b> (clones via GitPython, no SDK).
+                    Once the upload completes, use the <b>Codify</b> button to build the structural code graph
+                    (files, classes, functions, calls, imports, tests, API routes, config keys).
+                  </div>
+                  <div class="um-field">
+                    <label>GitHub URL <span class="req">*</span></label>
+                    <input id="um-git-url" type="text" placeholder="https://github.com/org/repo" />
+                    <div class="um-hint">HTTPS only. Cloned shallowly.</div>
+                  </div>
+                  <div class="um-grid2">
+                    <div class="um-field">
+                      <label>Branch</label>
+                      <input id="um-git-branch" type="text" placeholder="(default branch)" />
+                    </div>
+                    <div class="um-field">
+                      <label>Languages</label>
+                      <input id="um-git-langs" type="text" placeholder="py,js,jsx,ts,tsx,java" />
+                      <div class="um-hint">Comma-separated extension allow-list. Blank = default set.</div>
+                    </div>
+                    <div class="um-field">
+                      <label>GitHub token (private repos)</label>
+                      <input id="um-git-token" type="password" placeholder="optional PAT — kept in memory, never stored" autocomplete="new-password" />
+                    </div>
+                  </div>
+                </div>
+
+                <div class="um-field">
+                  <label>Description</label>
+                  <textarea id="um-api-description" placeholder="What this connector exposes and when retrieval should use it"></textarea>
+                </div>
+              </div>
+
+              <!-- MCP connector -->
+              <div id="um-mcp-panel" class="um-conn-body" style="display:none">
+                <div class="um-grid2">
+                  <div class="um-field">
+                    <label>MCP server name <span class="req">*</span></label>
+                    <input id="um-mcp-name" type="text" placeholder="e.g. snow-mcp" />
+                  </div>
+                  <div class="um-field">
+                    <label>Endpoint URL</label>
+                    <input id="um-mcp-endpoint" type="text" placeholder="https://mcp.company.com/sse" />
+                  </div>
+                  <div class="um-field">
+                    <label>Auth token</label>
+                    <input id="um-mcp-token" type="password" placeholder="••••••••••••" autocomplete="new-password" />
+                  </div>
+                  <div class="um-field">
+                    <label>Capabilities</label>
+                    <div class="um-checks">
+                      <label><input type="checkbox" id="um-mcp-cap-tools" value="tools" /> Tools</label>
+                      <label><input type="checkbox" id="um-mcp-cap-resources" value="resources" /> Resources</label>
+                      <label><input type="checkbox" id="um-mcp-cap-prompts" value="prompts" /> Prompts</label>
+                    </div>
+                  </div>
+                </div>
+                <div class="um-field">
+                  <label>Description</label>
+                  <textarea id="um-mcp-description" placeholder="What this MCP server exposes"></textarea>
+                </div>
+              </div>
+            </div>
+            </div><!-- /um-pull-sources -->
           </div>
 
           <!-- Step 1: Metadata -->
@@ -1432,8 +1601,9 @@
             <h3>Data &amp; processing</h3>
             <div class="actions-bar">
               <input type="file" id="f-upload" multiple style="display:none" />
-              <button class="btn" id="btn-upload">⬆ Upload files</button>
+              <button class="btn" id="btn-upload">⬆ Add knowledge</button>
               <button class="btn" id="btn-cognify">⚙ Cognify (build graph)</button>
+              <button class="btn" id="btn-codify" style="display:none">🧩 Codify (build code graph)</button>
               <button class="btn" id="btn-view-graph">⊕ View Knowledge Graph</button>
               <div style="flex:1"></div>
               <button class="btn danger" id="btn-delete">Delete</button>
@@ -1449,48 +1619,6 @@
             </div>
           </div>
 
-          <div class="form-section">
-            <h3>Code repository</h3>
-            <div class="hint" style="margin-bottom: 12px;">
-              Clone a git repo into this collection's dataset — EM clones in its own process (GitPython, no SDK).
-              <b>Ingest as Text</b> uploads source files as documents (semantic graph via cognify).
-              <b>Build Structural Graph</b> tree-sitter-parses the repo into a precise code graph
-              (files, classes, functions, calls, imports, tests, API routes, config keys). Both land in this same dataset.
-            </div>
-
-            <div class="form-row">
-              <label class="field-label">GitHub URL</label>
-              <input id="repo-url" type="text" placeholder="https://github.com/org/repo" />
-              <div class="hint">HTTPS only. Cloned shallowly.</div>
-            </div>
-
-            <div class="form-row" style="display:flex; gap:12px; align-items:flex-start;">
-              <div style="flex:1;">
-                <label class="field-label">Branch</label>
-                <input id="repo-branch" type="text" placeholder="(default branch)" />
-              </div>
-              <div style="flex:2;">
-                <label class="field-label">Languages</label>
-                <input id="repo-langs" type="text" placeholder="py,js,jsx,ts,tsx,java" />
-                <div class="hint">Comma-separated extension allow-list. Leave blank for the default set.</div>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <label class="field-label">GitHub token (private repos)</label>
-              <input id="repo-token" type="password" placeholder="optional PAT — kept in memory, never logged or stored" autocomplete="off" />
-            </div>
-
-            <div class="form-row">
-              <label><input type="checkbox" id="repo-extra" /> Also build graph after ingest <span class="hint" style="display:inline;">(Text → run cognify · Structural → build CodeSummary index)</span></label>
-            </div>
-
-            <div class="actions-bar">
-              <button class="btn" id="btn-repo-text">⬇ Ingest as Text</button>
-              <button class="btn" id="btn-repo-codify">🧩 Build Structural Graph</button>
-            </div>
-            <div id="repo-status" style="font-size: 12px; color: var(--muted);"></div>
-          </div>
         </div>
         <div class="form-footer">
           <button class="btn" id="btn-cancel">Cancel</button>
@@ -1765,6 +1893,9 @@ document.querySelectorAll(".tab").forEach(t => {
 let collections = [];
 let currentCollection = null;       // selected from list (loaded record)
 let isNewMode = true;                // true = creating new, false = viewing existing
+// Monotonic token so only the latest status poller (cognify OR codify) survives.
+// Switching collections or starting a new build supersedes any running poller.
+let _pollGen = 0;
 const DEFAULT_DATA_RETENTION_POLICY = "expiry_365_auto_archive_90d";
 
 const SYSTEM_FIELDS = [
@@ -2157,6 +2288,7 @@ async function loadCollections() {
 function selectCollection(id) {
   const c = collections.find(x => x.id === id);
   if (!c) return;
+  _pollGen++;            // cancel any status poller from the previously-open collection
   currentCollection = c;
   isNewMode = false;
   document.querySelectorAll(".coll-item").forEach(x =>
@@ -2196,16 +2328,9 @@ function selectCollection(id) {
   $("btn-create").textContent = "Save Changes";
   $("btn-create").style.display = "none";
 
-  // Pre-fill the code-repo panel with this collection's last-used inputs.
-  // The token is never persisted, so it always starts blank.
-  if ($("repo-url"))    $("repo-url").value = c.repo_github_url || "";
-  if ($("repo-branch")) $("repo-branch").value = c.repo_branch || "";
-  if ($("repo-langs"))  $("repo-langs").value = c.repo_languages || "";
-  if ($("repo-token"))  $("repo-token").value = "";
-  if ($("repo-extra"))  $("repo-extra").checked = !!c.repo_build_graph;
-  if ($("repo-status")) $("repo-status").textContent = "";
-  if ($("btn-repo-text")) $("btn-repo-text").disabled = false;
-  if ($("btn-repo-codify")) $("btn-repo-codify").disabled = false;
+  // Code-repository ingest moved into the Add-knowledge wizard (Connectors →
+  // "Code repository (GitHub)" connector type), so there's nothing to pre-fill
+  // in the detail view here anymore.
 
   // Resume polling if this collection had a cognify in flight
   if (c.cognify_status === "running") {
@@ -2229,6 +2354,34 @@ function selectCollection(id) {
 }
 
 // ── Uploaded documents list ───────────────────────────────────────────
+// The collection's git_repo knowledge source (if any) — drives the Codify button.
+let currentRepoSource = null;
+
+const _SOURCE_LABELS = {
+  file_upload: "Files", directory_link: "Directory",
+  api_connector: "API connector", mcp_connector: "MCP connector", git_repo: "Code repo",
+};
+
+// Show Cognify for document-style knowledge, Codify for code repositories.
+// Both can appear when a collection holds both kinds. Also (re)set the enabled
+// state: Cognify is enabled unless a cognify is actively running; Codify is
+// enabled whenever a repo source exists (submitGitRepo gates it transiently
+// while the repo source upload is still in flight).
+function syncBuildButtons(rows) {
+  const types = new Set((rows || []).map(r => r.source_type || "file_upload"));
+  currentRepoSource = (rows || []).find(r => r.source_type === "git_repo") || null;
+  const hasRepo = !!currentRepoSource;
+  const hasDocs = [...types].some(t => t !== "git_repo");
+  const cogRunning = !!(currentCollection && currentCollection.cognify_status === "running");
+  // Default to Cognify when the collection is empty (first upload will be files).
+  const cog = $("btn-cognify");
+  cog.style.display = (hasDocs || rows.length === 0) ? "" : "none";
+  cog.disabled = cogRunning;
+  const cod = $("btn-codify");
+  cod.style.display = hasRepo ? "" : "none";
+  if (hasRepo) cod.disabled = false;
+}
+
 async function loadUploads(collectionId) {
   const section = $("uploads-section");
   const wrap    = $("uploads-table-wrap");
@@ -2237,31 +2390,39 @@ async function loadUploads(collectionId) {
   try {
     const rows = await api(`/api/v1/collections/${encodeURIComponent(collectionId)}/uploads`);
     counter.textContent = rows.length;
+    syncBuildButtons(rows);
     wrap.innerHTML = "";
     if (!rows.length) {
-      wrap.innerHTML = '<p class="uploads-empty">No documents uploaded yet.</p>';
+      wrap.innerHTML = '<p class="uploads-empty">No knowledge added yet.</p>';
       return;
     }
     const tbl = document.createElement("table");
     tbl.className = "uploads-table";
     tbl.innerHTML = `<thead><tr>
-      <th>Upload ID</th><th>Files</th><th>Description</th>
-      <th>Domain</th><th>Confidentiality</th><th>Status</th><th>Uploaded</th><th></th>
+      <th>ID</th><th>Type</th><th>Source</th><th>Description</th>
+      <th>Domain</th><th>Status</th><th>Added</th><th></th>
     </tr></thead>`;
     const tbody = document.createElement("tbody");
     rows.forEach(r => {
       const tr = document.createElement("tr");
-      const filesLabel = (r.files || []).map(f => f.filename).join(", ") || "—";
+      const typeLabel = _SOURCE_LABELS[r.source_type] || r.source_type || "—";
+      let sourceLabel;
+      if (r.source_type === "git_repo")       sourceLabel = r.repo_github_url || "—";
+      else if (r.source_type === "api_connector") sourceLabel = r.connector || "—";
+      else if (r.source_type === "mcp_connector") sourceLabel = r.mcp_server_name || "—";
+      else if (r.source_type === "directory_link") sourceLabel = r.directory_provider || "—";
+      else sourceLabel = (r.files || []).map(f => f.filename).join(", ") || "—";
       const dateLabel  = r.created_at ? r.created_at.replace("T", " ").slice(0, 16) : "—";
       const statusCls  = r.upload_status === "completed" ? "completed"
                        : r.upload_status === "failed"    ? "failed" : "pending";
       tr.innerHTML = `
         <td style="font-family:monospace;font-size:11px">${r.id}</td>
-        <td title="${filesLabel}">${(r.files||[]).length} file(s)</td>
+        <td>${typeLabel}</td>
+        <td style="max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
+            title="${sourceLabel}">${sourceLabel}</td>
         <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"
             title="${r.document_description || ''}">${r.document_description || '—'}</td>
         <td>${r.domain || '—'}</td>
-        <td>${r.confidentiality || '—'}</td>
         <td><span class="up-status ${statusCls}">${r.upload_status}</span></td>
         <td style="white-space:nowrap">${dateLabel}</td>
         <td><button class="btn" style="padding:3px 10px;font-size:11px"
@@ -2278,7 +2439,7 @@ async function loadUploads(collectionId) {
       });
     });
   } catch (e) {
-    wrap.innerHTML = `<p class="uploads-empty" style="color:var(--danger)">Could not load uploads: ${e.message}</p>`;
+    wrap.innerHTML = `<p class="uploads-empty" style="color:var(--danger)">Could not load knowledge: ${e.message}</p>`;
   }
 }
 
@@ -2287,6 +2448,7 @@ async function loadUploads(collectionId) {
   const STEPS = 6;
   let umStep = 0;
   let umFiles = [];
+  let umSourceType = "file_upload";  // file_upload | directory_link | api_connector | mcp_connector
   let editMode = false;
   let editUploadId = null;
   let editCollectionId = null;
@@ -2320,6 +2482,64 @@ async function loadUploads(collectionId) {
     $("um-amends-existing").checked  = false;
   }
 
+  // Reset the "pull from existing sources" inputs (directory + connectors).
+  function clearSource() {
+    $("um-dir-provider").value   = "sharepoint";
+    $("um-dir-url").value        = "";
+    $("um-dir-description").value = "";
+    $("um-api-connector").value  = "";
+    $("um-api-base-url").value   = "";
+    $("um-api-auth-type").value  = "";
+    $("um-api-token").value      = "";
+    $("um-api-sync-mode").value  = "cdc";
+    $("um-api-description").value = "";
+    $("um-mcp-name").value       = "";
+    $("um-mcp-endpoint").value   = "";
+    $("um-mcp-token").value      = "";
+    $("um-mcp-cap-tools").checked     = false;
+    $("um-mcp-cap-resources").checked = false;
+    $("um-mcp-cap-prompts").checked   = false;
+    $("um-mcp-description").value = "";
+    // Code-repository connector fields
+    $("um-git-url").value    = "";
+    $("um-git-branch").value = "";
+    $("um-git-langs").value  = "";
+    $("um-git-token").value  = "";
+  }
+
+  // Switch the active knowledge-source kind and reflect it in the UI.
+  function setSourceType(type) {
+    umSourceType = type;
+    const isConnector = (type === "api_connector" || type === "mcp_connector");
+    $("um-card-directory").classList.toggle("selected", type === "directory_link");
+    $("um-card-connector").classList.toggle("selected", isConnector);
+    $("um-directory-panel").style.display = (type === "directory_link") ? "" : "none";
+    $("um-connector-panel").style.display = isConnector ? "" : "none";
+    // De-emphasise the file drop-zone when a pull-source is active.
+    $("um-dropzone").style.opacity = (type === "file_upload") ? "" : "0.5";
+    if (isConnector) {
+      backdrop.querySelectorAll(".um-conn-tab").forEach(t =>
+        t.classList.toggle("active", t.dataset.conn === type));
+      $("um-api-panel").style.display = (type === "api_connector") ? "" : "none";
+      $("um-mcp-panel").style.display = (type === "mcp_connector") ? "" : "none";
+      if (type === "api_connector") updateApiConnectorFields();
+    }
+  }
+
+  // Whether step 0 has a usable source configured (gates Next / Upload).
+  function hasValidSource() {
+    if (umSourceType === "file_upload")    return umFiles.length > 0;
+    if (umSourceType === "directory_link") return !!$("um-dir-provider").value;
+    if (umSourceType === "api_connector") {
+      const v = $("um-api-connector").value;
+      if (!v) return false;
+      if (v === "git_repo") return !!($("um-git-url").value || "").trim();
+      return true;
+    }
+    if (umSourceType === "mcp_connector")  return !!($("um-mcp-name").value || "").trim();
+    return false;
+  }
+
   function fillFields(r) {
     $("um-doc-description").value     = r.document_description || "";
     $("um-metadata-tags").value       = (r.metadata_tags || []).join(", ");
@@ -2349,42 +2569,93 @@ async function loadUploads(collectionId) {
     umStep = 0;
     umFiles = [];
     clearFields();
+    clearSource();
+    setSourceType("file_upload");
     renderFileList();
-    // Show drop-zone in create mode
+    // Show drop-zone + pull-from-existing in create mode; hide the status view.
     $("um-dropzone").style.display = "";
     $("um-file-input").style.display = "";
     $("um-file-list").style.display = "";
+    $("um-pull-sources").style.display = "";
+    $("um-source-status").style.display = "none";
     btnUpload.textContent = "⬆ Upload";
     renderStep();
     backdrop.classList.add("open");
   }
 
-  function openEditModal(uploadRec, collectionId) {
+  // Build the read-only "Knowledge source" status view (source + per-file status).
+  function _statusBadge(s) {
+    const cls = s === "completed" ? "completed" : s === "failed" ? "failed" : "pending";
+    return `<span class="up-status ${cls}">${s || "pending"}</span>`;
+  }
+
+  function renderEditStatus(rec) {
+    const type = _SOURCE_LABELS[rec.source_type] || rec.source_type || "—";
+    let srcLine = "";
+    if (rec.source_type === "git_repo")          srcLine = rec.repo_github_url || "";
+    else if (rec.source_type === "api_connector") srcLine = [rec.connector, rec.base_url].filter(Boolean).join(" · ");
+    else if (rec.source_type === "mcp_connector") srcLine = [rec.mcp_server_name, rec.endpoint_url].filter(Boolean).join(" · ");
+    else if (rec.source_type === "directory_link") srcLine = [rec.directory_provider, rec.directory_url].filter(Boolean).join(" · ");
+
+    let html = `<div class="um-field"><label>Source</label>
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <b>${type}</b> ${_statusBadge(rec.upload_status)}
+        ${srcLine ? `<span style="color:var(--muted);font-size:12px;word-break:break-all">${srcLine}</span>` : ""}
+      </div></div>`;
+
+    const files = rec.files || [];
+    if (files.length) {
+      html += `<div class="um-field"><label>Files (${files.length}) — per-file ingestion status</label><div>`;
+      files.forEach(f => {
+        const kb = f.file_size ? `${(f.file_size / 1024).toFixed(1)} KB` : "";
+        const chunks = (f.ingestion_status === "completed" && f.chunks_count != null)
+          ? `<span style="color:var(--muted);font-size:11px">${f.chunks_count} chunks</span>` : "";
+        const err = (f.ingestion_status === "failed" && f.error_message)
+          ? `<div style="color:var(--danger);font-size:11px;margin-top:2px">${f.error_message}</div>` : "";
+        html += `<div class="um-file-item" style="flex-direction:column;align-items:stretch;gap:2px">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+            <span>${f.file_name || "—"} <span style="color:var(--muted-2)">${kb}</span></span>
+            <span style="display:flex;align-items:center;gap:8px">${chunks}${_statusBadge(f.ingestion_status)}</span>
+          </div>${err}
+        </div>`;
+      });
+      html += `</div></div>`;
+    } else if (rec.source_type !== "git_repo") {
+      html += `<div class="um-hint">No files recorded for this source.</div>`;
+    }
+
+    html += `<div style="margin-top:10px"><button type="button" class="btn" id="um-refresh-status" style="padding:4px 12px;font-size:12px">↻ Refresh status</button></div>`;
+    const el = $("um-source-status");
+    el.innerHTML = html;
+    const rb = $("um-refresh-status");
+    if (rb) rb.addEventListener("click", () => openEditModal({ id: editUploadId, collection: $("um-coll-name").textContent }, editCollectionId));
+  }
+
+  async function openEditModal(uploadRec, collectionId) {
     editMode = true;
     editUploadId = uploadRec.id;
     editCollectionId = collectionId;
-    $("um-coll-name").textContent = uploadRec.collection || uploadRec.id;
-    umStep = 1;   // skip file-source step in edit mode
     umFiles = [];
 
-    // Replace drop-zone with a read-only file list
-    $("um-dropzone").style.display  = "none";
-    $("um-file-input").style.display = "none";
-    const fileList = $("um-file-list");
-    fileList.style.display = "";
-    fileList.innerHTML = "";
-    (uploadRec.files || []).forEach(f => {
-      const row = document.createElement("div");
-      row.className = "um-file-item";
-      row.innerHTML = `<span>${f.filename} <span style="color:var(--muted-2)">(${(f.size/1024).toFixed(1)} KB)</span></span>
-        <span style="font-size:10px;color:var(--muted)">uploaded</span>`;
-      fileList.appendChild(row);
-    });
-    if (!(uploadRec.files||[]).length) {
-      fileList.innerHTML = '<div style="font-size:12px;color:var(--muted)">No file info recorded.</div>';
-    }
+    // Re-fetch the latest record so per-file status is current.
+    let rec = uploadRec;
+    try {
+      const fresh = await api(`/api/v1/collections/${encodeURIComponent(collectionId)}/uploads/${encodeURIComponent(uploadRec.id)}`);
+      if (fresh) rec = fresh;
+    } catch (e) { /* fall back to the passed record */ }
 
-    fillFields(uploadRec);
+    $("um-coll-name").textContent = rec.collection || rec.id;
+    umStep = 0;   // start on Knowledge source to show status
+
+    // Hide create-mode source UI; show the read-only status view.
+    $("um-dropzone").style.display   = "none";
+    $("um-file-input").style.display = "none";
+    $("um-file-list").style.display  = "none";
+    $("um-pull-sources").style.display = "none";
+    $("um-source-status").style.display = "";
+    renderEditStatus(rec);
+
+    fillFields(rec);
     btnUpload.textContent = "💾 Save Changes";
     renderStep();
     backdrop.classList.add("open");
@@ -2398,19 +2669,17 @@ async function loadUploads(collectionId) {
   function renderStep() {
     stepItems.forEach((el, i) => {
       el.classList.toggle("active", i === umStep);
-      // In edit mode, dim step 0 (Knowledge source) as non-navigable
-      el.style.opacity = (editMode && i === 0) ? "0.4" : "";
-      el.style.pointerEvents = (editMode && i === 0) ? "none" : "";
+      el.style.opacity = "";
+      el.style.pointerEvents = "";
     });
     sections.forEach((el, i) => {
       el.classList.toggle("active", i === umStep);
     });
-    const firstStep = editMode ? 1 : 0;
-    btnBack.style.display   = umStep > firstStep ? "" : "none";
+    btnBack.style.display   = umStep > 0 ? "" : "none";
     btnNext.style.display   = umStep < STEPS - 1 ? "" : "none";
     btnUpload.style.display = umStep === STEPS - 1 ? "" : "none";
     footerStatus.textContent = editMode
-      ? `Step ${umStep} of ${STEPS - 1} (editing)`
+      ? `Step ${umStep + 1} of ${STEPS} (editing)`
       : `Step ${umStep + 1} of ${STEPS}`;
   }
 
@@ -2433,9 +2702,10 @@ async function loadUploads(collectionId) {
 
   function addFiles(fileList) {
     for (const f of fileList) {
-      if (umFiles.length >= 10) { toast("Max 10 files per upload", "warn"); break; }
+      if (umFiles.length >= 500) { toast("Max 500 files per upload", "warn"); break; }
       umFiles.push(f);
     }
+    if (umFiles.length) setSourceType("file_upload");
     renderFileList();
   }
 
@@ -2453,22 +2723,34 @@ async function loadUploads(collectionId) {
     e.target.value = "";
   });
 
+  // "Pull from existing sources" cards + connector sub-tabs
+  $("um-card-directory").addEventListener("click", () => { if (!editMode) setSourceType("directory_link"); });
+  $("um-card-connector").addEventListener("click", () => {
+    if (editMode) return;
+    // Default to whichever connector tab is currently marked active (API first run).
+    const active = backdrop.querySelector(".um-conn-tab.active");
+    setSourceType(active ? active.dataset.conn : "api_connector");
+  });
+  backdrop.querySelectorAll(".um-conn-tab").forEach(tab => {
+    tab.addEventListener("click", () => { if (!editMode) setSourceType(tab.dataset.conn); });
+  });
+
   // Step sidebar clicks
   stepItems.forEach((el, i) => {
     el.addEventListener("click", () => {
-      if (editMode && i === 0) return;
-      if (!editMode && i !== 0 && umFiles.length === 0) { toast("Add at least one file first", "warn"); return; }
+      // In edit mode step 0 is the read-only status view (navigable). In create
+      // mode you must configure a source before leaving step 0.
+      if (!editMode && i !== 0 && !hasValidSource()) { toast("Configure a knowledge source first", "warn"); return; }
       umStep = i;
       renderStep();
     });
   });
 
   btnBack.addEventListener("click", () => {
-    const firstStep = editMode ? 1 : 0;
-    if (umStep > firstStep) { umStep--; renderStep(); }
+    if (umStep > 0) { umStep--; renderStep(); }
   });
   btnNext.addEventListener("click", () => {
-    if (!editMode && umStep === 0 && umFiles.length === 0) { toast("Add at least one file first", "warn"); return; }
+    if (!editMode && umStep === 0 && !hasValidSource()) { toast("Configure a knowledge source first", "warn"); return; }
     if (umStep < STEPS - 1) { umStep++; renderStep(); }
   });
 
@@ -2508,7 +2790,7 @@ async function loadUploads(collectionId) {
       busyOn("Saving metadata changes…");
       try {
         await api(
-          `/api/v1/collections/${encodeURIComponent(editCollectionId)}/uploads/${encodeURIComponent(editUploadId)}`,
+          `/api/v1/knowledge/${encodeURIComponent(editUploadId)}/metadata`,
           { method: "PATCH", headers: {"Content-Type": "application/json"}, body: JSON.stringify(patch) }
         );
         toast("Upload metadata saved", "success");
@@ -2521,46 +2803,81 @@ async function loadUploads(collectionId) {
       return;
     }
 
-    // New upload
-    if (umFiles.length === 0) { toast("Add at least one file first", "warn"); return; }
+    // New knowledge source — two steps against the existing API:
+    //   1. POST /files creates the source (files, directory link, or connector).
+    //   2. PATCH /knowledge/{id}/metadata sets the shared descriptive metadata
+    //      (the single metadata endpoint, used by every source type).
+    if (!hasValidSource()) { toast("Configure a knowledge source first", "warn"); return; }
     const meta = collectMetadata();
+
+    // Code-repository connector → existing /repos (or /codify) ingest flow.
+    if (umSourceType === "api_connector" && $("um-api-connector").value === "git_repo") {
+      closeModal();
+      await submitGitRepo(meta);
+      return;
+    }
+
     const fd = new FormData();
-    umFiles.forEach(f => fd.append("files", f));
-    fd.append("document_description",        meta.document_description);
-    fd.append("metadata_tags",               meta.metadata_tags.join(", "));
-    fd.append("language",                    meta.language        || "");
-    fd.append("content_type",                meta.content_type    || "");
-    fd.append("source_system",               meta.source_system   || "");
-    fd.append("document_permission",         meta.document_permission);
-    fd.append("domain",                      meta.domain          || "");
-    fd.append("client",                      meta.client          || "");
-    fd.append("regulation",                  meta.regulation      || "");
-    fd.append("product_version",             meta.product_version || "");
-    fd.append("confidentiality",             meta.confidentiality || "");
-    if (meta.llm_ocr_override !== null)  fd.append("llm_ocr_override", String(meta.llm_ocr_override));
-    fd.append("skip_image_url_vectorisation", meta.skip_image_url_vectorisation);
-    fd.append("apply_pii_scrubbing",          meta.apply_pii_scrubbing);
-    fd.append("share_to",                    meta.share_to.join(", "));
-    fd.append("upload_source",               meta.upload_source   || "");
-    fd.append("source_preset",               meta.source_preset   || "");
-    fd.append("amends_existing",             meta.amends_existing);
+    fd.append("source_type", umSourceType);
+    let srcDescription = "";
+
+    if (umSourceType === "file_upload") {
+      umFiles.forEach(f => fd.append("files", f));
+    } else if (umSourceType === "directory_link") {
+      fd.append("directory_provider", $("um-dir-provider").value);
+      fd.append("directory_url", ($("um-dir-url").value || "").trim());
+      srcDescription = ($("um-dir-description").value || "").trim();
+    } else if (umSourceType === "api_connector") {
+      fd.append("connector", $("um-api-connector").value);
+      fd.append("base_url", ($("um-api-base-url").value || "").trim());
+      fd.append("auth_type", $("um-api-auth-type").value);
+      fd.append("sync_mode", $("um-api-sync-mode").value);
+      const tok = ($("um-api-token").value || "").trim();
+      if (tok) fd.append("auth_token", tok);
+      srcDescription = ($("um-api-description").value || "").trim();
+    } else if (umSourceType === "mcp_connector") {
+      fd.append("mcp_server_name", ($("um-mcp-name").value || "").trim());
+      fd.append("endpoint_url", ($("um-mcp-endpoint").value || "").trim());
+      const caps = [];
+      if ($("um-mcp-cap-tools").checked)     caps.push("tools");
+      if ($("um-mcp-cap-resources").checked) caps.push("resources");
+      if ($("um-mcp-cap-prompts").checked)   caps.push("prompts");
+      fd.append("capabilities", caps.join(","));
+      const tok = ($("um-mcp-token").value || "").trim();
+      if (tok) fd.append("auth_token", tok);
+      srcDescription = ($("um-mcp-description").value || "").trim();
+    }
+    if (srcDescription) fd.append("description", srcDescription);
 
     closeModal();
-    const n = umFiles.length;
-    $("action-status").textContent = `Uploading ${n} file(s)…`;
-    busyOn(`Uploading ${n} file(s) to upstream…`);
+    const isFiles = umSourceType === "file_upload";
+    const verb = isFiles ? `Uploading ${umFiles.length} file(s)` : "Adding knowledge source";
+    $("action-status").textContent = verb + "…";
+    busyOn(verb + "…");
     try {
       const r = await api(`/api/v1/collections/${encodeURIComponent(currentCollection.id)}/files`, {
         method: "POST",
         body: fd,
       });
-      toast(`Uploaded ${n} file(s)`, "success");
-      $("action-status").textContent = `Uploaded ${n} file(s) — upload id ${r.id}. Run Cognify to build the graph.`;
+      // Attach the descriptive metadata to the new knowledge source.
+      try {
+        await api(`/api/v1/knowledge/${encodeURIComponent(r.id)}/metadata`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(meta),
+        });
+      } catch (e) {
+        console.warn("Could not save metadata:", e.message);
+        toast("Source added, but metadata save failed: " + e.message, "warn");
+      }
+      toast(isFiles ? `Uploaded ${umFiles.length} file(s)` : "Knowledge source added", "success");
+      $("action-status").textContent =
+        `${isFiles ? "Uploaded files" : "Added " + r.source_type} — id ${r.id}. Run Cognify to build the graph.`;
       await loadCollections();
       await loadUploads(currentCollection.id);
     } catch (err) {
-      toast("Upload failed: " + err.message, "error");
-      $("action-status").textContent = "Upload failed: " + err.message;
+      toast("Add source failed: " + err.message, "error");
+      $("action-status").textContent = "Add source failed: " + err.message;
     } finally {
       busyOff();
     }
@@ -2595,11 +2912,45 @@ $("btn-cognify").addEventListener("click", async () => {
   }
 });
 
+// Codify — re-run the structural code-graph build for the collection's git_repo
+// source (visible only when the collection has a repo). Reuses the persisted
+// repo inputs; private repos may need re-adding via the wizard (PAT not stored).
+$("btn-codify").addEventListener("click", async () => {
+  if (!currentCollection) return;
+  if (!currentRepoSource || !currentRepoSource.repo_github_url) {
+    toast("No code repository found for this collection", "warn");
+    return;
+  }
+  const id = currentCollection.id;
+  const body = {
+    github_url: currentRepoSource.repo_github_url,
+    run_summaries: !!currentRepoSource.repo_build_graph,
+  };
+  if (currentRepoSource.repo_branch)    body.branch = currentRepoSource.repo_branch;
+  if (currentRepoSource.repo_languages) body.languages = currentRepoSource.repo_languages;
+  $("btn-codify").disabled = true;
+  $("action-status").textContent = "Codify queued — cloning & parsing in background…";
+  try {
+    const r = await api(`/api/v1/collections/${encodeURIComponent(id)}/codify`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
+    });
+    toast("Codify started — polling for completion", "success");
+    await pollRepoJob(id, r.job_id, "codify");
+  } catch (err) {
+    toast("Codify could not start: " + err.message, "error");
+    $("action-status").textContent = "Codify failed to start: " + err.message;
+  } finally {
+    $("btn-codify").disabled = false;
+  }
+});
+
 async function pollCognify(id) {
+  const myGen = ++_pollGen;   // become the active poller; supersede any other
   const url = `/api/v1/collections/${encodeURIComponent(id)}/cognify/status`;
   const started = Date.now();
   while (true) {
     await new Promise(r => setTimeout(r, 3000));
+    if (myGen !== _pollGen) return;   // a newer poll (or collection switch) took over
     let s;
     try { s = await api(url); }
     catch (e) {
@@ -2627,116 +2978,128 @@ async function pollCognify(id) {
   }
 }
 
-// ── Code repository ingestion (text /repos + structural /codify) ──
-// Both endpoints return a job id; we poll until success/failed, mirroring
-// the cognify fire-and-poll pattern above.
-function _repoRequestBody() {
-  const url = ($("repo-url").value || "").trim();
-  const branch = ($("repo-branch").value || "").trim();
-  const langs = ($("repo-langs").value || "").trim();
-  const token = ($("repo-token").value || "").trim();
-  const body = { github_url: url };
-  if (branch) body.branch = branch;
-  if (langs) body.languages = langs;          // backend splits the CSV
-  if (token) body.github_token = token;
-  return body;
+// ── Code repository ingest — now a connector type in the Add-knowledge wizard ──
+// The repo form lives under Connectors → "Code repository (GitHub)". Ingest runs
+// via the existing /repos (text) or /codify (structural) endpoints; the git_repo
+// knowledge source is persisted server-side, then we attach the wizard metadata.
+
+// Toggle repo fields vs the generic API-connector fields from the dropdown.
+function updateApiConnectorFields() {
+  const isGit = $("um-api-connector").value === "git_repo";
+  document.querySelectorAll("#um-api-panel .um-api-generic").forEach(el => el.style.display = isGit ? "none" : "");
+  document.querySelectorAll("#um-api-panel .um-api-git").forEach(el => el.style.display = isGit ? "" : "none");
+  if (isGit && currentCollection) prefillRepoInputs(currentCollection.id);
 }
 
-function _repoButtonsDisabled(v) {
-  $("btn-repo-text").disabled = v;
-  $("btn-repo-codify").disabled = v;
-}
-
-// Best-effort persist of the repo ingest inputs (token excluded) so they
-// pre-fill when the collection is reopened. Failures are non-fatal.
-async function persistRepoInputs(id) {
-  const repo = {
-    repo_github_url: ($("repo-url").value || "").trim(),
-    repo_branch: ($("repo-branch").value || "").trim(),
-    repo_languages: ($("repo-langs").value || "").trim(),
-    repo_build_graph: $("repo-extra").checked,
-  };
+// Pre-fill the repo fields from the collection's git_repo knowledge source.
+// The backend persists these on ingest; the token is never stored. Non-fatal.
+async function prefillRepoInputs(id) {
   try {
-    await api(`/api/v1/collections/${encodeURIComponent(id)}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(repo),
-    });
-    if (currentCollection && currentCollection.id === id) Object.assign(currentCollection, repo);
+    const rows = await api(`/api/v1/collections/${encodeURIComponent(id)}/uploads`);
+    const repo = (rows || []).find(r => r.source_type === "git_repo");
+    if (!repo) return;
+    if ($("um-git-url"))    $("um-git-url").value = repo.repo_github_url || "";
+    if ($("um-git-branch")) $("um-git-branch").value = repo.repo_branch || "";
+    if ($("um-git-langs"))  $("um-git-langs").value = repo.repo_languages || "";
   } catch (e) {
-    // Non-fatal — the ingest itself already started.
-    console.warn("Could not persist repo inputs:", e.message);
+    console.warn("Could not pre-fill repo inputs:", e.message);
   }
 }
 
-async function startRepoIngest(kind) {
-  if (!currentCollection) return;
-  const id = currentCollection.id;
-  const body = _repoRequestBody();
-  if (!body.github_url) { toast("Enter a GitHub URL first", "error"); return; }
-  const isCodify = kind === "codify";
-  const extra = $("repo-extra").checked;
-  if (isCodify) body.run_summaries = extra; else body.run_cognify = extra;
-  const path = isCodify ? "codify" : "repos";
-  const label = isCodify ? "Structural" : "Text";
-  _repoButtonsDisabled(true);
-  $("repo-status").textContent = `${label} ingest queued — cloning in background…`;
+// Git repo flow (two steps): wizard submit uploads the repo source files via
+// /repos; once that completes, the Codify button is enabled so the user can
+// build the structural code graph (/codify). Cognify stays for file uploads.
+async function submitGitRepo(meta) {
+  const url = ($("um-git-url").value || "").trim();
+  if (!url) { toast("Enter a GitHub URL first", "error"); return; }
+  const branch = ($("um-git-branch").value || "").trim();
+  const langs  = ($("um-git-langs").value || "").trim();
+  const token  = ($("um-git-token").value || "").trim();
+  const body = { github_url: url };   // no run_cognify — repos build their graph via codify
+  if (branch) body.branch = branch;
+  if (langs)  body.languages = langs;
+  if (token)  body.github_token = token;
+  const cid = currentCollection.id;
+
+  // Step 1 — upload the repository's source files.
+  busyOn("Uploading repository code…");
+  let r;
   try {
-    const r = await api(`/api/v1/collections/${encodeURIComponent(id)}/${path}`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(body),
+    r = await api(`/api/v1/collections/${encodeURIComponent(cid)}/repos`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body),
     });
-    toast(`${label} ingest started — polling for completion`, "success");
-    // Remember the inputs used (never the token) so they pre-fill next time.
-    persistRepoInputs(id);
-    pollRepoJob(id, r.job_id, kind);
   } catch (err) {
-    toast("Ingest could not start: " + err.message, "error");
-    $("repo-status").textContent = `${label} ingest failed to start: ` + err.message;
-    _repoButtonsDisabled(false);
+    busyOff();
+    toast("Repo upload could not start: " + err.message, "error");
+    $("action-status").textContent = "Repo upload failed to start: " + err.message;
+    return;
+  }
+  if (r.knowledge_id) {
+    try {
+      await api(`/api/v1/knowledge/${encodeURIComponent(r.knowledge_id)}/metadata`, {
+        method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(meta),
+      });
+    } catch (e) { console.warn("Could not save repo metadata:", e.message); }
+  }
+  busyOff();
+  toast("Repo upload started — polling for completion", "success");
+  await loadCollections();
+  await loadUploads(cid);
+  // Codify is step 2 — keep it disabled until the source upload finishes.
+  if ($("btn-codify")) $("btn-codify").disabled = true;
+
+  const finalStatus = await pollRepoJob(cid, r.job_id, "text");
+
+  // Step 2 — repo code is in; enable Codify to build the structural code graph.
+  if (finalStatus && $("btn-codify")) {
+    $("btn-codify").style.display = "";
+    $("btn-codify").disabled = false;
+    $("action-status").textContent =
+      "Repo code uploaded. Click “Codify (build code graph)” to build the structural code graph.";
   }
 }
 
+// Poll a repo/codify job and report into the global action-status line.
 async function pollRepoJob(id, jobId, kind) {
+  const myGen = ++_pollGen;   // become the active poller; supersede any cognify/codify poll
   const isCodify = kind === "codify";
   const path = isCodify ? "codify" : "repos";
   const url = `/api/v1/collections/${encodeURIComponent(id)}/${path}/${encodeURIComponent(jobId)}`;
   const started = Date.now();
   while (true) {
     await new Promise(r => setTimeout(r, 3000));
+    if (myGen !== _pollGen) return null;   // a newer poll (or collection switch) took over
     let s;
     try { s = await api(url); }
-    catch (e) { $("repo-status").textContent = "Status check failed: " + e.message; break; }
+    catch (e) { $("action-status").textContent = "Status check failed: " + e.message; return null; }
     const elapsed = Math.round((Date.now() - started) / 1000);
     const c = s.counts || {};
     if (s.status === "running" || s.status === "queued") {
-      $("repo-status").textContent = `${s.message || s.status}… (${elapsed}s elapsed)`;
+      $("action-status").textContent = `${s.message || s.status}… (${elapsed}s elapsed)`;
       continue;
     }
     if (s.status === "success" || s.status === "succeeded") {
       let summary;
       if (isCodify) {
-        summary = `${c.nodes ?? 0} nodes · ${c.edges ?? 0} edges (${c.imports ?? 0} imports · ${c.calls ?? 0} calls · ${c.inherits ?? 0} inherits) · ${c.functions ?? 0} fns · ${c.classes ?? 0} classes · ${c.tests ?? 0} tests · ${c.routes ?? 0} routes`;
+        summary = `${c.nodes ?? 0} nodes · ${c.edges ?? 0} edges · ${c.functions ?? 0} fns · ${c.classes ?? 0} classes · ${c.routes ?? 0} routes`;
       } else {
         summary = `${c.files_uploaded ?? 0} file(s) uploaded`;
         if (c.cognify && c.cognify.status) summary += ` · cognify ${c.cognify.status}`;
       }
       toast(`Ingest complete — ${summary}`, "success");
-      $("repo-status").textContent = `Done (${elapsed}s) — ${summary}. Open the Knowledge Graph tab to visualise.`;
+      $("action-status").textContent = `Done (${elapsed}s) — ${summary}. Open the Knowledge Graph tab to visualise.`;
       await loadCollections();
     } else {
       const reason = s.error || s.message || "unknown";
       toast("Ingest failed: " + reason, "error");
-      $("repo-status").textContent = "Failed: " + reason;
+      $("action-status").textContent = "Failed: " + reason;
     }
-    break;
+    return s.status;
   }
-  _repoButtonsDisabled(false);
 }
 
-$("btn-repo-text").addEventListener("click", () => startRepoIngest("text"));
-$("btn-repo-codify").addEventListener("click", () => startRepoIngest("codify"));
+// React to the connector dropdown switching to/from Code repository.
+$("um-api-connector").addEventListener("change", updateApiConnectorFields);
 // Jump to graph
 $("btn-view-graph").addEventListener("click", () => {
   if (!currentCollection) return;

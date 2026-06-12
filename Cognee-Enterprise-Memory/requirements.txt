@@ -5,6 +5,10 @@ python-multipart>=0.0.9
 pydantic>=2.6
 python-dotenv>=1.0
 asyncpg>=0.29
+# Symmetric encryption (Fernet) for connector secrets (API key/token, MCP auth
+# token) persisted in em_knowledge.auth_token_encrypted. Key is supplied via
+# EM_SECRET_ENCRYPTION_KEY; writes fail closed when it's unset.
+cryptography>=42
 # Code-repo ingestion (server/code/): clone + tree-sitter parse — pure
 # Python, NO cognee SDK. The parsed node/edge JSON is POSTed to the
 # upstream cognee server's /api/v1/code/datapoints wrapper endpoint.

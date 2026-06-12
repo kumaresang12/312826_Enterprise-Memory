@@ -15,6 +15,7 @@ from fastapi import APIRouter, BackgroundTasks, File, Form, HTTPException, Query
 from pydantic import BaseModel, Field, field_validator
 
 from .. import store
+from ..crypto import SecretEncryptionError
 from ..upstream import UpstreamError, get_upstream
 
 logger = logging.getLogger(__name__)
@@ -46,12 +47,6 @@ class CollectionCreate(BaseModel):
     retention_unarchive_extend_days: int = Field(14, ge=0, le=36500)
     retention_enable_auto_archiving: bool = True
     parent_collection_id: str | None = None
-    # Last-used code-repository ingest inputs (pre-filled in the UI on reopen).
-    # The GitHub PAT is deliberately not part of this model — it stays memory-only.
-    repo_github_url: str = ""
-    repo_branch: str = ""
-    repo_languages: str = ""
-    repo_build_graph: bool = False
 
     @field_validator("name")
     @classmethod
@@ -80,10 +75,6 @@ class CollectionOut(BaseModel):
     retention_unarchive_extend_days: int = 14
     retention_enable_auto_archiving: bool = True
     parent_collection_id: str | None = None
-    repo_github_url: str = ""
-    repo_branch: str = ""
-    repo_languages: str = ""
-    repo_build_graph: bool = False
     created_at: str | None = None
     updated_at: str | None = None
     upstream_id: str | None = None
@@ -109,17 +100,55 @@ class CollectionUpdate(BaseModel):
     retention_unarchive_extend_days: int | None = Field(default=None, ge=0, le=36500)
     retention_enable_auto_archiving: bool | None = None
     parent_collection_id: str | None = None
-    repo_github_url: str | None = None
-    repo_branch: str | None = None
-    repo_languages: str | None = None
-    repo_build_graph: bool | None = None
+
+
+class KnowledgeFileItem(BaseModel):
+    """A single file under a knowledge source, with its own ingestion status."""
+    id: str | None = None
+    file_name: str
+    content_type: str | None = None
+    file_size: int | None = None
+    ingestion_status: str = "pending"
+    error_message: str | None = None
+    chunks_count: int | None = None
+    completed_at: str | None = None
 
 
 class DocumentUploadOut(BaseModel):
+    """A knowledge source for a collection (file upload, directory link, API/MCP
+    connector, or git repo) plus its shared metadata.
+
+    Returned by the existing ``/files`` and ``/uploads`` endpoints. Source kind is
+    given by ``source_type``; ``files`` carries per-file ingestion status. The raw
+    connector secret is never returned — only ``has_auth_token``.
+    """
     id: str
     collection_id: str
     collection: str
-    files: list[dict] = Field(default_factory=list)
+    source_type: Literal[
+        "file_upload", "directory_link", "api_connector", "mcp_connector", "git_repo"
+    ] = "file_upload"
+    description: str = ""
+    files: list[KnowledgeFileItem] = Field(default_factory=list)
+    # Link to directories
+    directory_provider: str | None = None
+    directory_url: str | None = None
+    # API connector
+    connector: str | None = None
+    base_url: str | None = None
+    auth_type: str | None = None
+    sync_mode: str | None = None
+    # MCP connector
+    mcp_server_name: str | None = None
+    endpoint_url: str | None = None
+    capabilities: list[str] = Field(default_factory=list)
+    # Code repository (git_repo)
+    repo_github_url: str = ""
+    repo_branch: str = ""
+    repo_languages: str = ""
+    repo_build_graph: bool = False
+    has_auth_token: bool = False
+    # Shared metadata (Metadata / Access control / Source tagging / Versioning)
     document_description: str = ""
     metadata_tags: list[str] = Field(default_factory=list)
     language: str | None = None
@@ -138,12 +167,40 @@ class DocumentUploadOut(BaseModel):
     upload_source: str | None = None
     source_preset: str | None = None
     amends_existing: bool = False
+    # Lifecycle (entry-level rollup of per-file ingestion status)
     upload_status: str = "pending"
     created_at: str | None = None
     updated_at: str | None = None
 
 
-class DocumentUploadUpdate(BaseModel):
+class KnowledgeMetadataOut(BaseModel):
+    """Shared metadata of a knowledge source (Metadata / Access control /
+    Source tagging / Versioning). The same shape for every source type."""
+    knowledge_id: str
+    document_description: str = ""
+    metadata_tags: list[str] = Field(default_factory=list)
+    language: str | None = None
+    content_type: str | None = None
+    source_system: str | None = None
+    domain: str | None = None
+    client: str | None = None
+    regulation: str | None = None
+    product_version: str | None = None
+    confidentiality: str | None = None
+    document_permission: str = "private"
+    share_to: list[str] = Field(default_factory=list)
+    upload_source: str | None = None
+    source_preset: str | None = None
+    amends_existing: bool = False
+    llm_ocr_override: bool | None = None
+    skip_image_url_vectorisation: bool = False
+    apply_pii_scrubbing: bool = False
+    created_at: str | None = None
+    updated_at: str | None = None
+
+
+class KnowledgeMetadataUpdate(BaseModel):
+    """Patch body for the single metadata endpoint (any knowledge source type)."""
     document_description: str | None = None
     metadata_tags: list[str] | None = None
     language: str | None = None
@@ -193,10 +250,6 @@ def _merge(record: dict[str, Any], upstream_id: str | None) -> CollectionOut:
         retention_unarchive_extend_days=record.get("retention_unarchive_extend_days") or 14,
         retention_enable_auto_archiving=bool(record.get("retention_enable_auto_archiving", True)),
         parent_collection_id=record.get("parent_collection_id"),
-        repo_github_url=record.get("repo_github_url") or "",
-        repo_branch=record.get("repo_branch") or "",
-        repo_languages=record.get("repo_languages") or "",
-        repo_build_graph=bool(record.get("repo_build_graph", False)),
         created_at=record.get("created_at"),
         updated_at=record.get("updated_at"),
         upstream_id=upstream_id,
@@ -214,6 +267,73 @@ async def _require_by_id(collection_id: str) -> dict[str, Any]:
     if not rec:
         raise HTTPException(status_code=404, detail=f"collection id {collection_id!r} not found")
     return rec
+
+
+def _file_items(file_rows: list[dict[str, Any]]) -> list[KnowledgeFileItem]:
+    return [
+        KnowledgeFileItem(
+            id=f.get("id"),
+            file_name=f.get("file_name") or "",
+            content_type=f.get("content_type"),
+            file_size=f.get("file_size"),
+            ingestion_status=f.get("ingestion_status") or "pending",
+            error_message=f.get("error_message"),
+            chunks_count=f.get("chunks_count"),
+            completed_at=f.get("completed_at"),
+        )
+        for f in file_rows
+    ]
+
+
+async def _detail_out(
+    rec: dict[str, Any], collection_id: str, collection_name: str
+) -> DocumentUploadOut:
+    """Assemble the full knowledge-source view from the three knowledge tables."""
+    meta = await store.get_knowledge_metadata(rec["id"]) or {}
+    files = await store.list_knowledge_files(rec["id"])
+    return DocumentUploadOut(
+        id=rec["id"],
+        collection_id=collection_id,
+        collection=collection_name,
+        source_type=rec.get("source_type") or "file_upload",
+        description=rec.get("description") or "",
+        files=_file_items(files),
+        directory_provider=rec.get("directory_provider"),
+        directory_url=rec.get("directory_url"),
+        connector=rec.get("connector"),
+        base_url=rec.get("base_url"),
+        auth_type=rec.get("auth_type"),
+        sync_mode=rec.get("sync_mode"),
+        mcp_server_name=rec.get("mcp_server_name"),
+        endpoint_url=rec.get("endpoint_url"),
+        capabilities=rec.get("capabilities") or [],
+        repo_github_url=rec.get("repo_github_url") or "",
+        repo_branch=rec.get("repo_branch") or "",
+        repo_languages=rec.get("repo_languages") or "",
+        repo_build_graph=bool(rec.get("repo_build_graph", False)),
+        has_auth_token=bool(rec.get("has_auth_token")),
+        document_description=meta.get("document_description") or "",
+        metadata_tags=meta.get("metadata_tags") or [],
+        language=meta.get("language"),
+        content_type=meta.get("content_type"),
+        source_system=meta.get("source_system"),
+        document_permission=meta.get("document_permission") or "private",
+        domain=meta.get("domain"),
+        client=meta.get("client"),
+        regulation=meta.get("regulation"),
+        product_version=meta.get("product_version"),
+        confidentiality=meta.get("confidentiality"),
+        llm_ocr_override=meta.get("llm_ocr_override"),
+        skip_image_url_vectorisation=bool(meta.get("skip_image_url_vectorisation", False)),
+        apply_pii_scrubbing=bool(meta.get("apply_pii_scrubbing", False)),
+        share_to=meta.get("share_to") or [],
+        upload_source=meta.get("upload_source"),
+        source_preset=meta.get("source_preset"),
+        amends_existing=bool(meta.get("amends_existing", False)),
+        upload_status=rec.get("status") or "pending",
+        created_at=rec.get("created_at"),
+        updated_at=rec.get("updated_at"),
+    )
 
 
 # Node ``type`` strings cognee emits for chunked source documents. We
@@ -432,38 +552,49 @@ async def delete_collection(
 @router.post("/collections/{collection_id}/files", response_model=DocumentUploadOut)
 async def upload_files(
     collection_id: str,
-    files: list[UploadFile] = File(...),
-    document_description: str = Form(""),
-    metadata_tags: str = Form(""),
-    language: str | None = Form(None),
-    content_type_field: str | None = Form(None, alias="content_type"),
-    source_system: str | None = Form(None),
-    document_permission: str = Form("private"),
-    domain: str | None = Form(None),
-    client: str | None = Form(None),
-    regulation: str | None = Form(None),
-    product_version: str | None = Form(None),
-    confidentiality: str | None = Form(None),
-    llm_ocr_override: bool | None = Form(None),
-    skip_image_url_vectorisation: bool = Form(False),
-    apply_pii_scrubbing: bool = Form(False),
-    share_to: str = Form(""),
-    upload_source: str | None = Form(None),
-    source_preset: str | None = Form(None),
-    amends_existing: bool = Form(False),
+    files: list[UploadFile] | None = File(None),
+    source_type: Literal[
+        "file_upload", "directory_link", "api_connector", "mcp_connector"
+    ] = Form("file_upload"),
+    description: str = Form(""),
+    # Link to directories
+    directory_provider: str | None = Form(None),
+    directory_url: str | None = Form(None),
+    # API connector
+    connector: str | None = Form(None),
+    base_url: str | None = Form(None),
+    auth_type: str | None = Form(None),
+    sync_mode: str | None = Form(None),
+    # MCP connector
+    mcp_server_name: str | None = Form(None),
+    endpoint_url: str | None = Form(None),
+    capabilities: str = Form(""),
+    # Shared secret (API key/token or MCP auth token) — stored encrypted
+    auth_token: str | None = Form(None),
 ) -> DocumentUploadOut:
-    """Upload one or more files to a collection with metadata.
+    """Add a knowledge source to a collection (the 'Add knowledge' source step).
 
-    All files in the request share the same metadata fields.
-    The upload record is persisted to ``em_collection_uploads`` before
-    proxying to upstream Cognee.
+    ``source_type`` selects the kind:
+      * ``file_upload`` (default) — attach the uploaded ``files``; each becomes an
+        ``em_knowledge_files`` row with its own ingestion status. Files are proxied
+        to upstream Cognee as one ``/add`` call.
+      * ``directory_link`` — SharePoint/Confluence/Drive (``directory_*``).
+      * ``api_connector`` — Confluence/ServiceNow/… (``connector``/``base_url``/
+        ``auth_type``/``sync_mode`` + ``auth_token``).
+      * ``mcp_connector`` — ``mcp_server_name``/``endpoint_url``/``capabilities`` +
+        ``auth_token``.
+
+    (Code repositories are added via ``POST /collections/{id}/repos``.)
+    The ``auth_token`` is stored encrypted and never returned. Descriptive metadata
+    (description/tags/classification/access/versioning) is set separately via the
+    single metadata endpoint ``PATCH /api/v1/knowledge/{knowledge_id}/metadata``.
     """
     rec = await _require_by_id(collection_id)
     name = rec["name"]
 
-    file_payloads = []
-    files_meta = []
-    for f in files:
+    file_payloads: list[tuple[str, bytes, str]] = []
+    files_meta: list[dict[str, Any]] = []
+    for f in files or []:
         data = await f.read()
         file_payloads.append(
             (f.filename or "upload.bin", data, f.content_type or "application/octet-stream")
@@ -474,111 +605,109 @@ async def upload_files(
             "size": len(data),
         })
 
-    tags = [t.strip() for t in metadata_tags.split(",") if t.strip()] if metadata_tags else []
+    if source_type == "file_upload" and not files_meta:
+        raise HTTPException(status_code=400, detail="file_upload requires at least one file")
 
     import json as _json
-    share_to_list: list[str] = []
-    if share_to:
-        try:
-            parsed = _json.loads(share_to)
-            share_to_list = parsed if isinstance(parsed, list) else [share_to]
-        except ValueError:
-            share_to_list = [s.strip() for s in share_to.split(",") if s.strip()]
 
-    upload_data = {
-        "files": files_meta,
-        "document_description": document_description,
-        "metadata_tags": tags,
-        "language": language,
-        "content_type": content_type_field,
-        "source_system": source_system,
-        "document_permission": document_permission,
-        "domain": domain,
-        "client": client,
-        "regulation": regulation,
-        "product_version": product_version,
-        "confidentiality": confidentiality,
-        "llm_ocr_override": llm_ocr_override,
-        "skip_image_url_vectorisation": skip_image_url_vectorisation,
-        "apply_pii_scrubbing": apply_pii_scrubbing,
-        "share_to": share_to_list,
-        "upload_source": upload_source,
-        "source_preset": source_preset,
-        "amends_existing": amends_existing,
+    def _parse_list(raw: str) -> list[str]:
+        if not raw:
+            return []
+        try:
+            parsed = _json.loads(raw)
+            return parsed if isinstance(parsed, list) else [raw]
+        except ValueError:
+            return [s.strip() for s in raw.split(",") if s.strip()]
+
+    capabilities_list = _parse_list(capabilities)
+
+    knowledge_data = {
+        "source_type": source_type,
+        "description": description,
+        "directory_provider": directory_provider,
+        "directory_url": directory_url,
+        "connector": connector,
+        "base_url": base_url,
+        "auth_type": auth_type,
+        "sync_mode": sync_mode,
+        "mcp_server_name": mcp_server_name,
+        "endpoint_url": endpoint_url,
+        "capabilities": capabilities_list,
+        "auth_token": auth_token,
     }
 
-    upload_rec = await store.create_upload_record(name, upload_data)
-    upload_id = upload_rec["id"]
-
     try:
-        result = await get_upstream().add_files(name, file_payloads)
-    except UpstreamError as exc:
-        await store.update_upload_status(upload_id, "failed", {"error": exc.detail})
-        raise HTTPException(status_code=exc.status, detail=exc.detail) from exc
+        created = await store.create_knowledge(name, knowledge_data, files=files_meta)
+    except SecretEncryptionError as exc:
+        # No/invalid EM_SECRET_ENCRYPTION_KEY — fail closed rather than store plaintext.
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
+    knowledge_id = created["id"]
 
-    await store.update_upload_status(upload_id, "completed", result)
-    fresh = await store.get_upload_record(upload_id)
+    # Only file uploads are proxied to upstream now; connector/directory sync is
+    # handled out of band (the source config is persisted for the sync worker).
+    if source_type == "file_upload":
+        file_rows = await store.list_knowledge_files(knowledge_id)
+        try:
+            result = await get_upstream().add_files(name, file_payloads)
+        except UpstreamError as exc:
+            for fr in file_rows:
+                await store.update_file_ingestion_status(fr["id"], "failed", error=exc.detail)
+            raise HTTPException(status_code=exc.status, detail=exc.detail) from exc
+        # One upstream /add covers the whole batch — mark each file completed.
+        for fr in file_rows:
+            await store.update_file_ingestion_status(fr["id"], "completed", upstream_result=result)
+
+    fresh = await store.get_knowledge(knowledge_id)
     assert fresh is not None
-    return DocumentUploadOut(
-        id=fresh["id"],
-        collection_id=collection_id,
-        collection=name,
-        **{k: fresh[k] for k in DocumentUploadOut.model_fields if k not in ("id", "collection_id", "collection")},
-    )
+    return await _detail_out(fresh, collection_id, name)
 
 
 @router.get("/collections/{collection_id}/uploads", response_model=list[DocumentUploadOut])
 async def list_uploads(collection_id: str) -> list[DocumentUploadOut]:
-    """List all upload records for a collection."""
+    """List every knowledge source for a collection (files, directory links, connectors, repos)."""
     rec = await _require_by_id(collection_id)
-    rows = await store.list_uploads_for_collection(rec["name"])
-    return [
-        DocumentUploadOut(
-            id=r["id"],
-            collection_id=collection_id,
-            collection=rec["name"],
-            **{k: r[k] for k in DocumentUploadOut.model_fields if k not in ("id", "collection_id", "collection")},
-        )
-        for r in rows
-    ]
+    rows = await store.list_knowledge_for_collection(rec["name"])
+    return [await _detail_out(r, collection_id, rec["name"]) for r in rows]
 
 
 @router.get("/collections/{collection_id}/uploads/{upload_id}", response_model=DocumentUploadOut)
 async def get_upload(collection_id: str, upload_id: str) -> DocumentUploadOut:
-    """Get a single upload record."""
+    """Get a single knowledge source (with per-file ingestion status and metadata)."""
     rec = await _require_by_id(collection_id)
-    row = await store.get_upload_record(upload_id)
+    row = await store.get_knowledge(upload_id)
     if row is None or row["collection_name"] != rec["name"]:
         raise HTTPException(status_code=404, detail=f"upload {upload_id!r} not found")
-    return DocumentUploadOut(
-        id=row["id"],
-        collection_id=collection_id,
-        collection=rec["name"],
-        **{k: row[k] for k in DocumentUploadOut.model_fields if k not in ("id", "collection_id", "collection")},
-    )
+    return await _detail_out(row, collection_id, rec["name"])
 
 
-@router.patch("/collections/{collection_id}/uploads/{upload_id}", response_model=DocumentUploadOut)
-async def update_upload(
-    collection_id: str,
-    upload_id: str,
-    payload: DocumentUploadUpdate,
-) -> DocumentUploadOut:
-    """Update mutable metadata fields of an upload record."""
-    rec = await _require_by_id(collection_id)
-    row = await store.get_upload_record(upload_id)
-    if row is None or row["collection_name"] != rec["name"]:
-        raise HTTPException(status_code=404, detail=f"upload {upload_id!r} not found")
+def _metadata_out(meta: dict[str, Any]) -> KnowledgeMetadataOut:
+    return KnowledgeMetadataOut(**{k: meta.get(k) for k in KnowledgeMetadataOut.model_fields})
+
+
+# ── Single metadata endpoint (shared by every knowledge source type) ────
+@router.get("/knowledge/{knowledge_id}/metadata", response_model=KnowledgeMetadataOut)
+async def get_knowledge_metadata(knowledge_id: str) -> KnowledgeMetadataOut:
+    """Read the shared metadata of any knowledge source (file/connector/directory/repo)."""
+    meta = await store.get_knowledge_metadata(knowledge_id)
+    if meta is None:
+        raise HTTPException(status_code=404, detail=f"knowledge {knowledge_id!r} not found")
+    return _metadata_out(meta)
+
+
+@router.patch("/knowledge/{knowledge_id}/metadata", response_model=KnowledgeMetadataOut)
+async def update_knowledge_metadata(
+    knowledge_id: str, payload: KnowledgeMetadataUpdate
+) -> KnowledgeMetadataOut:
+    """Set/update the shared metadata of any knowledge source.
+
+    Works the same for file uploads, connectors, directory links, and git repos —
+    the descriptive metadata schema is identical across all source types.
+    """
     patch = payload.model_dump(exclude_unset=True)
-    updated = await store.update_upload_metadata(upload_id, patch)
+    updated = await store.update_knowledge_metadata(knowledge_id, patch)
     if updated is None:
-        raise HTTPException(status_code=404, detail=f"upload {upload_id!r} not found")
-    return DocumentUploadOut(
-        id=updated["id"],
-        collection_id=collection_id,
-        collection=rec["name"],
-        **{k: updated[k] for k in DocumentUploadOut.model_fields if k not in ("id", "collection_id", "collection")},
-    )
+        raise HTTPException(status_code=404, detail=f"knowledge {knowledge_id!r} not found")
+    return _metadata_out(updated)
 
 
 @router.post("/collections/{collection_id}/cognify", status_code=202)

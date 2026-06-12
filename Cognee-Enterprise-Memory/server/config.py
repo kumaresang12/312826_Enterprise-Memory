@@ -52,6 +52,12 @@ class Settings:
     local_db_pool_max: int = _int("EM_DB_POOL_MAX", 10)
     local_db_command_timeout: int = _int("EM_DB_COMMAND_TIMEOUT", 30)
 
+    # Fernet key (urlsafe-base64, 32 bytes) used to encrypt connector secrets
+    # (API key/token, MCP auth token) at rest in em_knowledge. Generate with:
+    #   python -c "from cryptography.fernet import Fernet;print(Fernet.generate_key().decode())"
+    # When empty, connector-secret writes fail closed (we never store plaintext).
+    secret_encryption_key: str = os.getenv("EM_SECRET_ENCRYPTION_KEY", "")
+
     # Upstream Cognee
     upstream_url: str = os.getenv("COGNEE_UPSTREAM_URL", "http://localhost:8091").rstrip("/")
     upstream_timeout: int = _int("COGNEE_UPSTREAM_TIMEOUT", 120)

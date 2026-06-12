@@ -64,6 +64,7 @@ class _RepoJob:
     job_id: str
     dataset_name: str
     source: str | None
+    knowledge_id: str | None = None  # git_repo em_knowledge row this job belongs to
     status: str = "queued"           # queued|running|success|failed
     message: str = ""
     error: str | None = None
@@ -172,12 +173,18 @@ def _ctype_for(ext: str) -> str:
 
 
 async def _persist(job: "_RepoJob") -> None:
-    await store.update_repo_job(
-        job.job_id,
+    # Job state lives on the git_repo em_knowledge row. local_path repos (no
+    # github_url) have no knowledge row, so persistence is skipped — live
+    # in-memory _JOBS still serves status while the process is up.
+    if not job.knowledge_id:
+        return
+    await store.set_knowledge_job(
+        job.knowledge_id,
         status=job.status,
         message=job.message[:2000],
         counts=job.counts(),
         error=job.error,
+        finished=job.status in ("success", "failed"),
     )
 
 
@@ -328,10 +335,29 @@ async def ingest_repo(
     source = payload.github_url or payload.local_path
     job = _RepoJob(job_id=job_id, dataset_name=name, source=source)
     _JOBS[job_id] = job
-    await store.create_repo_job(
-        job_id, name, source=source, status="queued",
-        message="queued for ingestion",
-    )
+
+    # Record the repository as a git_repo knowledge source (the repo inputs that
+    # used to live on em_collections) and track the ingest job ON that row. The
+    # GitHub PAT is never persisted. The returned knowledge_id lets the caller
+    # attach metadata via PATCH /api/v1/knowledge/{knowledge_id}/metadata.
+    knowledge_id: str | None = None
+    if payload.github_url:
+        try:
+            languages_str = ",".join(payload.languages) if payload.languages else None
+            knowledge = await store.upsert_git_repo_knowledge(
+                name, payload.github_url,
+                branch=payload.branch,
+                languages=languages_str,
+                build_graph=payload.run_cognify,
+            )
+            knowledge_id = knowledge.get("id")
+            job.knowledge_id = knowledge_id
+            await store.set_knowledge_job(
+                knowledge_id, job_id=job_id, job_type="repo",
+                status="queued", message="queued for ingestion", started=True,
+            )
+        except Exception:  # noqa: BLE001
+            logger.warning("[REPOS] failed to persist git_repo knowledge for %s", name)
 
     task = asyncio.create_task(_run_ingest(job, payload))
     _BG_TASKS.add(task)
@@ -341,6 +367,7 @@ async def ingest_repo(
         "id": collection_id,
         "collection": name,
         "job_id": job_id,
+        "knowledge_id": knowledge_id,
         "status": "queued",
         "run_cognify": payload.run_cognify,
         "status_url": f"/api/v1/collections/{collection_id}/repos/{job_id}",
@@ -352,7 +379,7 @@ async def repo_job_status(collection_id: str, job_id: str) -> dict[str, Any]:
     """Status snapshot for a repo ingest job.
 
     Prefers the live in-memory job (fine-grained progress); falls back
-    to the persisted ``em_repo_jobs`` row after a restart.
+    to the persisted job state on the git_repo ``em_knowledge`` row.
     """
     rec = await _require_by_id(collection_id)
 
@@ -360,7 +387,7 @@ async def repo_job_status(collection_id: str, job_id: str) -> dict[str, Any]:
     if live is not None and live.dataset_name == rec["name"]:
         return {"id": collection_id, "collection": rec["name"], **live.to_dict()}
 
-    persisted = await store.get_repo_job(job_id)
+    persisted = await store.get_knowledge_by_job(job_id)
     if persisted is None or persisted["collection_name"] != rec["name"]:
         raise HTTPException(
             status_code=404,
@@ -371,9 +398,9 @@ async def repo_job_status(collection_id: str, job_id: str) -> dict[str, Any]:
 
 @router.get("/collections/{collection_id}/repos")
 async def list_collection_repos(collection_id: str) -> list[dict[str, Any]]:
-    """List all repo ingest jobs recorded for this collection."""
+    """List the git_repo sources (latest ingest job each) for this collection."""
     rec = await _require_by_id(collection_id)
-    return await store.list_repo_jobs(rec["name"])
+    return await store.list_git_repo_jobs(rec["name"])
 
 
 def secrets_token() -> str:

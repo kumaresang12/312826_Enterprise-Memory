@@ -59,6 +59,7 @@ class _CodifyJob:
     job_id: str
     dataset_name: str
     source: str | None
+    knowledge_id: str | None = None   # git_repo em_knowledge row this job belongs to
     status: str = "queued"            # queued|running|success|failed
     message: str = ""
     error: str | None = None
@@ -188,12 +189,16 @@ async def _require_by_id(collection_id: str) -> dict[str, Any]:
 
 
 async def _persist(job: "_CodifyJob") -> None:
-    await store.update_repo_job(
-        job.job_id,
+    # Job state lives on the git_repo em_knowledge row (no row for local_path).
+    if not job.knowledge_id:
+        return
+    await store.set_knowledge_job(
+        job.knowledge_id,
         status=job.status,
         message=job.message[:2000],
         counts=job.counts(),
         error=job.error,
+        finished=job.status in ("success", "failed"),
     )
 
 
@@ -393,10 +398,28 @@ async def codify_repo(
     source = payload.github_url or payload.local_path
     job = _CodifyJob(job_id=job_id, dataset_name=name, source=source)
     _JOBS[job_id] = job
-    await store.create_repo_job(
-        job_id, name, source=source, status="queued",
-        message="queued for structural ingestion", job_type="codify",
-    )
+
+    # Record the repository as a git_repo knowledge source (same as the text
+    # /repos path) and track the codify job ON that row. The GitHub PAT is never
+    # persisted. ``build_graph`` maps to run_summaries for the structural path.
+    knowledge_id: str | None = None
+    if payload.github_url:
+        try:
+            languages_str = ",".join(payload.languages) if payload.languages else None
+            knowledge = await store.upsert_git_repo_knowledge(
+                name, payload.github_url,
+                branch=payload.branch,
+                languages=languages_str,
+                build_graph=payload.run_summaries,
+            )
+            knowledge_id = knowledge.get("id")
+            job.knowledge_id = knowledge_id
+            await store.set_knowledge_job(
+                knowledge_id, job_id=job_id, job_type="codify",
+                status="queued", message="queued for structural ingestion", started=True,
+            )
+        except Exception:  # noqa: BLE001
+            logger.warning("[CODIFY] failed to persist git_repo knowledge for %s", name)
 
     task = asyncio.create_task(_run_codify(job, payload))
     _BG_TASKS.add(task)
@@ -406,6 +429,7 @@ async def codify_repo(
         "id": collection_id,
         "collection": name,
         "job_id": job_id,
+        "knowledge_id": knowledge_id,
         "status": "queued",
         "run_summaries": payload.run_summaries,
         "status_url": f"/api/v1/collections/{collection_id}/codify/{job_id}",
@@ -417,7 +441,7 @@ async def codify_job_status(collection_id: str, job_id: str) -> dict[str, Any]:
     """Status snapshot for a codify job.
 
     Prefers the live in-memory job (fine-grained progress); falls back to
-    the persisted ``em_repo_jobs`` row after a restart.
+    the persisted job state on the git_repo ``em_knowledge`` row.
     """
     rec = await _require_by_id(collection_id)
 
@@ -425,7 +449,7 @@ async def codify_job_status(collection_id: str, job_id: str) -> dict[str, Any]:
     if live is not None and live.dataset_name == rec["name"]:
         return {"id": collection_id, "collection": rec["name"], **live.to_dict()}
 
-    persisted = await store.get_repo_job(job_id)
+    persisted = await store.get_knowledge_by_job(job_id)
     if persisted is None or persisted["collection_name"] != rec["name"]:
         raise HTTPException(
             status_code=404,
@@ -436,7 +460,7 @@ async def codify_job_status(collection_id: str, job_id: str) -> dict[str, Any]:
 
 @router.get("/collections/{collection_id}/codify")
 async def list_collection_codify_jobs(collection_id: str) -> list[dict[str, Any]]:
-    """List codify jobs recorded for this collection."""
+    """List git_repo sources (latest codify/repo job each) for this collection."""
     rec = await _require_by_id(collection_id)
-    jobs = await store.list_repo_jobs(rec["name"])
+    jobs = await store.list_git_repo_jobs(rec["name"])
     return [j for j in jobs if j.get("job_type") == "codify"]

@@ -2,16 +2,16 @@
   "info": {
     "name": "Cognee Enterprise Memory",
     "_postman_id": "c5e7a0d1-em-001-collection",
-    "description": "All HTTP endpoints exposed by the Cognee Enterprise Memory service (FastAPI). Set the `baseUrl` and `collectionId` collection variables before running. The `Cognify > Status` request stores the most recent collection id automatically when you create or list collections.",
+    "description": "All HTTP endpoints exposed by the Cognee Enterprise Memory service (FastAPI). Set the `baseUrl` and `collectionId` variables before running. Test scripts on POST endpoints auto-capture IDs into collection variables.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "variable": [
-    { "key": "baseUrl",       "value": "http://localhost:8095", "type": "string" },
-    { "key": "collectionId",  "value": "EM-DS-000001",         "type": "string" },
-    { "key": "collectionName","value": "demo_collection",      "type": "string" },
-    { "key": "uploadId",      "value": "EM-UP-000001",         "type": "string" },
-    { "key": "repoJobId",     "value": "repo-0000000000000000",   "type": "string" },
-    { "key": "codifyJobId",   "value": "codify-0000000000000000", "type": "string" }
+    { "key": "baseUrl",       "value": "http://localhost:8095",      "type": "string" },
+    { "key": "collectionId",  "value": "EM-DS-000001",               "type": "string" },
+    { "key": "collectionName","value": "demo_collection",            "type": "string" },
+    { "key": "knowledgeId",   "value": "EM-KN-000001",               "type": "string" },
+    { "key": "repoJobId",     "value": "repo-0000000000000000",       "type": "string" },
+    { "key": "codifyJobId",   "value": "codify-0000000000000000",     "type": "string" }
   ],
   "item": [
     {
@@ -23,7 +23,7 @@
             "method": "GET",
             "header": [],
             "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] },
-            "description": "Liveness probe + upstream Cognee status."
+            "description": "Liveness probe. Returns {status, upstream_url}."
           }
         },
         {
@@ -32,7 +32,7 @@
             "method": "GET",
             "header": [],
             "url": { "raw": "{{baseUrl}}/", "host": ["{{baseUrl}}"], "path": [""] },
-            "description": "Serves the bundled HTML UI when ui_enabled=true."
+            "description": "Serves the bundled HTML UI (index.html) when the UI directory is present."
           }
         }
       ]
@@ -50,7 +50,7 @@
                 "exec": [
                   "if (pm.response.code === 201) {",
                   "  const j = pm.response.json();",
-                  "  if (j.id) pm.collectionVariables.set('collectionId', j.id);",
+                  "  if (j.id)   pm.collectionVariables.set('collectionId',   j.id);",
                   "  if (j.name) pm.collectionVariables.set('collectionName', j.name);",
                   "}"
                 ]
@@ -62,13 +62,14 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"name\": \"{{collectionName}}\",\n  \"description\": \"Demo collection created from Postman\",\n  \"visibility\": \"private\",\n  \"document_types\": [\"mixed\"],\n  \"metadata_fields\": [\n    { \"key\": \"author\", \"required\": false, \"source\": \"system\" },\n    { \"key\": \"domain\", \"required\": true, \"source\": \"tenant\" }\n  ],\n  \"chunking_strategy\": \"token_based\",\n  \"chunk_size_tokens\": 500,\n  \"chunk_overlap_tokens\": 100,\n  \"embedding_model\": \"text-embedding-ada-002\",\n  \"embedding_update_mode\": \"update_new\",\n  \"retrieval_search_strategy\": [\"section_based_topfiles\", \"knn\", \"keyword\"],\n  \"llm_ocr\": false,\n  \"old_file_threshold_days\": 90,\n  \"data_retention_policy\": \"Expiry 365d • Auto-archive on • Cold threshold 90d\",\n  \"retention_default_expiry_days\": 365,\n  \"retention_auto_archive_after_days\": 7,\n  \"retention_expiry_warning_days\": 7,\n  \"retention_cold_document_threshold_days\": 90,\n  \"retention_unarchive_extend_days\": 14,\n  \"retention_enable_auto_archiving\": true,\n  \"parent_collection_id\": null,\n  \"permissions\": [\n    { \"email\": \"admin@company.com\", \"permission\": \"admin\" },\n    { \"email\": \"user@company.com\", \"permission\": \"user\" }\n  ]\n}"
+              "raw": "{\n  \"name\": \"{{collectionName}}\",\n  \"description\": \"Demo collection created from Postman\",\n  \"visibility\": \"private\",\n  \"document_types\": [\"mixed\"],\n  \"metadata_fields\": [\n    { \"key\": \"author\", \"required\": false, \"source\": \"system\" },\n    { \"key\": \"domain\",  \"required\": true,  \"source\": \"tenant\" }\n  ],\n  \"llm_ocr\": false,\n  \"old_file_threshold_days\": 90,\n  \"data_retention_policy\": \"Expiry 365d \u2022 Auto-archive on \u2022 Cold threshold 90d\",\n  \"retention_default_expiry_days\": 365,\n  \"retention_auto_archive_after_days\": 7,\n  \"retention_expiry_warning_days\": 7,\n  \"retention_cold_document_threshold_days\": 90,\n  \"retention_unarchive_extend_days\": 14,\n  \"retention_enable_auto_archiving\": true,\n  \"parent_collection_id\": null\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/collections",
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections"]
-            }
+            },
+            "description": "Create a new collection (local metadata only). The upstream Cognee dataset is materialised on the first file upload or repo ingest. Returns 201 with the collection record; the test script saves `id` → `collectionId` and `name` → `collectionName`."
           }
         },
         {
@@ -78,14 +79,14 @@
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"description\": \"Updated collection from Postman\",\n  \"visibility\": \"private\",\n  \"document_types\": [\"mixed\", \"structured\"],\n  \"metadata_fields\": [\n    { \"key\": \"author\", \"required\": false, \"source\": \"system\" },\n    { \"key\": \"domain\", \"required\": true, \"source\": \"tenant\" }\n  ],\n  \"chunking_strategy\": \"token_based\",\n  \"chunk_size_tokens\": 600,\n  \"chunk_overlap_tokens\": 120,\n  \"embedding_model\": \"text-embedding-ada-002\",\n  \"embedding_update_mode\": \"update_new\",\n  \"retrieval_search_strategy\": [\"section_based_topfiles\", \"knn\", \"keyword\"],\n  \"llm_ocr\": false,\n  \"old_file_threshold_days\": 120,\n  \"data_retention_policy\": \"Expiry 400d • Auto-archive on • Cold threshold 90d\",\n  \"retention_default_expiry_days\": 400,\n  \"retention_auto_archive_after_days\": 7,\n  \"retention_expiry_warning_days\": 7,\n  \"retention_cold_document_threshold_days\": 90,\n  \"retention_unarchive_extend_days\": 14,\n  \"retention_enable_auto_archiving\": true,\n  \"parent_collection_id\": null,\n  \"repo_github_url\": \"https://github.com/org/repo\",\n  \"repo_branch\": \"main\",\n  \"repo_languages\": \"py,js,ts\",\n  \"repo_build_graph\": false,\n  \"permissions\": [\n    { \"email\": \"admin@company.com\", \"permission\": \"admin\" },\n    { \"email\": \"user@company.com\", \"permission\": \"user\" },\n    { \"email\": \"reader@company.com\", \"permission\": \"read\" }\n  ]\n}"
+              "raw": "{\n  \"description\": \"Updated collection from Postman\",\n  \"visibility\": \"private\",\n  \"document_types\": [\"mixed\", \"structured\"],\n  \"metadata_fields\": [\n    { \"key\": \"author\", \"required\": false, \"source\": \"system\" },\n    { \"key\": \"domain\",  \"required\": true,  \"source\": \"tenant\" }\n  ],\n  \"llm_ocr\": false,\n  \"old_file_threshold_days\": 120,\n  \"data_retention_policy\": \"Expiry 400d \u2022 Auto-archive on \u2022 Cold threshold 90d\",\n  \"retention_default_expiry_days\": 400,\n  \"retention_auto_archive_after_days\": 7,\n  \"retention_expiry_warning_days\": 7,\n  \"retention_cold_document_threshold_days\": 90,\n  \"retention_unarchive_extend_days\": 14,\n  \"retention_enable_auto_archiving\": true,\n  \"parent_collection_id\": null\n}"
             },
             "url": {
               "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}",
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}"]
             },
-            "description": "Partial update — all fields optional. The `repo_github_url` / `repo_branch` / `repo_languages` / `repo_build_graph` fields are the last-used code-repository ingest inputs; the UI saves them via this PATCH when a 'Ingest as Text' / 'Build Structural Graph' job is started, so they pre-fill on reopen. The GitHub token is never persisted (memory-only)."
+            "description": "Partial update — all fields optional. Code-repository inputs (github URL, branch, languages) are no longer stored on the collection; they live on the git_repo knowledge source created via POST /repos or POST /codify."
           }
         },
         {
@@ -98,7 +99,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections"]
             },
-            "description": "List all collections joined with upstream dataset status. Each item also carries the persisted code-repo inputs `repo_github_url`, `repo_branch`, `repo_languages`, `repo_build_graph` (token never included)."
+            "description": "List all collections joined with upstream dataset status (upstream_id, upstream_status, cognify_status)."
           }
         },
         {
@@ -111,11 +112,11 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "datasets"]
             },
-            "description": "Same set as /collections plus a `stats` block (documents/chunks/entities/edges/nodes), derived `trust` (0-99), and `health` (active|review|pending|failed). Also carries the persisted code-repo inputs `repo_github_url`, `repo_branch`, `repo_languages`, `repo_build_graph` (token never included)."
+            "description": "Same set as /collections but each item is enriched with: `stats` (documents/chunks/entities/edges/nodes fetched live from the upstream graph), `trust` (0–99 heuristic score), and `health` (active|review|pending|failed). Stats are only populated when cognify_status == 'succeeded'."
           }
         },
         {
-          "name": "GET /api/v1/collections/{id} — Read (with stats + trust)",
+          "name": "GET /api/v1/collections/{id} — Read",
           "request": {
             "method": "GET",
             "header": [],
@@ -124,7 +125,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}"]
             },
-            "description": "Single collection plus a `stats` block (documents/chunks/entities/edges/nodes), derived `trust` (0-99), and `health` (active|review|pending|failed) — the same enriched shape as `/api/v1/datasets`. Stats are fetched live from the upstream graph when the collection has been cognified; otherwise they are zero. Also returns the persisted code-repo inputs `repo_github_url`, `repo_branch`, `repo_languages`, `repo_build_graph` (token never included)."
+            "description": "Read a single collection. Returns CollectionOut (upstream_status, cognify_status, timestamps). For the live graph stats + trust score use GET /api/v1/datasets."
           }
         },
         {
@@ -137,19 +138,21 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}"],
               "query": [
-                { "key": "purge_upstream", "value": "true",  "description": "Also remove dataset (files, chunks, graph) from upstream Cognee." },
-                { "key": "wait_upstream",  "value": "false", "description": "If true, block until upstream delete completes." }
+                { "key": "purge_upstream", "value": "true",  "description": "Also delete the dataset (files, chunks, graph) from upstream Cognee." },
+                { "key": "wait_upstream",  "value": "false", "description": "Block until upstream delete completes (default false = background)." }
               ]
-            }
+            },
+            "description": "Delete a collection. By default also queues an upstream dataset delete in the background. Returns { id, collection, local_deleted, upstream_deleted, upstream_queued }."
           }
         }
       ]
     },
     {
-      "name": "Files",
+      "name": "Knowledge Sources",
+      "description": "All knowledge sources attached to a collection (file uploads, directory links, API/MCP connectors). Code repositories are added via the Repos / Codify folders. Metadata (tags, classification, access control) is managed separately via the /knowledge/{id}/metadata endpoints.",
       "item": [
         {
-          "name": "POST /api/v1/collections/{id}/files — Upload with metadata",
+          "name": "POST /api/v1/collections/{id}/files — Add File Upload",
           "event": [
             {
               "listen": "test",
@@ -158,7 +161,7 @@
                 "exec": [
                   "if (pm.response.code === 200) {",
                   "  const j = pm.response.json();",
-                  "  if (j.id) pm.collectionVariables.set('uploadId', j.id);",
+                  "  if (j.id) pm.collectionVariables.set('knowledgeId', j.id);",
                   "}"
                 ]
               }
@@ -170,26 +173,9 @@
             "body": {
               "mode": "formdata",
               "formdata": [
-                { "key": "files", "type": "file", "src": [], "description": "One or more files to upload (max 10, 100 MB each)" },
-                { "key": "document_description", "value": "Brief summary of what this document contains", "type": "text" },
-                { "key": "metadata_tags", "value": "tag1, tag2, tag3", "type": "text", "description": "Comma-separated tags" },
-                { "key": "language", "value": "en", "type": "text", "description": "SYSTEM: Scopes retrieval to language-matched chunks" },
-                { "key": "content_type", "value": "policy", "type": "text", "description": "SYSTEM: Lets parsers filter by document type" },
-                { "key": "source_system", "value": "SharePoint", "type": "text", "description": "SYSTEM: Preserves provenance; auto-populated by connectors" },
-                { "key": "document_permission", "value": "private", "type": "text", "description": "SYSTEM: 'private' or 'public'" },
-                { "key": "domain", "value": "retail_banking", "type": "text", "description": "TENANT: Business domain for intelligent index matching" },
-                { "key": "client", "value": "ACME Corp", "type": "text", "description": "TENANT: Scopes documents to a client engagement" },
-                { "key": "regulation", "value": "GDPR", "type": "text", "description": "TENANT: Regulatory framework tag" },
-                { "key": "product_version", "value": "v2.1", "type": "text", "description": "TENANT: Scopes to a specific product version" },
-                { "key": "confidentiality", "value": "internal", "type": "text", "description": "TENANT: Data classification label" },
-                { "key": "chunking_strategy_override", "value": "", "type": "text", "description": "Leave blank to inherit from collection. Options: token_based, section_based" },
-                { "key": "llm_ocr_override", "value": "", "type": "text", "description": "Leave blank to inherit. Options: true, false" },
-                { "key": "skip_image_url_vectorisation", "value": "false", "type": "text", "description": "true = skip image-URL vectorisation" },
-                { "key": "apply_pii_scrubbing", "value": "false", "type": "text", "description": "true = mask sensitive data via regex patterns" },
-                { "key": "share_to", "value": "", "type": "text", "description": "Comma-separated collection IDs to share to (requires document_permission=public)" },
-                { "key": "upload_source", "value": "Local", "type": "text", "description": "Source/use-case identifier shown in collection list" },
-                { "key": "source_preset", "value": "", "type": "text", "description": "Optional preset label (e.g. SharePoint, Confluence, Drive)" },
-                { "key": "amends_existing", "value": "false", "type": "text", "description": "true = this upload creates a new version of an existing item" }
+                { "key": "source_type",  "value": "file_upload", "type": "text", "description": "Must be 'file_upload' for this request. Options: file_upload | directory_link | api_connector | mcp_connector" },
+                { "key": "description",  "value": "", "type": "text", "description": "Human-readable label for this knowledge source (shown in the UI source list)." },
+                { "key": "files", "type": "file", "src": [], "description": "One or more files to upload. Required when source_type=file_upload." }
               ]
             },
             "url": {
@@ -197,11 +183,124 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}", "files"]
             },
-            "description": "Upload one or more files with shared metadata. All metadata fields apply to every file in the batch. Saves an upload record to em_collection_uploads before proxying files to upstream Cognee."
+            "description": "Add a file-upload knowledge source. Each file becomes an em_knowledge_files row with its own ingestion status. Files are proxied to upstream Cognee via /add. The test script saves the returned `id` (EM-KN-XXXXXX) into `knowledgeId`.\n\nAfter upload, set descriptive metadata (tags, language, domain, classification, access control) via:\n  PATCH /api/v1/knowledge/{{knowledgeId}}/metadata"
           }
         },
         {
-          "name": "GET /api/v1/collections/{id}/uploads — List",
+          "name": "POST /api/v1/collections/{id}/files — Add Directory Link",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const j = pm.response.json();",
+                  "  if (j.id) pm.collectionVariables.set('knowledgeId', j.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "source_type",         "value": "directory_link", "type": "text", "description": "Must be 'directory_link' for this request." },
+                { "key": "description",         "value": "SharePoint marketing site", "type": "text" },
+                { "key": "directory_provider",  "value": "SharePoint", "type": "text", "description": "Provider name: SharePoint | Confluence | Drive | etc." },
+                { "key": "directory_url",       "value": "https://tenant.sharepoint.com/sites/marketing", "type": "text", "description": "Full URL of the directory / site to sync." }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/files",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "files"]
+            },
+            "description": "Register a directory link (SharePoint, Confluence, Drive, etc.) as a knowledge source. The source config is persisted for the sync worker; no upstream proxying happens at creation time. The test script saves the returned `id` into `knowledgeId`."
+          }
+        },
+        {
+          "name": "POST /api/v1/collections/{id}/files — Add API Connector",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const j = pm.response.json();",
+                  "  if (j.id) pm.collectionVariables.set('knowledgeId', j.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "source_type",  "value": "api_connector", "type": "text", "description": "Must be 'api_connector' for this request." },
+                { "key": "description",  "value": "Confluence knowledge base", "type": "text" },
+                { "key": "connector",    "value": "Confluence", "type": "text", "description": "Connector name: Confluence | ServiceNow | Jira | etc." },
+                { "key": "base_url",     "value": "https://your-org.atlassian.net", "type": "text", "description": "Base URL of the API endpoint." },
+                { "key": "auth_type",    "value": "bearer", "type": "text", "description": "Authentication type: bearer | basic | api_key" },
+                { "key": "sync_mode",    "value": "full", "type": "text", "description": "Sync strategy: full | incremental" },
+                { "key": "auth_token",   "value": "", "type": "text", "description": "API key / token. Stored Fernet-encrypted; NEVER returned by the API. Requires EM_SECRET_ENCRYPTION_KEY to be set." }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/files",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "files"]
+            },
+            "description": "Register an API connector knowledge source. `auth_token` is encrypted at rest with Fernet (EM_SECRET_ENCRYPTION_KEY env var required); the raw token is never returned — only `has_auth_token: true`. The test script saves the returned `id` into `knowledgeId`."
+          }
+        },
+        {
+          "name": "POST /api/v1/collections/{id}/files — Add MCP Connector",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) {",
+                  "  const j = pm.response.json();",
+                  "  if (j.id) pm.collectionVariables.set('knowledgeId', j.id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "source_type",     "value": "mcp_connector", "type": "text", "description": "Must be 'mcp_connector' for this request." },
+                { "key": "description",     "value": "Internal MCP server", "type": "text" },
+                { "key": "mcp_server_name", "value": "my-mcp-server", "type": "text", "description": "Logical name for the MCP server." },
+                { "key": "endpoint_url",    "value": "https://mcp.example.com/v1", "type": "text", "description": "MCP server endpoint URL." },
+                { "key": "capabilities",    "value": "[\"tools\", \"resources\"]", "type": "text", "description": "JSON array of capability strings the MCP server exposes." },
+                { "key": "auth_token",      "value": "", "type": "text", "description": "MCP auth token. Stored Fernet-encrypted; NEVER returned. Requires EM_SECRET_ENCRYPTION_KEY." }
+              ]
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/files",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections", "{{collectionId}}", "files"]
+            },
+            "description": "Register an MCP connector knowledge source. `capabilities` is a JSON-encoded string array. `auth_token` is encrypted at rest; the raw value is never returned — only `has_auth_token: true`. The test script saves the returned `id` into `knowledgeId`."
+          }
+        },
+        {
+          "name": "GET /api/v1/collections/{id}/uploads — List all sources",
           "request": {
             "method": "GET",
             "header": [],
@@ -210,37 +309,50 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}", "uploads"]
             },
-            "description": "List all upload records for a collection, ordered by created_at descending."
+            "description": "List every knowledge source for the collection (file uploads, directory links, API/MCP connectors, git repos). Each item includes source-type fields, per-file ingestion status in `files[]`, and the shared metadata."
           }
         },
         {
-          "name": "GET /api/v1/collections/{id}/uploads/{uploadId} — Read",
+          "name": "GET /api/v1/collections/{id}/uploads/{knowledgeId} — Read",
           "request": {
             "method": "GET",
             "header": [],
             "url": {
-              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/uploads/{{uploadId}}",
+              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/uploads/{{knowledgeId}}",
               "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "collections", "{{collectionId}}", "uploads", "{{uploadId}}"]
+              "path": ["api", "v1", "collections", "{{collectionId}}", "uploads", "{{knowledgeId}}"]
             },
-            "description": "Retrieve a single upload record by its EM-UP-NNNNNN id."
+            "description": "Read a single knowledge source by its EM-KN-XXXXXX id. Returns full DocumentUploadOut including per-file ingestion status in `files[]`."
           }
         },
         {
-          "name": "PATCH /api/v1/collections/{id}/uploads/{uploadId} — Update metadata",
+          "name": "GET /api/v1/knowledge/{knowledgeId}/metadata — Read metadata",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/knowledge/{{knowledgeId}}/metadata",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "knowledge", "{{knowledgeId}}", "metadata"]
+            },
+            "description": "Read the shared descriptive metadata (Metadata / Access control / Source tagging / Versioning) of any knowledge source. Works for all source types (file_upload, directory_link, api_connector, mcp_connector, git_repo)."
+          }
+        },
+        {
+          "name": "PATCH /api/v1/knowledge/{knowledgeId}/metadata — Update metadata",
           "request": {
             "method": "PATCH",
             "header": [{ "key": "Content-Type", "value": "application/json" }],
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"document_description\": \"Updated description\",\n  \"metadata_tags\": [\"tag1\", \"tag2\"],\n  \"language\": \"en\",\n  \"content_type\": \"policy\",\n  \"source_system\": \"SharePoint\",\n  \"document_permission\": \"private\",\n  \"domain\": \"retail_banking\",\n  \"client\": \"ACME Corp\",\n  \"regulation\": \"GDPR\",\n  \"product_version\": \"v2.1\",\n  \"confidentiality\": \"internal\",\n  \"chunking_strategy_override\": null,\n  \"llm_ocr_override\": null,\n  \"skip_image_url_vectorisation\": false,\n  \"apply_pii_scrubbing\": false,\n  \"share_to\": [],\n  \"upload_source\": \"Local\",\n  \"source_preset\": \"\",\n  \"amends_existing\": false\n}"
+              "raw": "{\n  \"document_description\": \"Description of this knowledge source\",\n  \"metadata_tags\": [\"tag1\", \"tag2\"],\n  \"language\": \"en\",\n  \"content_type\": \"policy\",\n  \"source_system\": \"SharePoint\",\n  \"document_permission\": \"private\",\n  \"domain\": \"retail_banking\",\n  \"client\": \"ACME Corp\",\n  \"regulation\": \"GDPR\",\n  \"product_version\": \"v2.1\",\n  \"confidentiality\": \"internal\",\n  \"llm_ocr_override\": null,\n  \"skip_image_url_vectorisation\": false,\n  \"apply_pii_scrubbing\": false,\n  \"share_to\": [],\n  \"upload_source\": \"Local\",\n  \"source_preset\": \"\",\n  \"amends_existing\": false\n}"
             },
             "url": {
-              "raw": "{{baseUrl}}/api/v1/collections/{{collectionId}}/uploads/{{uploadId}}",
+              "raw": "{{baseUrl}}/api/v1/knowledge/{{knowledgeId}}/metadata",
               "host": ["{{baseUrl}}"],
-              "path": ["api", "v1", "collections", "{{collectionId}}", "uploads", "{{uploadId}}"]
+              "path": ["api", "v1", "knowledge", "{{knowledgeId}}", "metadata"]
             },
-            "description": "Update mutable metadata fields of an upload record. All fields are optional — only include fields you want to change."
+            "description": "Set or update the shared descriptive metadata of any knowledge source (file upload, directory link, connector, or git repo). All fields are optional — only include fields you want to change. The metadata schema is identical for every source type."
           }
         }
       ]
@@ -258,11 +370,11 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}", "cognify"]
             },
-            "description": "Kicks off graph build in background. Response includes `poll` URL. Poll the status endpoint every ~3s."
+            "description": "Kick off a knowledge-graph build in the background. Returns 202 immediately with { id, collection, status, started_at, poll }. Poll the status endpoint every ~3 s until status == 'succeeded' or 'failed'."
           }
         },
         {
-          "name": "GET /api/v1/collections/{id}/cognify/status",
+          "name": "GET /api/v1/collections/{id}/cognify/status — Poll",
           "request": {
             "method": "GET",
             "header": [],
@@ -271,13 +383,14 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}", "cognify", "status"]
             },
-            "description": "When status == 'succeeded' the response also carries `stats: { documents, chunks, entities, edges, nodes }`."
+            "description": "Returns { id, collection, status, started_at, finished_at, error, stats }. When status == 'succeeded', `stats` carries { documents, chunks, entities, edges, nodes } derived from the freshly-built graph. While running or on failure, `stats` is null."
           }
         }
       ]
     },
     {
       "name": "Repos (Text Code Ingest)",
+      "description": "Semantic code-repo ingestion: clone → walk source files → upload as plain-text documents via /add → optional /cognify. Lands in the same dataset as the collection's documents. A git_repo knowledge source (EM-KN-XXXXXX) is created on the em_knowledge table for the github_url; job state is tracked on that row.",
       "item": [
         {
           "name": "POST /api/v1/collections/{id}/repos — Start (202)",
@@ -289,7 +402,8 @@
                 "exec": [
                   "if (pm.response.code === 202) {",
                   "  const j = pm.response.json();",
-                  "  if (j.job_id) pm.collectionVariables.set('repoJobId', j.job_id);",
+                  "  if (j.job_id)      pm.collectionVariables.set('repoJobId',    j.job_id);",
+                  "  if (j.knowledge_id) pm.collectionVariables.set('knowledgeId', j.knowledge_id);",
                   "}"
                 ]
               }
@@ -307,7 +421,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}", "repos"]
             },
-            "description": "Start a TEXT code-repo ingest into the collection's dataset: clones the repo in-process (GitPython), walks the source files, and uploads them as plain-text documents through the upstream /add proxy (same dataset as document uploads). Pass exactly one of `github_url` or `local_path`. `github_token` is a per-call PAT for private repos (memory-only, never logged/stored). `run_cognify=true` runs /cognify afterwards to build the Entity/Summary graph over docs + code together. Returns 202 with a `job_id`; the test script stores it in `repoJobId`. Poll the status endpoint."
+            "description": "Start a text code-repo ingest. Pass exactly one of `github_url` or `local_path`. `github_token` is a per-call PAT for private repos — memory-only, NEVER logged or stored. `run_cognify=true` runs /cognify after upload. Returns 202 with `job_id` and `knowledge_id`; the test script saves both into collection variables. Poll the status endpoint."
           }
         },
         {
@@ -320,7 +434,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}", "repos", "{{repoJobId}}"]
             },
-            "description": "Status snapshot for a single repo ingest job. Prefers the live in-memory job (fine-grained progress) and falls back to the persisted em_repo_jobs row after a restart. `counts` carries files_seen / files_uploaded / skipped and the nested cognify status."
+            "description": "Status snapshot for a single repo ingest job. Prefers the live in-memory job (fine-grained); falls back to the persisted job state on the git_repo em_knowledge row after a restart. `counts` carries files_seen / files_uploaded / skipped and nested cognify status."
           }
         },
         {
@@ -333,13 +447,14 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}", "repos"]
             },
-            "description": "List all repo ingest jobs recorded for this collection."
+            "description": "List all git_repo sources (latest repo ingest job each) for this collection. Returns the same job-view shape as the single-job endpoint."
           }
         }
       ]
     },
     {
       "name": "Codify (Structural Code Graph)",
+      "description": "Structural code-graph ingestion: clone → tree-sitter parse → symbol resolution → upstream /code/datapoints. Builds a precise files/classes/functions/imports/calls/tests/routes graph in the same dataset. A git_repo knowledge source (EM-KN-XXXXXX) is created for the github_url; job state is tracked on that row.",
       "item": [
         {
           "name": "POST /api/v1/collections/{id}/codify — Start (202)",
@@ -351,7 +466,8 @@
                 "exec": [
                   "if (pm.response.code === 202) {",
                   "  const j = pm.response.json();",
-                  "  if (j.job_id) pm.collectionVariables.set('codifyJobId', j.job_id);",
+                  "  if (j.job_id)      pm.collectionVariables.set('codifyJobId',  j.job_id);",
+                  "  if (j.knowledge_id) pm.collectionVariables.set('knowledgeId', j.knowledge_id);",
                   "}"
                 ]
               }
@@ -369,7 +485,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}", "codify"]
             },
-            "description": "Start a structural code-graph ingest into the collection's dataset: clones the repo, tree-sitter-parses it, resolves symbols into JSON nodes/edges, and POSTs them to the upstream /code/datapoints wrapper. Pass exactly one of `github_url` or `local_path`. `github_token` is a per-call PAT for private repos (memory-only, never logged/stored). `run_summaries=true` also runs summarize_code for natural-language code retrieval. Returns 202 with a `job_id`; the test script stores it in `codifyJobId`. Poll the status endpoint."
+            "description": "Start a structural code-graph ingest. Pass exactly one of `github_url` or `local_path`. `github_token` is a per-call PAT for private repos — memory-only, NEVER logged or stored. `run_summaries=true` also runs summarize_code to populate the CodeSummary vector index for natural-language code retrieval. Returns 202 with `job_id` and `knowledge_id`; the test script saves both into collection variables. Poll the status endpoint."
           }
         },
         {
@@ -382,7 +498,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}", "codify", "{{codifyJobId}}"]
             },
-            "description": "Status snapshot for a single codify job. Prefers the live in-memory job (fine-grained progress) and falls back to the persisted em_repo_jobs row after a restart."
+            "description": "Status snapshot for a single codify job. Prefers the live in-memory job; falls back to the persisted job state on the git_repo em_knowledge row. `counts` carries nodes, edges, functions, classes, imports, calls, inherits, tests, routes, config_keys, summaries."
           }
         },
         {
@@ -395,7 +511,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}", "codify"]
             },
-            "description": "List all codify (structural) jobs recorded for this collection."
+            "description": "List all git_repo sources that have a codify (structural) job for this collection. Returns job-view dicts keyed by `job_type == 'codify'`."
           }
         }
       ]
@@ -413,9 +529,10 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}", "graph"],
               "query": [
-                { "key": "max_nodes", "value": "500", "description": "Cap node count (1-5000)." }
+                { "key": "max_nodes", "value": "500", "description": "Cap node count returned (1–5000). Edges that reference truncated nodes are also dropped." }
               ]
-            }
+            },
+            "description": "Return the knowledge graph as { subgraph: { nodes, edges } }. Nodes and edges come directly from the upstream Cognee graph for the collection's dataset."
           }
         },
         {
@@ -428,7 +545,7 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "collections", "{{collectionId}}", "graph", "html"]
             },
-            "description": "Raw upstream visualize HTML — render in an iframe."
+            "description": "Raw upstream visualize HTML — suitable for rendering in an iframe. Falls back to this if the JSON graph extraction fails."
           }
         }
       ]
@@ -446,9 +563,10 @@
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "_traces"],
               "query": [
-                { "key": "limit", "value": "100", "description": "1-200" }
+                { "key": "limit", "value": "100", "description": "Number of most-recent traces to return (1–200)." }
               ]
-            }
+            },
+            "description": "Read from the in-memory trace ring buffer. Returns { count, items[] } where each item has method, path, status, duration_ms, request_body, response_body. Health / static / trace endpoints are excluded."
           }
         },
         {
@@ -460,7 +578,8 @@
               "raw": "{{baseUrl}}/api/v1/_traces",
               "host": ["{{baseUrl}}"],
               "path": ["api", "v1", "_traces"]
-            }
+            },
+            "description": "Clear the in-memory trace buffer. Returns { cleared: true }."
           }
         }
       ]
