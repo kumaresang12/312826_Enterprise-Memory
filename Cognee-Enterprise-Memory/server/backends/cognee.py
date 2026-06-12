@@ -28,9 +28,12 @@ _TRANSIENT_STATUS = {408, 502, 503, 504}
 
 def _summarise_req(params, json_body, data, files) -> str:
     parts = []
-    if params:    parts.append(f"params={params!r}")
-    if json_body: parts.append(f"json={json.dumps(json_body)[:300]}")
-    if data:      parts.append(f"data={data!r}"[:300])
+    if params:
+        parts.append(f"params={params!r}")
+    if json_body:
+        parts.append(f"json={json.dumps(json_body)[:300]}")
+    if data:
+        parts.append(f"data={data!r}"[:300])
     if files:
         names = []
         for entry in files:
@@ -69,6 +72,49 @@ def _upstream_error(resp: httpx.Response) -> BackendError:
                 "Use a supported format (for example pdf, txt, docx, pptx, csv) "
                 "or rebuild cognee-upstream with document/spreadsheet loader dependencies "
                 "(python-docx, python-pptx, docx2txt, unstructured, openpyxl)."
+            ),
+        )
+
+    # Search-mode prerequisites vary by query_type and upstream version. Convert
+    # noisy upstream 404/500 payloads into stable client-facing 400 messages.
+    if "search prerequisites not met" in lowered or "nodataerror" in lowered:
+        return BackendError(
+            400,
+            (
+                "search prerequisites are not satisfied for this dataset/query_type. "
+                "Run ingest (add) and indexing pipelines (cognify/memify) for the dataset, "
+                "then retry. Upstream detail: "
+                f"{detail}"
+            ),
+        )
+
+    if "create_triplet_embeddings" in lowered or "triplet_completion" in lowered:
+        return BackendError(
+            400,
+            (
+                "TRIPLET_COMPLETION requires triplet embeddings. "
+                "Run the create_triplet_embeddings memify pipeline for this dataset first. "
+                f"Upstream detail: {detail}"
+            ),
+        )
+
+    if "cyphersearcherror" in lowered:
+        return BackendError(
+            400,
+            (
+                "CYPHER/NATURAL_LANGUAGE query execution failed in upstream graph search. "
+                "Validate graph index and query prerequisites for this dataset. "
+                f"Upstream detail: {detail}"
+            ),
+        )
+
+    if "no module named 'asyncpg'" in lowered or 'no module named "asyncpg"' in lowered:
+        return BackendError(
+            502,
+            (
+                "upstream service is missing runtime dependency 'asyncpg' required by this search mode. "
+                "Install asyncpg in cognee-upstream image/environment and restart upstream. "
+                f"Upstream detail: {detail}"
             ),
         )
 
@@ -223,9 +269,14 @@ class CogneeBackend(MemoryBackend):
                     continue
                 if resp.status_code not in _TRANSIENT_STATUS:
                     return resp
+                detail = (resp.text or "").strip().replace("\n", " ")[:300]
                 logger.info(
-                    "upstream %s %s -> %d (transient) attempt=%d",
-                    method, path, resp.status_code, attempt,
+                    "upstream %s %s -> %d (transient) attempt=%d detail=%s",
+                    method,
+                    path,
+                    resp.status_code,
+                    attempt,
+                    detail or "(empty)",
                 )
             attempt += 1
             if attempt > settings.retry_attempts:
@@ -336,6 +387,115 @@ class CogneeBackend(MemoryBackend):
             return resp.json()
         except ValueError:
             return {"status": "ok"}
+
+    async def code_impact(
+        self,
+        dataset_name: str,
+        target: dict[str, Any],
+        depth: int = 3,
+        max_nodes: int = 50,
+    ) -> dict[str, Any]:
+        resp = await self._request(
+            "POST",
+            settings.upstream_code_impact_path,
+            json_body={
+                "dataset_name": dataset_name,
+                "target": target,
+                "depth": depth,
+                "max_nodes": max_nodes,
+            },
+            timeout=None,
+        )
+        if resp.status_code >= 400:
+            raise _upstream_error(resp)
+        try:
+            return resp.json()
+        except ValueError:
+            return {"dataset_name": dataset_name}
+
+    async def code_fix_plan(
+        self,
+        dataset_name: str,
+        target: dict[str, Any] | None,
+        intent: str,
+        depth: int = 3,
+        max_nodes: int = 50,
+    ) -> dict[str, Any]:
+        resp = await self._request(
+            "POST",
+            settings.upstream_code_fix_plan_path,
+            json_body={
+                "dataset_name": dataset_name,
+                "target": target,
+                "intent": intent,
+                "depth": depth,
+                "max_nodes": max_nodes,
+            },
+            timeout=None,
+        )
+        if resp.status_code >= 400:
+            raise _upstream_error(resp)
+        try:
+            return resp.json()
+        except ValueError:
+            return {"dataset_name": dataset_name, "intent": intent}
+
+    async def search(
+        self,
+        dataset_name: str,
+        query: str,
+        *,
+        query_type: str = "GRAPH_COMPLETION",
+        top_k: int = 10,
+        filters: dict[str, Any] | None = None,
+    ) -> list[dict[str, Any]]:
+        body: dict[str, Any] = {
+            "dataset_name": dataset_name,
+            settings.dataset_field: [dataset_name],
+            "query": query,
+            "query_type": query_type,
+            "search_type": query_type,
+            "top_k": top_k,
+        }
+        if filters:
+            body["filters"] = filters
+
+        resp = await self._request(
+            "POST",
+            settings.upstream_search_path,
+            json_body=body,
+        )
+        if resp.status_code >= 400:
+            raise _upstream_error(resp)
+        try:
+            payload = resp.json()
+        except ValueError:
+            return []
+        if isinstance(payload, dict):
+            # Cognee variants use different container keys depending on
+            # query_type/version: chunks/results/items/hits/data.
+            for key in ("chunks", "results", "items", "hits", "data"):
+                rows = payload.get(key)
+                if isinstance(rows, list):
+                    return [c for c in rows if isinstance(c, dict)]
+
+            # Completion-style responses may return only an answer string.
+            answer = payload.get("answer") or payload.get("response") or payload.get("completion")
+            if isinstance(answer, str) and answer.strip():
+                return [{"text": answer, "score": 1.0, "metadata": {"source": "completion"}}]
+
+            # Some responses are a single result object.
+            if any(k in payload for k in ("text", "chunk", "content", "summary")):
+                return [payload]
+        if isinstance(payload, list):
+            out: list[dict[str, Any]] = []
+            for c in payload:
+                if isinstance(c, dict):
+                    out.append(c)
+                elif isinstance(c, str) and c.strip():
+                    out.append({"text": c})
+            return out
+        return []
 
     async def _resolve_dataset_id(self, name: str) -> str:
         for d in await self.list_datasets():

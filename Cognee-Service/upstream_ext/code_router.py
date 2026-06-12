@@ -46,6 +46,14 @@ from pydantic import BaseModel, Field
 # AFTER ``cognee.api.client`` is importable, so the SDK is present.
 from cognee.modules.users.methods import get_authenticated_user
 
+from upstream_ext.code_search_models import (
+    FixPlanRequest,
+    FixPlanResponse,
+    ImpactRequest,
+    ImpactResponse,
+    Subgraph,
+)
+
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/code", tags=["code"])
@@ -236,6 +244,73 @@ async def write_code_datapoints(
         "summaries": summaries_written,
         "skipped_unknown_types": unknown_types,
     }
+
+
+@router.post("/impact", response_model=ImpactResponse)
+async def code_impact(
+    payload: ImpactRequest,
+    user=Depends(get_authenticated_user),
+) -> ImpactResponse:
+    from upstream_ext import impact_analyzer
+
+    target = payload.target
+    if target is None or not (target.file or target.symbol or target.description):
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "ImpactRequest.target must set at least one of "
+                "`file`, `symbol`, or `description`."
+            ),
+        )
+
+    try:
+        result = await impact_analyzer.analyze_impact(
+            dataset_name=payload.dataset_name,
+            target=payload.target,
+            depth=payload.depth,
+            max_nodes=payload.max_nodes,
+            user=user,
+        )
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except Exception as exc:  # noqa: BLE001
+        logger.exception("[IMPACT] failed for dataset=%s", payload.dataset_name)
+        raise HTTPException(
+            status_code=502, detail=f"impact analysis failed: {exc}"
+        ) from exc
+
+    return ImpactResponse(
+        dataset_name=payload.dataset_name,
+        seeds=result.seeds,
+        impacted_files=result.impacted_files,
+        subgraph=Subgraph(nodes=result.nodes, edges=result.edges),
+    )
+
+
+@router.post("/fix-plan", response_model=FixPlanResponse)
+async def code_fix_plan(
+    payload: FixPlanRequest,
+    user=Depends(get_authenticated_user),
+) -> FixPlanResponse:
+    from upstream_ext import fix_planner
+
+    try:
+        plan, impact = await fix_planner.build_fix_plan(payload, user)
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except Exception as exc:  # noqa: BLE001
+        logger.exception("[FIX-PLAN] failed for dataset=%s", payload.dataset_name)
+        raise HTTPException(
+            status_code=502, detail=f"fix-plan generation failed: {exc}"
+        ) from exc
+
+    return FixPlanResponse(
+        dataset_name=payload.dataset_name,
+        intent=payload.intent,
+        seeds=impact.seeds,
+        plan=plan,
+        subgraph=Subgraph(nodes=impact.nodes, edges=impact.edges),
+    )
 
 
 async def _write_summaries(data_points: list[Any], batch: int) -> int:

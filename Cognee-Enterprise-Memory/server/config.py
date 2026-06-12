@@ -38,6 +38,10 @@ class Settings:
     port: int = _int("EM_PORT", 8095)
     log_level: str = os.getenv("EM_LOG_LEVEL", "INFO")
 
+    # API auth (disabled by default for backward compatibility)
+    auth_enabled: bool = os.getenv("EM_AUTH_ENABLED", "false").lower() == "true"
+    auth_token: str = os.getenv("EM_AUTH_TOKEN", "")
+
     # Pluggable memory backend — see server/backends/__init__.py registry
     memory_backend: str = os.getenv("EM_MEMORY_BACKEND", "cognee")
 
@@ -68,6 +72,7 @@ class Settings:
     upstream_add_path: str = os.getenv("COGNEE_UPSTREAM_ADD_PATH", "/api/v1/add")
     upstream_cognify_path: str = os.getenv("COGNEE_UPSTREAM_COGNIFY_PATH", "/api/v1/cognify")
     upstream_improve_path: str = os.getenv("COGNEE_UPSTREAM_IMPROVE_PATH", "/api/v1/improve")
+    upstream_search_path: str = os.getenv("COGNEE_UPSTREAM_SEARCH_PATH", "/api/v1/search")
     run_improve_after_cognify: bool = os.getenv("EM_RUN_IMPROVE_AFTER_COGNIFY", "true").lower() == "true"
     upstream_datasets_path: str = os.getenv("COGNEE_UPSTREAM_DATASETS_PATH", "/api/v1/datasets")
     upstream_visualize_path: str = os.getenv("COGNEE_UPSTREAM_VISUALIZE_PATH", "/api/v1/visualize")
@@ -81,6 +86,12 @@ class Settings:
     # here; the upstream side rebuilds cognee DataPoints + add_data_points.
     upstream_code_datapoints_path: str = os.getenv(
         "COGNEE_UPSTREAM_CODE_DATAPOINTS_PATH", "/api/v1/code/datapoints"
+    )
+    upstream_code_impact_path: str = os.getenv(
+        "COGNEE_UPSTREAM_CODE_IMPACT_PATH", "/api/v1/code/impact"
+    )
+    upstream_code_fix_plan_path: str = os.getenv(
+        "COGNEE_UPSTREAM_CODE_FIX_PLAN_PATH", "/api/v1/code/fix-plan"
     )
 
     # Upstream multipart / payload field names

@@ -13,9 +13,10 @@ from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import BaseHTTPMiddleware
 
 from . import tracing
+from .auth import BearerAuthMiddleware
 from .config import settings
 from .rate_limit import RateLimitMiddleware
-from .routers import codify, collections, repos, traces
+from .routers import code_search, codify, collections, repos, search, traces
 from .store import init_store, shutdown_store
 from .upstream import shutdown_upstream
 
@@ -102,6 +103,9 @@ def create_app() -> FastAPI:
         lifespan=_lifespan,
     )
     app.add_middleware(TraceMiddleware)
+    if settings.auth_enabled:
+        app.add_middleware(BearerAuthMiddleware)
+        logger.info("API auth ENABLED (Bearer token)")
     if settings.rate_limit_enabled:
         # Added LAST so it runs FIRST (Starlette wraps in reverse order) —
         # reject excessive traffic before tracing/work happens.
@@ -117,12 +121,14 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
     app.include_router(collections.router)
+    app.include_router(search.router)
     app.include_router(traces.router)
     # Code-repo ingestion (both SDK-free, both write the collection's
     # dataset): /repos = text documents via /add+/cognify (semantic);
     # /codify = structural graph via the upstream /code/datapoints wrapper.
     app.include_router(repos.router)
     app.include_router(codify.router)
+    app.include_router(code_search.router)
 
     @app.get("/health")
     async def health() -> dict[str, str]:
