@@ -451,6 +451,7 @@ async def create_ingestion(
                     )
 
                 mapping_dict_for_validation = {}
+                normalized_filename_to_doc_id: dict[str, str | None] = {}
                 for idx, mapping in enumerate(mappings):
                     if not isinstance(mapping, dict):
                         raise HTTPException(
@@ -464,8 +465,23 @@ async def create_ingestion(
                             status_code=400,
                             detail=f"Mapping item {idx} missing 'filename' field"
                         )
+                    normalized_filename = filename.strip().lower()
                     if doc_id is not None:
                         InputValidator.validate_ingestion_id(doc_id)
+                    if normalized_filename in normalized_filename_to_doc_id:
+                        existing_doc_id = normalized_filename_to_doc_id[normalized_filename]
+                        if existing_doc_id != doc_id:
+                            raise HTTPException(
+                                status_code=400,
+                                detail=(
+                                    f"Conflicting document_id values for filename '{filename}' "
+                                    f"(normalized as '{normalized_filename}') in document_list."
+                                ),
+                            )
+                        # Duplicate mapping row with the same normalized filename and document_id
+                        # is treated as a no-op to satisfy idempotent client retries.
+                        continue
+                    normalized_filename_to_doc_id[normalized_filename] = doc_id
                     mapping_dict_for_validation[filename] = doc_id
             except json.JSONDecodeError as e:
                 raise HTTPException(
@@ -641,7 +657,15 @@ async def create_ingestion(
             # Filenames present only in document_list are intentionally ignored
             # (already logged via extra_in_mapping warning above).
             files = matched_files
-                
+            # Build document_id list in exact file order to keep index-based mapping stable.
+            # We validate duplicates after this so request fails fast instead of silently dropping files.
+            document_id_list = [mapping_dict_for_validation.get(f.filename) for f in files]
+
+            # Allow repeated null document_id values (multiple new documents),
+            # but reject duplicate non-null IDs because one document cannot be amended twice in one request.
+            non_null_document_ids = [doc_id for doc_id in document_id_list if doc_id is not None]
+            _validate_no_duplicate_document_ids(non_null_document_ids, "document_list")
+            
             amendments_count = sum(1 for doc_id in document_id_list if doc_id is not None)
             new_docs_count = len(document_id_list) - amendments_count
             logger.info(
