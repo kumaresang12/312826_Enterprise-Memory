@@ -248,6 +248,9 @@ def _build_tenant_context_from_auth_and_headers(
             detail="Tenant ID (realm_id) is required in token claims for authentication",
         )
 
+    # Tenant routing is intentionally derived from token claims here. The incoming
+    # tenant-id header is validated separately for request-shape compatibility and
+    # metadata, but it is not compared against realm_id in this flow.
     return TenantContext(
         tenant_id=authorization.realm_id,
         user_id=authorization.user_id,

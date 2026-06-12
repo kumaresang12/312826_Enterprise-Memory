@@ -17,7 +17,7 @@ async def validate_tenant_headers(
     classification_context: str = Header(
         ...,
         alias="classification-context",
-        description="Classification context (sop, rfp, policy, method1, arc, mmd, etc.)",
+        description="Header classification_context: Document/business type (sop, rfp, policy, method1, arc, mmd, etc.). Used for tenant-level data routing. Distinct from token classification_context which is access-level control.",
         examples={"default": {"value": "sop"}},
     ),
     language: str = Header(
@@ -27,9 +27,16 @@ async def validate_tenant_headers(
     """
     Validate required tenant headers with comprehensive security checks
 
+    Note:
+        The tenant-id header is accepted for API contract compatibility and request
+        metadata, but it is not the authoritative tenant-routing value for ingestion
+        or retrieval. Those flows derive tenant_id from token claims downstream.
+        Because of that, tenant-id is intentionally not validated here against a
+        tenant registry or token-derived realm_id.
+
     Args:
         tenant_id: Tenant identifier from header
-        classification_context: Classification context from header
+        classification_context: Header classification_context from header (e.g. sop, arc, mmd for business/document routing at tenant level)
         language: Language code from header
 
     Returns:
@@ -44,7 +51,12 @@ async def validate_tenant_headers(
     """
     try:
         validated = {
-            "tenant_id": InputValidator.validate_tenant_id(tenant_id),
+            # Keep tenant-id as request metadata only. Business tenant routing is
+            # resolved later from token claims, so no tenant-value validation is
+            # enforced at this header-validation layer.
+            "tenant_id": tenant_id.strip(),
+            # Header classification_context: business/document type (sop, arc, mmd) for
+            # tenant-level data partitioning. Not the token access-level classification.
             "classification_context": InputValidator.validate_classification_context(
                 classification_context
             ),
@@ -132,6 +144,10 @@ async def validate_ingestion_headers(
     """
     Combined validation for ingestion endpoint headers
 
+    Note:
+        tenant_headers["tenant_id"] remains request metadata here. Ingestion later
+        resolves the effective tenant from token claims.
+
     Returns:
         Dict with all validated headers combined
     """
@@ -144,6 +160,10 @@ async def validate_retrieval_headers(
 ) -> dict:
     """
     Combined validation for retrieval endpoint headers
+
+    Note:
+        tenant_headers["tenant_id"] remains request metadata here. Retrieval later
+        resolves the effective tenant from token claims.
 
     Returns:
         Dict with all validated headers combined

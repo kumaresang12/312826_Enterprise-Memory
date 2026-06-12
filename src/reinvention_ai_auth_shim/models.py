@@ -7,6 +7,9 @@ class TokenClaims:
     realm_id: str
     user_id: str
     raw: dict = field(repr=False)
+    # Token classification_context: Access-level control (e.g. confidential, restricted, allowed).
+    # Classifies the security/access level of the token.
+    # Distinct from header classification_context which is business/document type (sop, arc, mmd).
     classification_context: Optional[str] = None
     region: Optional[str] = None
     roles: dict[str, list[str]] = field(default_factory=dict)
@@ -51,6 +54,8 @@ def build_token_claims(payload: dict) -> TokenClaims:
         raise ValueError("realm_id could not be resolved from token claims")
     if not user_id:
         raise ValueError("user_id (sub) not found in token claims")
+    # Extract token classification_context: access-level control (e.g. confidential, restricted).
+    # This is NOT the document-type classification used for app routing (sop/arc/mmd).
     classification_context = payload.get("classification_context") or payload.get("context")
     region = payload.get("region") or payload.get("Region")
     roles = extract_resource_roles(payload)
