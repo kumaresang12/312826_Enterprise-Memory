@@ -94,7 +94,6 @@ jobs:
   #   3. Kubernetes deployment (optional)
   # ============================================
   build-and-deploy-cognee-upstream:
-    needs: build-and-deploy-upstream-enterprise-memory
     name: Build & Deploy
     uses: Accenture-NEU/312826_ci-cd/.github/workflows/py-k8s-build-deploy.yml@dev
     with:
