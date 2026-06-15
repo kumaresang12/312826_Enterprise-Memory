@@ -13,12 +13,7 @@
 # 1. GitHub Environments must be configured (devops03, prod01, etc.)
 # 2. Environment variables: AWS_ACCOUNT_ID, AWS_REGION
 # 3. IAM role must allow this repository
-#
-# Deployment Flow:
-# 1. Run tests with coverage gate
-# 2. Build Docker image
-# 3. Push to ECR
-# 4. Deploy to EKS (on main branch or manual trigger)
+
 # =============================================================================
 name: cognee-em Build and Deploy  
 run-name: cognee-em Build and Deploy | env=${{ github.event.inputs.environment || 'n/a' }} | deploy=${{ github.event.inputs.deploy || 'false' }}
