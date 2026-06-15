@@ -439,6 +439,8 @@ async def create_ingestion(
 
         # Parse and validate document_list JSON structure (without filename matching - that requires actual file list)
         mapping_dict_for_validation = None
+        normalized_mapping_dict_for_validation: dict[str, str | None] = {}
+        conflicting_normalized_filenames: set[str] = set()
         document_id_list_for_validation = None
 
         if document_list:
@@ -452,6 +454,8 @@ async def create_ingestion(
 
                 mapping_dict_for_validation = {}
                 normalized_filename_to_doc_id: dict[str, str | None] = {}
+                
+                # First pass: normalize all filenames and detect conflicts
                 for idx, mapping in enumerate(mappings):
                     if not isinstance(mapping, dict):
                         raise HTTPException(
@@ -471,18 +475,27 @@ async def create_ingestion(
                     if normalized_filename in normalized_filename_to_doc_id:
                         existing_doc_id = normalized_filename_to_doc_id[normalized_filename]
                         if existing_doc_id != doc_id:
-                            raise HTTPException(
-                                status_code=400,
-                                detail=(
-                                    f"Conflicting document_id values for filename '{filename}' "
-                                    f"(normalized as '{normalized_filename}') in document_list."
-                                ),
+                            # Conflict: same normalized filename with different doc_ids
+                            # Skip this entry and log the conflict instead of raising exception
+                            logger.warning(
+                                f"Skipping document_list entries with conflicting document_ids for normalized filename '{normalized_filename}': "
+                                f"previous entry had doc_id='{existing_doc_id}', current entry ('{filename}') has doc_id='{doc_id}'. "
+                                f"Files matching this normalized filename will not be processed."
                             )
+                            conflicting_normalized_filenames.add(normalized_filename)
+                            continue
                         # Duplicate mapping row with the same normalized filename and document_id
                         # is treated as a no-op to satisfy idempotent client retries.
                         continue
                     normalized_filename_to_doc_id[normalized_filename] = doc_id
                     mapping_dict_for_validation[filename] = doc_id
+                
+                # Remove conflicting entries from the normalized mapping
+                for conf_name in conflicting_normalized_filenames:
+                    normalized_filename_to_doc_id.pop(conf_name, None)
+                
+                # Build normalized mapping for use during file matching
+                normalized_mapping_dict_for_validation = normalized_filename_to_doc_id
             except json.JSONDecodeError as e:
                 raise HTTPException(
                     status_code=400,
@@ -607,23 +620,40 @@ async def create_ingestion(
 
         # OPTION 1: JSON Mapping (Recommended) - Explicit filename-to-document_id mapping
         if mapping_dict_for_validation is not None:
-            uploaded_filenames = {f.filename for f in files}
-            mapped_filenames = set(mapping_dict_for_validation.keys())
-            missing_in_mapping = uploaded_filenames - mapped_filenames
-            extra_in_mapping = mapped_filenames - uploaded_filenames
+            # Normalize all uploaded filenames for matching against normalized document_list mapping
+            normalized_uploaded_filenames = {f.filename.strip().lower(): f.filename for f in files}
+            mapped_normalized_filenames = set(normalized_mapping_dict_for_validation.keys())
+            
+            missing_in_mapping = set(normalized_uploaded_filenames.keys()) - mapped_normalized_filenames
+            extra_in_mapping = mapped_normalized_filenames - set(normalized_uploaded_filenames.keys())
+            
             if missing_in_mapping:
-                logger.warning(f"Files missing from document_list mapping: {list(missing_in_mapping)}")
+                logger.warning(f"Files missing from document_list mapping (after normalization): {list(missing_in_mapping)}")
             if extra_in_mapping:
-                logger.warning(f"document_list contains filenames not in upload: {list(extra_in_mapping)}")
+                logger.warning(f"document_list contains filenames not in upload (after normalization): {list(extra_in_mapping)}")
 
             matched_files = []
             skipped_files = []
+            
+            # Match uploaded files against normalized mapping
             for upload_file in files:
-                if upload_file.filename in mapping_dict_for_validation:
+                normalized_upload_filename = upload_file.filename.strip().lower()
+                if normalized_upload_filename in normalized_mapping_dict_for_validation:
                     matched_files.append(upload_file)
                 else:
                     skipped_files.append(upload_file)
+            
+            # Handle skipped files - either no mapping or conflicting mapping
             for skipped_file in skipped_files:
+                normalized_skipped_name = skipped_file.filename.strip().lower()
+                is_conflicting = normalized_skipped_name in conflicting_normalized_filenames
+                skip_reason = "conflicting_document_ids" if is_conflicting else "filename_mismatch"
+                error_msg = (
+                    f"Filename (normalized as '{normalized_skipped_name}') has conflicting document_id values in document_list and was skipped"
+                    if is_conflicting
+                    else "Filename is part of the upload but was rejected due to missing mapping in document_list"
+                )
+                
                 rejected_document_entries.append(
                     DocumentInfo(
                         document_id=str(uuid.uuid4()),
@@ -634,7 +664,7 @@ async def create_ingestion(
                         is_latest=False,
                         minio_path="",
                         kafka_published=False,
-                        error_message="Filename is part of the upload but was rejected due to missing mapping in document_list",
+                        error_message=error_msg,
                     )
                 )
 
@@ -645,21 +675,21 @@ async def create_ingestion(
                     transaction_id=transaction_id,
                     status="failure",
                     payload={
-                        "description": "Filename is part of the upload but was rejected due to missing mapping in document_list",
+                        "description": error_msg,
                         "severity": "warning",
                         "filename": skipped_file.filename,
                         "file_size_bytes": None,
-                        "rejection_reason": "filename_mismatch",
+                        "rejection_reason": skip_reason,
                     },
                 )
 
-            # Keep only mapped files for downstream ingestion.
+            # Keep only matched files for downstream ingestion.
             # Filenames present only in document_list are intentionally ignored
             # (already logged via extra_in_mapping warning above).
             files = matched_files
             # Build document_id list in exact file order to keep index-based mapping stable.
-            # We validate duplicates after this so request fails fast instead of silently dropping files.
-            document_id_list = [mapping_dict_for_validation.get(f.filename) for f in files]
+            # Use normalized filenames to lookup doc_ids from the normalized mapping.
+            document_id_list = [normalized_mapping_dict_for_validation.get(f.filename.strip().lower()) for f in files]
 
             # Allow repeated null document_id values (multiple new documents),
             # but reject duplicate non-null IDs because one document cannot be amended twice in one request.
