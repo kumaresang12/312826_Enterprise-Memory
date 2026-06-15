@@ -3,7 +3,7 @@ run-name: Enterprise Memory Build and Deploy | env=${{ github.event.inputs.envir
 
 on:
   # Uncomment this section when you are ready for a full automated build+deploy
-  #push:
+  push:
   #branches:
   # - feat/RIAI-1234-EM-pipelines
   #     - main
@@ -83,7 +83,7 @@ jobs:
       # and which AWS account/region the deployment targets
       # Needs to be defined in the calling workflow repository and contain properties AWS_ACCOUNT_ID and AWS_REGION
       # This is a temporal workaround that will not be needed in the future
-      environment: ${{ inputs.environment }}
+      environment: "devops11"
       #environment: "devops11"
 
       skip-tests: true
@@ -213,7 +213,7 @@ jobs:
 
       # Dry-run mode - preview deployment without making actual changes
       # Useful for validating manifests and seeing what would be deployed
-      dry-run: ${{ inputs.dry-run }}
+      dry-run: true
       #dry-run: false
 
       # Inherit all secrets from the calling workflow
