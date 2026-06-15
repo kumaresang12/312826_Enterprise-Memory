@@ -149,6 +149,7 @@ jobs:
       # This ensures every build has a unique, immutable tag
       # A comprehensive tagging strategy is needed for proper versioning and rollback capabilities
       image-tag: ${{ github.sha }}
+      additional-tags: "latest"
 
       # ─────────────────────────────────────────────────────────────────────────
       # KUBERNETES DEPLOYMENT CONFIGURATION
