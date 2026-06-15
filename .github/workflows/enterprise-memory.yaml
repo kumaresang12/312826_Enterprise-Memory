@@ -20,8 +20,8 @@
 # 3. Push to ECR
 # 4. Deploy to EKS (on main branch or manual trigger)
 # =============================================================================
-name: Integration Hub Build and Deploy
-run-name: Integration Hub Build and Deploy | env=${{ github.event.inputs.environment || 'n/a' }} | deploy=${{ github.event.inputs.deploy || 'false' }}
+name: cognee-em Build and Deploy  
+run-name: cognee-em Build and Deploy | env=${{ github.event.inputs.environment || 'n/a' }} | deploy=${{ github.event.inputs.deploy || 'false' }}
 on:
  # Uncomment this section when you are ready for a full automated build+deploy
   push:
@@ -247,6 +247,100 @@ jobs:
       # but this allows more flexibility if additional secrets are needed in the future (e.g. for non-AWS deployments)
       # secrets: inherit
 
+# =============================================================================
+# GitHub Actions Workflow for Integration Hub
+# =============================================================================
+# This workflow builds, tests, and deploys the Integration Hub application
+# to ECR and EKS.
+#
+# It uses reusable actions from the 312826_ci-cd repository for:
+# - AWS OIDC authentication
+# - Docker build and ECR push
+# - Kubernetes deployment
+#
+# Prerequisites:
+# 1. GitHub Environments must be configured (devops03, prod01, etc.)
+# 2. Environment variables: AWS_ACCOUNT_ID, AWS_REGION
+# 3. IAM role must allow this repository
+#
+# Deployment Flow:
+# 1. Run tests with coverage gate
+# 2. Build Docker image
+# 3. Push to ECR
+# 4. Deploy to EKS (on main branch or manual trigger)
+# =============================================================================
+name: cognee-upstream Build and Deploy  
+run-name: cognee-upstream Build and Deploy | env=${{ github.event.inputs.environment || 'n/a' }} | deploy=${{ github.event.inputs.deploy || 'false' }}
+on:
+ # Uncomment this section when you are ready for a full automated build+deploy
+  push:
+  #   branches:
+  #     - main
+  #     - dev
+  #   paths:
+  #     - 'packages/canvas/web/**'
+  #     - 'packages/canvas/library/**'
+  #     - '!**.md'
+  #     - '!docs/**'
+  #   tags:
+  #     - 'v*'
+
+  # pull_request:
+  #   branches:
+  #     - dev
+  #   paths:
+  #     - 'packages/canvas/web/**'
+  #     - 'packages/canvas/library/**'
+  #     - '!**.md'
+  #     - '!docs/**'
+
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Target environment for deployment"
+        required: true
+        type: choice
+        options:
+          - devops11
+          - devops15
+          - dev01
+          - demo01
+          - uat01
+          - perf01
+          - demo02
+          - train
+        default: "devops11"
+
+      deploy:
+        description: "Deploy to Kubernetes after build"
+        required: false
+        type: boolean
+        default: false
+
+      dry-run:
+        description: "Dry-run deployment (preview only)"
+        required: false
+        type: boolean
+        default: false
+
+# =============================================================================
+# Required Permissions for GITHUB_TOKEN
+# =============================================================================
+permissions:
+  contents: write
+  id-token: write
+  actions: read
+
+jobs:
+  # ============================================
+  # JOB: BUILD AND DEPLOY (Reusable Workflow)
+  # ============================================
+  # This job invokes the centralized app-build-deploy reusable workflow
+  # from the Infrastructure repository. The workflow handles:
+  #   1. Python test & lint
+  #   2. Docker image build & push to ECR
+  #   3. Kubernetes deployment (optional)
+  # ============================================
   build-and-deploy-cognee-upstream:
     needs: build-and-deploy-upstream-enterprise-memory
     name: Build & Deploy
