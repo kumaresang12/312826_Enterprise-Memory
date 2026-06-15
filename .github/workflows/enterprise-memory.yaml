@@ -92,7 +92,7 @@ jobs:
   #   2. Docker image build & push to ECR
   #   3. Kubernetes deployment (optional)
   # ============================================
-  build-and-deploy:
+  build-and-deploy-upstream-enterprise-memory:
     name: Build & Deploy
     uses: Accenture-NEU/312826_ci-cd/.github/workflows/py-k8s-build-deploy.yml@dev
     with:
@@ -247,7 +247,7 @@ jobs:
       # but this allows more flexibility if additional secrets are needed in the future (e.g. for non-AWS deployments)
       # secrets: inherit
 
-  build-and-deploy:
+  build-and-deploy-cognee-upstream:
     name: Build & Deploy
     uses: Accenture-NEU/312826_ci-cd/.github/workflows/py-k8s-build-deploy.yml@dev
     with:
