@@ -6,6 +6,7 @@ resources:
   - configmap.yaml
   - secrets.yaml
   - deployment.yaml
+  - consumer-deployment.yaml
   - service.yaml
   - ingress.yaml
   - purge-cronjob.yaml

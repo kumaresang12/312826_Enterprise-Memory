@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: em-consumer
+  namespace: enterprise-memory
+  labels:
+    app: em-consumer
+    app.kubernetes.io/part-of: enterprise-memory
+spec:
+  replicas: 3   # (3 consumers)
+  selector:
+    matchLabels:
+      app: em-consumer
+  template:
+    metadata:
+      labels:
+        app: em-consumer
+    spec:
+      containers:
+        - name: kafka-consumer
+          image: 787673060237.dkr.ecr.us-east-1.amazonaws.com/reinvention-ai/enterprise-memory:1925531447b48422c732334a36682e7cf85209c4
+          imagePullPolicy: IfNotPresent
+          command:
+            - opentelemetry-instrument
+            - python
+            - -m
+            - src.reinvention_ai_enterprise_memory.services.kafka_consumer_service
+          envFrom:
+            - configMapRef:
+                name: enterprise-memory-config
+            - secretRef:
+                name: enterprise-memory-secrets
+          env:
+            - name: CONSUMER_ID
+              valueFrom:
+                fieldRef:
+                  fieldPath: metadata.name
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              cpu: 500m
+              memory: 1Gi
