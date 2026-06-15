@@ -161,7 +161,7 @@ jobs:
       # ─────────────────────────────────────────────────────────────────────────
       # Whether to deploy to Kubernetes after successful build
       # Controlled via workflow_dispatch input
-      deploy: ${{ inputs.deploy }}
+      deploy: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy || false }}
 
       # Kubernetes namespace where the application will be deployed
       # The namespace could already exist in the cluster, if not include a manifest to create it in the k8s-manifests-path
