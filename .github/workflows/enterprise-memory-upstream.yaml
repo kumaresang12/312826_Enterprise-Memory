@@ -20,7 +20,7 @@
 # 3. Push to ECR
 # 4. Deploy to EKS (on main branch or manual trigger)
 # =============================================================================
-name: cognee-em Build and Deploy  up stream
+name: cognee-em Build and Deploy upstream  
 run-name: cognee-em Build and Deploy | env=${{ github.event.inputs.environment || 'n/a' }} | deploy=${{ github.event.inputs.deploy || 'false' }}
 on:
  # Uncomment this section when you are ready for a full automated build+deploy
