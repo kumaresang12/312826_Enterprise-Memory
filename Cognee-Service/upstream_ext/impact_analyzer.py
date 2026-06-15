@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import inspect
 import logging
+import os
 from collections import deque
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Set, Tuple
@@ -18,6 +19,7 @@ from upstream_ext.code_search_models import (
 
 logger = logging.getLogger(__name__)
 _READ_LOCK = asyncio.Lock()
+_GRAPH_QUERY_LIMIT = max(10000, int(os.getenv("COGNEE_IMPACT_GRAPH_QUERY_LIMIT", "200000")))
 
 _REVERSE_EDGE_TYPES: dict[str, float] = {
     "calls": 1.0,
@@ -28,6 +30,24 @@ _REVERSE_EDGE_TYPES: dict[str, float] = {
     "tests": 0.8,
     "serves": 0.9,
     "reads_config": 0.7,
+}
+
+_EDGE_TYPE_ALIASES: dict[str, str] = {
+    "call": "calls",
+    "called_by": "calls",
+    "extends": "inherits",
+    "inherit": "inherits",
+    "imports_from": "imports",
+    "import": "imports",
+    "reference": "references",
+    "refers_to": "references",
+    "define": "defines",
+    "defined_in": "defines",
+    "test": "tests",
+    "tested_by": "tests",
+    "serve": "serves",
+    "read_config": "reads_config",
+    "reads-config": "reads_config",
 }
 
 
@@ -67,19 +87,24 @@ async def _resolve_seeds(
     graph_view: "_GraphView",
     user: Any,
 ) -> List[str]:
+    logger.info("[IMPACT] resolving seeds dataset=%s target=%s", dataset_name, target)
+
     if target.file and target.symbol:
         candidates = graph_view.find_by_file_and_symbol(target.file, target.symbol)
         if candidates:
+            logger.info("[IMPACT] resolved file+symbol seeds=%d", len(candidates))
             return candidates
 
     if target.file:
         candidates = graph_view.find_by_file(target.file)
         if candidates:
+            logger.info("[IMPACT] resolved file seeds=%d", len(candidates))
             return candidates
 
     if target.symbol:
         candidates = graph_view.find_by_symbol(target.symbol)
         if candidates:
+            logger.info("[IMPACT] resolved symbol seeds=%d", len(candidates))
             return candidates
 
     if target.description:
@@ -87,6 +112,7 @@ async def _resolve_seeds(
             dataset_name, target.description, graph_view, user
         )
         if candidates:
+            logger.info("[IMPACT] resolved description seeds=%d", len(candidates))
             return candidates
 
     logger.warning("[IMPACT] no seeds resolved for dataset=%r target=%s", dataset_name, target)
@@ -145,22 +171,35 @@ def _bfs_reverse(seeds: List[str], depth: int, max_nodes: int, graph_view: "_Gra
     result.paths.update({sid: [sid] for sid in seeds})
 
     edges_emitted: Set[Tuple[str, str, str]] = set()
+    fallback_edges_used = 0
 
     while queue and len(visited) < max_nodes:
         node_id, dist, path = queue.popleft()
         if dist >= depth:
             continue
-        for source_id, edge_type, props in graph_view.incoming_of(node_id):
-            if edge_type not in _REVERSE_EDGE_TYPES:
-                continue
-            key = (source_id, node_id, edge_type)
+        incoming = graph_view.incoming_of(node_id)
+        traversable = [
+            (source_id, edge_type, props)
+            for source_id, edge_type, props in incoming
+            if _is_traversable_edge(edge_type)
+        ]
+        # Some graph adapters persist custom relationship names in edge
+        # properties while exposing generic runtime types. If we see incoming
+        # edges but none match the canonical allow-list, traverse them anyway.
+        if not traversable and incoming:
+            traversable = incoming
+            fallback_edges_used += len(incoming)
+
+        for source_id, edge_type, props in traversable:
+            edge_type_norm = _canonical_edge_type(edge_type, props)
+            key = (source_id, node_id, edge_type_norm)
             if key not in edges_emitted:
                 edges_emitted.add(key)
                 result.edges.append(
                     SubgraphEdge(
                         source=source_id,
                         target=node_id,
-                        type=edge_type,
+                        type=edge_type_norm,
                         ambiguous=bool(props.get("ambiguous")),
                     )
                 )
@@ -199,6 +238,14 @@ def _bfs_reverse(seeds: List[str], depth: int, max_nodes: int, graph_view: "_Gra
     result.impacted_files = sorted(
         file_buckets.values(),
         key=lambda f: (f.min_distance, -f.hit_count, f.file_path),
+    )
+    logger.info(
+        "[IMPACT] traversal complete seeds=%d visited=%d edges=%d impacted_files=%d fallback_edges=%d",
+        len(seeds),
+        len(result.nodes),
+        len(result.edges),
+        len(result.impacted_files),
+        fallback_edges_used,
     )
     return result
 
@@ -240,6 +287,18 @@ class _GraphView:
             nfp = _norm_path(fp)
             if nfp == want or nfp.endswith("/" + want) or want.endswith("/" + nfp):
                 out.extend(ids)
+        if out:
+            return out
+
+        # Fallback: resolve directly from node metadata when ``defines`` edges
+        # are unavailable or represented differently by the graph adapter.
+        for node_id, props in self.nodes.items():
+            fp = props.get("file_path")
+            if not isinstance(fp, str) or not fp.strip():
+                continue
+            nfp = _norm_path(fp)
+            if nfp == want or nfp.endswith("/" + want) or want.endswith("/" + nfp):
+                out.append(node_id)
         return out
 
     def find_by_symbol(self, symbol: str) -> List[str]:
@@ -253,7 +312,21 @@ class _GraphView:
         for name, ids in self.symbols_by_name.items():
             if str(name).strip().lower() == want:
                 out.extend(ids)
-        return out
+        if out:
+            return _dedupe(out)
+
+        # Fallback: allow lookup by terminal token of qualified names
+        # (e.g. pkg.BaseObject, path::Class.method, module#symbol).
+        separators = ("::", ".", "#", "/", "\\")
+        for name, ids in self.symbols_by_name.items():
+            lowered = str(name).strip().lower()
+            token = lowered
+            for sep in separators:
+                if sep in token:
+                    token = token.rsplit(sep, 1)[-1]
+            if token == want:
+                out.extend(ids)
+        return _dedupe(out)
 
     def symbols_in_file_node(self, file_node_id: str) -> List[str]:
         path = self.file_path_by_codefile.get(file_node_id)
@@ -299,11 +372,12 @@ async def _load_graph_view(dataset_name: str, user: Any) -> _GraphView:
             # Same query shape used in the source implementation.
             query = (
                 "MATCH (n) OPTIONAL MATCH (n)-[r]->(m) "
-                "RETURN n, r, m LIMIT 50000"
+                f"RETURN n, r, m LIMIT {_GRAPH_QUERY_LIMIT}"
             )
             rows = await graph_engine.query(query)
 
     view = _GraphView()
+    edge_type_counts: Dict[str, int] = {}
     for row in rows or []:
         n, r, m = _row_parts(row)
         n_id, n_props = _node_parts(n)
@@ -316,6 +390,7 @@ async def _load_graph_view(dataset_name: str, user: Any) -> _GraphView:
             etype, eprops = _edge_parts(r)
             view.edges.append((n_id, m_id, etype, eprops))
             view.incoming.setdefault(m_id, []).append((n_id, etype, eprops))
+            edge_type_counts[etype] = edge_type_counts.get(etype, 0) + 1
             if etype == "defines":
                 file_path = view.nodes.get(n_id, {}).get("file_path")
                 sym_name = view.nodes.get(m_id, {}).get("name")
@@ -326,6 +401,52 @@ async def _load_graph_view(dataset_name: str, user: Any) -> _GraphView:
                         view.by_file_symbol.setdefault((file_path, sym_name), []).append(m_id)
                 if isinstance(sym_name, str):
                     view.symbols_by_name.setdefault(sym_name, []).append(m_id)
+
+    # Fallback symbol indexing from node metadata in case ``defines`` edges are
+    # absent/renamed in the underlying graph engine representation.
+    for node_id, props in view.nodes.items():
+        name = props.get("name")
+        file_path = props.get("file_path")
+        if not isinstance(name, str) or not name.strip():
+            continue
+        lower_name = name.strip().lower()
+        # Skip obvious file-like names (e.g. "Main.java") so symbol lookups
+        # don't seed CodeFile-only nodes.
+        if "." in name and (
+            "/" in name
+            or "\\" in name
+            or name.endswith((".java", ".py", ".ts", ".tsx", ".js", ".jsx"))
+        ):
+            continue
+
+        # Always index symbol-by-name, even when file_path is absent.
+        view.symbols_by_name.setdefault(name.strip(), []).append(node_id)
+
+        if isinstance(file_path, str) and file_path.strip():
+            fp = file_path.strip()
+            view.symbols_by_file.setdefault(fp, []).append(node_id)
+            view.by_file_symbol.setdefault((fp, name.strip()), []).append(node_id)
+
+        # Also index lowercase key once for tolerant exact-map lookups.
+        if lower_name != name.strip():
+            view.symbols_by_name.setdefault(lower_name, []).append(node_id)
+
+    logger.info(
+        "[IMPACT] graph loaded dataset=%s rows=%d nodes=%d edges=%d symbols=%d files=%d limit=%d edge_types=%s",
+        dataset_name,
+        len(rows or []),
+        len(view.nodes),
+        len(view.edges),
+        len(view.symbols_by_name),
+        len(view.symbols_by_file),
+        _GRAPH_QUERY_LIMIT,
+        ",".join(
+            f"{name}:{count}"
+            for name, count in sorted(
+                edge_type_counts.items(), key=lambda item: item[1], reverse=True
+            )[:8]
+        ) or "none",
+    )
     return view
 
 
@@ -379,20 +500,35 @@ def _node_parts(raw: Any) -> tuple[str | None, dict[str, Any]]:
 
 def _edge_parts(raw: Any) -> tuple[str, dict[str, Any]]:
     if isinstance(raw, dict):
-        etype = raw.get("type") or raw.get("relationship") or "related"
         props = raw.get("properties") if isinstance(raw.get("properties"), dict) else raw
-        etype_norm = str(etype).strip().lower().lstrip(":")
+        etype = (
+            raw.get("type")
+            or raw.get("relationship")
+            or props.get("relationship_name")
+            or props.get("relationship")
+            or props.get("relation")
+            or props.get("edge_type")
+            or "related"
+        )
+        etype_norm = _canonical_edge_type(etype, props)
         return etype_norm, dict(props)
     if isinstance(raw, (tuple, list)):
-        etype = raw[2] if len(raw) > 2 else "related"
         props = raw[3] if len(raw) > 3 and isinstance(raw[3], dict) else {}
-        etype_norm = str(etype).strip().lower().lstrip(":")
+        etype = (
+            (raw[2] if len(raw) > 2 else None)
+            or props.get("relationship_name")
+            or props.get("relationship")
+            or props.get("relation")
+            or props.get("edge_type")
+            or "related"
+        )
+        etype_norm = _canonical_edge_type(etype, props)
         return etype_norm, props
     etype = getattr(raw, "type", None) or getattr(raw, "relationship", None) or "related"
     props = getattr(raw, "properties", None)
     if not isinstance(props, dict):
         props = {}
-    etype_norm = str(etype).strip().lower().lstrip(":")
+    etype_norm = _canonical_edge_type(etype, props)
     return etype_norm, props
 
 
@@ -420,3 +556,29 @@ def _norm_path(path: str) -> str:
     while p.startswith("./"):
         p = p[2:]
     return p
+
+
+def _dedupe(values: List[str]) -> List[str]:
+    seen: Set[str] = set()
+    out: List[str] = []
+    for value in values:
+        if value in seen:
+            continue
+        seen.add(value)
+        out.append(value)
+    return out
+
+
+def _canonical_edge_type(edge_type: Any, props: dict[str, Any] | None = None) -> str:
+    raw = str(edge_type or "").strip().lower().lstrip(":")
+    if not raw and props:
+        for key in ("relationship_name", "relationship", "relation", "edge_type"):
+            val = props.get(key)
+            if isinstance(val, str) and val.strip():
+                raw = val.strip().lower().lstrip(":")
+                break
+    return _EDGE_TYPE_ALIASES.get(raw, raw or "related")
+
+
+def _is_traversable_edge(edge_type: str) -> bool:
+    return _canonical_edge_type(edge_type) in _REVERSE_EDGE_TYPES
