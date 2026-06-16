@@ -48,7 +48,7 @@ data:
   KAFKA_ENABLED: 'true'
   KAFKA_BROKERS: 'kafka-cluster-kafka-brokers.kafka.svc.cluster.local:9092'
   KAFKA_TOPIC_INGESTION: 'document.ingestion.events'
-  KAFKA_TOPIC_DLQ: 'document.ingestion.dlq'
+  KAFKA_TOPIC_DLQ: 'memory.dlq'
   KAFKA_CONSUMER_GROUP: 'enterprise-memory-ingestion-group'
   KAFKA_POLL_TIMEOUT_MS: '1000'
   KAFKA_SESSION_TIMEOUT_MS: '45000'

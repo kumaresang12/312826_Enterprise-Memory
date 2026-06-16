@@ -305,7 +305,7 @@ services:
       KAFKA_ENABLED: 'true'
       KAFKA_BROKERS: kafka:9092
       KAFKA_TOPIC_INGESTION: document.ingestion.events
-      KAFKA_TOPIC_DLQ: document.ingestion.dlq
+      KAFKA_TOPIC_DLQ: memory.dlq
       KAFKA_TOPIC_EM_EVENTS: memory
       # Stabilize watchfiles behavior on mounted volumes (especially on Windows)
       WATCHFILES_FORCE_POLLING: 'true'
@@ -402,7 +402,7 @@ services:
       KAFKA_BROKERS: kafka:9092
       KAFKA_CONSUMER_GROUP: enterprise-memory-ingestion-group
       KAFKA_TOPIC_INGESTION: document.ingestion.events
-      KAFKA_TOPIC_DLQ: document.ingestion.dlq
+      KAFKA_TOPIC_DLQ: memory.dlq
       # Consumer Identification
       CONSUMER_ID: consumer-1
       # OpenTelemetry

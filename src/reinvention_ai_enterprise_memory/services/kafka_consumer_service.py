@@ -69,7 +69,7 @@ class KafkaConsumerService:
         self.consumer_id = os.getenv("CONSUMER_ID", f"consumer-{os.getpid()}")
         self.brokers = os.getenv("KAFKA_BROKERS", "localhost:9092").split(",")
         self.topic = os.getenv("KAFKA_TOPIC_INGESTION", "document.ingestion.events")
-        self.dlq_topic = os.getenv("KAFKA_TOPIC_DLQ", "document.ingestion.dlq")
+        self.dlq_topic = os.getenv("KAFKA_TOPIC_DLQ", "memory.dlq")
         self.consumer_group = os.getenv("KAFKA_CONSUMER_GROUP", "enterprise-memory-ingestion-group")
         self.max_poll_records = int(os.getenv("KAFKA_MAX_POLL_RECORDS", "5"))
         self.session_timeout_ms = int(os.getenv("KAFKA_SESSION_TIMEOUT_MS", "30000"))

@@ -53,7 +53,7 @@ class KafkaEventProducer:
         self.kafka_enabled = os.getenv("KAFKA_ENABLED", "false").lower() == "true"
         self.brokers = os.getenv("KAFKA_BROKERS", "localhost:9092").split(",")
         self.topic = os.getenv("KAFKA_TOPIC_INGESTION", "document.ingestion.events")
-        self.dlq_topic = os.getenv("KAFKA_TOPIC_DLQ", "document.ingestion.dlq")
+        self.dlq_topic = os.getenv("KAFKA_TOPIC_DLQ", "memory.dlq")
         self.max_retries = 3
         self.retry_delay = 1.0  # seconds
 
