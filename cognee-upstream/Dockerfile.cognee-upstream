@@ -12,6 +12,7 @@ RUN python -m pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir \
     cognee[docling] \
     onnxruntime \
+    'pymilvus>=2.5.0,<3' \
     asyncpg \
     python-dotenv \
     pandas \

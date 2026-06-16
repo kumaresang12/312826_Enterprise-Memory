@@ -56,6 +56,7 @@ from __future__ import annotations
 import os
 import runpy
 import sys
+import threading
 from pathlib import Path
 from typing import Any
 
@@ -716,6 +717,247 @@ def _apply_sqlite_concurrency_patch() -> None:
     )
 
 
+def _apply_duckdb_json_extension_patch() -> None:
+    """Ensure DuckDB's ``json`` extension is available for every connection.
+
+    Why this is needed
+    ------------------
+    In some upstream environments, cognee executes DuckDB SQL that uses JSON
+    functions before the extension is loaded. DuckDB then raises:
+
+        Binder exception: Extension: json is an official extension and has not
+        been installed.
+
+    This commonly surfaces as ``POST /api/v1/add`` -> 500.
+
+    Patch behaviour
+    ---------------
+    Wrap ``duckdb.connect`` so each new connection tries ``LOAD json`` first
+    (fast path), then best-effort ``INSTALL json`` + ``LOAD json`` once if
+    needed. We intentionally keep this non-fatal: if an environment is fully
+    offline and cannot install extensions, startup still proceeds and logs a
+    clear warning.
+    """
+    try:
+        import duckdb  # type: ignore[import-not-found]
+    except ImportError:
+        print(
+            "[run_upstream_cognee] duckdb not importable — skipping DuckDB "
+            "json extension patch",
+            file=sys.stderr,
+        )
+        return
+
+    if getattr(duckdb.connect, "_duckdb_json_patched", False):
+        return
+
+    _original_connect = duckdb.connect
+    _install_lock = threading.Lock()
+    _install_attempted = False
+
+    def _ensure_json(conn: Any) -> None:
+        nonlocal _install_attempted
+
+        try:
+            conn.execute("LOAD json")
+            return
+        except Exception:
+            pass
+
+        with _install_lock:
+            if not _install_attempted:
+                _install_attempted = True
+                for stmt in ("INSTALL json", "INSTALL json FROM core"):
+                    try:
+                        conn.execute(stmt)
+                        break
+                    except Exception:
+                        continue
+
+        last_exc: Exception | None = None
+        for stmt in ("LOAD json", "LOAD json FROM core"):
+            try:
+                conn.execute(stmt)
+                return
+            except Exception as exc:
+                last_exc = exc
+
+        if last_exc is not None:
+            raise last_exc
+
+    def _patched_connect(*args: Any, **kwargs: Any) -> Any:
+        conn = _original_connect(*args, **kwargs)
+        try:
+            _ensure_json(conn)
+        except Exception as exc:
+            print(
+                "[run_upstream_cognee] WARNING: could not install/load DuckDB "
+                f"json extension on this connection ({exc}).",
+                file=sys.stderr,
+            )
+        return conn
+
+    _patched_connect._duckdb_json_patched = True  # type: ignore[attr-defined]
+    duckdb.connect = _patched_connect
+    print(
+        "[run_upstream_cognee] installed DuckDB json extension patch "
+        "(auto LOAD/INSTALL on connect)"
+    )
+
+
+def _apply_kuzu_json_extension_patch() -> None:
+    """Install Kuzu JSON extension on-demand when LOAD fails in subprocess mode.
+
+    Why this is needed
+    ------------------
+    Cognee's graph path initializes Ladybug/Kuzu and calls
+    ``conn.load_extension("JSON")``. In fresh environments this can fail with:
+
+        Binder exception: Extension: json ... has not been installed.
+
+    We patch the client-side proxy ``load_extension`` to attempt an install via
+    ``execute(...)`` and then retry ``load_extension`` once.
+    """
+    try:
+        from cognee.infrastructure.databases.graph.kuzu.subprocess import proxy as _proxy  # type: ignore[import-not-found]
+    except ImportError:
+        print(
+            "[run_upstream_cognee] kuzu subprocess proxy not importable — "
+            "skipping Kuzu json extension patch",
+            file=sys.stderr,
+        )
+        return
+
+    patched_classes: list[str] = []
+
+    for attr_name, attr_value in vars(_proxy).items():
+        if not isinstance(attr_value, type):
+            continue
+        if not hasattr(attr_value, "load_extension"):
+            continue
+
+        load_fn = getattr(attr_value, "load_extension")
+        if not callable(load_fn):
+            continue
+        if getattr(load_fn, "_kuzu_json_patched", False):
+            patched_classes.append(attr_name)
+            continue
+
+        _original_load_extension = load_fn
+
+        def _patched_load_extension(self: Any, name: str, _orig: Any = _original_load_extension) -> Any:
+            try:
+                return _orig(self, name)
+            except Exception as exc:
+                msg = str(exc).lower()
+                target = str(name).strip().lower()
+                if target != "json" or "not been installed" not in msg:
+                    raise
+
+                install_errors: list[str] = []
+                install_statements = (
+                    "install json;",
+                    "install extension json;",
+                    "INSTALL json;",
+                    "INSTALL EXTENSION JSON;",
+                )
+
+                def _try_exec_sql(stmt: str) -> bool:
+                    # 1) Direct connection methods if exposed by this proxy object.
+                    for method_name in ("execute", "query", "run", "sql"):
+                        method = getattr(self, method_name, None)
+                        if callable(method):
+                            try:
+                                method(stmt)
+                                return True
+                            except Exception as method_exc:
+                                install_errors.append(
+                                    f"{method_name}({stmt}) -> {method_exc}"
+                                )
+
+                    # 2) Raw session call (matches the existing load_extension path).
+                    session = getattr(self, "_session", None)
+                    handle_id = getattr(self, "handle_id", None)
+                    request_cls = getattr(_proxy, "Request", None)
+                    if session is None or request_cls is None:
+                        return False
+
+                    op_names = (
+                        "OP_EXECUTE",
+                        "OP_EXECUTE_STATEMENT",
+                        "OP_QUERY",
+                        "OP_EXECUTE_QUERY",
+                        "OP_RUN",
+                    )
+                    op_values = [getattr(_proxy, op_name) for op_name in op_names if hasattr(_proxy, op_name)]
+
+                    arg_shapes = (
+                        (stmt,),
+                        (stmt, None),
+                        (stmt, []),
+                        (stmt, {}, None),
+                    )
+                    for op in op_values:
+                        for args_shape in arg_shapes:
+                            try:
+                                req = request_cls(op=op, handle_id=handle_id, args=args_shape)
+                                session.call(req)
+                                return True
+                            except Exception as call_exc:
+                                install_errors.append(
+                                    f"session.call(op={op}, args={args_shape}) -> {call_exc}"
+                                )
+                    return False
+
+                executed = False
+                for stmt in install_statements:
+                    if _try_exec_sql(stmt):
+                        executed = True
+                        break
+
+                if not executed:
+                    print(
+                        "[run_upstream_cognee] WARNING: Kuzu JSON install attempts failed: "
+                        + " | ".join(install_errors),
+                        file=sys.stderr,
+                    )
+                    # Fail-open for constrained environments where extension
+                    # download is blocked/unavailable. This keeps ingestion
+                    # paths alive; graph features that strictly require JSON
+                    # extension may still degrade later, but we avoid a hard
+                    # 500 at add-time.
+                    return None
+
+                try:
+                    return _orig(self, name)
+                except Exception as retry_exc:
+                    if "not been installed" in str(retry_exc).lower():
+                        print(
+                            "[run_upstream_cognee] WARNING: Kuzu JSON extension still "
+                            "unavailable after install attempt; continuing without it.",
+                            file=sys.stderr,
+                        )
+                        return None
+                    raise
+
+        _patched_load_extension._kuzu_json_patched = True  # type: ignore[attr-defined]
+        setattr(attr_value, "load_extension", _patched_load_extension)
+        patched_classes.append(attr_name)
+
+    if not patched_classes:
+        print(
+            "[run_upstream_cognee] no Kuzu proxy classes with load_extension found; "
+            "Kuzu json extension patch not applied",
+            file=sys.stderr,
+        )
+        return
+
+    print(
+        "[run_upstream_cognee] installed Kuzu json extension patch on classes: "
+        + ", ".join(patched_classes)
+    )
+
+
 def _apply_litellm_dimensions_patch() -> None:
     """Wrap ``litellm.aembedding`` to drop the unsupported ``dimensions`` kwarg.
 
@@ -1242,6 +1484,105 @@ def _mount_code_wrapper_endpoints(app: Any) -> None:
     )
 
 
+def _apply_milvus_vector_adapter_patch() -> None:
+    """Register the vendored Milvus adapter when VECTOR_DB_PROVIDER=milvus."""
+    if os.getenv("VECTOR_DB_PROVIDER", "").strip().lower() != "milvus":
+        return
+
+    try:
+        from cognee.infrastructure.databases.vector.use_vector_adapter import (
+            use_vector_adapter,
+        )
+    except ImportError as exc:
+        print(
+            "[run_upstream_cognee] could not import cognee use_vector_adapter "
+            f"({exc}); cannot register Milvus adapter.",
+            file=sys.stderr,
+        )
+        return
+
+    transport = os.getenv("MILVUS_TRANSPORT", "grpc").strip().lower()
+
+    if transport == "rest":
+        try:
+            from upstream_ext.milvus_rest_adapter import MilvusRestAdapter as _Adapter
+        except ImportError as exc:
+            print(
+                "[run_upstream_cognee] MILVUS_TRANSPORT=rest but REST adapter "
+                f"could not be imported ({exc}).",
+                file=sys.stderr,
+            )
+            return
+        adapter_path = "upstream_ext.milvus_rest_adapter.MilvusRestAdapter"
+    else:
+        try:
+            from upstream_ext.milvus_adapter import MilvusAdapter as _Adapter
+        except ImportError as exc:
+            print(
+                "[run_upstream_cognee] VECTOR_DB_PROVIDER=milvus (grpc) but "
+                f"Milvus adapter could not be imported ({exc}). Install "
+                "pymilvus in the upstream image.",
+                file=sys.stderr,
+            )
+            return
+        adapter_path = "upstream_ext.milvus_adapter.MilvusAdapter"
+
+    use_vector_adapter("milvus", _Adapter)
+    print(
+        "[run_upstream_cognee] registered Milvus vector adapter "
+        f"(MILVUS_TRANSPORT={transport} -> {adapter_path})"
+    )
+
+
+def _apply_milvus_dataset_database_handler_patch() -> None:
+    """Register Milvus dataset handler for backend access control."""
+    if os.getenv("VECTOR_DB_PROVIDER", "").strip().lower() != "milvus":
+        return
+
+    try:
+        from cognee.infrastructure.databases.dataset_database_handler import (
+            use_dataset_database_handler,
+        )
+    except ImportError as exc:
+        print(
+            "[run_upstream_cognee] could not import dataset handler registry "
+            f"({exc}); cannot register Milvus dataset handler.",
+            file=sys.stderr,
+        )
+        return
+
+    try:
+        from upstream_ext.milvus_dataset_database_handler import (
+            MilvusDatasetDatabaseHandler,
+        )
+    except ImportError as exc:
+        print(
+            "[run_upstream_cognee] could not import MilvusDatasetDatabaseHandler "
+            f"({exc}); cannot enable Milvus access control.",
+            file=sys.stderr,
+        )
+        return
+
+    use_dataset_database_handler("milvus", MilvusDatasetDatabaseHandler, "milvus")
+
+    try:
+        import cognee.context_global_variables as _cgv
+
+        if "milvus" not in _cgv.VECTOR_DBS_WITH_MULTI_USER_SUPPORT:
+            _cgv.VECTOR_DBS_WITH_MULTI_USER_SUPPORT.append("milvus")
+    except Exception as exc:  # noqa: BLE001
+        print(
+            "[run_upstream_cognee] registered Milvus handler but could not add "
+            f"'milvus' to VECTOR_DBS_WITH_MULTI_USER_SUPPORT ({exc}).",
+            file=sys.stderr,
+        )
+
+    print(
+        "[run_upstream_cognee] registered Milvus dataset-database handler "
+        "(set VECTOR_DATASET_DATABASE_HANDLER=milvus for per-dataset routing)"
+    )
+
+
 def main() -> None:
     # Order matters: .env first → os.environ correct → storage paths
     # resolve to the configured locations, not the defaults. Alembic
@@ -1255,9 +1596,13 @@ def main() -> None:
     _apply_lifespan_tracing_patch()
     _apply_alembic_acl_migration_patch()
     _apply_sqlite_concurrency_patch()
+    _apply_duckdb_json_extension_patch()
+    _apply_kuzu_json_extension_patch()
     _apply_litellm_dimensions_patch()
     # Must run AFTER the dimensions-strip patch so it chains on top of it.
     _apply_cohere_embedding_truncation_patch()
+    _apply_milvus_vector_adapter_patch()
+    _apply_milvus_dataset_database_handler_patch()
 
     # Uvicorn 0.47.0 on Python 3.14.3 has a confirmed-broken ASGI
     # lifespan handler — the lifespan reaches ``yield`` (verified by

@@ -87,3 +87,7 @@ coverage.xml
 *.cover
 cognee-upstream/.env.docker
 Cognee-Enterprise-Memory/.env.docker
+Cognee-Enterprise-Memory/tests/
+Cognee-Service/.env.docker
+cognee-upstream/data/
+cognee-upstream/system/
