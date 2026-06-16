@@ -92,6 +92,3 @@ htmlcov/
 .coverage.*
 coverage.xml
 *.cover
-
-# Local scratch / throwaway outputs (never committed)
-scratch/
