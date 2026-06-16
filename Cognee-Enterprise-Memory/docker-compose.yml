@@ -23,14 +23,18 @@ services:
   # Cognee Enterprise Memory service
   enterprise-memory:
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: ..
+      dockerfile: Cognee-Enterprise-Memory/Dockerfile
     container_name: cognee-enterprise-memory
+    env_file:
+      - ./.env
     environment:
       PYTHONUNBUFFERED: 1
       EM_HOST: 0.0.0.0
       EM_PORT: 8095
       EM_LOG_LEVEL: INFO
+      EM_AUTH_SHIM_ENABLED: "true"
+      EM_AUTH_SHIM_EXEMPT_PATHS: "/,/health,/docs,/docs/oauth2-redirect,/openapi.json,/redoc,/static"
       EM_MEMORY_BACKEND: cognee
       EM_DB_SCHEMA: em
       EM_DB_POOL_MAX: 20
@@ -52,6 +56,8 @@ services:
       COGNEE_UPSTREAM_AUTH_EMAIL: enterprise_memory@cognee.example.com
       COGNEE_UPSTREAM_AUTH_PASSWORD: enterprise_memory_password_change_me
       COGNEE_UPSTREAM_TOKEN: ""
+
+      # Auth shim JWT/policy settings are loaded from .env
 
       # Rate limiting
       EM_RATE_LIMIT_ENABLED: "true"

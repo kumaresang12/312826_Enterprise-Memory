@@ -27,11 +27,15 @@ import logging
 from dataclasses import dataclass, field
 from typing import Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field, SecretStr, field_validator
 
 from .. import store
 from ..config import settings
+from ..notifications import (
+    notification_context_from_headers,
+    publish_status_notification,
+)
 from ..upstream import UpstreamError, get_upstream
 
 logger = logging.getLogger(__name__)
@@ -62,9 +66,11 @@ class _RepoJob:
     """In-memory progress for a single repo ingest."""
 
     job_id: str
+    collection_id: str
     dataset_name: str
     source: str | None
     knowledge_id: str | None = None  # git_repo em_knowledge row this job belongs to
+    notify_context: dict[str, str] = field(default_factory=dict)
     status: str = "queued"           # queued|running|success|failed
     message: str = ""
     error: str | None = None
@@ -273,11 +279,28 @@ async def _run_ingest(job: "_RepoJob", req: RepoIngestRequest) -> None:
                     job.dataset_name, "failed",
                     error=str(exc)[:1000], finished=True,
                 )
+                await publish_status_notification(
+                    workflow="cognify",
+                    collection_id=job.collection_id,
+                    collection_name=job.dataset_name,
+                    status="failed",
+                    error=str(exc),
+                    counts=job.counts(),
+                    context=job.notify_context,
+                )
             else:
                 job.cognify_status = "success"
                 job.cognify_message = "cognify complete"
                 await store.set_cognify_status(
                     job.dataset_name, "succeeded", finished=True
+                )
+                await publish_status_notification(
+                    workflow="cognify",
+                    collection_id=job.collection_id,
+                    collection_name=job.dataset_name,
+                    status="succeeded",
+                    counts=job.counts(),
+                    context=job.notify_context,
                 )
 
         job.status = "success"
@@ -310,7 +333,7 @@ async def _run_ingest(job: "_RepoJob", req: RepoIngestRequest) -> None:
 # ── Repo ingestion ────────────────────────────────────────────────────
 @router.post("/collections/{collection_id}/repos", status_code=202)
 async def ingest_repo(
-    collection_id: str, payload: RepoIngestRequest
+    collection_id: str, payload: RepoIngestRequest, request: Request
 ) -> dict[str, Any]:
     """Start a repo ingest into the collection's dataset.
 
@@ -333,7 +356,13 @@ async def ingest_repo(
 
     job_id = secrets_token()
     source = payload.github_url or payload.local_path
-    job = _RepoJob(job_id=job_id, dataset_name=name, source=source)
+    job = _RepoJob(
+        job_id=job_id,
+        collection_id=collection_id,
+        dataset_name=name,
+        source=source,
+        notify_context=notification_context_from_headers(request.headers),
+    )
     _JOBS[job_id] = job
 
     # Record the repository as a git_repo knowledge source (the repo inputs that

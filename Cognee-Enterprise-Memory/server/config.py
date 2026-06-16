@@ -31,6 +31,10 @@ def _csv(name: str, default: tuple[str, ...]) -> tuple[str, ...]:
     return parts or default
 
 
+def _bool(name: str, default: bool) -> bool:
+    return os.getenv(name, str(default)).strip().lower() == "true"
+
+
 @dataclass(frozen=True)
 class Settings:
     # This service
@@ -38,9 +42,20 @@ class Settings:
     port: int = _int("EM_PORT", 8095)
     log_level: str = os.getenv("EM_LOG_LEVEL", "INFO")
 
-    # API auth (disabled by default for backward compatibility)
-    auth_enabled: bool = os.getenv("EM_AUTH_ENABLED", "false").lower() == "true"
-    auth_token: str = os.getenv("EM_AUTH_TOKEN", "")
+    # Request auth shim (shared package under src/reinvention_ai_auth_shim)
+    auth_shim_enabled: bool = _bool("EM_AUTH_SHIM_ENABLED", True)
+    auth_shim_exempt_paths: tuple[str, ...] = _csv(
+        "EM_AUTH_SHIM_EXEMPT_PATHS",
+        (
+            "/",
+            "/health",
+            "/docs",
+            "/docs/oauth2-redirect",
+            "/openapi.json",
+            "/redoc",
+            "/static",
+        ),
+    )
 
     # Pluggable memory backend — see server/backends/__init__.py registry
     memory_backend: str = os.getenv("EM_MEMORY_BACKEND", "cognee")
@@ -126,6 +141,17 @@ class Settings:
     rate_limit_per_minute: int = _int("EM_RATE_LIMIT_PER_MINUTE", 120)
     rate_limit_max_concurrent: int = _int("EM_RATE_LIMIT_MAX_CONCURRENT", 32)
     rate_limit_retry_after_seconds: int = _int("EM_RATE_LIMIT_RETRY_AFTER_SECONDS", 30)
+
+    # Completion notifications (codify/cognify terminal states).
+    notifications_enabled: bool = _bool("EM_NOTIFICATIONS_ENABLED", True)
+    notification_publish_url: str = os.getenv(
+        "EM_NOTIFICATION_PUBLISH_URL",
+        "https://dev01.riai-le.accenture.com/riai/notification-service/api/v1/notifications/publish",
+    )
+    notification_timeout_seconds: int = _int("EM_NOTIFICATION_TIMEOUT_SECONDS", 10)
+    notification_source_product: str = os.getenv("EM_NOTIFICATION_SOURCE_PRODUCT", "tools")
+    notification_org_id: str = os.getenv("EM_NOTIFICATION_ORG_ID", os.getenv("KEYCLOAK_REALM", "riai-sec"))
+    notification_org_name: str = os.getenv("EM_NOTIFICATION_ORG_NAME", "riai-sec")
 
     # ── Code-repo ingestion (server/code/) ──────────────────────────
     # Pure-Python clone + walk + tree-sitter parse, then proxied to the

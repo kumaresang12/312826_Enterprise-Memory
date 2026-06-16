@@ -124,6 +124,39 @@
       margin-right: 8px;
     }
     #theme-toggle:hover { border-color: var(--accent); color: var(--accent); }
+    #api-auth-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-right: 8px;
+    }
+    #api-auth-token {
+      width: 200px;
+      height: 32px;
+      padding: 0 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      font-size: 12px;
+    }
+    #api-auth-token::placeholder { color: var(--muted-2); }
+    #api-auth-save,
+    #api-auth-clear {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+      font-size: 12px;
+    }
+    #api-auth-save:hover,
+    #api-auth-clear:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
     #upstream-status {
       font-size: 11px;
       color: var(--muted);
@@ -1208,6 +1241,11 @@
     <div class="tab" data-view="search">🔎 Search</div>
     <div class="tab" data-view="traces">🔍 Traces</div>
     <div class="spacer"></div>
+    <div id="api-auth-controls">
+      <input id="api-auth-token" type="password" placeholder="API auth token" autocomplete="off" />
+      <button id="api-auth-save" type="button" title="Save token for API requests">Save Token</button>
+      <button id="api-auth-clear" type="button" title="Remove saved token">Clear</button>
+    </div>
     <button id="theme-toggle" title="Toggle dark / light theme">🌙</button>
     <span id="upstream-status"><span class="dot"></span><span class="text">checking…</span></span>
   </div>
@@ -2053,6 +2091,7 @@
 // ═══════════════════════════════════════════════════════════════════
 const API = window.location.origin;
 const $ = (id) => document.getElementById(id);
+const AUTH_TOKEN_STORAGE_KEY = "em-api-auth-token";
 
 function escapeHtml(s) {
   return String(s ?? "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -2076,8 +2115,46 @@ function toast(msg, kind = "info") {
   clearTimeout(toast._t);
   toast._t = setTimeout(() => { el.className = ""; }, 3500);
 }
+function getAuthToken() {
+  return (localStorage.getItem(AUTH_TOKEN_STORAGE_KEY) || "").trim();
+}
+function setAuthToken(token) {
+  if (token) localStorage.setItem(AUTH_TOKEN_STORAGE_KEY, token);
+  else localStorage.removeItem(AUTH_TOKEN_STORAGE_KEY);
+}
+
+function initAuthTokenControls() {
+  const input = $("api-auth-token");
+  const saveBtn = $("api-auth-save");
+  const clearBtn = $("api-auth-clear");
+  if (!input || !saveBtn || !clearBtn) return;
+
+  input.value = getAuthToken();
+
+  const save = () => {
+    const token = (input.value || "").trim();
+    setAuthToken(token);
+    toast(token ? "API token saved" : "API token removed", "info");
+  };
+
+  saveBtn.addEventListener("click", save);
+  clearBtn.addEventListener("click", () => {
+    input.value = "";
+    setAuthToken("");
+    toast("API token cleared", "info");
+  });
+  input.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter") save();
+  });
+}
+
 async function api(path, opts = {}) {
-  const res = await fetch(API + path, opts);
+  const headers = new Headers(opts.headers || {});
+  const token = getAuthToken();
+  if (token && !headers.has("Authorization")) {
+    headers.set("Authorization", `Bearer ${token}`);
+  }
+  const res = await fetch(API + path, { ...opts, headers });
   if (!res.ok) {
     const text = await res.text().catch(() => "");
     let detail = text;
@@ -2087,6 +2164,8 @@ async function api(path, opts = {}) {
   const ct = res.headers.get("content-type") || "";
   return ct.includes("application/json") ? res.json() : res.text();
 }
+
+initAuthTokenControls();
 
 // ═══════════════════════════════════════════════════════════════════
 // THEME (dark / light)
@@ -2820,23 +2899,23 @@ function selectCollection(id) {
   // in the detail view here anymore.
 
   // Resume polling if this collection had a cognify in flight
-  if (c.cognify_status === "running") {
-    $("btn-cognify").disabled = true;
-    $("action-status").textContent = "Cognify already running for this collection — polling…";
-    pollCognify(c.id);
-  } else if (c.cognify_status === "succeeded") {
-    $("action-status").textContent = "Knowledge graph ready.";
-    // Fetch latest stats so the user sees docs/chunks/entities without re-cognifying.
-    api(`/api/v1/collections/${encodeURIComponent(c.id)}/cognify/status`)
-      .then(s => {
-        const st = s.stats || {};
-        $("action-status").textContent =
-          `Knowledge graph ready — ${st.documents ?? 0} docs · ${st.chunks ?? 0} chunks · ${st.entities ?? 0} entities · ${st.edges ?? 0} edges.`;
-      })
-      .catch(() => { /* leave the generic message */ });
-  } else if (c.cognify_status === "failed") {
-    $("action-status").textContent = "Previous cognify failed: " + (c.cognify_error || "unknown");
-  }
+  // if (c.cognify_status === "running") {
+  //   $("btn-cognify").disabled = true;
+  //   $("action-status").textContent = "Cognify already running for this collection — polling…";
+  //   pollCognify(c.id);
+  // } else if (c.cognify_status === "succeeded") {
+  //   $("action-status").textContent = "Knowledge graph ready.";
+  //   // Fetch latest stats so the user sees docs/chunks/entities without re-cognifying.
+  //   api(`/api/v1/collections/${encodeURIComponent(c.id)}/cognify/status`)
+  //     .then(s => {
+  //       const st = s.stats || {};
+  //       $("action-status").textContent =
+  //         `Knowledge graph ready — ${st.documents ?? 0} docs · ${st.chunks ?? 0} chunks · ${st.entities ?? 0} entities · ${st.edges ?? 0} edges.`;
+  //     })
+  //     .catch(() => { /* leave the generic message */ });
+  // } else if (c.cognify_status === "failed") {
+  //   $("action-status").textContent = "Previous cognify failed: " + (c.cognify_error || "unknown");
+  // }
   loadUploads(c.id);
 }
 
@@ -4190,8 +4269,7 @@ let _trTimer = null;
 
 async function refreshTraces() {
   try {
-    const r = await fetch("/api/v1/_traces?limit=200");
-    const data = await r.json();
+    const data = await api("/api/v1/_traces?limit=200");
     _trCache = data.items || [];
     renderTraces();
   } catch (e) {
@@ -4261,7 +4339,7 @@ function renderTraceDetail() {
 $("tr-refresh").addEventListener("click", refreshTraces);
 $("tr-clear").addEventListener("click", async () => {
   if (!confirm("Clear all in-memory traces?")) return;
-  await fetch("/api/v1/_traces", { method: "DELETE" });
+  await api("/api/v1/_traces", { method: "DELETE" });
   _trSelected = null;
   refreshTraces();
 });

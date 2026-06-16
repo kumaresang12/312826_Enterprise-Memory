@@ -11,11 +11,15 @@ import logging
 import re
 from typing import Any, Literal
 
-from fastapi import APIRouter, BackgroundTasks, File, Form, HTTPException, Query, UploadFile
+from fastapi import APIRouter, BackgroundTasks, File, Form, HTTPException, Query, Request, UploadFile
 from pydantic import BaseModel, Field, field_validator
 
 from .. import store
 from ..crypto import SecretEncryptionError
+from ..notifications import (
+    notification_context_from_headers,
+    publish_status_notification,
+)
 from ..upstream import UpstreamError, get_upstream
 
 logger = logging.getLogger(__name__)
@@ -713,6 +717,7 @@ async def update_knowledge_metadata(
 @router.post("/collections/{collection_id}/cognify", status_code=202)
 async def cognify_collection(
     collection_id: str,
+    request: Request,
     background: BackgroundTasks,
 ) -> dict[str, Any]:
     """Kick off a knowledge-graph build in the background.
@@ -729,6 +734,7 @@ async def cognify_collection(
         )
 
     await store.set_cognify_status(name, "running", error=None, started=True)
+    notify_ctx = notification_context_from_headers(request.headers)
 
     async def _run(n: str) -> None:
         try:
@@ -742,10 +748,25 @@ async def cognify_collection(
                 except Exception as iexc:  # noqa: BLE001
                     logger.warning("background improve %s failed (non-fatal): %s", n, iexc)
             await store.set_cognify_status(n, "succeeded", error=None, finished=True)
+            await publish_status_notification(
+                workflow="cognify",
+                collection_id=collection_id,
+                collection_name=n,
+                status="succeeded",
+                context=notify_ctx,
+            )
         except Exception as exc:  # noqa: BLE001
             logger.warning("background cognify %s failed: %s", n, exc)
             await store.set_cognify_status(
                 n, "failed", error=f"{type(exc).__name__}: {exc}"[:500], finished=True,
+            )
+            await publish_status_notification(
+                workflow="cognify",
+                collection_id=collection_id,
+                collection_name=n,
+                status="failed",
+                error=str(exc),
+                context=notify_ctx,
             )
 
     background.add_task(_run, name)

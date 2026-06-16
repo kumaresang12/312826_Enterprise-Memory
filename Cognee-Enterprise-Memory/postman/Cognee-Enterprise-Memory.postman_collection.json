@@ -2,11 +2,23 @@
   "info": {
     "name": "Cognee Enterprise Memory",
     "_postman_id": "c5e7a0d1-em-001-collection",
-    "description": "All HTTP endpoints exposed by the Cognee Enterprise Memory service (FastAPI). Set the `baseUrl` and `collectionId` variables before running. Test scripts on POST endpoints auto-capture IDs into collection variables.",
+    "description": "All HTTP endpoints exposed by the Cognee Enterprise Memory service (FastAPI). This collection is Auth Shim aware: set baseUrl and accessToken before running protected endpoints. Use the Auth Shim folder to verify 401 (no token) and 200 (with bearer token). Test scripts on POST endpoints auto-capture IDs into collection variables.",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "var _noop = true;"
+        ]
+      }
+    }
+  ],
   "variable": [
     { "key": "baseUrl",       "value": "http://localhost:8095",      "type": "string" },
+    { "key": "accessToken",   "value": "",                            "type": "string" },
     { "key": "collectionId",  "value": "EM-DS-000001",               "type": "string" },
     { "key": "collectionName","value": "demo_collection",            "type": "string" },
     { "key": "knowledgeId",   "value": "EM-KN-000001",               "type": "string" },
@@ -15,11 +27,45 @@
   ],
   "item": [
     {
+      "name": "Auth Shim",
+      "description": "Quick checks for auth-shim behavior. Ensure EM_AUTH_SHIM_ENABLED=true in service env.",
+      "item": [
+        {
+          "name": "GET /api/v1/collections — No token (expects 401)",
+          "request": {
+            "auth": { "type": "noauth" },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections"]
+            },
+            "description": "Validation request for Auth Shim. With no Authorization header, protected endpoint should return 401 and detail='Missing Bearer token'."
+          }
+        },
+        {
+          "name": "GET /api/v1/collections — Bearer token (expects 200)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/collections",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "collections"]
+            },
+            "description": "Validation request for Auth Shim using collection-level bearer auth. Set accessToken to a valid JWT before running."
+          }
+        }
+      ]
+    },
+    {
       "name": "Health",
       "item": [
         {
           "name": "GET /health",
           "request": {
+            "auth": { "type": "noauth" },
             "method": "GET",
             "header": [],
             "url": { "raw": "{{baseUrl}}/health", "host": ["{{baseUrl}}"], "path": ["health"] },
@@ -29,6 +75,7 @@
         {
           "name": "GET / (UI)",
           "request": {
+            "auth": { "type": "noauth" },
             "method": "GET",
             "header": [],
             "url": { "raw": "{{baseUrl}}/", "host": ["{{baseUrl}}"], "path": [""] },

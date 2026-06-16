@@ -39,6 +39,7 @@ class BearerAuthMiddleware(BaseHTTPMiddleware):
             )
 
         auth = request.headers.get("authorization", "")
+        LoggerAdapter(logger, {"path": path}).info("Auth check for request", auth=auth)
         if not auth.startswith("Bearer "):
             return JSONResponse(status_code=401, content={"detail": "Missing Bearer token."})
         token = auth.removeprefix("Bearer ").strip()

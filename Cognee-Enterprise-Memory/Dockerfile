@@ -10,9 +10,11 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 # Copy requirements and pre-install dependencies
-COPY requirements.txt .
+COPY Cognee-Enterprise-Memory/requirements.txt ./requirements.txt
+# COPY event-library /tmp/event-library
 RUN pip install --no-cache-dir --upgrade pip && \
     pip install --no-cache-dir -r requirements.txt && \
+    # pip install --no-cache-dir /tmp/event-library && \
     pip install --no-cache-dir "GitPython>=3.1,<4.0" && \
     python -c "import git; print('GitPython available:', git.__version__)"
 
@@ -33,7 +35,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --from=builder /usr/local /usr/local
 
 # Copy application code
-COPY . /app/
+COPY Cognee-Enterprise-Memory/ /app/
+COPY src/reinvention_ai_auth_shim /app/src/reinvention_ai_auth_shim
+#COPY src/reinvention_ai_enterprise_memory /app/src/reinvention_ai_enterprise_memory
 
 # Create non-root user for security
 RUN useradd -m -u 1000 appuser && chown -R appuser:appuser /app

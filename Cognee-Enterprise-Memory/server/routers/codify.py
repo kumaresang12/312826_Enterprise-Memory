@@ -30,12 +30,16 @@ import secrets
 from dataclasses import dataclass, field
 from typing import Any
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel, Field, SecretStr, field_validator
 
 from .. import store
 from ..backends import BackendError
 from ..config import settings
+from ..notifications import (
+    notification_context_from_headers,
+    publish_status_notification,
+)
 from ..upstream import get_upstream
 
 logger = logging.getLogger(__name__)
@@ -57,9 +61,11 @@ class _CodifyJob:
     """In-memory progress for a single structural-codify ingest."""
 
     job_id: str
+    collection_id: str
     dataset_name: str
     source: str | None
     knowledge_id: str | None = None   # git_repo em_knowledge row this job belongs to
+    notify_context: dict[str, str] = field(default_factory=dict)
     status: str = "queued"            # queued|running|success|failed
     message: str = ""
     error: str | None = None
@@ -335,6 +341,14 @@ async def _run_codify(job: "_CodifyJob", req: CodifyRequest) -> None:
             + (f"; {job.summaries} summaries" if req.run_summaries else "")
         )
         await _persist(job)
+        await publish_status_notification(
+            workflow="codify",
+            collection_id=job.collection_id,
+            collection_name=job.dataset_name,
+            status=job.status,
+            counts=job.counts(),
+            context=job.notify_context,
+        )
 
     except BackendError as exc:
         logger.exception("[CODIFY] upstream error for job %s", job.job_id)
@@ -342,12 +356,30 @@ async def _run_codify(job: "_CodifyJob", req: CodifyRequest) -> None:
         job.error = f"upstream {exc.status}: {exc.detail}"[:1000]
         job.message = "upstream write failed"
         await _persist(job)
+        await publish_status_notification(
+            workflow="codify",
+            collection_id=job.collection_id,
+            collection_name=job.dataset_name,
+            status=job.status,
+            error=job.error,
+            counts=job.counts(),
+            context=job.notify_context,
+        )
     except Exception as exc:  # noqa: BLE001
         logger.exception("[CODIFY] job %s crashed", job.job_id)
         job.status = "failed"
         job.error = f"{exc.__class__.__name__}: {exc}"[:1000]
         job.message = "codify failed"
         await _persist(job)
+        await publish_status_notification(
+            workflow="codify",
+            collection_id=job.collection_id,
+            collection_name=job.dataset_name,
+            status=job.status,
+            error=job.error,
+            counts=job.counts(),
+            context=job.notify_context,
+        )
     finally:
         # Open the stats/trust gate on success ONLY: the datasets/collection
         # endpoints collect graph stats when cognify_status == "succeeded".
@@ -373,7 +405,7 @@ async def _run_codify(job: "_CodifyJob", req: CodifyRequest) -> None:
 # ── Endpoints ─────────────────────────────────────────────────────────
 @router.post("/collections/{collection_id}/codify", status_code=202)
 async def codify_repo(
-    collection_id: str, payload: CodifyRequest
+    collection_id: str, payload: CodifyRequest, request: Request
 ) -> dict[str, Any]:
     """Start a structural code-graph ingest into the collection's dataset.
 
@@ -396,7 +428,13 @@ async def codify_repo(
 
     job_id = "codify-" + secrets.token_hex(8)
     source = payload.github_url or payload.local_path
-    job = _CodifyJob(job_id=job_id, dataset_name=name, source=source)
+    job = _CodifyJob(
+        job_id=job_id,
+        collection_id=collection_id,
+        dataset_name=name,
+        source=source,
+        notify_context=notification_context_from_headers(request.headers),
+    )
     _JOBS[job_id] = job
 
     # Record the repository as a git_repo knowledge source (same as the text
