@@ -644,16 +644,26 @@ class LiteLLMEmbeddingService:
         prompt: str,
         model: str,
         temperature: float = 0.7,
-        max_tokens: int = 1024
+        max_tokens: int = 1024,
+        system: str | None = None,
+        cache_system: bool = False,
     ) -> str:
         """
         Generate text response using LLM via LiteLLM Proxy
 
         Args:
-            prompt: The prompt/message to send to the LLM
+            prompt: The user prompt/message to send to the LLM
             model: The model to use
             temperature: Temperature for generation (0.0-1.0)
             max_tokens: Maximum tokens in response
+            system: Optional system prompt. Kept as a separate message so a
+                stable prefix (e.g. system instructions + a per-document
+                summary) can be reused across many calls.
+            cache_system: When True, mark the system block with Anthropic
+                prompt caching (``cache_control: ephemeral``) so repeated calls
+                that share the same system prefix are billed at a fraction.
+                Requires an Anthropic-family model behind the proxy with caching
+                enabled; harmless (just no discount) otherwise.
 
         Returns:
             LLM-generated response text
@@ -673,11 +683,26 @@ class LiteLLMEmbeddingService:
             if self.team_id:
                 headers["team-id"] = self.team_id
 
+            messages: list[dict] = []
+            if system:
+                if cache_system:
+                    # Content-block form lets the proxy attach prompt caching to
+                    # the (stable) system prefix.
+                    messages.append({
+                        "role": "system",
+                        "content": [{
+                            "type": "text",
+                            "text": system,
+                            "cache_control": {"type": "ephemeral"},
+                        }],
+                    })
+                else:
+                    messages.append({"role": "system", "content": system})
+            messages.append({"role": "user", "content": prompt})
+
             payload = {
                 "model": model,
-                "messages": [
-                    {"role": "user", "content": prompt}
-                ],
+                "messages": messages,
                 "temperature": temperature,
                 "max_tokens": max_tokens
             }

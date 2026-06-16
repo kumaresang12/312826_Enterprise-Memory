@@ -16,13 +16,14 @@ from src.reinvention_ai_enterprise_memory.core.chunkers.hierarchical_chunker imp
 from src.reinvention_ai_enterprise_memory.core.chunkers.heading_aware_chunker import HeadingAwareChunker
 from src.reinvention_ai_enterprise_memory.core.chunkers.token_based_chunker import TokenBasedChunker
 from src.reinvention_ai_enterprise_memory.core.chunkers.semantic_chunker import SemanticChunker
+from src.reinvention_ai_enterprise_memory.core.chunkers.markdown_aware_chunker import MarkdownAwareChunker
 
 logger = logging.getLogger(__name__)
 
 
 class ChunkerFactory:
     """Factory to create appropriate chunker based on strategy"""
-    
+
     _chunkers: Dict[str, Type[BaseChunker]] = {
         'paragraph': ParagraphChunker,
         'sentence': SentenceChunker,
@@ -33,6 +34,10 @@ class ChunkerFactory:
         'heading_aware': HeadingAwareChunker,
         'token_based': TokenBasedChunker,
         'semantic': SemanticChunker,
+        # Default for processed Markdown: heading-driven, token-sized,
+        # atomic-preserving; auto-falls back to a token window when the
+        # document has < 2 headings. Replaces 7 of the strategies above.
+        'markdown_aware': MarkdownAwareChunker,
     }
     
     @staticmethod

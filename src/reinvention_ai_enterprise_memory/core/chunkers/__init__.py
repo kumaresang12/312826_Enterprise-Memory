@@ -12,6 +12,8 @@ from .semantic_chunker import SemanticChunker
 from .heading_aware_chunker import HeadingAwareChunker
 from .hierarchical_chunker import HierarchicalChunker
 from .token_based_chunker import TokenBasedChunker
+from .markdown_aware_chunker import MarkdownAwareChunker, ParentChunk, ChildChunk
+from .enrichment import ChunkEnricher, EnrichmentConfig, EnrichedChunk, make_enricher_llm
 from .chunker_factory import ChunkerFactory
 
 __all__ = [
@@ -25,5 +27,12 @@ __all__ = [
     'HeadingAwareChunker',
     'HierarchicalChunker',
     'TokenBasedChunker',
+    'MarkdownAwareChunker',
+    'ParentChunk',
+    'ChildChunk',
+    'ChunkEnricher',
+    'EnrichmentConfig',
+    'EnrichedChunk',
+    'make_enricher_llm',
     'ChunkerFactory'
 ]

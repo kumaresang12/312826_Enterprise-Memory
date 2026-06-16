@@ -130,6 +130,13 @@ app = FastAPI(
 # Add SHIM middleware first so CORS remains outermost and can decorate
 # early 401/403 responses with CORS headers.
 app.add_middleware(AuthShimMiddleware)
+
+# Allow local dev auth bypass via environment variable
+if os.getenv("AUTH_BYPASS", "").lower() in ("true", "1", "yes"):
+    app.state.auth_shim_bypass = True
+    logging.getLogger(__name__).warning(
+        "AUTH BYPASS ENABLED — do not use in production"
+    )
 # Add CORS middleware to allow frontend requests
 app.add_middleware(
     CORSMiddleware,

@@ -1,0 +1,25 @@
+# ─────────────────────────────────────────────────────────────────────────
+# Lean test dependencies
+# ─────────────────────────────────────────────────────────────────────────
+# Enough to unit-test the parser-output → chunk components in isolation
+# (markdown_processor, markdown_aware_chunker, tokenization, the embedding
+# client) WITHOUT standing up the full ingestion stack (Kafka, Milvus,
+# Postgres, MinIO, Redis, the parser/topic-model ML deps). Those heavy/infra
+# modules are stubbed in tests/core/conftest.py so the component imports work.
+#
+# Install:  python3 -m venv .venv && source .venv/bin/activate
+#           pip install -r requirements-test.txt
+# Run:      pytest tests/core -v
+# ─────────────────────────────────────────────────────────────────────────
+
+# Test runner
+pytest>=8.0.0
+pytest-asyncio>=0.24.0
+pytest-cov>=6.0.0
+
+# Chunk sizing
+tiktoken>=0.8.0            # default cl100k_base tokenizer + fallback
+transformers>=4.40.0      # Cohere embed-v3 tokenizer via AutoTokenizer (no torch needed)
+
+# Embedding client (LiteLLM proxy is called over plain HTTP)
+requests>=2.32.0

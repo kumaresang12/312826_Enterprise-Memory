@@ -70,6 +70,11 @@ class AuthShimMiddleware(BaseHTTPMiddleware):
             return await call_next(request)
 
         if getattr(request.app.state, "auth_shim_bypass", False):
+            # Set dummy claims so route dependencies do not fail
+            from .models import TokenClaims
+            request.state.token_claims = TokenClaims(
+                realm_id="bypass", user_id="bypass", raw={}
+            )
             return await call_next(request)
 
         if _should_skip(request.url.path, self.exempt_paths):

@@ -14,6 +14,11 @@ from src.reinvention_ai_enterprise_memory.core.parsers import DocumentParserFact
 from src.reinvention_ai_enterprise_memory.core.parsers.document_type_detector import (
     DocumentTypeDetector,
 )
+# Imported from the module (not the package) to avoid a circular import:
+# processors/__init__.py imports document_processor before markdown_processor.
+from src.reinvention_ai_enterprise_memory.core.processors.markdown_processor import (
+    MarkdownProcessor,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -145,16 +150,28 @@ class ETLProcessor:
         chunking_strategy: str = "paragraph",
         chunking_params: Optional[Dict[str, Any]] = None,
         parser_kwargs: Optional[Dict[str, Any]] = None,
+        preprocess_markdown: bool = False,
+        preprocess_params: Optional[Dict[str, Any]] = None,
+        docling_metadata: Optional[Dict[str, Any]] = None,
     ) -> List[Dict[str, Any]]:
         """
         Process document through ETL pipeline
-        
+
         Args:
             file_content: File content as bytes
             filename: Original filename
             chunking_strategy: Chunking strategy to use
             chunking_params: Parameters for the chunking strategy
-            
+            parser_kwargs: Parameters forwarded to the document parser
+            preprocess_markdown: When True, run the Docling/MarkItDown markdown
+                pre-processing step on the parser output before chunking
+                (clean output, normalize heading hierarchy, extract document
+                metadata, isolate atomic blocks). Off by default so existing
+                (e.g. fitz plain-text) flows are unaffected.
+            preprocess_params: Constructor kwargs for MarkdownProcessor
+            docling_metadata: Optional parser metadata (author, creation date)
+                used to enrich the document-level metadata payload.
+
         Returns:
             List of processed topics with chunks
         """
@@ -162,26 +179,45 @@ class ETLProcessor:
             # Step 1: Extract text from document
             logger.info(f"Processing document: {filename}")
             text = DocumentProcessor.read_document_from_bytes(
-                file_content, 
+                file_content,
                 filename,
                 parser_kwargs=parser_kwargs,
             )
-            
+
+            # Step 1b: Post-process parser markdown before chunking.
+            # Cleans layout artifacts, normalizes headings, extracts
+            # document metadata, and isolates atomic blocks (table/code/figure).
+            document_metadata: Dict[str, Any] = {}
+            atomic_blocks = []
+            if preprocess_markdown:
+                processor = MarkdownProcessor(**(preprocess_params or {}))
+                processed = processor.process(
+                    text,
+                    filename,
+                    docling_metadata=docling_metadata,
+                )
+                text = processed.markdown
+                document_metadata = processed.metadata
+                atomic_blocks = processed.blocks
+                logger.info(
+                    f"Pre-processed markdown: {len(atomic_blocks)} atomic block(s) isolated"
+                )
+
             # Step 2: Get appropriate chunker
             logger.info(f"Using chunking strategy: {chunking_strategy}")
             chunker = ChunkerFactory.create_chunker(chunking_strategy)
-            
+
             # Step 3: Chunk the text
             if chunking_params is None:
                 chunking_params = {}
-            
+
             chunks = chunker.chunk_text(text, **chunking_params)
             logger.info(f"Created {len(chunks)} chunks")
-            
-            if not chunks:
+
+            if not chunks and not atomic_blocks:
                 logger.warning("No chunks created from document")
                 return []
-            
+
             # Convert simple string chunks to structured format
             # Following ReferenceETL pattern: simple chunks first, IDs added later by orchestrator
             structured_chunks = []
@@ -197,11 +233,27 @@ class ETLProcessor:
                     'chunk_text': cleaned_chunk_text,
                     'page_number': None,  # Can be extracted if parser supports it
                     'content_source': chunk_source,
+                    'chunk_type': 'text',
+                    'document_metadata': document_metadata,
                 })
-            
+
+            # Step 4 (cont.): emit each isolated atomic block as its own typed
+            # chunk so tables/code/figures are never split mid-structure.
+            for j, block in enumerate(atomic_blocks):
+                structured_chunks.append({
+                    'chunk_id': f"chunk-{len(chunks) + j + 1:03d}",
+                    'chunk_text': block.content,
+                    'page_number': None,
+                    'content_source': default_chunk_source,
+                    'chunk_type': block.block_type,
+                    'raw_markdown': block.raw_markdown,
+                    'block_metadata': block.metadata,
+                    'document_metadata': document_metadata,
+                })
+
             logger.info(f"Structured {len(structured_chunks)} chunks")
             return structured_chunks
-            
+
         except Exception as e:
             logger.error(f"Error processing document: {str(e)}", exc_info=True)
             raise

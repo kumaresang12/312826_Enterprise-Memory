@@ -56,7 +56,10 @@ for _key, _value in _ENV_DEFAULTS.items():
 # Fixtures
 # ---------------------------------------------------------------------------
 import pytest
-from fastapi.testclient import TestClient
+
+# fastapi is imported lazily inside the ``client`` fixture so that component-only
+# runs (e.g. tests/core) collect without fastapi/the full app stack installed.
+# API/integration tests that use ``client`` still require fastapi (CI installs it).
 
 
 # ---------------------------------------------------------------------------
@@ -83,7 +86,7 @@ def _stub_token_claims():
 
 
 @pytest.fixture(scope="session")
-def client() -> TestClient:  # type: ignore[type-arg]
+def client() -> "TestClient":  # type: ignore[name-defined]  # noqa: F821
     """
     Session-scoped FastAPI TestClient.
 
@@ -91,6 +94,7 @@ def client() -> TestClient:  # type: ignore[type-arg]
     requires a live PostgreSQL connection.  That call is mocked here so that
     the entire test suite can run without any external services.
     """
+    from fastapi.testclient import TestClient
     from src.reinvention_ai_enterprise_memory.config.database import Base
     from src.reinvention_ai_enterprise_memory.app import app
     from src.reinvention_ai_enterprise_memory.core.auth import get_token_claims
