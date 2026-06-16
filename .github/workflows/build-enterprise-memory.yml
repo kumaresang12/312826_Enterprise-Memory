@@ -41,7 +41,8 @@ jobs:
       deploy-values-path: 'deploy/'
       dockerfile: 'Dockerfile'
       docker-context: '.'
-      version-override: ${{ inputs.version-override || github.event.client_payload.version || '' }}
+      #version-override: ${{ inputs.version-override || github.event.client_payload.version || '' }}
+      version-override: ${{ inputs.version-override || github.event.client_payload.version }}
       caller-ref: ${{ github.event.client_payload.ref || github.ref }}
       caller-ref-name: ${{ github.event.client_payload.ref_name || github.ref_name }}
       caller-sha: ${{ github.event.client_payload.sha || github.sha }}
