@@ -26,6 +26,9 @@ ASSET_SECTIONS = frozenset({
 ALL_SECTIONS = SOLUTION_SECTIONS | ASSET_SECTIONS
 
 
+_SNIPPET_MAX_CHARS = 150
+
+
 @dataclass
 class Entity:
     """Represents an identified entity from retrieval chunks."""
@@ -35,6 +38,7 @@ class Entity:
     confidence: float  # max similarity percentage from chunks
     chunk_count: int = 0
     content_types: list[str] = field(default_factory=list)
+    top_chunk_snippet: str = ""  # text from the highest-scoring chunk (truncated)
     companion_data: dict | None = None
     companion_summary: str | None = None
 
@@ -46,6 +50,13 @@ class SelectionResult:
     entities: list[Entity]
     chunks: list[dict]
     metadata: dict
+
+
+def _extract_snippet(chunk: dict) -> str:
+    """Return a normalised, truncated text snippet from a chunk dict."""
+    text = chunk.get("chunk_text") or chunk.get("text", "")
+    text = " ".join(text.split())  # collapse whitespace / newlines
+    return text[:_SNIPPET_MAX_CHARS]
 
 
 def identify_entities(chunks: list[dict]) -> list[Entity]:
@@ -137,7 +148,9 @@ def identify_entities(chunks: list[dict]) -> list[Entity]:
         if slug in entity_map:
             entity = entity_map[slug]
             entity.chunk_count += 1
-            entity.confidence = max(entity.confidence, similarity)
+            if similarity > entity.confidence:
+                entity.confidence = similarity
+                entity.top_chunk_snippet = _extract_snippet(chunk)
             if content_type and content_type not in entity.content_types:
                 entity.content_types.append(content_type)
         else:
@@ -147,6 +160,7 @@ def identify_entities(chunks: list[dict]) -> list[Entity]:
                 confidence=similarity,
                 chunk_count=1,
                 content_types=[content_type] if content_type else [],
+                top_chunk_snippet=_extract_snippet(chunk),
             )
 
     # Sort by confidence descending
@@ -178,12 +192,14 @@ def select_entities_llm(
         # Format candidates for the prompt
         candidate_lines = []
         for entity in candidates:
-            candidate_lines.append(
+            line = (
                 f"- {entity.slug} (type={entity.entity_type}, "
                 f"confidence={entity.confidence:.1f}%, "
-                f"chunks={entity.chunk_count}, "
-                f"content_types={entity.content_types})"
+                f"chunks={entity.chunk_count})"
             )
+            if entity.top_chunk_snippet:
+                line += f'\n  "{entity.top_chunk_snippet}"'
+            candidate_lines.append(line)
         candidate_text = "\n".join(candidate_lines)
 
         user_prompt = f"Query: {query}\n\nCandidates:\n{candidate_text}"
