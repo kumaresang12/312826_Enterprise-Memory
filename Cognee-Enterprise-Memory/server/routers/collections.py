@@ -12,9 +12,11 @@ import re
 from typing import Any, Literal
 
 from fastapi import APIRouter, BackgroundTasks, File, HTTPException, Query, UploadFile
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field, field_validator
 
 from .. import store
+from ..backends import minio_client
 from ..upstream import UpstreamError, get_upstream
 
 logger = logging.getLogger(__name__)
@@ -100,6 +102,22 @@ async def _require_by_id(collection_id: str) -> dict[str, Any]:
     if not rec:
         raise HTTPException(status_code=404, detail=f"collection id {collection_id!r} not found")
     return rec
+
+
+_ALLOWED_ONTOLOGY_EXTS = {"owl", "rdf", "ttl"}
+
+
+def _convert_ttl_to_owl(ttl_bytes: bytes) -> bytes:
+    """Convert Turtle-serialised RDF to OWL/XML in memory.
+
+    Required because Cognee's cognify code path reads ontology content via
+    ``RDFLibOntologyResolver`` which calls ``graph.parse(data=content,
+    format="xml")`` unconditionally — Turtle cannot be parsed under that call.
+    """
+    import rdflib  # lazy import — only needed for .ttl uploads
+    g = rdflib.Graph()
+    g.parse(data=ttl_bytes.decode("utf-8"), format="turtle")
+    return g.serialize(format="xml").encode("utf-8")
 
 
 # Node ``type`` strings cognee emits for chunked source documents. We
@@ -272,6 +290,13 @@ async def delete_collection(
             upstream_deleted = None
 
     local_deleted = await store.delete(name)
+
+    # Clean up all ontology files stored in MinIO for this collection.
+    try:
+        await minio_client.delete_prefix(f"ontologies/{name}/")
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("MinIO ontology cleanup failed for %s (non-fatal): %s", name, exc)
+
     return {
         "id": collection_id,
         "collection": name,
@@ -300,6 +325,77 @@ async def upload_files(
     return {"id": collection_id, "collection": name, "uploaded": len(payload), "upstream": result}
 
 
+@router.post("/collections/{collection_id}/ontology", status_code=201)
+async def upload_ontology(
+    collection_id: str,
+    file: UploadFile = File(...),
+) -> dict[str, Any]:
+    """Upload an ontology file (.owl / .rdf / .ttl) for a collection.
+
+    The file is stored in MinIO as the source of truth. At every cognify call
+    EM re-uploads the bytes to upstream Cognee so ontology alignment works
+    even after upstream pod restarts (cloud-resilient).
+
+    .rdf files are OWL/XML-compatible and forwarded as-is after extension
+    normalisation. .ttl (Turtle) files are converted to OWL/XML in memory
+    before storage because Cognee's parser is hardcoded to format="xml".
+    """
+    rec = await _require_by_id(collection_id)
+    name = rec["name"]
+
+    filename = file.filename or "ontology.owl"
+    ext = filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
+    if ext not in _ALLOWED_ONTOLOGY_EXTS:
+        raise HTTPException(status_code=400, detail=f"Unsupported format '{ext}'. Use .owl, .rdf, or .ttl.")
+
+    raw = await file.read()
+
+    if ext == "ttl":
+        try:
+            raw = _convert_ttl_to_owl(raw)
+        except Exception as exc:
+            raise HTTPException(status_code=422, detail=f"Failed to parse Turtle file: {exc}") from exc
+        filename = filename[:-4] + ".owl"
+    elif ext == "rdf":
+        filename = filename[:-4] + ".owl"
+
+    minio_key = f"ontologies/{name}/{filename}"
+    await minio_client.put_object(minio_key, raw)
+
+    existing = (await store.get(name) or {}).get("ontology_keys") or []
+    if minio_key not in existing:
+        await store.set_ontology_keys(name, existing + [minio_key])
+
+    logger.info("ontology uploaded: collection=%s key=%s size=%d", name, minio_key, len(raw))
+    return {"id": collection_id, "collection": name, "key": minio_key, "filename": filename, "size": len(raw)}
+
+
+@router.get("/collections/{collection_id}/ontology")
+async def get_ontology(collection_id: str) -> dict[str, Any]:
+    """Return the ontology keys registered for a collection."""
+    rec = await _require_by_id(collection_id)
+    keys = (await store.get(rec["name"]) or {}).get("ontology_keys") or []
+    return {"id": collection_id, "collection": rec["name"], "ontology_keys": keys, "count": len(keys)}
+
+
+@router.delete("/collections/{collection_id}/ontology")
+async def delete_ontology(
+    collection_id: str,
+    key: str = Query(..., description="The MinIO key to remove, as returned by the upload endpoint."),
+) -> dict[str, Any]:
+    """Remove an ontology file from MinIO and deregister it from the collection."""
+    rec = await _require_by_id(collection_id)
+    name = rec["name"]
+
+    await minio_client.delete_object(key)
+
+    existing = (await store.get(name) or {}).get("ontology_keys") or []
+    await store.set_ontology_keys(name, [k for k in existing if k != key])
+
+    logger.info("ontology deleted: collection=%s key=%s", name, key)
+    return {"id": collection_id, "collection": name, "key": key, "deleted": True}
+
+
 @router.post("/collections/{collection_id}/cognify", status_code=202)
 async def cognify_collection(
     collection_id: str,
@@ -322,7 +418,23 @@ async def cognify_collection(
 
     async def _run(n: str) -> None:
         try:
-            result = await get_upstream().cognify(n)
+            # Cloud-resilient ontology: re-upload each file from MinIO to upstream
+            # before cognify. Upstream Cognee's filesystem is ephemeral on k8s;
+            # MinIO is the source of truth. The upload is idempotent (same key).
+            fresh = await store.get(n)
+            minio_keys = (fresh or {}).get("ontology_keys") or []
+            upstream_keys: list[str] = []
+            for minio_key in minio_keys:
+                try:
+                    file_bytes = await minio_client.get_object_bytes(minio_key)
+                    filename = minio_key.rsplit("/", 1)[-1]
+                    await get_upstream().upload_ontology(minio_key, file_bytes, filename)
+                    upstream_keys.append(minio_key)
+                    logger.info("pre-cognify ontology re-upload: collection=%s key=%s", n, minio_key)
+                except Exception as oexc:  # noqa: BLE001
+                    logger.warning("pre-cognify ontology upload failed for %s (non-fatal): %s", minio_key, oexc)
+
+            result = await get_upstream().cognify(n, ontology_keys=upstream_keys or None)
             logger.info("background cognify %s succeeded: %s", n, str(result)[:200])
             from ..config import settings as _s
             if _s.run_improve_after_cognify:

@@ -61,6 +61,13 @@ class Settings:
     )
     upstream_login_path: str = os.getenv("COGNEE_UPSTREAM_AUTH_LOGIN_PATH", "/api/v1/auth/login")
     upstream_register_path: str = os.getenv("COGNEE_UPSTREAM_AUTH_REGISTER_PATH", "/api/v1/auth/register")
+    # Ontology upload/delete on upstream. Confirm exact path from Cognee router source.
+    upstream_search_path: str = os.getenv("COGNEE_UPSTREAM_SEARCH_PATH", "/api/v1/search")
+    upstream_ontology_path: str = os.getenv("COGNEE_UPSTREAM_ONTOLOGY_PATH", "/api/v1/ontologies")
+    upstream_ontology_file_field: str = os.getenv("COGNEE_UPSTREAM_ONTOLOGY_FILE_FIELD", "ontology_file")
+    upstream_ontology_key_field: str = os.getenv("COGNEE_UPSTREAM_ONTOLOGY_KEY_FIELD", "ontology_key")
+    # Field name cognify accepts for ontology keys list.
+    upstream_cognify_ontology_field: str = os.getenv("COGNEE_UPSTREAM_COGNIFY_ONTOLOGY_FIELD", "ontology_file_paths")
 
     # Upstream multipart / payload field names
     add_file_field: str = os.getenv("COGNEE_UPSTREAM_ADD_FILE_FIELD", "data")
@@ -75,6 +82,13 @@ class Settings:
         "COGNEE_UPSTREAM_AUTH_PASSWORD", "enterprise_memory_password_change_me"
     )
     upstream_static_token: str = os.getenv("COGNEE_UPSTREAM_TOKEN", "")
+
+    # MinIO — ontology file storage (cloud-native, independent of upstream pod lifecycle)
+    minio_endpoint: str = os.getenv("MINIO_ENDPOINT", "localhost:9000")
+    minio_access_key: str = os.getenv("MINIO_ACCESS_KEY", "")
+    minio_secret_key: str = os.getenv("MINIO_SECRET_KEY", "")
+    minio_use_ssl: bool = os.getenv("MINIO_USE_SSL", "false").lower() == "true"
+    minio_bucket_ontologies: str = os.getenv("MINIO_BUCKET_ONTOLOGIES", "enterprise-memory-ontologies")
 
     # Retry
     retry_attempts: int = _int("COGNEE_UPSTREAM_RETRY_ATTEMPTS", 3)

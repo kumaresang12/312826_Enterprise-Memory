@@ -1,0 +1,55 @@
+services:
+
+  cognee-upstream:
+    build:
+      context: ..
+      dockerfile: cognee-upstream/Dockerfile.cognee-upstream
+    image: ih-cognee-upstream:latest
+    container_name: ih-cognee-upstream
+    env_file:
+      - ./.env.docker
+    ports:
+      - "8091:8091"
+    volumes:
+      - ./data:/var/lib/cognee/data
+      - ./system:/var/lib/cognee/system
+      - ./cache:/var/lib/cognee/cache
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; s=socket.socket(); s.settimeout(5); s.connect(('127.0.0.1', 8091)); s.close()"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 40s
+    networks:
+      - cognee-shared
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+
+  cognee-service:
+    build:
+      context: ../Cognee-Service
+      dockerfile: Dockerfile
+    image: ih-cognee-service:latest
+    container_name: ih-cognee-service
+    env_file:
+      - ../Cognee-Service/.env.docker
+    ports:
+      - "8090:8090"
+    depends_on:
+      cognee-upstream:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8090/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    networks:
+      - cognee-shared
+    restart: unless-stopped
+
+networks:
+  cognee-shared:
+    name: cognee-shared
+    driver: bridge

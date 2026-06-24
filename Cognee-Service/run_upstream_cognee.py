@@ -289,9 +289,17 @@ def _patch_cognee_run_migrations() -> None:
 
     Keeps the original ``async def`` signature so callers
     (``run_startup_migrations``) don't need to change.
+
+    NOTE (cognee 1.2+): ``cognee/__init__.py`` re-exports ``run_migrations``
+    as a top-level attribute, so ``import cognee.run_migrations as x`` returns
+    the *function*, not the module. We retrieve the actual module via
+    ``sys.modules`` to avoid the AttributeError. Also, in ≥1.2 the function
+    delegates in-process to ``modules.migrations.startup`` rather than
+    spawning a subprocess, so we inspect the source and skip the replacement
+    when the original is already in-process.
     """
     try:
-        import cognee.run_migrations as _cog_mig  # type: ignore[import-not-found]
+        import cognee.run_migrations  # noqa — populates sys.modules
     except ImportError:
         print(
             "[run_upstream_cognee] cognee.run_migrations not importable — "
@@ -300,8 +308,48 @@ def _patch_cognee_run_migrations() -> None:
         )
         return
 
-    if getattr(_cog_mig.run_migrations, "_inprocess_patched", False):
+    # cognee/__init__.py shadows 'cognee.run_migrations' with the function it
+    # re-exports, so the attribute lookup returns the function.  The real
+    # module object lives in sys.modules.
+    _cog_mig = sys.modules.get("cognee.run_migrations")
+    if _cog_mig is None:
+        print(
+            "[run_upstream_cognee] cognee.run_migrations absent from sys.modules — "
+            "skipping in-process migration patch",
+            file=sys.stderr,
+        )
         return
+
+    _run_fn = getattr(_cog_mig, "run_migrations", None)
+    if _run_fn is None:
+        print(
+            "[run_upstream_cognee] run_migrations symbol not found in module — "
+            "skipping in-process migration patch",
+            file=sys.stderr,
+        )
+        return
+
+    if getattr(_run_fn, "_inprocess_patched", False):
+        return
+
+    # In cognee ≥1.2 the function body just delegates to
+    # modules.migrations.startup (already in-process, no subprocess).
+    # Replacing it would break the fresh-DB bootstrap that lives in our
+    # patched version, so only apply the replacement when subprocess usage
+    # is detected.
+    import inspect as _inspect
+    try:
+        _src = _inspect.getsource(_run_fn)
+        if "subprocess" not in _src:
+            print(
+                "[run_upstream_cognee] cognee.run_migrations.run_migrations does not "
+                "use subprocess (cognee ≥1.2 in-process path detected) — "
+                "skipping subprocess-to-inprocess replacement; "
+                "alembic loader patch is still active via the loader hook",
+            )
+            return
+    except (OSError, TypeError):
+        pass  # Can't inspect source; fall through to apply the patch anyway
 
     async def _inprocess_run_migrations() -> None:
         import asyncio as _asyncio
@@ -377,6 +425,13 @@ def _patch_cognee_run_migrations() -> None:
 
     _inprocess_run_migrations._inprocess_patched = True  # type: ignore[attr-defined]
     _cog_mig.run_migrations = _inprocess_run_migrations
+    # Also update the package-level reference that cognee/__init__.py exports.
+    try:
+        import cognee as _cognee_pkg
+        if getattr(_cognee_pkg, "run_migrations", None) is _run_fn:
+            _cognee_pkg.run_migrations = _inprocess_run_migrations
+    except Exception:  # noqa: BLE001
+        pass
     print(
         "[run_upstream_cognee] replaced cognee.run_migrations.run_migrations "
         "with in-process alembic runner"
@@ -778,6 +833,98 @@ def _apply_cohere_embedding_truncation_patch() -> None:
     )
 
 
+def _apply_ontology_extension_patch() -> None:
+    """Allow .rdf files through Cognee's ontology upload endpoint.
+
+    Why the patch?
+    ==============
+
+    Cognee's ontology upload handler validates the uploaded filename and
+    rejects anything that does not end with ``.owl``. RDF/XML files
+    (``.rdf``) use the same underlying serialisation as OWL/XML and parse
+    correctly under ``graph.parse(data=content, format="xml")``, so the
+    only barrier is this extension check.
+
+    ``.ttl`` (Turtle) files are NOT unblocked here — Cognee's cognify path
+    reads ontology content with ``format="xml"`` hardcoded, which cannot
+    parse Turtle regardless of the extension. EM converts ``.ttl`` to
+    OWL/XML in-memory before upload, so the file arriving at this endpoint
+    is always XML-serialised.
+
+    How the patch works
+    ===================
+
+    We locate the router function that handles ontology uploads and wrap its
+    inner validation to accept both ``.owl`` and ``.rdf`` extensions. If the
+    module structure differs across Cognee versions, the patch skips silently
+    rather than crashing startup.
+
+    Idempotent: marker attribute prevents double-application.
+
+    Removing the patch in the future
+    =================================
+
+    Once upstream Cognee widens its extension check to include ``.rdf``,
+    delete this function and its call in ``main()``.
+    """
+    try:
+        import cognee.api.v1.settings.settings_router as _settings_router  # type: ignore[import-not-found]
+    except ImportError:
+        print(
+            "[run_upstream_cognee] cognee settings router not importable — "
+            "skipping ontology extension patch",
+            file=sys.stderr,
+        )
+        return
+
+    # Walk the router's routes to find the ontology upload handler.
+    target_func = None
+    for route in getattr(_settings_router.router, "routes", []):
+        name = getattr(route, "name", "") or ""
+        path = getattr(route, "path", "") or ""
+        if "ontolog" in name.lower() or "ontolog" in path.lower():
+            target_func = getattr(route, "endpoint", None)
+            break
+
+    if target_func is None:
+        print(
+            "[run_upstream_cognee] could not locate ontology upload route — "
+            "skipping extension patch (verify route name/path in this Cognee version)",
+            file=sys.stderr,
+        )
+        return
+
+    if getattr(target_func, "_ext_patched", False):
+        return
+
+    import functools  # noqa: WPS433
+    _original = target_func
+
+    @functools.wraps(_original)
+    async def _patched(*args: Any, **kwargs: Any) -> Any:
+        # Normalise .rdf → .owl in the UploadFile so the downstream
+        # extension check sees only .owl. Content is unchanged — RDF/XML
+        # and OWL/XML are the same serialisation.
+        upload = kwargs.get("file") or (args[0] if args else None)
+        if upload is not None and hasattr(upload, "filename"):
+            fname: str = upload.filename or ""
+            if fname.lower().endswith(".rdf"):
+                upload.filename = fname[:-4] + ".owl"
+        return await _original(*args, **kwargs)
+
+    _patched._ext_patched = True  # type: ignore[attr-defined]
+
+    # Replace the endpoint on the route object so FastAPI dispatches our wrapper.
+    for route in _settings_router.router.routes:
+        if getattr(route, "endpoint", None) is _original:
+            route.endpoint = _patched  # type: ignore[attr-defined]
+
+    print(
+        "[run_upstream_cognee] applied ontology extension patch "
+        "(allows .rdf alongside .owl in ontology upload handler)"
+    )
+
+
 def _apply_uvicorn_lifespan_bypass_patch() -> None:
     """Bypass uvicorn's ASGI lifespan protocol — known broken on Py 3.14.
 
@@ -1087,6 +1234,51 @@ def _preload_libmagic() -> None:
     )
 
 
+def _apply_custom_retriever_patch() -> None:
+    """Register the HybridRerankedRetriever for SearchType.GRAPH_COMPLETION.
+
+    Must be called AFTER cognee internals are importable (i.e. after
+    ``import cognee.api.client`` has run and the SDK is initialised) but
+    BEFORE the first search request arrives.
+
+    Why here and not at module-import time?
+    Cognee lazily imports its retrieval registry the first time a search
+    request arrives. Registering before the server starts ensures the
+    registry sees our class from the very first call — no race window.
+
+    Idempotent and import-failure-safe: ``register_custom_retrievers()``
+    wraps every cognee import in try/except and returns False (with a
+    warning log) rather than raising when a path is unavailable.
+    """
+    # Add the Cognee-Service directory to sys.path so the ``retrieval``
+    # package is importable regardless of the working directory the
+    # operator chose to launch from.
+    import importlib
+    _service_dir = str(Path(__file__).resolve().parent)
+    if _service_dir not in sys.path:
+        sys.path.insert(0, _service_dir)
+
+    try:
+        retrieval_mod = importlib.import_module("retrieval")
+        ok = retrieval_mod.register_custom_retrievers()
+        if ok:
+            print(
+                "[run_upstream_cognee] HybridRerankedRetriever registered "
+                "for SearchType.GRAPH_COMPLETION"
+            )
+        else:
+            print(
+                "[run_upstream_cognee] custom retriever registration skipped "
+                "(cognee SDK paths unavailable — see DEBUG logs)",
+                file=sys.stderr,
+            )
+    except Exception as exc:
+        print(
+            f"[run_upstream_cognee] custom retriever registration failed: {exc}",
+            file=sys.stderr,
+        )
+
+
 def main() -> None:
     # Order matters: .env first → os.environ correct → storage paths
     # resolve to the configured locations, not the defaults. Alembic
@@ -1103,6 +1295,7 @@ def main() -> None:
     _apply_litellm_dimensions_patch()
     # Must run AFTER the dimensions-strip patch so it chains on top of it.
     _apply_cohere_embedding_truncation_patch()
+    _apply_ontology_extension_patch()
 
     # Uvicorn 0.47.0 on Python 3.14.3 has a confirmed-broken ASGI
     # lifespan handler — the lifespan reaches ``yield`` (verified by
@@ -1112,6 +1305,9 @@ def main() -> None:
     # and tells uvicorn ``lifespan="off"`` to skip its broken code path.
     import cognee.api.client as _cognee_api  # type: ignore[import-not-found]
     _apply_uvicorn_lifespan_bypass_patch()
+    # Register custom retrieval strategy AFTER cognee internals are
+    # importable but BEFORE the server starts accepting requests.
+    _apply_custom_retriever_patch()
 
     # IMPORTANT: do NOT use runpy.run_module here. ``runpy.run_module(
     # "cognee.api.client", run_name="__main__")`` re-executes the

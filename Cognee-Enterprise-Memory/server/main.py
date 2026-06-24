@@ -15,7 +15,8 @@ from starlette.middleware.base import BaseHTTPMiddleware
 from . import tracing
 from .config import settings
 from .rate_limit import RateLimitMiddleware
-from .routers import collections, traces
+from .routers import collections, search, traces
+from .backends import minio_client
 from .store import init_store, shutdown_store
 from .upstream import shutdown_upstream
 
@@ -89,6 +90,7 @@ async def _lifespan(_: FastAPI):
         settings.upstream_url, settings.anyio_threads,
     )
     await init_store()
+    await minio_client.init_minio()
     yield
     await shutdown_store()
     await shutdown_upstream()
@@ -117,6 +119,7 @@ def create_app() -> FastAPI:
         allow_headers=["*"],
     )
     app.include_router(collections.router)
+    app.include_router(search.router)
     app.include_router(traces.router)
 
     @app.get("/health")

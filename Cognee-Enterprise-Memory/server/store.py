@@ -62,6 +62,7 @@ ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_started_at 
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_finished_at TIMESTAMPTZ;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS cognify_error       TEXT;
 ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS external_id         TEXT;
+ALTER TABLE {schema}.em_collections ADD COLUMN IF NOT EXISTS ontology_keys       JSONB NOT NULL DEFAULT '[]'::jsonb;
 CREATE UNIQUE INDEX IF NOT EXISTS em_collections_external_id_uq
     ON {schema}.em_collections (external_id);
 """
@@ -69,7 +70,8 @@ CREATE UNIQUE INDEX IF NOT EXISTS em_collections_external_id_uq
 _SELECT_COLS = (
     "external_id AS id, name, description, visibility, document_types, metadata_fields,"
     " created_at, updated_at,"
-    " cognify_status, cognify_started_at, cognify_finished_at, cognify_error"
+    " cognify_status, cognify_started_at, cognify_finished_at, cognify_error,"
+    " ontology_keys"
 )
 
 
@@ -83,7 +85,7 @@ def _utc_iso(dt: datetime | None) -> str | None:
 
 def _row_to_dict(row: asyncpg.Record) -> dict[str, Any]:
     d = dict(row)
-    for k in ("document_types", "metadata_fields"):
+    for k in ("document_types", "metadata_fields", "ontology_keys"):
         v = d.get(k)
         if isinstance(v, str):
             try:
@@ -269,6 +271,17 @@ async def delete(name: str) -> bool:
         return int(res.split()[-1]) > 0
     except (ValueError, IndexError):
         return False
+
+
+async def set_ontology_keys(name: str, keys: list[str]) -> None:
+    """Overwrite the full ontology_keys list for a collection."""
+    pool = _get_pool()
+    async with pool.acquire() as conn:
+        await conn.execute(
+            f"UPDATE {_TABLE} SET ontology_keys = $1::jsonb, updated_at = now() WHERE name = $2",
+            json.dumps(keys),
+            name,
+        )
 
 
 async def set_cognify_status(

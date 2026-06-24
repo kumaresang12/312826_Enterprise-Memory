@@ -244,11 +244,39 @@ class CogneeBackend(MemoryBackend):
         except ValueError:
             return {"status": "ok", "raw": resp.text[:240]}
 
-    async def cognify(self, dataset_name: str) -> dict[str, Any]:
+    async def upload_ontology(self, key: str, file_bytes: bytes, filename: str) -> str:
+        """Upload an ontology file to upstream Cognee under ``key``.
+
+        Returns ``key`` so callers can store it directly.
+        Upstream path is configurable via ``COGNEE_UPSTREAM_ONTOLOGY_PATH``.
+        """
+        resp = await self._request(
+            "POST",
+            settings.upstream_ontology_path,
+            files=[(settings.upstream_ontology_file_field, (filename, file_bytes, "application/octet-stream"))],
+            data={settings.upstream_ontology_key_field: key},
+        )
+        if resp.status_code >= 400:
+            raise BackendError(resp.status_code, resp.text)
+        return key
+
+    async def delete_ontology(self, key: str) -> None:
+        """Remove an ontology file from upstream Cognee by key. Tolerates 404."""
+        resp = await self._request(
+            "DELETE",
+            f"{settings.upstream_ontology_path}/{key}",
+        )
+        if resp.status_code not in (200, 204, 404):
+            raise BackendError(resp.status_code, resp.text)
+
+    async def cognify(self, dataset_name: str, ontology_keys: list[str] | None = None) -> dict[str, Any]:
+        body: dict[str, Any] = {settings.dataset_field: [dataset_name]}
+        if ontology_keys:
+            body[settings.upstream_cognify_ontology_field] = ontology_keys
         resp = await self._request(
             "POST",
             settings.upstream_cognify_path,
-            json_body={settings.dataset_field: [dataset_name]},
+            json_body=body,
             timeout=None,
         )
         if resp.status_code >= 400:
@@ -295,6 +323,48 @@ class CogneeBackend(MemoryBackend):
             raise BackendError(resp.status_code, resp.text)
         return True
 
+    async def search(
+        self,
+        dataset_name: str,
+        query: str,
+        query_type: str = "GRAPH_COMPLETION",
+        top_k: int = 10,
+        only_context: bool = False,
+    ) -> list[dict[str, Any]]:
+        """Forward a search request to upstream Cognee and normalise the response.
+
+        Cognee's /api/v1/search returns different shapes depending on
+        query_type and version:
+          - CHUNKS:            [{"text": "...", "score": ...}, ...]
+          - GRAPH_COMPLETION:  ["completion string", ...]  (bare list of strings)
+          - ACL builds:        [{"dataset_id": ..., "search_result": [...]}]
+
+        All shapes are coerced to List[{"text": str, "score": float, "metadata": dict}].
+        """
+        body: dict[str, Any] = {
+            "query": query,
+            "search_type": query_type,
+            "datasets": [dataset_name],
+            "top_k": top_k,
+        }
+        if only_context:
+            body["only_context"] = True
+
+        resp = await self._request(
+            "POST",
+            settings.upstream_search_path,
+            json_body=body,
+        )
+        if resp.status_code >= 400:
+            raise BackendError(resp.status_code, resp.text)
+
+        try:
+            payload = resp.json()
+        except ValueError:
+            return [{"text": resp.text, "score": 0.0, "metadata": {}}]
+
+        return _coerce_search_response(payload, query_type)
+
     async def get_graph_html(self, dataset_name: str) -> str:
         dataset_id = await self._resolve_dataset_id(dataset_name)
         resp = await self._request(
@@ -326,6 +396,60 @@ class CogneeBackend(MemoryBackend):
             "total_nodes_in_dataset": len(nodes),
             "total_edges_in_dataset": len(edges),
         }
+
+
+# ── Search response normalisation ────────────────────────────────────
+
+def _coerce_search_response(
+    payload: Any, query_type: str
+) -> list[dict[str, Any]]:
+    """Normalise the many shapes cognee returns from /api/v1/search.
+
+    All output dicts have the same three keys: text, score, metadata.
+    """
+    if not payload:
+        return []
+
+    # Shape: ACL builds wrap results per-dataset
+    # [{"dataset_id": ..., "dataset_name": ..., "search_result": [...]}]
+    if (
+        isinstance(payload, list)
+        and payload
+        and isinstance(payload[0], dict)
+        and "search_result" in payload[0]
+    ):
+        inner: list[Any] = []
+        for block in payload:
+            sr = block.get("search_result") or []
+            inner.extend(sr if isinstance(sr, list) else [sr])
+        payload = inner
+
+    # Shape: GRAPH_COMPLETION — bare list of completion strings
+    if isinstance(payload, list) and payload and isinstance(payload[0], str):
+        return [{"text": t, "score": 0.0, "metadata": {"query_type": query_type}} for t in payload]
+
+    # Shape: {"result": "..."} or {"answer": "..."}
+    if isinstance(payload, dict):
+        for k in ("result", "answer", "completion"):
+            if k in payload:
+                return [{"text": str(payload[k]), "score": 0.0, "metadata": {"query_type": query_type}}]
+        if "chunks" in payload:
+            payload = payload["chunks"]
+
+    # Shape: standard chunk list [{"text": ..., "score": ..., ...}]
+    if isinstance(payload, list):
+        chunks = []
+        for item in payload:
+            if isinstance(item, str):
+                chunks.append({"text": item, "score": 0.0, "metadata": {}})
+            elif isinstance(item, dict):
+                text = item.get("text") or item.get("content") or item.get("summary") or ""
+                score = float(item.get("score") or item.get("similarity") or 0.0)
+                meta = {k: v for k, v in item.items() if k not in ("text", "content", "score")}
+                chunks.append({"text": str(text), "score": score, "metadata": meta})
+        return chunks
+
+    return [{"text": str(payload), "score": 0.0, "metadata": {}}]
 
 
 # ── Graph extraction from upstream HTML ───────────────────────────────

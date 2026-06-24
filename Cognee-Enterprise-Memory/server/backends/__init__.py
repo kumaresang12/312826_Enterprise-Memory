@@ -89,6 +89,22 @@ class MemoryBackend(abc.ABC):
         """Optional. Default: render a tiny HTML wrapping get_graph_json."""
         raise BackendError(501, f"{self.name} has no HTML visualizer")
 
+    async def search(
+        self,
+        dataset_name: str,
+        query: str,
+        query_type: str = "GRAPH_COMPLETION",
+        top_k: int = 10,
+        only_context: bool = False,
+    ) -> list[dict[str, Any]]:
+        """Search a cognified dataset.
+
+        Returns a list of chunk dicts with at least ``text`` and ``score`` keys.
+        Backends that don't implement search raise BackendError(501).
+        ``only_context=True`` requests raw retrieved context without LLM completion.
+        """
+        raise BackendError(501, f"{self.name} does not implement search()")
+
 
 # ── Backend registry & factory ───────────────────────────────────────
 _REGISTRY: dict[str, str] = {
