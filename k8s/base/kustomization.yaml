@@ -11,7 +11,6 @@ resources:
   - purge-cronjob.yaml
   - hpa.yaml
   - pdb.yaml
-  - networkpolicy.yaml
   - external-services/litellm.yaml
   - external-services/litellm-postgresql.yaml
   - external-services/redis.yaml
