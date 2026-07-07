@@ -1,0 +1,459 @@
+openapi: 3.1.0
+info:
+  title: Multi-tenant enterprise document memory and retrieval-augmented generation (RAG) for consulting/reinvention assets
+    Documentation
+  version: 0.0.0
+paths:
+  /:
+    get:
+      summary: Health check endpoint
+      operationId: get_root
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: string
+  /v1/ingestions:
+    post:
+      summary: Unified document ingestion endpoint with Kafka-based asynchronous processing
+      operationId: post_create_ingestion
+      description: "**Processing Mode:**\n    - **All files (single or multiple)**: Asynchronous Kafka-based processing\n\
+        \      - Upload documents to MinIO\n      - Publish events to Kafka (3 partitions, distributed by tenant_id)\n   \
+        \   - Return batch_id immediately with PENDING status\n      - Background consumers (3 instances) process documents\
+        \ concurrently:\n        * Download from MinIO\n        * Parse and chunk document\n        * Generate embeddings\
+        \ (LiteLLM with team isolation)\n        * Store in Milvus vector database\n        * Update status to COMPLETED in\
+        \ PostgreSQL\n\n    **Benefits:**\n    - Non-blocking API response (<1 second)\n    - Parallel processing via 3 Kafka\
+        \ consumers\n    - Horizontal scalability (add more partitions/consumers)\n    - Fault tolerance (at-least-once delivery\
+        \ with Redis idempotency)\n    - Consistent processing path for all uploads\n\n    **Versioning & Amendment Flow:**\n\
+        \    - **New Documents (no document_id):** Each file gets a unique document_id (version 0)\n    - **Amendments - Option\
+        \ 1 (Recommended): JSON Mapping**\n      - Provide document_mapping with explicit filename-to-ID mapping\n      -\
+        \ Example: document_mapping='[{\"filename\":\"contract.pdf\",\"document_id\":\"uuid-1\"},{\"filename\":\"new.pdf\"\
+        ,\"document_id\":null}]'\n      - Eliminates position-based ambiguity, safer for bulk amendments\n    - **Amendments\
+        \ - Option 2 (Legacy): Position-Based**\n      - Provide comma-separated document_id matching file order\n      -\
+        \ Example: files=[file1.pdf, file2.pdf], document_id=\"uuid-1,uuid-2\"\n      - Files must be in exact order matching\
+        \ document IDs\n    - System marks old chunks as non-latest and creates new versions\n    - Retrieval automatically\
+        \ returns only latest version\n\n    Args:\n        files: Document file(s) to ingest (multipart/form-data)\n    \
+        \    tenant_id: Tenant identifier (header, e.g., EMtenant1)\n        classification_context: Classification context\
+        \ (header, e.g., SOP)\n        language: Language code (header, e.g., EN)\n        ingestion_id: Batch-level tracking\
+        \ ID (auto-generated if not provided)\n        document_id: [LEGACY] Comma-separated document ID(s) for amendments\
+        \ (optional)\n        document_mapping: JSON array with explicit filename-to-document_id mapping (recommended)\n \
+        \       source_id: Optional source/use case identifier (form field)\n        batch_mode: Deprecated - all uploads\
+        \ use batch mode (optional)\n\n    Returns:\n        IngestionResponse: Response with batch_id and document statuses\n\
+        \            - status: PENDING (processing happens asynchronously)\n            - documents[]: List of uploaded files\
+        \ with initial metadata\n            - Total count of successful/failed uploads to MinIO"
+      tags:
+      - v1
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: string
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngestionResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/ingestions/{ingestion_id}:
+    get:
+      summary: Get the status of an ingestion request from dynamic table
+      operationId: get_get_ingestion_status
+      parameters:
+      - name: ingestion_id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: version
+        in: query
+        required: false
+        schema:
+          type: string
+          default: null
+      description: "Args:\n        ingestion_id: The ingestion ID to query\n        headers: Validated tenant headers (tenant-id,\
+        \ classification-context, language)\n        version: Specific version (optional, defaults to latest)\n\n    Returns:\n\
+        \        IngestionResponse with current status (latest version or specific version)"
+      tags:
+      - v1
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngestionResponse'
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/retrieval:
+    post:
+      summary: Unified retrieve endpoint supporting multiple retrieval methods
+      operationId: post_retrieve_documents
+      description: "Retrieves similar chunks based on the tenant's configured retrieval method.\n    Supports hybrid (vector\
+        \ + BM25), BM25 (keyword), and semantic (vector-only) search.\n\n    The retrieval method is determined by:\n    1.\
+        \ Checking the tenant's retrieval_method setting in tenant_config (hybrid, bm25, semantic)\n    2. Defaults to hybrid\
+        \ if not configured\n\n    When an ingestion_id is provided, the system automatically retrieves the latest version\n\
+        \    from PostgreSQL (using is_latest flag) to ensure only current document versions are returned.\n\n    Args:\n\
+        \        request: RetrievalRequest with:\n            - search_query (required): Natural language or keyword search\
+        \ query\n            - ingestion_id (optional): Filter to specific document (latest version fetched automatically)\n\
+        \            - chunk_limit (optional): Results per page (default=10, max=100)\n            - filter_criteria (optional):\
+        \ Similarity threshold and source_id filter\n        tenant_id: Tenant identifier (header)\n        classification_context:\
+        \ Classification context (header)\n        language: Language code (header)\n\n    Returns:\n        RetrievalResponse\
+        \ with matching chunks based on configured retrieval method\n\n    Note:\n        LLM summary is always generated\
+        \ and included in retrieval response.\n        The LLM model is configured per tenant in tenant_config.model_name\
+        \ field."
+      tags:
+      - v1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BackgroundTasks'
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetrievalResponse'
+        '400':
+          description: Bad request
+          content:
+            application/json:
+              schema:
+                type: object
+        '404':
+          description: Not found
+          content:
+            application/json:
+              schema:
+                type: object
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+  /v1/projects/init:
+    post:
+      summary: Initialize a new project with a dedicated Milvus vector collection.
+      operationId: post_initialize_project
+      parameters:
+      - name: tenant_id
+        in: header
+        required: true
+        schema:
+          type: string
+          default: Header(...
+      - name: classification_context
+        in: header
+        required: true
+        schema:
+          type: string
+          default: "Header(\n        ..."
+      - name: language
+        in: header
+        required: true
+        schema:
+          type: string
+          default: Header(...
+      - name: trace_id
+        in: header
+        required: false
+        schema:
+          type: string
+          default: null
+      - name: x_product_caller
+        in: header
+        required: false
+        schema:
+          type: string
+          default: null
+      - name: x_transaction_id
+        in: header
+        required: false
+        schema:
+          type: string
+          default: null
+      description: "This endpoint provisions an isolated enterprise memory space for a project and enforces\n    referential\
+        \ integrity. The (tenant-id, classification-context) pair must exist\n    in em_tenant_configs before a project can\
+        \ be created.\n\n    Processing flow:\n    1. Validates that (tenant-id, classification-context) exists in em_tenant_configs\n\
+        \    2. Checks for duplicate projects (same name + tenant + context + language)\n    3. Generates a unique project_id\
+        \ and Milvus collection name\n    4. Creates a dedicated Milvus collection for the project\n    5. Persists project\
+        \ metadata to PostgreSQL\n    6. If the DB insert fails after Milvus creation, the orphaned collection is automatically\
+        \ rolled back (dropped)\n\n    Classification context and language are taken from headers.\n\n    Error responses:\n\
+        \    - 400: Missing required fields or invalid input\n    - 404: Tenant configuration not found. Register the tenant\
+        \ in em_tenant_configs first.\n    - 409: Duplicate project with identical name, tenant, context, and language already\
+        \ exists.\n    - 422: (tenant_id, classification_context) violates the foreign key constraint on the em_projects table.\n\
+        \    - 500: Milvus collection creation failed or unexpected database error."
+      tags:
+      - v1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProjectInitRequest'
+      responses:
+        '201':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectInitResponse'
+        '409':
+          description: Conflict
+          content:
+            application/json:
+              schema:
+                type: object
+        '422':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                type: object
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+  /metrics/cache:
+    get:
+      summary: Cache metrics endpoint
+      operationId: get_cache_metrics
+      parameters:
+      - name: tenant_id
+        in: header
+        required: false
+        schema:
+          type: object
+          default: null
+      - name: trace_id
+        in: header
+        required: false
+        schema:
+          type: string
+          default: null
+      - name: x_product_caller
+        in: header
+        required: false
+        schema:
+          type: string
+          default: null
+      - name: x_transaction_id
+        in: header
+        required: false
+        schema:
+          type: string
+          default: null
+      description: "Returns performance metrics for the cache including:\n    - Cache hit rate\n    - Cache miss rate\n  \
+        \  - Average latencies\n    - Operation counts\n    \n    If tenant_id header is provided, returns tenant-specific\
+        \ metrics.\n    Otherwise, returns global metrics for all tenants.\n    \n    These metrics are useful for monitoring\
+        \ cache effectiveness and\n    tuning cache configuration."
+      tags:
+      - metrics
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: string
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+  /metrics/cache/reset:
+    post:
+      summary: Reset cache metrics
+      operationId: post_reset_cache_metrics
+      parameters:
+      - name: tenant_id
+        in: header
+        required: false
+        schema:
+          type: object
+          default: null
+      - name: trace_id
+        in: header
+        required: false
+        schema:
+          type: string
+          default: null
+      - name: x_product_caller
+        in: header
+        required: false
+        schema:
+          type: string
+          default: null
+      - name: x_transaction_id
+        in: header
+        required: false
+        schema:
+          type: string
+          default: null
+      description: "If tenant_id header is provided, resets only that tenant's metrics.\n    Otherwise, resets all global\
+        \ metrics.\n    \n    Useful for testing or starting fresh measurement periods."
+      tags:
+      - metrics
+      responses:
+        '200':
+          description: Successful response
+          content:
+            application/json:
+              schema:
+                type: string
+        '500':
+          description: Internal server error
+          content:
+            application/json:
+              schema:
+                type: object
+externalDocs:
+  url: https://github.com/Accenture-NEU/312826_Enterprise-Memory
+  description: Source repository
+components:
+  schemas:
+    BackgroundTasks:
+      type: object
+    IngestionResponse:
+      type: object
+      properties:
+        ingestion_id:
+          type: string
+        ingestion_status:
+          type: string
+        tenant_id:
+          type: string
+        classification_context:
+          type: string
+        language:
+          type: string
+        source_id:
+          type: string
+        collection_name:
+          type: string
+        total_documents:
+          type: integer
+        successful_uploads:
+          type: integer
+        failed_uploads:
+          type: integer
+        documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/DocumentInfo'
+        created_at:
+          type: string
+        message:
+          type: string
+        metadata:
+          type: object
+      required: []
+    ProjectInitRequest:
+      type: object
+      properties:
+        project_id:
+          type: string
+        project_name:
+          type: string
+        description:
+          type: string
+        embedding_dimension:
+          type: integer
+      required: []
+    ProjectInitResponse:
+      type: object
+      properties:
+        project_id:
+          type: string
+        tenant_id:
+          type: string
+        project_name:
+          type: string
+        description:
+          type: string
+        classification_context:
+          type: string
+        language:
+          type: string
+        milvus_collection_name:
+          type: string
+        status:
+          type: string
+        message:
+          type: string
+        created_at:
+          type: string
+        updated_at:
+          type: string
+        metadata:
+          type: string
+      required: []
+    RetrievalResponse:
+      type: object
+      properties:
+        search_query:
+          type: string
+        total_results:
+          type: integer
+        chunks:
+          type: array
+          items:
+            $ref: '#/components/schemas/ChunkResult'
+        metadata:
+          type: object
+        llm_response:
+          type: string
+        selected_sa:
+          type: string
+        sa_plan:
+          type: array
+        entities:
+          type: array
+          items:
+            $ref: '#/components/schemas/ArcEntity'
+        pipeline_metadata:
+          $ref: '#/components/schemas/PipelineMetadata'
+        warnings:
+          type: array
+      required:
+      - search_query
+      - total_results
+      - chunks
