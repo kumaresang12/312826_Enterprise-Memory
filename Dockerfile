@@ -21,6 +21,9 @@ RUN pip install --no-cache-dir \
     --retries 5 \
     -r requirements.txt
 
+# Auto-detect installed frameworks (FastAPI, httpx, etc.) and install OTel instrumentation libs
+RUN opentelemetry-bootstrap -a install
+
 # Copy application code
 COPY src/ ./src/
 COPY .env* ./

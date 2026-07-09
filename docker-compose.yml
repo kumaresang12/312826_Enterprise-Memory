@@ -6,6 +6,7 @@ services:
   # ============================================================================
   litellm-postgres:
     image: postgres:15
+    profiles: ['local-litellm']
     restart: unless-stopped
     container_name: litellm-db
     env_file:
@@ -27,6 +28,7 @@ services:
   # ============================================================================
   litellm:
     image: docker.litellm.ai/berriai/litellm:main-stable
+    profiles: ['local-litellm']
     restart: unless-stopped
     container_name: litellm-proxy
     depends_on:
@@ -222,8 +224,8 @@ services:
     env_file:
       - .env
     ports:
-      - '9000:9000'
-      - '9001:9001'
+      - '9010:9000'
+      - '9011:9001'
     volumes:
       - minio_data:/minio_data
     networks:
@@ -291,6 +293,11 @@ services:
       WATCHFILES_POLL_DELAY_MS: '700'
       # Local dev auth bypass
       EM_SKIP_AUTH: 'true'
+      # OpenTelemetry auto-instrumentation
+      OTEL_SERVICE_NAME: enterprise-memory
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
+      OTEL_TRACES_EXPORTER: otlp
+      OTEL_PYTHON_LOG_CORRELATION: 'true'
 
     ports:
       - '8000:8000'
@@ -299,6 +306,7 @@ services:
       - ./.env:/app/.env
     command:
       [
+        'opentelemetry-instrument',
         'uvicorn',
         'src.reinvention_ai_enterprise_memory.app:app',
         '--host',
@@ -311,6 +319,22 @@ services:
       - em_network
     extra_hosts:
       - 'host.docker.internal:host-gateway'
+
+  # ============================================================================
+  # OpenTelemetry Collector — receives OTLP from app, exports to ClickHouse
+  # ============================================================================
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.103.0
+    container_name: em_otel_collector
+    volumes:
+      - ./otel-collector-config.yaml:/etc/otelcol-contrib/config.yaml
+    ports:
+      - '4317:4317'
+    networks:
+      - em_network
+    extra_hosts:
+      - 'host.docker.internal:host-gateway'
+    restart: unless-stopped
 
   # ============================================================================
   # One-shot Purge Job (optional local execution)
