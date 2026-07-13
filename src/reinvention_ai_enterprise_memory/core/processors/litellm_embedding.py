@@ -511,6 +511,10 @@ class LiteLLMEmbeddingService:
                 timeout=self.llm_request_timeout
             )
 
+            # Log response details if error
+            if response.status_code >= 400:
+                logger.error(f"LiteLLM API error response (status {response.status_code}): {response.text}")
+            
             response.raise_for_status()
 
             # Parse response

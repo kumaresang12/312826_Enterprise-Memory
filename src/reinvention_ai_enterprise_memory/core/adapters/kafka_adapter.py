@@ -102,7 +102,6 @@ class KafkaEventProducer:
                     max_in_flight_requests_per_connection=5,
                     compression_type="gzip",  # Compress large documents
                     max_request_size=104857600,  # 100MB max message size
-                    buffer_memory=67108864,  # 64MB buffer
                     batch_size=32768,  # 32KB batches
                     linger_ms=10,  # Wait 10ms to batch messages
                     request_timeout_ms=30000,  # 30 second timeout

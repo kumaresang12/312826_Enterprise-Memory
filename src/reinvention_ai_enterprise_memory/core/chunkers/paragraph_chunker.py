@@ -53,6 +53,32 @@ class ParagraphChunker(BaseChunker):
             para_count = 0
 
             for para in paragraphs:
+                # If a single paragraph exceeds max_chunk_size, split it into sentences
+                if len(para) > max_chunk_size:
+                    # Split oversized paragraph by sentences
+                    sentences = [s.strip() for s in para.replace('! ', '!|').replace('? ', '?|').replace('. ', '.|').split('|') if s.strip()]
+                    for sentence in sentences:
+                        # If even a single sentence is too long, force it into chunks
+                        if len(sentence) > max_chunk_size:
+                            # Split into fixed-size chunks
+                            for i in range(0, len(sentence), max_chunk_size):
+                                chunk_part = sentence[i:i + max_chunk_size]
+                                if current_chunk:
+                                    chunks.append(current_chunk)
+                                chunks.append(chunk_part)
+                                current_chunk = ""
+                                para_count = 0
+                        else:
+                            candidate = (current_chunk + ' ' + sentence) if current_chunk else sentence
+                            if current_chunk and len(candidate) > max_chunk_size:
+                                chunks.append(current_chunk)
+                                current_chunk = sentence
+                                para_count = 1
+                            else:
+                                current_chunk = candidate
+                                para_count += 1
+                    continue
+                
                 candidate = (current_chunk + '\n' + para) if current_chunk else para
 
                 # If adding this paragraph exceeds max size or paragraph count, finalize current chunk

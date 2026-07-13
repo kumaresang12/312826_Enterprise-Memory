@@ -24,3 +24,6 @@ service:
     traces:
       receivers: [otlp]
       exporters: [clickhouse]
+    metrics:
+      receivers: [otlp]
+      exporters: [clickhouse]

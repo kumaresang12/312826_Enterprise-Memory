@@ -34,7 +34,7 @@ def create_tenant(
     classification_context: str,
     tenant_name: str | None = None,
     region: str = "us-east-1",
-    model_name: str = "google.gemma-3-27b-it",
+    model_name: str = "bedrock-claude-sonnet-4-6",
     embedding_model_id: str = "cohere.embed-multilingual-v3",
     chunking_strategy: str = "paragraph",
     retrieval_method: str = "semantic",
@@ -263,7 +263,7 @@ Examples:
   python create_tenant.py --tenant-id EMtenant1 --context SOP
 
   # Create a tenant with custom settings
-  python create_tenant.py --tenant-id EMtenant1 --context FAQ --name "FAQ Tenant" --model google.gemma-3-27b-it
+  python create_tenant.py --tenant-id EMtenant1 --context FAQ --name "FAQ Tenant" --model bedrock-claude
 
   # Create a tenant with BM25 retrieval
   python create_tenant.py --tenant-id EMtenant2 --context Policy --retrieval bm25
@@ -284,8 +284,8 @@ Examples:
 
     parser.add_argument(
         "--model",
-        default="google.gemma-3-27b-it",
-        help="LLM model name (default: google.gemma-3-27b-it)",
+        default="bedrock-claude-sonnet-4-6",
+        help="LLM model name (default: bedrock-claude-sonnet-4-6)",
     )
 
     parser.add_argument(

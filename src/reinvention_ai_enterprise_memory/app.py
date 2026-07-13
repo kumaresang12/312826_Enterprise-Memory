@@ -950,6 +950,7 @@ async def retrieve_documents(
 
         # Get LiteLLM configuration from environment
         litellm_proxy_url = os.getenv("LITELLM_PROXY_URL")
+        litellm_api_key = os.getenv("DEFAULT_LITELLM_API_KEY")
 
         team_id = None
         team_key = None

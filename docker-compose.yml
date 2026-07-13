@@ -284,7 +284,7 @@ services:
       MILVUS_TOKEN: milvus-enterprise-memory-token-2026
       MILVUS_DB: default
       # Kafka Configuration
-      KAFKA_ENABLED: 'true'
+      KAFKA_ENABLED: ${KAFKA_ENABLED}
       KAFKA_BROKERS: kafka:9092
       KAFKA_TOPIC_INGESTION: document.ingestion.events
       KAFKA_TOPIC_DLQ: document.ingestion.dlq
@@ -328,8 +328,8 @@ services:
     container_name: em_otel_collector
     volumes:
       - ./otel-collector-config.yaml:/etc/otelcol-contrib/config.yaml
-    ports:
-      - '4317:4317'
+    # Port 4317 removed to avoid conflict with ASL's collector
+    # EM app communicates via internal network (em_network) so external port not needed
     networks:
       - em_network
     extra_hosts:
@@ -393,7 +393,7 @@ services:
       MILVUS_TOKEN: milvus-enterprise-memory-token-2026
       MILVUS_DB: default
       # Kafka Configuration
-      KAFKA_ENABLED: 'true'
+      KAFKA_ENABLED: ${KAFKA_ENABLED}
       KAFKA_BROKERS: kafka:9092
       KAFKA_CONSUMER_GROUP: enterprise-memory-ingestion-group
       KAFKA_TOPIC_INGESTION: document.ingestion.events
