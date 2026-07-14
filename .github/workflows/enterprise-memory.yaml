@@ -3,9 +3,9 @@ run-name: Enterprise Memory Build and Deploy | env=${{ github.event.inputs.envir
 
 on:
   # Uncomment this section when you are ready for a full automated build+deploy
-  #push:
-  #branches:
-  # - feat/RIAI-1234-EM-pipelines
+  push:
+    branches:
+    - releases/RIAI-SPRINT-13-v1.0.0-demo03-deploy
   #     - main
   #     - dev
   #   paths:
