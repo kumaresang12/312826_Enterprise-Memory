@@ -5,25 +5,15 @@ receivers:
         endpoint: 0.0.0.0:4317
 
 exporters:
-  # Raw ClickHouse — queryable via SQL at localhost:8123
-  clickhouse:
-    endpoint: tcp://host.docker.internal:9000
-    database: otel
-    username: default
-    password: ""
-    create_schema: true
-    ttl: 72h
-    retry_on_failure:
-      enabled: true
-      initial_interval: 5s
-      max_interval: 30s
-      max_elapsed_time: 300s
+  # Reach SigNoz collector via the host-mapped port (24317→4317).
+  # Cannot use 'signoz-otel-collector:4317' directly — different Docker network.
+  otlp:
+    endpoint: host.docker.internal:24317
+    tls:
+      insecure: true
 
 service:
   pipelines:
     traces:
       receivers: [otlp]
-      exporters: [clickhouse]
-    metrics:
-      receivers: [otlp]
-      exporters: [clickhouse]
+      exporters: [otlp]
