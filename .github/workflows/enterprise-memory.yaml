@@ -36,7 +36,7 @@ on:
           - perf01
           - demo02
           - sbeng01
-        default: "devops11"
+        default: "demo03"
 
       deploy:
         description: "Deploy to Kubernetes after build"
