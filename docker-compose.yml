@@ -297,6 +297,7 @@ services:
       OTEL_SERVICE_NAME: enterprise-memory
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4317
       OTEL_TRACES_EXPORTER: otlp
+      OTEL_METRICS_EXPORTER: otlp
       OTEL_PYTHON_LOG_CORRELATION: 'true'
 
     ports:
@@ -324,7 +325,7 @@ services:
   # OpenTelemetry Collector — receives OTLP from app, exports to ClickHouse
   # ============================================================================
   otel-collector:
-    image: otel/opentelemetry-collector-contrib:0.103.0
+    image: otel/opentelemetry-collector-contrib:0.110.0
     container_name: em_otel_collector
     volumes:
       - ./otel-collector-config.yaml:/etc/otelcol-contrib/config.yaml
