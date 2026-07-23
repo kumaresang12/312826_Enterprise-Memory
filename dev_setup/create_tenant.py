@@ -256,7 +256,7 @@ def create_tenant(
         logger.info(f"LLM Request Timeout:    {litellm_llm_request_timeout}s")
         logger.info(f"Retrieval Max IDs:      {retrieval_max_ingestion_ids}")
         logger.info(f"LiteLLM Team ID:        {team_id}")
-        logger.info(f"LiteLLM Team Key:       {team_key[:20]}...{team_key[-10:]}")
+        logger.info("LiteLLM Team Key:       [stored securely]")
         logger.info("=" * 60)
 
         return tenant_config

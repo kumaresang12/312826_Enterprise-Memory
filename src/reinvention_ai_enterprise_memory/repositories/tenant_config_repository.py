@@ -196,8 +196,8 @@ class TenantConfigRepository:
                     return value
             except Exception:
                 logger.warning(
-                    "Failed reading LiteLLM secret ref=%s, falling back to legacy value",
-                    secret_ref,
+                    "Failed reading LiteLLM secret (has_secret_ref=%s), falling back to legacy value",
+                    bool(secret_ref),
                     exc_info=True,
                 )
         return fallback_plaintext
@@ -245,11 +245,14 @@ class TenantConfigRepository:
         team_key_plain = getattr(tenant_record, "litellm_team_key", None)
         changed = False
 
-        if api_key_plain and not api_ref:
+        if api_key_plain:
             try:
-                api_ref = self._build_secret_ref(tenant_id, classification_context, "litellm_api_key")
+                if not api_ref:
+                    api_ref = self._build_secret_ref(
+                        tenant_id, classification_context, "litellm_api_key"
+                    )
+                    tenant_record.litellm_api_key_secret_ref = api_ref
                 self.secret_store.set_secret(api_ref, api_key_plain)
-                tenant_record.litellm_api_key_secret_ref = api_ref
                 tenant_record.litellm_api_key = None
                 changed = True
             except Exception:
@@ -260,11 +263,14 @@ class TenantConfigRepository:
                     exc_info=True,
                 )
 
-        if team_key_plain and not team_ref:
+        if team_key_plain:
             try:
-                team_ref = self._build_secret_ref(tenant_id, classification_context, "litellm_team_key")
+                if not team_ref:
+                    team_ref = self._build_secret_ref(
+                        tenant_id, classification_context, "litellm_team_key"
+                    )
+                    tenant_record.litellm_team_key_secret_ref = team_ref
                 self.secret_store.set_secret(team_ref, team_key_plain)
-                tenant_record.litellm_team_key_secret_ref = team_ref
                 tenant_record.litellm_team_key = None
                 changed = True
             except Exception:
@@ -275,11 +281,14 @@ class TenantConfigRepository:
                     exc_info=True,
                 )
 
-        if team_id_plain and not team_id_ref:
+        if team_id_plain:
             try:
-                team_id_ref = self._build_secret_ref(tenant_id, classification_context, "litellm_team_id")
+                if not team_id_ref:
+                    team_id_ref = self._build_secret_ref(
+                        tenant_id, classification_context, "litellm_team_id"
+                    )
+                    tenant_record.litellm_team_id_secret_ref = team_id_ref
                 self.secret_store.set_secret(team_id_ref, team_id_plain)
-                tenant_record.litellm_team_id_secret_ref = team_id_ref
                 tenant_record.litellm_team_id = None
                 changed = True
             except Exception:
@@ -291,12 +300,21 @@ class TenantConfigRepository:
                 )
 
         if changed:
-            self.db.commit()
-            logger.info(
-                "Migrated plaintext LiteLLM keys to secret store for tenant_id=%s, context=%s",
-                tenant_id,
-                classification_context,
-            )
+            try:
+                self.db.commit()
+                logger.info(
+                    "Migrated plaintext LiteLLM keys to secret store for tenant_id=%s, context=%s",
+                    tenant_id,
+                    classification_context,
+                )
+            except Exception:
+                self._safe_rollback()
+                logger.warning(
+                    "Deferred plaintext LiteLLM cleanup due to DB commit failure for tenant_id=%s, context=%s",
+                    tenant_id,
+                    classification_context,
+                    exc_info=True,
+                )
 
         return api_ref, team_id_ref, team_ref
 

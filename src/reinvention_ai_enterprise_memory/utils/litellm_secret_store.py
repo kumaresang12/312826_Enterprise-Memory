@@ -64,8 +64,11 @@ class LiteLLMSecretStore:
         try:
             response = client.get_secret_value(SecretId=secret_ref)
         except ClientError as exc:
-            logger.error("Failed retrieving secret ref=%s from AWS", secret_ref)
-            raise RuntimeError(f"Unable to read secret ref={secret_ref}") from exc
+            logger.error(
+                "Failed retrieving LiteLLM secret from AWS (has_secret_ref=%s)",
+                bool(secret_ref),
+            )
+            raise RuntimeError("Unable to read LiteLLM secret from AWS Secrets Manager") from exc
 
         secret_text = response.get("SecretString")
         if secret_text is None and response.get("SecretBinary") is not None:
@@ -90,9 +93,14 @@ class LiteLLMSecretStore:
         except ClientError as exc:
             code = (exc.response or {}).get("Error", {}).get("Code", "")
             if code == "ResourceNotFoundException":
-                client.create_secret(Name=secret_ref, SecretString=secret_value)
-                return
-            raise
+                try:
+                    client.create_secret(Name=secret_ref, SecretString=secret_value)
+                    return
+                except ClientError as create_exc:
+                    raise RuntimeError(
+                        "Unable to write LiteLLM secret to AWS Secrets Manager"
+                    ) from create_exc
+            raise RuntimeError("Unable to write LiteLLM secret to AWS Secrets Manager") from exc
 
     def _secrets_file_path(self) -> Path:
         path = os.getenv(
@@ -123,6 +131,13 @@ class LiteLLMSecretStore:
     def _persist_file_store(self, path: Path, data: dict[str, str]) -> None:
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(data, indent=2, sort_keys=True), encoding="utf-8")
+        try:
+            os.chmod(path, 0o600)
+        except Exception:
+            logger.warning(
+                "Failed setting permissions on LiteLLM secrets file",
+                exc_info=True,
+            )
 
     def _get_secret_file(self, secret_ref: str) -> str | None:
         path = self._secrets_file_path()
@@ -137,7 +152,7 @@ class LiteLLMSecretStore:
                 return cipher.decrypt(enc_value.encode("utf-8")).decode("utf-8")
             except InvalidToken as exc:
                 raise RuntimeError(
-                    f"Unable to decrypt LiteLLM secret for ref={secret_ref}"
+                    "Unable to decrypt LiteLLM secret from local secure store"
                 ) from exc
 
     def _set_secret_file(self, secret_ref: str, secret_value: str) -> None:
