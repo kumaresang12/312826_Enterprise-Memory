@@ -727,8 +727,6 @@ async def create_ingestion(
                 source_id=source_id,
                 document_ids=document_id_list if document_id_list else None,
                 litellm_proxy_url=litellm_proxy_url,
-                litellm_team_id=team_id,
-                litellm_team_key=team_key,
                 embedding_model=embedding_model,
                 chunking_strategy=chunking_strategy,
                 embedding_batch_size=tenant_config.embedding_batch_size,

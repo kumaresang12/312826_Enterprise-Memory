@@ -95,8 +95,6 @@ class BatchIngestionService:
         document_ids: list[str] = None,
         metadata: dict[str, Any] = None,
         litellm_proxy_url: str = None,
-        litellm_team_id: str = None,
-        litellm_team_key: str = None,
         embedding_model: str = None,
         chunking_strategy: str = None,
         embedding_batch_size: int = None,
@@ -129,8 +127,6 @@ class BatchIngestionService:
             source_id: Source/use case identifier
             document_ids: List of document ID(s) for amendments (must match files count, requires ingestion_id)
             litellm_proxy_url: LiteLLM proxy URL
-            litellm_team_id: Tenant's LiteLLM team ID
-            litellm_team_key: Tenant's LiteLLM API key
             embedding_model: Model to use for embeddings
             chunking_strategy: Document chunking strategy
             embedding_batch_size: Number of embeddings to process in a single batch request
@@ -226,8 +222,6 @@ class BatchIngestionService:
                     transaction_id=transaction_id,
                     jwt_token=jwt_token,
                     litellm_proxy_url=litellm_proxy_url,
-                    litellm_team_id=litellm_team_id,
-                    litellm_team_key=litellm_team_key,
                     embedding_model=embedding_model,
                     chunking_strategy=chunking_strategy,
                     embedding_batch_size=embedding_batch_size,
@@ -518,8 +512,6 @@ class BatchIngestionService:
         transaction_id: str | None,
         jwt_token: str | None,
         litellm_proxy_url: str | None,
-        litellm_team_id: str | None,
-        litellm_team_key: str | None,
         embedding_model: str | None,
         chunking_strategy: str | None,
         embedding_batch_size: int | None,
@@ -695,8 +687,6 @@ class BatchIngestionService:
                 "classification_context": classification_context,
                 "language": language,
                 "litellm_proxy_url": litellm_proxy_url,
-                "litellm_team_id": litellm_team_id,
-                "litellm_team_key": litellm_team_key,
                 "embedding_model": embedding_model,
                 "chunking_strategy": chunking_strategy,
                 "embedding_batch_size": embedding_batch_size,

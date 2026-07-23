@@ -31,6 +31,9 @@ This repository is structured to ensure seamless navigation and quick access to 
   - [Architecture Blueprints](https://github.com/Accenture-NEU/312826_architecture_blueprints)
   - [CI/CD Actions](https://github.com/Accenture-NEU/312826_ci-cd)
 
+## Operational Runbooks
+- [LiteLLM Tenant Secret Storage Runbook](docs/litellm-secret-storage-runbook.md)
+
 ## Continuous Integration (CI) Pipeline
 As a contributor, you are responsible for the CI pipeline. Ensure that all changes are matching the guidelines in each static branch. Inform the `neu.riai.devops` team about any newly added artifacts that require deployment pipelines into environments.
 

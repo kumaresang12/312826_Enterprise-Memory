@@ -88,6 +88,12 @@ def create_tenant(
 
         logger.info(f"Using LiteLLM proxy: {litellm_proxy_url}")
 
+        secret_backend = os.getenv("LITELLM_SECRET_BACKEND", "file").strip().lower()
+        if secret_backend == "file" and not os.getenv("LITELLM_SECRETS_FILE_KEY"):
+            raise ValueError(
+                "LITELLM_SECRETS_FILE_KEY is required when LITELLM_SECRET_BACKEND=file"
+            )
+
         # Initialize LiteLLM team service with master key
         team_service = LiteLLMTeam(proxy_url=litellm_proxy_url, api_key=litellm_master_key)
 
@@ -173,7 +179,12 @@ def create_tenant(
                 existing_tenant.retrieval_max_ingestion_ids = retrieval_max_ingestion_ids
                 existing_tenant.is_active = True
 
-                tenant_repo.update_tenant_config(tenant_id, existing_tenant)
+                updated = tenant_repo.update_tenant_config(tenant_id, existing_tenant)
+                if not updated:
+                    raise RuntimeError(
+                        "Tenant configuration update failed. "
+                        "Check tenant_config_repository logs for root cause."
+                    )
                 logger.info("✓ Updated tenant configuration")
                 return existing_tenant
 
@@ -216,7 +227,12 @@ def create_tenant(
             is_active=True,
         )
 
-        tenant_repo.create_tenant_config(tenant_config)
+        created = tenant_repo.create_tenant_config(tenant_config)
+        if not created:
+            raise RuntimeError(
+                "Tenant configuration create failed. "
+                "Check tenant_config_repository logs for root cause."
+            )
         logger.info("✓ Created tenant configuration in database")
 
         # Step 5: Summary

@@ -51,6 +51,8 @@ Pillow>=10.0.0
 # HTTP Client
 httpx>=0.26.0
 requests>=2.31.0
+boto3>=1.35.0
+cryptography>=43.0.0
 
 # JWT / Auth
 PyJWT[crypto]>=2.8.0

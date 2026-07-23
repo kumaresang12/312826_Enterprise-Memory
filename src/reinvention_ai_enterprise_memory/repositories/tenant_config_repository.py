@@ -10,6 +10,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from src.reinvention_ai_enterprise_memory.config.database import SessionLocal, TenantConfigTable
 from src.reinvention_ai_enterprise_memory.models.tenant_config import TenantConfig
+from src.reinvention_ai_enterprise_memory.utils.litellm_secret_store import LiteLLMSecretStore
 
 logger = logging.getLogger(__name__)
 
@@ -24,13 +25,16 @@ def _env_bool(name: str, default: bool) -> bool:
 class TenantConfigRepository:
     """Repository for tenant configuration operations"""
 
-    _schema_ready: bool = False
+    _presigned_schema_ready: bool = False
+    _secret_ref_schema_ready: bool = False
     _schema_lock: Lock = Lock()
 
     def __init__(self):
         self.db: Session = SessionLocal()
+        self.secret_store = LiteLLMSecretStore()
         if _env_bool("TENANT_CONFIG_RUNTIME_SCHEMA_SYNC", True):
             self._ensure_presigned_url_columns_once()
+            self._ensure_secret_ref_columns_once()
 
         if not self._has_required_presigned_url_columns():
             raise RuntimeError(
@@ -39,15 +43,31 @@ class TenantConfigRepository:
                 "Run migrations/startup schema sync, or enable "
                 "TENANT_CONFIG_RUNTIME_SCHEMA_SYNC=true."
             )
+        if not self._has_required_secret_ref_columns():
+            raise RuntimeError(
+                "Tenant config schema is missing required columns "
+                "(litellm_api_key_secret_ref, litellm_team_id_secret_ref, litellm_team_key_secret_ref). "
+                "Run migrations/startup schema sync, or enable "
+                "TENANT_CONFIG_RUNTIME_SCHEMA_SYNC=true."
+            )
 
     def _ensure_presigned_url_columns_once(self) -> None:
-        if TenantConfigRepository._schema_ready:
+        if TenantConfigRepository._presigned_schema_ready:
             return
         with TenantConfigRepository._schema_lock:
-            if TenantConfigRepository._schema_ready:
+            if TenantConfigRepository._presigned_schema_ready:
                 return
             if self._ensure_presigned_url_columns():
-                TenantConfigRepository._schema_ready = True
+                TenantConfigRepository._presigned_schema_ready = True
+
+    def _ensure_secret_ref_columns_once(self) -> None:
+        if TenantConfigRepository._secret_ref_schema_ready:
+            return
+        with TenantConfigRepository._schema_lock:
+            if TenantConfigRepository._secret_ref_schema_ready:
+                return
+            if self._ensure_secret_ref_columns():
+                TenantConfigRepository._secret_ref_schema_ready = True
 
     def _has_required_presigned_url_columns(self) -> bool:
         """Return True when em_tenant_configs has required presigned URL columns."""
@@ -70,6 +90,30 @@ class TenantConfigRepository:
             }.issubset(available)
         except Exception:
             logger.warning("Failed validating tenant config schema columns", exc_info=True)
+            return False
+
+    def _has_required_secret_ref_columns(self) -> bool:
+        """Return True when em_tenant_configs has required secret reference columns."""
+        try:
+            rows = self.db.execute(
+                text(
+                    """
+                    SELECT column_name
+                    FROM information_schema.columns
+                    WHERE table_schema = 'public'
+                      AND table_name = 'em_tenant_configs'
+                      AND column_name IN ('litellm_api_key_secret_ref', 'litellm_team_id_secret_ref', 'litellm_team_key_secret_ref')
+                    """
+                )
+            ).fetchall()
+            available = {row[0] for row in rows}
+            return {
+                "litellm_api_key_secret_ref",
+                "litellm_team_id_secret_ref",
+                "litellm_team_key_secret_ref",
+            }.issubset(available)
+        except Exception:
+            logger.warning("Failed validating tenant config secret ref columns", exc_info=True)
             return False
 
     def _ensure_presigned_url_columns(self) -> bool:
@@ -101,6 +145,161 @@ class TenantConfigRepository:
             )
             return False
 
+    def _ensure_secret_ref_columns(self) -> bool:
+        """Migration-safe schema alignment for LiteLLM secret reference fields."""
+        try:
+            self.db.execute(
+                text(
+                    """
+                    ALTER TABLE em_tenant_configs
+                    ADD COLUMN IF NOT EXISTS litellm_api_key_secret_ref VARCHAR;
+                    """
+                )
+            )
+            self.db.execute(
+                text(
+                    """
+                    ALTER TABLE em_tenant_configs
+                    ADD COLUMN IF NOT EXISTS litellm_team_id_secret_ref VARCHAR;
+                    """
+                )
+            )
+            self.db.execute(
+                text(
+                    """
+                    ALTER TABLE em_tenant_configs
+                    ADD COLUMN IF NOT EXISTS litellm_team_key_secret_ref VARCHAR;
+                    """
+                )
+            )
+            self.db.commit()
+            return True
+        except Exception:
+            self.db.rollback()
+            logger.warning(
+                "Failed ensuring tenant config schema for secret reference fields",
+                exc_info=True,
+            )
+            return False
+
+    @staticmethod
+    def _build_secret_ref(tenant_id: str, classification_context: str, key_name: str) -> str:
+        safe_tenant = (tenant_id or "unknown").strip().lower()
+        safe_context = (classification_context or "default").strip().lower()
+        return f"em/{safe_tenant}/{safe_context}/{key_name}"
+
+    def _resolve_secret_value(self, secret_ref: str | None, fallback_plaintext: str | None) -> str | None:
+        if secret_ref:
+            try:
+                value = self.secret_store.get_secret(secret_ref)
+                if value:
+                    return value
+            except Exception:
+                logger.warning(
+                    "Failed reading LiteLLM secret ref=%s, falling back to legacy value",
+                    secret_ref,
+                    exc_info=True,
+                )
+        return fallback_plaintext
+
+    def _persist_litellm_secrets(
+        self,
+        tenant_id: str,
+        classification_context: str,
+        tenant_config: TenantConfig,
+    ) -> tuple[str | None, str | None, str | None]:
+        api_key = getattr(tenant_config, "litellm_api_key", None)
+        team_id = getattr(tenant_config, "litellm_team_id", None)
+        team_key = getattr(tenant_config, "litellm_team_key", None)
+        api_ref = getattr(tenant_config, "litellm_api_key_secret_ref", None)
+        team_id_ref = getattr(tenant_config, "litellm_team_id_secret_ref", None)
+        team_ref = getattr(tenant_config, "litellm_team_key_secret_ref", None)
+
+        if api_key:
+            if not api_ref:
+                api_ref = self._build_secret_ref(tenant_id, classification_context, "litellm_api_key")
+            self.secret_store.set_secret(api_ref, api_key)
+
+        if team_key:
+            if not team_ref:
+                team_ref = self._build_secret_ref(tenant_id, classification_context, "litellm_team_key")
+            self.secret_store.set_secret(team_ref, team_key)
+
+        if team_id:
+            if not team_id_ref:
+                team_id_ref = self._build_secret_ref(tenant_id, classification_context, "litellm_team_id")
+            self.secret_store.set_secret(team_id_ref, team_id)
+
+        return api_ref, team_id_ref, team_ref
+
+    def _migrate_plaintext_secrets_if_needed(self, tenant_record) -> tuple[str | None, str | None, str | None]:
+        """Move legacy plaintext keys to secret store and clear DB plaintext columns."""
+        tenant_id = getattr(tenant_record, "tenant_id", "")
+        classification_context = getattr(tenant_record, "classification_context", "")
+
+        api_ref = getattr(tenant_record, "litellm_api_key_secret_ref", None)
+        team_id_ref = getattr(tenant_record, "litellm_team_id_secret_ref", None)
+        team_ref = getattr(tenant_record, "litellm_team_key_secret_ref", None)
+        api_key_plain = getattr(tenant_record, "litellm_api_key", None)
+        team_id_plain = getattr(tenant_record, "litellm_team_id", None)
+        team_key_plain = getattr(tenant_record, "litellm_team_key", None)
+        changed = False
+
+        if api_key_plain and not api_ref:
+            try:
+                api_ref = self._build_secret_ref(tenant_id, classification_context, "litellm_api_key")
+                self.secret_store.set_secret(api_ref, api_key_plain)
+                tenant_record.litellm_api_key_secret_ref = api_ref
+                tenant_record.litellm_api_key = None
+                changed = True
+            except Exception:
+                logger.warning(
+                    "Failed migrating plaintext litellm_api_key for tenant_id=%s, context=%s",
+                    tenant_id,
+                    classification_context,
+                    exc_info=True,
+                )
+
+        if team_key_plain and not team_ref:
+            try:
+                team_ref = self._build_secret_ref(tenant_id, classification_context, "litellm_team_key")
+                self.secret_store.set_secret(team_ref, team_key_plain)
+                tenant_record.litellm_team_key_secret_ref = team_ref
+                tenant_record.litellm_team_key = None
+                changed = True
+            except Exception:
+                logger.warning(
+                    "Failed migrating plaintext litellm_team_key for tenant_id=%s, context=%s",
+                    tenant_id,
+                    classification_context,
+                    exc_info=True,
+                )
+
+        if team_id_plain and not team_id_ref:
+            try:
+                team_id_ref = self._build_secret_ref(tenant_id, classification_context, "litellm_team_id")
+                self.secret_store.set_secret(team_id_ref, team_id_plain)
+                tenant_record.litellm_team_id_secret_ref = team_id_ref
+                tenant_record.litellm_team_id = None
+                changed = True
+            except Exception:
+                logger.warning(
+                    "Failed migrating plaintext litellm_team_id for tenant_id=%s, context=%s",
+                    tenant_id,
+                    classification_context,
+                    exc_info=True,
+                )
+
+        if changed:
+            self.db.commit()
+            logger.info(
+                "Migrated plaintext LiteLLM keys to secret store for tenant_id=%s, context=%s",
+                tenant_id,
+                classification_context,
+            )
+
+        return api_ref, team_id_ref, team_ref
+
     def _safe_rollback(self) -> None:
         """Rollback current transaction if session is in failed state."""
         try:
@@ -131,6 +330,20 @@ class TenantConfigRepository:
             if not tenant_record:
                 logger.warning(f"Tenant configuration not found for tenant_id: {tenant_id}, classification_context: {classification_context}")
                 return None
+
+            api_key_ref, team_id_ref, team_key_ref = self._migrate_plaintext_secrets_if_needed(tenant_record)
+            resolved_api_key = self._resolve_secret_value(
+                api_key_ref,
+                getattr(tenant_record, "litellm_api_key", None),
+            )
+            resolved_team_id = self._resolve_secret_value(
+                team_id_ref,
+                getattr(tenant_record, "litellm_team_id", None),
+            )
+            resolved_team_key = self._resolve_secret_value(
+                team_key_ref,
+                getattr(tenant_record, "litellm_team_key", None),
+            )
             
             # Convert to Pydantic model
             tenant_config = TenantConfig(
@@ -141,10 +354,13 @@ class TenantConfigRepository:
                 model_name=tenant_record.model_name,
                 embedding_model_id=tenant_record.embedding_model_id,
                 litellm_mode=getattr(tenant_record, "litellm_mode", "proxy"),
-                litellm_api_key=getattr(tenant_record, "litellm_api_key", None),
+                litellm_api_key=resolved_api_key,
+                litellm_api_key_secret_ref=api_key_ref,
                 litellm_proxy_url=getattr(tenant_record, "litellm_proxy_url", None),
-                litellm_team_id=getattr(tenant_record, "litellm_team_id", None),
-                litellm_team_key=getattr(tenant_record, "litellm_team_key", None),
+                litellm_team_id=resolved_team_id,
+                litellm_team_id_secret_ref=team_id_ref,
+                litellm_team_key=resolved_team_key,
+                litellm_team_key_secret_ref=team_key_ref,
                 embedding_batch_size=getattr(tenant_record, "embedding_batch_size", 128),
                 embedding_max_text_chars=getattr(tenant_record, "embedding_max_text_chars", 20000),
                 embedding_request_connect_timeout=getattr(
@@ -207,6 +423,12 @@ class TenantConfigRepository:
             True if successful, False otherwise
         """
         try:
+            api_key_ref, team_id_ref, team_key_ref = self._persist_litellm_secrets(
+                tenant_id=tenant_config.tenant_id,
+                classification_context=tenant_config.classification_context,
+                tenant_config=tenant_config,
+            )
+
             tenant_record = TenantConfigTable(
                 tenant_id=tenant_config.tenant_id,
                 classification_context=tenant_config.classification_context,
@@ -215,10 +437,13 @@ class TenantConfigRepository:
                 model_name=tenant_config.model_name,
                 embedding_model_id=tenant_config.embedding_model_id,
                 litellm_mode=getattr(tenant_config, "litellm_mode", "proxy"),
-                litellm_api_key=getattr(tenant_config, "litellm_api_key", None),
+                litellm_api_key=None,
+                litellm_api_key_secret_ref=api_key_ref,
                 litellm_proxy_url=getattr(tenant_config, "litellm_proxy_url", None),
-                litellm_team_id=getattr(tenant_config, "litellm_team_id", None),
-                litellm_team_key=getattr(tenant_config, "litellm_team_key", None),
+                litellm_team_id=None,
+                litellm_team_id_secret_ref=team_id_ref,
+                litellm_team_key=None,
+                litellm_team_key_secret_ref=team_key_ref,
                 embedding_batch_size=getattr(tenant_config, "embedding_batch_size", 128),
                 embedding_max_text_chars=getattr(tenant_config, "embedding_max_text_chars", 20000),
                 embedding_request_connect_timeout=getattr(
@@ -288,6 +513,12 @@ class TenantConfigRepository:
             True if successful, False otherwise
         """
         try:
+            api_key_ref, team_id_ref, team_key_ref = self._persist_litellm_secrets(
+                tenant_id=tenant_id,
+                classification_context=tenant_config.classification_context,
+                tenant_config=tenant_config,
+            )
+
             tenant_record = (
                 self.db.query(TenantConfigTable)
                 .filter(
@@ -308,10 +539,25 @@ class TenantConfigRepository:
             tenant_record.model_name = tenant_config.model_name
             tenant_record.embedding_model_id = tenant_config.embedding_model_id
             tenant_record.litellm_mode = tenant_config.litellm_mode
-            tenant_record.litellm_api_key = tenant_config.litellm_api_key
+            tenant_record.litellm_api_key = None
+            tenant_record.litellm_api_key_secret_ref = (
+                api_key_ref
+                or getattr(tenant_config, "litellm_api_key_secret_ref", None)
+                or getattr(tenant_record, "litellm_api_key_secret_ref", None)
+            )
             tenant_record.litellm_proxy_url = tenant_config.litellm_proxy_url
-            tenant_record.litellm_team_id = tenant_config.litellm_team_id
-            tenant_record.litellm_team_key = tenant_config.litellm_team_key
+            tenant_record.litellm_team_id = None
+            tenant_record.litellm_team_id_secret_ref = (
+                team_id_ref
+                or getattr(tenant_config, "litellm_team_id_secret_ref", None)
+                or getattr(tenant_record, "litellm_team_id_secret_ref", None)
+            )
+            tenant_record.litellm_team_key = None
+            tenant_record.litellm_team_key_secret_ref = (
+                team_key_ref
+                or getattr(tenant_config, "litellm_team_key_secret_ref", None)
+                or getattr(tenant_record, "litellm_team_key_secret_ref", None)
+            )
             tenant_record.embedding_batch_size = tenant_config.embedding_batch_size
             tenant_record.embedding_max_text_chars = tenant_config.embedding_max_text_chars
             tenant_record.embedding_request_connect_timeout = (

@@ -85,9 +85,12 @@ class TenantConfigTable(Base):
     # LiteLLM configuration
     litellm_mode = Column(String, default="proxy", nullable=False)
     litellm_api_key = Column(String, nullable=True)
+    litellm_api_key_secret_ref = Column(String, nullable=True)
     litellm_proxy_url = Column(String, nullable=True)
     litellm_team_id = Column(String, nullable=True)
+    litellm_team_id_secret_ref = Column(String, nullable=True)
     litellm_team_key = Column(String, nullable=True)
+    litellm_team_key_secret_ref = Column(String, nullable=True)
     embedding_batch_size = Column(Integer, default=128)
     embedding_max_text_chars = Column(Integer, default=20000)
     embedding_request_connect_timeout = Column(Integer, default=10)

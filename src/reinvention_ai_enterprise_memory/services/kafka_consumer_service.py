@@ -22,6 +22,9 @@ from typing import Any
 
 from kafka import KafkaConsumer
 from kafka.errors import KafkaError
+from src.reinvention_ai_enterprise_memory.repositories.tenant_config_repository import (
+    TenantConfigRepository,
+)
 from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
     emit_chunking_completed_event,
     emit_document_parsing_completed_event,
@@ -181,10 +184,9 @@ class KafkaConsumerService:
         retry_count = int(event.get("retry_count", 0) or 0)
         failed_step = "validation"
 
-        # Tenant credentials from event (CRITICAL)
+        # Non-secret config from event
         litellm_proxy_url = event.get("litellm_proxy_url")
-        litellm_team_id = event.get("litellm_team_id")
-        litellm_team_key = event.get("litellm_team_key")
+        litellm_team_id = None
         embedding_model = event.get("embedding_model")
         chunking_strategy = event.get("chunking_strategy", "paragraph")
         
@@ -207,11 +209,36 @@ class KafkaConsumerService:
                 f"🔍 [DEBUG] Event IDs - Batch ingestion_id: {ingestion_id}, Document ID: {document_id}"
             )
 
-            # Validate tenant credentials
-            failed_step = "tenant_credentials_validation"
+            # Resolve tenant credentials from secure tenant config storage.
+            failed_step = "tenant_credentials_resolution"
+            tenant_repo = TenantConfigRepository()
+            try:
+                tenant_config = tenant_repo.get_tenant_config(tenant_id, classification_context)
+            finally:
+                tenant_repo.close()
+
+            if not tenant_config:
+                raise ValueError(
+                    f"Tenant configuration not found for tenant_id={tenant_id}, "
+                    f"classification_context={classification_context}"
+                )
+
+            litellm_team_key = getattr(tenant_config, "litellm_team_key", None)
+            if not litellm_proxy_url:
+                litellm_proxy_url = (
+                    getattr(tenant_config, "litellm_proxy_url", None)
+                    or os.getenv("LITELLM_PROXY_URL")
+                )
+            litellm_team_id = (
+                getattr(tenant_config, "litellm_team_id", None)
+                or tenant_id
+            )
+            if not embedding_model:
+                embedding_model = getattr(tenant_config, "embedding_model_id", None)
+
             if not all([litellm_proxy_url, litellm_team_id, litellm_team_key]):
                 raise ValueError(
-                    f"Missing tenant credentials: proxy={bool(litellm_proxy_url)}, "
+                    f"Missing tenant credentials after secure lookup: proxy={bool(litellm_proxy_url)}, "
                     f"team_id={bool(litellm_team_id)}, key={bool(litellm_team_key)}"
                 )
             if not embedding_model:

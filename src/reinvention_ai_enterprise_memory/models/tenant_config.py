@@ -20,9 +20,21 @@ class TenantConfig(BaseModel):
     # LiteLLM configuration
     litellm_mode: str = Field(default="proxy", description="LiteLLM mode (proxy/sdk)")
     litellm_api_key: Optional[str] = Field(None, description="API key for LiteLLM")
+    litellm_api_key_secret_ref: Optional[str] = Field(
+        None,
+        description="External secret reference for LiteLLM API key",
+    )
     litellm_proxy_url: Optional[str] = Field(None, description="LiteLLM proxy URL")
     litellm_team_id: Optional[str] = Field(None, description="LiteLLM team ID for tenant isolation")
+    litellm_team_id_secret_ref: Optional[str] = Field(
+        None,
+        description="External secret reference for LiteLLM team ID",
+    )
     litellm_team_key: Optional[str] = Field(None, description="LiteLLM team API key for model access")
+    litellm_team_key_secret_ref: Optional[str] = Field(
+        None,
+        description="External secret reference for LiteLLM team key",
+    )
     embedding_batch_size: Optional[int] = Field(default=128, description="Embedding request batch size")
     embedding_max_text_chars: Optional[int] = Field(default=20000, description="Max characters per text before embedding")
     embedding_request_connect_timeout: Optional[int] = Field(default=10, description="Embedding connect timeout (seconds)")

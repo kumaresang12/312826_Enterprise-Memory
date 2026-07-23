@@ -55,6 +55,7 @@ env/
 # Environment variables
 .env
 .env.local
+dev_setup/litellm_secrets.secure.json
 
 # IDE
 .vscode/
