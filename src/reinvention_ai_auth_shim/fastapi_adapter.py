@@ -17,6 +17,9 @@ from .models import TokenClaims, build_token_claims
 
 logger = logging.getLogger(__name__)
 
+# Read KEYCLOAK_ENABLED from environment
+KEYCLOAK_ENABLED: bool = os.getenv("KEYCLOAK_ENABLED", "true").lower() != "false"
+
 _bearer = HTTPBearer(auto_error=False)
 DEFAULT_EXEMPT_PATHS = {
     "/",
@@ -67,6 +70,14 @@ class AuthShimMiddleware(BaseHTTPMiddleware):
 
     async def dispatch(self, request: Request, call_next):
         if request.method.upper() == "OPTIONS":
+            return await call_next(request)
+
+        # Bypass auth when KEYCLOAK_ENABLED=false (local dev only)
+        if not KEYCLOAK_ENABLED:
+            logger.warning(
+                "[AUTH] Keycloak authentication is DISABLED (KEYCLOAK_ENABLED=false). "
+                "Do NOT use this in production."
+            )
             return await call_next(request)
 
         if getattr(request.app.state, "auth_shim_bypass", False):
@@ -123,6 +134,18 @@ def get_token_claims(
     existing_claims = getattr(request.state, "token_claims", None)
     if isinstance(existing_claims, TokenClaims):
         return existing_claims
+
+    # Bypass auth when KEYCLOAK_ENABLED=false (local dev only)
+    if not KEYCLOAK_ENABLED:
+        logger.warning(
+            "[AUTH] Keycloak authentication is DISABLED (KEYCLOAK_ENABLED=false). "
+            "Returning dummy TokenClaims. Do NOT use this in production."
+        )
+        return TokenClaims(
+            realm_id="local",
+            user_id="local-dev-user",
+            raw={},
+        )
 
     if credentials is None or not credentials.credentials.strip():
         raise HTTPException(
