@@ -173,7 +173,12 @@ def create_tenant(
                 existing_tenant.retrieval_max_ingestion_ids = retrieval_max_ingestion_ids
                 existing_tenant.is_active = True
 
-                tenant_repo.update_tenant_config(tenant_id, existing_tenant)
+                updated = tenant_repo.update_tenant_config(tenant_id, existing_tenant)
+                if not updated:
+                    raise RuntimeError(
+                        "Tenant configuration update failed. "
+                        "Check tenant_config_repository logs for root cause."
+                    )
                 logger.info("✓ Updated tenant configuration")
                 return existing_tenant
 
@@ -216,7 +221,12 @@ def create_tenant(
             is_active=True,
         )
 
-        tenant_repo.create_tenant_config(tenant_config)
+        created = tenant_repo.create_tenant_config(tenant_config)
+        if not created:
+            raise RuntimeError(
+                "Tenant configuration create failed. "
+                "Check tenant_config_repository logs for root cause."
+            )
         logger.info("✓ Created tenant configuration in database")
 
         # Step 5: Summary
@@ -240,7 +250,7 @@ def create_tenant(
         logger.info(f"LLM Request Timeout:    {litellm_llm_request_timeout}s")
         logger.info(f"Retrieval Max IDs:      {retrieval_max_ingestion_ids}")
         logger.info(f"LiteLLM Team ID:        {team_id}")
-        logger.info(f"LiteLLM Team Key:       {team_key[:20]}...{team_key[-10:]}")
+        logger.info("LiteLLM Team Key:       [stored in configured secret backend]")
         logger.info("=" * 60)
 
         return tenant_config

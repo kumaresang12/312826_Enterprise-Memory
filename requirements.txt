@@ -74,6 +74,7 @@ opentelemetry-instrumentation-logging>=0.51b0
 
 # Utilities
 python-dotenv>=1.0.0
+boto3>=1.34.0
 
 # Async Support
 aioredis>=2.0.1
