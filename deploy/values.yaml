@@ -9,8 +9,8 @@ values:
   LITELLM_API_KEY:          "ssm:///${ENVIRONMENT}/riai/litellm/master_key"
   LITELLM_DB_URL:           "ssm:///${ENVIRONMENT}/riai/litellm/host"
   LITELLM_PROXY_URL:        "ssm:///${ENVIRONMENT}/riai/litellm/external_url"
-  LITELLLM_TEAM_KEY1:       "ssm:///${ENVIRONMENT}/riai/litellm/keys/key-em-tenant1"
-  LITELLLM_TEAM_KEY2:       "ssm:///${ENVIRONMENT}/riai/litellm/keys/key-em-tenant2"
+  LITELLLM_TEAM_KEY1:       "ssm:///${ENVIRONMENT}/riai/litellm/keys/key-emtenant1"
+  LITELLLM_TEAM_KEY2:       "ssm:///${ENVIRONMENT}/riai/litellm/keys/key-emtenant2"
 
   # Redis
   REDIS_PASSWORD:           "ssm:///${ENVIRONMENT}/riai/redis/password"

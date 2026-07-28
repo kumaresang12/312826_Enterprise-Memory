@@ -8,7 +8,6 @@ This runbook explains the current secret strategy:
 The database stores `NULL` for sensitive fields (`litellm_team_key`, `litellm_team_id`, `litellm_api_key`) and credentials are resolved at runtime from the configured backend.
 
 ## Architecture Summary
-- `LITELLM_SECRET_BACKEND=env` uses encrypted `.env` values.
 - `LITELLM_SECRET_BACKEND=env` uses `.env` values.
 - `LITELLM_SECRET_BACKEND=ssm` uses AWS SSM Parameter Store SecureString values.
 - Secret names are deterministic and generated from templates:
@@ -24,7 +23,7 @@ Recommended team key template:
 1. `create_tenant.py` gets `team_id` and `team_key` from LiteLLM proxy.
 2. Repository builds secret names from templates.
 3. Repository writes credentials to configured backend:
-   - local: encrypted into `.env`
+  - local: written into `.env`
    - non-local: `PutParameter` to SSM
 4. DB row is written with sensitive credential columns set to `NULL`.
 
@@ -101,7 +100,6 @@ Scope IAM resources to expected parameter prefixes, for example:
 1. Create/update a tenant successfully.
 2. Confirm DB row has `litellm_team_key=NULL` (and optionally other sensitive fields null).
 3. Confirm resolved runtime calls still work (embedding/retrieval).
-4. For local backend, confirm variables exist in `.env`.
 4. For local backend, confirm variables exist in `.env`.
 5. For SSM backend, confirm parameter exists and value can be retrieved with decryption.
 

@@ -190,22 +190,27 @@ class TenantConfigRepository:
 
         changed = False
 
-        api_key_plain = getattr(tenant_record, "litellm_api_key", None)
-        if api_key_plain:
-            self._persist_secret_value(api_ref, api_key_plain)
-            tenant_record.litellm_api_key = None
-            changed = True
+        for attr, ref, label in [
+            ("litellm_api_key", api_ref, "api_key"),
+            ("litellm_team_id", team_id_ref, "team_id"),
+            ("litellm_team_key", team_key_ref, "team_key"),
+        ]:
+            plain = getattr(tenant_record, attr, None)
+            if not plain:
+                continue
+            try:
+                self._persist_secret_value(ref, plain)
+            except Exception:
+                logger.warning(
+                    "Failed migrating plaintext LiteLLM %s to external store for tenant_id=%s, context=%s",
+                    label,
+                    tenant_id,
+                    classification_context,
+                    exc_info=True,
+                )
+                continue
 
-        team_id_plain = getattr(tenant_record, "litellm_team_id", None)
-        if team_id_plain:
-            self._persist_secret_value(team_id_ref, team_id_plain)
-            tenant_record.litellm_team_id = None
-            changed = True
-
-        team_key_plain = getattr(tenant_record, "litellm_team_key", None)
-        if team_key_plain:
-            self._persist_secret_value(team_key_ref, team_key_plain)
-            tenant_record.litellm_team_key = None
+            setattr(tenant_record, attr, None)
             changed = True
 
         if changed:
