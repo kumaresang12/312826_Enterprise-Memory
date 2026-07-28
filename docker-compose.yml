@@ -13,7 +13,7 @@ services:
     volumes:
       - postgres_litellm_data:/var/lib/postgresql/data
     ports:
-      - '5433:5432'
+      - '5434:5432'
     healthcheck:
       test: ['CMD-SHELL', 'pg_isready -U postgres -d litellm -p 5432']
       interval: 5s
@@ -242,8 +242,8 @@ services:
     env_file:
       - .env
     ports:
-      - '9000:9000'
-      - '9001:9001'
+      - '9010:9000'
+      - '9011:9001'
     volumes:
       - minio_data:/minio_data
     networks:
@@ -264,7 +264,7 @@ services:
     env_file:
       - .env
     ports:
-      - '5432:5432'
+      - '5435:5432'
     volumes:
       - postgres_data:/var/lib/postgresql/data
     networks:
@@ -322,7 +322,7 @@ services:
 
 
     ports:
-      - '8000:8000'
+      - '8002:8000'
     volumes:
       - ./src:/app/src
       - ./.env:/app/.env
@@ -479,21 +479,14 @@ services:
       - em_network
 
   otel-collector:
-    image: otel/opentelemetry-collector-contrib:latest
-    container_name: control-tower-otel-collector
+    image: otel/opentelemetry-collector-contrib:0.110.0
+    container_name: em-otel-collector
     command: ['--config=/etc/otel-collector-config.yml']
     volumes:
       - ./otel-collector-config.yml:/etc/otel-collector-config.yml
     ports:
       - '4317:4317'
       - '4318:4318'
-      - '8888:8888'
-      - '13133:13133'
-      - '55679:55679'
-    depends_on:
-      - jaeger
-      - loki
-      - prometheus
     restart: unless-stopped
     networks:
       - em_network
@@ -503,7 +496,7 @@ services:
     container_name: control-tower-jaeger
     ports:
       - '16686:16686'
-      - '14317:4317'
+      - '14319:4317'
     environment:
       - COLLECTOR_OTLP_ENABLED=true
     restart: unless-stopped

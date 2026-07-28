@@ -3,50 +3,50 @@ receivers:
     protocols:
       grpc:
         endpoint: 0.0.0.0:4317
-      http:
-        endpoint: 0.0.0.0:4318
-
-processors:
-  memory_limiter:
-    check_interval: 1s
-    limit_mib: 512
-    spike_limit_mib: 128
-  batch:
-    timeout: 5s
-    send_batch_size: 1024
 
 exporters:
-  otlp/jaeger:
-    endpoint: jaeger:4317
+  # Traces + logs → HyperDX ClickStack collector (OpAMP-configured).
+  # 24317 is occupied by Colima's SSH multiplexer; 14317 is the remapped port.
+  # Authorization key is the HyperDX team ingestion key (Team Settings → API & Agents).
+  otlp:
+    endpoint: host.docker.internal:14317
     tls:
       insecure: true
-  otlphttp/loki:
-    endpoint: http://loki:3100/otlp
-  prometheus:
-    endpoint: 0.0.0.0:8889
-    const_labels:
-      service: control-tower
+    headers:
+      Authorization: "501707dc-3383-404e-961a-9be78a62ac9c"
+
+  # Metrics → ClickHouse directly. ClickStack's OTLP gRPC receiver has no MetricsService handler.
+  # create_schema: false — tables already exist (created by ClickStack on first startup).
+  clickhouse:
+    endpoint: tcp://host.docker.internal:9000
+    database: default
+    username: default
+    password: ""
+    create_schema: false
+    metrics_table_name: otel_metrics
+    compress: lz4
+
   debug:
     verbosity: normal
 
-extensions:
-  health_check:
-    endpoint: 0.0.0.0:13133
-  zpages:
-    endpoint: 0.0.0.0:55679
+processors:
+  batch:
+    timeout: 10s
+    send_batch_size: 1024
 
 service:
-  extensions: [health_check, zpages]
   pipelines:
     traces:
       receivers: [otlp]
-      processors: [memory_limiter, batch]
-      exporters: [otlp/jaeger, debug]
+      processors: [batch]
+      exporters: [otlp, debug]
+
     metrics:
       receivers: [otlp]
-      processors: [memory_limiter, batch]
-      exporters: [prometheus, debug]
+      processors: [batch]
+      exporters: [clickhouse]
+
     logs:
       receivers: [otlp]
-      processors: [memory_limiter, batch]
-      exporters: [otlphttp/loki, debug]
+      processors: [batch]
+      exporters: [otlp, debug]
