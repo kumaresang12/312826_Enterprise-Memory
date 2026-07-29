@@ -108,6 +108,7 @@ from src.reinvention_ai_enterprise_memory.utils.cache_metrics import (
 from src.reinvention_ai_enterprise_memory.utils.deduplication import HybridDeduplicator
 from src.reinvention_ai_enterprise_memory.core.auth import TokenClaims, get_token_claims
 from src.reinvention_ai_auth_shim.fastapi_adapter import AuthShimMiddleware
+from opentelemetry import trace as otel_trace
 from src.reinvention_ai_enterprise_memory.middleware.logging_middleware import (
     ProjectManagementEventLoggingMiddleware,
     MethodOneEventLoggingMiddleware,
@@ -246,13 +247,13 @@ async def _emit_tenant_config_not_found_event(
     transaction_id: str | None = None,
 ) -> None:
     """Emit tenant-config-not-found event without impacting API flow."""
-    await emit_tenant_config_not_found_event(
-        tenant_id=tenant_id,
-        classification_context=classification_context,
-        language=language,
-        trace_id=trace_id,
-        transaction_id=transaction_id,
-    )
+# [DRY-RUN]     await emit_tenant_config_not_found_event(
+# [DRY-RUN]         tenant_id=tenant_id,
+# [DRY-RUN]         classification_context=classification_context,
+# [DRY-RUN]         language=language,
+# [DRY-RUN]         trace_id=trace_id,
+# [DRY-RUN]         transaction_id=transaction_id,
+# [DRY-RUN]     )
 
 
 def _normalize_rejection_reason(rejected: dict) -> str:
@@ -277,15 +278,15 @@ async def _emit_ingestion_event(
     payload: dict,
 ) -> None:
     """Emit ingestion events using shared reusable event emitter helpers."""
-    await emit_ingestion_custom_event(
-        event_type=event_type,
-        tenant_id=tenant_id,
-        trace_id=trace_id,
-        transaction_id=transaction_id,
-        status=status,
-        payload=payload,
-        actor_type="user",
-    )
+# [DRY-RUN]     await emit_ingestion_custom_event(
+# [DRY-RUN]         event_type=event_type,
+# [DRY-RUN]         tenant_id=tenant_id,
+# [DRY-RUN]         trace_id=trace_id,
+# [DRY-RUN]         transaction_id=transaction_id,
+# [DRY-RUN]         status=status,
+# [DRY-RUN]         payload=payload,
+# [DRY-RUN]         actor_type="user",
+# [DRY-RUN]     )
 
 
 @app.post("/v1/ingestions", response_model=IngestionResponse)
@@ -899,6 +900,7 @@ async def retrieve_documents(
     try:
         tenant_config_not_found_emitted = False
         retrieval_started_at = time.perf_counter()
+        _span = otel_trace.get_current_span()
         failed_step = "header_extraction"
         query_hash = "unknown"
         # Extract and validate headers
@@ -1116,25 +1118,25 @@ async def retrieve_documents(
         effective_top_k = request.chunk_limit if request.chunk_limit is not None else default_top_k
         candidate_k = max(effective_top_k, int(round(effective_top_k * multiplication_factor)))
 
-        await emit_ingestion_custom_event(
-            event_type="memory.retrieval.request.received",
-            tenant_id=tenant_id,
-            trace_id=trace_id,
-            transaction_id=transaction_id,
-            status="success",
-            actor_type="user",
-            payload={
-                "description": "Search/retrieval request received at retrieval endpoint",
-                "severity": "info",
-                "query_hash": query_hash,
-                "classification_context": classification_context,
-                "language": language,
-                "retrieval_method": retrieval_method,
-                "top_k": effective_top_k,
-                "transaction_id": transaction_id,
-                "product_caller": product_caller,
-            },
-        )
+# [DRY-RUN]         await emit_ingestion_custom_event(
+# [DRY-RUN]             event_type="memory.retrieval.request.received",
+# [DRY-RUN]             tenant_id=tenant_id,
+# [DRY-RUN]             trace_id=trace_id,
+# [DRY-RUN]             transaction_id=transaction_id,
+# [DRY-RUN]             status="success",
+# [DRY-RUN]             actor_type="user",
+# [DRY-RUN]             payload={
+# [DRY-RUN]                 "description": "Search/retrieval request received at retrieval endpoint",
+# [DRY-RUN]                 "severity": "info",
+# [DRY-RUN]                 "query_hash": query_hash,
+# [DRY-RUN]                 "classification_context": classification_context,
+# [DRY-RUN]                 "language": language,
+# [DRY-RUN]                 "retrieval_method": retrieval_method,
+# [DRY-RUN]                 "top_k": effective_top_k,
+# [DRY-RUN]                 "transaction_id": transaction_id,
+# [DRY-RUN]                 "product_caller": product_caller,
+# [DRY-RUN]             },
+# [DRY-RUN]         )
 
         similarity_threshold = (
             request.filter_criteria.similarity_percentage / 100.0
@@ -1289,16 +1291,20 @@ async def retrieve_documents(
                     "ARC relevance classifier: NOT_RELEVANT — skipping ARC pipeline for query: %.80s",
                     search_query,
                 )
-                await emit_retrieval_completed_event(
-                    tenant_id=tenant_id,
-                    trace_id=trace_id,
-                    transaction_id=transaction_id,
-                    query_hash=query_hash,
-                    result_count=0,
-                    total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
-                    cache_used=False,
-                    user_id=authorization.user_id,
-                )
+# [DRY-RUN]                 await emit_retrieval_completed_event(
+# [DRY-RUN]                     tenant_id=tenant_id,
+# [DRY-RUN]                     trace_id=trace_id,
+# [DRY-RUN]                     transaction_id=transaction_id,
+# [DRY-RUN]                     query_hash=query_hash,
+# [DRY-RUN]                     result_count=0,
+# [DRY-RUN]                     total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
+# [DRY-RUN]                     cache_used=False,
+# [DRY-RUN]                     user_id=authorization.user_id,
+# [DRY-RUN]                 )
+                _span.set_attribute("retrieval.result_count", 0)
+                _span.set_attribute("retrieval.total_latency_ms", round((time.perf_counter() - retrieval_started_at) * 1000))
+                _span.set_attribute("retrieval.arc", True)
+                _span.set_attribute("retrieval.arc.relevance", "not_relevant")
                 return RetrievalResponse(
                     search_query=search_query,
                     total_results=0,
@@ -1382,15 +1388,18 @@ async def retrieve_documents(
                         entities=cached_arc_result.get("entities") or [],
                         total_results=len(filtered_cached_chunks),
                     )
-                    await emit_retrieval_llm_summary_generated_event(
-                        tenant_id=tenant_id,
-                        trace_id=trace_id,
-                        transaction_id=transaction_id,
-                        chunk_count=len(filtered_cached_chunks),
-                        llm_model=llm_model,
-                        latency_ms=round((_time.time() - _arc_hit_llm_start) * 1000),
-                        user_id=authorization.user_id,
-                    )
+# [DRY-RUN]                     await emit_retrieval_llm_summary_generated_event(
+# [DRY-RUN]                         tenant_id=tenant_id,
+# [DRY-RUN]                         trace_id=trace_id,
+# [DRY-RUN]                         transaction_id=transaction_id,
+# [DRY-RUN]                         chunk_count=len(filtered_cached_chunks),
+# [DRY-RUN]                         llm_model=llm_model,
+# [DRY-RUN]                         latency_ms=round((_time.time() - _arc_hit_llm_start) * 1000),
+# [DRY-RUN]                         user_id=authorization.user_id,
+# [DRY-RUN]                     )
+                    _span.set_attribute("retrieval.llm_summary.latency_ms", round((_time.time() - _arc_hit_llm_start) * 1000))
+                    _span.set_attribute("retrieval.llm_summary.model", llm_model)
+                    _span.set_attribute("retrieval.llm_summary.chunk_count", len(filtered_cached_chunks))
                 else:
                     cached_arc_result["llm_response"] = cached_llm_response
 
@@ -1401,37 +1410,46 @@ async def retrieve_documents(
                     arc_cache_lookup_ms,
                     arc_total_ms,
                 )
-                await emit_retrieval_cache_hit_event(
-                    tenant_id=tenant_id,
-                    trace_id=trace_id,
-                    transaction_id=transaction_id,
-                    query_hash=query_hash,
-                    cache_latency_ms=round(arc_cache_lookup_ms),
-                    user_id=authorization.user_id,
-                )
-                await emit_retrieval_completed_event(
-                    tenant_id=tenant_id,
-                    trace_id=trace_id,
-                    transaction_id=transaction_id,
-                    query_hash=query_hash,
-                    result_count=int(cached_arc_result.get("total_results", 0) or 0),
-                    total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
-                    cache_used=True,
-                    user_id=authorization.user_id,
-                )
+# [DRY-RUN]                 await emit_retrieval_cache_hit_event(
+# [DRY-RUN]                     tenant_id=tenant_id,
+# [DRY-RUN]                     trace_id=trace_id,
+# [DRY-RUN]                     transaction_id=transaction_id,
+# [DRY-RUN]                     query_hash=query_hash,
+# [DRY-RUN]                     cache_latency_ms=round(arc_cache_lookup_ms),
+# [DRY-RUN]                     user_id=authorization.user_id,
+# [DRY-RUN]                 )
+# [DRY-RUN]                 await emit_retrieval_completed_event(
+# [DRY-RUN]                     tenant_id=tenant_id,
+# [DRY-RUN]                     trace_id=trace_id,
+# [DRY-RUN]                     transaction_id=transaction_id,
+# [DRY-RUN]                     query_hash=query_hash,
+# [DRY-RUN]                     result_count=int(cached_arc_result.get("total_results", 0) or 0),
+# [DRY-RUN]                     total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
+# [DRY-RUN]                     cache_used=True,
+# [DRY-RUN]                     user_id=authorization.user_id,
+# [DRY-RUN]                 )
+                _span.set_attribute("retrieval.cache.result", "hit")
+                _span.set_attribute("retrieval.cache.latency_ms", round(arc_cache_lookup_ms))
+                _span.set_attribute("retrieval.result_count", int(cached_arc_result.get("total_results", 0) or 0))
+                _span.set_attribute("retrieval.total_latency_ms", round((time.perf_counter() - retrieval_started_at) * 1000))
+                _span.set_attribute("retrieval.cache_used", True)
+                _span.set_attribute("retrieval.arc", True)
                 return RetrievalResponse(**cached_arc_result)
 
             logger.info(
                 "ARC cache miss — cache_lookup=%.1fms, running full ARC pipeline",
                 arc_cache_lookup_ms,
             )
-            await emit_retrieval_cache_miss_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                query_hash=query_hash,
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_retrieval_cache_miss_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 query_hash=query_hash,
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
+            _span.set_attribute("retrieval.cache.result", "miss")
+            _span.set_attribute("retrieval.cache.latency_ms", round(arc_cache_lookup_ms))
+            _span.set_attribute("retrieval.arc", True)
 
             arc_pipeline_start = _time.time()
             failed_step = "arc_pipeline"
@@ -1485,94 +1503,108 @@ async def retrieve_documents(
                 for entity in arc_entities
             )
 
-            await emit_arc_query_optimized_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                original_query_hash=query_hash,
-                optimized_query_count=sub_query_count,
-                optimization_status=str(query_opt_status or "unknown"),
-                latency_ms=round(float(step_latencies.get("step1_query_optimization", 0.0) or 0.0)),
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_arc_query_optimized_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 original_query_hash=query_hash,
+# [DRY-RUN]                 optimized_query_count=sub_query_count,
+# [DRY-RUN]                 optimization_status=str(query_opt_status or "unknown"),
+# [DRY-RUN]                 latency_ms=round(float(step_latencies.get("step1_query_optimization", 0.0) or 0.0)),
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
+            _span.set_attribute("retrieval.arc.query_optimization.sub_query_count", sub_query_count)
+            _span.set_attribute("retrieval.arc.query_optimization.status", str(query_opt_status or "unknown"))
+            _span.set_attribute("retrieval.arc.query_optimization.latency_ms", round(float(step_latencies.get("step1_query_optimization", 0.0) or 0.0)))
 
-            await emit_arc_vector_retrieved_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                sub_query_count=sub_query_count,
-                collection_count=1,
-                collection_name=arc_collection_name,
-                retrieval_method=retrieval_method,
-                result_count=len(arc_chunks),
-                latency_ms=round(float(step_latencies.get("step2_vector_retrieval", 0.0) or 0.0)),
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_arc_vector_retrieved_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 sub_query_count=sub_query_count,
+# [DRY-RUN]                 collection_count=1,
+# [DRY-RUN]                 collection_name=arc_collection_name,
+# [DRY-RUN]                 retrieval_method=retrieval_method,
+# [DRY-RUN]                 result_count=len(arc_chunks),
+# [DRY-RUN]                 latency_ms=round(float(step_latencies.get("step2_vector_retrieval", 0.0) or 0.0)),
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
+            _span.set_attribute("retrieval.vector_search.result_count", len(arc_chunks))
+            _span.set_attribute("retrieval.vector_search.latency_ms", round(float(step_latencies.get("step2_vector_retrieval", 0.0) or 0.0)))
+            _span.set_attribute("retrieval.vector_search.retrieval_method", retrieval_method)
+            _span.set_attribute("retrieval.vector_search.top_k", effective_top_k)
 
-            await emit_retrieval_vector_search_executed_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                collection_name=arc_collection_name,
-                retrieval_method=retrieval_method,
-                top_k=effective_top_k,
-                result_count=len(arc_chunks),
-                latency_ms=round(float(step_latencies.get("step2_vector_retrieval", 0.0) or 0.0)),
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_retrieval_vector_search_executed_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 collection_name=arc_collection_name,
+# [DRY-RUN]                 retrieval_method=retrieval_method,
+# [DRY-RUN]                 top_k=effective_top_k,
+# [DRY-RUN]                 result_count=len(arc_chunks),
+# [DRY-RUN]                 latency_ms=round(float(step_latencies.get("step2_vector_retrieval", 0.0) or 0.0)),
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
 
-            await emit_retrieval_deduplication_completed_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                input_chunk_count=sub_query_count * effective_top_k,
-                output_chunk_count=len(arc_chunks),
-                removed_count=max(0, sub_query_count * effective_top_k - len(arc_chunks)),
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_retrieval_deduplication_completed_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 input_chunk_count=sub_query_count * effective_top_k,
+# [DRY-RUN]                 output_chunk_count=len(arc_chunks),
+# [DRY-RUN]                 removed_count=max(0, sub_query_count * effective_top_k - len(arc_chunks)),
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
 
-            await emit_arc_entity_identified_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                entity_count=int(getattr(pipeline_metadata, "total_candidates", 0) or 0),
-                source_ids=source_ids,
-                latency_ms=round(float(step_latencies.get("step3_entity_identification", 0.0) or 0.0)),
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_arc_entity_identified_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 entity_count=int(getattr(pipeline_metadata, "total_candidates", 0) or 0),
+# [DRY-RUN]                 source_ids=source_ids,
+# [DRY-RUN]                 latency_ms=round(float(step_latencies.get("step3_entity_identification", 0.0) or 0.0)),
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
+            _span.set_attribute("retrieval.arc.entity_identification.entity_count", int(getattr(pipeline_metadata, "total_candidates", 0) or 0))
+            _span.set_attribute("retrieval.arc.entity_identification.latency_ms", round(float(step_latencies.get("step3_entity_identification", 0.0) or 0.0)))
 
-            await emit_arc_entity_selected_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                candidate_count=int(getattr(pipeline_metadata, "total_candidates", 0) or 0),
-                selected_count=len(selected_entity_ids),
-                selected_entity_ids=selected_entity_ids,
-                selection_method=str(entity_selection_status or "unknown"),
-                latency_ms=round(float(step_latencies.get("step4_entity_selection", 0.0) or 0.0)),
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_arc_entity_selected_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 candidate_count=int(getattr(pipeline_metadata, "total_candidates", 0) or 0),
+# [DRY-RUN]                 selected_count=len(selected_entity_ids),
+# [DRY-RUN]                 selected_entity_ids=selected_entity_ids,
+# [DRY-RUN]                 selection_method=str(entity_selection_status or "unknown"),
+# [DRY-RUN]                 latency_ms=round(float(step_latencies.get("step4_entity_selection", 0.0) or 0.0)),
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
+            _span.set_attribute("retrieval.arc.entity_selection.selected_count", len(selected_entity_ids))
+            _span.set_attribute("retrieval.arc.entity_selection.method", str(entity_selection_status or "unknown"))
+            _span.set_attribute("retrieval.arc.entity_selection.latency_ms", round(float(step_latencies.get("step4_entity_selection", 0.0) or 0.0)))
 
-            await emit_arc_companion_loaded_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                entity_count=len([e for e in arc_entities if getattr(e, "companion_data", None)]),
-                loaded_fields=loaded_fields,
-                total_tokens_loaded=int(getattr(pipeline_metadata, "companion_budget_chars", 0) or 0),
-                latency_ms=round(float(step_latencies.get("step5_companion_loading", 0.0) or 0.0)),
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_arc_companion_loaded_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 entity_count=len([e for e in arc_entities if getattr(e, "companion_data", None)]),
+# [DRY-RUN]                 loaded_fields=loaded_fields,
+# [DRY-RUN]                 total_tokens_loaded=int(getattr(pipeline_metadata, "companion_budget_chars", 0) or 0),
+# [DRY-RUN]                 latency_ms=round(float(step_latencies.get("step5_companion_loading", 0.0) or 0.0)),
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
+            _span.set_attribute("retrieval.arc.companion_loading.latency_ms", round(float(step_latencies.get("step5_companion_loading", 0.0) or 0.0)))
 
-            await emit_arc_companion_summarized_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                summary_char_length=summary_char_length,
-                summarized_entity_count=len([e for e in arc_entities if getattr(e, "companion_summary", None)]),
-                latency_ms=round(float(step_latencies.get("step6_companion_summary", 0.0) or 0.0)),
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_arc_companion_summarized_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 summary_char_length=summary_char_length,
+# [DRY-RUN]                 summarized_entity_count=len([e for e in arc_entities if getattr(e, "companion_summary", None)]),
+# [DRY-RUN]                 latency_ms=round(float(step_latencies.get("step6_companion_summary", 0.0) or 0.0)),
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
+            _span.set_attribute("retrieval.arc.companion_summary.latency_ms", round(float(step_latencies.get("step6_companion_summary", 0.0) or 0.0)))
 
             def _usage_field(entry: dict, key: str) -> int:
                 try:
@@ -1588,35 +1620,35 @@ async def retrieve_documents(
 
             if query_opt_status not in {"skipped", "error_used_original"} and arc_usage_entries:
                 usage_entry = arc_usage_entries[0]
-                await emit_arc_query_optimizer_token_usage_event(
-                    tenant_id=tenant_id,
-                    trace_id=trace_id,
-                    transaction_id=transaction_id,
-                    llm_model=llm_model,
-                    prompt_tokens=_usage_field(usage_entry, "prompt_tokens"),
-                    completion_tokens=_usage_field(usage_entry, "completion_tokens"),
-                    total_tokens=_usage_field(usage_entry, "total_tokens"),
-                    total_token_cost=str(_usage_cost_field(usage_entry, "total_cost_usd")),
-                    latency_ms=round(float(step_latencies.get("step1_query_optimization", 0.0) or 0.0)),
-                    user_id=authorization.user_id,
-                )
+# [DRY-RUN]                 await emit_arc_query_optimizer_token_usage_event(
+# [DRY-RUN]                     tenant_id=tenant_id,
+# [DRY-RUN]                     trace_id=trace_id,
+# [DRY-RUN]                     transaction_id=transaction_id,
+# [DRY-RUN]                     llm_model=llm_model,
+# [DRY-RUN]                     prompt_tokens=_usage_field(usage_entry, "prompt_tokens"),
+# [DRY-RUN]                     completion_tokens=_usage_field(usage_entry, "completion_tokens"),
+# [DRY-RUN]                     total_tokens=_usage_field(usage_entry, "total_tokens"),
+# [DRY-RUN]                     total_token_cost=str(_usage_cost_field(usage_entry, "total_cost_usd")),
+# [DRY-RUN]                     latency_ms=round(float(step_latencies.get("step1_query_optimization", 0.0) or 0.0)),
+# [DRY-RUN]                     user_id=authorization.user_id,
+# [DRY-RUN]                 )
 
             if entity_selection_status == "llm":
                 usage_index = 1 if query_opt_status not in {"skipped", "error_used_original"} else 0
                 if usage_index < len(arc_usage_entries):
                     usage_entry = arc_usage_entries[usage_index]
-                    await emit_arc_entity_selector_token_usage_event(
-                        tenant_id=tenant_id,
-                        trace_id=trace_id,
-                        transaction_id=transaction_id,
-                        llm_model=llm_model,
-                        prompt_tokens=_usage_field(usage_entry, "prompt_tokens"),
-                        completion_tokens=_usage_field(usage_entry, "completion_tokens"),
-                        total_tokens=_usage_field(usage_entry, "total_tokens"),
-                        total_token_cost=str(_usage_cost_field(usage_entry, "total_cost_usd")),
-                        latency_ms=round(float(step_latencies.get("step4_entity_selection", 0.0) or 0.0)),
-                        user_id=authorization.user_id,
-                    )
+# [DRY-RUN]                     await emit_arc_entity_selector_token_usage_event(
+# [DRY-RUN]                         tenant_id=tenant_id,
+# [DRY-RUN]                         trace_id=trace_id,
+# [DRY-RUN]                         transaction_id=transaction_id,
+# [DRY-RUN]                         llm_model=llm_model,
+# [DRY-RUN]                         prompt_tokens=_usage_field(usage_entry, "prompt_tokens"),
+# [DRY-RUN]                         completion_tokens=_usage_field(usage_entry, "completion_tokens"),
+# [DRY-RUN]                         total_tokens=_usage_field(usage_entry, "total_tokens"),
+# [DRY-RUN]                         total_token_cost=str(_usage_cost_field(usage_entry, "total_cost_usd")),
+# [DRY-RUN]                         latency_ms=round(float(step_latencies.get("step4_entity_selection", 0.0) or 0.0)),
+# [DRY-RUN]                         user_id=authorization.user_id,
+# [DRY-RUN]                     )
 
             answer_service = LLMAnswerService()
             filtered_arc_chunks = _filter_arc_chunks_for_response(arc_result.get("chunks") or [])
@@ -1630,15 +1662,18 @@ async def retrieve_documents(
                 entities=arc_entities,
                 total_results=len(filtered_arc_chunks),
             )
-            await emit_retrieval_llm_summary_generated_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                chunk_count=len(arc_chunk_results),
-                llm_model=llm_model,
-                latency_ms=round((_time.time() - _arc_miss_llm_start) * 1000),
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_retrieval_llm_summary_generated_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 chunk_count=len(arc_chunk_results),
+# [DRY-RUN]                 llm_model=llm_model,
+# [DRY-RUN]                 latency_ms=round((_time.time() - _arc_miss_llm_start) * 1000),
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
+            _span.set_attribute("retrieval.llm_summary.latency_ms", round((_time.time() - _arc_miss_llm_start) * 1000))
+            _span.set_attribute("retrieval.llm_summary.model", llm_model)
+            _span.set_attribute("retrieval.llm_summary.chunk_count", len(arc_chunk_results))
 
             arc_response = RetrievalResponse(
                 search_query=search_query,
@@ -1662,17 +1697,17 @@ async def retrieve_documents(
                 json.dumps(arc_response.model_dump(), default=str).encode("utf-8")
             )
 
-            await emit_arc_result_packaged_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                entity_count=len(arc_entities),
-                total_pipeline_latency_ms=round(float(getattr(pipeline_metadata, "latency_ms", 0.0) or 0.0)),
-                result_size_bytes=arc_response_size_bytes,
-                warnings_count=len(arc_result.get("warnings") or []),
-                latency_ms=round(float(step_latencies.get("step7_package_result", 0.0) or 0.0)),
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_arc_result_packaged_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 entity_count=len(arc_entities),
+# [DRY-RUN]                 total_pipeline_latency_ms=round(float(getattr(pipeline_metadata, "latency_ms", 0.0) or 0.0)),
+# [DRY-RUN]                 result_size_bytes=arc_response_size_bytes,
+# [DRY-RUN]                 warnings_count=len(arc_result.get("warnings") or []),
+# [DRY-RUN]                 latency_ms=round(float(step_latencies.get("step7_package_result", 0.0) or 0.0)),
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
 
             # Cache the ARC result
             arc_cache_store_start = _time.time()
@@ -1682,15 +1717,17 @@ async def retrieve_documents(
                 arc_cache_service.set(arc_cache_key, arc_cache_data)
                 arc_cache_store_ms = (_time.time() - arc_cache_store_start) * 1000
                 logger.info("ARC result cached successfully — cache_store=%.1fms", arc_cache_store_ms)
-                await emit_retrieval_result_cached_event(
-                    tenant_id=tenant_id,
-                    trace_id=trace_id,
-                    transaction_id=transaction_id,
-                    query_hash=query_hash,
-                    result_count=arc_response.total_results,
-                    cache_store_latency_ms=round(arc_cache_store_ms),
-                    user_id=authorization.user_id,
-                )
+# [DRY-RUN]                 await emit_retrieval_result_cached_event(
+# [DRY-RUN]                     tenant_id=tenant_id,
+# [DRY-RUN]                     trace_id=trace_id,
+# [DRY-RUN]                     transaction_id=transaction_id,
+# [DRY-RUN]                     query_hash=query_hash,
+# [DRY-RUN]                     result_count=arc_response.total_results,
+# [DRY-RUN]                     cache_store_latency_ms=round(arc_cache_store_ms),
+# [DRY-RUN]                     user_id=authorization.user_id,
+# [DRY-RUN]                 )
+                _span.set_attribute("retrieval.cache_store.latency_ms", round(arc_cache_store_ms))
+                _span.set_attribute("retrieval.cache_store.result_count", arc_response.total_results)
             except Exception as cache_err:
                 arc_cache_store_ms = (_time.time() - arc_cache_store_start) * 1000
                 logger.warning("Failed to cache ARC result (%.1fms): %s", arc_cache_store_ms, cache_err)
@@ -1704,16 +1741,19 @@ async def retrieve_documents(
                 arc_cache_store_ms,
             )
 
-            await emit_retrieval_completed_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                query_hash=query_hash,
-                result_count=arc_response.total_results,
-                total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
-                cache_used=False,
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_retrieval_completed_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 query_hash=query_hash,
+# [DRY-RUN]                 result_count=arc_response.total_results,
+# [DRY-RUN]                 total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
+# [DRY-RUN]                 cache_used=False,
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
+            _span.set_attribute("retrieval.result_count", arc_response.total_results)
+            _span.set_attribute("retrieval.total_latency_ms", round((time.perf_counter() - retrieval_started_at) * 1000))
+            _span.set_attribute("retrieval.cache_used", False)
 
             return arc_response
 
@@ -1812,15 +1852,17 @@ async def retrieve_documents(
         if cached_results is not None:
             logger.info(f"Cache hit for query: {request.search_query[:50]}...")
 
-            await emit_retrieval_cache_hit_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                query_hash=query_hash,
-                cache_latency_ms=round(cache_lookup_timer.elapsed_ms),
-                user_id=authorization.user_id,
-            )
-            
+# [DRY-RUN]             await emit_retrieval_cache_hit_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 query_hash=query_hash,
+# [DRY-RUN]                 cache_latency_ms=round(cache_lookup_timer.elapsed_ms),
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
+            _span.set_attribute("retrieval.cache.result", "hit")
+            _span.set_attribute("retrieval.cache.latency_ms", round(cache_lookup_timer.elapsed_ms))
+
             cached_chunks = [ChunkResult(**chunk_data) for chunk_data in cached_results]
             
             total_results = len(cached_chunks)
@@ -1844,29 +1886,36 @@ async def retrieve_documents(
             llm_usage = getattr(embedding_service, "last_llm_usage", None) or {}
             _cache_hit_scores = [c.similarity_percentage for c in result_chunks if c.similarity_percentage]
             _cache_hit_confidence = max(_cache_hit_scores) if _cache_hit_scores else None
-            await emit_llm_answer_token_usage_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                llm_model=llm_model,
-                prompt_tokens=int(llm_usage.get("prompt_tokens", 0) or 0),
-                completion_tokens=int(llm_usage.get("completion_tokens", 0) or 0),
-                total_tokens=int(llm_usage.get("total_tokens", 0) or 0),
-                total_token_cost=str(float(llm_usage.get("total_cost_usd", 0.0) or 0.0)),
-                latency_ms=round(llm_summary_timer.elapsed_ms),
-                confidence_score=_cache_hit_confidence,
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_llm_answer_token_usage_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 llm_model=llm_model,
+# [DRY-RUN]                 prompt_tokens=int(llm_usage.get("prompt_tokens", 0) or 0),
+# [DRY-RUN]                 completion_tokens=int(llm_usage.get("completion_tokens", 0) or 0),
+# [DRY-RUN]                 total_tokens=int(llm_usage.get("total_tokens", 0) or 0),
+# [DRY-RUN]                 total_token_cost=str(float(llm_usage.get("total_cost_usd", 0.0) or 0.0)),
+# [DRY-RUN]                 latency_ms=round(llm_summary_timer.elapsed_ms),
+# [DRY-RUN]                 confidence_score=_cache_hit_confidence,
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
 
-            await emit_retrieval_llm_summary_generated_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                chunk_count=len(result_chunks),
-                llm_model=llm_model,
-                latency_ms=round(llm_summary_timer.elapsed_ms),
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_retrieval_llm_summary_generated_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 chunk_count=len(result_chunks),
+# [DRY-RUN]                 llm_model=llm_model,
+# [DRY-RUN]                 latency_ms=round(llm_summary_timer.elapsed_ms),
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
+            _span.set_attribute("retrieval.llm_summary.latency_ms", round(llm_summary_timer.elapsed_ms))
+            _span.set_attribute("retrieval.llm_summary.model", llm_model)
+            _span.set_attribute("retrieval.llm_summary.chunk_count", len(result_chunks))
+            _span.set_attribute("retrieval.llm.prompt_tokens", int(llm_usage.get("prompt_tokens", 0) or 0))
+            _span.set_attribute("retrieval.llm.completion_tokens", int(llm_usage.get("completion_tokens", 0) or 0))
+            _span.set_attribute("retrieval.llm.total_tokens", int(llm_usage.get("total_tokens", 0) or 0))
+            _span.set_attribute("retrieval.llm.cost_usd", str(float(llm_usage.get("total_cost_usd", 0.0) or 0.0)))
 
             # Keep retrieval activity timestamps fresh for purge eligibility.
             if result_chunks:
@@ -1906,34 +1955,39 @@ async def retrieve_documents(
                 )
                 method_one_latency_ms = round((time.perf_counter() - method_one_start) * 1000)
                 method_one_usage = getattr(embedding_service, "last_llm_usage", None) or {}
-                await emit_method_one_sa_token_usage_event(
-                    tenant_id=tenant_id,
-                    trace_id=trace_id,
-                    transaction_id=transaction_id,
-                    llm_model=llm_model,
-                    prompt_tokens=int(method_one_usage.get("prompt_tokens", 0) or 0),
-                    completion_tokens=int(method_one_usage.get("completion_tokens", 0) or 0),
-                    total_tokens=int(method_one_usage.get("total_tokens", 0) or 0),
-                    total_token_cost=str(float(method_one_usage.get("total_cost_usd", 0.0) or 0.0)),
-                    latency_ms=method_one_latency_ms,
-                    user_id=authorization.user_id,
-                )
+# [DRY-RUN]                 await emit_method_one_sa_token_usage_event(
+# [DRY-RUN]                     tenant_id=tenant_id,
+# [DRY-RUN]                     trace_id=trace_id,
+# [DRY-RUN]                     transaction_id=transaction_id,
+# [DRY-RUN]                     llm_model=llm_model,
+# [DRY-RUN]                     prompt_tokens=int(method_one_usage.get("prompt_tokens", 0) or 0),
+# [DRY-RUN]                     completion_tokens=int(method_one_usage.get("completion_tokens", 0) or 0),
+# [DRY-RUN]                     total_tokens=int(method_one_usage.get("total_tokens", 0) or 0),
+# [DRY-RUN]                     total_token_cost=str(float(method_one_usage.get("total_cost_usd", 0.0) or 0.0)),
+# [DRY-RUN]                     latency_ms=method_one_latency_ms,
+# [DRY-RUN]                     user_id=authorization.user_id,
+# [DRY-RUN]                 )
+                _span.set_attribute("retrieval.method_one.llm.latency_ms", method_one_latency_ms)
+                _span.set_attribute("retrieval.method_one.llm.total_tokens", int(method_one_usage.get("total_tokens", 0) or 0))
                 if selected_sa:
                     sa_plan = get_sa_plan(selected_sa)
                     logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
 
-            await emit_retrieval_completed_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                query_hash=query_hash,
-                result_count=total_results,
-                total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
-                cache_used=True,
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_retrieval_completed_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 query_hash=query_hash,
+# [DRY-RUN]                 result_count=total_results,
+# [DRY-RUN]                 total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
+# [DRY-RUN]                 cache_used=True,
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
+            _span.set_attribute("retrieval.result_count", total_results)
+            _span.set_attribute("retrieval.total_latency_ms", round((time.perf_counter() - retrieval_started_at) * 1000))
+            _span.set_attribute("retrieval.cache_used", True)
 
-        
+
             return RetrievalResponse(
                 search_query=request.search_query,
                 chunks=result_chunks,
@@ -1966,14 +2020,16 @@ async def retrieve_documents(
         
         logger.info(f"Cache miss - performing Milvus retrieval for query: {request.search_query[:50]}...")
 
-        await emit_retrieval_cache_miss_event(
-            tenant_id=tenant_id,
-            trace_id=trace_id,
-            transaction_id=transaction_id,
-            query_hash=query_hash,
-            user_id=authorization.user_id,
-        )
-        
+# [DRY-RUN]         await emit_retrieval_cache_miss_event(
+# [DRY-RUN]             tenant_id=tenant_id,
+# [DRY-RUN]             trace_id=trace_id,
+# [DRY-RUN]             transaction_id=transaction_id,
+# [DRY-RUN]             query_hash=query_hash,
+# [DRY-RUN]             user_id=authorization.user_id,
+# [DRY-RUN]         )
+        _span.set_attribute("retrieval.cache.result", "miss")
+        _span.set_attribute("retrieval.cache.latency_ms", round(cache_lookup_timer.elapsed_ms))
+
         # Time the retrieval operation
         failed_step = "vector_search"
         with CacheTimer() as retrieval_timer:
@@ -2013,18 +2069,22 @@ async def retrieve_documents(
 
             initial_chunk_results = [build_chunk_result(row, score_key=score_key) for row in candidates_scored]
         
-        await emit_retrieval_vector_search_executed_event(
-            tenant_id=tenant_id,
-            trace_id=trace_id,
-            transaction_id=transaction_id,
-            collection_name=collection_name,
-            retrieval_method=retrieval_method,
-            top_k=effective_top_k,
-            result_count=len(initial_chunk_results),
-            latency_ms=round(retrieval_timer.elapsed_ms),
-            user_id=authorization.user_id,
-        )
-        
+# [DRY-RUN]         await emit_retrieval_vector_search_executed_event(
+# [DRY-RUN]             tenant_id=tenant_id,
+# [DRY-RUN]             trace_id=trace_id,
+# [DRY-RUN]             transaction_id=transaction_id,
+# [DRY-RUN]             collection_name=collection_name,
+# [DRY-RUN]             retrieval_method=retrieval_method,
+# [DRY-RUN]             top_k=effective_top_k,
+# [DRY-RUN]             result_count=len(initial_chunk_results),
+# [DRY-RUN]             latency_ms=round(retrieval_timer.elapsed_ms),
+# [DRY-RUN]             user_id=authorization.user_id,
+# [DRY-RUN]         )
+        _span.set_attribute("retrieval.vector_search.result_count", len(initial_chunk_results))
+        _span.set_attribute("retrieval.vector_search.latency_ms", round(retrieval_timer.elapsed_ms))
+        _span.set_attribute("retrieval.vector_search.retrieval_method", retrieval_method)
+        _span.set_attribute("retrieval.vector_search.top_k", effective_top_k)
+
         # Apply hybrid deduplication (exact + semantic) to remove duplicate chunks
         original_chunk_count = len(initial_chunk_results)
         logger.info(f"Applying hybrid deduplication to {original_chunk_count} chunks")
@@ -2037,15 +2097,18 @@ async def retrieve_documents(
             dedup_stats.get('exact_duplicates_removed', 0) + 
             dedup_stats.get('semantic_duplicates_removed', 0)
         )
-        await emit_retrieval_deduplication_completed_event(
-            tenant_id=tenant_id,
-            trace_id=trace_id,
-            transaction_id=transaction_id,
-            input_chunk_count=original_chunk_count,
-            output_chunk_count=len(initial_chunk_results),
-            removed_count=total_removed,
-            user_id=authorization.user_id,
-        )
+# [DRY-RUN]         await emit_retrieval_deduplication_completed_event(
+# [DRY-RUN]             tenant_id=tenant_id,
+# [DRY-RUN]             trace_id=trace_id,
+# [DRY-RUN]             transaction_id=transaction_id,
+# [DRY-RUN]             input_chunk_count=original_chunk_count,
+# [DRY-RUN]             output_chunk_count=len(initial_chunk_results),
+# [DRY-RUN]             removed_count=total_removed,
+# [DRY-RUN]             user_id=authorization.user_id,
+# [DRY-RUN]         )
+        _span.set_attribute("retrieval.dedup.input_count", original_chunk_count)
+        _span.set_attribute("retrieval.dedup.output_count", len(initial_chunk_results))
+        _span.set_attribute("retrieval.dedup.removed_count", total_removed)
 
         candidate_pool = initial_chunk_results[:candidate_k]
 
@@ -2076,18 +2139,18 @@ async def retrieve_documents(
                     top_k=len(candidate_pool),
                 )
             rerank_usage = getattr(embedding_service, "last_llm_usage", None) or {}
-            await emit_llm_rerank_token_usage_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                llm_model=llm_model,
-                prompt_tokens=int(rerank_usage.get("prompt_tokens", 0) or 0),
-                completion_tokens=int(rerank_usage.get("completion_tokens", 0) or 0),
-                total_tokens=int(rerank_usage.get("total_tokens", 0) or 0),
-                total_token_cost=str(float(rerank_usage.get("total_cost_usd", 0.0) or 0.0)),
-                latency_ms=round(reranking_timer.elapsed_ms),
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_llm_rerank_token_usage_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 llm_model=llm_model,
+# [DRY-RUN]                 prompt_tokens=int(rerank_usage.get("prompt_tokens", 0) or 0),
+# [DRY-RUN]                 completion_tokens=int(rerank_usage.get("completion_tokens", 0) or 0),
+# [DRY-RUN]                 total_tokens=int(rerank_usage.get("total_tokens", 0) or 0),
+# [DRY-RUN]                 total_token_cost=str(float(rerank_usage.get("total_cost_usd", 0.0) or 0.0)),
+# [DRY-RUN]                 latency_ms=round(reranking_timer.elapsed_ms),
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
             # Store reranked results for caching
             results_to_cache = reranked_candidates
             final_chunks = reranked_candidates[:effective_top_k]
@@ -2095,15 +2158,19 @@ async def retrieve_documents(
                 "After reranking - final chunks: %s", [chunk.chunk_id for chunk in final_chunks]
             )
 
-            await emit_retrieval_reranking_executed_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                input_chunk_count=len(candidate_pool),
-                output_chunk_count=len(final_chunks),
-                latency_ms=round(reranking_timer.elapsed_ms),
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_retrieval_reranking_executed_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 input_chunk_count=len(candidate_pool),
+# [DRY-RUN]                 output_chunk_count=len(final_chunks),
+# [DRY-RUN]                 latency_ms=round(reranking_timer.elapsed_ms),
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
+            _span.set_attribute("retrieval.reranking.latency_ms", round(reranking_timer.elapsed_ms))
+            _span.set_attribute("retrieval.reranking.input_count", len(candidate_pool))
+            _span.set_attribute("retrieval.reranking.output_count", len(final_chunks))
+            _span.set_attribute("retrieval.reranking.llm.total_tokens", int(rerank_usage.get("total_tokens", 0) or 0))
         else:
             # Store non-reranked results for caching
             results_to_cache = initial_chunk_results
@@ -2129,29 +2196,36 @@ async def retrieve_documents(
         llm_usage = getattr(embedding_service, "last_llm_usage", None) or {}
         _final_scores = [c.similarity_percentage for c in final_chunks if c.similarity_percentage]
         _final_confidence = max(_final_scores) if _final_scores else None
-        await emit_llm_answer_token_usage_event(
-            tenant_id=tenant_id,
-            trace_id=trace_id,
-            transaction_id=transaction_id,
-            llm_model=llm_model,
-            prompt_tokens=int(llm_usage.get("prompt_tokens", 0) or 0),
-            completion_tokens=int(llm_usage.get("completion_tokens", 0) or 0),
-            total_tokens=int(llm_usage.get("total_tokens", 0) or 0),
-            total_token_cost=str(float(llm_usage.get("total_cost_usd", 0.0) or 0.0)),
-            latency_ms=round(llm_summary_timer.elapsed_ms),
-            confidence_score=_final_confidence,
-            user_id=authorization.user_id,
-        )
+# [DRY-RUN]         await emit_llm_answer_token_usage_event(
+# [DRY-RUN]             tenant_id=tenant_id,
+# [DRY-RUN]             trace_id=trace_id,
+# [DRY-RUN]             transaction_id=transaction_id,
+# [DRY-RUN]             llm_model=llm_model,
+# [DRY-RUN]             prompt_tokens=int(llm_usage.get("prompt_tokens", 0) or 0),
+# [DRY-RUN]             completion_tokens=int(llm_usage.get("completion_tokens", 0) or 0),
+# [DRY-RUN]             total_tokens=int(llm_usage.get("total_tokens", 0) or 0),
+# [DRY-RUN]             total_token_cost=str(float(llm_usage.get("total_cost_usd", 0.0) or 0.0)),
+# [DRY-RUN]             latency_ms=round(llm_summary_timer.elapsed_ms),
+# [DRY-RUN]             confidence_score=_final_confidence,
+# [DRY-RUN]             user_id=authorization.user_id,
+# [DRY-RUN]         )
 
-        await emit_retrieval_llm_summary_generated_event(
-            tenant_id=tenant_id,
-            trace_id=trace_id,
-            transaction_id=transaction_id,
-            chunk_count=len(final_chunks),
-            llm_model=llm_model,
-            latency_ms=round(llm_summary_timer.elapsed_ms),
-            user_id=authorization.user_id,
-        )
+# [DRY-RUN]         await emit_retrieval_llm_summary_generated_event(
+# [DRY-RUN]             tenant_id=tenant_id,
+# [DRY-RUN]             trace_id=trace_id,
+# [DRY-RUN]             transaction_id=transaction_id,
+# [DRY-RUN]             chunk_count=len(final_chunks),
+# [DRY-RUN]             llm_model=llm_model,
+# [DRY-RUN]             latency_ms=round(llm_summary_timer.elapsed_ms),
+# [DRY-RUN]             user_id=authorization.user_id,
+# [DRY-RUN]         )
+        _span.set_attribute("retrieval.llm_summary.latency_ms", round(llm_summary_timer.elapsed_ms))
+        _span.set_attribute("retrieval.llm_summary.model", llm_model)
+        _span.set_attribute("retrieval.llm_summary.chunk_count", len(final_chunks))
+        _span.set_attribute("retrieval.llm.prompt_tokens", int(llm_usage.get("prompt_tokens", 0) or 0))
+        _span.set_attribute("retrieval.llm.completion_tokens", int(llm_usage.get("completion_tokens", 0) or 0))
+        _span.set_attribute("retrieval.llm.total_tokens", int(llm_usage.get("total_tokens", 0) or 0))
+        _span.set_attribute("retrieval.llm.cost_usd", str(float(llm_usage.get("total_cost_usd", 0.0) or 0.0)))
 
         # Method One two-phase SA selection (Phase 2)
         selected_sa = None
@@ -2168,18 +2242,20 @@ async def retrieve_documents(
             )
             method_one_latency_ms = round((time.perf_counter() - method_one_start) * 1000)
             method_one_usage = getattr(embedding_service, "last_llm_usage", None) or {}
-            await emit_method_one_sa_token_usage_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                llm_model=llm_model,
-                prompt_tokens=int(method_one_usage.get("prompt_tokens", 0) or 0),
-                completion_tokens=int(method_one_usage.get("completion_tokens", 0) or 0),
-                total_tokens=int(method_one_usage.get("total_tokens", 0) or 0),
-                total_token_cost=str(float(method_one_usage.get("total_cost_usd", 0.0) or 0.0)),
-                latency_ms=method_one_latency_ms,
-                user_id=authorization.user_id,
-            )
+# [DRY-RUN]             await emit_method_one_sa_token_usage_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 llm_model=llm_model,
+# [DRY-RUN]                 prompt_tokens=int(method_one_usage.get("prompt_tokens", 0) or 0),
+# [DRY-RUN]                 completion_tokens=int(method_one_usage.get("completion_tokens", 0) or 0),
+# [DRY-RUN]                 total_tokens=int(method_one_usage.get("total_tokens", 0) or 0),
+# [DRY-RUN]                 total_token_cost=str(float(method_one_usage.get("total_cost_usd", 0.0) or 0.0)),
+# [DRY-RUN]                 latency_ms=method_one_latency_ms,
+# [DRY-RUN]                 user_id=authorization.user_id,
+# [DRY-RUN]             )
+            _span.set_attribute("retrieval.method_one.llm.latency_ms", method_one_latency_ms)
+            _span.set_attribute("retrieval.method_one.llm.total_tokens", int(method_one_usage.get("total_tokens", 0) or 0))
             if selected_sa:
                 sa_plan = get_sa_plan(selected_sa)
                 logger.info("Loaded %d plan steps for SA '%s'", len(sa_plan), selected_sa)
@@ -2218,16 +2294,19 @@ async def retrieve_documents(
             logger.error(f"Error caching results: {cache_error}", exc_info=True)
             metrics_tracker.record_cache_error(tenant_id=tenant_id)
 
-        await emit_retrieval_completed_event(
-            tenant_id=tenant_id,
-            trace_id=trace_id,
-            transaction_id=transaction_id,
-            query_hash=query_hash,
-            result_count=total_results,
-            total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
-            cache_used=False,
-            user_id=authorization.user_id,
-        )
+# [DRY-RUN]         await emit_retrieval_completed_event(
+# [DRY-RUN]             tenant_id=tenant_id,
+# [DRY-RUN]             trace_id=trace_id,
+# [DRY-RUN]             transaction_id=transaction_id,
+# [DRY-RUN]             query_hash=query_hash,
+# [DRY-RUN]             result_count=total_results,
+# [DRY-RUN]             total_latency_ms=round((time.perf_counter() - retrieval_started_at) * 1000),
+# [DRY-RUN]             cache_used=False,
+# [DRY-RUN]             user_id=authorization.user_id,
+# [DRY-RUN]         )
+        _span.set_attribute("retrieval.result_count", total_results)
+        _span.set_attribute("retrieval.total_latency_ms", round((time.perf_counter() - retrieval_started_at) * 1000))
+        _span.set_attribute("retrieval.cache_used", False)
 
         return RetrievalResponse(
             search_query=search_query,
@@ -2272,15 +2351,16 @@ async def retrieve_documents(
             )
         raise
     except Exception as e:
-        await emit_retrieval_failed_event(
-            tenant_id=locals().get("tenant_id", headers.get("tenant_id", "unknown-tenant")),
-            trace_id=locals().get("trace_id", headers.get("trace_id") or str(uuid.uuid4())),
-            transaction_id=locals().get("transaction_id", headers.get("transaction_id")),
-            query_hash=locals().get("query_hash", "unknown"),
-            failed_step=locals().get("failed_step", "unknown"),
-            error=str(e),
-            user_id=getattr(authorization, "user_id", None),
-        )
+# [DRY-RUN]         await emit_retrieval_failed_event(
+# [DRY-RUN]             tenant_id=locals().get("tenant_id", headers.get("tenant_id", "unknown-tenant")),
+# [DRY-RUN]             trace_id=locals().get("trace_id", headers.get("trace_id") or str(uuid.uuid4())),
+# [DRY-RUN]             transaction_id=locals().get("transaction_id", headers.get("transaction_id")),
+# [DRY-RUN]             query_hash=locals().get("query_hash", "unknown"),
+# [DRY-RUN]             failed_step=locals().get("failed_step", "unknown"),
+# [DRY-RUN]             error=str(e),
+# [DRY-RUN]             user_id=getattr(authorization, "user_id", None),
+# [DRY-RUN]         )
+        _span.set_attribute("retrieval.failed_step", locals().get("failed_step", "unknown"))
         logger.error(f"Error in retrieve_documents: {e!s}", exc_info=True)
         raise HTTPException(status_code=500, detail=str(e))
 

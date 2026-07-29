@@ -202,24 +202,24 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
                 f"body={request_body_text}"
             )
 
-            await emit_api_request_received_event(
-                request=request,
-                trace_id=trace_id,
-                product_caller=product_caller,
-            )
+# [DRY-RUN]             await emit_api_request_received_event(
+# [DRY-RUN]                 request=request,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 product_caller=product_caller,
+# [DRY-RUN]             )
 
             try:
                 response = await call_next(request)
             except Exception as e:
                 duration_ms = (time.time() - start_time) * 1000
 
-                await emit_api_response_sent_event(
-                    request=request,
-                    trace_id=trace_id,
-                    product_caller=product_caller,
-                    status_code=500,
-                    duration_ms=round(duration_ms),
-                )
+# [DRY-RUN]                 await emit_api_response_sent_event(
+# [DRY-RUN]                     request=request,
+# [DRY-RUN]                     trace_id=trace_id,
+# [DRY-RUN]                     product_caller=product_caller,
+# [DRY-RUN]                     status_code=500,
+# [DRY-RUN]                     duration_ms=round(duration_ms),
+# [DRY-RUN]                 )
 
                 logger.error(
                     f"RESPONSE - {request.method} {request.url.path} | "
@@ -258,13 +258,13 @@ class RequestResponseLoggingMiddleware(BaseHTTPMiddleware):
                 f"body={response_body_text}",
             )
 
-            await emit_api_response_sent_event(
-                request=request,
-                trace_id=trace_id,
-                product_caller=product_caller,
-                status_code=response.status_code,
-                duration_ms=round(duration_ms),
-            )
+# [DRY-RUN]             await emit_api_response_sent_event(
+# [DRY-RUN]                 request=request,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 product_caller=product_caller,
+# [DRY-RUN]                 status_code=response.status_code,
+# [DRY-RUN]                 duration_ms=round(duration_ms),
+# [DRY-RUN]             )
 
             return response
         finally:
@@ -295,27 +295,27 @@ class ProjectManagementEventLoggingMiddleware(BaseHTTPMiddleware):
                     f"transaction_id={transaction_id or 'N/A'} | "
                     f"classification_context={classification_context or 'N/A'}"
                 )
-                await emit_project_init_requested_event(
-                    request=request,
-                    trace_id=trace_id,
-                    product_caller=product_caller,
-                    transaction_id=transaction_id,
-                    classification_context=classification_context,
-                    language=language
-                )
+# [DRY-RUN]                 await emit_project_init_requested_event(
+# [DRY-RUN]                     request=request,
+# [DRY-RUN]                     trace_id=trace_id,
+# [DRY-RUN]                     product_caller=product_caller,
+# [DRY-RUN]                     transaction_id=transaction_id,
+# [DRY-RUN]                     classification_context=classification_context,
+# [DRY-RUN]                     language=language
+# [DRY-RUN]                 )
                 
                 
                 response = await call_next(request)
-                response = await emit_project_init_response_event(
-                    response=response,
-                    request=request,
-                    start_time=start_time,
-                    trace_id=trace_id,
-                    product_caller=product_caller,
-                    transaction_id=transaction_id,
-                    classification_context=classification_context,
-                    language=language
-                )
+# [DRY-RUN]                 response = await emit_project_init_response_event(
+# [DRY-RUN]                     response=response,
+# [DRY-RUN]                     request=request,
+# [DRY-RUN]                     start_time=start_time,
+# [DRY-RUN]                     trace_id=trace_id,
+# [DRY-RUN]                     product_caller=product_caller,
+# [DRY-RUN]                     transaction_id=transaction_id,
+# [DRY-RUN]                     classification_context=classification_context,
+# [DRY-RUN]                     language=language
+# [DRY-RUN]                 )
                 return response
             return await call_next(request)
         finally:
@@ -357,13 +357,14 @@ class MethodOneEventLoggingMiddleware(BaseHTTPMiddleware):
                         f"classification_context={classification_context or 'N/A'}"
                     )
                     try:
-                        await emit_method_one_retrieval_started_event(
-                            request=request,
-                            trace_id=trace_id,
-                            tenant_id=tenant_id,
-                            product_caller=product_caller,
-                            transaction_id=transaction_id,
-                        )
+# [DRY-RUN]                         await emit_method_one_retrieval_started_event(
+# [DRY-RUN]                             request=request,
+# [DRY-RUN]                             trace_id=trace_id,
+# [DRY-RUN]                             tenant_id=tenant_id,
+# [DRY-RUN]                             product_caller=product_caller,
+# [DRY-RUN]                             transaction_id=transaction_id,
+# [DRY-RUN]                         )
+                        pass
                     except Exception as e:
                         logger.warning(
                             "Method One start event emission failed for trace_id=%s: %s",
@@ -374,14 +375,15 @@ class MethodOneEventLoggingMiddleware(BaseHTTPMiddleware):
                     response = await call_next(request)
 
                     try:
-                        response = await emit_method_one_sa_selected_event(
-                            request=request,
-                            response=response,
-                            trace_id=trace_id,
-                            tenant_id=tenant_id,
-                            product_caller=product_caller,
-                            transaction_id=transaction_id,
-                        )
+# [DRY-RUN]                         response = await emit_method_one_sa_selected_event(
+# [DRY-RUN]                             request=request,
+# [DRY-RUN]                             response=response,
+# [DRY-RUN]                             trace_id=trace_id,
+# [DRY-RUN]                             tenant_id=tenant_id,
+# [DRY-RUN]                             product_caller=product_caller,
+# [DRY-RUN]                             transaction_id=transaction_id,
+# [DRY-RUN]                         )
+                        pass
                     except Exception as e:
                         logger.warning(
                             "Method One SA selected event emission failed for trace_id=%s: %s",
@@ -390,14 +392,15 @@ class MethodOneEventLoggingMiddleware(BaseHTTPMiddleware):
                         )
 
                     try:
-                        response = await emit_method_one_retrieval_completed_event(
-                            request=request,
-                            response=response,
-                            trace_id=trace_id,
-                            tenant_id=tenant_id,
-                            product_caller=product_caller,
-                            transaction_id=transaction_id,
-                        )
+# [DRY-RUN]                         response = await emit_method_one_retrieval_completed_event(
+# [DRY-RUN]                             request=request,
+# [DRY-RUN]                             response=response,
+# [DRY-RUN]                             trace_id=trace_id,
+# [DRY-RUN]                             tenant_id=tenant_id,
+# [DRY-RUN]                             product_caller=product_caller,
+# [DRY-RUN]                             transaction_id=transaction_id,
+# [DRY-RUN]                         )
+                        pass
                     except Exception as e:
                         logger.warning(
                             "Method One retrieval completed event emission failed for trace_id=%s: %s",
