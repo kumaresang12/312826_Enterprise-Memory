@@ -155,14 +155,16 @@ async def startup_event():
     logger.info("Starting Enterprise Memory ETL System...")
     logger.info("Connecting to RDS PostgreSQL...")
 
-    # Create tables if they don't exist
+    # Schema is managed by Alembic in container startup.
+    # Verify connectivity only.
     try:
-        from src.reinvention_ai_enterprise_memory.config.database import Base, engine
+        from src.reinvention_ai_enterprise_memory.config.database import engine
 
-        Base.metadata.create_all(bind=engine)
-        logger.info("✓ Database tables initialized successfully")
+        with engine.connect() as connection:
+            connection.exec_driver_sql("SELECT 1")
+        logger.info("✓ Database connectivity verified")
     except Exception as e:
-        logger.error(f"Failed to initialize database tables: {e}")
+        logger.error(f"Failed to connect to database: {e}")
         raise
 
     # Validate critical environment variables early
