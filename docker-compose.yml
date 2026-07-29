@@ -373,9 +373,9 @@ services:
   # ============================================================================
   # Kafka Consumer Services - Background document processing (3 instances)
   # ============================================================================
-  kafka-consumer-1:
+  ingestion-kafka-consumer:
     build: .
-    container_name: em_kafka_consumer_1
+    container_name: ingestion-kafka-consumer
     restart: unless-stopped
     depends_on:
       kafka:
@@ -406,7 +406,7 @@ services:
       # Consumer Identification
       CONSUMER_ID: consumer-1
       # OpenTelemetry
-      OTEL_SERVICE_NAME: control-tower-kafka-consumer
+      OTEL_SERVICE_NAME: em_ingestion
       OTEL_TRACES_EXPORTER: otlp
       OTEL_METRICS_EXPORTER: otlp
       OTEL_LOGS_EXPORTER: otlp

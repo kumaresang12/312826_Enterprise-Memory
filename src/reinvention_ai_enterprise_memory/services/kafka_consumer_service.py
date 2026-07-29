@@ -22,6 +22,7 @@ from typing import Any
 
 from kafka import KafkaConsumer
 from kafka.errors import KafkaError
+from opentelemetry import trace as otel_trace
 from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
     emit_chunking_completed_event,
     emit_document_parsing_completed_event,
@@ -41,6 +42,7 @@ from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "../../../")))
 
 logger = logging.getLogger(__name__)
+_tracer = otel_trace.get_tracer(__name__)
 
 
 def _extract_file_format(filename: str | None) -> str:
@@ -261,15 +263,20 @@ class KafkaConsumerService:
                     chunking_strategy=chunking_strategy,
                 )
             except Exception as parsing_error:
-                await emit_document_parsing_failed_event(
-                    tenant_id=tenant_id,
-                    trace_id=trace_id,
-                    transaction_id=transaction_id,
-                    ingestion_id=ingestion_id,
-                    filename=filename or "unknown",
-                    file_format=file_format,
-                    error=f"{type(parsing_error).__name__}: {parsing_error}",
-                )
+# [DRY-RUN]                 await emit_document_parsing_failed_event(
+# [DRY-RUN]                     tenant_id=tenant_id,
+# [DRY-RUN]                     trace_id=trace_id,
+# [DRY-RUN]                     transaction_id=transaction_id,
+# [DRY-RUN]                     ingestion_id=ingestion_id,
+# [DRY-RUN]                     filename=filename or "unknown",
+# [DRY-RUN]                     file_format=file_format,
+# [DRY-RUN]                     error=f"{type(parsing_error).__name__}: {parsing_error}",
+# [DRY-RUN]                 )
+                with _tracer.start_as_current_span("ingestion.parsing_failed") as _span:
+                    _span.set_attribute("ingestion.ingestion_id", ingestion_id or "")
+                    _span.set_attribute("ingestion.parse.filename", filename or "unknown")
+                    _span.set_attribute("ingestion.parse.file_format", file_format)
+                    _span.set_attribute("ingestion.parse.error", f"{type(parsing_error).__name__}: {parsing_error}"[:500])
                 raise
 
             extracted_char_count = sum(len(str(chunk.get("chunk_text", ""))) for chunk in chunks)
@@ -280,15 +287,20 @@ class KafkaConsumerService:
             }
             page_count = len(page_numbers) if page_numbers else 0
 
-            await emit_document_parsing_completed_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                ingestion_id=ingestion_id,
-                file_format=file_format,
-                page_count=page_count,
-                char_count=extracted_char_count,
-            )
+# [DRY-RUN]             await emit_document_parsing_completed_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 ingestion_id=ingestion_id,
+# [DRY-RUN]                 file_format=file_format,
+# [DRY-RUN]                 page_count=page_count,
+# [DRY-RUN]                 char_count=extracted_char_count,
+# [DRY-RUN]             )
+            with _tracer.start_as_current_span("ingestion.parsing_completed") as _span:
+                _span.set_attribute("ingestion.ingestion_id", ingestion_id or "")
+                _span.set_attribute("ingestion.parse.file_format", file_format)
+                _span.set_attribute("ingestion.parse.page_count", page_count)
+                _span.set_attribute("ingestion.parse.char_count", extracted_char_count)
 
             if not chunks:
                 logger.warning(f"   No chunks extracted from {filename}")
@@ -306,14 +318,18 @@ class KafkaConsumerService:
 
             logger.info(f"   Created {len(chunks)} chunks")
 
-            await emit_chunking_completed_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                ingestion_id=ingestion_id,
-                chunking_strategy=chunking_strategy,
-                chunk_count=len(chunks),
-            )
+# [DRY-RUN]             await emit_chunking_completed_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 ingestion_id=ingestion_id,
+# [DRY-RUN]                 chunking_strategy=chunking_strategy,
+# [DRY-RUN]                 chunk_count=len(chunks),
+# [DRY-RUN]             )
+            with _tracer.start_as_current_span("ingestion.chunking_completed") as _span:
+                _span.set_attribute("ingestion.ingestion_id", ingestion_id or "")
+                _span.set_attribute("ingestion.chunking.strategy", chunking_strategy or "")
+                _span.set_attribute("ingestion.chunking.chunk_count", len(chunks))
 
             # Step 4: Generate embeddings using tenant credentials (CRITICAL FIX)
             failed_step = "embedding_generation"
@@ -376,60 +392,82 @@ class KafkaConsumerService:
                     texts=chunk_texts
                 )
             except Exception as embedding_error:
-                await emit_embedding_failed_event(
-                    tenant_id=tenant_id,
-                    trace_id=trace_id,
-                    transaction_id=transaction_id,
-                    ingestion_id=ingestion_id,
-                    embedding_model=embedding_model,
-                    error=f"{type(embedding_error).__name__}: {embedding_error}",
-                )
+# [DRY-RUN]                 await emit_embedding_failed_event(
+# [DRY-RUN]                     tenant_id=tenant_id,
+# [DRY-RUN]                     trace_id=trace_id,
+# [DRY-RUN]                     transaction_id=transaction_id,
+# [DRY-RUN]                     ingestion_id=ingestion_id,
+# [DRY-RUN]                     embedding_model=embedding_model,
+# [DRY-RUN]                     error=f"{type(embedding_error).__name__}: {embedding_error}",
+# [DRY-RUN]                 )
+                with _tracer.start_as_current_span("ingestion.embedding_failed") as _span:
+                    _span.set_attribute("ingestion.ingestion_id", ingestion_id or "")
+                    _span.set_attribute("ingestion.embedding.model", embedding_model or "")
+                    _span.set_attribute("ingestion.embedding.error", f"{type(embedding_error).__name__}: {embedding_error}"[:500])
                 raise
 
             embedding_latency_ms = int((time.perf_counter() - embedding_start) * 1000)
 
             if not embeddings or len(embeddings) != len(chunks):
-                await emit_embedding_failed_event(
-                    tenant_id=tenant_id,
-                    trace_id=trace_id,
-                    transaction_id=transaction_id,
-                    ingestion_id=ingestion_id,
-                    embedding_model=embedding_model,
-                    error=(
-                        f"Embedding generation failed: expected {len(chunks)} "
-                        f"but got {len(embeddings) if embeddings else 0}"
-                    ),
-                )
+# [DRY-RUN]                 await emit_embedding_failed_event(
+# [DRY-RUN]                     tenant_id=tenant_id,
+# [DRY-RUN]                     trace_id=trace_id,
+# [DRY-RUN]                     transaction_id=transaction_id,
+# [DRY-RUN]                     ingestion_id=ingestion_id,
+# [DRY-RUN]                     embedding_model=embedding_model,
+# [DRY-RUN]                     error=(
+# [DRY-RUN]                         f"Embedding generation failed: expected {len(chunks)} "
+# [DRY-RUN]                         f"but got {len(embeddings) if embeddings else 0}"
+# [DRY-RUN]                     ),
+# [DRY-RUN]                 )
+                _count_got = len(embeddings) if embeddings else 0
+                with _tracer.start_as_current_span("ingestion.embedding_failed") as _span:
+                    _span.set_attribute("ingestion.ingestion_id", ingestion_id or "")
+                    _span.set_attribute("ingestion.embedding.model", embedding_model or "")
+                    _span.set_attribute("ingestion.embedding.error", f"count mismatch: expected {len(chunks)}, got {_count_got}")
                 raise Exception(
                     f"Embedding generation failed: expected {len(chunks)} but got {len(embeddings) if embeddings else 0}"
                 )
 
             logger.info(f"   Generated {len(embeddings)} embeddings")
 
-            await emit_embedding_completed_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                ingestion_id=ingestion_id,
-                chunk_count=len(chunks),
-                embedding_model=embedding_model,
-                latency_ms=embedding_latency_ms,
-            )
+# [DRY-RUN]             await emit_embedding_completed_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 ingestion_id=ingestion_id,
+# [DRY-RUN]                 chunk_count=len(chunks),
+# [DRY-RUN]                 embedding_model=embedding_model,
+# [DRY-RUN]                 latency_ms=embedding_latency_ms,
+# [DRY-RUN]             )
+            with _tracer.start_as_current_span("ingestion.embedding_completed") as _span:
+                _span.set_attribute("ingestion.ingestion_id", ingestion_id or "")
+                _span.set_attribute("ingestion.embedding.model", embedding_model or "")
+                _span.set_attribute("ingestion.embedding.chunk_count", len(chunks))
+                _span.set_attribute("ingestion.embedding.latency_ms", embedding_latency_ms)
 
             embedding_usage = getattr(embedding_service, "last_embedding_usage", None) or {}
-            await emit_embedding_token_usage_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                llm_model=embedding_model,
-                prompt_tokens=int(embedding_usage.get("prompt_tokens", 0) or 0),
-                completion_tokens=int(embedding_usage.get("completion_tokens", 0) or 0),
-                total_tokens=int(embedding_usage.get("total_tokens", 0) or 0),
-                total_token_cost=str(float(embedding_usage.get("total_cost_usd", 0.0) or 0.0)),
-                latency_ms=embedding_latency_ms,
-                purpose="ingestion_embedding",
-                user_id="system",
-            )
+# [DRY-RUN]             await emit_embedding_token_usage_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 llm_model=embedding_model,
+# [DRY-RUN]                 prompt_tokens=int(embedding_usage.get("prompt_tokens", 0) or 0),
+# [DRY-RUN]                 completion_tokens=int(embedding_usage.get("completion_tokens", 0) or 0),
+# [DRY-RUN]                 total_tokens=int(embedding_usage.get("total_tokens", 0) or 0),
+# [DRY-RUN]                 total_token_cost=str(float(embedding_usage.get("total_cost_usd", 0.0) or 0.0)),
+# [DRY-RUN]                 latency_ms=embedding_latency_ms,
+# [DRY-RUN]                 purpose="ingestion_embedding",
+# [DRY-RUN]                 user_id="system",
+# [DRY-RUN]             )
+            with _tracer.start_as_current_span("ingestion.embedding_token_usage") as _span:
+                _span.set_attribute("ingestion.ingestion_id", ingestion_id or "")
+                _span.set_attribute("ingestion.llm.model", embedding_model or "")
+                _span.set_attribute("ingestion.llm.prompt_tokens", int(embedding_usage.get("prompt_tokens", 0) or 0))
+                _span.set_attribute("ingestion.llm.completion_tokens", int(embedding_usage.get("completion_tokens", 0) or 0))
+                _span.set_attribute("ingestion.llm.total_tokens", int(embedding_usage.get("total_tokens", 0) or 0))
+                _span.set_attribute("ingestion.llm.total_token_cost", str(float(embedding_usage.get("total_cost_usd", 0.0) or 0.0)))
+                _span.set_attribute("ingestion.llm.purpose", "ingestion_embedding")
 
             # Step 5: Attach embeddings to chunks and add metadata
             for chunk, embedding in zip(chunks, embeddings, strict=True):
@@ -528,16 +566,23 @@ class KafkaConsumerService:
             processing_time = (datetime.utcnow() - start_time).total_seconds()
             total_latency_ms = int(processing_time * 1000)
 
-            await emit_ingestion_completed_event(
-                tenant_id=tenant_id,
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                ingestion_id=ingestion_id,
-                chunk_count=len(chunks),
-                total_latency_ms=total_latency_ms,
-                classification_context=classification_context,
-                language=language,
-            )
+            with _tracer.start_as_current_span("ingestion.document_completed") as _span:
+                _span.set_attribute("ingestion.ingestion_id", ingestion_id or "")
+                _span.set_attribute("ingestion.chunk_count", len(chunks))
+                _span.set_attribute("ingestion.total_latency_ms", total_latency_ms)
+                _span.set_attribute("ingestion.classification_context", classification_context or "")
+                _span.set_attribute("ingestion.language", language or "")
+
+# [DRY-RUN]             await emit_ingestion_completed_event(
+# [DRY-RUN]                 tenant_id=tenant_id,
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 ingestion_id=ingestion_id,
+# [DRY-RUN]                 chunk_count=len(chunks),
+# [DRY-RUN]                 total_latency_ms=total_latency_ms,
+# [DRY-RUN]                 classification_context=classification_context,
+# [DRY-RUN]                 language=language,
+# [DRY-RUN]             )
 
             logger.info(
                 f"   [{self.consumer_id}] Completed: {ingestion_id} "
@@ -551,15 +596,20 @@ class KafkaConsumerService:
             )
             event["last_error"] = f"{type(e).__name__}: {e}"
 
-            await emit_ingestion_failed_event(
-                tenant_id=tenant_id or "unknown-tenant",
-                trace_id=trace_id,
-                transaction_id=transaction_id,
-                ingestion_id=ingestion_id or "unknown-ingestion",
-                failed_step=failed_step,
-                error=event["last_error"],
-                retry_count=retry_count,
-            )
+            with _tracer.start_as_current_span("ingestion.document_failed") as _span:
+                _span.set_attribute("ingestion.ingestion_id", ingestion_id or "unknown")
+                _span.set_attribute("ingestion.failed_step", failed_step)
+                _span.set_attribute("ingestion.error", str(e)[:500])
+
+# [DRY-RUN]             await emit_ingestion_failed_event(
+# [DRY-RUN]                 tenant_id=tenant_id or "unknown-tenant",
+# [DRY-RUN]                 trace_id=trace_id,
+# [DRY-RUN]                 transaction_id=transaction_id,
+# [DRY-RUN]                 ingestion_id=ingestion_id or "unknown-ingestion",
+# [DRY-RUN]                 failed_step=failed_step,
+# [DRY-RUN]                 error=event["last_error"],
+# [DRY-RUN]                 retry_count=retry_count,
+# [DRY-RUN]             )
 
             # Update status to FAILED
             try:
@@ -603,17 +653,26 @@ class KafkaConsumerService:
 
         try:
             try:
-                await emit_kafka_event_consumed_event(
-                    tenant_id=event.get("tenant_id") or "unknown-tenant",
-                    trace_id=event.get("trace_id"),
-                    transaction_id=event.get("transaction_id"),
-                    ingestion_id=ingestion_id or "unknown-ingestion",
-                    kafka_topic=topic or self.topic,
-                    consumer_group=self.consumer_group,
-                    retry_count=retry_count,
-                    partition=partition,
-                    offset=offset,
-                )
+# [DRY-RUN]                 await emit_kafka_event_consumed_event(
+# [DRY-RUN]                     tenant_id=event.get("tenant_id") or "unknown-tenant",
+# [DRY-RUN]                     trace_id=event.get("trace_id"),
+# [DRY-RUN]                     transaction_id=event.get("transaction_id"),
+# [DRY-RUN]                     ingestion_id=ingestion_id or "unknown-ingestion",
+# [DRY-RUN]                     kafka_topic=topic or self.topic,
+# [DRY-RUN]                     consumer_group=self.consumer_group,
+# [DRY-RUN]                     retry_count=retry_count,
+# [DRY-RUN]                     partition=partition,
+# [DRY-RUN]                     offset=offset,
+# [DRY-RUN]                 )
+                with _tracer.start_as_current_span("ingestion.kafka_event_consumed") as _span:
+                    _span.set_attribute("ingestion.ingestion_id", ingestion_id or "unknown")
+                    _span.set_attribute("ingestion.kafka.topic", topic or self.topic)
+                    _span.set_attribute("ingestion.kafka.consumer_group", self.consumer_group)
+                    _span.set_attribute("ingestion.kafka.retry_count", retry_count)
+                    if partition is not None:
+                        _span.set_attribute("ingestion.kafka.partition", partition)
+                    if offset is not None:
+                        _span.set_attribute("ingestion.kafka.offset", offset)
             except Exception as emit_error:
                 logger.warning(
                     "Failed to emit memory.ingestion.kafka.event.consumed for ingestion_id=%s: %s",
@@ -676,19 +735,25 @@ class KafkaConsumerService:
                     error_message=f"Failed after {retry_count} retries (max: {self.max_retries})"
                 )
 
-                await emit_ingestion_dlq_routed_event(
-                    tenant_id=event.get("tenant_id") or "unknown-tenant",
-                    trace_id=event.get("trace_id"),
-                    transaction_id=event.get("transaction_id"),
-                    ingestion_id=ingestion_id or "unknown-ingestion",
-                    retry_count=int(retry_count),
-                    max_retries=int(self.max_retries),
-                    dlq_topic=self.dlq_topic,
-                    last_error=str(
-                        event.get("last_error")
-                        or f"Failed after {retry_count} retries (max: {self.max_retries})"
-                    ),
-                )
+# [DRY-RUN]                 await emit_ingestion_dlq_routed_event(
+# [DRY-RUN]                     tenant_id=event.get("tenant_id") or "unknown-tenant",
+# [DRY-RUN]                     trace_id=event.get("trace_id"),
+# [DRY-RUN]                     transaction_id=event.get("transaction_id"),
+# [DRY-RUN]                     ingestion_id=ingestion_id or "unknown-ingestion",
+# [DRY-RUN]                     retry_count=int(retry_count),
+# [DRY-RUN]                     max_retries=int(self.max_retries),
+# [DRY-RUN]                     dlq_topic=self.dlq_topic,
+# [DRY-RUN]                     last_error=str(
+# [DRY-RUN]                         event.get("last_error")
+# [DRY-RUN]                         or f"Failed after {retry_count} retries (max: {self.max_retries})"
+# [DRY-RUN]                     ),
+# [DRY-RUN]                 )
+                with _tracer.start_as_current_span("ingestion.dlq_routed") as _span:
+                    _span.set_attribute("ingestion.ingestion_id", ingestion_id or "unknown")
+                    _span.set_attribute("ingestion.dlq.topic", self.dlq_topic)
+                    _span.set_attribute("ingestion.dlq.retry_count", int(retry_count))
+                    _span.set_attribute("ingestion.dlq.max_retries", int(self.max_retries))
+                    _span.set_attribute("ingestion.dlq.last_error", str(event.get("last_error") or f"Failed after {retry_count} retries")[:500])
 
                 # Return True to mark as "handled" and commit offset
                 # Event is now in DLQ and should not be re-polled
