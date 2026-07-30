@@ -51,6 +51,7 @@ from src.reinvention_ai_enterprise_memory.services.batch_ingestion_service impor
 )
 from src.reinvention_ai_enterprise_memory.services.ingestion_service import IngestionService
 from src.reinvention_ai_enterprise_memory.utils.zip_ingestion import ZipIngestion
+from src.reinvention_ai_enterprise_memory.utils import em_otel
 from src.reinvention_ai_enterprise_memory.services.llm_answer_service import LLMAnswerService
 from src.reinvention_ai_enterprise_memory.services.llm_rerank_service import LLMRerankService
 from src.reinvention_ai_enterprise_memory.services.method_one_selection_service import MethodOneSASelectionService
@@ -1632,6 +1633,17 @@ async def retrieve_documents(
 # [DRY-RUN]                     latency_ms=round(float(step_latencies.get("step1_query_optimization", 0.0) or 0.0)),
 # [DRY-RUN]                     user_id=authorization.user_id,
 # [DRY-RUN]                 )
+                em_otel.record_token_usage(
+                    purpose="arc_query_optimization",
+                    model=llm_model,
+                    prompt_tokens=_usage_field(usage_entry, "prompt_tokens"),
+                    completion_tokens=_usage_field(usage_entry, "completion_tokens"),
+                    total_tokens=_usage_field(usage_entry, "total_tokens"),
+                    cost_usd=_usage_cost_field(usage_entry, "total_cost_usd"),
+                    latency_ms=round(float(step_latencies.get("step1_query_optimization", 0.0) or 0.0)),
+                    tenant_id=tenant_id,
+                    user_id=authorization.user_id,
+                )
 
             if entity_selection_status == "llm":
                 usage_index = 1 if query_opt_status not in {"skipped", "error_used_original"} else 0
@@ -1649,6 +1661,17 @@ async def retrieve_documents(
 # [DRY-RUN]                         latency_ms=round(float(step_latencies.get("step4_entity_selection", 0.0) or 0.0)),
 # [DRY-RUN]                         user_id=authorization.user_id,
 # [DRY-RUN]                     )
+                    em_otel.record_token_usage(
+                        purpose="arc_entity_selection",
+                        model=llm_model,
+                        prompt_tokens=_usage_field(usage_entry, "prompt_tokens"),
+                        completion_tokens=_usage_field(usage_entry, "completion_tokens"),
+                        total_tokens=_usage_field(usage_entry, "total_tokens"),
+                        cost_usd=_usage_cost_field(usage_entry, "total_cost_usd"),
+                        latency_ms=round(float(step_latencies.get("step4_entity_selection", 0.0) or 0.0)),
+                        tenant_id=tenant_id,
+                        user_id=authorization.user_id,
+                    )
 
             answer_service = LLMAnswerService()
             filtered_arc_chunks = _filter_arc_chunks_for_response(arc_result.get("chunks") or [])
@@ -1899,7 +1922,6 @@ async def retrieve_documents(
 # [DRY-RUN]                 confidence_score=_cache_hit_confidence,
 # [DRY-RUN]                 user_id=authorization.user_id,
 # [DRY-RUN]             )
-
 # [DRY-RUN]             await emit_retrieval_llm_summary_generated_event(
 # [DRY-RUN]                 tenant_id=tenant_id,
 # [DRY-RUN]                 trace_id=trace_id,
@@ -1909,6 +1931,17 @@ async def retrieve_documents(
 # [DRY-RUN]                 latency_ms=round(llm_summary_timer.elapsed_ms),
 # [DRY-RUN]                 user_id=authorization.user_id,
 # [DRY-RUN]             )
+            em_otel.record_token_usage(
+                purpose="answer_generation",
+                model=llm_model,
+                prompt_tokens=int(llm_usage.get("prompt_tokens", 0) or 0),
+                completion_tokens=int(llm_usage.get("completion_tokens", 0) or 0),
+                total_tokens=int(llm_usage.get("total_tokens", 0) or 0),
+                cost_usd=float(llm_usage.get("total_cost_usd", 0.0) or 0.0),
+                latency_ms=round(llm_summary_timer.elapsed_ms),
+                tenant_id=tenant_id,
+                user_id=authorization.user_id,
+            )
             _span.set_attribute("retrieval.llm_summary.latency_ms", round(llm_summary_timer.elapsed_ms))
             _span.set_attribute("retrieval.llm_summary.model", llm_model)
             _span.set_attribute("retrieval.llm_summary.chunk_count", len(result_chunks))
@@ -1967,6 +2000,17 @@ async def retrieve_documents(
 # [DRY-RUN]                     latency_ms=method_one_latency_ms,
 # [DRY-RUN]                     user_id=authorization.user_id,
 # [DRY-RUN]                 )
+                em_otel.record_token_usage(
+                    purpose="method_one_sa_selection",
+                    model=llm_model,
+                    prompt_tokens=int(method_one_usage.get("prompt_tokens", 0) or 0),
+                    completion_tokens=int(method_one_usage.get("completion_tokens", 0) or 0),
+                    total_tokens=int(method_one_usage.get("total_tokens", 0) or 0),
+                    cost_usd=float(method_one_usage.get("total_cost_usd", 0.0) or 0.0),
+                    latency_ms=method_one_latency_ms,
+                    tenant_id=tenant_id,
+                    user_id=authorization.user_id,
+                )
                 _span.set_attribute("retrieval.method_one.llm.latency_ms", method_one_latency_ms)
                 _span.set_attribute("retrieval.method_one.llm.total_tokens", int(method_one_usage.get("total_tokens", 0) or 0))
                 if selected_sa:
@@ -2151,6 +2195,17 @@ async def retrieve_documents(
 # [DRY-RUN]                 latency_ms=round(reranking_timer.elapsed_ms),
 # [DRY-RUN]                 user_id=authorization.user_id,
 # [DRY-RUN]             )
+            em_otel.record_token_usage(
+                purpose="chunk_reranking",
+                model=llm_model,
+                prompt_tokens=int(rerank_usage.get("prompt_tokens", 0) or 0),
+                completion_tokens=int(rerank_usage.get("completion_tokens", 0) or 0),
+                total_tokens=int(rerank_usage.get("total_tokens", 0) or 0),
+                cost_usd=float(rerank_usage.get("total_cost_usd", 0.0) or 0.0),
+                latency_ms=round(reranking_timer.elapsed_ms),
+                tenant_id=tenant_id,
+                user_id=authorization.user_id,
+            )
             # Store reranked results for caching
             results_to_cache = reranked_candidates
             final_chunks = reranked_candidates[:effective_top_k]
@@ -2209,6 +2264,17 @@ async def retrieve_documents(
 # [DRY-RUN]             confidence_score=_final_confidence,
 # [DRY-RUN]             user_id=authorization.user_id,
 # [DRY-RUN]         )
+        em_otel.record_token_usage(
+            purpose="answer_generation",
+            model=llm_model,
+            prompt_tokens=int(llm_usage.get("prompt_tokens", 0) or 0),
+            completion_tokens=int(llm_usage.get("completion_tokens", 0) or 0),
+            total_tokens=int(llm_usage.get("total_tokens", 0) or 0),
+            cost_usd=float(llm_usage.get("total_cost_usd", 0.0) or 0.0),
+            latency_ms=round(llm_summary_timer.elapsed_ms),
+            tenant_id=tenant_id,
+            user_id=authorization.user_id,
+        )
 
 # [DRY-RUN]         await emit_retrieval_llm_summary_generated_event(
 # [DRY-RUN]             tenant_id=tenant_id,
@@ -2254,6 +2320,17 @@ async def retrieve_documents(
 # [DRY-RUN]                 latency_ms=method_one_latency_ms,
 # [DRY-RUN]                 user_id=authorization.user_id,
 # [DRY-RUN]             )
+            em_otel.record_token_usage(
+                purpose="method_one_sa_selection",
+                model=llm_model,
+                prompt_tokens=int(method_one_usage.get("prompt_tokens", 0) or 0),
+                completion_tokens=int(method_one_usage.get("completion_tokens", 0) or 0),
+                total_tokens=int(method_one_usage.get("total_tokens", 0) or 0),
+                cost_usd=float(method_one_usage.get("total_cost_usd", 0.0) or 0.0),
+                latency_ms=method_one_latency_ms,
+                tenant_id=tenant_id,
+                user_id=authorization.user_id,
+            )
             _span.set_attribute("retrieval.method_one.llm.latency_ms", method_one_latency_ms)
             _span.set_attribute("retrieval.method_one.llm.total_tokens", int(method_one_usage.get("total_tokens", 0) or 0))
             if selected_sa:

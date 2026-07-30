@@ -23,6 +23,7 @@ from typing import Any
 from kafka import KafkaConsumer
 from kafka.errors import KafkaError
 from opentelemetry import trace as otel_trace
+from src.reinvention_ai_enterprise_memory.utils import em_otel
 from src.reinvention_ai_enterprise_memory.utils.event_emitters import (
     emit_chunking_completed_event,
     emit_document_parsing_completed_event,
@@ -468,6 +469,17 @@ class KafkaConsumerService:
                 _span.set_attribute("ingestion.llm.total_tokens", int(embedding_usage.get("total_tokens", 0) or 0))
                 _span.set_attribute("ingestion.llm.total_token_cost", str(float(embedding_usage.get("total_cost_usd", 0.0) or 0.0)))
                 _span.set_attribute("ingestion.llm.purpose", "ingestion_embedding")
+            em_otel.record_token_usage(
+                purpose="ingestion_embedding",
+                model=embedding_model or "",
+                prompt_tokens=int(embedding_usage.get("prompt_tokens", 0) or 0),
+                completion_tokens=int(embedding_usage.get("completion_tokens", 0) or 0),
+                total_tokens=int(embedding_usage.get("total_tokens", 0) or 0),
+                cost_usd=float(embedding_usage.get("total_cost_usd", 0.0) or 0.0),
+                latency_ms=embedding_latency_ms,
+                tenant_id=tenant_id,
+                user_id="system",
+            )
 
             # Step 5: Attach embeddings to chunks and add metadata
             for chunk, embedding in zip(chunks, embeddings, strict=True):
