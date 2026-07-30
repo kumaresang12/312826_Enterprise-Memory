@@ -49,19 +49,54 @@ class TenantConfigRepository:
             if self._ensure_presigned_url_columns():
                 TenantConfigRepository._schema_ready = True
 
+    @staticmethod
+    def _is_safe_identifier(value: str) -> bool:
+        return bool(value) and value.replace("_", "").isalnum()
+
+    def _resolve_table_schema(self, table_name: str) -> str | None:
+        """Resolve schema for a table, preferring current schema, then public."""
+        try:
+            rows = self.db.execute(
+                text(
+                    """
+                    SELECT table_schema
+                    FROM information_schema.tables
+                    WHERE table_name = :table_name
+                      AND table_schema NOT IN ('information_schema', 'pg_catalog')
+                    ORDER BY
+                      CASE WHEN table_schema = current_schema() THEN 0 ELSE 1 END,
+                      CASE WHEN table_schema = 'public' THEN 0 ELSE 1 END,
+                      table_schema
+                    """
+                ),
+                {"table_name": table_name},
+            ).fetchall()
+            if not rows:
+                return None
+            schema_name = rows[0][0]
+            return schema_name if self._is_safe_identifier(schema_name) else None
+        except Exception:
+            logger.warning("Failed resolving schema for table %s", table_name, exc_info=True)
+            return None
+
     def _has_required_presigned_url_columns(self) -> bool:
         """Return True when em_tenant_configs has required presigned URL columns."""
         try:
+            schema_name = self._resolve_table_schema("em_tenant_configs")
+            if not schema_name:
+                return False
+
             rows = self.db.execute(
                 text(
                     """
                     SELECT column_name
                     FROM information_schema.columns
-                    WHERE table_schema = 'public'
+                    WHERE table_schema = :table_schema
                       AND table_name = 'em_tenant_configs'
                       AND column_name IN ('generate_presigned_url', 'presigned_url_expiry_minutes')
                     """
-                )
+                ),
+                {"table_schema": schema_name},
             ).fetchall()
             available = {row[0] for row in rows}
             return {
@@ -75,18 +110,23 @@ class TenantConfigRepository:
     def _ensure_presigned_url_columns(self) -> bool:
         """Migration-safe schema alignment for presigned URL fields."""
         try:
+            schema_name = self._resolve_table_schema("em_tenant_configs")
+            if not schema_name:
+                logger.warning("Tenant config table not found while ensuring presigned URL columns")
+                return False
+
             self.db.execute(
                 text(
-                    """
-                    ALTER TABLE em_tenant_configs
+                    f"""
+                    ALTER TABLE "{schema_name}".em_tenant_configs
                     ADD COLUMN IF NOT EXISTS generate_presigned_url BOOLEAN DEFAULT FALSE;
                     """
                 )
             )
             self.db.execute(
                 text(
-                    """
-                    ALTER TABLE em_tenant_configs
+                    f"""
+                    ALTER TABLE "{schema_name}".em_tenant_configs
                     ADD COLUMN IF NOT EXISTS presigned_url_expiry_minutes INTEGER DEFAULT 1440;
                     """
                 )

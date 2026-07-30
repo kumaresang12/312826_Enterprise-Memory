@@ -50,19 +50,54 @@ class ProjectRepository:
             if self._ensure_project_purge_columns():
                 ProjectRepository._schema_ready = True
 
+    @staticmethod
+    def _is_safe_identifier(value: str) -> bool:
+        return bool(value) and value.replace("_", "").isalnum()
+
+    def _resolve_table_schema(self, table_name: str) -> str | None:
+        """Resolve schema for a table, preferring current schema, then public."""
+        try:
+            rows = self.db.execute(
+                text(
+                    """
+                    SELECT table_schema
+                    FROM information_schema.tables
+                    WHERE table_name = :table_name
+                      AND table_schema NOT IN ('information_schema', 'pg_catalog')
+                    ORDER BY
+                      CASE WHEN table_schema = current_schema() THEN 0 ELSE 1 END,
+                      CASE WHEN table_schema = 'public' THEN 0 ELSE 1 END,
+                      table_schema
+                    """
+                ),
+                {"table_name": table_name},
+            ).fetchall()
+            if not rows:
+                return None
+            schema_name = rows[0][0]
+            return schema_name if self._is_safe_identifier(schema_name) else None
+        except Exception:
+            logger.warning("Failed resolving schema for table %s", table_name, exc_info=True)
+            return None
+
     def _has_required_project_columns(self) -> bool:
         """Return True when projects table has required lifecycle columns."""
         try:
+            schema_name = self._resolve_table_schema("em_projects")
+            if not schema_name:
+                return False
+
             rows = self.db.execute(
                 text(
                     """
                     SELECT column_name
                     FROM information_schema.columns
-                    WHERE table_schema = 'public'
+                    WHERE table_schema = :table_schema
                       AND table_name = 'em_projects'
                       AND column_name IN ('project_status', 'purged_at')
                     """
-                )
+                ),
+                {"table_schema": schema_name},
             ).fetchall()
             available = {row[0] for row in rows}
             return {"project_status", "purged_at"}.issubset(available)
@@ -73,26 +108,31 @@ class ProjectRepository:
     def _ensure_project_purge_columns(self) -> bool:
         """Migration-safe project schema alignment for purge lifecycle fields."""
         try:
+            schema_name = self._resolve_table_schema("em_projects")
+            if not schema_name:
+                logger.warning("Projects table not found while ensuring project purge columns")
+                return False
+
             self.db.execute(
                 text(
-                    """
+                    f"""
                     DO $$
                     BEGIN
                         IF EXISTS (
                             SELECT 1
                             FROM information_schema.columns
-                            WHERE table_schema = 'public'
+                            WHERE table_schema = '{schema_name}'
                               AND table_name = 'em_projects'
                               AND column_name = 'status'
                         )
                         AND NOT EXISTS (
                             SELECT 1
                             FROM information_schema.columns
-                            WHERE table_schema = 'public'
+                            WHERE table_schema = '{schema_name}'
                               AND table_name = 'em_projects'
                               AND column_name = 'project_status'
                         ) THEN
-                            ALTER TABLE em_projects RENAME COLUMN status TO project_status;
+                            ALTER TABLE "{schema_name}".em_projects RENAME COLUMN status TO project_status;
                         END IF;
                     END
                     $$;
@@ -101,8 +141,8 @@ class ProjectRepository:
             )
             self.db.execute(
                 text(
-                    """
-                    ALTER TABLE em_projects
+                    f"""
+                    ALTER TABLE "{schema_name}".em_projects
                     ADD COLUMN IF NOT EXISTS purged_at TIMESTAMP;
                     """
                 )
