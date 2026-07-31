@@ -6,46 +6,46 @@ metadata:
 values:
   # ── From SSM Parameter Store ───────────────────────────────────────
   # LiteLLM
-  LITELLM_API_KEY:          "ssm:///${ENVIRONMENT}/riai/litellm/master_key"
-  LITELLM_DB_URL:           "ssm:///${ENVIRONMENT}/riai/litellm/host"
-  LITELLM_PROXY_URL:        "ssm:///${ENVIRONMENT}/riai/litellm/external_url"
+  LITELLM_API_KEY: "ssm:///${ENVIRONMENT}/riai/litellm/master_key"
+  LITELLM_DB_URL: "ssm:///${ENVIRONMENT}/riai/litellm/host"
+  LITELLM_PROXY_URL: "ssm:///${ENVIRONMENT}/riai/litellm/external_url"
 
   # Redis
-  REDIS_PASSWORD:           "ssm:///${ENVIRONMENT}/riai/redis/password"
-  REDIS_HOST:               "ssm:///${ENVIRONMENT}/riai/redis/host"
-  REDIS_PORT:               "ssm:///${ENVIRONMENT}/riai/redis/port"
+  REDIS_PASSWORD: "ssm:///${ENVIRONMENT}/riai/redis/password"
+  REDIS_HOST: "ssm:///${ENVIRONMENT}/riai/redis/host"
+  REDIS_PORT: "ssm:///${ENVIRONMENT}/riai/redis/port"
 
   # MinIO
-  MINIO_ENDPOINT:           "ssm:///${ENVIRONMENT}/riai/minio/endpoint"
-  MINIO_EXTERNAL_ENDPOINT:  "ssm:///${ENVIRONMENT}/riai/minio/api_subdomain"
-  MINIO_REGION:             "ssm:///${ENVIRONMENT}/riai/environment/aws_region"
-  MINIO_ACCESS_KEY:         "ssm:///${ENVIRONMENT}/riai/minio/access_key"
-  MINIO_SECRET_KEY:         "ssm:///${ENVIRONMENT}/riai/minio/secret_key"
+  MINIO_ENDPOINT: "ssm:///${ENVIRONMENT}/riai/minio/endpoint"
+  MINIO_EXTERNAL_ENDPOINT: "ssm:///${ENVIRONMENT}/riai/minio/api_subdomain"
+  MINIO_REGION: "ssm:///${ENVIRONMENT}/riai/environment/aws_region"
+  MINIO_ACCESS_KEY: "ssm:///${ENVIRONMENT}/riai/minio/access_key"
+  MINIO_SECRET_KEY: "ssm:///${ENVIRONMENT}/riai/minio/secret_key"
 
   # Milvus
-  MILVUS_ENDPOINT:          "ssm:///${ENVIRONMENT}/riai/milvus/endpoint"
+  MILVUS_ENDPOINT: "ssm:///${ENVIRONMENT}/riai/milvus/endpoint"
 
   # PostgreSQL (Aurora)
-  POSTGRES_HOST:            "ssm:///${ENVIRONMENT}/riai/aurora/cluster_endpoint"
-  POSTGRES_DB:              "ssm:///${ENVIRONMENT}/riai/aurora/database_name"
-  POSTGRES_USER:            "ssm:///${ENVIRONMENT}/riai/aurora/master_username"
-  POSTGRES_PASSWORD:        "ssm:///${ENVIRONMENT}/riai/aurora/master_password"
-  POSTGRES_PORT:            "ssm:///${ENVIRONMENT}/riai/aurora/port"
+  POSTGRES_HOST: "ssm:///${ENVIRONMENT}/riai/aurora/cluster_endpoint"
+  POSTGRES_DB: "ssm:///${ENVIRONMENT}/riai/aurora/database_name"
+  POSTGRES_USER: "ssm:///${ENVIRONMENT}/riai/aurora/master_username"
+  POSTGRES_PASSWORD: "ssm:///${ENVIRONMENT}/riai/aurora/master_password"
+  POSTGRES_PORT: "ssm:///${ENVIRONMENT}/riai/aurora/port"
 
   # Environment
-  ENVIRONMENT_URL:          "ssm:///${ENVIRONMENT}/riai/environment/base_url"
+  ENVIRONMENT_URL: "ssm:///${ENVIRONMENT}/riai/environment/base_url"
 
   # Keycloak
-  KEYCLOAK_URL:             "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/url"
-  KEYCLOAK_REALM:           "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/realm"
-  KEYCLOAK_CLIENT_ID:       "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/backend_client_id"
-  KEYCLOAK_CLIENT_SECRET:   "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/backend_client_secret"
+  KEYCLOAK_URL: "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/url"
+  KEYCLOAK_REALM: "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/realm"
+  KEYCLOAK_CLIENT_ID: "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/backend_client_id"
+  KEYCLOAK_CLIENT_SECRET: "ssm:///${ENVIRONMENT}/riai/enterprise_memory/keycloak/backend_client_secret"
 
   # Kafka
-  KAFKA_BROKERS:            "ssm:///${ENVIRONMENT}/riai/kafka/bootstrap_servers"
+  KAFKA_BROKERS: "ssm:///${ENVIRONMENT}/riai/kafka/bootstrap_servers"
 
   # ── From workflow environment ──────────────────────────────────────
-  ENVIRONMENT:              "env://ENVIRONMENT"
+  ENVIRONMENT: "env://ENVIRONMENT"
 
 localDefaults:
   LITELLM_API_KEY: "dev-litellm-key"
