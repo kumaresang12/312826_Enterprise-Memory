@@ -40,6 +40,8 @@ _ENV_DEFAULTS: dict[str, str] = {
     "REDIS_PORT": "6379",
     "LITELLM_PROXY_URL": "http://localhost:4000",
     "LITELLM_API_KEY": "test-key",
+    # Skip startup DB connectivity probe in tests unless explicitly enabled.
+    "DB_CONNECTIVITY_CHECK_ON_STARTUP": "false",
     # Keycloak / JWT authentication
     "KEYCLOAK_URL": "https://reinventionai-sandbox.accenture.com/keycloak",
     "KEYCLOAK_REALM": "eng-sandbox1",
@@ -86,9 +88,8 @@ def client() -> TestClient:  # type: ignore[type-arg]
     """
     Session-scoped FastAPI TestClient.
 
-    The application startup event only verifies DB connectivity with ``SELECT 1``.
-    Engine creation remains lazy, so tests can instantiate the app without a live
-    PostgreSQL service unless a test explicitly performs DB operations.
+    Startup DB connectivity checks are disabled by default for tests via
+    DB_CONNECTIVITY_CHECK_ON_STARTUP=false.
     """
     from src.reinvention_ai_enterprise_memory.app import app
     from src.reinvention_ai_enterprise_memory.core.auth import get_token_claims

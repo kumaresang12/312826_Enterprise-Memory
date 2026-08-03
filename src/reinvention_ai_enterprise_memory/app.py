@@ -129,6 +129,7 @@ def _env_bool(name: str, default: bool = False) -> bool:
 
 
 JWT_AUTH_DISABLED = _env_bool("DISABLE_JWT_AUTH", False)
+DB_CONNECTIVITY_CHECK_ON_STARTUP = _env_bool("DB_CONNECTIVITY_CHECK_ON_STARTUP", True)
 
 
 def _local_token_claims() -> TokenClaims:
@@ -177,16 +178,22 @@ async def startup_event():
     logger.info("Connecting to RDS PostgreSQL...")
 
     # Schema is managed by Alembic in container startup.
-    # Verify connectivity only.
-    try:
-        from src.reinvention_ai_enterprise_memory.config.database import engine
+    # Verify connectivity unless explicitly disabled (e.g., unit tests).
+    if DB_CONNECTIVITY_CHECK_ON_STARTUP:
+        try:
+            from src.reinvention_ai_enterprise_memory.config.database import engine
 
-        with engine.connect() as connection:
-            connection.exec_driver_sql("SELECT 1")
-        logger.info("✓ Database connectivity verified")
-    except Exception as e:
-        logger.error(f"Failed to connect to database: {e}")
-        raise
+            with engine.connect() as connection:
+                connection.exec_driver_sql("SELECT 1")
+            logger.info("✓ Database connectivity verified")
+        except Exception as e:
+            logger.error(f"Failed to connect to database: {e}")
+            raise
+    else:
+        logger.info(
+            "Skipping startup database connectivity check "
+            "(DB_CONNECTIVITY_CHECK_ON_STARTUP=false)"
+        )
 
     # Validate critical environment variables early
     minio_bucket_documents = os.getenv("MINIO_BUCKET_DOCUMENTS")

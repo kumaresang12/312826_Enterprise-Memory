@@ -6,8 +6,6 @@ from logging.config import fileConfig
 from alembic import context
 from sqlalchemy import engine_from_config, pool, text
 
-from src.reinvention_ai_enterprise_memory.config.database import Base
-
 config = context.config
 
 if config.config_file_name is not None:
@@ -36,6 +34,10 @@ def _resolve_database_url() -> str:
 
 database_url = _resolve_database_url().replace("%", "%%")
 config.set_main_option("sqlalchemy.url", database_url)
+
+# Import Base only after Alembic connection URL is resolved to avoid
+# module-import side effects from database configuration.
+from src.reinvention_ai_enterprise_memory.config.database import Base
 
 target_metadata = Base.metadata
 db_schema = (os.getenv("DB_SCHEMA") or "enterprisememory").strip()
