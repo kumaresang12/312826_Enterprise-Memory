@@ -11,7 +11,7 @@ from typing import Any
 
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-from src.reinvention_ai_enterprise_memory.config.database import SessionLocal, get_table_name
+from src.reinvention_ai_enterprise_memory.config.database import APP_DB_SCHEMA, SessionLocal, get_table_name
 from src.reinvention_ai_enterprise_memory.models.ingestion import IngestionStatus
 
 logger = logging.getLogger(__name__)
@@ -869,11 +869,11 @@ class IngestionRepository:
             tables_query = text("""
                 SELECT table_schema, table_name
                 FROM information_schema.tables
-                WHERE table_schema NOT IN ('information_schema', 'pg_catalog')
+                WHERE table_schema = :table_schema
                   AND table_name LIKE '%_Ingestions'
             """)
 
-            tables_result = self.db.execute(tables_query)
+            tables_result = self.db.execute(tables_query, {"table_schema": APP_DB_SCHEMA})
             tables = [(row.table_schema, row.table_name) for row in tables_result.fetchall()]
 
             logger.info(f"Searching {len(tables)} tables for batch_id: {batch_id}")
@@ -1078,12 +1078,12 @@ class IngestionRepository:
                     SELECT EXISTS (
                         SELECT 1
                         FROM information_schema.tables
-                        WHERE table_schema NOT IN ('information_schema', 'pg_catalog')
+                        WHERE table_schema = :table_schema
                           AND LOWER(table_name) = LOWER(:table_name)
                     )
                     """
                 ),
-                {"table_name": table_name},
+                {"table_schema": APP_DB_SCHEMA, "table_name": table_name},
             ).scalar()
             if not table_exists:
                 logger.warning(

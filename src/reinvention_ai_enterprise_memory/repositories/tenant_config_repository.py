@@ -8,7 +8,11 @@ from typing import Optional
 from threading import Lock
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-from src.reinvention_ai_enterprise_memory.config.database import SessionLocal, TenantConfigTable
+from src.reinvention_ai_enterprise_memory.config.database import (
+    APP_DB_SCHEMA,
+    SessionLocal,
+    TenantConfigTable,
+)
 from src.reinvention_ai_enterprise_memory.models.tenant_config import TenantConfig
 
 logger = logging.getLogger(__name__)
@@ -54,7 +58,7 @@ class TenantConfigRepository:
         return bool(value) and value.replace("_", "").isalnum()
 
     def _resolve_table_schema(self, table_name: str) -> str | None:
-        """Resolve schema for a table, preferring current schema, then public."""
+        """Resolve schema for a table constrained to configured app schema."""
         try:
             rows = self.db.execute(
                 text(
@@ -62,14 +66,10 @@ class TenantConfigRepository:
                     SELECT table_schema
                     FROM information_schema.tables
                     WHERE table_name = :table_name
-                      AND table_schema NOT IN ('information_schema', 'pg_catalog')
-                    ORDER BY
-                      CASE WHEN table_schema = current_schema() THEN 0 ELSE 1 END,
-                      CASE WHEN table_schema = 'public' THEN 0 ELSE 1 END,
-                      table_schema
+                      AND table_schema = :table_schema
                     """
                 ),
-                {"table_name": table_name},
+                {"table_name": table_name, "table_schema": APP_DB_SCHEMA},
             ).fetchall()
             if not rows:
                 return None

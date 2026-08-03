@@ -4,7 +4,7 @@ Tables are manually created in Amazon RDS (POC mode)
 """
 
 import os
-from sqlalchemy import create_engine, Column, Index, String, Integer, Boolean, DateTime, Float, ForeignKeyConstraint, text
+from sqlalchemy import create_engine, Column, Index, String, Integer, Boolean, DateTime, Float, ForeignKeyConstraint, text, MetaData
 from sqlalchemy.ext.declarative import declarative_base
 from sqlalchemy.orm import sessionmaker
 from datetime import datetime
@@ -22,6 +22,9 @@ DATABASE_URL = os.getenv(
     "DATABASE_URL"
 )
 
+# Force all ORM and unqualified SQL operations to target this schema.
+APP_DB_SCHEMA = (os.getenv("DB_SCHEMA") or "enterprisememory").strip()
+
 # Create SQLAlchemy engine with increased pool size for production
 # AWS RDS connections can be slow, so we increase pool and add recycling
 engine = create_engine(
@@ -37,7 +40,8 @@ engine = create_engine(
         "keepalives": 1,
         "keepalives_idle": 30,
         "keepalives_interval": 10,
-        "keepalives_count": 5
+        "keepalives_count": 5,
+        "options": f"-csearch_path={APP_DB_SCHEMA}",
     }
 )
 
@@ -45,7 +49,7 @@ engine = create_engine(
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
 # Base class for models
-Base = declarative_base()
+Base = declarative_base(metadata=MetaData(schema=APP_DB_SCHEMA))
 
 
 def get_table_name(tenant_id: str, classification_context: str, language: str, table_type: str = "ingestions") -> str:
@@ -72,6 +76,7 @@ def get_table_name(tenant_id: str, classification_context: str, language: str, t
 class TenantConfigTable(Base):
     """Tenant configuration table - Manually created in RDS"""
     __tablename__ = "em_tenant_configs"
+    __table_args__ = {"schema": APP_DB_SCHEMA}
     
     tenant_id = Column(String, primary_key=True)
     classification_context = Column(String, primary_key=True)
@@ -150,7 +155,10 @@ class ProjectsTable(Base):
     __table_args__ = (
         ForeignKeyConstraint(
             ["tenant_id", "classification_context"],
-            ["em_tenant_configs.tenant_id", "em_tenant_configs.classification_context"],
+            [
+                f"{APP_DB_SCHEMA}.em_tenant_configs.tenant_id",
+                f"{APP_DB_SCHEMA}.em_tenant_configs.classification_context",
+            ],
             name="fk_projects_tenant",
             ondelete="CASCADE",
             onupdate="CASCADE",
@@ -164,6 +172,7 @@ class ProjectsTable(Base):
             unique=True,
             postgresql_where=text("project_status = 'ACTIVE'"),
         ),
+        {"schema": APP_DB_SCHEMA},
     )
 
     project_id = Column(String, primary_key=True, nullable=False)

@@ -4,7 +4,7 @@ import os
 from logging.config import fileConfig
 
 from alembic import context
-from sqlalchemy import engine_from_config, pool
+from sqlalchemy import engine_from_config, pool, text
 
 from src.reinvention_ai_enterprise_memory.config.database import Base
 
@@ -38,6 +38,7 @@ database_url = _resolve_database_url().replace("%", "%%")
 config.set_main_option("sqlalchemy.url", database_url)
 
 target_metadata = Base.metadata
+db_schema = (os.getenv("DB_SCHEMA") or "enterprisememory").strip()
 
 
 def run_migrations_offline() -> None:
@@ -47,6 +48,8 @@ def run_migrations_offline() -> None:
         target_metadata=target_metadata,
         literal_binds=True,
         compare_type=True,
+        include_schemas=True,
+        version_table_schema=db_schema,
         dialect_opts={"paramstyle": "named"},
     )
 
@@ -62,10 +65,14 @@ def run_migrations_online() -> None:
     )
 
     with connectable.connect() as connection:
+        connection.execute(text(f'CREATE SCHEMA IF NOT EXISTS "{db_schema}"'))
+        connection.execute(text(f'SET search_path TO "{db_schema}"'))
         context.configure(
             connection=connection,
             target_metadata=target_metadata,
             compare_type=True,
+            include_schemas=True,
+            version_table_schema=db_schema,
         )
 
         with context.begin_transaction():

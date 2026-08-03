@@ -34,6 +34,7 @@ class AWSManagedPostgresVectorAdapter(VectorStoreAdapter):
     def __init__(self):
         """Initialize RDS connection using environment variables"""
         try:
+            db_schema = (os.getenv("DB_SCHEMA") or "enterprisememory").strip()
             # RDS connection configuration from environment
             rds_config = {
                 "host": os.getenv("RDS_HOST"),
@@ -53,7 +54,8 @@ class AWSManagedPostgresVectorAdapter(VectorStoreAdapter):
                 port=rds_config["port"],
                 user=rds_config["user"],
                 password=rds_config["password"],
-                database=rds_config["database"]
+                database=rds_config["database"],
+                options=f"-csearch_path={db_schema}",
             )
             
             # Register pgvector extension

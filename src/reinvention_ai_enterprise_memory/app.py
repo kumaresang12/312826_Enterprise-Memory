@@ -120,6 +120,24 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
+
+def _env_bool(name: str, default: bool = False) -> bool:
+    value = os.getenv(name)
+    if value is None:
+        return default
+    return value.strip().lower() in {"1", "true", "yes", "on"}
+
+
+JWT_AUTH_DISABLED = _env_bool("DISABLE_JWT_AUTH", False)
+
+
+def _local_token_claims() -> TokenClaims:
+    """Return synthetic claims for local development when JWT auth is disabled."""
+    return TokenClaims(realm_id="local", user_id="local-dev-user", raw={"sub": "local-dev-user"})
+
+
+effective_token_claims_dependency = _local_token_claims if JWT_AUTH_DISABLED else get_token_claims
+
 # Initialize FastAPI app
 app = FastAPI(
     title="Enterprise Memory ETL System",
@@ -129,7 +147,10 @@ app = FastAPI(
 )
 # Add SHIM middleware first so CORS remains outermost and can decorate
 # early 401/403 responses with CORS headers.
-app.add_middleware(AuthShimMiddleware)
+if not JWT_AUTH_DISABLED:
+    app.add_middleware(AuthShimMiddleware)
+else:
+    logger.warning("JWT auth is disabled via DISABLE_JWT_AUTH for local development")
 # Add CORS middleware to allow frontend requests
 app.add_middleware(
     CORSMiddleware,
@@ -297,7 +318,7 @@ async def create_ingestion(
         ..., description="Document file(s) to ingest - single or multiple"
     ),
     headers: dict = Depends(validate_ingestion_headers),
-    authorization: TokenClaims = Depends(get_token_claims),
+    authorization: TokenClaims = Depends(effective_token_claims_dependency),
     ingestion_id: str | None = Form(
         None,
         description="Ingestion ID for batch tracking - auto-generated if not provided",
@@ -786,7 +807,7 @@ async def create_ingestion(
 async def get_ingestion_status(
     ingestion_id: str,
     headers: dict = Depends(validate_ingestion_headers),
-    authorization: TokenClaims = Depends(get_token_claims),
+    authorization: TokenClaims = Depends(effective_token_claims_dependency),
     version: int | None = None,
 ):
     """
@@ -866,7 +887,7 @@ async def retrieve_documents(
     request: RetrievalRequest,
     background_tasks: BackgroundTasks,
     headers: dict = Depends(validate_retrieval_headers),
-    authorization: TokenClaims = Depends(get_token_claims),
+    authorization: TokenClaims = Depends(effective_token_claims_dependency),
 ):
     """
     Unified retrieve endpoint supporting multiple retrieval methods
@@ -2300,7 +2321,7 @@ async def retrieve_documents(
 )
 async def initialize_project(
     request: ProjectInitRequest,
-    authorization: TokenClaims = Depends(get_token_claims),
+    authorization: TokenClaims = Depends(effective_token_claims_dependency),
     tenant_id: str = Header(..., alias="tenant-id", description="Tenant ID (e.g., EMtenant1)"),
     classification_context: str = Header(
         ..., alias="classification-context", description="Classification context (e.g., SOP, RFP)"
@@ -2420,7 +2441,7 @@ async def initialize_project(
 
 @app.get("/metrics/cache")
 async def cache_metrics(
-    authorization: TokenClaims = Depends(get_token_claims),
+    authorization: TokenClaims = Depends(effective_token_claims_dependency),
     tenant_id: Optional[str] = Header(None, alias="tenant-id", description="Optional tenant ID for tenant-specific metrics"),
     trace_id: str | None = Header(
         None, alias="trace-id", description="Trace ID for request tracking"
@@ -2490,7 +2511,7 @@ async def cache_metrics(
 
 @app.post("/metrics/cache/reset")
 async def reset_cache_metrics(
-    authorization: TokenClaims = Depends(get_token_claims),
+    authorization: TokenClaims = Depends(effective_token_claims_dependency),
     tenant_id: Optional[str] = Header(None, alias="tenant-id", description="Optional tenant ID to reset tenant-specific metrics"),
     trace_id: str | None = Header(
         None, alias="trace-id", description="Trace ID for request tracking"
