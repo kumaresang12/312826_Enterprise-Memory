@@ -11,7 +11,7 @@ from typing import Any
 
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-from src.reinvention_ai_enterprise_memory.config.database import SessionLocal, get_table_name
+from src.reinvention_ai_enterprise_memory.config.database import APP_DB_SCHEMA, SessionLocal, get_table_name
 from src.reinvention_ai_enterprise_memory.models.ingestion import IngestionStatus
 
 logger = logging.getLogger(__name__)
@@ -867,14 +867,14 @@ class IngestionRepository:
             # Get list of all tables that match the pattern *_Ingestions
 
             tables_query = text("""
-                SELECT table_name 
-                FROM information_schema.tables 
-                WHERE table_schema = 'public' 
-                AND table_name LIKE '%_Ingestions'
+                SELECT table_schema, table_name
+                FROM information_schema.tables
+                WHERE table_schema = :table_schema
+                  AND table_name LIKE '%_Ingestions'
             """)
 
-            tables_result = self.db.execute(tables_query)
-            tables = [row.table_name for row in tables_result.fetchall()]
+            tables_result = self.db.execute(tables_query, {"table_schema": APP_DB_SCHEMA})
+            tables = [(row.table_schema, row.table_name) for row in tables_result.fetchall()]
 
             logger.info(f"Searching {len(tables)} tables for batch_id: {batch_id}")
 
@@ -884,7 +884,7 @@ class IngestionRepository:
             classification_context = None
             language = None
 
-            for table_name in tables:
+            for table_schema, table_name in tables:
                 try:
                     # Query using actual schema columns
                     query = text(f"""
@@ -901,7 +901,7 @@ class IngestionRepository:
                             source_id,
                             created_timestamp,
                             completed_timestamp
-                        FROM "{table_name}"
+                        FROM "{table_schema}"."{table_name}"
                         WHERE ingestion_id = :batch_id
                         ORDER BY created_timestamp DESC
                     """)
@@ -909,7 +909,7 @@ class IngestionRepository:
                     result = self.db.execute(query, {"batch_id": batch_id})
                     rows = result.fetchall()
 
-                    logger.info(f"Table {table_name}: found {len(rows)} rows")
+                    logger.info(f"Table {table_schema}.{table_name}: found {len(rows)} rows")
 
                     if rows:
                         # Extract tenant info from table name: {tenant}_{context}_{lang}_Ingestions
@@ -1078,12 +1078,12 @@ class IngestionRepository:
                     SELECT EXISTS (
                         SELECT 1
                         FROM information_schema.tables
-                        WHERE table_schema = 'public'
+                        WHERE table_schema = :table_schema
                           AND LOWER(table_name) = LOWER(:table_name)
                     )
                     """
                 ),
-                {"table_name": table_name},
+                {"table_schema": APP_DB_SCHEMA, "table_name": table_name},
             ).scalar()
             if not table_exists:
                 logger.warning(

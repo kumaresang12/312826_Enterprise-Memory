@@ -27,7 +27,12 @@ RUN pip install --no-cache-dir \
 
 # Copy application code
 COPY src/ ./src/
+COPY migrations/ ./migrations/
+COPY alembic.ini ./
+COPY entrypoint.sh ./
 COPY .env* ./
+
+RUN chmod +x /app/entrypoint.sh
 
 # Expose port
 EXPOSE 8000
@@ -36,5 +41,8 @@ EXPOSE 8000
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONPATH=/app
 
-# Run the application
+# Run Alembic migrations before launching the main container command
+ENTRYPOINT ["/app/entrypoint.sh"]
+
+# Default command (can be overridden by docker-compose/k8s)
 CMD ["opentelemetry-instrument", "uvicorn", "src.reinvention_ai_enterprise_memory.app:app", "--host", "0.0.0.0", "--port", "8000", "--workers", "2"]

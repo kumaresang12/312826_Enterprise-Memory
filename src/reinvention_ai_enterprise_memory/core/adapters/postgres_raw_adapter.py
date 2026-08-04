@@ -33,6 +33,7 @@ class PostgresRawAdapter:
                 self.user = os.getenv('POSTGRES_USER')
                 self.password = os.getenv('POSTGRES_PASSWORD')
                 self.database = os.getenv('POSTGRES_DB')
+                self.db_schema = (os.getenv('DB_SCHEMA') or 'enterprisememory').strip()
                 
                 # Test connection
                 self._test_connection()
@@ -63,7 +64,8 @@ class PostgresRawAdapter:
             port=self.port,
             user=self.user,
             password=self.password,
-            database=self.database
+            database=self.database,
+            options=f"-csearch_path={self.db_schema}",
         )
     
     @contextmanager

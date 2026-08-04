@@ -7,7 +7,7 @@ import os
 from datetime import datetime
 
 from sqlalchemy import text
-from src.reinvention_ai_enterprise_memory.config.database import SessionLocal
+from src.reinvention_ai_enterprise_memory.config.database import APP_DB_SCHEMA, SessionLocal
 from src.reinvention_ai_enterprise_memory.config.purge_configs import (
     PurgeSettings,
     compute_project_cutoff_utc_naive,
@@ -372,11 +372,11 @@ class PurgeService:
             """
             SELECT table_name
             FROM information_schema.tables
-            WHERE table_schema = 'public'
+            WHERE table_schema = :table_schema
               AND table_name LIKE '%\\_Ingestions' ESCAPE '\\'
             """
         )
-        rows = self.db.execute(query).fetchall()
+        rows = self.db.execute(query, {"table_schema": APP_DB_SCHEMA}).fetchall()
         return [r.table_name for r in rows]
 
     def _split_ingestion_table_name(self, table_name: str) -> tuple[str | None, str | None, str | None]:

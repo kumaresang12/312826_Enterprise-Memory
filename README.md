@@ -459,12 +459,14 @@ POST /v1/retrieval
 # AWS RDS PostgreSQL Configuration
 DATABASE_URL=postgresql://<DB_USER>:<DB_PASSWORD>@<RDS_HOST>:<RDS_PORT>/<DB_NAME>
 
+# Use DB_NAME=enterprisememory for this deployment.
+
 # RDS Connection Details
 RDS_HOST=<your-rds-endpoint>.rds.amazonaws.com
 RDS_PORT=5432
 RDS_USER=<your-db-username>
 RDS_PASSWORD=<your-db-password>
-RDS_DATABASE=<your-db-name>
+RDS_DATABASE=enterprisememory
 
 # Vector Store Configuration
 VECTOR_STORE_TYPE=aws_managed_postgres

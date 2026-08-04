@@ -10,6 +10,8 @@ services:
     container_name: litellm-db
     env_file:
       - .env
+    environment:
+      POSTGRES_DB: litellm
     volumes:
       - postgres_litellm_data:/var/lib/postgresql/data
     ports:
@@ -263,6 +265,8 @@ services:
     container_name: em_postgres
     env_file:
       - .env
+    environment:
+      POSTGRES_DB: enterprisememory
     ports:
       - '5432:5432'
     volumes:

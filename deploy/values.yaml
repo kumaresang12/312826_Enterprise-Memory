@@ -27,10 +27,11 @@ values:
 
   # PostgreSQL (Aurora)
   POSTGRES_HOST:            "ssm:///${ENVIRONMENT}/riai/aurora/cluster_endpoint"
-  POSTGRES_DB:              "ssm:///${ENVIRONMENT}/riai/aurora/database_name"
-  POSTGRES_USER:            "ssm:///${ENVIRONMENT}/riai/aurora/master_username"
-  POSTGRES_PASSWORD:        "ssm:///${ENVIRONMENT}/riai/aurora/master_password"
+  POSTGRES_DB:              "ssm:///${ENVIRONMENT}/riai/enterprisememory/enterprisememory/db_name"
+  POSTGRES_USER:            "ssm:///${ENVIRONMENT}/riai/enterprisememory/enterprisememory/db_user"
+  POSTGRES_PASSWORD:        "ssm:///${ENVIRONMENT}/riai/enterprisememory/enterprisememory/db_password"
   POSTGRES_PORT:            "ssm:///${ENVIRONMENT}/riai/aurora/port"
+  DB_SCHEMA:                "enterprisememory"
 
   # Environment
   ENVIRONMENT_URL:          "ssm:///${ENVIRONMENT}/riai/environment/base_url"
@@ -61,10 +62,11 @@ localDefaults:
   MINIO_SECRET_KEY: "minioadmin"
   MILVUS_ENDPOINT: "localhost:19530"
   POSTGRES_HOST: "localhost"
-  POSTGRES_DB: "enterprise_memory"
+  POSTGRES_DB: "enterprisememory"
   POSTGRES_USER: "postgres"
   POSTGRES_PASSWORD: "devpassword"
   POSTGRES_PORT: "5432"
+  DB_SCHEMA: "enterprisememory"
   ENVIRONMENT_URL: "http://localhost"
   KEYCLOAK_URL: "http://localhost:8080"
   KEYCLOAK_REALM: "riai-sec"

@@ -1,8 +1,8 @@
 """Pytest configuration for enterprise-memory tests.
 
 Sets required environment variables *before* any application module is imported
-and provides a shared TestClient fixture with the startup DB migration mocked out
-so that unit tests run without any external service dependencies.
+and provides a shared TestClient fixture so unit tests run without any external
+service dependencies.
 
 Authentication
 --------------
@@ -13,7 +13,6 @@ pass without a real Keycloak server.  Security-specific tests live in
 ``test_keycloak_auth.py`` and exercise the real ``validate_token`` logic via mocks.
 """
 import os
-from unittest.mock import patch
 
 # ---------------------------------------------------------------------------
 # Environment variables
@@ -41,6 +40,8 @@ _ENV_DEFAULTS: dict[str, str] = {
     "REDIS_PORT": "6379",
     "LITELLM_PROXY_URL": "http://localhost:4000",
     "LITELLM_API_KEY": "test-key",
+    # Skip startup DB connectivity probe in tests unless explicitly enabled.
+    "DB_CONNECTIVITY_CHECK_ON_STARTUP": "false",
     # Keycloak / JWT authentication
     "KEYCLOAK_URL": "https://reinventionai-sandbox.accenture.com/keycloak",
     "KEYCLOAK_REALM": "eng-sandbox1",
@@ -87,11 +88,9 @@ def client() -> TestClient:  # type: ignore[type-arg]
     """
     Session-scoped FastAPI TestClient.
 
-    The application startup event calls ``Base.metadata.create_all`` which
-    requires a live PostgreSQL connection.  That call is mocked here so that
-    the entire test suite can run without any external services.
+    Startup DB connectivity checks are disabled by default for tests via
+    DB_CONNECTIVITY_CHECK_ON_STARTUP=false.
     """
-    from src.reinvention_ai_enterprise_memory.config.database import Base
     from src.reinvention_ai_enterprise_memory.app import app
     from src.reinvention_ai_enterprise_memory.core.auth import get_token_claims
 
@@ -99,9 +98,8 @@ def client() -> TestClient:  # type: ignore[type-arg]
     app.dependency_overrides[get_token_claims] = _stub_token_claims
     app.state.auth_shim_bypass = True
 
-    with patch.object(Base.metadata, "create_all"):
-        with TestClient(app) as test_client:
-            yield test_client
+    with TestClient(app) as test_client:
+        yield test_client
 
     # Clean up overrides after the session
     app.dependency_overrides.clear()
