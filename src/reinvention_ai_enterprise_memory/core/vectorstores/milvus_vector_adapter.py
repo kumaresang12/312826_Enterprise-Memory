@@ -27,12 +27,14 @@ class MilvusVectorAdapter(VectorStoreAdapter):
         # Initialize PostgreSQL connection for querying ingestions table
         # This is needed to determine which version is marked as is_latest
         try:
+            db_schema = (os.getenv("DB_SCHEMA") or "enterprisememory").strip()
             self.pg_connection = psycopg2.connect(
                 host=os.getenv("POSTGRES_HOST"),
                 port=int(os.getenv("POSTGRES_PORT")),
                 database=os.getenv("POSTGRES_DB"),
                 user=os.getenv("POSTGRES_USER"),
                 password=os.getenv("POSTGRES_PASSWORD"),
+                options=f"-csearch_path={db_schema}",
             )
             self.pg_cursor = self.pg_connection.cursor()
             logger.info("PostgreSQL connection initialized for ingestions table queries")

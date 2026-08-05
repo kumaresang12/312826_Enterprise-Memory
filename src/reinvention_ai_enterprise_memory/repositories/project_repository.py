@@ -12,7 +12,11 @@ import os
 import logging
 from threading import Lock
 
-from src.reinvention_ai_enterprise_memory.config.database import SessionLocal, ProjectsTable
+from src.reinvention_ai_enterprise_memory.config.database import (
+    APP_DB_SCHEMA,
+    SessionLocal,
+    ProjectsTable,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -50,69 +54,158 @@ class ProjectRepository:
             if self._ensure_project_purge_columns():
                 ProjectRepository._schema_ready = True
 
-    def _has_required_project_columns(self) -> bool:
-        """Return True when projects table has required lifecycle columns."""
+    @staticmethod
+    def _is_safe_identifier(value: str) -> bool:
+        return bool(value) and value.replace("_", "").isalnum()
+
+    def _resolve_table_schemas(self, table_name: str) -> list[str]:
+        """Resolve table schema constrained to configured app schema."""
         try:
             rows = self.db.execute(
                 text(
                     """
-                    SELECT column_name
-                    FROM information_schema.columns
-                    WHERE table_schema = 'public'
-                      AND table_name = 'em_projects'
-                      AND column_name IN ('project_status', 'purged_at')
+                    SELECT table_schema
+                    FROM information_schema.tables
+                    WHERE table_name = :table_name
+                      AND table_schema = :table_schema
                     """
-                )
+                ),
+                {"table_name": table_name, "table_schema": APP_DB_SCHEMA},
             ).fetchall()
-            available = {row[0] for row in rows}
-            return {"project_status", "purged_at"}.issubset(available)
+            schemas = [row[0] for row in rows if self._is_safe_identifier(row[0])]
+            return schemas
+        except Exception:
+            logger.warning("Failed resolving schemas for table %s", table_name, exc_info=True)
+            return []
+
+    def _resolve_table_schema(self, table_name: str) -> str | None:
+        """Resolve schema for a table constrained to configured app schema."""
+        schemas = self._resolve_table_schemas(table_name)
+        return schemas[0] if schemas else None
+
+    def _table_exists_in_schema(self, table_name: str, schema_name: str) -> bool:
+        try:
+            exists = self.db.execute(
+                text(
+                    """
+                    SELECT EXISTS (
+                        SELECT 1
+                        FROM information_schema.tables
+                        WHERE table_schema = :table_schema
+                          AND table_name = :table_name
+                    )
+                    """
+                ),
+                {"table_schema": schema_name, "table_name": table_name},
+            ).scalar()
+            return bool(exists)
+        except Exception:
+            logger.warning(
+                "Failed checking table existence for %s.%s",
+                schema_name,
+                table_name,
+                exc_info=True,
+            )
+            return False
+
+    def _has_required_project_columns(self) -> bool:
+        """Return True when projects table has required lifecycle columns."""
+        try:
+            schema_names: list[str] = []
+            if self._is_safe_identifier(APP_DB_SCHEMA) and self._table_exists_in_schema(
+                "em_projects", APP_DB_SCHEMA
+            ):
+                schema_names.append(APP_DB_SCHEMA)
+
+            if not schema_names:
+                schema_names = self._resolve_table_schemas("em_projects")
+            if not schema_names:
+                return False
+
+            for schema_name in schema_names:
+                rows = self.db.execute(
+                    text(
+                        """
+                        SELECT column_name
+                        FROM information_schema.columns
+                        WHERE table_schema = :table_schema
+                          AND table_name = 'em_projects'
+                          AND column_name IN ('project_status', 'purged_at')
+                        """
+                    ),
+                    {"table_schema": schema_name},
+                ).fetchall()
+                available = {row[0] for row in rows}
+                if {"project_status", "purged_at"}.issubset(available):
+                    return True
+            return False
         except Exception:
             logger.warning("Failed validating projects schema columns", exc_info=True)
             return False
 
     def _ensure_project_purge_columns(self) -> bool:
         """Migration-safe project schema alignment for purge lifecycle fields."""
-        try:
-            self.db.execute(
-                text(
-                    """
-                    DO $$
-                    BEGIN
-                        IF EXISTS (
-                            SELECT 1
-                            FROM information_schema.columns
-                            WHERE table_schema = 'public'
-                              AND table_name = 'em_projects'
-                              AND column_name = 'status'
-                        )
-                        AND NOT EXISTS (
-                            SELECT 1
-                            FROM information_schema.columns
-                            WHERE table_schema = 'public'
-                              AND table_name = 'em_projects'
-                              AND column_name = 'project_status'
-                        ) THEN
-                            ALTER TABLE em_projects RENAME COLUMN status TO project_status;
-                        END IF;
-                    END
-                    $$;
-                    """
-                )
-            )
-            self.db.execute(
-                text(
-                    """
-                    ALTER TABLE em_projects
-                    ADD COLUMN IF NOT EXISTS purged_at TIMESTAMP;
-                    """
-                )
-            )
-            self.db.commit()
-            return True
-        except Exception:
-            self.db.rollback()
-            logger.warning("Failed ensuring projects schema for purge", exc_info=True)
+        schema_names: list[str] = []
+        if self._is_safe_identifier(APP_DB_SCHEMA) and self._table_exists_in_schema(
+            "em_projects", APP_DB_SCHEMA
+        ):
+            schema_names.append(APP_DB_SCHEMA)
+
+        if not schema_names:
+            schema_names = self._resolve_table_schemas("em_projects")
+        if not schema_names:
+            logger.warning("Projects table not found while ensuring project purge columns")
             return False
+
+        updated_any = False
+        for schema_name in schema_names:
+            try:
+                self.db.execute(
+                    text(
+                        f"""
+                        DO $$
+                        BEGIN
+                            IF EXISTS (
+                                SELECT 1
+                                FROM information_schema.columns
+                                WHERE table_schema = '{schema_name}'
+                                  AND table_name = 'em_projects'
+                                  AND column_name = 'status'
+                            )
+                            AND NOT EXISTS (
+                                SELECT 1
+                                FROM information_schema.columns
+                                WHERE table_schema = '{schema_name}'
+                                  AND table_name = 'em_projects'
+                                  AND column_name = 'project_status'
+                            ) THEN
+                                ALTER TABLE "{schema_name}".em_projects RENAME COLUMN status TO project_status;
+                            END IF;
+                        END
+                        $$;
+                        """
+                    )
+                )
+                self.db.execute(
+                    text(
+                        f"""
+                        ALTER TABLE "{schema_name}".em_projects
+                        ADD COLUMN IF NOT EXISTS project_status VARCHAR DEFAULT 'ACTIVE',
+                        ADD COLUMN IF NOT EXISTS purged_at TIMESTAMP;
+                        """
+                    )
+                )
+                self.db.commit()
+                updated_any = True
+            except Exception:
+                self.db.rollback()
+                logger.warning(
+                    "Failed ensuring projects schema for purge in schema %s",
+                    schema_name,
+                    exc_info=True,
+                )
+
+        return updated_any
 
     def create_project(
         self,
